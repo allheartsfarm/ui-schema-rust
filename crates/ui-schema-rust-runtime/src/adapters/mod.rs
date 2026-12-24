@@ -20,9 +20,15 @@ pub mod material;
 #[cfg(feature = "ui-egui")]
 pub mod design {
     #[cfg(feature = "material3")]
-    pub use super::material::{draw, setup};
+    pub use super::material::{draw, setup, role_color, theme_roles};
     #[cfg(not(feature = "material3"))]
     pub fn setup(_: &::egui::Context) {}
+    /// plain egui has no colour roles: a palette name keeps the token set's own colour
+    #[cfg(not(feature = "material3"))]
+    pub fn role_color(_: &str) -> Option<::egui::Color32> { None }
+    /// plain egui paints with no Material colour roles
+    #[cfg(not(feature = "material3"))]
+    pub fn theme_roles(_: &::egui::Context) -> Vec<(&'static str, String)> { vec![] }
     /// no design system's widgets: every part draws as plain egui
     #[cfg(not(feature = "material3"))]
     pub fn draw(_: &mut ::egui::Ui, _: &str, _: &[(String, crate::rt::V)], _: &[crate::adapters::react::Node], _: &str) -> Option<Result<Option<::egui::Response>, crate::rt::V>> { None }

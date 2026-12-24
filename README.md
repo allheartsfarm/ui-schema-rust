@@ -3,9 +3,9 @@
 **an unofficial Rust translation of UI Schema.** 
 
 [UI Schema](https://github.com/ui-schema/ui-schema) is Michael Becker's ([bemit](https://bemit.codes)) set of
-TypeScript packages for building forms from JSON Schema. This folder holds `@ui-schema/json-pointer`, `@ui-schema/ui-schema`, `@ui-schema/json-schema`
+TypeScript packages for building forms from JSON Schema. This folder holds `@ui-schema/json-pointer`, `@ui-schema/ui-schema`, `@ui-schema/json-schema`, `@ui-schema/dictionary`, `@ui-schema/react`, `@ui-schema/ds-material`
 translated to Rust, from commit [`7c943fef9`](https://github.com/ui-schema/ui-schema/tree/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774). It is
-**not** an official UI Schema release and is not endorsed by its author. It covers 3 of UI Schema's
+**not** an official UI Schema release and is not endorsed by its author. It covers 6 of UI Schema's
 15 published packages so far.
 
 What works and what is still missing: see "What's missing" below.

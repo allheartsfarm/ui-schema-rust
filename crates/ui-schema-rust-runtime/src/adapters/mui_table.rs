@@ -33,8 +33,59 @@ pub const GLYPHS: &[(&str, &str)] = &[
 ];
 /// what draws an icon under --ui egui
 pub const ICON_DRAW: &str = "MaterialIcon";
-/// the colour the egui-material3 scheme is generated from (#rrggbb; empty: egui-material3's baseline)
-pub const LOOK_SEED: &str = "#1976d2";
+/// the Material 3 colour roles both sides paint with (lookRoles: the same values the JavaScript design writes into
+/// Material Web's CSS variables), camelCase role -> #rrggbbaa; every other role is the Material 3 baseline
+pub const LOOK_ROLES: &[(&str, &str)] = &[
+    ("background", "#ffffffff"),
+    ("error", "#d32f2fff"),
+    ("errorContainer", "#f9dedcff"),
+    ("inverseOnSurface", "#f5eff7ff"),
+    ("inversePrimary", "#d0bcffff"),
+    ("inverseSurface", "#322f35ff"),
+    ("onBackground", "#000000de"),
+    ("onError", "#ffffffff"),
+    ("onErrorContainer", "#8c1d18ff"),
+    ("onPrimary", "#ffffffff"),
+    ("onPrimaryContainer", "#4f378bff"),
+    ("onPrimaryFixed", "#21005dff"),
+    ("onPrimaryFixedVariant", "#4f378bff"),
+    ("onSecondary", "#ffffffff"),
+    ("onSecondaryContainer", "#4a4458ff"),
+    ("onSecondaryFixed", "#1d192bff"),
+    ("onSecondaryFixedVariant", "#4a4458ff"),
+    ("onSurface", "#000000de"),
+    ("onSurfaceVariant", "#00000099"),
+    ("onTertiary", "#ffffffff"),
+    ("onTertiaryContainer", "#633b48ff"),
+    ("onTertiaryFixed", "#31111dff"),
+    ("onTertiaryFixedVariant", "#633b48ff"),
+    ("outline", "#00000099"),
+    ("outlineVariant", "#0000001f"),
+    ("primary", "#1976d2ff"),
+    ("primaryContainer", "#eaddffff"),
+    ("primaryFixed", "#eaddffff"),
+    ("primaryFixedDim", "#d0bcffff"),
+    ("scrim", "#000000ff"),
+    ("secondary", "#9c27b0ff"),
+    ("secondaryContainer", "#e8def8ff"),
+    ("secondaryFixed", "#e8def8ff"),
+    ("secondaryFixedDim", "#ccc2dcff"),
+    ("shadow", "#000000ff"),
+    ("surface", "#ffffffff"),
+    ("surfaceBright", "#fef7ffff"),
+    ("surfaceContainer", "#f3edf7ff"),
+    ("surfaceContainerHigh", "#ece6f0ff"),
+    ("surfaceContainerHighest", "#e6e0e9ff"),
+    ("surfaceContainerLow", "#f7f2faff"),
+    ("surfaceContainerLowest", "#ffffffff"),
+    ("surfaceDim", "#ded8e1ff"),
+    ("surfaceVariant", "#e7e0ecff"),
+    ("tertiary", "#7d5260ff"),
+    ("tertiaryContainer", "#ffd8e4ff"),
+    ("tertiaryFixed", "#ffd8e4ff"),
+    ("tertiaryFixedDim", "#efb8c8ff"),
+    ("surfaceTint", "#1976d2ff"),
+];
 /// how wide a field not given fullWidth is drawn, in points (0: as wide as the room)
 pub const LOOK_FIELD_WIDTH: f32 = 280.0;
 /// export name -> (kind: mui.rs's behaviour answering it, draw: what draws it under --ui egui, variant)

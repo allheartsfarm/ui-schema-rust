@@ -108,7 +108,15 @@ pub(crate) fn announce_field(ui: &egui::Ui, response: &Response, required: bool,
         }
     });
 }
+// a Material UI palette name as the colour both sides paint it: the theme's Material 3 role where one stands for it
+// (material::look_theme, the JavaScript design's CSS variables), else the token set's own colour
+// every colour role the frame was painted with, as #rrggbbaa (the token check compares it with the CSS variables the
+// JavaScript page resolves)
+fn theme_roles(ctx: &egui::Context) -> V { obj(material::theme_roles(ctx).iter().map(|(k, v)| (*k, s(v))).collect()) }
+// a Material UI palette name as the colour both sides paint it: the design's colour role where one stands for it
+// (material::role_color, the JavaScript design's CSS variables), else the token set's own colour
 pub(crate) fn palette_color(name: &str) -> Option<Color32> {
+    if let Some(c) = material::role_color(name) { return Some(c); }
     let rgb = |r, g, b| Some(Color32::from_rgb(r, g, b));
     match name {
         "primary" | "primary.main" => rgb(0x19, 0x76, 0xd2), "secondary" | "secondary.main" => rgb(0x9c, 0x27, 0xb0),
@@ -1009,7 +1017,7 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
     let ctx = egui::Context::default();
     // with a picture: each ARIA row's box on the screen too ([x, y, w, h] in points), for holding layout to the DOM's
     let boxes = |t: &Tree| arr(aria_rows(t).iter().map(|(id, _)| match t.nodes[id].bounds() { Some(b) => { let ppp = ctx.pixels_per_point() as f64; arr(vec![n(b.x0 / ppp), n(b.y0 / ppp), n((b.x1 - b.x0) / ppp), n((b.y1 - b.y0) / ppp)]) } None => V::Null }).collect());
-    let answer = |t: &Tree| if picture.is_some() { obj(vec![("rows", answer_rows(t)), ("boxes", if aria { boxes(t) } else { V::Null }), ("picture", PICTURE.with(|p| p.borrow_mut().as_mut().map(|p| p.value(&ctx)).unwrap_or(V::Undef)))]) } else { answer_rows(t) };
+    let answer = |t: &Tree| if picture.is_some() { obj(vec![("rows", answer_rows(t)), ("boxes", if aria { boxes(t) } else { V::Null }), ("theme", theme_roles(&ctx)), ("picture", PICTURE.with(|p| p.borrow_mut().as_mut().map(|p| p.value(&ctx)).unwrap_or(V::Undef)))]) } else { answer_rows(t) };
     ctx.enable_accesskit();
     material::setup(&ctx);
     let mut tree = settle(&ctx, root)?;

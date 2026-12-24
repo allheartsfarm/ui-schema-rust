@@ -19,7 +19,7 @@ type Props = [(String, V)];
 type Drawn = Option<Result<Option<Response>, V>>;
 
 /// once per context: egui-material3's fonts (Roboto and the Material Symbols the icons use) and type scale, a light
-/// theme, and the colour scheme generated from the table's seed
+/// theme, and the one theme both sides paint with (look_theme)
 pub fn setup(ctx: &eg::Context) {
     let key = Id::unique("ao-material3-setup");
     if ctx.data(|d| d.get_temp::<bool>(key)).is_some() { return; }
@@ -29,9 +29,40 @@ pub fn setup(ctx: &eg::Context) {
     // blocks follow each other with no space between, as CSS lays them: a gap is the parts' own margins and padding
     // (the grid's cells, a field's supporting text), never egui's item spacing added after every widget
     ctx.all_styles_mut(|s| s.spacing.item_spacing.y = 0.0);
-    if let Some(c) = m3::MaterialThemeContext::hex_to_color32(crate::adapters::mui_table::LOOK_SEED) {
-        m3::MaterialTheme::set(ctx, m3::MaterialTheme::from_seed(c, m3::color::Variant::TonalSpot, false, 0.0));
+    m3::MaterialTheme::set(ctx, look_theme());
+}
+// the theme both sides paint with: Material 3's baseline (Material Web's default tokens) with every role the
+// JavaScript design writes into Material Web's CSS variables set to the same value (LOOK_ROLES, from mui-table.mjs
+// lookRoles), never a scheme derived from a seed
+pub fn look_theme() -> m3::MaterialTheme {
+    let mut theme = m3::MaterialTheme::baseline(false);
+    for (name, hex) in crate::adapters::mui_table::LOOK_ROLES {
+        if let (Some(role), Some(c)) = (m3::ColorRole::from_name(name), hexa(hex)) { theme.colors.set(role, c); }
     }
+    theme
+}
+thread_local! { static LOOK: m3::MaterialTheme = look_theme(); }
+// a Material UI palette name as its Material 3 role in the look theme (None: no role stands for it)
+pub fn role_color(name: &str) -> Option<eg::Color32> {
+    use m3::ColorRole as C;
+    let role = match name {
+        "primary" | "primary.main" => C::Primary, "secondary" | "secondary.main" => C::Secondary, "error" | "error.main" => C::Error,
+        "text.primary" | "textPrimary" => C::OnSurface, "text.secondary" | "textSecondary" => C::OnSurfaceVariant,
+        "text.disabled" => return LOOK.with(|t| Some(t.color(C::OnSurface).gamma_multiply(0.38))),
+        _ => return None,
+    };
+    LOOK.with(|t| Some(t.color(role)))
+}
+// every colour role `ctx` paints with, camelCase -> #rrggbbaa
+pub fn theme_roles(ctx: &eg::Context) -> Vec<(&'static str, String)> {
+    let theme = m3::MaterialTheme::of(ctx);
+    m3::ColorRole::ALL.iter().map(|r| { let c = theme.color(*r).to_srgba_unmultiplied(); (r.name(), format!("#{:02x}{:02x}{:02x}{:02x}", c[0], c[1], c[2], c[3])) }).collect()
+}
+// "#rrggbbaa" as a colour (its alpha not premultiplied, as CSS gives it)
+fn hexa(h: &str) -> Option<eg::Color32> {
+    let h = h.strip_prefix('#')?;
+    let b = |i: usize| u8::from_str_radix(h.get(i..i + 2)?, 16).ok();
+    Some(eg::Color32::from_rgba_unmultiplied(b(0)?, b(2)?, b(4)?, if h.len() >= 8 { b(6)? } else { 255 }))
 }
 
 /// draw `tag` (with `props` and `kids`) with the egui-material3 widget `look`; None: not a shape that widget takes
@@ -259,7 +290,32 @@ pub fn text_field(ui: &mut Ui, value: &mut String, spec: &FieldSpec) -> Response
     if let Some(x) = spec.width { w = w.width(x.min(ui.available_width())); }
     // a field with a maximum length stops typing there and counts what it holds (Material 3's character counter)
     if let Some(m) = spec.max_length { w = w.max_length(m).show_character_count(true); }
-    w.is_error(spec.error).enabled(!spec.disabled).readonly(spec.read_only).password(spec.password).multiline(spec.multiline).min_lines(spec.rows.max(1)).show(ui).response
+    // a text area can be dragged taller or shorter by the grip at its bottom end, a line (24px) at a time, as the
+    // browser's resize handle does on Material Web's text area (never below its own rows)
+    let grow_key = ui.next_auto_id().with("ao-textarea-grow");
+    let grown = if spec.multiline { ui.data(|d| d.get_temp::<f32>(grow_key)).unwrap_or(0.0) } else { 0.0 };
+    let rows = (spec.rows.max(1) as f32 + (grown / TEXTAREA_LINE).round()).max(spec.rows.max(1) as f32) as usize;
+    let r = w.is_error(spec.error).enabled(!spec.disabled).readonly(spec.read_only).password(spec.password).multiline(spec.multiline).min_lines(rows).show(ui).response;
+    if spec.multiline && !spec.disabled { resize_grip(ui, &r, grow_key, grown, spec.rows.max(1)); }
+    r
+}
+// a text area's line, Body Large's line height
+const TEXTAREA_LINE: f32 = 24.0;
+// the resize grip in a text area's bottom end corner (two short diagonal strokes, as the browser draws it): dragging
+// it moves the area's height by whole lines, kept as the drag's total under `key`
+fn resize_grip(ui: &mut Ui, field: &Response, key: Id, grown: f32, rows: usize) {
+    // the container's corner (its supporting text, when it has some, sits under it: the corner is the field's 56+ box)
+    let box_bottom = field.rect.top() + (32.0 + (rows as f32 + (grown / TEXTAREA_LINE).round().max(0.0)) * TEXTAREA_LINE).max(56.0);
+    let corner = eg::pos2(field.rect.right() - 2.0, box_bottom.min(field.rect.bottom()) - 2.0);
+    let rect = Rect::from_min_max(corner - eg::vec2(12.0, 12.0), corner);
+    let r = ui.interact(rect, key.with("grip"), Sense::drag()).on_hover_cursor(eg::CursorIcon::ResizeVertical);
+    let c = m3::MaterialTheme::of(ui.ctx()).color(m3::ColorRole::OnSurfaceVariant);
+    for k in [4.0, 8.0] { ui.painter().line_segment([corner - eg::vec2(k, 1.0), corner - eg::vec2(1.0, k)], eg::Stroke::new(1.0, c)); }
+    if r.dragged() {
+        let next = (grown + r.drag_delta().y).max(0.0);
+        ui.data_mut(|d| d.insert_temp(key, next));
+        ui.ctx().request_repaint();
+    }
 }
 
 // the control of a field: an input or textarea, maybe in a span with adornments beside it (their text, or an icon)
@@ -386,7 +442,7 @@ fn multi_select(ui: &mut Ui, field: &Props, cp: &Props, ck: &[Node], label: &str
     let empty = matches!(prop(cp, "value"), None | Some(V::Undef) | Some(V::Null)) || matches!(prop(cp, "value"), Some(V::Arr(a)) if a.borrow().is_empty());
     ui.vertical(|ui| {
         ui.add_space(4.0);
-        let outline = if flag(field, "error") { ui.visuals().error_fg_color } else { eg::Color32::from_gray(121) };
+        let outline = if flag(field, "error") { ui.visuals().error_fg_color } else { m3::MaterialTheme::of(ui.ctx()).color(m3::ColorRole::Outline) };
         let r = ui.scope(|ui| {
             let w = ui.available_width();
             ui.spacing_mut().interact_size.y = 56.0;
