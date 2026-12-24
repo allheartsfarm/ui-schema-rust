@@ -590,13 +590,18 @@ fn chip(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V
     let label = text_of(kids);
     let enabled = !flag(props, "disabled");
     let deletable = matches!(prop(props, "onDelete"), Some(V::Func(_)));
-    let mut c = if deletable { m3::MaterialChip::input(label.as_str()).removable(true) } else { m3::MaterialChip::assist(label.as_str()) };
-    // (Material Web's assist chip, which the JavaScript design draws for every variant, is flat and outlined)
+    // a clickable chip Material UI fills (variant "filled", UI Schema's chosen option) shows Material 3's selected chip
+    // look (an input chip's selected colours: secondary-container, no outline), as the JavaScript design shows it;
+    // others are Material Web's flat outlined assist chip. Either stays a plain button (role set back below)
+    let chosen = !deletable && matches!(prop(props, "onClick"), Some(V::Func(_))) && text(props, "variant") != "outlined";
+    let mut on = true;
+    let mut c = if deletable { m3::MaterialChip::input(label.as_str()).removable(true) } else if chosen { m3::MaterialChip::input(label.as_str()).selected(&mut on) } else { m3::MaterialChip::assist(label.as_str()) };
     if let Some(Ok(s)) = first_icon(kids) { c = c.leading_icon(s); }
     let cr = c.enabled(enabled).show(ui);
     // a chip that does nothing when clicked is text, as the DOM's is (no role); the remove target shows no text (the
     // DOM's delete icon is an svg)
     if !matches!(prop(props, "onClick"), Some(V::Func(_))) && !deletable { ui.ctx().accesskit_node_builder(cr.response.id, |n| n.set_role(accesskit::Role::Label)); }
+    if chosen { ui.ctx().accesskit_node_builder(cr.response.id, |n| { n.set_role(accesskit::Role::Button); n.clear_toggled(); }); }
     if let Some(rm) = &cr.remove { ui.ctx().accesskit_node_builder(rm.id, |n| n.clear_label()); }
     if cr.clicked() && !cr.removed() { fire(props, "onClick", event(vec![]))?; }
     if cr.removed() { fire(props, "onDelete", event(vec![]))?; }

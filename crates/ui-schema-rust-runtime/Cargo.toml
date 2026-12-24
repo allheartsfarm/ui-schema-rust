@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-runtime"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Unofficial: the runtime of ui-schema-rust, the translated UI Schema crates"
 license = "MIT"

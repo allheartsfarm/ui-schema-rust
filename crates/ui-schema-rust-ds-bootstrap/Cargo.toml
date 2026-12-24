@@ -1,0 +1,19 @@
+[package]
+name = "ui-schema-rust-ds-bootstrap"
+version = "0.1.1"
+edition = "2021"
+description = "Unofficial: UI Schema's @ui-schema/ds-bootstrap (bemit), translated to Rust by a pipeline; drawn as plain egui widgets, without Bootstrap's styling yet"
+license = "MIT"
+repository = "https://github.com/allheartsfarm/ui-schema-rust"
+documentation = "https://docs.rs/ui-schema-rust-ds-bootstrap"
+readme = "README.md"
+keywords = ["json-schema", "forms", "ui-schema"]
+categories = ["encoding"]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "=0.1.1" }
+ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "=0.1.1" }
+ui-schema-rust = { path = "../ui-schema-rust", version = "=0.1.1" }

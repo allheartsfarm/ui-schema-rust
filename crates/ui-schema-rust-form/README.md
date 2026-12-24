@@ -1,13 +1,13 @@
 # ui-schema-rust-form
 
-**Early version (0.1.0).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
+**Early version (0.1.1).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
 This is **not** an official UI Schema release and is not endorsed by its author.
 
 ## Use
 
 ```toml
 [dependencies]
-ui-schema-rust-form = "0.1.0"
+ui-schema-rust-form = "0.1.1"
 egui = "=0.37.0"
 eframe = "=0.37.0"
 ```

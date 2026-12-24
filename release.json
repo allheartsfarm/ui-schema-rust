@@ -10,7 +10,12 @@
     "ui-schema-rust-json-schema",
     "ui-schema-rust-dictionary",
     "ui-schema-rust-engine",
-    "ui-schema-rust-ds-material"
+    "ui-schema-rust-ds-material",
+    "ui-schema-rust-pro",
+    "ui-schema-rust-kit-dnd",
+    "ui-schema-rust-material-pickers",
+    "ui-schema-rust-material-dnd",
+    "ui-schema-rust-ds-bootstrap"
   ],
   "built": true,
   "packageCheck": "matches package.json",

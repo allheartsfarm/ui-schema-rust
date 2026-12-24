@@ -565,6 +565,11 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
             if r.clicked() { fire(props, "onClick", event(vec![]))?; }
             Ok(Some(r))
         }
+        // a box's margins above and below it (Material UI's mt / mb system props)
+        "ao-margin" => {
+            let num = |k: &str| match prop(props, k) { Some(V::Num(x)) => *x as f32, _ => 0.0 };
+            ui.vertical(|ui| { ui.add_space(num("top")); let r = draw_nodes(ui, kids); ui.add_space(num("bottom")); r }).inner
+        }
         // a 1px rule the whole width, taking its own pixel (a CSS border under a box), not egui's separator with its spacing
         "ao-rule" => {
             let (rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 1.0), egui::Sense::hover());
@@ -1114,6 +1119,17 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
         frame(&ctx, root, events)?;
         tree = settle(&ctx, root)?;
         answers.push(answer(&tree));
+    }
+    // the last picture shows the screen at rest: no focus ring and no pointer over anything (a step's focus and hover
+    // are left from driving it, not part of the screen's look); its rows stay the ones the last step answered
+    if picture.is_some() && !steps.is_empty() {
+        ctx.memory_mut(|m| if let Some(f) = m.focused() { m.surrender_focus(f); });
+        frame(&ctx, root, vec![egui::Event::PointerGone])?;
+        let rest = settle(&ctx, root)?;
+        let shown = answer(&rest);
+        if let (Some(V::Obj(last)), V::Obj(now)) = (answers.last(), &shown) {
+            for k in ["picture", "boxes", "theme"] { if let Some(v) = now.borrow().get(k) { last.borrow_mut().set(k, v.clone()); } }
+        }
     }
     Ok(arr(answers))
 }

@@ -139,7 +139,12 @@ fn render_kind(kind: &str, export: &str, props: &V) -> R {
             // a column's gap is its rowGap (or gap), a row's its gap: from props, sx or style, as MUI's system reads them
             let sx = p(props, "sx");
             let gap = if tag == "ao-flex" { first(&[p(props, "gap"), p(&sx, "gap"), p(&style, "gap")]) } else { first(&[p(props, "rowGap"), p(props, "gap"), p(&sx, "rowGap"), p(&sx, "gap"), p(&style, "rowGap"), p(&style, "gap")]) };
-            drawn(export, &tag, vec![("style", style.clone()), ("role", p(props, "role")), ("variant", p(props, "variant")), ("elevation", p(props, "elevation")), ("gap", gap), ("flexGrow", grow)], vec![children(props)])
+            let box_ = drawn(export, &tag, vec![("style", style.clone()), ("role", p(props, "role")), ("variant", p(props, "variant")), ("elevation", p(props, "elevation")), ("gap", gap), ("flexGrow", grow)], vec![children(props)])?;
+            // its system margins above and below (mt, mb, my, m: 8px steps, as the theme's spacing), around it
+            let step = |k: &str| match p(props, k) { V::Num(x) => Some(x * 8.0), _ => None };
+            let (top, bottom) = (step("mt").or(step("my")).or(step("m")), step("mb").or(step("my")).or(step("m")));
+            if top.is_none() && bottom.is_none() { return Ok(box_); }
+            el("ao-margin", vec![("top", n(top.unwrap_or(0.0))), ("bottom", n(bottom.unwrap_or(0.0)))], vec![box_])
         }
         // Grid: a container (`container`, its `spacing`) or an item (`size`: a number, or one per breakpoint), drawn by
         // the shell's 12-column grid

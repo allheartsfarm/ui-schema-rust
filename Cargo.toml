@@ -8,5 +8,10 @@ members = [
     "crates/ui-schema-rust-dictionary",
     "crates/ui-schema-rust-engine",
     "crates/ui-schema-rust-ds-material",
+    "crates/ui-schema-rust-pro",
+    "crates/ui-schema-rust-kit-dnd",
+    "crates/ui-schema-rust-material-pickers",
+    "crates/ui-schema-rust-material-dnd",
+    "crates/ui-schema-rust-ds-bootstrap",
     "crates/ui-schema-rust-form",
 ]

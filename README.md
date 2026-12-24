@@ -3,9 +3,9 @@
 **an unofficial Rust translation of UI Schema.** 
 
 [UI Schema](https://github.com/ui-schema/ui-schema) is Michael Becker's ([bemit](https://bemit.codes)) set of
-TypeScript packages for building forms from JSON Schema. This folder holds `@ui-schema/json-pointer`, `@ui-schema/ui-schema`, `@ui-schema/json-schema`, `@ui-schema/dictionary`, `@ui-schema/react`, `@ui-schema/ds-material`
+TypeScript packages for building forms from JSON Schema. This folder holds `@ui-schema/json-pointer`, `@ui-schema/ui-schema`, `@ui-schema/json-schema`, `@ui-schema/dictionary`, `@ui-schema/react`, `@ui-schema/ds-material`, `@ui-schema/pro`, `@ui-schema/kit-dnd`, `@ui-schema/material-pickers`, `@ui-schema/material-dnd`, `@ui-schema/ds-bootstrap`
 translated to Rust, from commit [`7c943fef9`](https://github.com/ui-schema/ui-schema/tree/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774). It is
-**not** an official UI Schema release and is not endorsed by its author. It covers 6 of UI Schema's
+**not** an official UI Schema release and is not endorsed by its author. It covers 11 of UI Schema's
 15 published packages so far.
 
 What works and what is still missing: see "What's missing" below.
@@ -33,6 +33,11 @@ One crate per original package, with the same dependencies as the original's `pa
 | `ui-schema-rust-dictionary` | `@ui-schema/dictionary` | `ui-schema-rust-json-schema`, `ui-schema-rust` |
 | `ui-schema-rust-engine` | `@ui-schema/react` | `ui-schema-rust` |
 | `ui-schema-rust-ds-material` | `@ui-schema/ds-material` | `ui-schema-rust-engine`, `ui-schema-rust` |
+| `ui-schema-rust-pro` | `@ui-schema/pro` | `ui-schema-rust-engine`, `ui-schema-rust` |
+| `ui-schema-rust-kit-dnd` | `@ui-schema/kit-dnd` | (none in the set) |
+| `ui-schema-rust-material-pickers` | `@ui-schema/material-pickers` | `ui-schema-rust-engine` |
+| `ui-schema-rust-material-dnd` | `@ui-schema/material-dnd` | `ui-schema-rust-ds-material`, `ui-schema-rust-kit-dnd`, `ui-schema-rust-engine`, `ui-schema-rust` |
+| `ui-schema-rust-ds-bootstrap` | `@ui-schema/ds-bootstrap` | `ui-schema-rust-engine`, `ui-schema-rust` |
 | `ui-schema-rust-runtime` | (the runtime they all run on: JavaScript's value rules, Immutable.js over imbl, the typed values) | |
 
 Each crate's exports are at its root. Each
@@ -137,7 +142,8 @@ let values = form.values();
 
 - Code editor widget (`@ui-schema/material-code`, `kit-codemirror`): coming in the ui-schema-rust-codemirror repository.
 - Colour widgets (`material-color`, `material-colorful`): coming in the ui-schema-rust-color repository.
-- Date and time pickers (`material-pickers`), drag and drop (`material-dnd`, `kit-dnd`), `ds-bootstrap` and `pro`: not in this release yet.
+- Date and time pickers (`material-pickers`) and drag and drop (`kit-dnd`, `material-dnd`): their crates are generated and build, but can't draw yet, because the date-picker and drag-and-drop parts they use aren't answered in Rust yet. They aren't published to crates.io until they draw.
+- `ds-bootstrap` is drawn as plain egui widgets, without Bootstrap's styling yet. `pro` has no tests of its own in the original.
 - Stepper and rich text: UI Schema's demo leaves them to custom widgets, so the demo screens show `missing-custom-Stepper` and `missing-custom-TextRich`, as the original's demo does without them.
 - Layout: spacing, line heights and a few widget sizes still differ slightly from the original drawn by Material UI in a browser.
 - Speed: the translated code keeps JavaScript's value model, so it is slower than the original; json-schema validation is about 20 times slower than UI Schema in Node today, which large forms feel. Making it fast is later work in the translator.
