@@ -3,7 +3,17 @@
   "name": "ui-schema-rust",
   "pin": "7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774",
   "out": "oss/ui-schema-rust",
+  "crates": [
+    "ui-schema-rust-runtime",
+    "ui-schema-rust-json-pointer",
+    "ui-schema-rust",
+    "ui-schema-rust-json-schema",
+    "ui-schema-rust-dictionary",
+    "ui-schema-rust-engine",
+    "ui-schema-rust-ds-material"
+  ],
   "built": true,
+  "packageCheck": "matches package.json",
   "exports": 103,
   "typed": 44,
   "tests": [
@@ -35,7 +45,17 @@
   ],
   "cargoTest": {
     "lib": {
-      "passed": 3,
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "ui_schema": {
+      "passed": 111,
+      "failed": 0,
+      "ignored": 0
+    },
+    "screens": {
+      "passed": 1,
       "failed": 0,
       "ignored": 0
     },
@@ -49,17 +69,11 @@
       "failed": 0,
       "ignored": 0
     },
-    "ui_schema": {
-      "passed": 111,
-      "failed": 0,
-      "ignored": 0
-    },
     "doc": {
-      "passed": 2,
+      "passed": 0,
       "failed": 0,
       "ignored": 0
     }
   },
-  "writerGaps": 0,
-  "ui": null
+  "writerGaps": 0
 }

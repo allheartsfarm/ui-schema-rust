@@ -1,0 +1,20 @@
+{
+ "name": "demoReferencing.schemaDemoReferencingNetwork",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoReferencing.js#schemaDemoReferencingNetwork",
+ "schema": {
+  "$id": "http://localhost:4200/api/demo-referencing-network.json",
+  "type": "object",
+  "properties": {
+   "address": {
+    "$ref": "http://localhost:4200/api/address-schema.json"
+   },
+   "shipping_address": {
+    "$ref": "/api/address-schema.json",
+    "version": "0.0.6"
+   },
+   "business_country": {
+    "$ref": "/api/address-schema.json#/properties/country"
+   }
+  }
+ }
+}

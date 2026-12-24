@@ -1,0 +1,47 @@
+{
+ "name": "demoConditional.schemaWConditional",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoConditional.js#schemaWConditional",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "country": {
+    "type": "string",
+    "widget": "Select",
+    "enum": [
+     "usa",
+     "canada",
+     "eu"
+    ],
+    "default": "eu"
+   }
+  },
+  "required": [
+   "country"
+  ],
+  "if": {
+   "properties": {
+    "country": {
+     "type": "string",
+     "const": "canada"
+    }
+   }
+  },
+  "then": {
+   "properties": {
+    "maple_trees": {
+     "type": "number"
+    }
+   }
+  },
+  "else": {
+   "properties": {
+    "accept": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "accept"
+   ]
+  }
+ }
+}

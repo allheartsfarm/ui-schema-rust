@@ -1,0 +1,23 @@
+{
+ "name": "demoSimples.schemaNull",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaNull",
+ "schema": {
+  "type": "object",
+  "title": "Type Null",
+  "view": {
+   "sizeXs": 12
+  },
+  "properties": {
+   "is_null": {
+    "type": "null"
+   },
+   "is_null_def": {
+    "type": "null",
+    "default": null
+   },
+   "is_null_inv": {
+    "type": "null"
+   }
+  }
+ }
+}

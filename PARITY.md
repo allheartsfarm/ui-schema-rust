@@ -9,11 +9,12 @@ original test and its file and line).
 
 | Test target | Passed | Failed |
 | --- | --- | --- |
-| lib | 3 | 0 |
+| lib | 4 | 0 |
+| ui_schema | 111 | 0 |
+| screens | 1 | 0 |
 | json_pointer | 54 | 0 |
 | json_schema | 154 | 0 |
-| ui_schema | 111 | 0 |
-| doc | 2 | 0 |
+| doc | 0 | 0 |
 
 ## Not translated to Rust tests yet
 
@@ -23,6 +24,10 @@ original test and its file and line).
 
 The translator proves these on the same Rust code compiled to WebAssembly, with the original's own jest suite and its
 recorded calls; the counts of those runs are published with the translator, not here.
+
+## Packages and crates
+
+Every package is one crate, with the same dependencies inside the set as its package.json (checked by `package release`).
 
 ## Known differences
 

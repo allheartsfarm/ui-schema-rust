@@ -1,0 +1,32 @@
+{
+ "name": "demoSimples.schemaSimRadio",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaSimRadio",
+ "schema": {
+  "type": "string",
+  "widget": "OptionsRadio",
+  "enum": [
+   "left",
+   "center",
+   "right"
+  ],
+  "view": {
+   "sizeXs": 12
+  }
+ },
+ "steps": [
+  {
+   "do": [
+    "click",
+    "radio",
+    "Center"
+   ]
+  },
+  {
+   "do": [
+    "click",
+    "radio",
+    "Right"
+   ]
+  }
+ ]
+}

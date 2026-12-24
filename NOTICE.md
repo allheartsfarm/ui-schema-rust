@@ -1,7 +1,7 @@
 # Notice
 
-This crate is a translation of UI Schema (https://github.com/ui-schema/ui-schema, commit 7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774), whose licence follows.
-The translated code in `src/model.rs` and the typed modules derive from it.
+These crates are a translation of UI Schema (https://github.com/ui-schema/ui-schema, commit 7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774), whose licence follows.
+The translated code in each crate's `src/model.rs` and typed API derive from it.
 
 ```
 MIT License

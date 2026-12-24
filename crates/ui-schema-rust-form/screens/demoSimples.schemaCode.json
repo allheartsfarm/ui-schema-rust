@@ -1,0 +1,54 @@
+{
+ "name": "demoSimples.schemaCode",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaCode",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "code": {
+    "type": "string",
+    "format": "css",
+    "widget": "Code"
+   },
+   "code_bg": {
+    "type": "string",
+    "format": "css",
+    "widget": "Code",
+    "view": {
+     "bg": true
+    }
+   },
+   "code_selectable": {
+    "type": "array",
+    "format": [
+     "json",
+     "js",
+     "html"
+    ],
+    "widget": "CodeSelectable"
+   },
+   "code_no_title": {
+    "type": "string",
+    "format": "css",
+    "widget": "Code",
+    "view": {
+     "hideTitle": true
+    }
+   },
+   "code_selectable_no_title": {
+    "type": "array",
+    "format": [
+     "json",
+     "js",
+     "html"
+    ],
+    "widget": "CodeSelectable",
+    "view": {
+     "hideTitle": true
+    }
+   },
+   "normal_string": {
+    "type": "string"
+   }
+  }
+ }
+}

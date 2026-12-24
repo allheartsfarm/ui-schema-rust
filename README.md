@@ -8,23 +8,34 @@ translated to Rust, from commit [`7c943fef9`](https://github.com/ui-schema/ui-sc
 **not** an official UI Schema release and is not endorsed by its author. It covers 3 of UI Schema's
 15 published packages so far.
 
-Speed: the translated code keeps JavaScript's value model, so it is not yet faster than the original; validation
-in particular is currently slower than UI Schema running in Node. Making it fast is later work in the translator.
+What works and what is still missing: see "What's missing" below.
 
 ## Use
 
 ```rust
-use ui_schema_rust::json_pointer::{escape_pointer, pointer_to_key_seq, resolve_pointer};
-use ui_schema_rust::{Key, Value};
+use ui_schema_rust_json_pointer::{escape_pointer, pointer_to_key_seq, resolve_pointer};
+use ui_schema_rust_json_pointer::{Key, Value};
 
 let data = Value::from_json(r#"{"a": {"b/c": [10, 20]}}"#)?;
 assert_eq!(escape_pointer("b/c")?, "b~1c");
 assert_eq!(resolve_pointer("/a/b~1c/1", &data)?.as_f64(), Some(20.0));
 assert_eq!(pointer_to_key_seq("/a/0")?, vec![Key::from("a"), Key::from("0")]);
-# Ok::<(), ui_schema_rust::Error>(())
+# Ok::<(), ui_schema_rust_json_pointer::Error>(())
 ```
 
-One module per original package: `ui_schema_rust::json_pointer` (`@ui-schema/json-pointer`), `ui_schema_rust::ui_schema` (`@ui-schema/ui-schema`), `ui_schema_rust::json_schema` (`@ui-schema/json-schema`). Each
+One crate per original package, with the same dependencies as the original's `package.json` files:
+
+| Crate | From | Depends on |
+| --- | --- | --- |
+| `ui-schema-rust-json-pointer` | `@ui-schema/json-pointer` | (none in the set) |
+| `ui-schema-rust` | `@ui-schema/ui-schema` | `ui-schema-rust-json-pointer` |
+| `ui-schema-rust-json-schema` | `@ui-schema/json-schema` | `ui-schema-rust-json-pointer`, `ui-schema-rust` |
+| `ui-schema-rust-dictionary` | `@ui-schema/dictionary` | `ui-schema-rust-json-schema`, `ui-schema-rust` |
+| `ui-schema-rust-engine` | `@ui-schema/react` | `ui-schema-rust` |
+| `ui-schema-rust-ds-material` | `@ui-schema/ds-material` | `ui-schema-rust-engine`, `ui-schema-rust` |
+| `ui-schema-rust-runtime` | (the runtime they all run on: JavaScript's value rules, Immutable.js over imbl, the typed values) | |
+
+Each crate's exports are at its root. Each
 exported function keeps its original name in snake_case. Its parameter and return types come from the original's
 TypeScript declaration: 44 of 103 exports get plain Rust types (`&str`, `f64`, `bool`, `Key`, slices,
 `Option`, closures); the rest take and give `Value`, the translated code's own value (JSON values,
@@ -44,7 +55,7 @@ node convert/cli.mjs package release ui-schema-rust
 
 1. Each package's TypeScript is read into BPMN step models (one process per function; decisions, loops, calls and
    library calls as steps), and its unit tests into cases.
-2. A writer turns the step models into Rust (`src/model.rs`, 9868 lines). It keeps JavaScript's semantics
+2. A writer turns the step models into Rust (`src/model.rs`, 9954 lines). It keeps JavaScript's semantics
    (strict equality, UTF-16 string lengths, `undefined`), because the proof is that it answers exactly as the original.
    That makes `model.rs` read like translated JavaScript, not like hand-written Rust; the typed modules are the API.
 3. The typed API modules, the tests, this README, `API.md`, `PARITY.md`, the licence files and `Cargo.toml` are
@@ -61,9 +72,13 @@ Hand-written once, the same for every package the pipeline translates (copied fr
 | --- | --- |
 | `src/rt.rs` | JavaScript's value model and operators in Rust (numbers, strings as UTF-16, objects, errors, regular expressions through `regress`) |
 | `src/bridge.rs` | JSON encoding of values; the WebAssembly entry the proof harness calls |
-| `src/adapters/` | the libraries the original imports, written in Rust: Immutable.js collections (over `imbl`), JavaScript built-ins, and, for the UI build, React and Material UI drawn with egui |
+| `src/adapters/` | the libraries the original imports, written in Rust: Immutable.js collections (over `imbl`), JavaScript built-ins, and, for the UI crates, the parts of React and Material UI the widgets call, answered in Rust and drawn with egui (no React or browser needed) |
 | `src/support.rs` | `Value`, `Key`, `Error` and the conversions the typed API uses |
 | `tests/support/mod.rs` | the matchers (jest's toBe, toStrictEqual) the generated tests call |
+| `crates/ui-schema-rust-form/src/form.rs` | `Form`: builds the root element and hands it to the egui drawing each frame |
+| `crates/ui-schema-rust-form/examples/demo/main.rs` | the eframe demo window (schema list, form, values) |
+| `crates/ui-schema-rust-form/tests/screens.rs` | test template that draws every demo screen headlessly (its screen list is generated) |
+| `the form's host component` | the demo's binding and providers as one component (ours, TSX), translated by the pipeline with the packages |
 
 ## What matches the original, and what doesn't yet
 
@@ -97,8 +112,38 @@ The answers that differ come from 3 causes, each being fixed in the translator:
 - `is_equal_object(prev, next)` answers false where the original answers true when the props object or a function in it is made anew on each render (6 argument sets, 12 calls)
 - the root branch's value function is anonymous in the original and named `value` in Rust (`walk_branch`, 40 calls)
 
-Not in this release yet: the React and Material UI widget packages drawn with egui (in progress in the translator), 
-the remaining UI Schema packages, and a `Send` value type.
+## Forms in egui (`ui-schema-rust-form`)
+
+`ui-schema-rust-engine` (from `@ui-schema/react`), `ui-schema-rust-ds-material` and `ui-schema-rust-dictionary` are
+UI Schema's widget packages translated the same way. Nothing here uses React: the engine's hooks are a small state
+runtime the translated widgets call, and every Material UI part they use is drawn with [egui](https://github.com/emilk/egui)
+and [egui-material3](https://crates.io/crates/egui-material3). `ui-schema-rust-form` binds them as UI Schema's demo does.
+
+```sh
+cargo run --release -p ui-schema-rust-form --example demo
+```
+
+```rust,ignore
+let mut form = ui_schema_rust_form::Form::new(&schema)?;
+// each frame, inside an egui panel:
+form.show(ui)?;
+let values = form.values();
+```
+
+`cargo test -p ui-schema-rust-form` draws all 27 of UI Schema's demo screens headlessly, three frames each, without an error.
+
+## What's missing
+
+- Code editor widget (`@ui-schema/material-code`, `kit-codemirror`): coming in the ui-schema-rust-codemirror repository.
+- Colour widgets (`material-color`, `material-colorful`): coming in the ui-schema-rust-color repository.
+- Date and time pickers (`material-pickers`), drag and drop (`material-dnd`, `kit-dnd`), `ds-bootstrap` and `pro`: not in this release yet.
+- Stepper and rich text: UI Schema's demo leaves them to custom widgets, so the demo screens show `missing-custom-Stepper` and `missing-custom-TextRich`, as the original's demo does without them.
+- Layout: spacing, line heights and a few widget sizes still differ slightly from the original drawn by Material UI in a browser.
+- Speed: the translated code keeps JavaScript's value model, so it is slower than the original; json-schema validation is about 20 times slower than UI Schema in Node today, which large forms feel. Making it fast is later work in the translator.
+- Unicode normalization (`String.prototype.normalize`) of non-ASCII text isn't available in the native build.
+- The form crate draws with a patched copy of egui-material3 in this repository's own build only (a highlighted select option is announced, text area line height); a crate installed from a registry gets egui-material3 as published, without those two fixes.
+
+
 
 ## Licences
 

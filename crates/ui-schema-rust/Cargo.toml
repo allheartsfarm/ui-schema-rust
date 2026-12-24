@@ -1,0 +1,15 @@
+[package]
+name = "ui-schema-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Unofficial: UI Schema's @ui-schema/ui-schema (bemit), translated to Rust by a pipeline"
+license = "MIT"
+repository = "https://github.com/allheartsfarm/ui-schema-rust"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime" }
+ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer" }

@@ -1,0 +1,21 @@
+{
+ "name": "demoSimples.schemaSimInteger",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaSimInteger",
+ "schema": {
+  "type": "integer",
+  "title": "titles.simple-integer",
+  "view": {
+   "sizeXs": 12
+  }
+ },
+ "steps": [
+  {
+   "do": [
+    "type",
+    "spinbutton",
+    "titles.simple-integer",
+    "7"
+   ]
+  }
+ ]
+}

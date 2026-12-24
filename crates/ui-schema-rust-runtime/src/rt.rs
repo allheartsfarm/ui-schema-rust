@@ -1,0 +1,1237 @@
+// The runtime of a library written to Rust from a step model that came from JavaScript (../rust-js.mjs): one value
+// type with JavaScript's meaning (undefined kept, === for =, truthiness, UTF-16 lengths, throws as Err), the step
+// vocabulary's functions as library mode spells them, the ports' dispatch and the bridge a host uses to call in.
+// Written by our writer, standard library plus `regress` (ECMAScript regular expressions, MIT/Apache-2.0).
+#![allow(dead_code, unused_variables, unused_mut, unreachable_code, non_snake_case, unused_parens, unused_imports, clippy::all)]
+use std::cell::RefCell;
+use std::rc::Rc;
+
+pub type R = Result<V, V>;
+/// a list's items as call arguments (f(...xs))
+pub fn spread(v: &V) -> Vec<V> { match v { V::Arr(xs) => xs.borrow().clone(), V::Undef | V::Null => vec![], x => vec![x.clone()] } }
+pub type ProcFn = fn(&[V], &[V]) -> R; // (bound values, arguments)
+
+/// A JavaScript object: keys in insertion order (integer-like keys first, as JavaScript orders them), an optional
+/// error class (an Error made by `new TypeError(...)` and friends).
+#[derive(Default)]
+pub struct Obj {
+    pub keys: Vec<String>, pub vals: Vec<V>, pub class: Option<String>, pub proto: Option<Rc<Class>>,
+    pub pobj: Option<V>,                 // its [[Prototype]] when given (Object.create, setPrototypeOf): V::Null for none
+    pub class_of: Option<Rc<Class>>,     // this object is a class itself (class_value): callable, its prototype, statics
+    pub proto_of: Option<Rc<Class>>,     // this object is a class's prototype object (proto_object): its methods read here
+    pub getters: Vec<(String, V, V)>,    // accessor properties (defineProperty get/set): key, getter, setter
+}
+
+/// a class of the model (biz:class): its constructor's parts and its methods, each a process taking `this` first
+pub struct Class {
+    pub id: &'static str, pub name: &'static str,
+    pub extends: Option<&'static str>,          // a library base ("js.Error") the instance is made from
+    pub parent: Option<fn() -> Rc<Class>>,      // a class of the model it extends
+    pub super_args: Option<ProcFn>,             // the arguments the constructor hands its base (super(...))
+    pub init: Option<ProcFn>,                   // sets the instance's fields (this, ...args)
+    pub methods: &'static [(&'static str, ProcFn)],
+    pub callable: bool,                         // may be called without new (a class compiled to a plain function)
+    pub no_super: bool,                         // its constructor never calls its base's (a compiled class's own function)
+    pub statics: &'static [(&'static str, ProcFn, bool)], // static methods; true: takes the class it was called on first
+}
+impl Class {
+    pub fn method(&self, k: &str) -> Option<ProcFn> { self.methods.iter().find(|(m, _)| *m == k).map(|(_, f)| *f).or_else(|| self.parent.and_then(|p| p().method(k))) }
+    pub fn is_a(&self, id: &str) -> bool { self.id == id || self.parent.map(|p| p().is_a(id)).unwrap_or(false) }
+    pub fn base(&self) -> Option<&'static str> { self.extends.or_else(|| self.parent.and_then(|p| p().base())) }
+}
+/// new C(...args): the base made first (an Error's message from the arguments super gets), then the fields
+/// the record type a class extending a record type makes its instances of (class X extends Record({...}))
+pub fn class_record_type(c: &Rc<Class>) -> Option<Rc<crate::adapters::immutable::RecordType>> {
+    let pid = c.base()?.strip_prefix("value:")?;
+    let base = crate::model::process(pid)?.0(&[], &[]).ok()?;
+    crate::adapters::immutable::record_type_of(&base).map(|rt| crate::adapters::immutable::class_record_type(c, &rt))
+}
+pub fn class_new(c: Rc<Class>, args: &[V]) -> R {
+    // a class extending a value of the model: a record type makes the instance (a record of its type)
+    if let Some(pid) = c.base().and_then(|b| b.strip_prefix("value:")) {
+        let base = match crate::model::process(pid) { Some((f, _)) => f(&[], &[])?, None => V::Undef };
+        if let Some(rt) = crate::adapters::immutable::record_type_of(&base) { return crate::adapters::immutable::new_record(&crate::adapters::immutable::class_record_type(&c, &rt), &arg(args, 0)); }
+        return Err(type_error(&format!("Class extends value {} is not a constructor or null", to_str(&base).unwrap_or_default())));
+    }
+    let mut o = Obj::default();
+    o.proto = Some(c.clone());
+    let this = V::Obj(Rc::new(RefCell::new(o)));
+    // a constructor that returns an object (a class compiled to a plain function: return emptyList()) answers new with it
+    match construct(&c, &this, args)? { Some(made) => Ok(made), None => Ok(this) }
+}
+fn is_object(v: &V) -> bool { matches!(v, V::Obj(_) | V::Arr(_) | V::Func(_)) || (matches!(v, V::Host(_)) && !crate::adapters::js::is_bigint(v) && !crate::adapters::js::is_symbol(v)) }
+fn construct(c: &Rc<Class>, this: &V, args: &[V]) -> Result<Option<V>, V> {
+    let sup = match c.super_args { Some(f) => spread(&f(&[], args)?), None => args.to_vec() };
+    if let Some(p) = c.parent { if c.init.is_none() { return construct(&p(), this, &sup); } if !c.no_super { let _ = construct(&p(), this, &sup)?; } }
+    else if let Some(b) = c.extends {
+        if let Some(cls) = b.strip_prefix("js.") { if crate::adapters::js::ERROR_CLASSES.contains(&cls) {
+            if let V::Obj(o) = this { let mut o = o.borrow_mut(); o.class = Some(cls.to_string()); if let Some(m) = sup.first() { if !matches!(m, V::Undef) { let t = to_str(m)?; o.set("message", s(&t)); } } }
+        } }
+    }
+    if let Some(f) = c.init { let mut a = vec![this.clone()]; a.extend(args.iter().cloned()); let r = f(&[], &a)?; if is_object(&r) { return Ok(Some(r)); } }
+    Ok(None)
+}
+pub fn is_instance(v: &V, id: &str) -> bool {
+    if let V::Obj(o) = v { if o.borrow().proto.as_ref().map(|c| c.is_a(id)).unwrap_or(false) { return true; } }
+    match crate::model::class(id) { Some(c) => in_chain(v, &proto_object(&c)), None => false }
+}
+impl Obj {
+    pub fn get(&self, k: &str) -> Option<V> { self.keys.iter().position(|x| x == k).map(|i| self.vals[i].clone()) }
+    pub fn set(&mut self, k: &str, v: V) {
+        if let Some(i) = self.keys.iter().position(|x| x == k) { self.vals[i] = v; return; }
+        if is_index_key(k) {
+            let n: u64 = k.parse().unwrap();
+            let at = self.keys.iter().position(|x| !is_index_key(x) || x.parse::<u64>().unwrap() > n).unwrap_or(self.keys.len());
+            self.keys.insert(at, k.to_string()); self.vals.insert(at, v);
+        } else { self.keys.push(k.to_string()); self.vals.push(v); }
+    }
+    /// delete o[k]: the key leaves; set again later, it goes to the end (or its index place), as in JavaScript
+    pub fn remove(&mut self, k: &str) -> bool { match self.keys.iter().position(|x| x == k) { Some(i) => { self.keys.remove(i); self.vals.remove(i); true } None => false } }
+}
+/// an array index key ("0" .. "4294967294"): JavaScript lists these first, in number order, before the other keys
+fn is_index_key(k: &str) -> bool { !k.is_empty() && k.len() <= 10 && k.bytes().all(|b| b.is_ascii_digit()) && (k == "0" || !k.starts_with('0')) && k.parse::<u64>().map(|n| n < 4294967295).unwrap_or(false) }
+
+pub enum Func {
+    Proc { f: ProcFn, bound: Vec<V>, name: String, pid: Option<String>, method: bool }, // pid: an exported process, traced when called; method: takes `this` first
+    Host(u32),            // a function the host handed in (a callback), called back through the bridge
+    Builtin(String),      // a built-in method read as a value (xs.map): its kind is "function"
+    Native(Rc<dyn Fn(&[V]) -> R>),
+}
+
+/// A value an adapter owns (an immutable List, a Map ...): only ports look inside.
+pub trait Host {
+    fn kind(&self) -> &'static str;
+    fn as_any(&self) -> &dyn std::any::Any;
+}
+
+#[derive(Clone)]
+pub enum V { Undef, Null, Bool(bool), Num(f64), Str(Rc<str>), Arr(Rc<RefCell<Vec<V>>>), Obj(Rc<RefCell<Obj>>), Func(Rc<Func>), Host(Rc<dyn Host>) }
+
+pub fn s(x: &str) -> V { V::Str(Rc::from(pair_lone(x).as_ref())) }
+pub fn n(x: f64) -> V { V::Num(x) }
+pub fn arr(xs: Vec<V>) -> V { V::Arr(Rc::new(RefCell::new(xs))) }
+pub fn obj(kv: Vec<(&str, V)>) -> V { let mut o = Obj::default(); for (k, v) in kv { o.set(k, v); } V::Obj(Rc::new(RefCell::new(o))) }
+pub fn proc_value(f: ProcFn, bound: Vec<V>, name: &str) -> V { V::Func(Rc::new(Func::Proc { f, bound, name: name.to_string(), pid: None, method: false })) }
+pub fn method_value(f: ProcFn, bound: Vec<V>, name: &str) -> V { V::Func(Rc::new(Func::Proc { f, bound, name: name.to_string(), pid: None, method: true })) }
+pub fn export_value(f: ProcFn, name: &str, pid: &str) -> V { V::Func(Rc::new(Func::Proc { f, bound: vec![], name: name.to_string(), pid: Some(pid.to_string()), method: false })) }
+/// one function value for good per declared function: the first made is the one every later reference gets
+pub fn declared_value(made: V, f: ProcFn) -> V {
+    thread_local! { static SAME: RefCell<std::collections::HashMap<usize, V>> = RefCell::new(std::collections::HashMap::new()); }
+    SAME.with(|m| m.borrow_mut().entry(f as usize).or_insert(made).clone())
+}
+pub fn native(f: impl Fn(&[V]) -> R + 'static) -> V { V::Func(Rc::new(Func::Native(Rc::new(f)))) }
+pub fn arg(args: &[V], i: usize) -> V { args.get(i).cloned().unwrap_or(V::Undef) }
+
+/// A JavaScript Error of a class, thrown as Err(...)
+pub fn error(class: &str, message: &str) -> V {
+    let mut o = Obj::default(); o.class = Some(class.to_string());
+    o.set("message", s(message));
+    V::Obj(Rc::new(RefCell::new(o)))
+}
+pub fn type_error(message: &str) -> V { error("TypeError", message) }
+
+// ---- JavaScript's conversions -------------------------------------------------------------------------------------
+pub fn truthy(v: &V) -> bool {
+    match v { V::Undef | V::Null => false, V::Bool(b) => *b, V::Num(x) => !(*x == 0.0 || x.is_nan()), V::Str(t) => !t.is_empty(), _ => true }
+}
+pub fn num_text(x: f64) -> String {
+    // Number::toString(10) by the ECMAScript algorithm: ryu-js (Boa's crate) matches V8 on every finite value
+    if x.is_nan() { return "NaN".into(); }
+    if x.is_infinite() { return if x > 0.0 { "Infinity".into() } else { "-Infinity".into() }; }
+    ryu_js::Buffer::new().format(x).to_string()
+}
+/// String(v), as JavaScript writes it
+pub fn to_str(v: &V) -> Result<String, V> {
+    Ok(match v {
+        V::Undef => "undefined".into(), V::Null => "null".into(), V::Bool(b) => b.to_string(), V::Num(x) => num_text(*x),
+        V::Str(t) => t.to_string(),
+        V::Arr(xs) => { let xs = xs.borrow(); let mut out = Vec::new(); for x in xs.iter() { out.push(match x { V::Undef | V::Null => String::new(), _ => to_str(x)? }); } out.join(",") }
+        V::Obj(o) => { let o = o.borrow(); if let Some(c) = &o.class { let m = o.get("message").map(|m| to_str(&m)).transpose()?.unwrap_or_default(); if m.is_empty() { c.clone() } else { format!("{}: {}", c, m) } } else { "[object Object]".into() } }
+        V::Func(_) => "function () { [native code] }".into(),
+        V::Host(h) => crate::adapters::host_text(h)?,
+    })
+}
+/// Number(v), as JavaScript converts it
+pub fn to_num(v: &V) -> Result<f64, V> {
+    Ok(match v {
+        V::Undef => f64::NAN, V::Null => 0.0, V::Bool(b) => if *b { 1.0 } else { 0.0 }, V::Num(x) => *x,
+        V::Str(t) => str_to_num(t),
+        V::Arr(_) | V::Obj(_) | V::Host(_) => { let t = to_str(v)?; str_to_num(&t) }
+        V::Func(_) => f64::NAN,
+    })
+}
+pub fn str_to_num(t: &str) -> f64 {
+    let t = t.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}');
+    if t.is_empty() { return 0.0; }
+    let radix = |p: &str, r: u32| -> f64 { if p.is_empty() { return f64::NAN; } let mut x = 0f64; for c in p.chars() { match c.to_digit(r) { Some(d) => x = x * r as f64 + d as f64, None => return f64::NAN } } x };
+    let lower = t.to_ascii_lowercase();
+    if let Some(p) = lower.strip_prefix("0x") { return radix(p, 16); }
+    if let Some(p) = lower.strip_prefix("0o") { return radix(p, 8); }
+    if let Some(p) = lower.strip_prefix("0b") { return radix(p, 2); }
+    match t { "Infinity" | "+Infinity" => return f64::INFINITY, "-Infinity" => return f64::NEG_INFINITY, _ => {} }
+    // JavaScript's StrDecimalLiteral: digits, one dot, an exponent; nothing Rust adds (inf, nan, underscores)
+    let b = t.as_bytes(); let mut i = 0; if i < b.len() && (b[i] == b'+' || b[i] == b'-') { i += 1; }
+    let (mut digits, ds) = (0, i); while i < b.len() && b[i].is_ascii_digit() { i += 1; digits += 1; }
+    if i < b.len() && b[i] == b'.' { i += 1; while i < b.len() && b[i].is_ascii_digit() { i += 1; digits += 1; } }
+    if digits == 0 { return f64::NAN; }
+    if i < b.len() && (b[i] == b'e' || b[i] == b'E') { i += 1; if i < b.len() && (b[i] == b'+' || b[i] == b'-') { i += 1; } let e0 = i; while i < b.len() && b[i].is_ascii_digit() { i += 1; } if i == e0 { return f64::NAN; } }
+    if i != b.len() { return f64::NAN; }
+    let _ = ds; t.parse::<f64>().unwrap_or(f64::NAN)
+}
+/// the property key a value names (String(key), numbers as JavaScript writes them)
+pub fn key_of(k: &V) -> Result<String, V> { if crate::adapters::js::is_symbol(k) { return Ok(crate::adapters::js::symbol_key(k)); } to_str(k) }
+
+// ---- UTF-16 text --------------------------------------------------------------------------------------------------
+// ---- JavaScript text in Rust strings ------------------------------------------------------------------------------
+// JavaScript text is UTF-16 and may hold a lone surrogate ("😀".slice(0, 1)); a Rust String can't. A lone surrogate
+// U+D800..U+DFFF is kept as the character U+10F800 + (unit - 0xD800), the top 2,048 code points of plane 16's private
+// use area, and counts as one unit; two that meet again (a high then a low) become the real character. The cost of the
+// shim: a real character in U+10F800..U+10FFFF reads as a lone surrogate (private use, not seen in UI Schema's data).
+const LONE: u32 = 0x10F800;
+pub fn lone_unit(c: char) -> Option<u16> { let c = c as u32; if c >= LONE { Some((0xD800 + (c - LONE)) as u16) } else { None } }
+fn lone_char(u: u16) -> char { char::from_u32(LONE + (u as u32 - 0xD800)).unwrap() }
+/// the text's UTF-16 code units, as JavaScript counts and indexes them
+pub fn u16s(t: &str) -> Vec<u16> {
+    if !t.as_bytes().contains(&0xF4) { return t.encode_utf16().collect(); }
+    let mut out = Vec::with_capacity(t.len());
+    for c in t.chars() { match lone_unit(c) { Some(u) => out.push(u), None => { let mut b = [0u16; 2]; out.extend_from_slice(c.encode_utf16(&mut b)); } } }
+    out
+}
+/// UTF-16 code units back to text: pairs become characters, a lone surrogate its stand-in
+pub fn from_u16(xs: &[u16]) -> String {
+    let mut out = String::with_capacity(xs.len());
+    for r in char::decode_utf16(xs.iter().copied()) { match r { Ok(c) => out.push(c), Err(e) => out.push(lone_char(e.unpaired_surrogate())) } }
+    out
+}
+pub fn len16(t: &str) -> usize { if t.is_ascii() { t.len() } else if !t.as_bytes().contains(&0xF4) { t.encode_utf16().count() } else { t.chars().map(|c| if lone_unit(c).is_some() { 1 } else { c.len_utf16() }).sum() } }
+/// text made by joining others: a lone high surrogate now followed by a lone low one becomes the real character
+fn pair_lone(t: &str) -> std::borrow::Cow<'_, str> {
+    if !t.as_bytes().contains(&0xF4) { return std::borrow::Cow::Borrowed(t); }
+    let cs: Vec<char> = t.chars().collect();
+    if !cs.windows(2).any(|w| matches!((lone_unit(w[0]), lone_unit(w[1])), (Some(h), Some(l)) if (0xD800..0xDC00).contains(&h) && (0xDC00..0xE000).contains(&l))) { return std::borrow::Cow::Borrowed(t); }
+    std::borrow::Cow::Owned(from_u16(&u16s(t)))
+}
+/// String.prototype.slice(start, end?)
+pub fn slice16(t: &str, start: f64, end: Option<f64>) -> String {
+    let u = u16s(t); let len = u.len() as f64;
+    let rel = |x: f64| -> usize { let x = if x.is_nan() { 0.0 } else { x.trunc() }; (if x < 0.0 { (len + x).max(0.0) } else { x.min(len) }) as usize };
+    let a = rel(start); let b = end.map(rel).unwrap_or(u.len());
+    if a >= b { String::new() } else { from_u16(&u[a..b]) }
+}
+
+// ---- operators ----------------------------------------------------------------------------------------------------
+/// ===
+pub fn strict_eq(a: &V, b: &V) -> bool {
+    match (a, b) {
+        (V::Undef, V::Undef) | (V::Null, V::Null) => true,
+        (V::Bool(x), V::Bool(y)) => x == y, (V::Num(x), V::Num(y)) => x == y, (V::Str(x), V::Str(y)) => x == y,
+        (V::Arr(x), V::Arr(y)) => Rc::ptr_eq(x, y), (V::Obj(x), V::Obj(y)) => Rc::ptr_eq(x, y),
+        (V::Func(x), V::Func(y)) => Rc::ptr_eq(x, y) || matches!((&**x, &**y), (Func::Host(p), Func::Host(q)) if p == q),
+        (V::Host(_), V::Host(_)) if crate::adapters::js::is_bigint(a) => matches!(crate::adapters::js::bigint_op("eq", a, b), Some(Ok(V::Bool(true)))),
+        (V::Host(x), V::Host(y)) => std::ptr::eq(Rc::as_ptr(x) as *const u8, Rc::as_ptr(y) as *const u8),
+        _ => false,
+    }
+}
+/// Object.is
+pub fn same_value(a: &V, b: &V) -> bool {
+    match (a, b) { (V::Num(x), V::Num(y)) => (x.is_nan() && y.is_nan()) || (x == y && x.is_sign_negative() == y.is_sign_negative()), _ => strict_eq(a, b) }
+}
+fn prim(v: &V) -> Result<V, V> { if crate::adapters::js::is_bigint(v) { return Ok(v.clone()); } Ok(match v { V::Arr(_) | V::Obj(_) | V::Host(_) | V::Func(_) => s(&to_str(v)?), _ => v.clone() }) }
+/// a + b
+pub fn add(a: &V, b: &V) -> R {
+    let (pa, pb) = (prim(a)?, prim(b)?);
+    if let Some(r) = crate::adapters::js::bigint_op("add", &pa, &pb) { return r; }
+    if matches!(pa, V::Str(_)) || matches!(pb, V::Str(_)) { return Ok(s(&(to_str(&pa)? + &to_str(&pb)?))); }
+    Ok(n(to_num(&pa)? + to_num(&pb)?))
+}
+pub fn arith(op: &str, a: &V, b: &V) -> R {
+    if let Some(r) = crate::adapters::js::bigint_op(op, &prim(a)?, &prim(b)?) { return r; }
+    let (x, y) = (to_num(a)?, to_num(b)?);
+    Ok(n(match op { "sub" => x - y, "mul" => x * y, "div" => x / y, "pow" => x.powf(y), _ => f64::NAN }))
+}
+pub fn neg(a: &V) -> R { if let Some(r) = crate::adapters::js::bigint_neg(a) { return r; } Ok(n(-to_num(a)?)) }
+/// < <= > >= (JavaScript's abstract relational comparison)
+pub fn compare(op: &str, a: &V, b: &V) -> R {
+    let (pa, pb) = (prim(a)?, prim(b)?);
+    if let Some(r) = crate::adapters::js::bigint_op(op, &pa, &pb) { return r; }
+    let ord = if let (V::Str(x), V::Str(y)) = (&pa, &pb) { Some(u16s(x).cmp(&u16s(y))) } else {
+        let (x, y) = (to_num(&pa)?, to_num(&pb)?); x.partial_cmp(&y)
+    };
+    use std::cmp::Ordering::*;
+    Ok(V::Bool(match (op, ord) { (_, None) => false, ("lt", Some(o)) => o == Less, ("le", Some(o)) => o != Greater, ("gt", Some(o)) => o == Greater, ("ge", Some(o)) => o != Less, _ => false }))
+}
+
+// ---- reading values -----------------------------------------------------------------------------------------------
+const ARRAY_METHODS: &[&str] = &["map", "filter", "forEach", "reduce", "some", "every", "find", "findIndex", "indexOf", "includes", "join", "slice", "concat", "push", "pop", "shift", "unshift", "splice", "sort", "reverse", "flat", "flatMap", "keys", "values", "entries", "at", "fill", "lastIndexOf", "reduceRight", "toString"];
+const STRING_METHODS: &[&str] = &["charAt", "charCodeAt", "codePointAt", "concat", "endsWith", "includes", "indexOf", "lastIndexOf", "match", "matchAll", "padEnd", "padStart", "repeat", "replace", "replaceAll", "slice", "split", "startsWith", "substring", "toLowerCase", "toUpperCase", "trim", "trimEnd", "trimStart", "at", "toString"];
+/// v[k] where v is no null or undefined
+fn read(v: &V, k: &V) -> R {
+    match v {
+        V::Arr(xs) => {
+            let key = key_of(k)?; let xs = xs.borrow();
+            if key == "length" { return Ok(n(xs.len() as f64)); }
+            if is_index_key(&key) { return Ok(xs.get(key.parse::<usize>().unwrap()).cloned().unwrap_or(V::Undef)); }
+            if let Some(x) = arr_prop(v, &key) { return Ok(x); }
+            Ok(if ARRAY_METHODS.contains(&key.as_str()) { V::Func(Rc::new(Func::Builtin(format!("Array.prototype.{}", key)))) } else { V::Undef })
+        }
+        V::Str(t) => {
+            let key = key_of(k)?;
+            if key == "length" { return Ok(n(len16(t) as f64)); }
+            if is_index_key(&key) { let u = u16s(t); let i: usize = key.parse().unwrap(); return Ok(u.get(i).map(|c| s(&from_u16(&[*c]))).unwrap_or(V::Undef)); }
+            Ok(if STRING_METHODS.contains(&key.as_str()) { V::Func(Rc::new(Func::Builtin(format!("String.prototype.{}", key)))) } else { V::Undef })
+        }
+        V::Obj(o) => {
+            let key = key_of(k)?; let ob = o.borrow();
+            if let Some(x) = ob.get(&key) { return Ok(x); }
+            if let Some(c) = &ob.proto { if let Some(f) = c.method(&key) { return Ok(bound_method(f, v.clone(), &key)); } }
+            if ob.class.is_some() && key == "name" { return Ok(s(ob.class.as_ref().unwrap())); }
+            drop(ob);
+            Ok(find_member(v, &key)?.unwrap_or(V::Undef))
+        }
+        V::Host(h) => crate::adapters::host_member(h, &key_of(k)?),
+        V::Func(f) => {
+            let key = key_of(k)?; if let Some(x) = fn_prop(v, &key) { return Ok(x); }
+            // a host function's own properties are the host's (name, displayName, prototype, a class's statics)
+            if matches!(&**f, Func::Host(_)) { return crate::bridge::host_global("__fn.get", &[v.clone(), s(&key)]); }
+            // a plain function's own prototype object, made when first read ({constructor: f}), so new f() and
+            // f.prototype.m = ... work as in JavaScript
+            if key == "prototype" && matches!(&**f, Func::Proc { method: false, .. }) { let p = V::Obj(Rc::new(RefCell::new(Obj { pobj: Some(object_proto()), ..Default::default() }))); put(&p, &s("constructor"), v.clone())?; put(v, &s("prototype"), p.clone())?; return Ok(p); }
+            Ok(match (&**f, key.as_str()) { (Func::Proc { name, .. }, "name") => s(name), _ => V::Undef })
+        }
+        _ => Ok(V::Undef),
+    }
+}
+fn shown_key(k: &V) -> String { match k { V::Str(t) => t.to_string(), _ => to_str(k).unwrap_or_default() } }
+/// member(v, k): v.k / v[k], a TypeError on null or undefined
+pub fn member(v: &V, k: &V) -> R {
+    match v {
+        V::Undef | V::Null => Err(type_error(&format!("Cannot read properties of {} (reading '{}')", if matches!(v, V::Undef) { "undefined" } else { "null" }, shown_key(k)))),
+        _ => read(v, k),
+    }
+}
+/// property(v, k): v?.[k]
+pub fn property(v: &V, k: &V) -> R { match v { V::Undef | V::Null => Ok(V::Undef), _ => read(v, k) } }
+/// a list's item counted from 1 (FEEL's [i]), undefined outside it
+pub fn at(v: &V, i: &V) -> R {
+    let i = to_num(i)?;
+    if !(i >= 1.0) || i.fract() != 0.0 { return Ok(V::Undef); }
+    match v { V::Undef | V::Null => Ok(V::Undef), _ => read(v, &n(i - 1.0)) }
+}
+/// a context's entry by name (FEEL's a.b): optional, as the writer reads it
+pub fn get(v: &V, k: &str) -> R { property(v, &s(k)) }
+
+// ---- the vocabulary's functions, as library mode means them -------------------------------------------------------
+pub fn kind_of(v: &V) -> V {
+    s(match v {
+        V::Undef | V::Null => "null", V::Arr(_) => "list", V::Str(_) => "text", V::Num(_) => "number", V::Bool(_) => "boolean", V::Func(_) => "function",
+        V::Obj(o) => { if let Some(V::Str(t)) = o.borrow().get("@type") { return V::Str(t); } "map" }
+        V::Host(_) => "map",
+    })
+}
+pub fn type_of(v: &V) -> V { if let V::Obj(o) = v { if o.borrow().class_of.is_some() { return s("function"); } } s(match v { V::Undef => "undefined", V::Null => "object", V::Bool(_) => "boolean", V::Num(_) => "number", V::Str(_) => "string", V::Func(_) => "function", V::Host(_) if crate::adapters::js::is_bigint(v) => "bigint", V::Host(_) if crate::adapters::js::is_symbol(v) => "symbol", V::Host(_) if crate::adapters::immutable::record_type_of(v).is_some() => "function", _ => "object" }) }
+pub fn length_of(v: &V) -> V { match v { V::Arr(xs) => n(xs.borrow().len() as f64), V::Str(t) => n(len16(t) as f64), _ => V::Null } }
+pub fn count(v: &V) -> R { Ok(match v { V::Arr(xs) => n(xs.borrow().len() as f64), V::Undef | V::Null => n(0.0), V::Host(h) => crate::adapters::host_member(h, "size")?, _ => n(1.0) }) }
+pub fn to_text(v: &V) -> R { Ok(match v { V::Undef | V::Null => s("null"), _ => s(&to_str(v)?) }) }
+pub fn coalesce(a: &V, b: &V) -> V { if matches!(a, V::Undef | V::Null) { b.clone() } else { a.clone() } }
+pub fn is_undefined(v: &V) -> V { V::Bool(matches!(v, V::Undef)) }
+fn text_of(v: &V, what: &str) -> Result<String, V> {
+    match v { V::Str(t) => Ok(t.to_string()), V::Undef | V::Null => Err(type_error(&format!("Cannot read properties of {} (reading '{}')", if matches!(v, V::Undef) { "undefined" } else { "null" }, what))), _ => Err(type_error(&format!("{} is not a function", what))) }
+}
+pub fn starts_with(a: &V, b: &V) -> R { let t = text_of(a, "startsWith")?; Ok(V::Bool(t.starts_with(&to_str(b)?))) }
+pub fn ends_with(a: &V, b: &V) -> R { let t = text_of(a, "endsWith")?; Ok(V::Bool(t.ends_with(&to_str(b)?))) }
+pub fn contains(a: &V, b: &V) -> R {
+    match a { V::Arr(xs) => Ok(V::Bool(xs.borrow().iter().any(|x| same_value_zero(x, b)))),
+        // any other object: its own includes (an immutable List's, ...), as x.includes(y) calls it
+        V::Host(_) | V::Obj(_) | V::Undef | V::Null => method_call(a, &s("includes"), &[b.clone()], false, false, ""),
+        _ => { let t = text_of(a, "includes")?; Ok(V::Bool(t.contains(&*to_str(b)?))) } }
+}
+pub fn same_value_zero(a: &V, b: &V) -> bool { match (a, b) { (V::Num(x), V::Num(y)) => (x.is_nan() && y.is_nan()) || x == y, _ => strict_eq(a, b) } }
+/// substring(text, start from 1, length?) = text.slice(start - 1[, start - 1 + length])
+pub fn substring(t: &V, start: &V, len: &V) -> R {
+    let txt = text_of(t, "slice")?; let st = to_num(start)? - 1.0;
+    Ok(s(&match len { V::Undef | V::Null => slice16(&txt, st, None), _ => slice16(&txt, st, Some(st + to_num(len)?)) }))
+}
+pub fn upper(a: &V) -> R { Ok(s(&text_of(a, "toUpperCase")?.to_uppercase())) }
+pub fn lower(a: &V) -> R { Ok(s(&text_of(a, "toLowerCase")?.to_lowercase())) }
+pub fn trim(a: &V) -> R { Ok(s(text_of(a, "trim")?.trim())) }
+fn regex(pattern: &str, flags: &str) -> Result<regress::Regex, V> {
+    regress::Regex::with_flags(pattern, flags).map_err(|e| error("SyntaxError", &format!("Invalid regular expression: /{}/{}: {}", pattern, flags, e)))
+}
+/// split(text, separator): a separator with no regular-expression signs splits on the text, else on the pattern
+pub fn split(a: &V, d: &V) -> R {
+    let t = text_of(a, "split")?; let sep = to_str(d)?;
+    let plain = !sep.chars().any(|c| "\\^$.*+?()[]{}|".contains(c));
+    if plain {
+        if sep.is_empty() { return Ok(arr(u16s(&t).iter().map(|c| s(&from_u16(&[*c]))).collect())); }
+        return Ok(arr(t.split(sep.as_str()).map(s).collect()));
+    }
+    let re = regex(&sep, "")?; let mut out = Vec::new(); let mut last = 0usize;
+    if t.is_empty() { return Ok(arr(if re.find("").is_some() { vec![] } else { vec![s("")] })); }
+    for m in re.find_iter(&t) { let r = m.range(); if r.end == r.start && (r.start == 0 || r.start >= t.len()) { continue; } out.push(s(&t[last..r.start])); for g in 1..m.captures.len() + 1 { out.push(m.group(g).map(|x| s(&t[x])).unwrap_or(V::Undef)); } last = r.end; }
+    out.push(s(&t[last..])); Ok(arr(out))
+}
+/// regex replace(text, pattern, replacement): text.replace(/pattern/gu, replacement) with $&, $1 ... $<name>, $$
+pub fn regex_replace(a: &V, p: &V, r: &V) -> R {
+    let t = text_of(a, "replace")?; let re = regex(&to_str(p)?, "gu")?; let rep = to_str(r)?;
+    let mut out = String::new(); let mut last = 0usize;
+    for m in re.find_iter(&t) {
+        let rg = m.range(); out.push_str(&t[last..rg.start]);
+        let rb = rep.as_bytes(); let mut i = 0;
+        while i < rb.len() {
+            if rb[i] == b'$' && i + 1 < rb.len() {
+                let c = rb[i + 1];
+                if c == b'$' { out.push('$'); i += 2; continue; }
+                if c == b'&' { out.push_str(&t[rg.clone()]); i += 2; continue; }
+                if c == b'`' { out.push_str(&t[..rg.start]); i += 2; continue; }
+                if c == b'\'' { out.push_str(&t[rg.end..]); i += 2; continue; }
+                if c.is_ascii_digit() {
+                    let groups = m.captures.len();
+                    let two = if i + 2 < rb.len() && rb[i + 2].is_ascii_digit() { Some(((c - b'0') * 10 + (rb[i + 2] - b'0')) as usize) } else { None };
+                    let (g, w) = match two { Some(g) if g >= 1 && g <= groups => (g, 3), _ => ((c - b'0') as usize, 2) };
+                    if g >= 1 && g <= groups { if let Some(x) = m.group(g) { out.push_str(&t[x]); } i += w; continue; }
+                }
+            }
+            let ch = rep[i..].chars().next().unwrap(); out.push(ch); i += ch.len_utf8();
+        }
+        last = rg.end;
+    }
+    out.push_str(&t[last..]); Ok(s(&out))
+}
+pub fn regex_match(a: &V, p: &V) -> R { let t = to_str(a)?; Ok(V::Bool(regex(&to_str(p)?, "u")?.find(&t).is_some())) }
+pub fn append(a: &V, rest: &[V]) -> R { let mut xs = match a { V::Arr(xs) => xs.borrow().clone(), V::Undef | V::Null => vec![], x => vec![x.clone()] }; xs.extend(rest.iter().cloned()); Ok(arr(xs)) }
+/// string join(list, separator?) = list.join(separator ?? ""): a list joined here, anything else by its own join (an Immutable collection, an object with a join method), as run.mjs calls it
+pub fn string_join(a: &V, d: &V) -> R {
+    let sep = match d { V::Undef | V::Null => String::new(), _ => to_str(d)? };
+    match a { V::Arr(xs) => { let mut out = Vec::new(); for x in xs.borrow().iter() { out.push(match x { V::Undef | V::Null => String::new(), _ => to_str(x)? }); } Ok(s(&out.join(&sep))) } _ => method_call(a, &s("join"), &[match d { V::Undef | V::Null => s(""), _ => d.clone() }], false, false, "join") }
+}
+pub fn not(a: &V) -> V { V::Bool(!truthy(a)) }
+
+thread_local! { pub static TRACE: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+/// a call of an exported process from inside the library: when the host records calls (its recorder is on), the call
+/// goes through the host so it is recorded as the original's inner calls are (the host may hand back the arguments
+/// with callbacks wrapped, so their calls are recorded too); otherwise a plain call
+pub fn traced(pid: &str, args: &[V], f: ProcFn) -> R {
+    if !TRACE.with(|t| t.get()) { return f(&[], args); }
+    match crate::bridge::trace_begin(pid, args) {
+        None => f(&[], args),
+        Some((token, given)) => { let r = f(&[], &given); crate::bridge::trace_end(token, &r); r }
+    }
+}
+
+/// calling a function value (fn.call): a process of the model, a host callback, a native closure
+pub fn call(f: &V, args: &[V]) -> R {
+    match f {
+        V::Func(fv) => match &**fv {
+            Func::Proc { f, bound, method: true, .. } => { let mut a = vec![V::Undef]; a.extend(args.iter().cloned()); f(bound, &a) }
+            Func::Proc { f, bound, pid: Some(pid), .. } if bound.is_empty() => traced(pid, args, *f),
+            Func::Proc { f, bound, .. } => f(bound, args),
+            Func::Native(g) => g(args),
+            Func::Host(h) => crate::bridge::host_call(*h, args),
+            Func::Builtin(name) => call_builtin(name, args),
+        },
+        // a class value called: a class compiled to a plain function runs its constructor (List(...) without new)
+        V::Obj(o) if o.borrow().class_of.is_some() => { let c = o.borrow().class_of.clone().unwrap(); if c.callable { class_new(c, args) } else { Err(type_error(&format!("Class constructor {} cannot be invoked without 'new'", c.name))) } }
+        // a record type (Record({...})) called without new makes a record, as immutable-js's factory does
+        V::Host(_) if crate::adapters::immutable::record_type_of(f).is_some() => crate::adapters::immutable::new_record(&crate::adapters::immutable::record_type_of(f).unwrap(), &arg(args, 0)),
+        _ => Err(type_error(&format!("{} is not a function", to_str(f).unwrap_or_default()))),
+    }
+}
+fn call_builtin(name: &str, args: &[V]) -> R { Err(type_error(&format!("{} is not callable as a value yet", name))) }
+
+/// Array.prototype.map(fn): fn(item, index, array)
+pub fn array_map(xs: &V, f: &V) -> R {
+    let items = match xs { V::Arr(a) => a.borrow().clone(), _ => return Err(type_error("map is not a function")) };
+    let mut out = Vec::with_capacity(items.len());
+    for (i, x) in items.iter().enumerate() { out.push(call(f, &[x.clone(), n(i as f64), xs.clone()])?); }
+    Ok(arr(out))
+}
+
+// ---- more of the vocabulary's functions (json-schema thread), each as the plain JavaScript writer spells it --------
+/// has own(value, key): Object.hasOwn(value, key), a TypeError on null or undefined
+pub fn has_own(v: &V, k: &V) -> R {
+    let key = match v { V::Undef | V::Null => return Err(type_error("Cannot convert undefined or null to object")), _ => key_of(k)? };
+    Ok(V::Bool(match v {
+        V::Obj(o) => o.borrow().keys.iter().any(|x| *x == key) || o.borrow().getters.iter().any(|(x, _, _)| *x == key),
+        V::Arr(xs) => key == "length" || (is_index_key(&key) && key.parse::<usize>().map(|i| i < xs.borrow().len()).unwrap_or(false)),
+        V::Str(t) => key == "length" || (is_index_key(&key) && key.parse::<usize>().map(|i| i < len16(t)).unwrap_or(false)),
+        V::Func(_) => key == "name" || key == "length",
+        _ => false,
+    }))
+}
+/// concatenate(lists...): the lists' items in order, null unless every argument is a list
+pub fn concatenate(lists: &[V]) -> V {
+    let mut out = Vec::new();
+    for l in lists { match l { V::Arr(xs) => out.extend(xs.borrow().iter().cloned()), _ => return V::Null } }
+    arr(out)
+}
+/// destructure(value, key, text): the value an object pattern takes apart, V8's TypeError on null or undefined
+pub fn destructure(v: &V, key: &V, text: &V) -> R {
+    if !matches!(v, V::Undef | V::Null) { return Ok(v.clone()); }
+    let what = if matches!(v, V::Undef) { "undefined" } else { "null" };
+    let of = match text { V::Undef | V::Null => what.to_string(), t => to_str(t)? };
+    let k = match key { V::Undef | V::Null => String::new(), k => to_str(k)? };
+    Err(type_error(&if k.is_empty() { format!("Cannot destructure '{}' as it is {}.", of, what) } else { format!("Cannot destructure property '{}' of '{}' as it is {}.", k, of, what) }))
+}
+/// increment(value): a number or BigInt with one added, of the same kind
+pub fn increment(v: &V) -> R { if let Some(r) = crate::adapters::js::bigint_op("add", v, &crate::adapters::js::bigint_from_i64(1)) { if crate::adapters::js::is_bigint(v) { return r; } } Ok(n(to_num(v)? + 1.0)) }
+/// JSON.stringify as text comparison needs it (undefined, functions and symbols give None)
+pub fn json_text(v: &V) -> Result<Option<String>, V> { Ok(match json_stringify(v, &V::Undef)? { V::Str(t) => Some(t.to_string()), _ => None }) }
+/// has item(list, item): whether an item of the list equals the item as JSON text
+pub fn has_item(xs: &V, x: &V) -> R {
+    let k = json_text(x)?;
+    let items = match xs { V::Arr(a) => a.borrow().clone(), V::Undef | V::Null => vec![], _ => return Err(type_error("(xs || []).some is not a function")) };
+    for y in &items { if json_text(y)? == k { return Ok(V::Bool(true)); } }
+    Ok(V::Bool(false))
+}
+/// merge maps(maps): {...a, ...b}: later maps win, null adds nothing, a text its characters and a list its items by index
+pub fn merge_maps(ms: &V) -> R {
+    let mut o = Obj::default();
+    let items = match ms { V::Arr(a) => a.borrow().clone(), V::Undef | V::Null => vec![], x => crate::adapters::immutable::values(x).unwrap_or_default() };
+    for m in &items {
+        match m {
+            V::Undef | V::Null | V::Bool(_) | V::Num(_) | V::Func(_) => {}
+            V::Str(t) => for (i, c) in u16s(t).iter().enumerate() { o.set(&i.to_string(), s(&from_u16(&[*c]))); },
+            V::Arr(xs) => for (i, x) in xs.borrow().iter().enumerate() { o.set(&i.to_string(), x.clone()); },
+            V::Obj(src) => { let src = src.borrow(); for (k, x) in src.keys.iter().zip(&src.vals) { if src.class.is_some() && k == "message" { continue; } o.set(k, x.clone()); } }
+            // a live JavaScript object (props React froze, a class instance of the caller's) spreads its own entries
+            V::Host(_) if crate::adapters::js::js_ref_of(m).is_some() => for (k, x) in crate::adapters::js::ref_entries(m).unwrap()? { o.set(&k, x); },
+            // an adapter's value spreads its own fields, which no translated library reads: nothing
+            V::Host(_) => {}
+        }
+    }
+    Ok(V::Obj(Rc::new(RefCell::new(o))))
+}
+/// string of(value): String(value)
+pub fn string_of(v: &V) -> R { Ok(s(&to_str(v)?)) }
+const OBJECT_PROTO: &[&str] = &["constructor", "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toLocaleString", "toString", "valueOf", "__proto__", "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"];
+/// has property(value, key): key in value (the prototype chain too), a TypeError on a value that is no object
+pub fn has_property(v: &V, k: &V) -> R {
+    match v {
+        V::Obj(_) | V::Arr(_) | V::Func(_) | V::Host(_) => {}
+        _ => return Err(type_error(&format!("Cannot use 'in' operator to search for '{}' in {}", to_str(k)?, to_str(v)?))),
+    }
+    let key = key_of(k)?;
+    // the host's own values answer for themselves
+    if let V::Func(f) = v { if matches!(&**f, Func::Host(_)) { return crate::bridge::host_global("__fn.has", &[v.clone(), s(&key)]); } }
+    if let Some(r) = crate::adapters::js::js_ref_of(v) { return crate::bridge::host_global("__ref.has", &[n(r as f64), s(&key)]); }
+    if matches!(has_own(v, k)?, V::Bool(true)) || OBJECT_PROTO.contains(&key.as_str()) { return Ok(V::Bool(true)); }
+    Ok(V::Bool(match v {
+        V::Arr(_) => ARRAY_METHODS.contains(&key.as_str()),
+        V::Obj(o) => o.borrow().class.is_some() && (key == "name" || key == "message" || key == "stack"),
+        V::Func(_) => ["apply", "bind", "call"].contains(&key.as_str()),
+        V::Host(_) => match crate::adapters::immutable::has_member(v, &key) { Some(b) => b, None => key == "size" || !matches!(read(v, k)?, V::Undef) },
+        _ => false,
+    }))
+}
+/// remainder(a, b): JavaScript's % (the sign follows a), BigInts too
+pub fn remainder(a: &V, b: &V) -> R {
+    if let Some(r) = crate::adapters::js::bigint_op("rem", a, b) { return r; }
+    Ok(n(to_num(a)? % to_num(b)?))
+}
+/// a JavaScript bitwise operator on two numbers: ToInt32 of each side (ToUint32 for >>>'s left), the count mod 32;
+/// BigInts go to the js adapter when it has the operator, else a TypeError as mixing would give
+pub fn bitwise(op: &str, a: &V, b: &V) -> R {
+    if let Some(r) = crate::adapters::js::bigint_op(op, a, b) { return r; }
+    fn int32(x: f64) -> i32 { if !x.is_finite() { return 0; } let m = x.trunc().rem_euclid(4294967296.0); (m as u64 as u32) as i32 }
+    let x = to_num(a)?;
+    let y = if op == "~" { 0.0 } else { to_num(b)? };
+    let (i, j) = (int32(x), int32(y));
+    let c = (j as u32) & 31;
+    Ok(n(match op {
+        "&" => (i & j) as f64, "|" => (i | j) as f64, "^" => (i ^ j) as f64, "~" => (!i) as f64,
+        "<<" => i.wrapping_shl(c) as f64, ">>" => (i >> c) as f64, ">>>" => ((i as u32) >> c) as f64,
+        _ => return Err(type_error(&format!("no bitwise operator {}", op))),
+    }))
+}
+/// keys of(value): Object.keys(value), a TypeError on null or undefined
+pub fn keys_of(v: &V) -> R { crate::adapters::js::port("Object.keys", &[v.clone()]).unwrap() }
+/// keys in(value): the keys for...in visits (own enumerable, in order); none for null or undefined
+pub fn keys_in(v: &V) -> R {
+    Ok(arr(match v {
+        V::Obj(o) => { let o = o.borrow(); o.keys.iter().filter(|k| !(o.class.is_some() && *k == "message") && !k.starts_with(crate::adapters::js::SYM_KEY)).map(|k| s(k)).collect() }
+        V::Arr(xs) => (0..xs.borrow().len()).map(|i| s(&i.to_string())).collect(),
+        V::Str(t) => (0..len16(t)).map(|i| s(&i.to_string())).collect(),
+        V::Host(_) if crate::adapters::js::js_ref_of(v).is_some() => crate::adapters::js::ref_entries(v).unwrap()?.into_iter().map(|(k, _)| s(&k)).collect(),
+        _ => vec![],
+    }))
+}
+/// matches(text, pattern, flags?): new RegExp(pattern, flags).test(String(text)), JavaScript's regular expressions
+pub fn matches_re(t: &V, p: &V, f: &V) -> R {
+    let flags = match f { V::Undef => String::new(), x => to_str(x)? };
+    let pat = to_str(p)?;
+    for c in flags.chars() { if !"dgimsuvy".contains(c) || flags.matches(c).count() > 1 { return Err(error("SyntaxError", &format!("Invalid flags supplied to RegExp constructor '{}'", flags))); } }
+    // a fresh RegExp's test starts at lastIndex 0: g changes nothing, y anchors the match at the start
+    let sticky = flags.contains('y');
+    let kept: String = flags.chars().filter(|c| "imsuv".contains(*c)).collect();
+    let re = regex(&pat, &kept)?;
+    let text = to_str(t)?;
+    Ok(V::Bool(match re.find(&text) { Some(m) => !sticky || m.range().start == 0, None => false }))
+}
+/// to numeric(value): ToNumeric, as ++ and -- read their operand: a BigInt kept, anything else a number
+pub fn to_numeric(v: &V) -> R { let p = prim(v)?; if crate::adapters::js::is_bigint(&p) { return Ok(p); } Ok(n(to_num(&p)?)) }
+thread_local! { static APP: V = V::Obj(Rc::new(RefCell::new(Obj::default()))); }
+/// the model's app map: the library's module state, one object for the whole library
+pub fn app_state() -> V { APP.with(|a| a.clone()) }
+
+// ---- objects, methods ---------------------------------------------------------------------------------------------
+/// a class method read as a value (obj.m): called later with the instance as `this`
+pub fn bound_method(f: ProcFn, this: V, name: &str) -> V { native(move |args| { let mut a = vec![this.clone()]; a.extend(args.iter().cloned()); f(&[], &a) }) }
+pub fn own_key(v: &V, k: &str) -> bool {
+    match v { V::Obj(o) => o.borrow().get(k).is_some(), V::Arr(xs) => k == "length" || (is_index_key(k) && k.parse::<usize>().map(|i| i < xs.borrow().len()).unwrap_or(false)), _ => false }
+}
+/// value.put: o[k] = x (a TypeError on null or undefined, as JavaScript's)
+pub fn put(o: &V, k: &V, x: V) -> Result<(), V> {
+    match o {
+        V::Obj(ob) => {
+            let key = key_of(k)?;
+            // an accessor (own or on the prototype chain) set through its setter
+            if let Some(set) = setter_of(o, &key) { return call_with_this(&set, o, &[x], "", &key).map(|_| ()); }
+            ob.borrow_mut().set(&key, x); Ok(())
+        }
+        V::Arr(xs) => {
+            let key = key_of(k)?;
+            if key == "length" { let l = to_num(&x)?; xs.borrow_mut().resize(l as usize, V::Undef); return Ok(()); }
+            if is_index_key(&key) { let i: usize = key.parse().unwrap(); let mut xs = xs.borrow_mut(); while xs.len() <= i { xs.push(V::Undef); } xs[i] = x; return Ok(()); }
+            // a named property on a list (a tagged template's strings.raw): kept beside the list, by its address
+            drop(xs); set_arr_prop(o, &key, x); Ok(())
+        }
+        V::Undef | V::Null => Err(type_error(&format!("Cannot set properties of {} (setting '{}')", if matches!(o, V::Undef) { "undefined" } else { "null" }, shown_key(k)))),
+        V::Host(_) => crate::adapters::host_put(o, &key_of(k)?, x),
+        // a host function's property is written there, so the host's own code sees it (Component.muiName = ...)
+        V::Func(f) if matches!(&**f, Func::Host(_)) => crate::bridge::host_global("__fn.set", &[o.clone(), s(&key_of(k)?), x]).map(|_| ()),
+        V::Func(f) => { let key = key_of(k)?; let a = Rc::as_ptr(f) as *const u8 as usize; FN_PROPS.with(|m| { let mut m = m.borrow_mut(); let e = m.entry(a).or_insert_with(|| (o.clone(), Obj::default())); e.1.set(&key, x); }); Ok(()) }
+        // a primitive: strict code (modules, classes: library code) throws where non-strict code would drop the write
+        V::Str(t) => Err(type_error(&format!("Cannot create property '{}' on string '{}'", shown_key(k), t))),
+        V::Num(_) | V::Bool(_) => Err(type_error(&format!("Cannot create property '{}' on {} '{}'", shown_key(k), if matches!(o, V::Num(_)) { "number" } else { "boolean" }, to_str(o)?))),
+    }
+}
+fn not_fn(text: &str, name: &str) -> V { type_error(&format!("{} is not a function", if text.is_empty() { name.to_string() } else { text.to_string() })) }
+/// method.call: value.name(...args), with `?.` on the value (link) or on the call (call) where the original had it
+pub fn method_call(v: &V, name: &V, args: &[V], link: bool, opt_call: bool, text: &str) -> R {
+    if link && matches!(v, V::Undef | V::Null) { return Ok(V::Undef); }
+    let key = key_of(name)?;
+    if let V::Obj(o) = v {
+        let (own, proto) = { let ob = o.borrow(); (ob.get(&key), ob.proto.clone()) };
+        if let Some(f) = own { if matches!(f, V::Undef | V::Null) && opt_call { return Ok(V::Undef); } return call_with_this(&f, v, args, text, &key); }
+        if let Some(c) = proto { if let Some(f) = c.method(&key) { let mut a = vec![v.clone()]; a.extend(args.iter().cloned()); return f(&[], &a); } }
+        if o.borrow().class.is_some() && key == "toString" && find_member(v, &key)?.map_or(true, |f| matches!(&f, V::Func(x) if matches!(&**x, Func::Builtin(_)))) { return Ok(s(&to_str(v)?)); }
+        if let Some(f) = find_member(v, &key)? { if !(matches!(f, V::Undef | V::Null) && opt_call) { return call_with_this(&f, v, args, text, &key); } }
+        if key == "hasOwnProperty" { return Ok(V::Bool(own_key(v, &key_of(&arg(args, 0))?))); }
+        if opt_call { return Ok(V::Undef); }
+        return Err(not_fn(text, &key));
+    }
+    match v {
+        V::Undef | V::Null => Err(type_error(&format!("Cannot read properties of {} (reading '{}')", if matches!(v, V::Undef) { "undefined" } else { "null" }, key))),
+        V::Arr(_) => array_method(v, &key, args, text),
+        V::Str(t) => string_method(t, &key, args, text),
+        V::Num(x) if key == "toString" => num_to_radix(*x, &arg(args, 0)),
+        V::Num(x) if key == "toFixed" => to_fixed(*x, &arg(args, 0)),
+        V::Host(_) => crate::adapters::host_method(v, &key, args, text),
+        V::Func(_) if key == "call" => { let rest = if args.is_empty() { vec![] } else { args[1..].to_vec() }; call_with_this(v, &arg(args, 0), &rest, text, &key) }
+        V::Func(_) if key == "apply" => call_with_this(v, &arg(args, 0), &spread(&arg(args, 1)), text, &key),
+        // f.bind(this, ...a): a function calling f with that this and those arguments first (a host function keeps its
+        // this, as performance.now.bind(performance) needs)
+        // a host function's own method (Date.now, Promise.resolve ...): called by the host on that function
+        V::Func(fv) if matches!(&**fv, Func::Host(_)) && !["call", "apply", "bind"].contains(&key.as_str()) => { let mut a = vec![v.clone(), s(&key)]; a.extend(args.iter().cloned()); crate::bridge::host_global("__fn.method", &a) }
+        V::Func(_) if key == "bind" => {
+            let (f, this, first) = (v.clone(), arg(args, 0), if args.is_empty() { vec![] } else { args[1..].to_vec() });
+            Ok(V::Func(Rc::new(Func::Native(Rc::new(move |rest: &[V]| { let mut a = first.clone(); a.extend(rest.iter().cloned()); call_with_this(&f, &this, &a, "bound function", "bind") })))))
+        }
+        // a function's own property (Object.getOwnPropertySymbols, a static set on a plain function)
+        V::Func(_) => match member(v, &s(&key))? { f @ V::Func(_) => call_with_this(&f, v, args, text, &key), f @ V::Obj(_) if matches!(&f, V::Obj(o) if o.borrow().class_of.is_some()) => call_with_this(&f, v, args, text, &key), _ if opt_call => Ok(V::Undef), _ => Err(not_fn(text, &key)) },
+        _ => if opt_call { Ok(V::Undef) } else { Err(not_fn(text, &key)) },
+    }
+}
+fn call_with_this(f: &V, this: &V, args: &[V], text: &str, key: &str) -> R {
+    match f {
+        V::Func(fv) => match &**fv {
+            Func::Proc { f, bound, method: true, .. } => { let mut a = vec![this.clone()]; a.extend(args.iter().cloned()); f(bound, &a) }
+            // a host function called on a receiver: called there with that this (performance.now needs its performance)
+            Func::Host(_) if !matches!(this, V::Undef) => { let mut a = vec![f.clone(), this.clone()]; a.extend(args.iter().cloned()); crate::bridge::host_global("__fn.call", &a) }
+            // a built-in method read as a value, called on a receiver (Object.prototype.toString.call(x), xs.map read off)
+            Func::Builtin(name) => builtin_on(name, this, args),
+            _ => call(f, args)
+        },
+        V::Obj(o) if o.borrow().class_of.is_some() => call(f, args),
+        _ => Err(not_fn(text, key)),
+    }
+}
+/// a built-in method on a receiver: Object.prototype's own (toString, hasOwnProperty ...), Function.prototype's
+/// (call, apply, bind), else the receiver's method of that name (Array.prototype.map on an array)
+pub fn builtin_on(name: &str, this: &V, args: &[V]) -> R {
+    let key = name.rsplit('.').next().unwrap_or(name);
+    match name {
+        "Object.prototype.hasOwnProperty" | "Object.prototype.propertyIsEnumerable" => has_own(this, &arg(args, 0)),
+        "Object.prototype.isPrototypeOf" => Ok(V::Bool(matches!(this, V::Obj(_)) && in_chain(&arg(args, 0), this))),
+        "Object.prototype.valueOf" => Ok(this.clone()),
+        "Object.prototype.toLocaleString" => Ok(s(&to_str(this)?)),
+        "Object.prototype.toString" => Ok(s(&object_tag(this))),
+        _ => method_call(this, &s(key), args, false, false, name),
+    }
+}
+/// Object.prototype.toString's "[object Tag]"
+pub fn object_tag(v: &V) -> String {
+    match v {
+        V::Undef => "[object Undefined]".into(), V::Null => "[object Null]".into(),
+        V::Bool(_) => "[object Boolean]".into(), V::Num(_) => "[object Number]".into(), V::Str(_) => "[object String]".into(),
+        V::Arr(_) => "[object Array]".into(), V::Func(_) => "[object Function]".into(),
+        V::Obj(o) if o.borrow().class_of.is_some() => "[object Function]".into(),
+        V::Obj(o) if o.borrow().class.is_some() => "[object Error]".into(),
+        V::Obj(_) => match find_member(v, "\u{0}sym:Symbol.toStringTag") { Ok(Some(V::Str(t))) => format!("[object {}]", t), _ => "[object Object]".into() },
+        V::Host(_) => match crate::adapters::js::text_of(v) { Some(t) if t.starts_with("[object ") => t, _ => if crate::adapters::js::is_bigint(v) { "[object BigInt]".into() } else { "[object Object]".into() } },
+    }
+}
+fn rel_index(x: &V, len: usize, dflt: f64) -> Result<usize, V> { let l = len as f64; let x = match x { V::Undef => dflt, _ => { let v = to_num(x)?; if v.is_nan() { 0.0 } else { v.trunc() } } }; Ok((if x < 0.0 { (l + x).max(0.0) } else { x.min(l) }) as usize) }
+/// Array.prototype methods
+pub fn array_method(v: &V, key: &str, args: &[V], text: &str) -> R {
+    let xs = match v { V::Arr(xs) => xs.clone(), _ => unreachable!() };
+    let a = |i| arg(args, i);
+    let items = || xs.borrow().clone();
+    let cb = |f: &V, x: &V, i: usize| call(f, &[x.clone(), n(i as f64), v.clone()]);
+    match key {
+        "push" => { let mut b = xs.borrow_mut(); b.extend(args.iter().cloned()); Ok(n(b.len() as f64)) }
+        "pop" => Ok(xs.borrow_mut().pop().unwrap_or(V::Undef)),
+        "shift" => { let mut b = xs.borrow_mut(); Ok(if b.is_empty() { V::Undef } else { b.remove(0) }) }
+        "unshift" => { let mut b = xs.borrow_mut(); for (i, x) in args.iter().enumerate() { b.insert(i, x.clone()); } Ok(n(b.len() as f64)) }
+        "indexOf" => { let b = xs.borrow(); let st = rel_index(&a(1), b.len(), 0.0)?; Ok(n(b.iter().enumerate().skip(st).find(|(_, x)| strict_eq(x, &a(0))).map(|(i, _)| i as f64).unwrap_or(-1.0))) }
+        "lastIndexOf" => { let b = xs.borrow(); Ok(n(b.iter().rposition(|x| strict_eq(x, &a(0))).map(|i| i as f64).unwrap_or(-1.0))) }
+        "includes" => Ok(V::Bool(xs.borrow().iter().any(|x| same_value_zero(x, &a(0))))),
+        "slice" => { let b = xs.borrow(); let st = rel_index(&a(0), b.len(), 0.0)?; let en = rel_index(&a(1), b.len(), b.len() as f64)?; Ok(arr(if st < en { b[st..en].to_vec() } else { vec![] })) }
+        "splice" => { let mut b = xs.borrow_mut(); let st = rel_index(&a(0), b.len(), 0.0)?; let del = if args.len() < 2 { b.len() - st } else { (to_num(&a(1))?.max(0.0) as usize).min(b.len() - st) }; let out: Vec<V> = b.splice(st..st + del, args.iter().skip(2).cloned()).collect(); Ok(arr(out)) }
+        "reverse" => { xs.borrow_mut().reverse(); Ok(v.clone()) }
+        "fill" => { let mut b = xs.borrow_mut(); let st = rel_index(&a(1), b.len(), 0.0)?; let en = rel_index(&a(2), b.len(), b.len() as f64)?; for i in st..en.max(st) { b[i] = a(0); } drop(b); Ok(v.clone()) }
+        "concat" => { let mut out = items(); for x in args { match x { V::Arr(ys) => out.extend(ys.borrow().iter().cloned()), _ => out.push(x.clone()) } } Ok(arr(out)) }
+        "join" => string_join(v, &match a(0) { V::Undef => s(","), x => x }),
+        "map" => array_map(v, &a(0)),
+        "forEach" => { for (i, x) in items().iter().enumerate() { cb(&a(0), x, i)?; } Ok(V::Undef) }
+        "filter" => { let mut out = vec![]; for (i, x) in items().iter().enumerate() { if truthy(&cb(&a(0), x, i)?) { out.push(x.clone()); } } Ok(arr(out)) }
+        "some" => { for (i, x) in items().iter().enumerate() { if truthy(&cb(&a(0), x, i)?) { return Ok(V::Bool(true)); } } Ok(V::Bool(false)) }
+        "every" => { for (i, x) in items().iter().enumerate() { if !truthy(&cb(&a(0), x, i)?) { return Ok(V::Bool(false)); } } Ok(V::Bool(true)) }
+        "find" => { for (i, x) in items().iter().enumerate() { if truthy(&cb(&a(0), x, i)?) { return Ok(x.clone()); } } Ok(V::Undef) }
+        "findIndex" => { for (i, x) in items().iter().enumerate() { if truthy(&cb(&a(0), x, i)?) { return Ok(n(i as f64)); } } Ok(n(-1.0)) }
+        "reduce" => { let it = items(); let mut i0 = 0; let mut acc = if args.len() >= 2 { a(1) } else { if it.is_empty() { return Err(type_error("Reduce of empty array with no initial value")); } i0 = 1; it[0].clone() }; for (i, x) in it.iter().enumerate().skip(i0) { acc = call(&a(0), &[acc, x.clone(), n(i as f64), v.clone()])?; } Ok(acc) }
+        "fill" => { let len = xs.borrow().len(); let st = rel_index(&a(1), len, 0.0)?; let en = rel_index(&a(2), len, len as f64)?; let mut b = xs.borrow_mut(); for x in b.iter_mut().take(en).skip(st) { *x = a(0); } drop(b); Ok(v.clone()) }
+        "flatMap" => { let mut out = vec![]; for (i, x) in items().iter().enumerate() { match cb(&a(0), x, i)? { V::Arr(ys) => out.extend(ys.borrow().iter().cloned()), y => out.push(y) } } Ok(arr(out)) }
+        "reduceRight" => { let it = items(); let mut acc = if args.len() >= 2 { a(1) } else { match it.last() { Some(x) => x.clone(), None => return Err(type_error("Reduce of empty array with no initial value")) } }; let skip = if args.len() >= 2 { 0 } else { 1 }; for (i, x) in it.iter().enumerate().rev().skip(skip) { acc = call(&a(0), &[acc, x.clone(), n(i as f64), v.clone()])?; } Ok(acc) }
+        "flat" => { let mut out = vec![]; for x in items() { match &x { V::Arr(ys) => out.extend(ys.borrow().iter().cloned()), _ => out.push(x) } } Ok(arr(out)) }
+        "at" => { let b = xs.borrow(); let i = to_num(&a(0))?.trunc(); let i = if i < 0.0 { b.len() as f64 + i } else { i }; Ok(if i >= 0.0 && (i as usize) < b.len() { b[i as usize].clone() } else { V::Undef }) }
+        "sort" => {
+            let it = items(); let cmp = a(0); let mut err = None;
+            let mut idx: Vec<usize> = (0..it.len()).collect();
+            stable_sort_by(&mut idx, |&i, &j| { if err.is_some() { return std::cmp::Ordering::Equal; } let (x, y) = (&it[i], &it[j]);
+                use std::cmp::Ordering::*;
+                if matches!(x, V::Undef) || matches!(y, V::Undef) { return match (matches!(x, V::Undef), matches!(y, V::Undef)) { (true, true) => Equal, (true, false) => Greater, _ => Less }; }
+                let r = if matches!(cmp, V::Undef) { (|| -> Result<std::cmp::Ordering, V> { Ok(u16s(&to_str(x)?).cmp(&u16s(&to_str(y)?))) })() } else { call(&cmp, &[x.clone(), y.clone()]).and_then(|r| to_num(&r)).map(|r| if r > 0.0 { Greater } else if r < 0.0 { Less } else { Equal }) };
+                match r { Ok(o) => o, Err(e) => { err = Some(e); Equal } } });
+            if let Some(e) = err { return Err(e); }
+            *xs.borrow_mut() = idx.into_iter().map(|i| it[i].clone()).collect(); Ok(v.clone())
+        }
+        "keys" => Ok(crate::adapters::js::iterator_over((0..xs.borrow().len()).map(|i| n(i as f64)).collect())),
+        "values" => Ok(crate::adapters::js::iterator_over(items())),
+        "entries" => Ok(crate::adapters::js::iterator_over(items().into_iter().enumerate().map(|(i, x)| arr(vec![n(i as f64), x])).collect())),
+        "toString" => Ok(s(&to_str(v)?)),
+        _ => Err(not_fn(text, key)),
+    }
+}
+/// String.prototype methods
+pub fn string_method(t: &str, key: &str, args: &[V], text: &str) -> R {
+    let a = |i| arg(args, i);
+    let u = || u16s(t);
+    match key {
+        "substring" => { let len = len16(t) as f64; let cl = |x: &V, d: f64| -> Result<f64, V> { Ok(match x { V::Undef => d, _ => { let v = to_num(x)?; if v.is_nan() { 0.0 } else { v.trunc().max(0.0).min(len) } } }) }; let (mut st, mut en) = (cl(&a(0), 0.0)?, cl(&a(1), len)?); if st > en { std::mem::swap(&mut st, &mut en); } Ok(s(&from_u16(&u()[st as usize..en as usize]))) }
+        "slice" => Ok(s(&slice16(t, match a(0) { V::Undef => 0.0, x => to_num(&x)? }, match a(1) { V::Undef => None, x => Some(to_num(&x)?) }))),
+        "indexOf" => { let h = u(); let nd = u16s(&to_str(&a(0))?); let st = match a(1) { V::Undef => 0, x => (to_num(&x)?.max(0.0) as usize).min(h.len()) }; Ok(n((st..=h.len().saturating_sub(nd.len())).find(|&i| h.len() >= nd.len() && h[i..i + nd.len()] == nd[..]).map(|i| i as f64).unwrap_or(-1.0))) }
+        "lastIndexOf" => { let h = u(); let nd = u16s(&to_str(&a(0))?); Ok(n((0..=h.len().saturating_sub(nd.len())).rev().find(|&i| h.len() >= nd.len() && h[i..i + nd.len()] == nd[..]).map(|i| i as f64).unwrap_or(-1.0))) }
+        "startsWith" => starts_with(&s(t), &a(0)), "endsWith" => ends_with(&s(t), &a(0)), "includes" => contains(&s(t), &a(0)),
+        "toLowerCase" => Ok(s(&t.to_lowercase())), "toUpperCase" => Ok(s(&t.to_uppercase())),
+        "trim" => Ok(s(t.trim())), "trimStart" => Ok(s(t.trim_start())), "trimEnd" => Ok(s(t.trim_end())),
+        "split" => split(&s(t), &a(0)),
+        "match" => crate::adapters::js::string_match(t, &a(0)),
+        "charAt" => { let h = u(); let i = to_num(&a(0)).unwrap_or(0.0); Ok(s(&if i >= 0.0 && (i as usize) < h.len() { from_u16(&h[i as usize..i as usize + 1]) } else { String::new() })) }
+        "charCodeAt" => { let h = u(); let i = match a(0) { V::Undef => 0.0, x => to_num(&x)? }; Ok(n(if i >= 0.0 && (i as usize) < h.len() { h[i as usize] as f64 } else { f64::NAN })) }
+        "repeat" => Ok(s(&t.repeat(to_num(&a(0))?.max(0.0) as usize))),
+        "padStart" | "padEnd" => { let w = to_num(&a(0))? as usize; let fill = match a(1) { V::Undef => " ".to_string(), x => to_str(&x)? }; let l = len16(t); if w <= l || fill.is_empty() { return Ok(s(t)); } let need = w - l; let pad: String = fill.chars().cycle().take(need).collect(); Ok(s(&if key == "padStart" { pad + t } else { t.to_string() + &pad })) }
+        "localeCompare" => Ok(n(match locale_compare(t, &to_str(&a(0))?) { std::cmp::Ordering::Less => -1.0, std::cmp::Ordering::Equal => 0.0, _ => 1.0 })),
+        "replace" | "replaceAll" => crate::adapters::js::string_replace(t, &a(0), &a(1), key == "replaceAll"),
+        "toString" | "valueOf" => Ok(s(t)),
+        "concat" => { let mut out = t.to_string(); for x in args { out.push_str(&to_str(x)?); } Ok(s(&out)) }
+        _ => Err(not_fn(text, key)),
+    }
+}
+
+/// JSON.stringify(value, replacer?, space?), as JavaScript writes it (toJSON first, undefined and functions left out)
+pub fn json_stringify(v: &V, space: &V) -> R {
+    let indent = match space { V::Num(x) => " ".repeat((*x).max(0.0).min(10.0) as usize), V::Str(t) => t.chars().take(10).collect(), _ => String::new() };
+    // the objects being written, outermost first: (address, constructor name, the key that led into it)
+    let mut seen: Vec<(usize, String, String)> = vec![];
+    // V8's message for a cycle: where it starts, each step inside it (past three: the first two, ..., the last), and the
+    // key that closes it
+    fn circular(seen: &[(usize, String, String)], at: usize, key: &str) -> V {
+        let mut m = format!("Converting circular structure to JSON\n    --> starting at object with constructor '{}'", seen[at].1);
+        let inner = &seen[at + 1..];
+        let line = |e: &(usize, String, String)| format!("\n    |     {} -> object with constructor '{}'", e.2, e.1);
+        if inner.len() > 3 { m.push_str(&line(&inner[0])); m.push_str(&line(&inner[1])); m.push_str("\n    |     ..."); m.push_str(&line(&inner[inner.len() - 1])); } else { for e in inner { m.push_str(&line(e)); } }
+        m.push_str(&format!("\n    --- {} closes the circle", key));
+        type_error(&m)
+    }
+    fn quote(t: &str) -> String {
+        let mut b = String::from("\"");
+        let u: Vec<u16> = u16s(t); let mut i = 0;
+        while i < u.len() {
+            let c = u[i];
+            match c {
+                0x22 => b.push_str("\\\""), 0x5c => b.push_str("\\\\"), 0x08 => b.push_str("\\b"), 0x0c => b.push_str("\\f"), 0x0a => b.push_str("\\n"), 0x0d => b.push_str("\\r"), 0x09 => b.push_str("\\t"),
+                c if c < 0x20 => b.push_str(&format!("\\u{:04x}", c)),
+                c if (0xD800..0xDC00).contains(&c) && i + 1 < u.len() && (0xDC00..0xE000).contains(&u[i + 1]) => { b.push_str(&String::from_utf16_lossy(&u[i..i + 2])); i += 1; }
+                c if (0xD800..0xE000).contains(&c) => b.push_str(&format!("\\u{:04x}", c)),
+                c => b.push_str(&String::from_utf16_lossy(&[c])),
+            }
+            i += 1;
+        }
+        b.push('"'); b
+    }
+    fn go(v: &V, ind: &str, cur: &str, seen: &mut Vec<(usize, String, String)>, edge: &str) -> Result<Option<String>, V> {
+        let mut v = v.clone();
+        if crate::adapters::immutable::is_imm(&v) { v = crate::adapters::immutable::method(&v, "toJSON", &[], "")?; }
+        else if let V::Obj(o) = &v { let f = o.borrow().get("toJSON"); if let Some(f @ V::Func(_)) = f { v = call_with_this(&f, &v, &[], "toJSON", "toJSON")?; } }
+        let nl = if ind.is_empty() { String::new() } else { format!("\n{}{}", cur, ind) };
+        let end = if ind.is_empty() { String::new() } else { format!("\n{}", cur) };
+        let deeper = format!("{}{}", cur, ind);
+        Ok(Some(match &v {
+            V::Undef | V::Func(_) => return Ok(None),
+            V::Null => "null".into(), V::Bool(b) => b.to_string(),
+            V::Num(x) => if x.is_finite() { num_text(*x) } else { "null".into() },
+            V::Str(t) => quote(t),
+            V::Arr(xs) => {
+                let p = Rc::as_ptr(xs) as usize; if let Some(i) = seen.iter().position(|e| e.0 == p) { return Err(circular(seen, i, edge)); } seen.push((p, "Array".into(), edge.to_string()));
+                let mut parts = vec![]; for (i, x) in xs.borrow().iter().enumerate() { parts.push(go(x, ind, &deeper, seen, &format!("index {}", i))?.unwrap_or_else(|| "null".into())); }
+                seen.pop();
+                if parts.is_empty() { "[]".into() } else { format!("[{}{}{}]", nl, parts.join(&format!(",{}", nl)), end) }
+            }
+            V::Obj(o) => {
+                let p = Rc::as_ptr(o) as usize; if let Some(i) = seen.iter().position(|e| e.0 == p) { return Err(circular(seen, i, edge)); }
+                let ctor = { let ob = o.borrow(); ob.proto.as_ref().map(|c| c.name.to_string()).or_else(|| ob.class.clone()).unwrap_or_else(|| "Object".into()) };
+                seen.push((p, ctor, edge.to_string()));
+                let (keys, vals) = { let ob = o.borrow(); (ob.keys.clone(), ob.vals.clone()) };
+                let mut parts = vec![];
+                for (k, x) in keys.iter().zip(vals.iter()) { if k.starts_with(crate::adapters::js::SYM_KEY) { continue; } if let Some(t) = go(x, ind, &deeper, seen, &format!("property '{}'", k))? { parts.push(format!("{}:{}{}", quote(k), if ind.is_empty() { "" } else { " " }, t)); } }
+                seen.pop();
+                if parts.is_empty() { "{}".into() } else { format!("{{{}{}{}}}", nl, parts.join(&format!(",{}", nl)), end) }
+            }
+            V::Host(_) if crate::adapters::js::is_bigint(&v) => return Err(type_error("Do not know how to serialize a BigInt")),
+            V::Host(_) => { match crate::adapters::js::host_json(&v) { Some(t) => t, None => "{}".into() } }
+        }))
+    }
+    Ok(match go(v, &indent, "", &mut seen, "")? { Some(t) => s(&t), None => V::Undef })
+}
+
+/// encodeURIComponent: every character but letters, digits and -_.!~*'() as %XX of its UTF-8 bytes (URIError on a lone surrogate)
+pub fn encode_uri_component(v: &V) -> R {
+    let t = to_str(v)?;
+    let mut out = String::new();
+    for b in t.bytes() { if b.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&b) { out.push(b as char); } else { out.push_str(&format!("%{:02X}", b)); } }
+    Ok(s(&out))
+}
+
+/// String.prototype.localeCompare as ICU's root collation orders text (what V8 uses with no locale): spaces and
+/// punctuation first in ICU's order, then digits, then letters; letters compare without case first, and lower case
+/// sorts before upper case only when the texts are otherwise equal. Non-ASCII letters compare by their lower case.
+pub fn locale_compare(a: &str, b: &str) -> std::cmp::Ordering {
+    const PUNCT: &str = " _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$";
+    fn primary(c: char) -> (u8, u32) {
+        if let Some(i) = PUNCT.find(c) { return (0, i as u32); }
+        if c.is_whitespace() { return (0, 0); }
+        if c.is_ascii_digit() { return (1, c as u32); }
+        if c.is_alphabetic() { return (2, c.to_lowercase().next().unwrap_or(c) as u32); }
+        (0, 1000 + c as u32)
+    }
+    let (pa, pb): (Vec<_>, Vec<_>) = (a.chars().map(primary).collect(), b.chars().map(primary).collect());
+    match pa.cmp(&pb) {
+        std::cmp::Ordering::Equal => {
+            // tertiary: lower case before upper case, position by position
+            let ta: Vec<bool> = a.chars().map(|c| c.is_uppercase()).collect();
+            let tb: Vec<bool> = b.chars().map(|c| c.is_uppercase()).collect();
+            ta.cmp(&tb)
+        }
+        o => o,
+    }
+}
+/// A closure that names a variable not set yet when the function value is made (const register = {toJSON() { return f(register) }})
+/// reads it when it runs, as JavaScript's closures do: the function value holds this cell, which each assignment of the
+/// variable after that point fills; the closure's head reads through it (values already set are bound as they are)
+pub struct LateCell(pub RefCell<V>);
+impl Host for LateCell { fn kind(&self) -> &'static str { "late" } fn as_any(&self) -> &dyn std::any::Any { self } }
+pub fn late_cell() -> Rc<LateCell> { Rc::new(LateCell(RefCell::new(V::Undef))) }
+/// the bound value for a variable a function value captures: the cell while the variable is still unset, else its value
+pub fn late_cap(v: &V, cell: &Rc<LateCell>) -> V { if matches!(v, V::Undef) { V::Host(cell.clone()) } else { v.clone() } }
+pub fn late_set(cell: &Rc<LateCell>, v: &V) { *cell.0.borrow_mut() = v.clone(); }
+/// a bound value as the closure reads it: through a late cell, else as it is
+pub fn bound_arg(bound: &[V], i: usize) -> V {
+    match bound.get(i) { Some(V::Host(h)) => match h.as_any().downcast_ref::<LateCell>() { Some(c) => c.0.borrow().clone(), None => V::Host(h.clone()) }, Some(v) => v.clone(), None => V::Undef }
+}
+
+/// a stable merge sort that never panics, whatever the comparator answers (Array.prototype.sort accepts an
+/// inconsistent comparator, e.g. () => Math.random() - 0.5; Rust's slice sort may panic on one since 1.81)
+pub fn stable_sort_by<T: Clone, F: FnMut(&T, &T) -> std::cmp::Ordering>(xs: &mut Vec<T>, mut cmp: F) {
+    fn go<T: Clone, F: FnMut(&T, &T) -> std::cmp::Ordering>(xs: &[T], cmp: &mut F) -> Vec<T> {
+        if xs.len() <= 1 { return xs.to_vec(); }
+        let mid = xs.len() / 2;
+        let (a, b) = (go(&xs[..mid], cmp), go(&xs[mid..], cmp));
+        let (mut i, mut j, mut out) = (0, 0, Vec::with_capacity(xs.len()));
+        while i < a.len() && j < b.len() { if cmp(&b[j], &a[i]) == std::cmp::Ordering::Less { out.push(b[j].clone()); j += 1; } else { out.push(a[i].clone()); i += 1; } }
+        out.extend_from_slice(&a[i..]); out.extend_from_slice(&b[j..]); out
+    }
+    let sorted = go(xs, &mut cmp); *xs = sorted;
+}
+
+// properties set on a function value (validateValue.errors = ...), as JavaScript functions are objects: kept beside
+// the function, by its address, with the function itself so the address stays its own
+thread_local! { pub static ARR_PROPS: RefCell<std::collections::HashMap<usize, (V, Obj)>> = RefCell::new(std::collections::HashMap::new()); }
+fn arr_addr(v: &V) -> Option<usize> { if let V::Arr(r) = v { Some(Rc::as_ptr(r) as *const u8 as usize) } else { None } }
+/// a named (not index) property of a list, as JavaScript arrays carry them
+pub fn arr_prop(v: &V, k: &str) -> Option<V> { let a = arr_addr(v)?; ARR_PROPS.with(|m| m.borrow().get(&a).and_then(|(_, o)| o.get(k))) }
+pub fn set_arr_prop(v: &V, k: &str, x: V) { if let Some(a) = arr_addr(v) { ARR_PROPS.with(|m| { let mut m = m.borrow_mut(); let e = m.entry(a).or_insert_with(|| (v.clone(), Obj::default())); e.1.set(k, x); }); } }
+pub fn arr_props(v: &V) -> Vec<(String, V)> { let Some(a) = arr_addr(v) else { return vec![] }; ARR_PROPS.with(|m| m.borrow().get(&a).map(|(_, o)| o.keys.iter().cloned().zip(o.vals.iter().cloned()).collect()).unwrap_or_default()) }
+thread_local! { pub static FN_PROPS: RefCell<std::collections::HashMap<usize, (V, Obj)>> = RefCell::new(std::collections::HashMap::new()); }
+pub fn fn_prop(f: &V, k: &str) -> Option<V> { if let V::Func(r) = f { let a = Rc::as_ptr(r) as *const u8 as usize; FN_PROPS.with(|m| m.borrow().get(&a).and_then(|(_, o)| o.get(k))) } else { None } }
+pub fn fn_props(f: &V) -> Option<Vec<(String, V)>> { if let V::Func(r) = f { let a = Rc::as_ptr(r) as *const u8 as usize; FN_PROPS.with(|m| m.borrow().get(&a).map(|(_, o)| o.keys.iter().cloned().zip(o.vals.iter().cloned()).collect())) } else { None } }
+
+/// calling a value a step names (fn.call): one that isn't a function throws "<the source> is not a function", as
+/// JavaScript names the expression called
+pub fn call_text(f: &V, args: &[V], text: &str) -> R {
+    if !text.is_empty() && !matches!(f, V::Func(_)) && !matches!(f, V::Obj(o) if o.borrow().class_of.is_some()) { return Err(type_error(&format!("{} is not a function", text))); }
+    call(f, args)
+}
+/// a call whose result is only iterated at once: "a.b is not a function" reads "... or its return value is not iterable"
+pub fn or_not_iterable(r: R) -> R {
+    match r {
+        Err(e) => { let m = to_str(&property(&e, &s("message")).unwrap_or(V::Undef)).unwrap_or_default();
+            if m.ends_with(" is not a function") { Err(type_error(&format!("{} or its return value is not iterable", m))) } else { Err(e) } }
+        r => r,
+    }
+}
+/// decrement(value): a number or BigInt with one taken away, of the same kind (JavaScript's --)
+pub fn decrement(v: &V) -> R { if crate::adapters::js::is_bigint(v) { if let Some(r) = crate::adapters::js::bigint_op("sub", v, &crate::adapters::js::bigint_from_i64(1)) { return r; } } Ok(n(to_num(v)? - 1.0)) }
+/// values of(value): a map's values in order, as Object.values; none for null or undefined
+pub fn values_of(v: &V) -> R {
+    match v {
+        V::Undef | V::Null => Ok(arr(vec![])),
+        V::Arr(xs) => Ok(arr(xs.borrow().clone())),
+        V::Str(_) => { let ks = keys_in(v)?; let ks = if let V::Arr(k) = &ks { k.borrow().clone() } else { vec![] }; let mut out = Vec::new(); for k in ks { out.push(get(v, &to_str(&k)?)?); } Ok(arr(out)) }
+        V::Obj(_) => { let ks = keys_of(v)?; let ks = if let V::Arr(k) = &ks { k.borrow().clone() } else { vec![] }; let mut out = Vec::new(); for k in ks { out.push(property(v, &k)?); } Ok(arr(out)) }
+        V::Host(_) if crate::adapters::js::js_ref_of(v).is_some() => Ok(arr(crate::adapters::js::ref_entries(v).unwrap()?.into_iter().map(|(_, x)| x).collect())),
+        _ => Ok(arr(vec![])),
+    }
+}
+/// a function value called as a method of `this` (a record's function field, store.getValues())
+pub fn call_this(f: &V, this: &V, args: &[V]) -> R { call_with_this(f, this, args, "", "") }
+/// Number.prototype.toFixed(digits): the integer n nearest to x * 10^digits written with digits decimals, the larger n
+/// on an exact tie (so 2.5 -> "3", where Rust's formatting would round half to even); 1e21 and over as toString
+pub fn to_fixed(x: f64, digits: &V) -> R {
+    let d = match digits { V::Undef => 0.0, v => { let f = to_num(v)?; if f.is_nan() { 0.0 } else { f.trunc() } } };
+    if !(0.0..=100.0).contains(&d) { return Err(error("RangeError", "toFixed() digits argument must be between 0 and 100")); }
+    let d = d as usize;
+    if x.is_nan() { return Ok(s("NaN")); }
+    if x.abs() >= 1e21 || x.is_infinite() { return Ok(s(&num_text(x))); }
+    let neg = x < 0.0; let ax = x.abs();
+    // the exact decimal value of the double (every finite double has a finite one), then rounded half up by hand
+    let exact = format!("{:.1100}", ax);
+    let (int, frac) = exact.split_once('.').unwrap_or((&exact, ""));
+    let mut digits_v: Vec<u8> = int.bytes().chain(frac.bytes().take(d)).map(|b| b - b'0').collect();
+    let rest = frac.as_bytes().get(d..).unwrap_or(&[]);
+    if rest.first().map(|b| *b >= b'5').unwrap_or(false) {
+        let mut i = digits_v.len();
+        loop { if i == 0 { digits_v.insert(0, 1); break; } i -= 1; if digits_v[i] == 9 { digits_v[i] = 0; } else { digits_v[i] += 1; break; } }
+    }
+    let txt: String = digits_v.iter().map(|b| (b + b'0') as char).collect();
+    let (ip, fp) = txt.split_at(txt.len() - d);
+    let ip = if ip.is_empty() { "0" } else { ip };
+    let out = if d == 0 { ip.to_string() } else { format!("{}.{}", ip, fp) };
+    // x < 0 keeps its sign even when the digits are all zero ((-0.0001).toFixed(2) is "-0.00"); -0 has none
+    Ok(s(&if neg { format!("-{}", out) } else { out }))
+}
+/// Number.prototype.toString(radix): radix 10 (or none) as ToString; another radix 2..36 digit by digit as V8 writes
+/// it (DoubleToRadixCString): fraction digits only up to the double's own precision, rounded half to even, then the
+/// integer part, with digits past 2^53 written as zeros
+pub fn num_to_radix(x: f64, radix: &V) -> R {
+    let r = match radix { V::Undef => 10.0, v => to_num(v)?.trunc() };
+    if !(2.0..=36.0).contains(&r) { return Err(error("RangeError", "toString() radix must be between 2 and 36")); }
+    if r == 10.0 || x.is_nan() || x.is_infinite() { return Ok(s(&num_text(x))); }
+    let radix = r as u32; let rf = r;
+    const CH: &[u8; 36] = b"0123456789abcdefghijklmnopqrstuvwxyz";
+    let neg = x < 0.0; let value = x.abs();
+    let mut integer = value.floor(); let mut fraction = value - integer;
+    let next_up = |v: f64| f64::from_bits(v.to_bits() + 1);
+    let mut delta = (0.5 * (next_up(value) - value)).max(next_up(0.0));
+    let mut frac: Vec<u8> = Vec::new();
+    if fraction >= delta {
+        loop {
+            fraction *= rf; delta *= rf;
+            let digit = fraction as u32; frac.push(CH[digit as usize]); fraction -= digit as f64;
+            if fraction > 0.5 || (fraction == 0.5 && digit & 1 == 1) {
+                if fraction + delta > 1.0 {
+                    // carry back through the digits already written
+                    loop {
+                        match frac.pop() {
+                            None => { integer += 1.0; break; }
+                            Some(c) => { let d = if c > b'9' { (c - b'a' + 10) as u32 } else { (c - b'0') as u32 }; if d + 1 < radix { frac.push(CH[(d + 1) as usize]); break; } }
+                        }
+                    }
+                    break;
+                }
+            }
+            if fraction < delta { break; }
+        }
+    }
+    let exponent = |v: f64| -> i64 { let e = ((v.to_bits() >> 52) & 0x7ff) as i64; if e == 0 { 1 - 1075 } else { e - 1075 } };
+    let mut int: Vec<u8> = Vec::new();
+    while exponent(integer / rf) > 0 { integer /= rf; int.push(b'0'); }
+    loop { let rem = integer % rf; int.push(CH[rem as usize]); integer = (integer - rem) / rf; if integer <= 0.0 { break; } }
+    if neg { int.push(b'-'); }
+    int.reverse();
+    let mut out = String::from_utf8(int).unwrap();
+    if !frac.is_empty() { out.push('.'); out.push_str(std::str::from_utf8(&frac).unwrap()); }
+    Ok(s(&out))
+}
+/// number of(v): JavaScript's unary + (ToNumber after ToPrimitive), a TypeError for a BigInt or a symbol
+pub fn number_of(v: &V) -> R {
+    let p = prim(v)?;
+    if crate::adapters::js::is_bigint(&p) { return Err(type_error("Cannot convert a BigInt value to a number")); }
+    if crate::adapters::js::is_symbol(&p) { return Err(type_error("Cannot convert a Symbol value to a number")); }
+    Ok(n(to_num(&p)?))
+}
+/// loose equal(a, b): JavaScript's == (IsLooselyEqual): same kinds compare strictly, null equals undefined, numbers
+/// against text, booleans as numbers, BigInts against numbers and text by value, an object by its primitive value
+pub fn loose_equal(a: &V, b: &V) -> R {
+    use crate::adapters::js::{is_bigint, is_symbol, big, parse_bigint};
+    let is_obj = |v: &V| matches!(v, V::Arr(_) | V::Obj(_) | V::Func(_)) || (matches!(v, V::Host(_)) && !is_bigint(v) && !is_symbol(v));
+    let kind = |v: &V| -> u8 { match v { V::Undef | V::Null => 0, V::Bool(_) => 1, V::Num(_) => 2, V::Str(_) => 3, _ if is_bigint(v) => 4, _ if is_symbol(v) => 5, _ => 6 } };
+    let (ka, kb) = (kind(a), kind(b));
+    if ka == 0 || kb == 0 { return Ok(V::Bool(ka == kb)); }
+    if ka == kb { return Ok(V::Bool(strict_eq(a, b))); }
+    if ka == 1 { return loose_equal(&n(to_num(a)?), b); }
+    if kb == 1 { return loose_equal(a, &n(to_num(b)?)); }
+    match (ka, kb) {
+        (2, 3) => return Ok(V::Bool(match a { V::Num(x) => *x == to_num(b)?, _ => false })),
+        (3, 2) => return loose_equal(b, a),
+        (4, 3) | (3, 4) => { let (bi, t) = if ka == 4 { (a, b) } else { (b, a) }; let t = to_str(t)?; return Ok(V::Bool(parse_bigint(&t).map(|x| Some(&x) == big(bi)).unwrap_or(false))); }
+        (4, 2) | (2, 4) => { let (bi, x) = if ka == 4 { (a, b) } else { (b, a) }; let x = to_num(x)?; if !x.is_finite() || x.fract() != 0.0 { return Ok(V::Bool(false)); } return Ok(V::Bool(parse_bigint(&format!("{:.0}", x)).as_ref() == big(bi))); }
+        _ => {}
+    }
+    if is_obj(a) && !is_obj(b) { return loose_equal(&prim(a)?, b); }
+    if is_obj(b) && !is_obj(a) { return loose_equal(a, &prim(b)?); }
+    Ok(V::Bool(false))
+}
+/// sublist(list, start from 1 (negative from the end), length?) = the items from there, as many as length (or to the end)
+pub fn sublist(xs: &V, start: &V, len: &V) -> R {
+    let V::Arr(xs) = xs else { return Ok(V::Null) };
+    let xs = xs.borrow(); let l = xs.len() as f64;
+    let st = to_num(start)?; let from = if st < 0.0 { l + st } else { st - 1.0 };
+    let from = if from.is_nan() { 0.0 } else { from.max(0.0).min(l) };
+    let to = match len { V::Undef | V::Null => l, _ => { let k = to_num(len)?; if k.is_nan() { from } else { (from + k.trunc()).max(from).min(l) } } };
+    Ok(arr(xs[from as usize..to as usize].to_vec()))
+}
+/// the key JavaScript makes of a value used as one ({[k]: v}, o[k]): a symbol as it is, anything else its text
+/// time.now: milliseconds since 1970 (UTC), the host's clock in WebAssembly (Date.now, a test's fake one included)
+#[cfg(target_arch = "wasm32")]
+pub fn time_now() -> R { crate::bridge::host_global("Date.now", &[]) }
+#[cfg(not(target_arch = "wasm32"))]
+pub fn time_now() -> R { Ok(n(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as f64).unwrap_or(0.0))) }
+/// format time(millis, layout): new Date(Number(millis)).toISOString(), with layout "rfc3339 nano" dropping the
+/// fraction's trailing zeros (and its dot when nothing is left) and "rfc3339" dropping the fraction
+pub fn format_time(ms: &V, layout: &V) -> R {
+    let t = to_num(ms)?;
+    if !t.is_finite() || t.abs() > 8.64e15 { return Err(error("RangeError", "Invalid time value")); }
+    let t = t.trunc() as i64;
+    let (days, rem) = (t.div_euclid(86_400_000), t.rem_euclid(86_400_000));
+    // the civil date of a day count (Howard Hinnant's days_from_civil, inverted)
+    let z = days + 719_468; let era = z.div_euclid(146_097); let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100); let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1; let m = if mp < 10 { mp + 3 } else { mp - 9 }; let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+    let year = if (0..=9999).contains(&y) { format!("{:04}", y) } else { format!("{}{:06}", if y < 0 { '-' } else { '+' }, y.abs()) };
+    let iso = format!("{}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}Z", year, m, d, rem / 3_600_000, rem / 60_000 % 60, rem / 1000 % 60, rem % 1000);
+    let layout = match layout { V::Str(l) => l.to_string(), _ => String::new() };
+    Ok(s(&match layout.as_str() {
+        "rfc3339 nano" => { let b = iso.trim_end_matches('Z').trim_end_matches('0'); format!("{}Z", b.strip_suffix('.').unwrap_or(b)) }
+        "rfc3339" => format!("{}Z", &iso[..iso.rfind('.').unwrap()]),
+        _ => iso,
+    }))
+}
+pub fn property_key(k: &V) -> R {
+    if crate::adapters::js::is_symbol(k) { return Ok(k.clone()); }
+    match k { V::Str(_) => Ok(k.clone()), _ => Ok(s(&to_str(&prim(k)?)?)) }
+}
+/// text position(a, b) = a.indexOf(b): in a text, where b first comes in UTF-16 units (-1 when it doesn't); in a list,
+/// the first item strictly equal to b; any other object's own indexOf
+pub fn text_position(a: &V, b: &V) -> R {
+    match a {
+        V::Arr(xs) => Ok(n(xs.borrow().iter().position(|x| strict_eq(x, b)).map(|i| i as f64).unwrap_or(-1.0))),
+        V::Str(t) => {
+            let (h, f) = (u16s(t), u16s(&to_str(b)?));
+            if f.is_empty() { return Ok(n(0.0)); }
+            Ok(n(h.windows(f.len()).position(|w| w == &f[..]).map(|i| i as f64).unwrap_or(-1.0)))
+        }
+        _ => method_call(a, &s("indexOf"), &[b.clone()], false, false, "indexOf"),
+    }
+}
+
+// ---- JavaScript's object model: prototypes, class values, accessors -----------------------------------------------
+// A class used as a value is one object per class (class_value): new and calls make instances, its "prototype" is one
+// object per class (proto_object) holding what the model writes onto it (a mixin's methods) besides the class's own
+// methods, and its statics. Every object reads through its prototype chain: its own keys, then each prototype's.
+thread_local! {
+    static CLASS_VALUES: RefCell<Vec<(&'static str, V)>> = RefCell::new(Vec::new());
+    static PROTO_OBJS: RefCell<Vec<(&'static str, V)>> = RefCell::new(Vec::new());
+    static OBJECT_PROTO_V: V = V::Obj(Rc::new(RefCell::new(Obj { pobj: Some(V::Null), ..Default::default() })));
+    static FUNCTION_PROTO: V = V::Obj(Rc::new(RefCell::new(Obj::default())));
+    static ARRAY_PROTO: V = V::Obj(Rc::new(RefCell::new(Obj::default())));
+    static INITED: std::cell::Cell<bool> = std::cell::Cell::new(false);
+}
+/// Object.prototype: the one prototype every plain object has
+// each holds its built-in methods (read as values: Object.prototype.toString.call(x)), filled on first use
+fn builtin_proto(p: &V, of: &str, keys: &[&str]) -> V {
+    if let V::Obj(o) = p { if o.borrow().keys.is_empty() {
+        let mut o = o.borrow_mut();
+        for k in keys { o.set(k, V::Func(Rc::new(Func::Builtin(format!("{}.prototype.{}", of, k))))); }
+    } }
+    p.clone()
+}
+pub fn object_proto() -> V { OBJECT_PROTO_V.with(|v| builtin_proto(v, "Object", &["hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toString", "toLocaleString", "valueOf"])) }
+pub fn function_proto() -> V { FUNCTION_PROTO.with(|v| builtin_proto(v, "Function", &["call", "apply", "bind", "toString"])) }
+pub fn array_proto() -> V { ARRAY_PROTO.with(|v| builtin_proto(v, "Array", ARRAY_METHODS)) }
+/// the class itself as a value, one per class
+pub fn class_value(c: &Rc<Class>) -> V {
+    if let Some(v) = CLASS_VALUES.with(|m| m.borrow().iter().find(|(id, _)| *id == c.id).map(|(_, v)| v.clone())) { return v; }
+    let v = V::Obj(Rc::new(RefCell::new(Obj { class_of: Some(c.clone()), ..Default::default() })));
+    CLASS_VALUES.with(|m| m.borrow_mut().push((c.id, v.clone())));
+    v
+}
+/// a class by its model id as a value ({"@type": "class", class} in the model)
+pub fn class_value_of(id: &V) -> V {
+    let id = to_str(id).unwrap_or_default();
+    match crate::model::class(&id) { Some(c) => class_value(&c), None => obj(vec![("@type", s("class")), ("class", s(&id))]) }
+}
+/// a class's prototype object, one per class: its [[Prototype]] its base's prototype object, else Object.prototype
+pub fn proto_object(c: &Rc<Class>) -> V {
+    if let Some(v) = PROTO_OBJS.with(|m| m.borrow().iter().find(|(id, _)| *id == c.id).map(|(_, v)| v.clone())) { return v; }
+    let up = match c.parent { Some(p) => proto_object(&p()), None => object_proto() };
+    let v = V::Obj(Rc::new(RefCell::new(Obj { proto_of: Some(c.clone()), pobj: Some(up), ..Default::default() })));
+    PROTO_OBJS.with(|m| m.borrow_mut().push((c.id, v.clone())));
+    v
+}
+/// Object.getPrototypeOf(v)
+pub fn proto_of_value(v: &V) -> V {
+    match v {
+        V::Obj(o) => {
+            let ob = o.borrow();
+            if let Some(p) = &ob.pobj { return p.clone(); }
+            if let Some(c) = &ob.proto { return proto_object(c); }
+            if let Some(c) = &ob.class_of { return match c.parent { Some(p) => class_value(&p()), None => function_proto() }; }
+            if ob.class.is_some() { return object_proto(); }
+            object_proto()
+        }
+        V::Arr(_) => array_proto(),
+        // the host's own values: their prototypes as the host has them (a class's parent class, a node's prototype)
+        V::Func(f) if matches!(&**f, Func::Host(_)) => crate::bridge::host_global("__fn.proto", &[v.clone()]).unwrap_or_else(|_| function_proto()),
+        V::Host(_) if crate::adapters::js::js_ref_of(v).is_some() => crate::bridge::host_global("__ref.proto", &[n(crate::adapters::js::js_ref_of(v).unwrap() as f64)]).unwrap_or_else(|_| object_proto()),
+        V::Func(_) => function_proto(),
+        V::Undef | V::Null => V::Null,
+        _ => object_proto(),
+    }
+}
+/// p is on v's prototype chain (instanceof)
+pub fn in_chain(v: &V, p: &V) -> bool {
+    let live = |x: &V| crate::adapters::js::js_ref_of(x).is_some();
+    if !matches!(v, V::Obj(_) | V::Arr(_) | V::Func(_)) && !live(v) { return false; }
+    let mut cur = proto_of_value(v);
+    for _ in 0..10_000 { if strict_eq(&cur, p) { return true; } if !matches!(cur, V::Obj(_)) && !live(&cur) { return false; } cur = proto_of_value(&cur); }
+    false
+}
+/// what an object itself holds beyond its plain keys: an accessor (called with this), a class value's prototype, name
+/// and statics, a prototype object's constructor and its class's methods
+pub fn own_virtual(o: &V, key: &str, this: &V) -> Result<Option<V>, V> {
+    let V::Obj(r) = o else { return Ok(None) };
+    let (getter, class_of, proto_of) = { let ob = r.borrow(); (ob.getters.iter().find(|(k, _, _)| k == key).map(|(_, g, _)| g.clone()), ob.class_of.clone(), ob.proto_of.clone()) };
+    if let Some(g) = getter { return if matches!(g, V::Undef) { Ok(Some(V::Undef)) } else { call_with_this(&g, this, &[], "", key).map(Some) }; }
+    if let Some(c) = class_of {
+        if key == "prototype" { return Ok(Some(proto_object(&c))); }
+        if key == "name" { return Ok(Some(s(c.name))); }
+        if let Some((_, f, takes_this)) = c.statics.iter().find(|(m, _, _)| *m == key) { return Ok(Some(if *takes_this { method_value(*f, vec![], key) } else { proc_value(*f, vec![], key) })); }
+    }
+    if let Some(c) = proto_of {
+        if key == "constructor" { return Ok(Some(class_value(&c))); }
+        if let Some((_, f)) = c.methods.iter().find(|(m, _)| *m == key) { return Ok(Some(method_value(*f, vec![], key))); }
+    }
+    Ok(None)
+}
+/// v[key] past v's own plain keys: v's own virtual members, then each prototype's keys and members, this staying v
+pub fn find_member(v: &V, key: &str) -> Result<Option<V>, V> {
+    if let Some(x) = own_virtual(v, key, v)? { return Ok(Some(x)); }
+    let mut cur = proto_of_value(v);
+    for _ in 0..10_000 {
+        let V::Obj(r) = &cur else { return Ok(None) };
+        if let Some(x) = r.borrow().get(key) { return Ok(Some(x)); }
+        if let Some(x) = own_virtual(&cur, key, v)? { return Ok(Some(x)); }
+        cur = proto_of_value(&cur);
+    }
+    Ok(None)
+}
+/// the setter of an accessor on v or its chain
+fn setter_of(v: &V, key: &str) -> Option<V> {
+    let mut cur = v.clone();
+    for _ in 0..10_000 {
+        let V::Obj(r) = &cur else { return None };
+        { let ob = r.borrow(); if ob.keys.iter().any(|k| k == key) { return None; } if let Some((_, _, set)) = ob.getters.iter().find(|(k, _, _)| k == key) { return if matches!(set, V::Undef) { None } else { Some(set.clone()) }; } }
+        cur = proto_of_value(&cur);
+    }
+    None
+}
+/// Object.create(proto, props?)
+pub fn object_create(p: &V, props: &V) -> R {
+    if !matches!(p, V::Obj(_) | V::Null | V::Arr(_) | V::Func(_)) { return Err(type_error(&format!("Object prototype may only be an Object or null: {}", to_str(p).unwrap_or_default()))); }
+    let o = V::Obj(Rc::new(RefCell::new(Obj { pobj: Some(p.clone()), ..Default::default() })));
+    if let V::Obj(ps) = props { let es: Vec<(String, V)> = { let b = ps.borrow(); b.keys.iter().cloned().zip(b.vals.iter().cloned()).collect() }; for (k, d) in es { define_property(&o, &s(&k), &d)?; } }
+    Ok(o)
+}
+/// Object.setPrototypeOf(o, proto)
+pub fn set_proto(o: &V, p: &V) -> R { if let V::Obj(r) = o { r.borrow_mut().pobj = Some(p.clone()); } Ok(o.clone()) }
+/// Object.defineProperty(o, key, {value | get, set}): an accessor kept as one, a value set as a key
+pub fn define_property(o: &V, k: &V, d: &V) -> R {
+    let key = key_of(k)?;
+    let (get, set, value) = (property(d, &s("get"))?, property(d, &s("set"))?, property(d, &s("value"))?);
+    match o {
+        V::Obj(r) => {
+            if !matches!(get, V::Undef) || !matches!(set, V::Undef) { let mut ob = r.borrow_mut(); ob.remove(&key); ob.getters.retain(|(x, _, _)| *x != key); ob.getters.push((key, get, set)); }
+            else { let mut ob = r.borrow_mut(); ob.getters.retain(|(x, _, _)| *x != key); ob.set(&key, value); }
+        }
+        V::Func(_) => { put(o, &s(&key), value)?; }
+        _ => return Err(type_error("Object.defineProperty called on non-object")),
+    }
+    Ok(o.clone())
+}
+thread_local! {
+    static INIT_THROW: RefCell<Option<V>> = RefCell::new(None);
+    static MODULE_LOADS: std::cell::Cell<bool> = std::cell::Cell::new(false);
+    static MODULE_INITS: RefCell<Vec<(String, Option<V>)>> = RefCell::new(Vec::new());
+}
+/// the face runs each module's top level when that module loads, as JavaScript does, instead of all before the first call
+pub fn module_loads() { MODULE_LOADS.with(|c| c.set(true)); }
+/// one module's top level, once: a throw there is answered again on each later load of the module
+pub fn module_init(module: &str, steps: &[ProcFn]) -> Result<(), V> {
+    if let Some(was) = MODULE_INITS.with(|m| m.borrow().iter().find(|(k, _)| k == module).map(|(_, e)| e.clone())) { return match was { Some(e) => Err(e), None => Ok(()) }; }
+    MODULE_INITS.with(|m| m.borrow_mut().push((module.to_string(), None)));
+    for f in steps { if let Err(e) = f(&[], &[]) { MODULE_INITS.with(|m| { if let Some(x) = m.borrow_mut().iter_mut().find(|(k, _)| k == module) { x.1 = Some(e.clone()); } }); return Err(e); } }
+    Ok(())
+}
+/// forget that the top levels ran: the next library_init runs its steps (one model of several, each registered once)
+pub fn library_init_reset() { INITED.with(|c| c.set(false)); INIT_THROW.with(|t| *t.borrow_mut() = None); }
+/// the library's top levels, run once before its first call
+pub fn library_init(steps: &[ProcFn]) -> Result<(), V> {
+    // a face that loads module by module runs each module's top level itself (init:<module>)
+    if MODULE_LOADS.with(|c| c.get()) { return Ok(()); }
+    // once; a top level that threw answers that throw on every later call, as the JavaScript runtime does
+    if INITED.with(|c| c.replace(true)) { return INIT_THROW.with(|t| match &*t.borrow() { Some(e) => Err(e.clone()), None => Ok(()) }); }
+    for f in steps { if let Err(e) = f(&[], &[]) { INIT_THROW.with(|t| *t.borrow_mut() = Some(e.clone())); return Err(e); } }
+    Ok(())
+}

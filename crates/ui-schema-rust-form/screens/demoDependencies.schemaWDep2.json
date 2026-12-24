@@ -1,0 +1,40 @@
+{
+ "name": "demoDependencies.schemaWDep2",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoDependencies.js#schemaWDep2",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "country_eu": {
+    "type": "boolean",
+    "deleteOnEmpty": true
+   },
+   "country_canada": {
+    "type": "boolean",
+    "deleteOnEmpty": true
+   }
+  },
+  "dependencies": {
+   "country_eu": {
+    "properties": {
+     "privacy": {
+      "type": "boolean"
+     },
+     "maple_trees": {
+      "minimum": 10
+     }
+    },
+    "required": [
+     "privacy"
+    ]
+   },
+   "country_canada": {
+    "properties": {
+     "maple_trees": {
+      "type": "number",
+      "deleteOnEmpty": true
+     }
+    }
+   }
+  }
+ }
+}

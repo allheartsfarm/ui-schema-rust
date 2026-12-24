@@ -1,0 +1,78 @@
+{
+ "name": "demoReferencing.schemaDemoReferencingNetworkB",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoReferencing.js#schemaDemoReferencingNetworkB",
+ "schema": {
+  "$id": "http://localhost:4200/api/demo-referencing-network-b.json",
+  "type": "object",
+  "$defs": {
+   "country": {
+    "type": "string",
+    "$anchor": "country",
+    "widget": "Select",
+    "enum": [
+     "Germany",
+     "Austria",
+     "Ireland"
+    ]
+   }
+  },
+  "properties": {
+   "address": {
+    "type": "object",
+    "allOf": [
+     {
+      "properties": {
+       "manager": {
+        "$id": "http://localhost:4200/api/non-existing-schema.json",
+        "type": "object",
+        "widget": "FormGroup",
+        "$defs": {
+         "country": {
+          "type": "string",
+          "$anchor": "country",
+          "widget": "Select",
+          "enum": [
+           "ES",
+           "AT",
+           "CH",
+           "UK"
+          ]
+         }
+        },
+        "properties": {
+         "person": {
+          "$ref": "api/user-schema.json"
+         },
+         "country": {
+          "$ref": "#country"
+         }
+        }
+       }
+      }
+     },
+     {
+      "$ref": "/api/address-schema.json"
+     },
+     {
+      "properties": {
+       "country": {
+        "enum": [
+         "United-Kingdom",
+         "Scotland",
+         "Ireland",
+         "Wales"
+        ]
+       },
+       "business_country": {
+        "$ref": "#country"
+       }
+      }
+     },
+     {
+      "$ref": "http://localhost:4200/api/user-schema.json"
+     }
+    ]
+   }
+  }
+ }
+}

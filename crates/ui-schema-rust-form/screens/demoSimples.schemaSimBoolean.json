@@ -1,0 +1,26 @@
+{
+ "name": "demoSimples.schemaSimBoolean",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaSimBoolean",
+ "schema": {
+  "type": "boolean",
+  "view": {
+   "sizeXs": 12
+  }
+ },
+ "steps": [
+  {
+   "do": [
+    "click",
+    "switch",
+    "widget.title"
+   ]
+  },
+  {
+   "do": [
+    "click",
+    "switch",
+    "widget.title"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "name": "demoConditional.schemaWConditional1",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoConditional.js#schemaWConditional1",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "country": {
+    "type": "string",
+    "widget": "Select",
+    "enum": [
+     "usa",
+     "canada",
+     "eu",
+     "de"
+    ],
+    "default": "eu"
+   }
+  },
+  "required": [
+   "country"
+  ],
+  "allOf": [
+   {
+    "if": {
+     "properties": {
+      "country": {
+       "type": "string",
+       "const": "canada"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "maple_trees": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "country": {
+       "type": "string",
+       "enum": [
+        "eu",
+        "de"
+       ]
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "privacy": {
+       "type": "boolean"
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "country": {
+       "type": "string",
+       "const": "de"
+      }
+     }
+    },
+    "then": {
+     "required": [
+      "privacy"
+     ],
+     "properties": {
+      "privacy": {
+       "const": true
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "country": {
+       "type": "string",
+       "const": "usa"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "nickname": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

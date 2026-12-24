@@ -1,0 +1,192 @@
+{
+ "name": "demoReferencing.schemaDemoReferencing",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoReferencing.js#schemaDemoReferencing",
+ "schema": {
+  "$id": "http://localhost:4200/api/demo-referencing.json",
+  "type": "object",
+  "widget": "Accordions",
+  "title": "headline",
+  "view": {
+   "spacing": 0,
+   "noGrid": true
+  },
+  "definitions": {
+   "country_0": {
+    "type": "string",
+    "$id": "#country_id",
+    "widget": "Select",
+    "enum": [
+     "germany",
+     "austria",
+     "swiss",
+     "france",
+     "denmark"
+    ]
+   },
+   "country_1": {
+    "type": "string",
+    "$anchor": "country_anchor",
+    "widget": "Select",
+    "enum": [
+     "germany",
+     "austria",
+     "swiss",
+     "france",
+     "denmark"
+    ]
+   },
+   "germany": {
+    "type": "string",
+    "$anchor": "germany",
+    "const": "germany"
+   },
+   "address": {
+    "type": "object",
+    "properties": {
+     "street_address": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "country": {
+      "$ref": "#country_anchor"
+     }
+    },
+    "required": [
+     "street_address",
+     "city",
+     "state"
+    ]
+   },
+   "address_id": {
+    "$id": "#address_id",
+    "type": "object",
+    "properties": {
+     "street_address": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "country": {
+      "$ref": "#country_id"
+     }
+    },
+    "required": [
+     "street_address",
+     "city",
+     "state"
+    ]
+   },
+   "address_germany": {
+    "$id": "#address_germany",
+    "type": "object",
+    "properties": {
+     "country": {
+      "default": "germany"
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "type": "object",
+       "properties": {
+        "country": {
+         "$ref": "#germany"
+        }
+       },
+       "required": [
+        "country"
+       ]
+      },
+      "then": {
+       "properties": {
+        "privacy": {
+         "type": "boolean"
+        }
+       }
+      },
+      "else": {
+       "properties": {}
+      }
+     },
+     {
+      "$ref": "#address_id"
+     }
+    ]
+   },
+   "person": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "children": {
+      "type": "array",
+      "widget": "GenericList",
+      "items": {
+       "$ref": "#/definitions/person"
+      },
+      "default": []
+     }
+    }
+   }
+  },
+  "properties": {
+   "address": {
+    "$ref": "#/definitions/address"
+   },
+   "address_id": {
+    "$ref": "#address_id"
+   },
+   "address_germany": {
+    "$ref": "#address_germany"
+   },
+   "shipping_address": {
+    "allOf": [
+     {
+      "$ref": "#/definitions/address"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "widget": "Select",
+        "enum": [
+         "residential",
+         "business"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ]
+     }
+    ]
+   },
+   "support_request": {
+    "$ref": "/api/definitions.json#/support_request"
+   },
+   "person": {
+    "$ref": "#/definitions/person",
+    "info": [
+     "List of persons and their related children, begin with the oldest known person."
+    ]
+   },
+   "simple_string": {
+    "type": "string"
+   },
+   "simple_boolean": {
+    "type": "boolean"
+   }
+  }
+ }
+}

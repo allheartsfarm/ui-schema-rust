@@ -1,0 +1,31 @@
+{
+ "name": "demoDependencies.schemaWDep1",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoDependencies.js#schemaWDep1",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "name": {
+    "type": "string"
+   },
+   "credit_card": {
+    "type": "string",
+    "deleteOnEmpty": true
+   }
+  },
+  "required": [
+   "name"
+  ],
+  "dependentSchemas": {
+   "credit_card": {
+    "properties": {
+     "billing_address": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "billing_address"
+    ]
+   }
+  }
+ }
+}

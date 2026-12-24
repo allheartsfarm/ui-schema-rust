@@ -1,0 +1,29 @@
+{
+ "name": "demoSimples.schemaSimString",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaSimString",
+ "schema": {
+  "type": "string",
+  "title": "Simple Text",
+  "view": {
+   "sizeXs": 12
+  }
+ },
+ "steps": [
+  {
+   "do": [
+    "type",
+    "textbox",
+    "Simple Text",
+    "hello world"
+   ]
+  },
+  {
+   "do": [
+    "type",
+    "textbox",
+    "Simple Text",
+    ""
+   ]
+  }
+ ]
+}

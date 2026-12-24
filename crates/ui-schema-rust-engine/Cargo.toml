@@ -1,0 +1,15 @@
+[package]
+name = "ui-schema-rust-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Unofficial: UI Schema's @ui-schema/react (bemit), translated to Rust by a pipeline"
+license = "MIT"
+repository = "https://github.com/allheartsfarm/ui-schema-rust"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", features = ["ui-native"] }
+ui-schema-rust = { path = "../ui-schema-rust" }

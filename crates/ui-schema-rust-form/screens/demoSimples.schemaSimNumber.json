@@ -1,0 +1,29 @@
+{
+ "name": "demoSimples.schemaSimNumber",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaSimNumber",
+ "schema": {
+  "type": "number",
+  "title": "Simple Number",
+  "view": {
+   "sizeXs": 12
+  }
+ },
+ "steps": [
+  {
+   "do": [
+    "type",
+    "spinbutton",
+    "Simple Number",
+    "12.5"
+   ]
+  },
+  {
+   "do": [
+    "type",
+    "spinbutton",
+    "Simple Number",
+    "-3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "name": "demoTable.schemaDemoTableAdvanced",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoTable.js#schemaDemoTableAdvanced",
+ "schema": {
+  "type": "object",
+  "widget": "TableAdvanced",
+  "properties": {
+   "name": {
+    "type": "string"
+   },
+   "options": {
+    "type": "object",
+    "properties": {
+     "filter": {
+      "limit": {
+       "type": "number"
+      }
+     },
+     "summary": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "pagination": {
+      "limit": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   "data": {
+    "type": "array",
+    "widget": "Table",
+    "default": [
+     [
+      "Projekt No1",
+      2,
+      {
+       "from": "2021-03-11",
+       "till": "2021-03-27"
+      },
+      150.6
+     ]
+    ],
+    "view": {
+     "dense": true,
+     "hideTitle": true,
+     "rowsShowAll": true
+    },
+    "items": {
+     "type": "array",
+     "items": [
+      {
+       "type": [
+        "string",
+        "null"
+       ],
+       "default": null,
+       "title": "Name"
+      },
+      {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "default": null,
+       "title": "ID"
+      },
+      {
+       "type": [
+        "object",
+        "null"
+       ],
+       "default": null,
+       "title": "DateRange",
+       "properties": {
+        "from": {
+         "type": "string",
+         "format": "date",
+         "title": "Date From",
+         "view": {
+          "shrink": true,
+          "sizeXs": 6
+         }
+        },
+        "till": {
+         "type": "string",
+         "format": "date",
+         "title": "Date Till",
+         "view": {
+          "shrink": true,
+          "sizeXs": 6
+         }
+        }
+       }
+      },
+      {
+       "type": [
+        "number",
+        "null"
+       ],
+       "default": null,
+       "title": "Revenue",
+       "multipleOf": 0.01
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "name": "demoSimples.schemaSimSelect",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaSimSelect",
+ "schema": {
+  "type": "array",
+  "widget": "SelectMulti",
+  "items": {
+   "oneOf": [
+    {
+     "const": "left"
+    },
+    {
+     "const": "center"
+    },
+    {
+     "const": "right"
+    }
+   ]
+  },
+  "view": {
+   "sizeXs": 12
+  }
+ },
+ "data": []
+}

@@ -1,0 +1,50 @@
+{
+ "name": "demoTable.schemaDemoTableMap",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoTable.js#schemaDemoTableMap",
+ "schema": {
+  "type": "array",
+  "widget": "Table",
+  "view": {
+   "dense": true
+  },
+  "items": {
+   "type": "object",
+   "rowSortOrder": [
+    "id",
+    "date",
+    "name",
+    "revenue",
+    "finished"
+   ],
+   "properties": {
+    "name": {
+     "type": "string",
+     "title": "Name"
+    },
+    "id": {
+     "type": "integer",
+     "title": "ID"
+    },
+    "date": {
+     "type": "string",
+     "format": "date",
+     "title": "Date",
+     "view": {
+      "shrink": true
+     }
+    },
+    "revenue": {
+     "type": "number",
+     "title": "Revenue",
+     "multipleOf": 0.1
+    },
+    "finished": {
+     "type": "boolean",
+     "title": "Finished",
+     "default": true
+    }
+   }
+  }
+ },
+ "data": []
+}

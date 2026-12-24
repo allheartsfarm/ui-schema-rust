@@ -1,0 +1,48 @@
+{
+ "name": "demoSimples.schemaSimCheck",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoSimples.js#schemaSimCheck",
+ "schema": {
+  "type": "array",
+  "widget": "OptionsCheck",
+  "items": {
+   "oneOf": [
+    {
+     "const": "left"
+    },
+    {
+     "const": "center"
+    },
+    {
+     "const": "right"
+    }
+   ]
+  },
+  "view": {
+   "sizeXs": 12
+  }
+ },
+ "steps": [
+  {
+   "do": [
+    "click",
+    "checkbox",
+    "Left"
+   ]
+  },
+  {
+   "do": [
+    "click",
+    "checkbox",
+    "Right"
+   ]
+  },
+  {
+   "do": [
+    "click",
+    "checkbox",
+    "Left"
+   ]
+  }
+ ],
+ "data": []
+}

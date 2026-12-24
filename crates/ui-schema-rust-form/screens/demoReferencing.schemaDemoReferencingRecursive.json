@@ -1,0 +1,34 @@
+{
+ "name": "demoReferencing.schemaDemoReferencingRecursive",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoReferencing.js#schemaDemoReferencingRecursive",
+ "schema": {
+  "$id": "http://localhost:4200/api/demo-referencing.json",
+  "type": "object",
+  "view": {
+   "spacing": 0,
+   "noGrid": true
+  },
+  "definitions": {
+   "person": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "children": {
+      "type": "array",
+      "widget": "GenericList",
+      "items": {
+       "$ref": "#/definitions/person"
+      }
+     }
+    }
+   }
+  },
+  "properties": {
+   "person": {
+    "$ref": "#/definitions/person"
+   }
+  }
+ }
+}
