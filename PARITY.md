@@ -24,6 +24,22 @@ original test and its file and line).
 The translator proves these on the same Rust code compiled to WebAssembly, with the original's own jest suite and its
 recorded calls; the counts of those runs are published with the translator, not here.
 
+## Known differences
+
+The original's whole test run recorded and replayed with each package swapped for this Rust code (compiled to WebAssembly); each call matched with the original's answer. Writer commit 4d83377c, Dec 24 2026.
+
+| Package | Same | Different | Not compared |
+| --- | --- | --- | --- |
+| `@ui-schema/json-pointer` | 559 | 0 | 4 |
+| `@ui-schema/ui-schema` | 2821 | 52 | 1455 (mostly calls made inside Rust (recursion), which have no JavaScript call to pair with) |
+| `@ui-schema/json-schema` | 2796 | 0 | 15 |
+
+The answers that differ come from 3 causes, each being fixed in the translator:
+
+- `for...in` over an Immutable.js value visits nothing in Rust, so `is_equal_object_contents(Map{k:1}, {})` answers true where the original answers false
+- `is_equal_object(prev, next)` answers false where the original answers true when the props object or a function in it is made anew on each render (6 argument sets, 12 calls)
+- the root branch's value function is anonymous in the original and named `value` in Rust (`walk_branch`, 40 calls)
+
 ## The writer's own report
 
 - Processes written: 255
