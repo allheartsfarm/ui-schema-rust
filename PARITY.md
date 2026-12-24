@@ -10,7 +10,7 @@ original test and its file and line).
 | Test target | Passed | Failed |
 | --- | --- | --- |
 | lib | 4 | 0 |
-| ui_schema | 111 | 0 |
+| ui_schema | 334 | 0 |
 | a11y | 3 | 0 |
 | app_bars | 16 | 0 |
 | badges | 9 | 0 |
@@ -63,15 +63,15 @@ original test and its file and line).
 | tree_breadcrumbs_divider | 4 | 0 |
 | typography | 14 | 0 |
 | screens | 1 | 0 |
-| json_pointer | 54 | 0 |
-| json_schema | 154 | 0 |
+| json_pointer | 59 | 0 |
+| json_schema | 661 | 0 |
 | doc | 0 | 0 |
 
 ## Not translated to Rust tests yet
 
-- `@ui-schema/json-pointer`: 5 passes a function written in the test (JavaScript source)
-- `@ui-schema/ui-schema`: 223 a test program (several steps, or values read from files)
-- `@ui-schema/json-schema`: 506 a test program (several steps, or values read from files); 1 calls a library function inside the test's values
+- `@ui-schema/json-pointer`: none
+- `@ui-schema/ui-schema`: none
+- `@ui-schema/json-schema`: none
 
 The translator proves these on the same Rust code compiled to WebAssembly, with the original's own jest suite and its
 recorded calls; the counts of those runs are published with the translator, not here.

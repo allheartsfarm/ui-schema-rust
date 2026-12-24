@@ -241,8 +241,9 @@ pub fn value_of(f: rt::ProcFn) -> Result<Value> { call(f, vec![]) }
 #[doc(hidden)]
 pub mod __translated {
     pub use crate::rt::{arr, n, obj, s, Obj, V};
+    /// the runtime's value rules, for the generated tests' programs (operators, properties, calls)
+    pub use crate::rt;
     use crate::adapters::immutable as im;
-    use crate::rt;
     /// a value built with an outside library's function (`immutable.List` ...)
     pub fn port(id: &str, args: &[V]) -> rt::R { crate::adapters::port(id, args, "") }
     /// one export by its model id
@@ -252,6 +253,23 @@ pub mod __translated {
     }
     /// `value.name(...args)`
     pub fn method(v: &V, name: &str, args: &[V]) -> rt::R { rt::method_call(v, &rt::s(name), args, false, false, name) }
+    /// an exported function used as a value (handed on, stored), by its model id
+    pub fn export_value(id: &str, name: &str) -> rt::R {
+        let (f, _) = crate::model::process(id).ok_or_else(|| rt::type_error(&format!("no process {id}")))?;
+        super::run(|| Ok(rt::export_value(f, name, id))).map(|v| v.0).map_err(|e| e.thrown.0)
+    }
+    /// an exported class used as a value (`instanceof`, handed on), by its model id
+    pub fn class_value(id: &str) -> rt::R {
+        let c = crate::model::class(id).ok_or_else(|| rt::type_error(&format!("no class {id}")))?;
+        super::run(|| Ok(rt::class_value(&c))).map(|v| v.0).map_err(|e| e.thrown.0)
+    }
+    /// `new` of an exported class, by its model id
+    pub fn class_new(id: &str, args: &[V]) -> rt::R {
+        let c = crate::model::class(id).ok_or_else(|| rt::type_error(&format!("no class {id}")))?;
+        super::run(|| rt::class_new(c, args)).map(|v| v.0).map_err(|e| e.thrown.0)
+    }
+    /// `JSON.parse` of a text (plain arrays and objects)
+    pub fn json_parse(text: &V) -> rt::R { super::Value::from_json(&rt::to_str(text)?).map(|v| v.0).map_err(|e| e.thrown.0) }
     /// `Object.is`
     pub fn same_value(a: &V, b: &V) -> bool { rt::same_value(a, b) }
     pub fn is_immutable(v: &V) -> bool { im::is_imm(v) }

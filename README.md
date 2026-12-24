@@ -88,14 +88,14 @@ Hand-written once, the same for every package the pipeline translates (copied fr
 
 ## What matches the original, and what doesn't yet
 
-`cargo test` here runs **319** of the original's unit-test assertions translated to Rust: **319 pass, 0 fail**.
-735 of the original's 1054 test cases are not translated to Rust tests yet, by reason:
+`cargo test` here runs **1054** of the original's unit-test assertions translated to Rust: **1054 pass, 0 fail**.
+0 of the original's 1054 test cases are not translated to Rust tests yet, by reason:
 
 | Package | Test cases | As Rust tests | Not yet, and why |
 | --- | --- | --- | --- |
-| `@ui-schema/json-pointer` | 59 | 54 | 5 passes a function written in the test (JavaScript source) |
-| `@ui-schema/ui-schema` | 334 | 111 | 223 a test program (several steps, or values read from files) |
-| `@ui-schema/json-schema` | 661 | 154 | 506 a test program (several steps, or values read from files); 1 calls a library function inside the test's values |
+| `@ui-schema/json-pointer` | 59 | 59 | none |
+| `@ui-schema/ui-schema` | 334 | 334 | none |
+| `@ui-schema/json-schema` | 661 | 661 | none |
 
 Those cases are not unproven: the translator's repository runs the original's whole jest suite against this same
 Rust code compiled to WebAssembly (the original's tests unchanged, only the package swapped), plus thousands of calls

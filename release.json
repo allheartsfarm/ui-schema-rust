@@ -25,27 +25,20 @@
     {
       "package": "@ui-schema/json-pointer",
       "cases": 59,
-      "tests": 54,
-      "skipped": {
-        "passes a function written in the test (JavaScript source)": 5
-      }
+      "tests": 59,
+      "skipped": {}
     },
     {
       "package": "@ui-schema/ui-schema",
       "cases": 334,
-      "tests": 111,
-      "skipped": {
-        "a test program (several steps, or values read from files)": 223
-      }
+      "tests": 334,
+      "skipped": {}
     },
     {
       "package": "@ui-schema/json-schema",
       "cases": 661,
-      "tests": 154,
-      "skipped": {
-        "a test program (several steps, or values read from files)": 506,
-        "calls a library function inside the test's values": 1
-      }
+      "tests": 661,
+      "skipped": {}
     }
   ],
   "cargoTest": {
@@ -55,7 +48,7 @@
       "ignored": 0
     },
     "ui_schema": {
-      "passed": 111,
+      "passed": 334,
       "failed": 0,
       "ignored": 0
     },
@@ -320,12 +313,12 @@
       "ignored": 0
     },
     "json_pointer": {
-      "passed": 54,
+      "passed": 59,
       "failed": 0,
       "ignored": 0
     },
     "json_schema": {
-      "passed": 154,
+      "passed": 661,
       "failed": 0,
       "ignored": 0
     },
