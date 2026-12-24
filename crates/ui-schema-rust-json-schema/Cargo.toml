@@ -5,12 +5,15 @@ edition = "2021"
 description = "Unofficial: UI Schema's @ui-schema/json-schema (bemit), translated to Rust by a pipeline"
 license = "MIT"
 repository = "https://github.com/allheartsfarm/ui-schema-rust"
-publish = false
+documentation = "https://docs.rs/ui-schema-rust-json-schema"
+readme = "README.md"
+keywords = ["json-schema", "forms", "ui-schema"]
+categories = ["encoding"]
 
 [lib]
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime" }
-ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer" }
-ui-schema-rust = { path = "../ui-schema-rust" }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "=0.1.0" }
+ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer", version = "=0.1.0" }
+ui-schema-rust = { path = "../ui-schema-rust", version = "=0.1.0" }

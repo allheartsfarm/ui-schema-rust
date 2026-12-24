@@ -5,19 +5,22 @@ edition = "2021"
 description = "Unofficial: UI Schema forms (bemit) drawn with egui and Material 3, translated to Rust by a pipeline"
 license = "MIT"
 repository = "https://github.com/allheartsfarm/ui-schema-rust"
-publish = false
+documentation = "https://docs.rs/ui-schema-rust-form"
+readme = "README.md"
+keywords = ["json-schema", "forms", "ui-schema", "egui"]
+categories = ["gui"]
 
 [lib]
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", features = ["material3"] }
-ui-schema-rust = { path = "../ui-schema-rust" }
-ui-schema-rust-dictionary = { path = "../ui-schema-rust-dictionary" }
-ui-schema-rust-ds-material = { path = "../ui-schema-rust-ds-material" }
-ui-schema-rust-engine = { path = "../ui-schema-rust-engine" }
-ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer" }
-ui-schema-rust-json-schema = { path = "../ui-schema-rust-json-schema" }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "=0.1.0", features = ["material3"] }
+ui-schema-rust = { path = "../ui-schema-rust", version = "=0.1.0" }
+ui-schema-rust-dictionary = { path = "../ui-schema-rust-dictionary", version = "=0.1.0" }
+ui-schema-rust-ds-material = { path = "../ui-schema-rust-ds-material", version = "=0.1.0" }
+ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "=0.1.0" }
+ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer", version = "=0.1.0" }
+ui-schema-rust-json-schema = { path = "../ui-schema-rust-json-schema", version = "=0.1.0" }
 egui = { version = "=0.37.0", default-features = false, features = ["default_fonts"] }
 
 [dev-dependencies]

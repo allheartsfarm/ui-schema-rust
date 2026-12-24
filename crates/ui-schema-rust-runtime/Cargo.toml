@@ -5,7 +5,10 @@ edition = "2021"
 description = "Unofficial: the runtime of ui-schema-rust, the translated UI Schema crates"
 license = "MIT"
 repository = "https://github.com/allheartsfarm/ui-schema-rust"
-publish = false
+documentation = "https://docs.rs/ui-schema-rust-runtime"
+readme = "README.md"
+keywords = ["json-schema", "forms", "ui-schema"]
+categories = ["encoding"]
 
 [lib]
 path = "src/lib.rs"
