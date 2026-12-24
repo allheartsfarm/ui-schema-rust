@@ -1,0 +1,645 @@
+// Material Design 3 drawing of a design system's parts (crate feature "ui-egui"): a host element whose data-draw names an
+// egui-material3 widget (the design system's table says which, e.g. adapters/mui.json's "draw") is drawn with that
+// widget, keeping what adapters/egui.rs keeps for its plain egui drawing: the element's handlers get DOM-shaped events,
+// and the AccessKit tree reads as the DOM reads (the text a person sees, required, invalid, disabled, checked).
+// Where an egui-material3 widget paints text it doesn't tell AccessKit (a floating label, supporting text, list and
+// table text), a label node is added where the text is painted; where it names a control by its label, the control's
+// own text (its value) is put back and the label linked; where it opens only for a pointer (the select's menu), an
+// assistive technology's click opens it too.
+// draw() answers None for a shape the widget can't take (a multiple select, a table cell holding a control ...): egui.rs
+// then draws it with plain egui. text_field() is the one place a labelled text field is drawn (the seam for an
+// AoTextField wrapper over MaterialInput).
+use crate::adapters::egui::{all, announce_field, note_counter, announce_range, check_validity, holds_control, labelled_name, number_field, slider_change, slider_thumbs, visible_text_of, control_event, draw_check, draw_node, draw_nodes, event, find, fire, flag, prop, required_mark, same_option, tag_is, text, text_of};
+use crate::adapters::react::Node;
+use crate::rt::*;
+use ::egui::{self as eg, accesskit, Id, Rect, Response, Sense, Ui, WidgetInfo};
+use egui_material3 as m3;
+
+type Props = [(String, V)];
+type Drawn = Option<Result<Option<Response>, V>>;
+
+/// once per context: egui-material3's fonts (Roboto and the Material Symbols the icons use) and type scale, a light
+/// theme, and the colour scheme generated from the table's seed
+pub fn setup(ctx: &eg::Context) {
+    let key = Id::unique("ao-material3-setup");
+    if ctx.data(|d| d.get_temp::<bool>(key)).is_some() { return; }
+    ctx.data_mut(|d| d.insert_temp(key, true));
+    m3::fonts::install(ctx);
+    ctx.set_theme(eg::Theme::Light);
+    if let Some(c) = m3::MaterialThemeContext::hex_to_color32(crate::adapters::mui_table::LOOK_SEED) {
+        m3::MaterialTheme::set(ctx, m3::MaterialTheme::from_seed(c, m3::color::Variant::TonalSpot, false, 0.0));
+    }
+}
+
+/// draw `tag` (with `props` and `kids`) with the egui-material3 widget `look`; None: not a shape that widget takes
+pub fn draw(ui: &mut Ui, tag: &str, props: &Props, kids: &[Node], look: &str) -> Drawn {
+    match (look, tag) {
+        ("MaterialInput", "ao-field") => field(ui, props, kids),
+        ("MaterialInput", "input" | "textarea" | "span") => bare_input(ui, tag, props, kids),
+        ("MaterialSelect", "ao-select") => select(ui, props, kids, None),
+        ("MaterialButton", "button") => Some(button(ui, props, kids)),
+        ("MaterialIconButton", "button") => icon_button(ui, props, kids),
+        ("MaterialFab", "button") => Some(fab(ui, props, kids)),
+        ("MaterialCheckbox" | "MaterialRadio" | "MaterialSwitch", "ao-check") => Some(check(ui, props, kids, None)),
+        (_, "ao-control-label") => control_label(ui, props, kids),
+        ("MaterialSlider", "ao-slider") => Some(slider(ui, props)),
+        ("MaterialChip", "ao-chip") => Some(chip(ui, props, kids)),
+        ("MaterialTooltip", "ao-tooltip") => Some(tooltip(ui, kids)),
+        ("MaterialDivider", "hr") => { ui.add(m3::MaterialDivider::new()); Some(Ok(None)) }
+        ("MaterialDialog", "dialog") => Some(dialog(ui, props, kids)),
+        ("MaterialCard2", _) => Some(card(ui, props, kids)),
+        ("MaterialList", "div") => list(ui, kids),
+        ("MaterialDataTable", "table") => table(ui, kids),
+        ("MaterialIcon", "ao-icon") => icon(ui, props),
+        _ => None,
+    }
+}
+
+// ---- accessibility around a widget ------------------------------------------------------------------------------------
+// a label node for text a widget paints without telling AccessKit, over the rect it is painted in
+fn announce_text(ui: &mut Ui, rect: Rect, salt: impl std::hash::Hash + std::fmt::Debug, t: &str) -> Response {
+    let r = ui.interact(rect, ui.scope_id().with(("ao-m3-text", salt)), Sense::hover());
+    let t = t.to_owned();
+    r.widget_info(move || WidgetInfo::labeled(eg::Role::Label, true, t.clone()));
+    r
+}
+// a field's label over `rect`: shown with its required mark, named without it (the mark is drawn, not said, as Material
+// UI's asterisk is aria-hidden): the label node's value is the text shown, its label the name it gives the control
+fn announce_label(ui: &mut Ui, rect: Rect, label: &str, required: bool) -> Response {
+    let r = announce_text(ui, rect, "label", &required_mark(label, required));
+    if required { let name = label.to_owned(); ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name)); }
+    r
+}
+// a control a widget names by its label: its own text (value) stands, the label node names it (labelled_by)
+fn unname(ui: &Ui, id: Id, label: Option<&Response>) {
+    let by = label.map(|l| l.id.accesskit_id());
+    ui.ctx().accesskit_node_builder(id, |n| { n.clear_label(); if let Some(by) = by { n.push_labelled_by(by); } });
+}
+// a strip of `h` points under the cursor, the width left: where a label above a widget is painted
+fn strip(ui: &Ui, h: f32) -> Rect { Rect::from_min_size(ui.cursor().min, eg::vec2(ui.available_width().max(1.0), h)) }
+// where a field's small text is painted (its floated label, its supporting text): `t` in 12-point type from `at`
+fn small_text(ui: &Ui, at: eg::Pos2, t: &str) -> Rect {
+    let size = ui.painter().layout_no_wrap(t.to_owned(), eg::FontId::proportional(12.0), eg::Color32::WHITE).size();
+    Rect::from_min_size(at, eg::vec2(size.x.max(1.0), 16.0))
+}
+// a field's label, floated where egui-material3 puts it: on an outlined field's top edge, inside a filled one's top
+fn label_at(ui: &Ui, outlined: bool, t: &str) -> Rect { small_text(ui, ui.cursor().min + eg::vec2(16.0, if outlined { -8.0 } else { 8.0 }), t) }
+// a field's supporting text, under its container
+fn helper_at(ui: &Ui, container: Rect, t: &str) -> Rect { small_text(ui, container.left_bottom() + eg::vec2(16.0, 4.0), t) }
+
+// ---- icons ------------------------------------------------------------------------------------------------------------
+/// the Material Symbols name of an icon export: snake case, its style suffix dropped (ExpandMore: expand_more,
+/// CheckCircleOutlined: check_circle, Looks3: looks_3); None when the font has no such symbol
+fn symbol(export: &str) -> Option<String> {
+    let mut base = export;
+    for suffix in ["Outlined", "Rounded", "Sharp", "TwoTone", "Filled"] { if let Some(b) = base.strip_suffix(suffix) { if !b.is_empty() { base = b; break; } } }
+    let mut out = String::new();
+    let mut prev: Option<char> = None;
+    for c in base.chars() {
+        let boundary = match prev { Some(p) => (c.is_ascii_uppercase() && !p.is_ascii_uppercase()) || (c.is_ascii_digit() && !p.is_ascii_digit()), None => false };
+        if boundary { out.push('_'); }
+        out.push(c.to_ascii_lowercase());
+        prev = Some(c);
+    }
+    m3::material_symbol::get_material_symbol(&out).map(|_| out)
+}
+// the icons among `kids` (ao-icon nodes) as Material Symbols names, or their glyphs where the font has none
+fn icon_of(n: &Node) -> Option<Result<String, String>> {
+    let Node::Tag { tag, props, .. } = n else { return None };
+    if tag != "ao-icon" { return None; }
+    Some(symbol(&text(props, "name")).ok_or_else(|| text(props, "glyph")))
+}
+fn first_icon(kids: &[Node]) -> Option<Result<String, String>> {
+    for k in kids { if let Some(i) = icon_of(k) { return Some(i); } if let Node::Tag { kids, .. } = k { if let Some(i) = first_icon(kids) { return Some(i); } } }
+    None
+}
+fn icon(ui: &mut Ui, props: &Props) -> Drawn {
+    let name = symbol(&text(props, "name"))?;
+    let theme = m3::MaterialTheme::of(ui.ctx());
+    let color = match text(props, "color").as_str() { "error" => m3::ColorRole::Error, "primary" => m3::ColorRole::Primary, "secondary" => m3::ColorRole::Secondary, _ => m3::ColorRole::OnSurfaceVariant };
+    ui.add(m3::MaterialIcon::new(name.as_str()).size(24.0).color(theme.color(color)));
+    Some(Ok(None))
+}
+
+// ---- buttons ----------------------------------------------------------------------------------------------------------
+// the text a button shows, the name a screen reader hears (its text, else aria-label or title), its icons
+fn button_parts(props: &Props, kids: &[Node]) -> (String, String) {
+    let (shown, said) = (visible_text_of(kids), text_of(kids));
+    let name = if !said.is_empty() { said } else { [text(props, "aria-label"), text(props, "title")].into_iter().find(|x| !x.is_empty()).unwrap_or_default() };
+    (shown, name)
+}
+// the variant: the element's own (Material UI's contained / outlined / text), else the table's
+fn variant(props: &Props) -> String { let v = text(props, "variant"); if v.is_empty() { text(props, "data-variant") } else { v } }
+fn button(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
+    let (shown, name) = button_parts(props, kids);
+    // icons the font draws go in the icon slots; glyphs it lacks stay in the text
+    let (mut leading, mut trailing, mut face) = (None, None, shown.clone());
+    let at_start = kids.first().and_then(icon_of);
+    let at_end = if kids.len() > 1 { kids.last().and_then(icon_of) } else { None };
+    match at_start { Some(Ok(s)) => leading = Some(s), Some(Err(g)) if !g.is_empty() => face = format!("{g} {face}"), _ => {} }
+    match at_end { Some(Ok(s)) => trailing = Some(s), Some(Err(g)) if !g.is_empty() => face = format!("{face} {g}"), _ => {} }
+    let face = face.trim().to_owned();
+    let mut b = match variant(props).as_str() {
+        "contained" | "filled" => m3::MaterialButton::filled(face),
+        "outlined" => m3::MaterialButton::outlined(face),
+        "elevated" => m3::MaterialButton::elevated(face),
+        "tonal" => m3::MaterialButton::filled_tonal(face),
+        _ => m3::MaterialButton::text(face),
+    };
+    if let Some(i) = leading { b = b.leading_icon(i); }
+    if let Some(i) = trailing { b = b.trailing_icon(i); }
+    if flag(props, "selected") { b = b.selected(true); }
+    let r = ui.add(b.enabled(!flag(props, "disabled")).label(name.clone()));
+    ui.ctx().accesskit_node_builder(r.id, |n| if name.is_empty() { n.clear_label() } else { n.set_label(name.clone()) });
+    if r.clicked() && !flag(props, "disabled") { fire(props, "onClick", event(vec![]))?; }
+    Ok(Some(r))
+}
+fn icon_button(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
+    // an icon the font draws, and no text beside it: else it is a text button
+    let Some(Ok(sym)) = first_icon(kids) else { return Some(button(ui, props, kids)) };
+    let (shown, name) = button_parts(props, kids);
+    if !shown.is_empty() { return Some(button(ui, props, kids)); }
+    let enabled = !flag(props, "disabled");
+    let r = ui.add(m3::MaterialIconButton::standard(sym.as_str()).label(name.clone()).enabled(enabled));
+    ui.ctx().accesskit_node_builder(r.id, |n| if name.is_empty() { n.clear_label() } else { n.set_label(name.clone()) });
+    if r.clicked() && enabled { if let Err(e) = fire(props, "onClick", event(vec![])) { return Some(Err(e)); } }
+    Some(Ok(Some(r)))
+}
+fn fab(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
+    let (shown, name) = button_parts(props, kids);
+    let enabled = !flag(props, "disabled");
+    let mut f = match text(props, "color").as_str() { "secondary" => m3::MaterialFab::secondary(), "default" | "inherit" => m3::MaterialFab::surface(), _ => m3::MaterialFab::primary() };
+    match first_icon(kids) { Some(Ok(s)) => f = f.icon(s.as_str()), Some(Err(g)) if !g.is_empty() => f = f.text(g), _ => {} }
+    if !shown.is_empty() { f = f.text(shown); }
+    let r = ui.add(f.label(name.clone()).enabled(enabled));
+    ui.ctx().accesskit_node_builder(r.id, |n| if name.is_empty() { n.clear_label() } else { n.set_label(name.clone()) });
+    if r.clicked() && enabled { fire(props, "onClick", event(vec![]))?; }
+    Ok(Some(r))
+}
+
+// ---- checkbox, radio, switch ------------------------------------------------------------------------------------------
+// one widget with its label beside it (clicking the label toggles it); `label` stands for its own text when given
+fn check(ui: &mut Ui, props: &Props, kids: &[Node], label: Option<String>) -> Result<Option<Response>, V> {
+    let kind = text(props, "kind");
+    let label = label.unwrap_or_else(|| { let t = text_of(kids); if t.is_empty() { text(props, "aria-label") } else { t } });
+    let enabled = !flag(props, "disabled");
+    let was = flag(props, "checked");
+    let mut on = was;
+    let r = match kind.as_str() {
+        "radio" => { let mut sel = if on { Some(true) } else { None }; let r = ui.add(m3::MaterialRadio::new(&mut sel, true, label.as_str()).enabled(enabled)); on = sel == Some(true); r }
+        "switch" => ui.add(m3::MaterialSwitch::new(&mut on).text(label.as_str()).enabled(enabled)),
+        _ => ui.add(m3::MaterialCheckbox::new(&mut on, label.as_str()).indeterminate(flag(props, "indeterminate")).enabled(enabled)),
+    };
+    check_validity(ui, &r, props, was);
+    if on != was { fire(props, "onChange", control_event(props, vec![("checked", V::Bool(on)), ("type", s(if kind == "radio" { "radio" } else { "checkbox" })), ("value", prop(props, "value").cloned().unwrap_or(s("on")))]))?; }
+    Ok(Some(r))
+}
+// FormControlLabel: its control drawn with the label as its own text, by the control's own look
+fn control_label(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
+    let name = kids.iter().filter(|k| find(std::slice::from_ref(*k), "ao-check").is_none()).map(|k| text_of(std::slice::from_ref(k))).collect::<String>();
+    let label = required_mark(&name, flag(props, "required"));
+    let Some(Node::Tag { props: cp, kids: ck, .. }) = find(kids, "ao-check") else { return None };
+    let mut cp = cp.clone();
+    if flag(props, "disabled") { cp.push(("disabled".into(), V::Bool(true))); }
+    let place = text(props, "labelPlacement");
+    let r = if text(&cp, "data-draw").starts_with("Material") && matches!(place.as_str(), "start" | "top" | "bottom") {
+        // labelPlacement: the label before the control (start), above it or below it, the control drawn bare and named
+        // by the label as one widget is
+        let side = |ui: &mut Ui| { ui.label(eg::RichText::new(label.as_str()).color(ui.visuals().text_color())); };
+        let mut bare = |ui: &mut Ui| { let r = check(ui, &cp, ck, Some(String::new())); if let Ok(Some(r)) = &r { said_without_mark(ui, r.id, &name); } r };
+        match place.as_str() {
+            "start" => ui.horizontal(|ui| { side(ui); bare(ui) }).inner,
+            "top" => ui.vertical(|ui| { side(ui); bare(ui) }).inner,
+            _ => ui.vertical(|ui| { let r = bare(ui); side(ui); r }).inner,
+        }
+    } else if text(&cp, "data-draw").starts_with("Material") { check(ui, &cp, ck, Some(label)) } else { draw_check(ui, &cp, ck, Some(label)) };
+    Some(r.map(|r| { if flag(props, "required") { if let Some(r) = &r { said_without_mark(ui, r.id, &name); } } r }))
+}
+// a control shown with its label's required mark, named without it (Material UI's asterisk is aria-hidden)
+fn said_without_mark(ui: &Ui, id: Id, name: &str) { let name = name.to_owned(); ui.ctx().accesskit_node_builder(id, |n| n.set_label(name)); }
+
+// ---- text fields ------------------------------------------------------------------------------------------------------
+/// what a labelled text field shows: the one shape text_field() draws
+pub struct FieldSpec {
+    pub label: String, pub helper: String, pub placeholder: String,
+    pub required: bool, pub error: bool, pub disabled: bool, pub read_only: bool, pub password: bool,
+    pub multiline: bool, pub rows: usize, pub outlined: bool, pub width: Option<f32>, pub max_length: Option<usize>,
+    pub prefix: String, pub suffix: String, pub leading_icon: Option<String>, pub trailing_icon: Option<String>,
+}
+/// a labelled text field over `value`: egui-material3's MaterialInput (floating label, supporting or error text).
+/// The one place a text field is drawn: rust/egui-ao-material's AoTextField (MaterialInput with egui-rtl's
+/// right-to-left text and the design system's metrics) slots in here, with the same spec in and response out.
+pub fn text_field(ui: &mut Ui, value: &mut String, spec: &FieldSpec) -> Response {
+    let mut w = if spec.outlined { m3::MaterialInput::outlined(value) } else { m3::MaterialInput::filled(value) };
+    if !spec.label.is_empty() { w = w.label(required_mark(&spec.label, spec.required)); }
+    if !spec.helper.is_empty() { w = if spec.error { w.error_text(spec.helper.as_str()) } else { w.helper_text(spec.helper.as_str()) }; }
+    if !spec.placeholder.is_empty() { w = w.placeholder(spec.placeholder.as_str()); }
+    if !spec.prefix.is_empty() { w = w.prefix(spec.prefix.as_str()); }
+    if !spec.suffix.is_empty() { w = w.suffix(spec.suffix.as_str()); }
+    if let Some(i) = &spec.leading_icon { w = w.leading_icon(i.as_str()); }
+    if let Some(i) = &spec.trailing_icon { w = w.trailing_icon(i.as_str()); }
+    if let Some(x) = spec.width { w = w.width(x.min(ui.available_width())); }
+    // a field with a maximum length stops typing there and counts what it holds (Material 3's character counter)
+    if let Some(m) = spec.max_length { w = w.max_length(m).show_character_count(true); }
+    w.is_error(spec.error).enabled(!spec.disabled).readonly(spec.read_only).password(spec.password).multiline(spec.multiline).min_lines(spec.rows.max(1)).show(ui).response
+}
+
+// the control of a field: an input or textarea, maybe in a span with adornments beside it (their text, or an icon)
+fn input_parts<'a>(tag: &str, props: &'a Props, kids: &'a [Node]) -> Option<(&'a Props, bool, String, String, Option<String>, Option<String>)> {
+    if tag == "input" || tag == "textarea" { return Some((props, tag == "textarea", String::new(), String::new(), None, None)); }
+    if tag != "span" { return None; }
+    let at = kids.iter().position(|k| tag_is(k, "input") || tag_is(k, "textarea"))?;
+    let Node::Tag { tag: t, props: ip, .. } = &kids[at] else { return None };
+    let side = |part: &[Node]| -> Option<(String, Option<String>)> {
+        // a control anywhere in an adornment (an InputAdornment's IconButton): not a decoration the widget can draw
+        if holds_control(part) { return None; }
+        Some((text_of(part), first_icon(part).and_then(|i| i.ok())))
+    };
+    let (prefix, lead) = side(&kids[..at])?;
+    let (suffix, trail) = side(&kids[at + 1..])?;
+    Some((ip, t == "textarea", prefix, suffix, lead, trail))
+}
+// a field's controls after its input (an InputAdornment's IconButton, as UI Schema's info button): drawn inside the
+// field's box at its end, as the DOM's adornment sits; the input part as input_parts reads it without them
+fn trailing_controls<'a>(tag: &str, kids: &'a [Node]) -> Option<(usize, &'a [Node])> {
+    if tag != "span" { return None; }
+    let at = kids.iter().position(|k| tag_is(k, "input") || tag_is(k, "textarea"))?;
+    let after = &kids[at + 1..];
+    (holds_control(after) && !holds_control(&kids[..at])).then_some((at + 1, after))
+}
+fn spec_for(field: &Props, input: &Props, multiline: bool, adorn: (String, String, Option<String>, Option<String>), label: String, helper: String) -> FieldSpec {
+    let v = variant(field);
+    let any = |k: &str| flag(field, k) || flag(input, k);
+    FieldSpec {
+        label, helper, placeholder: text(input, "placeholder"),
+        required: any("required"), error: flag(field, "error") || text(input, "aria-invalid") == "true", disabled: any("disabled"), read_only: flag(input, "readOnly"),
+        password: text(input, "type") == "password", multiline, rows: text(input, "rows").parse().unwrap_or(1),
+        outlined: v != "filled" && v != "standard", width: field_width(field), max_length: text(input, "maxLength").parse().ok(),
+        prefix: adorn.0, suffix: adorn.1, leading_icon: adorn.2, trailing_icon: adorn.3,
+    }
+}
+// how wide a field is: the room when it is given fullWidth, else the table's field width (none: the room)
+fn field_width(field: &Props) -> Option<f32> {
+    let w = crate::adapters::mui_table::LOOK_FIELD_WIDTH;
+    if flag(field, "fullWidth") || w <= 0.0 { None } else { Some(w) }
+}
+// draw a text field over the input element's value; its onChange hears the new text
+fn input_widget(ui: &mut Ui, input: &Props, spec: &FieldSpec, label_node: Option<&Response>) -> Result<Response, V> {
+    let before = text(input, "value");
+    let mut t = before.clone();
+    let r = text_field(ui, &mut t, spec);
+    // text longer than the maximum that came from outside stays as it is (a browser limits only what a person types)
+    if let Some(m) = spec.max_length { if before.chars().count() > m && t == before.chars().take(m).collect::<String>() { t = before.clone(); } }
+    unname(ui, r.id, label_node);
+    // a field with no label of its own: named by what its aria-labelledby points at, else its aria-label
+    if label_node.is_none() { let by = squash_ws(&labelled_name(input)); if !by.is_empty() { ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(by.clone())); } }
+    // the field's box is its container (a click anywhere in it focuses the text), not the text line inside
+    let (ppp, rect) = (ui.ctx().pixels_per_point(), r.rect);
+    ui.ctx().accesskit_node_builder(r.id, |n| n.set_bounds(accesskit::Rect { x0: (rect.min.x * ppp) as f64, y0: (rect.min.y * ppp) as f64, x1: (rect.max.x * ppp) as f64, y1: (rect.max.y * ppp) as f64 }));
+    if text(input, "type") == "number" { number_field(ui, r.id, input, &before); }
+    // the character counter is part of what the field says about itself ("3 / 5", after its supporting text)
+    if let Some(m) = spec.max_length { note_counter(ui, r.id, format!("{} / {}", before.encode_utf16().count(), m)); }
+    if t != before { fire(input, "onChange", control_event(input, vec![("value", s(&t)), ("type", s(&text(input, "type")))]))?; }
+    Ok(r)
+}
+// a labelled field (ao-field: label, control, helper text): the control's widget draws the label and helper text; a field
+// holding anything else (several controls, a radio group ...) is drawn with plain egui
+fn field(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
+    if text(props, "component") == "fieldset" { return None; }
+    let (mut label, mut helper, mut control) = (None, None, None);
+    for k in kids {
+        match k {
+            Node::Tag { tag, kids, .. } if tag == "ao-label" && label.is_none() => label = Some(text_of(kids)),
+            Node::Tag { tag, kids, .. } if tag == "ao-helper" && helper.is_none() => helper = Some(text_of(kids)),
+            Node::Text(t) if t.trim().is_empty() => {}
+            Node::Tag { .. } if control.is_none() => control = Some(k),
+            _ => return None,
+        }
+    }
+    let Some(Node::Tag { tag, props: cp, kids: ck }) = control else { return None };
+    let (label, helper) = (label.unwrap_or_default(), helper.unwrap_or_default());
+    let required = flag(props, "required");
+    if tag == "ao-select" && flag(cp, "multiple") { return Some(multi_select(ui, props, cp, ck, &label, &helper)); }
+    if tag == "ao-select" {
+        // one MaterialSelect can't draw (a disabled option, renderValue's own text): egui's list in the same outlined field
+        let mut tried = None;
+        let drew = ui.scope(|ui| { tried = select(ui, cp, ck, Some((props, label.clone(), helper.clone()))); tried.is_some() }).inner;
+        return if drew { tried } else { Some(multi_select(ui, props, cp, ck, &label, &helper)) };
+    }
+    if !text(cp, "data-draw").starts_with("Material") && tag != "span" { return None; }
+    let trailing = trailing_controls(tag, ck);
+    let ck = match trailing { Some((at, _)) => &ck[..at], None => ck };
+    let (input, multiline, prefix, suffix, lead, trail) = input_parts(tag, cp, ck)?;
+    let spec = spec_for(props, input, multiline, (prefix, suffix, lead, trail), label.clone(), helper.clone());
+    Some(ui.vertical(|ui| {
+        // the label a person reads, where MaterialInput floats it; the control named by it; the helper text below
+        let shown_label = required_mark(&label, required);
+        let label_node = if label.is_empty() { None } else { Some(announce_label(ui, label_at(ui, spec.outlined, &shown_label), &label, required)) };
+        let r = input_widget(ui, input, &spec, label_node.as_ref())?;
+        if let Some((_, part)) = trailing {
+            // at the box's end, centred on its first line (Material's 48px icon button with 4px to the edge)
+            let line = if multiline { r.rect.top() + 28.0 } else { r.rect.center().y };
+            let at = Rect::from_center_size(eg::pos2(r.rect.right() - 28.0, line), eg::vec2(48.0, 48.0));
+            ui.scope_builder(eg::UiBuilder::new().max_rect(at).layout(eg::Layout::centered_and_justified(eg::Direction::LeftToRight)), |ui| draw_nodes(ui, part)).inner?;
+        }
+        let help = if helper.is_empty() { None } else { Some(announce_text(ui, helper_at(ui, r.rect, &helper), "helper", &helper)) };
+        announce_field(ui, &r, required, if spec.error { Some(helper.as_str()) } else { None }, (!helper.is_empty()).then_some(helper.as_str()), if spec.error { help.as_ref().map(|h| h.id) } else { None });
+        Ok(Some(r))
+    }).inner)
+}
+// an input with no field around it (Input, OutlinedInput ... alone): MaterialInput with no label
+fn bare_input(ui: &mut Ui, tag: &str, props: &Props, kids: &[Node]) -> Drawn {
+    let (input, multiline, prefix, suffix, lead, trail) = input_parts(tag, props, kids)?;
+    let spec = spec_for(props, input, multiline, (prefix, suffix, lead, trail), String::new(), String::new());
+    Some(input_widget(ui, input, &spec, None).map(|r| {
+        ui.ctx().accesskit_node_builder(r.id, |n| { if spec.required { n.set_required(); } if spec.error { n.set_invalid(accesskit::Invalid::True); } });
+        Some(r)
+    }))
+}
+
+// a multiple select (MaterialSelect picks one): egui's list of options in Material 3's outlined field, 56 high and as
+// wide as the room, the label inside while nothing is chosen and on the outline once something is, the helper below
+fn multi_select(ui: &mut Ui, field: &Props, cp: &Props, ck: &[Node], label: &str, helper: &str) -> Result<Option<Response>, V> {
+    let required = flag(field, "required");
+    let empty = matches!(prop(cp, "value"), None | Some(V::Undef) | Some(V::Null)) || matches!(prop(cp, "value"), Some(V::Arr(a)) if a.borrow().is_empty());
+    ui.vertical(|ui| {
+        ui.add_space(4.0);
+        let outline = if flag(field, "error") { ui.visuals().error_fg_color } else { eg::Color32::from_gray(121) };
+        let r = ui.scope(|ui| {
+            let w = ui.available_width();
+            ui.spacing_mut().interact_size.y = 56.0;
+            ui.spacing_mut().combo_width = w;
+            ui.spacing_mut().button_padding.x = 16.0;
+            let ws = &mut ui.visuals_mut().widgets;
+            for v in [&mut ws.inactive, &mut ws.hovered, &mut ws.active, &mut ws.open] {
+                v.bg_fill = eg::Color32::TRANSPARENT; v.weak_bg_fill = eg::Color32::TRANSPARENT;
+                v.bg_stroke = eg::Stroke::new(1.0, outline); v.corner_radius = eg::CornerRadius::same(4); v.expansion = 0.0;
+            }
+            crate::adapters::egui::draw_select(ui, cp, ck)
+        }).inner?;
+        let shown_label = required_mark(label, required);
+        let label_node = if label.is_empty() { None } else if let Some(r) = &r {
+            let font = eg::FontId::proportional(if empty { 16.0 } else { 12.0 });
+            let at = if empty { eg::pos2(r.rect.left() + 16.0, r.rect.center().y) } else { eg::pos2(r.rect.left() + 12.0, r.rect.top()) };
+            let galley = ui.painter().layout_no_wrap(shown_label.clone(), font, ui.visuals().weak_text_color());
+            let rect = Rect::from_min_size(at - eg::vec2(0.0, galley.size().y / 2.0), galley.size()).expand2(eg::vec2(4.0, 0.0));
+            if !empty { ui.painter().rect_filled(rect, 0.0, ui.visuals().panel_fill); }
+            ui.painter().galley(rect.min + eg::vec2(4.0, 0.0), galley, ui.visuals().weak_text_color());
+            Some(announce_label(ui, rect, label, required))
+        } else { None };
+        if let Some(c) = &r {
+            if let Some(l) = &label_node { c.clone().labelled_by(l.id); }
+            let help = if helper.is_empty() { None } else { Some(announce_text(ui, helper_at(ui, c.rect, helper), "helper", helper)) };
+            if help.is_some() { ui.add_space(20.0); }
+            let error = flag(field, "error");
+            announce_field(ui, c, required, if error { Some(helper) } else { None }, (!helper.is_empty()).then_some(helper), if error { help.as_ref().map(|h| h.id) } else { None });
+        }
+        Ok(r)
+    }).inner
+}
+fn squash_ws(t: &str) -> String { t.split_whitespace().collect::<Vec<_>>().join(" ") }
+// ---- select -----------------------------------------------------------------------------------------------------------
+// a select over raw values: MaterialSelect over the options' indices; a pick fires onChange with the option's own
+// value. A multiple select, one showing renderValue's text or with a disabled option is drawn with plain egui (MaterialSelect
+// picks one, shows the option's text and has no disabled options). `field`: the field around it (its props, label, helper)
+fn select(ui: &mut Ui, props: &Props, kids: &[Node], field: Option<(&Props, String, String)>) -> Drawn {
+    if flag(props, "multiple") { return None; }
+    let mut opts = vec![]; all(kids, "ao-option", &mut opts);
+    let options: Vec<(V, String)> = opts.iter().filter_map(|o| if let Node::Tag { props, kids, .. } = o { Some((prop(props, "value").cloned().unwrap_or(V::Undef), text_of(kids), flag(props, "disabled"))) } else { None })
+        .map(|(v, t, off)| if off { None } else { Some((v, t)) }).collect::<Option<Vec<_>>>()?;
+    let value = prop(props, "value").cloned().unwrap_or(V::Undef);
+    let was = options.iter().position(|(v, _)| same_option(&value, v));
+    // renderValue's text: MaterialSelect shows the chosen option's text, so only a select showing just that (UI Schema's
+    // translated option label) is drawn by it
+    if let Some(Node::Tag { kids: dk, .. }) = find(kids, "ao-display") {
+        let chosen = was.map(|i| options[i].1.clone()).unwrap_or_default();
+        if squash_ws(&text_of(dk)) != squash_ws(&chosen) { return None; }
+    }
+    let mut picked = was;
+    let (fp, label, helper) = match &field { Some((fp, l, h)) => (Some(*fp), l.clone(), h.clone()), None => (None, String::new(), String::new()) };
+    let fflag = |k: &str| fp.map(|f| flag(f, k)).unwrap_or(false);
+    let (required, error, enabled) = (fflag("required"), fflag("error"), !(flag(props, "disabled") || fflag("disabled")));
+    let outlined = { let v = fp.map(variant).unwrap_or_default(); let v = if v.is_empty() { variant(props) } else { v }; v != "filled" && v != "standard" };
+    Some(ui.vertical(|ui| {
+        let shown_label = required_mark(&label, required);
+        let label_node = if label.is_empty() { None } else { Some(announce_label(ui, label_at(ui, outlined, &shown_label), &label, required)) };
+        // an assistive technology's click opens the menu as a pointer's does: asked last frame, the menu opens now
+        let opener = ui.make_persistent_id("ao-m3-select-open");
+        if let Some(fid) = ui.data_mut(|d| { let f = d.get_temp::<Id>(opener); d.remove::<Id>(opener); f }) {
+            ui.memory_mut(|m| m.request_focus(fid));
+            ui.input_mut(|i| i.events.push(eg::Event::Key { key: eg::Key::Enter, physical_key: None, pressed: true, repeat: false, modifiers: eg::Modifiers::NONE }));
+        }
+        let mut w = m3::MaterialSelect::new(&mut picked);
+        if let Some(x) = fp.and_then(field_width) { w = w.width(x.min(ui.available_width())); }
+        // a select with no field around it (a table's rows-per-page): as wide as its longest option and the arrow, as
+        // Material UI's and Material Web's compact selects are
+        if fp.is_none() { let font = eg::FontId::proportional(16.0); let most = options.iter().map(|(_, t)| ui.painter().layout_no_wrap(t.clone(), font.clone(), eg::Color32::WHITE).size().x).fold(0.0, f32::max); w = w.width((most + 64.0).min(ui.available_width())); }
+        let mut w = w.variant(if outlined { m3::SelectVariant::Outlined } else { m3::SelectVariant::Filled }).enabled(enabled).required(required);
+        for (i, (_, t)) in options.iter().enumerate() { w = w.option(i, t.as_str()); }
+        if !label.is_empty() { w = w.label(required_mark(&label, required)); }
+        if !helper.is_empty() { w = if error { w.error_text(helper.as_str()) } else { w.helper_text(helper.as_str()) }; }
+        let r = ui.add(w);
+        let asked = ui.input(|i| i.events.iter().any(|e| matches!(e, eg::Event::AccessKitActionRequest(q) if q.action == accesskit::Action::Click && q.target_node == r.id.accesskit_id())));
+        if asked { ui.data_mut(|d| d.insert_temp(opener, r.id)); ui.ctx().request_repaint(); }
+        unname(ui, r.id, label_node.as_ref());
+        // a select with no field label: named by what its aria-labelledby (else aria-label) points at
+        if label.is_empty() { let by = labelled_name(props); if !by.trim().is_empty() { ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(squash_ws(&by))); } }
+        // the open menu is the list box of the select's options, named by the select's label (its area's node)
+        let menu = r.id.with("menu");
+        if ui.ctx().has_accesskit_node(menu) {
+            let name = label.clone();
+            ui.ctx().accesskit_node_builder(menu, |n| { n.set_role(accesskit::Role::ListBox); if !name.is_empty() { n.set_label(name); } });
+        }
+        let shown = was.and_then(|i| options.get(i)).map(|(_, t)| t.clone()).unwrap_or_default();
+        ui.ctx().accesskit_node_builder(r.id, |n| { n.set_value(shown.clone()); if error { n.set_invalid(accesskit::Invalid::True); } if !enabled { n.set_disabled(); } });
+        if !helper.is_empty() { let below = Rect::from_min_size(r.rect.min, eg::vec2(r.rect.width(), 56.0)); announce_text(ui, helper_at(ui, below, &helper), "helper", &helper); }
+        if picked != was { if let Some((v, _)) = picked.and_then(|i| options.get(i)) { fire(props, "onChange", control_event(props, vec![("value", v.clone())]))?; } }
+        Ok(Some(r))
+    }).inner)
+}
+
+// ---- slider, chip, tooltip --------------------------------------------------------------------------------------------
+fn slider(ui: &mut Ui, props: &Props) -> Result<Option<Response>, V> {
+    let num = |k: &str, d: f64| match prop(props, k) { Some(V::Num(x)) => *x, _ => d };
+    let (min, max, name, enabled) = (num("min", 0.0), num("max", 100.0), labelled_name(props), !flag(props, "disabled"));
+    let (values, said, many) = slider_thumbs(props);
+    let step = match prop(props, "step") { Some(V::Num(st)) => Some(*st as f32), _ => None };
+    let changed = |a: f32, b: f64| (a as f64 - b).abs() > f64::EPSILON * b.abs().max(1.0);
+    // the widget's f32 as the number it shows (6.2, not 6.199999809265137)
+    let wide = |a: f32| a.to_string().parse::<f64>().unwrap_or(a as f64);
+    if values.len() == 2 && many {
+        // a range: MaterialRangeSlider, its thumbs named "<label> start" and "<label> end", each moving between the
+        // range's bound and the other thumb (as egui-material3 keeps them, and as Material 3's range slider says)
+        let mut rv = m3::RangeValues::new(values[0] as f32, values[1] as f32);
+        let mut w = m3::MaterialRangeSlider::new(&mut rv, min as f32..=max as f32).enabled(enabled);
+        // (named for a screen reader below; Material's range slider shows no label or value beside its track)
+        if let Some(st) = step { w = w.step(st); }
+        let r = ui.add(w);
+        // the track is not a control of its own: the thumbs are
+        ui.ctx().accesskit_node_builder(r.id, |n| { n.set_role(accesskit::Role::GenericContainer); n.clear_label(); n.clear_numeric_value(); });
+        for (i, (thumb, bounds)) in [("start_thumb", (min, values[1])), ("end_thumb", (values[0], max))].into_iter().enumerate() {
+            announce_range(ui, r.id.with(thumb), &format!("{} {}", if name.is_empty() { "Range" } else { name.as_str() }, if i == 0 { "start" } else { "end" }), values[i], bounds, &said[i]);
+        }
+        if changed(rv.start, values[0]) { slider_change(props, &values, many, 0, wide(rv.start))?; } else if changed(rv.end, values[1]) { slider_change(props, &values, many, 1, wide(rv.end))?; }
+        return Ok(Some(r));
+    }
+    // one MaterialSlider per thumb, each named by the slider's label and moving over the whole range
+    let mut first = None;
+    for (i, was) in values.iter().enumerate() {
+        let mut x = *was as f32;
+        let mut w = m3::MaterialSlider::new(&mut x, min as f32..=max as f32).enabled(enabled).show_value(false);
+        if let Some(st) = step { w = w.step(st); }
+        let r = ui.push_id(("thumb", i), |ui| ui.add(w)).inner;
+        announce_range(ui, r.id, &name, *was, (min, max), &said[i]);
+        if changed(x, *was) { slider_change(props, &values, many, i, wide(x))?; }
+        first = first.or(Some(r));
+    }
+    Ok(first)
+}
+fn chip(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
+    let label = text_of(kids);
+    let enabled = !flag(props, "disabled");
+    let deletable = matches!(prop(props, "onDelete"), Some(V::Func(_)));
+    let mut c = if deletable { m3::MaterialChip::input(label.as_str()).removable(true) } else { m3::MaterialChip::assist(label.as_str()) };
+    if text(props, "variant") != "outlined" { c = c.elevated(true); }
+    if let Some(Ok(s)) = first_icon(kids) { c = c.leading_icon(s); }
+    let cr = c.enabled(enabled).show(ui);
+    // a chip that does nothing when clicked is text, as the DOM's is (no role); the remove target shows no text (the
+    // DOM's delete icon is an svg)
+    if !matches!(prop(props, "onClick"), Some(V::Func(_))) && !deletable { ui.ctx().accesskit_node_builder(cr.response.id, |n| n.set_role(accesskit::Role::Label)); }
+    if let Some(rm) = &cr.remove { ui.ctx().accesskit_node_builder(rm.id, |n| n.clear_label()); }
+    if cr.clicked() && !cr.removed() { fire(props, "onClick", event(vec![]))?; }
+    if cr.removed() { fire(props, "onDelete", event(vec![]))?; }
+    Ok(Some(cr.response))
+}
+fn tooltip(ui: &mut Ui, kids: &[Node]) -> Result<Option<Response>, V> {
+    let tip = find(kids, "ao-tip").map(|t| if let Node::Tag { kids, .. } = t { text_of(kids) } else { String::new() }).unwrap_or_default();
+    let inner = ui.scope(|ui| draw_nodes(ui, kids));
+    let r = inner.inner?;
+    if !tip.is_empty() { m3::MaterialTooltip::new(tip).show_for(&inner.response); }
+    Ok(r)
+}
+
+// ---- surfaces: dialog, card -------------------------------------------------------------------------------------------
+// an open dialog: MaterialDialog with the first heading as its headline and the rest as its content; closing it
+// (Escape, the scrim) calls onClose
+fn dialog(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
+    let head = kids.iter().position(|k| tag_is(k, "h2"));
+    let title = head.map(|i| text_of(std::slice::from_ref(&kids[i]))).unwrap_or_default();
+    let rest: Vec<&Node> = kids.iter().enumerate().filter(|(i, _)| Some(*i) != head).map(|(_, k)| k).collect();
+    let mut open = true;
+    let mut out: Result<Option<Response>, V> = Ok(None);
+    let id = ui.make_persistent_id("ao-m3-dialog");
+    m3::MaterialDialog::new(id, title.as_str(), &mut open).quick(true).content(|ui, _| {
+        if !title.is_empty() { announce_text(ui, strip(ui, 1.0), "title", &title); }
+        for (i, k) in rest.iter().enumerate() { if let Err(e) = ui.push_id(i, |ui| draw_node(ui, k)).inner { out = Err(e); } }
+    }).show(ui.ctx());
+    if !open { if let Some(f @ V::Func(_)) = prop(props, "onClose") { call(f, &[event(vec![]), s("backdropClick")])?; } }
+    out
+}
+fn card(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
+    let mut out: Result<Option<Response>, V> = Ok(None);
+    let elevation = match prop(props, "elevation") { Some(V::Num(x)) => Some(*x), _ => None };
+    let c = match (variant(props).as_str(), elevation) { ("outlined", _) => m3::MaterialCard2::outlined(), (_, Some(e)) if e == 0.0 => m3::MaterialCard2::filled(), _ => m3::MaterialCard2::elevated() };
+    let width = ui.available_width();
+    let r = ui.add(c.width(width).margin(0.0).content(|ui| { out = ui.vertical(|ui| draw_nodes(ui, kids)).inner; }));
+    // a surface, not a control: egui-material3 names its group "Card", which the DOM's Paper doesn't say
+    ui.ctx().accesskit_node_builder(r.id, |n| n.clear_label());
+    out
+}
+
+// ---- list and table ---------------------------------------------------------------------------------------------------
+// a node holding only text (spans, paragraphs, bold ...): no control, field, icon or other part
+fn text_only(nodes: &[Node]) -> bool {
+    nodes.iter().all(|n| match n { Node::Text(_) => true, Node::Tag { tag, kids, .. } => matches!(tag.as_str(), "span" | "p" | "strong" | "b" | "em" | "i" | "small" | "div") && text_only(kids) })
+}
+// the props of a list item's button (ListItemButton: role button, as the item or its one part), whose onClick is the
+// item's click
+fn item_button<'n>(props: &'n Props, kids: &'n [Node]) -> Option<&'n Props> {
+    if text(props, "role") == "button" { return Some(props); }
+    kids.iter().find_map(|k| match k { Node::Tag { props, kids, .. } if text(props, "data-draw") == "MaterialList" => item_button(props, kids), _ => None })
+}
+// List of text items: MaterialList, an item per ListItem or ListItemButton (its ListItemText's primary and secondary
+// text); a ListItemButton's item is clickable (its onClick), selected and disabled as the button is
+fn list(ui: &mut Ui, kids: &[Node]) -> Drawn {
+    let items: Vec<&Node> = kids.iter().filter(|k| !matches!(k, Node::Text(t) if t.trim().is_empty())).collect();
+    let mut rows = vec![];
+    let mut buttons: Vec<Option<&Props>> = vec![];
+    for it in &items {
+        let Node::Tag { props, kids, .. } = it else { return None };
+        if text(props, "data-draw") != "MaterialList" || !text_only(kids) { return None; }
+        buttons.push(item_button(props, kids));
+        // ListItemText renders div > span (primary) + p (secondary)
+        let mut secondary = String::new();
+        let mut parts = vec![]; all(kids, "span", &mut parts);
+        let mut paras = vec![]; all(kids, "p", &mut paras);
+        let primary = match parts.first() { Some(Node::Tag { kids, .. }) => text_of(kids), _ => text_of(kids) };
+        if let Some(Node::Tag { kids, .. }) = paras.first() { secondary = text_of(kids); }
+        rows.push((primary, secondary));
+    }
+    if rows.is_empty() { return None; }
+    let list_id = ui.make_persistent_id("ao-m3-list");
+    let hit: Vec<std::cell::Cell<bool>> = rows.iter().map(|_| std::cell::Cell::new(false)).collect();
+    let live = |i: usize| buttons[i].filter(|b| !flag(b, "disabled"));
+    let mut l = m3::MaterialList::new().id(list_id).fill_width(true);
+    for (i, (p, sec)) in rows.iter().enumerate() {
+        let mut item = m3::ListItem::new(p.as_str());
+        if !sec.is_empty() { item = item.secondary_text(sec.as_str()); }
+        if let Some(b) = buttons[i] { item = item.selected(flag(b, "selected")).enabled(!flag(b, "disabled")); }
+        if live(i).is_some() { let h = &hit[i]; item = item.on_click(move || h.set(true)); }
+        l = l.item(item);
+    }
+    let r = ui.add(l);
+    // MaterialList names each item by its primary text alone and paints the secondary text: a label node per piece, in
+    // the item's share of the list, reads both in order (the item, egui-material3's ListItem node, keeps its role)
+    let h = r.rect.height() / rows.len() as f32;
+    for (i, (p, sec)) in rows.iter().enumerate() {
+        ui.ctx().accesskit_node_builder(list_id.with(("item", i)), |n| n.clear_label());
+        let at = Rect::from_min_size(r.rect.left_top() + eg::vec2(0.0, h * i as f32), eg::vec2(r.rect.width(), h / 2.0));
+        // a clickable item's text clicks it too (a screen reader's click lands on the text it reads)
+        if !p.is_empty() { let t = announce_text(ui, at, ("p", i), p); if live(i).is_some() && t.interact(Sense::click()).clicked() { hit[i].set(true); } }
+        if !sec.is_empty() { let t = announce_text(ui, at.translate(eg::vec2(0.0, h / 2.0)), ("s", i), sec); if live(i).is_some() && t.interact(Sense::click()).clicked() { hit[i].set(true); } }
+    }
+    for (i, h) in hit.iter().enumerate() { if h.get() { if let Some(b) = live(i) { if let Err(e) = fire(b, "onClick", event(vec![])) { return Some(Err(e)); } } } }
+    Some(Ok(None))
+}
+// Table of text cells: MaterialDataTable, the head row as its columns and the other rows as its rows
+fn table(ui: &mut Ui, kids: &[Node]) -> Drawn {
+    let (mut head, mut body): (Vec<Vec<String>>, Vec<Vec<String>>) = (vec![], vec![]);
+    let mut rows_of = |n: &Node, into_head: bool| -> Option<()> {
+        let mut trs = vec![]; all(std::slice::from_ref(n), "tr", &mut trs);
+        for tr in trs {
+            let Node::Tag { kids, .. } = tr else { continue };
+            let mut row = vec![];
+            for c in kids { match c { Node::Tag { tag, kids, .. } if tag == "td" || tag == "th" => { if !text_only(kids) { return None; } row.push(text_of(kids)); } Node::Text(t) if t.trim().is_empty() => {} _ => return None } }
+            if into_head { head.push(row); } else { body.push(row); }
+        }
+        Some(())
+    };
+    for k in kids { match k { Node::Tag { tag, .. } if tag == "thead" => rows_of(k, true)?, Node::Tag { tag, .. } if tag == "tbody" || tag == "tfoot" || tag == "tr" => rows_of(k, false)?, Node::Text(t) if t.trim().is_empty() => {}, _ => return None } }
+    if head.len() > 1 { return None; }
+    let columns = head.first().cloned().unwrap_or_default();
+    let width = body.iter().map(|r| r.len()).chain([columns.len()]).max().unwrap_or(0);
+    if width == 0 { return None; }
+    // each column as wide as its widest text with the data table's 16 + 16 padding and its 24-point sort mark, the
+    // columns widened in proportion to fill the width (as a table at 100% does)
+    let font = eg::FontId::proportional(14.0);
+    let measure = |t: &str| ui.painter().layout_no_wrap(t.to_owned(), font.clone(), eg::Color32::WHITE).size().x;
+    let mut widths: Vec<f32> = (0..width).map(|c| columns.get(c).map(|t| measure(t)).into_iter().chain(body.iter().filter_map(|r| r.get(c).map(|t| measure(t)))).fold(0.0, f32::max) + 56.0).collect();
+    let (sum, room) = (widths.iter().sum::<f32>(), ui.available_width());
+    if sum > 0.0 && sum < room { for w in &mut widths { *w *= room / sum; } }
+    let mut t = m3::MaterialDataTable::new().id(ui.make_persistent_id("ao-m3-table"));
+    for c in 0..width { t = t.column(columns.get(c).cloned().unwrap_or_default(), widths[c], false); }
+    for r in &body { let r = r.clone(); t = t.row(move |mut row| { for c in 0..width { row = row.cell(r.get(c).cloned().unwrap_or_default()); } row }); }
+    let resp = ui.add(t);
+    // MaterialDataTable paints its text: a label node per cell, head first, where its 56-point head and 52-point rows put it
+    let x0 = resp.rect.left();
+    let mut y = resp.rect.top();
+    let cell = |ui: &mut Ui, row: &[String], y: f32, h: f32, r: usize| {
+        let mut x = x0;
+        for (c, w) in widths.iter().enumerate() { if let Some(t) = row.get(c).filter(|t| !t.is_empty()) { announce_text(ui, Rect::from_min_size(eg::pos2(x, y), eg::vec2(*w, h)), (r, c), t); } x += w; }
+    };
+    if !columns.is_empty() { cell(ui, &columns, y, 56.0, 0); y += 56.0; }
+    for (i, r) in body.iter().enumerate() { cell(ui, r, y, 52.0, i + 1); y += 52.0; }
+    Some(Ok(None))
+}

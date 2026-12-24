@@ -1,0 +1,65 @@
+{
+  "set": "ui-schema-rust",
+  "name": "ui-schema-rust",
+  "pin": "7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774",
+  "out": "oss/ui-schema-rust",
+  "built": true,
+  "exports": 103,
+  "typed": 44,
+  "tests": [
+    {
+      "package": "@ui-schema/json-pointer",
+      "cases": 59,
+      "tests": 54,
+      "skipped": {
+        "passes a function written in the test (JavaScript source)": 5
+      }
+    },
+    {
+      "package": "@ui-schema/ui-schema",
+      "cases": 334,
+      "tests": 111,
+      "skipped": {
+        "a test program (several steps, or values read from files)": 223
+      }
+    },
+    {
+      "package": "@ui-schema/json-schema",
+      "cases": 661,
+      "tests": 154,
+      "skipped": {
+        "a test program (several steps, or values read from files)": 506,
+        "calls a library function inside the test's values": 1
+      }
+    }
+  ],
+  "cargoTest": {
+    "lib": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "json_pointer": {
+      "passed": 54,
+      "failed": 0,
+      "ignored": 0
+    },
+    "json_schema": {
+      "passed": 154,
+      "failed": 0,
+      "ignored": 0
+    },
+    "ui_schema": {
+      "passed": 111,
+      "failed": 0,
+      "ignored": 0
+    },
+    "doc": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "writerGaps": 0,
+  "ui": null
+}
