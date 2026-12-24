@@ -1,6 +1,6 @@
 # ui-schema-rust-code-editor
 
-**Early version (0.1.4).** Part of [ui-schema-rust](https://github.com/allheartsfarm/ui-schema-rust). Hand-written (not translated): the adapter the translated code editor widgets run on. Its proofs against CodeMirror live in the translator's repository (adapters/gates/code-editor).
+**Early version (0.1.5).** Part of [ui-schema-rust](https://github.com/allheartsfarm/ui-schema-rust). Hand-written (not translated): the adapter the translated code editor widgets run on. Its proofs against CodeMirror live in the translator's repository (adapters/gates/code-editor).
 
 The code-editor adapter for egui (adapter type `code-editor` in `adapters/contract/types.mjs`). It answers the part
 of CodeMirror 6 that `@ui-schema/kit-codemirror` and `@ui-schema/material-code` call, so their screens can run in
