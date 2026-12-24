@@ -163,9 +163,9 @@ fn render_kind(kind: &str, export: &str, props: &V) -> R {
             // h6, the rest a paragraph or span), so a heading is one to a screen reader
             let variant = to_str(&first(&[p(props, "variant"), s("body1")]))?;
             let tag = match p(props, "component") { V::Str(c) => c.to_string(), _ => match variant.as_str() { "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => variant.clone(), "subtitle1" | "subtitle2" => "h6".into(), "body1" | "body2" => "p".into(), _ => "span".into() } };
-            drawn(export, "ao-text", vec![("variant", s(&variant)), ("tag", s(&tag)), ("color", p(props, "color")), ("align", p(props, "align")), ("id", p(props, "id")), ("gutterBottom", p(props, "gutterBottom"))], vec![children(props)])
+            drawn(export, "ao-text", vec![("variant", s(&variant)), ("tag", s(&tag)), ("color", p(props, "color")), ("align", p(props, "align")), ("id", p(props, "id")), ("gutterBottom", p(props, "gutterBottom")), ("style", p(props, "style"))], vec![children(props)])
         }
-        "button" => drawn(export, "button", vec![("disabled", p(props, "disabled")), ("onClick", p(props, "onClick")), ("aria-label", p(props, "aria-label")), ("title", p(props, "title")), ("type", p(props, "type")),
+        "button" => drawn(export, "button", vec![("style", p(props, "style")), ("disabled", p(props, "disabled")), ("onClick", p(props, "onClick")), ("aria-label", p(props, "aria-label")), ("title", p(props, "title")), ("type", p(props, "type")),
                 ("variant", p(props, "variant")), ("color", p(props, "color")), ("size", p(props, "size")), ("selected", p(props, "selected"))],
             vec![p(props, "startIcon"), children(props), p(props, "endIcon")]),
         "text-field" => text_field(export, props),
@@ -189,7 +189,7 @@ fn render_kind(kind: &str, export: &str, props: &V) -> R {
         "helper" => drawn(export, "ao-helper", vec![("error", V::Bool(flag(props, "error", &fc)))], vec![children(props)]),
         "control-label" => control_label(export, props, &fc),
         "tooltip" => drawn(export, "ao-tooltip", vec![("placement", p(props, "placement"))], vec![el("ao-tip", vec![], vec![p(props, "title")])?, children(props)]),
-        "chip" => drawn(export, "ao-chip", vec![("onClick", p(props, "onClick")), ("onDelete", p(props, "onDelete")), ("disabled", p(props, "disabled")), ("variant", p(props, "variant")), ("color", p(props, "color"))], vec![p(props, "icon"), p(props, "label")]),
+        "chip" => drawn(export, "ao-chip", vec![("onClick", p(props, "onClick")), ("onDelete", p(props, "onDelete")), ("disabled", p(props, "disabled")), ("variant", p(props, "variant")), ("color", p(props, "color")), ("style", p(props, "style"))], vec![p(props, "icon"), p(props, "label")]),
         "alert" => drawn(export, "ao-alert", vec![("severity", p(props, "severity")), ("variant", p(props, "variant"))], vec![children(props), p(props, "action")]),
         // ListItemButton: Material UI's ButtonBase as a div with role button, focusable unless disabled
         "list-item-button" => {

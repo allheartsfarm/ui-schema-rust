@@ -50,7 +50,7 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | imbl-sized-chunks | 0.2.0 | MPL-2.0+ |
 | itertools | 0.15.0 | MIT OR Apache-2.0 |
 | itoa | 1.0.19 | MIT OR Apache-2.0 |
-| js-sys | 0.3.107 | MIT OR Apache-2.0 |
+| js-sys | 0.3.108 | MIT OR Apache-2.0 |
 | kurbo | 0.13.2 | Apache-2.0 OR MIT |
 | lazy_static | 1.5.1 | MIT OR Apache-2.0 |
 | libc | 0.2.192 | MIT OR Apache-2.0 |
@@ -101,6 +101,7 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | thiserror | 2.0.24 | MIT OR Apache-2.0 |
 | thiserror-impl | 2.0.24 | MIT OR Apache-2.0 |
 | tiff | 0.11.3 | MIT |
+| tokio | 1.55.0 | MIT |
 | unicode-general-category | 1.1.0 | Apache-2.0 |
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | unicode-properties | 0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 |
@@ -108,11 +109,11 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | uuid | 1.30.0 | Apache-2.0 OR MIT |
 | vello_common | 0.2.0 | Apache-2.0 OR MIT |
 | vello_cpu | 0.2.0 | Apache-2.0 OR MIT |
-| wasm-bindgen | 0.2.130 | MIT OR Apache-2.0 |
-| wasm-bindgen-macro | 0.2.130 | MIT OR Apache-2.0 |
-| wasm-bindgen-macro-support | 0.2.130 | MIT OR Apache-2.0 |
-| wasm-bindgen-shared | 0.2.130 | MIT OR Apache-2.0 |
-| web-sys | 0.3.107 | MIT OR Apache-2.0 |
+| wasm-bindgen | 0.2.131 | MIT OR Apache-2.0 |
+| wasm-bindgen-macro | 0.2.131 | MIT OR Apache-2.0 |
+| wasm-bindgen-macro-support | 0.2.131 | MIT OR Apache-2.0 |
+| wasm-bindgen-shared | 0.2.131 | MIT OR Apache-2.0 |
+| web-sys | 0.3.108 | MIT OR Apache-2.0 |
 | weezl | 0.1.12 | MIT OR Apache-2.0 |
 | wide | 0.7.33 | Zlib OR Apache-2.0 OR MIT |
 | windows-link | 0.2.1 | MIT OR Apache-2.0 |

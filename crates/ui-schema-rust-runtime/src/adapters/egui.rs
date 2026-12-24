@@ -65,6 +65,28 @@ pub(crate) fn fire(props: &[(String, V)], name: &str, ev: V) -> Result<(), V> { 
 // two values a select compares as Material UI does (String(a) === String(b) for primitives)
 pub(crate) fn same_option(a: &V, b: &V) -> bool { match (a, b) { (V::Obj(_) | V::Arr(_), _) | (_, V::Obj(_) | V::Arr(_)) => same_value(a, b), _ => to_str(a).ok() == to_str(b).ok() } }
 // text a screen reader alone reads (Material UI's visuallyHidden style): in the tree, never drawn
+// a part with style float: right, or holding one
+fn floats_right(n: &Node) -> bool {
+    match n { Node::Tag { props, kids, .. } => matches!(prop(props, "style").map(|st| property(st, &s("float"))), Some(Ok(V::Str(f))) if &*f == "right") || kids.iter().any(floats_right), _ => false }
+}
+// a CSS length in px ("6px", "2rem" at 16px, a bare number)
+pub(crate) fn css_len(x: &str) -> Option<f32> {
+    let x = x.trim();
+    if let Some(r) = x.strip_suffix("rem") { return r.trim().parse::<f32>().ok().map(|v| v * 16.0); }
+    x.trim_end_matches("px").trim().parse().ok()
+}
+// a style's top and bottom margin (margin shorthand of 1-4 parts, then marginTop / marginBottom), in px
+pub(crate) fn css_block_margins(style: &V) -> (f32, f32) {
+    let len = |v: Result<V, V>| match v { Ok(V::Num(x)) => Some(x as f32), Ok(V::Str(x)) => css_len(&x), _ => None };
+    let (mut t, mut b) = (0.0, 0.0);
+    if let Ok(V::Str(m)) = property(style, &s("margin")) {
+        let parts: Vec<f32> = m.split_whitespace().map(|p| if p == "auto" { 0.0 } else { css_len(p).unwrap_or(0.0) }).collect();
+        match parts.len() { 1 => { t = parts[0]; b = parts[0]; } 2 | 3 => { t = parts[0]; b = *parts.get(2).unwrap_or(&parts[0]); } 4 => { t = parts[0]; b = parts[2]; } _ => {} }
+    } else if let Ok(V::Num(m)) = property(style, &s("margin")) { t = m as f32; b = m as f32; }
+    if let Some(x) = len(property(style, &s("marginTop"))) { t = x; }
+    if let Some(x) = len(property(style, &s("marginBottom"))) { b = x; }
+    (t, b)
+}
 pub(crate) fn visually_hidden(props: &[(String, V)]) -> bool { prop(props, "style").map(|st| matches!(property(st, &s("clip")), Ok(V::Str(c)) if c.replace(' ', "") == "rect(0000)")).unwrap_or(false) }
 
 // a number field (input type="number") is a spin button to a screen reader: its text, the number it holds, the bounds
@@ -419,7 +441,21 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
                 // shown with the required mark (the label node's value), named without it (its label), as the DOM's
                 // aria-hidden asterisk
                 if required { ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.clone())); }
-                for (i, c) in controls.iter().enumerate() { ui.push_id(("control", i), |ui| draw_node(ui, c)).inner?; }
+                // (one floated right, an info button with align="right", sits at the line's end, as CSS floats it)
+                for (i, c) in controls.iter().enumerate() {
+                    // (its width is the one it took last frame: a right-to-left layout inside a wrapping row would claim
+                    // the whole room and leave the parts after the label none)
+                    if floats_right(c) {
+                        let key = ui.next_auto_id().with(("float", i));
+                        let w = ui.data(|d| d.get_temp::<f32>(key)).unwrap_or(40.0);
+                        let room = ui.available_size_before_wrap().x;
+                        if room.is_finite() && room > w { ui.add_space(room - w); }
+                        let start = ui.cursor().min.x;
+                        ui.push_id(("control", i), |ui| draw_node(ui, c)).inner?;
+                        let took = ui.min_rect().right() - start;
+                        if took > 0.0 && (took - w).abs() > 0.5 { ui.data_mut(|d| d.insert_temp(key, took)); ui.ctx().request_repaint(); }
+                    } else { ui.push_id(("control", i), |ui| draw_node(ui, c)).inner?; }
+                }
                 Ok(Some(r))
             }).inner
         }
@@ -430,16 +466,33 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
             Ok(Some(ui.label(RichText::new(t).small().color(color.unwrap_or(ui.visuals().weak_text_color())))))
         }
         "ao-text" => {
-            let all_text = kids.iter().all(|k| matches!(k, Node::Text(_)) || tag_is(k, "ao-icon"));
-            if !all_text { return ui.horizontal_wrapped(|ui| draw_nodes(ui, kids)).inner; }
-            let t = text_of(kids);
+            // its text runs as one line of text, as the browser flows them ("1" and "." are "1."): text, icons, and
+            // inline parts holding only text; a visually hidden part takes no room
+            let shown: Vec<Node> = kids.iter().filter(|k| !matches!(k, Node::Tag { props, .. } if visually_hidden(props))).cloned().collect();
+            let inline_text = |k: &Node| match k { Node::Text(_) => true, Node::Tag { tag, kids, .. } => tag == "ao-icon" || (INLINE.contains(&tag.as_str()) && tag != "button" && kids.iter().all(|c| matches!(c, Node::Text(_)))) };
+            if !shown.iter().all(inline_text) { return ui.horizontal_wrapped(|ui| draw_nodes(ui, kids)).inner; }
+            let t = text_of(&shown);
             if t.is_empty() { return Ok(None); }
+            // its style's vertical margins and minWidth, and its align (Typography's align="center")
+            let style = prop(props, "style").cloned().unwrap_or(V::Undef);
+            let (mt, mb) = css_block_margins(&style);
+            let min_w = match property(&style, &s("minWidth")) { Ok(V::Num(x)) => x as f32, Ok(V::Str(x)) => css_len(&x).unwrap_or(0.0), _ => 0.0 };
+            let centred = text(props, "align") == "center";
             let mut rt = typography(&text(props, "variant"), &t);
             // Material UI's text is text.primary unless it names a colour (egui's own label colour is a weaker grey)
             if let Some(c) = palette_color(&text(props, "color")).or_else(|| palette_color("text.primary")) { rt = rt.color(c); }
             // the label centred on its variant's line, then gutterBottom's 0.35em
             let (size, line) = typography_line(&text(props, "variant"));
-            let r = ui.horizontal(|ui| { ui.set_min_height(line); ui.label(rt) }).inner;
+            ui.add_space(mt);
+            let r = if centred || min_w > 0.0 {
+                // centred inside its own box (its minWidth, at least its text): taking the whole room would make the room
+                // a flex parent measures it at its width, which then never settles
+                let text_w = ui.fonts_mut(|f| f.layout_no_wrap(t.clone(), egui::FontId::proportional(size), Color32::WHITE).size().x);
+                let w = min_w.max(text_w).max(1.0);
+                let pad = if centred { ((w - text_w) / 2.0).max(0.0) } else { 0.0 };
+                ui.allocate_ui_with_layout(egui::vec2(w, line), egui::Layout::left_to_right(egui::Align::Center), |ui| { ui.set_min_size(egui::vec2(w, line)); ui.add_space(pad); ui.label(rt) }).inner
+            } else { ui.horizontal(|ui| { ui.set_min_height(line); ui.label(rt) }).inner };
+            ui.add_space(mb);
             if flag(props, "gutterBottom") { ui.add_space(0.35 * size); }
             if text(props, "tag").len() == 2 && text(props, "tag").starts_with('h') { as_heading(ui, r.id, &t); }
             Ok(None)
@@ -608,14 +661,19 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
         }).inner,
         // a box of chips only (a select of chips, a Stack of them): they wrap along the line, as Material UI's flex-wrap row
         // (a chip is a row of its own, so the next is moved to a new line when the room left won't hold it)
+        // (each chip keeps its style's right and bottom margin, as Material UI's flex row spaces them; nothing else)
         t if (BLOCK.contains(&t) || t == "ao-flex") && kids.iter().any(|k| tag_is(k, "ao-chip")) && kids.iter().all(|k| tag_is(k, "ao-chip") || matches!(k, Node::Text(x) if x.trim().is_empty())) => ui.horizontal_wrapped(|ui| {
             let mut first = None;
+            let margin = |cp: &[(String, V)], k: &str| match prop(cp, "style").map(|st| property(st, &s(k))) { Some(Ok(V::Num(x))) => x as f32, Some(Ok(V::Str(x))) => css_len(&x).unwrap_or(0.0), _ => 0.0 };
+            ui.spacing_mut().item_spacing = egui::vec2(0.0, kids.iter().find_map(|k| if let Node::Tag { props: cp, .. } = k { Some(margin(cp, "marginBottom")) } else { None }).unwrap_or(0.0));
             for (i, k) in kids.iter().filter(|k| tag_is(k, "ao-chip")).enumerate() {
                 let Node::Tag { kids: ck, props: cp, .. } = k else { continue };
                 let font = egui::TextStyle::Button.resolve(ui.style());
-                let wide = ui.fonts_mut(|f| f.layout_no_wrap(text_of(ck), font, Color32::WHITE).size().x) + 34.0 + if matches!(prop(cp, "onDelete"), Some(V::Func(_))) { 24.0 } else { 0.0 };
+                let right = margin(cp, "marginRight");
+                let wide = ui.fonts_mut(|f| f.layout_no_wrap(text_of(ck), font, Color32::WHITE).size().x) + 34.0 + right + if matches!(prop(cp, "onDelete"), Some(V::Func(_))) { 24.0 } else { 0.0 };
                 if i > 0 && ui.available_size_before_wrap().x < wide { ui.end_row(); }
                 let r = ui.push_id(("chip", i), |ui| draw_node(ui, k)).inner?;
+                if right > 0.0 { ui.add_space(right); }
                 first = first.take().or(r);
             }
             Ok(first)

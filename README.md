@@ -79,6 +79,7 @@ Hand-written once, the same for every package the pipeline translates (copied fr
 | `crates/ui-schema-rust-form/examples/demo/main.rs` | the eframe demo window (schema list, form, values) |
 | `crates/ui-schema-rust-form/tests/screens.rs` | test template that draws every demo screen headlessly (its screen list is generated) |
 | `the form's host component` | the demo's binding and providers as one component (ours, TSX), translated by the pipeline with the packages |
+| `crates/ui-schema-rust-form/examples/quickstart.rs` | the smallest complete app (one schema, the form, its values) |
 
 ## What matches the original, and what doesn't yet
 

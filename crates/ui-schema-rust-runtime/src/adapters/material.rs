@@ -191,12 +191,13 @@ fn button(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>,
 // Material's 48-point touch target around a smaller control (a 40-point icon button, a 40-point check row): egui-material3
 // allocates the whole target, the web lets it overhang its neighbours. Here the widget is drawn reaching `over` past the
 // visible box on each side, and only the visible box takes room and is the box a screen reader is told
-fn touch_target(ui: &mut Ui, over: eg::Vec2, add: impl FnOnce(&mut Ui) -> Response) -> Response {
+// (`over`: how far the target overhangs the start, top and bottom; `end`: how far it overhangs the end)
+fn touch_target(ui: &mut Ui, over: eg::Vec2, end: f32, add: impl FnOnce(&mut Ui) -> Response) -> Response {
     let at = ui.cursor().min - over;
-    let room = eg::vec2(ui.available_width().max(48.0) + 2.0 * over.x, 48.0 + 2.0 * over.y);
+    let room = eg::vec2(ui.available_width().max(48.0) + over.x + end, 48.0 + 2.0 * over.y);
     let mut child = ui.new_child(eg::UiBuilder::new().max_rect(Rect::from_min_size(at, room)).layout(eg::Layout::left_to_right(eg::Align::Min)));
     let r = add(&mut child);
-    let seen = r.rect.shrink2(over);
+    let seen = Rect::from_min_max(r.rect.min + over, eg::pos2(r.rect.max.x - end, r.rect.max.y - over.y));
     ui.allocate_rect(seen, Sense::hover());
     let ppp = ui.ctx().pixels_per_point();
     ui.ctx().accesskit_node_builder(r.id, |n| n.set_bounds(accesskit::Rect { x0: (seen.min.x * ppp) as f64, y0: (seen.min.y * ppp) as f64, x1: (seen.max.x * ppp) as f64, y1: (seen.max.y * ppp) as f64 }));
@@ -208,7 +209,7 @@ fn icon_button(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
     let (shown, name) = button_parts(props, kids);
     if !shown.is_empty() { return Some(button(ui, props, kids)); }
     let enabled = !flag(props, "disabled");
-    let r = touch_target(ui, eg::vec2(4.0, 4.0), |ui| ui.add(m3::MaterialIconButton::standard(sym.as_str()).label(name.clone()).enabled(enabled)));
+    let r = touch_target(ui, eg::vec2(4.0, 4.0), 4.0, |ui| ui.add(m3::MaterialIconButton::standard(sym.as_str()).label(name.clone()).enabled(enabled)));
     ui.ctx().accesskit_node_builder(r.id, |n| if name.is_empty() { n.clear_label() } else { n.set_label(name.clone()) });
     if r.clicked() && enabled { if let Err(e) = fire(props, "onClick", event(vec![])) { return Some(Err(e)); } }
     Some(Ok(Some(r)))
@@ -233,8 +234,11 @@ fn check(ui: &mut Ui, props: &Props, kids: &[Node], label: Option<String>) -> Re
     let enabled = !flag(props, "disabled");
     let was = flag(props, "checked");
     let mut on = was;
-    // a row 40 high (a switch's 32-point track, a 40-point check or radio state layer), the 48-point target overhanging
-    let r = touch_target(ui, eg::vec2(0.0, 4.0), |ui| match kind.as_str() {
+    // a row 40 high (a switch's 32-point track, a 40-point check or radio state layer), the 48-point target overhanging;
+    // a check or radio's target also overhangs its start by 14 so its 18-20 point box sits at the row's start, as
+    // Material Web's md-checkbox and md-radio do (their state layer spills outside the box)
+    let over_x = if kind == "switch" { 0.0 } else { 14.0 };
+    let r = touch_target(ui, eg::vec2(over_x, 4.0), 0.0, |ui| match kind.as_str() {
         "radio" => { let mut sel = if on { Some(true) } else { None }; let r = ui.add(m3::MaterialRadio::new(&mut sel, true, label.as_str()).enabled(enabled)); on = sel == Some(true); r }
         "switch" => ui.add(m3::MaterialSwitch::new(&mut on).text(label.as_str()).enabled(enabled)),
         _ => ui.add(m3::MaterialCheckbox::new(&mut on, label.as_str()).indeterminate(flag(props, "indeterminate")).enabled(enabled)),
@@ -254,12 +258,18 @@ fn control_label(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
     let r = if text(&cp, "data-draw").starts_with("Material") && matches!(place.as_str(), "start" | "top" | "bottom") {
         // labelPlacement: the label before the control (start), above it or below it, the control drawn bare and named
         // by the label as one widget is
-        let side = |ui: &mut Ui| { ui.label(eg::RichText::new(label.as_str()).color(ui.visuals().text_color())); };
+        // (in Body Large on the surface's text colour, as the control's own label beside it is drawn)
+        let side = |ui: &mut Ui| { ui.label(eg::RichText::new(label.as_str()).size(16.0).color(m3::MaterialTheme::of(ui.ctx()).color(m3::ColorRole::OnSurface))); };
         let mut bare = |ui: &mut Ui| { let r = check(ui, &cp, ck, Some(String::new())); if let Ok(Some(r)) = &r { said_without_mark(ui, r.id, &name); } r };
+        // (centred across each other, as FormControlLabel's flex row-reverse / column-reverse with align-items center:
+        // beside it, the label on the control's 40-point row; above or under it, both centred on the wider one)
+        let label_w = ui.fonts_mut(|f| f.layout_no_wrap(label.clone(), eg::FontId::proportional(16.0), eg::Color32::WHITE).size().x);
+        let control_w = if text(&cp, "kind") == "switch" { 52.0 } else { 40.0 };
+        let w = label_w.max(control_w);
         match place.as_str() {
-            "start" => ui.horizontal(|ui| { side(ui); bare(ui) }).inner,
-            "top" => ui.vertical(|ui| { side(ui); bare(ui) }).inner,
-            _ => ui.vertical(|ui| { let r = bare(ui); side(ui); r }).inner,
+            "start" => ui.allocate_ui_with_layout(eg::vec2(ui.available_width(), 40.0), eg::Layout::left_to_right(eg::Align::Center), |ui| { ui.set_min_height(40.0); side(ui); ui.add_space(8.0); bare(ui) }).inner,
+            "top" => ui.allocate_ui_with_layout(eg::vec2(w, 0.0), eg::Layout::top_down(eg::Align::Center), |ui| { ui.set_width(w); side(ui); bare(ui) }).inner,
+            _ => ui.allocate_ui_with_layout(eg::vec2(w, 0.0), eg::Layout::top_down(eg::Align::Center), |ui| { ui.set_width(w); let r = bare(ui); side(ui); r }).inner,
         }
     } else if text(&cp, "data-draw").starts_with("Material") { check(ui, &cp, ck, Some(label)) } else { draw_check(ui, &cp, ck, Some(label)) };
     Some(r.map(|r| { if flag(props, "required") { if let Some(r) = &r { said_without_mark(ui, r.id, &name); } } r }))
@@ -439,9 +449,9 @@ fn bare_input(ui: &mut Ui, tag: &str, props: &Props, kids: &[Node]) -> Drawn {
 // wide as the room, the label inside while nothing is chosen and on the outline once something is, the helper below
 fn multi_select(ui: &mut Ui, field: &Props, cp: &Props, ck: &[Node], label: &str, helper: &str) -> Result<Option<Response>, V> {
     let required = flag(field, "required");
-    let empty = matches!(prop(cp, "value"), None | Some(V::Undef) | Some(V::Null)) || matches!(prop(cp, "value"), Some(V::Arr(a)) if a.borrow().is_empty());
+    // (nothing chosen: no value, an empty list, or the empty string a single select holds before a pick)
+    let empty = matches!(prop(cp, "value"), None | Some(V::Undef) | Some(V::Null)) || matches!(prop(cp, "value"), Some(V::Arr(a)) if a.borrow().is_empty()) || matches!(prop(cp, "value"), Some(V::Str(x)) if x.is_empty());
     ui.vertical(|ui| {
-        ui.add_space(4.0);
         let outline = if flag(field, "error") { ui.visuals().error_fg_color } else { m3::MaterialTheme::of(ui.ctx()).color(m3::ColorRole::Outline) };
         let r = ui.scope(|ui| {
             let w = ui.available_width();
@@ -459,10 +469,12 @@ fn multi_select(ui: &mut Ui, field: &Props, cp: &Props, ck: &[Node], label: &str
         let label_node = if label.is_empty() { None } else if let Some(r) = &r {
             let font = eg::FontId::proportional(if empty { 16.0 } else { 12.0 });
             let at = if empty { eg::pos2(r.rect.left() + 16.0, r.rect.center().y) } else { eg::pos2(r.rect.left() + 12.0, r.rect.top()) };
-            let galley = ui.painter().layout_no_wrap(shown_label.clone(), font, ui.visuals().weak_text_color());
+            // the label in the field label's role colour (on-surface-variant), as MaterialSelect and Material Web draw it
+            let tone = m3::MaterialTheme::of(ui.ctx()).color(if flag(field, "error") { m3::ColorRole::Error } else { m3::ColorRole::OnSurfaceVariant });
+            let galley = ui.painter().layout_no_wrap(shown_label.clone(), font, tone);
             let rect = Rect::from_min_size(at - eg::vec2(0.0, galley.size().y / 2.0), galley.size()).expand2(eg::vec2(4.0, 0.0));
             if !empty { ui.painter().rect_filled(rect, 0.0, ui.visuals().panel_fill); }
-            ui.painter().galley(rect.min + eg::vec2(4.0, 0.0), galley, ui.visuals().weak_text_color());
+            ui.painter().galley(rect.min + eg::vec2(4.0, 0.0), galley, tone);
             Some(announce_label(ui, rect, label, required))
         } else { None };
         if let Some(c) = &r {
@@ -579,7 +591,7 @@ fn chip(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V
     let enabled = !flag(props, "disabled");
     let deletable = matches!(prop(props, "onDelete"), Some(V::Func(_)));
     let mut c = if deletable { m3::MaterialChip::input(label.as_str()).removable(true) } else { m3::MaterialChip::assist(label.as_str()) };
-    if text(props, "variant") != "outlined" { c = c.elevated(true); }
+    // (Material Web's assist chip, which the JavaScript design draws for every variant, is flat and outlined)
     if let Some(Ok(s)) = first_icon(kids) { c = c.leading_icon(s); }
     let cr = c.enabled(enabled).show(ui);
     // a chip that does nothing when clicked is text, as the DOM's is (no role); the remove target shows no text (the
