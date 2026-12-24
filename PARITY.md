@@ -101,3 +101,21 @@ The calls counted as different come from these causes:
 - Processes written: 255
 - Places the writer could not translate (each would throw if reached): 0
 - Exports with no Rust function: 0
+
+## Parity per package
+
+Ours of the original's, counted by the release command. Tests: the original's own test cases that run and pass as Rust tests. Exports: each export of the package's source found in the crates. Imports: the crate depends on what its package.json names. Functions: the original's functions with a Rust function. Files: the original's source files, and the Rust modules they are written into today.
+
+| Package | Crate | Tests | Exports | Imports | Functions | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| `@ui-schema/json-pointer` | `ui-schema-rust-json-pointer` | 59 of 59 | 6 of 6 | match | 8 of 8 | 6 files in 1 module |
+| `@ui-schema/ui-schema` | `ui-schema-rust` | 334 of 334 | 42 of 42 | match | 102 of 102 | 32 files in 1 module |
+| `@ui-schema/json-schema` | `ui-schema-rust-json-schema` | 661 of 661 | 67 of 67 | match | 180 of 180 | 36 files in 1 module |
+| `@ui-schema/dictionary` | `ui-schema-rust-dictionary` | not translated yet | 7 of 7 | match | 7 of 43 | 13 files in 1 module |
+| `@ui-schema/react` | `ui-schema-rust-engine` | not translated yet | 115 of 115 | match | 213 of 370 | 95 files in 1 module |
+| `@ui-schema/ds-material` | `ui-schema-rust-ds-material` | not translated yet | 134 of 134 | match | 267 of 501 | 126 files in 1 module |
+| `@ui-schema/pro` | `ui-schema-rust-pro` | not translated yet | 4 of 4 | match | 15 of 34 | 5 files in 1 module |
+| `@ui-schema/kit-dnd` | `ui-schema-rust-kit-dnd` | not translated yet | 12 of 12 | match | 12 of 27 | 10 files in 1 module |
+| `@ui-schema/material-pickers` | `ui-schema-rust-material-pickers` | not translated yet | 3 of 3 | match | 154 of 314 | 96 files in 1 module |
+| `@ui-schema/material-dnd` | `ui-schema-rust-material-dnd` | not translated yet | 22 of 22 | match | 70 of 128 | 40 files in 1 module |
+| `@ui-schema/ds-bootstrap` | `ui-schema-rust-ds-bootstrap` | not translated yet | 31 of 31 | match | 80 of 124 | 40 files in 1 module |

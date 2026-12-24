@@ -1,4 +1,281 @@
 {
+  "parity": [
+    {
+      "package": "@ui-schema/json-pointer",
+      "crate": "ui-schema-rust-json-pointer",
+      "tests": {
+        "ours": 59,
+        "of": 59
+      },
+      "exports": {
+        "ours": 6,
+        "of": 6,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 8,
+        "of": 8
+      },
+      "files": {
+        "of": 6,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/ui-schema",
+      "crate": "ui-schema-rust",
+      "tests": {
+        "ours": 334,
+        "of": 334
+      },
+      "exports": {
+        "ours": 42,
+        "of": 42,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 102,
+        "of": 102
+      },
+      "files": {
+        "of": 32,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/json-schema",
+      "crate": "ui-schema-rust-json-schema",
+      "tests": {
+        "ours": 661,
+        "of": 661
+      },
+      "exports": {
+        "ours": 67,
+        "of": 67,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 180,
+        "of": 180
+      },
+      "files": {
+        "of": 36,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/dictionary",
+      "crate": "ui-schema-rust-dictionary",
+      "tests": {
+        "ours": null,
+        "of": null
+      },
+      "exports": {
+        "ours": 7,
+        "of": 7,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 7,
+        "of": 43
+      },
+      "files": {
+        "of": 13,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/react",
+      "crate": "ui-schema-rust-engine",
+      "tests": {
+        "ours": null,
+        "of": null
+      },
+      "exports": {
+        "ours": 115,
+        "of": 115,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 213,
+        "of": 370
+      },
+      "files": {
+        "of": 95,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/ds-material",
+      "crate": "ui-schema-rust-ds-material",
+      "tests": {
+        "ours": null,
+        "of": null
+      },
+      "exports": {
+        "ours": 134,
+        "of": 134,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 267,
+        "of": 501
+      },
+      "files": {
+        "of": 126,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/pro",
+      "crate": "ui-schema-rust-pro",
+      "tests": {
+        "ours": null,
+        "of": null
+      },
+      "exports": {
+        "ours": 4,
+        "of": 4,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 15,
+        "of": 34
+      },
+      "files": {
+        "of": 5,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/kit-dnd",
+      "crate": "ui-schema-rust-kit-dnd",
+      "tests": {
+        "ours": null,
+        "of": null
+      },
+      "exports": {
+        "ours": 12,
+        "of": 12,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 12,
+        "of": 27
+      },
+      "files": {
+        "of": 10,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/material-pickers",
+      "crate": "ui-schema-rust-material-pickers",
+      "tests": {
+        "ours": null,
+        "of": null
+      },
+      "exports": {
+        "ours": 3,
+        "of": 3,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 154,
+        "of": 314
+      },
+      "files": {
+        "of": 96,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/material-dnd",
+      "crate": "ui-schema-rust-material-dnd",
+      "tests": {
+        "ours": null,
+        "of": null
+      },
+      "exports": {
+        "ours": 22,
+        "of": 22,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 70,
+        "of": 128
+      },
+      "files": {
+        "of": 40,
+        "modules": 1
+      }
+    },
+    {
+      "package": "@ui-schema/ds-bootstrap",
+      "crate": "ui-schema-rust-ds-bootstrap",
+      "tests": {
+        "ours": null,
+        "of": null
+      },
+      "exports": {
+        "ours": 31,
+        "of": 31,
+        "missing": []
+      },
+      "imports": {
+        "ours": 1,
+        "of": 1
+      },
+      "functions": {
+        "ours": 80,
+        "of": 124
+      },
+      "files": {
+        "of": 40,
+        "modules": 1
+      }
+    }
+  ],
   "set": "ui-schema-rust",
   "name": "ui-schema-rust",
   "pin": "7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774",
