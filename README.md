@@ -147,7 +147,6 @@ let values = form.values();
 - Layout: spacing, line heights and a few widget sizes still differ slightly from the original drawn by Material UI in a browser.
 - Speed: the translated code keeps JavaScript's value model, so it is slower than the original; json-schema validation is about 20 times slower than UI Schema in Node today, which large forms feel. Making it fast is later work in the translator.
 - Unicode normalization (`String.prototype.normalize`) of non-ASCII text isn't available in the native build.
-- Two egui-material3 fixes the translator's own screen checks use (announcing the highlighted select option, the text area's line height) are not in egui-material3 as published, which these crates use: a select's highlighted option isn't announced to screen readers and the text area is a little shorter than the original's.
 
 
 

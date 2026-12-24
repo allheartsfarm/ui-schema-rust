@@ -21,7 +21,6 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | crunchy | 0.2.4 | MIT |
 | ecolor | 0.37.0 | MIT OR Apache-2.0 |
 | egui | 0.37.0 | MIT OR Apache-2.0 |
-| egui-material3 | 0.37.1 | MIT OR Apache-2.0 |
 | either | 1.19.0 | MIT OR Apache-2.0 |
 | emath | 0.37.0 | MIT OR Apache-2.0 |
 | epaint | 0.37.0 | MIT OR Apache-2.0 |

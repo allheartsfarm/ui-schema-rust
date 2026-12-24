@@ -1,0 +1,184 @@
+# [workspace]  #- commented out when used as path dependency in dure project
+# exclude = ["reference/**"]
+
+[package]
+name = "egui-material3"
+version = "0.37.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Woojae Park <nikescar@gmail.com>"]
+description = "Material Design 3 components for egui with comprehensive theming support"
+repository = "https://github.com/nikescar/egui-material3"
+documentation = "https://docs.rs/egui-material3"
+readme = "README.md"
+keywords = ["egui", "material-design", "gui", "ui", "components"]
+categories = ["gui", "graphics", "visualization"]
+exclude = [
+    "resources/*.ttf",
+    "resources/noto/**",
+    "resources/twemoji/**",
+    "resources/solar/**"
+]
+
+[features]
+default = []
+ondemand = ["dep:ureq"]
+spreadsheet = ["dep:diesel", "dep:egui_extras", "dep:csv", "dep:futures", "dep:smol", "dep:async-channel", "dep:wasm-bindgen-futures", "dep:rusqlite"]
+# Follow the OS light/dark preference in `detect_os_theme` (and so in
+# `ThemeMode::Auto`) through the dark-light crate. Without it,
+# `detect_os_theme` returns `ThemeMode::Light`.
+system-theme = ["dep:dark-light"]
+# Rasterise SVG icons with resvg: `MaterialIconButton::svg` / `svg_data`,
+# `MaterialFab::svg_data`, and `image_utils::svg_to_png_bytes` /
+# `create_texture_from_svg`. Without it an SVG icon paints nothing and the
+# `image_utils` SVG functions return an error.
+svg = ["dep:resvg", "dep:tiny-skia"]
+
+# SVG icon/emoji features - embed SVG assets at compile time
+# Binary size impact (measured on release build with LTO):
+# - svg_solar: ~5 MB (1,205 UI/UX icons)
+# - svg_noto: ~36 MB (3,583 Google emoji with variants)
+# - svg_twemoji: ~17 MB (3,689 Twitter emoji)
+# - svg_emoji (all three): ~39 MB total increase
+# Each turns on `svg` too, so the embedded documents can be drawn.
+svg_solar = ["svg"]
+svg_noto = ["svg"]
+svg_twemoji = ["svg"]
+svg_emoji = ["svg_solar", "svg_noto", "svg_twemoji"]
+
+# Material Symbols styles bundled besides Outlined (static FILL 0/1 faces,
+# about 2 MB per style; see src/fonts.rs)
+symbols_rounded = []
+symbols_sharp = []
+
+# GUI renderer backend — required to run examples and integration tests.
+# wgpu: DirectX 12 / Metal / Vulkan (Windows, macOS, Linux).
+# glow: OpenGL ES (BSD, Android, or as a fallback).
+# Linux users: also pass --features x11 and/or wayland.
+# BSD users: also pass --features x11.
+wgpu = ["eframe-backend", "dep:eframe", "eframe/wgpu"]
+glow = ["eframe-backend", "dep:eframe", "eframe/glow"]
+x11 = ["dep:eframe", "eframe/x11"]
+wayland = ["dep:eframe", "eframe/wayland"]
+eframe-backend = []  # marker: a renderer has been chosen; use in required-features
+
+[dependencies]
+egui = "0.37"
+# egui = { git = "https://github.com/emilk/egui", default-features = false, features = ["default_fonts"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# Note: resvg is patched to use a custom fork in .cargo/config.toml for local development
+resvg = { version = "0.47", optional = true } # for svg feature
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+tiny-skia = { version = "0.12", optional = true } # for svg feature
+lazy_static = "1.5"
+base64 = "0.22"
+hex = "0.4"
+once_cell = "1.21"
+dark-light = { version = "2.0", optional = true } # for system-theme feature
+eframe = { version = "0.37", optional = true, default-features = false, features = ["default_fonts", "accesskit", "clipboard", "links"] }
+
+# For spreadsheet feature - SQLite (desktop/native)
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+rusqlite = { version = "0.38", default-features = false, features = ["bundled"], optional = true }
+smol = { version = "2.0", optional = true } # for spreadsheet feature
+async-channel = { version = "2.3", optional = true } # for spreadsheet feature
+# diesel = { version = "2.3", default-features = false, features = ["sqlite"], optional = true }
+
+ureq = { version = "2.12", features = ["json"], optional = true } # for ondemand feature
+egui_extras = { version = "0.37", default-features = false, features = ["serde"], optional = true }
+csv = { version = "1.4", optional = true } # for spreadsheet feature
+futures = { version = "0.3", optional = true } # for spreadsheet feature (async Mutex)
+# async-std for native spreadsheet feature - moved to target-specific section below
+
+[dev-dependencies]
+# Headless widget tests: AccessKit queries, simulated input, wgpu snapshots.
+egui_kittest = { version = "0.37", features = ["snapshot", "wgpu"] }
+egui_extras = { version = "0.37", default-features = false, features = ["image", "svg", "svg_text"] }
+# egui_extras = { git = "https://github.com/emilk/egui", default-features = false, features = ["image", "svg", "svg_text"] }
+
+ureq = { version = "2.12", features = ["json"] }
+egui-file-dialog = "0.16"
+webbrowser = { version = "1.2.0", default-features = false }
+glob = "0.3"
+smol = { version = "2.0" }
+async-channel = { version = "2.3" }
+
+# Wasm specific dependencies
+[target.'cfg(all(target_family = "wasm", target_os = "unknown"))'.dependencies]
+# eframe = { version = "0.32.3", features = ["default_fonts", "glow", "web_screen_reader"] }
+diesel = { version = "2.3", default-features = false, features = ["sqlite", "returning_clauses_for_sqlite_3_35"], optional = true }
+sqlite-wasm-vfs = { version = "0.2.0", optional = true }
+sqlite-wasm-rs = { version = "0.5.2", optional = true }
+egui_extras = { version = "0.37", default-features = false, features = ["serde"], optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+csv = { version = "1.4", optional = true }
+futures = { version = "0.3", optional = true }
+
+[[example]]
+name = "nobel_prizes_example"
+path = "examples/nobel_prizes_example.rs"
+required-features = ["eframe-backend"]
+
+[[example]]
+name = "widget_gallery_example"
+path = "examples/widget_gallery_example.rs"
+required-features = ["eframe-backend"]
+
+[[example]]
+name = "stories"
+path = "examples/stories/main.rs"
+required-features = ["eframe-backend"]
+
+[[example]]
+name = "mvvm_counter_example"
+path = "examples/mvvm_counter_example.rs"
+required-features = ["eframe-backend"]
+
+[[example]]
+name = "mvvm_todo_example"
+path = "examples/mvvm_todo_example.rs"
+required-features = ["eframe-backend"]
+
+[[example]]
+name = "svg_icon_demo"
+path = "examples/svg_icon_demo.rs"
+required-features = ["eframe-backend", "svg_emoji"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lib]
+doc = true
+
+[build-dependencies]
+ureq = { version = "2.12", features = ["json"] }
+serde_json = "1.0"
+once_cell = "1.21"
+
+[profile.dev]
+# Fast incremental builds for development
+opt-level = 0
+debug = 2
+lto = false
+incremental = true
+codegen-units = 256
+
+[profile.release]
+lto = true # "fat"
+codegen-units = 1
+opt-level = "z"
+debug = 0
+strip = "symbols"
+panic = "abort"
+
+# Note: The resvg/usvg patches are configured in .cargo/config.toml for local development.
+# This allows the package to be published to crates.io without git dependencies.
+
+# $ cargo run --example nobel_prizes_example
+# $ cargo run --example widget_gallery_example
+# $ cargo doc --no-deps --open
+# $ cargo doc --lib --no-deps
+# $ cargo publish
+# $ cargo publish --dry-run

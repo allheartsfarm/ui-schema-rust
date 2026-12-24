@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/ui-schema-rust-runtime",
     "crates/ui-schema-rust-code-editor",
+    "crates/ui-schema-rust-egui-material3",
     "crates/ui-schema-rust-json-pointer",
     "crates/ui-schema-rust",
     "crates/ui-schema-rust-json-schema",

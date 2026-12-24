@@ -42,9 +42,14 @@ pub fn register() {
     if DONE.with(|d| d.replace(true)) { return; }
     ui_schema_rust::register();
     ui_schema_rust_dictionary::register();
+    ui_schema_rust_ds_bootstrap::register();
     ui_schema_rust_ds_material::register();
     ui_schema_rust_engine::register();
     ui_schema_rust_json_pointer::register();
     ui_schema_rust_json_schema::register();
+    ui_schema_rust_kit_dnd::register();
+    ui_schema_rust_material_dnd::register();
+    ui_schema_rust_material_pickers::register();
+    ui_schema_rust_pro::register();
     ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/ao-screen-host", process: model::process, class: model::class, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
 }

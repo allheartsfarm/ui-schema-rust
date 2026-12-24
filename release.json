@@ -59,6 +59,261 @@
       "failed": 0,
       "ignored": 0
     },
+    "a11y": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "app_bars": {
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0
+    },
+    "badges": {
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0
+    },
+    "button_text_color": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "buttons": {
+      "passed": 17,
+      "failed": 0,
+      "ignored": 0
+    },
+    "cards": {
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    "carousel": {
+      "passed": 12,
+      "failed": 0,
+      "ignored": 0
+    },
+    "chips": {
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0
+    },
+    "component_m3_colors": {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    "dark_visuals": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "datatable_compact_mode_test": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    "datatable_drawer_test": {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "datatable_header_font_test": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "datatable_m3_colors": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 1
+    },
+    "datatable_responsive_test": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    "datatable_sort_persistence_test": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "datatable_tooltip_test": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "date_picker": {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    },
+    "dialog_open_flag_test": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "dialogs_sheets": {
+      "passed": 24,
+      "failed": 0,
+      "ignored": 0
+    },
+    "drawer_m3_colors": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    "dynamic_color": {
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0
+    },
+    "extras": {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    "icon_buttons_fabs": {
+      "passed": 21,
+      "failed": 0,
+      "ignored": 0
+    },
+    "input_max_length_test": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_centering_test": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_drawer_click_test": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_drawer_height_test": {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_drawer_test": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_icon_label_test": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_multiline_layout": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_multiline_test": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_spacing_test": {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "list_wrapped_text_padding_test": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "lists": {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    "menus": {
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0
+    },
+    "navigation": {
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0
+    },
+    "paint": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "search": {
+      "passed": 14,
+      "failed": 0,
+      "ignored": 0
+    },
+    "segmented_buttons": {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    },
+    "select": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    "selection_controls": {
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0
+    },
+    "sliders_progress": {
+      "passed": 20,
+      "failed": 0,
+      "ignored": 0
+    },
+    "snackbar_tooltips": {
+      "passed": 23,
+      "failed": 0,
+      "ignored": 0
+    },
+    "state_layers": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "text_fields": {
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0
+    },
+    "theme_colors": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    "time_picker": {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    },
+    "tokens": {
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0
+    },
+    "tree_breadcrumbs_divider": {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "typography": {
+      "passed": 14,
+      "failed": 0,
+      "ignored": 0
+    },
     "screens": {
       "passed": 1,
       "failed": 0,
