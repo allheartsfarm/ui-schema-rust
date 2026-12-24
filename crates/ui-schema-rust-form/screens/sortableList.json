@@ -1,0 +1,33 @@
+{
+ "name": "sortableList",
+ "from": "ui-schema@7c943fef packages/demo-web/src/schemas/demoDragDrop.js#schemaDragDropSortableList1, in material-ui-dnd.tsx's providers",
+ "dnd": true,
+ "schema": {
+  "type": "array",
+  "widget": "SortableList",
+  "title": "Sortable List",
+  "items": {
+   "type": "object",
+   "title": "Idea",
+   "properties": {
+    "headline": {
+     "type": "string"
+    },
+    "content": {
+     "type": "string",
+     "widget": "Text"
+    }
+   }
+  }
+ },
+ "data": [
+  {
+   "headline": "First",
+   "content": "one"
+  },
+  {
+   "headline": "Second",
+   "content": "two"
+  }
+ ]
+}

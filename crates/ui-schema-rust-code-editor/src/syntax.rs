@@ -4,7 +4,6 @@
 //! resolveInner, childAfter, childBefore, lastChild and enterUnfinishedNodesBefore follow lezer's side rules
 //! (checkSide). Overlay mounts (event and style attributes) are not entered here.
 //!
-//! @node package-translation.bpmn pt_ports
 
 use crate::lezer::lr::NodeTypeData;
 use crate::lezer::tree::Tree;

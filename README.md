@@ -136,12 +136,12 @@ form.show(ui)?;
 let values = form.values();
 ```
 
-`cargo test -p ui-schema-rust-form` draws all 27 of UI Schema's demo screens headlessly, three frames each, without an error.
+`cargo test -p ui-schema-rust-form` draws all 29 of UI Schema's demo screens headlessly, three frames each, without an error.
 
 ## What's missing
 
 - Colour widgets (`material-color`, `material-colorful`): coming in the ui-schema-rust-color repository.
-- Date and time pickers (`material-pickers`) and drag and drop (`kit-dnd`, `material-dnd`): their crates are generated and build, but can't draw yet, because the date-picker and drag-and-drop parts they use aren't answered in Rust yet. They aren't published to crates.io until they draw.
+- Date and time pickers (`material-pickers`) and drag and drop (`kit-dnd`, `material-dnd`) are drawn with plain egui parts: the pickers' calendar and clock popups, and drag previews, are simpler than Material UI's and react-dnd's HTML5 backend; dates use Luxon's en-US rules only.
 - `ds-bootstrap` is drawn with Bootstrap 5.3.7's look (values read from Bootstrap's own CSS); the font differs. `pro` has no tests of its own in the original.
 - Stepper and rich text: UI Schema's demo leaves them to custom widgets, so the demo screens show `missing-custom-Stepper` and `missing-custom-TextRich`, as the original's demo does without them.
 - Layout: spacing, line heights and a few widget sizes still differ slightly from the original drawn by Material UI in a browser.

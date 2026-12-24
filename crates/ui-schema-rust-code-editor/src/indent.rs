@@ -4,7 +4,6 @@
 //! lang-javascript 6.2.4, lang-css 6.3.1 and lang-html 6.4.9. The indent unit is CodeMirror's default (two spaces);
 //! columns count tabs to the state's tab size.
 //!
-//! @node package-translation.bpmn pt_ports
 
 use crate::lezer::Lang;
 use crate::syntax::Syntax;

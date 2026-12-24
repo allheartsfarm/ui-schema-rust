@@ -10,7 +10,6 @@
 //! PageUp/PageDown move by the editor's height on screen; the syntax moves (Alt-ArrowLeft/Right, Mod-i) and
 //! toggleTabFocusMode are left for later.
 //!
-//! @node package-translation.bpmn pt_ports
 
 use crate::history;
 use crate::indent::{count_column, get_indentation, indent_string, IndentContext, Options, INDENT_UNIT};

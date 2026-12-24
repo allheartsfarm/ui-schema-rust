@@ -18,7 +18,6 @@
 //! (tests/stories.rs) and needs the same log; tests/languages.rs holds the parser to CodeMirror's trees and
 //! highlighting; tests/keys.rs holds the keys to CodeMirror's answers in Chromium. Not drawn or bound (see README):
 //! search, folding, completion and lint panels, multiple selections.
-//! @node package-translation.bpmn pt_ports
 
 pub mod commands;
 pub mod css;

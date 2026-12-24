@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-ds-material"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 description = "Unofficial: UI Schema's @ui-schema/ds-material (bemit), translated to Rust by a pipeline, drawn with egui and Material 3"
 license = "MIT"
@@ -14,6 +14,6 @@ categories = ["gui"]
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "=0.1.2", features = ["material3"] }
-ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "=0.1.2" }
-ui-schema-rust = { path = "../ui-schema-rust", version = "=0.1.2" }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.1.3", features = ["material3"] }
+ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "0.1.3" }
+ui-schema-rust = { path = "../ui-schema-rust", version = "0.1.3" }

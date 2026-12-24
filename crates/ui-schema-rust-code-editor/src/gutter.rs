@@ -6,7 +6,6 @@
 //! - The active line (gutter and content) is the line of each selection range's head: here the main range, the only
 //!   one this editor keeps.
 //!
-//! @node package-translation.bpmn pt_ports
 
 use crate::state::EditorState;
 use crate::text::byte_at16;

@@ -7,7 +7,6 @@
 //! branch. An event keeps the document to go back to (CodeMirror keeps the inverted changes; the text they give is the
 //! same) and the changed ranges of the document after it, for isAdjacent.
 //!
-//! @node package-translation.bpmn pt_ports
 
 use crate::state::{EditorState, Selection, TransactionSpec};
 use crate::text::len16;

@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-json-pointer"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 description = "Unofficial: UI Schema's @ui-schema/json-pointer (bemit), translated to Rust by a pipeline"
 license = "MIT"
@@ -14,4 +14,4 @@ categories = ["encoding"]
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "=0.1.2" }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.1.3" }

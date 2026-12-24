@@ -397,7 +397,10 @@ fn theme() -> V {
             ("direction", s("ltr")),
             ("palette", obj(vec![("mode", s("light")), ("primary", colour("#1976d2", "#42a5f5", "#1565c0")), ("secondary", colour("#9c27b0", "#ba68c8", "#7b1fa2")), ("error", colour("#d32f2f", "#ef5350", "#c62828")), ("warning", colour("#ed6c02", "#ff9800", "#e65100")), ("info", colour("#0288d1", "#03a9f4", "#01579b")), ("success", colour("#2e7d32", "#4caf50", "#1b5e20")),
                 ("background", obj(vec![("paper", s("#fff")), ("default", s("#fff"))])),
-                ("text", obj(vec![("primary", s("rgba(0, 0, 0, 0.87)")), ("secondary", s("rgba(0, 0, 0, 0.6)")), ("disabled", s("rgba(0, 0, 0, 0.38)"))])), ("divider", s("rgba(0, 0, 0, 0.12)"))])),
+                ("text", obj(vec![("primary", s("rgba(0, 0, 0, 0.87)")), ("secondary", s("rgba(0, 0, 0, 0.6)")), ("disabled", s("rgba(0, 0, 0, 0.38)"))])), ("divider", s("rgba(0, 0, 0, 0.12)")),
+                // @mui/material/colors grey (createPalette puts it on every theme) and common
+                ("grey", obj([("50", "#fafafa"), ("100", "#f5f5f5"), ("200", "#eeeeee"), ("300", "#e0e0e0"), ("400", "#bdbdbd"), ("500", "#9e9e9e"), ("600", "#757575"), ("700", "#616161"), ("800", "#424242"), ("900", "#212121"), ("A100", "#f5f5f5"), ("A200", "#eeeeee"), ("A400", "#bdbdbd"), ("A700", "#616161")].into_iter().map(|(k, x)| (k, s(x))).collect())),
+                ("common", obj(vec![("black", s("#000")), ("white", s("#fff"))]))])),
             ("breakpoints", obj(vec![("up", native(|a| Ok(s(&format!("@media (min-width:{}px)", bp(&arg(a, 0))))))), ("down", native(|a| Ok(s(&format!("@media (max-width:{}px)", bp(&arg(a, 0)) - 0.05)))))])),
         ])
     })
