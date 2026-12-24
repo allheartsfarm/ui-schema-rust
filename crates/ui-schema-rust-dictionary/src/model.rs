@@ -42,56 +42,56 @@ pub fn p_en_errors_errors_value(bound: &[V], args: &[V]) -> R {
     let mut v_field_29: V = V::Undef;
     let mut v_map_30: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("en_errors_errors_value"))?) {
-        return Ok(property(&v_app.clone(), &s("en_errors_errors_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("en_errors_errors_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("en_errors_errors_value"))?);
     } else {
-        v_field_1 = s("Please fill out this field.");
+        v_field_1 = crate::lit!("Please fill out this field.");
         v_map_2 = obj(vec![]);
-        let _ = put(&v_map_2.clone(), &s("required-not-set"), v_field_1.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_2, &crate::lit!("required-not-set"), v_field_1.clone()).map(|_| V::Null)?;
         v_field_3 = proc_value(p_en_errors_errors_value_lambda_79, vec![], "const-mismatch");
         v_map_4 = obj(vec![]);
-        let _ = put(&v_map_4.clone(), &s("const-mismatch"), v_field_3.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_4, &crate::lit!("const-mismatch"), v_field_3.clone()).map(|_| V::Null)?;
         v_field_5 = proc_value(p_en_errors_errors_value_lambda_80, vec![], "enum-mismatch");
         v_map_6 = obj(vec![]);
-        let _ = put(&v_map_6.clone(), &s("enum-mismatch"), v_field_5.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_6, &crate::lit!("enum-mismatch"), v_field_5.clone()).map(|_| V::Null)?;
         v_field_7 = proc_value(p_en_errors_errors_value_lambda_81, vec![], "one-of-is-invalid");
         v_map_8 = obj(vec![]);
-        let _ = put(&v_map_8.clone(), &s("one-of-is-invalid"), v_field_7.clone()).map(|_| V::Null)?;
-        v_field_9 = s("Remove duplicate entries.");
+        let _ = put(&v_map_8, &crate::lit!("one-of-is-invalid"), v_field_7.clone()).map(|_| V::Null)?;
+        v_field_9 = crate::lit!("Remove duplicate entries.");
         v_map_10 = obj(vec![]);
-        let _ = put(&v_map_10.clone(), &s("duplicate-items"), v_field_9.clone()).map(|_| V::Null)?;
-        v_field_11 = s("Minimum one entry must exist like specified.");
+        let _ = put(&v_map_10, &crate::lit!("duplicate-items"), v_field_9.clone()).map(|_| V::Null)?;
+        v_field_11 = crate::lit!("Minimum one entry must exist like specified.");
         v_map_12 = obj(vec![]);
-        let _ = put(&v_map_12.clone(), &s("not-found-contains"), v_field_11.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_12, &crate::lit!("not-found-contains"), v_field_11.clone()).map(|_| V::Null)?;
         v_field_13 = proc_value(p_en_errors_errors_value_lambda_82, vec![], "min-length");
         v_map_14 = obj(vec![]);
-        let _ = put(&v_map_14.clone(), &s("min-length"), v_field_13.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_14, &crate::lit!("min-length"), v_field_13.clone()).map(|_| V::Null)?;
         v_field_15 = proc_value(p_en_errors_errors_value_lambda_83, vec![], "max-length");
         v_map_16 = obj(vec![]);
-        let _ = put(&v_map_16.clone(), &s("max-length"), v_field_15.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_16, &crate::lit!("max-length"), v_field_15.clone()).map(|_| V::Null)?;
         v_field_17 = proc_value(p_en_errors_errors_value_lambda_84, vec![], "multiple-of");
         v_map_18 = obj(vec![]);
-        let _ = put(&v_map_18.clone(), &s("multiple-of"), v_field_17.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_18, &crate::lit!("multiple-of"), v_field_17.clone()).map(|_| V::Null)?;
         v_field_19 = proc_value(p_en_errors_errors_value_lambda_85, vec![], "pattern-not-matching");
         v_map_20 = obj(vec![]);
-        let _ = put(&v_map_20.clone(), &s("pattern-not-matching"), v_field_19.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_20, &crate::lit!("pattern-not-matching"), v_field_19.clone()).map(|_| V::Null)?;
         v_field_21 = proc_value(p_en_errors_errors_value_lambda_86, vec![], "wrong-type");
         v_map_22 = obj(vec![]);
-        let _ = put(&v_map_22.clone(), &s("wrong-type"), v_field_21.clone()).map(|_| V::Null)?;
-        v_field_23 = s("Must have only specified items, remove the additional.");
+        let _ = put(&v_map_22, &crate::lit!("wrong-type"), v_field_21.clone()).map(|_| V::Null)?;
+        v_field_23 = crate::lit!("Must have only specified items, remove the additional.");
         v_map_24 = obj(vec![]);
-        let _ = put(&v_map_24.clone(), &s("additional-items"), v_field_23.clone()).map(|_| V::Null)?;
-        v_field_25 = s("Must have only specified properties, remove the additional.");
+        let _ = put(&v_map_24, &crate::lit!("additional-items"), v_field_23.clone()).map(|_| V::Null)?;
+        v_field_25 = crate::lit!("Must have only specified properties, remove the additional.");
         v_map_26 = obj(vec![]);
-        let _ = put(&v_map_26.clone(), &s("additional-properties"), v_field_25.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_26, &crate::lit!("additional-properties"), v_field_25.clone()).map(|_| V::Null)?;
         v_field_27 = proc_value(p_en_errors_errors_value_lambda_87, vec![], "min-contains");
         v_map_28 = obj(vec![]);
-        let _ = put(&v_map_28.clone(), &s("min-contains"), v_field_27.clone()).map(|_| V::Null)?;
+        let _ = put(&v_map_28, &crate::lit!("min-contains"), v_field_27.clone()).map(|_| V::Null)?;
         v_field_29 = proc_value(p_en_errors_errors_value_lambda_88, vec![], "max-contains");
         v_map_30 = obj(vec![]);
-        let _ = put(&v_map_30.clone(), &s("max-contains"), v_field_29.clone()).map(|_| V::Null)?;
-        let _ = put(&v_app.clone(), &s("en_errors_errors_value"), merge_maps(&arr(vec![v_map_2.clone(), v_map_4.clone(), v_map_6.clone(), v_map_8.clone(), v_map_10.clone(), v_map_12.clone(), v_map_14.clone(), v_map_16.clone(), v_map_18.clone(), v_map_20.clone(), v_map_22.clone(), v_map_24.clone(), v_map_26.clone(), v_map_28.clone(), v_map_30.clone()]))?).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("en_errors_errors_value"))?);
+        let _ = put(&v_map_30, &crate::lit!("max-contains"), v_field_29.clone()).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("en_errors_errors_value"), merge_maps(&arr(vec![v_map_2.clone(), v_map_4.clone(), v_map_6.clone(), v_map_8.clone(), v_map_10.clone(), v_map_12.clone(), v_map_14.clone(), v_map_16.clone(), v_map_18.clone(), v_map_20.clone(), v_map_22.clone(), v_map_24.clone(), v_map_26.clone(), v_map_28.clone(), v_map_30.clone()]))?).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("en_errors_errors_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -102,8 +102,8 @@ pub fn p_en_errors_errors_value(bound: &[V], args: &[V]) -> R {
 pub fn p_en_errors_errors_value_lambda_79(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 0);
     let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("const")], false, false, "context.get")?;
-    return Ok(add(&add(&s("Expected value is: "), &string_of(&v_called_1.clone())?)?, &s("."))?);
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("const")], false, false, "context.get")?;
+    return Ok(add(&add(&crate::lit!("Expected value is: "), &string_of(&v_called_1)?)?, &crate::lit!("."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -113,8 +113,8 @@ pub fn p_en_errors_errors_value_lambda_79(bound: &[V], args: &[V]) -> R {
 pub fn p_en_errors_errors_value_lambda_80(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 0);
     let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("enum")], false, false, "context.get")?;
-    return Ok(add(&add(&s("Please choose a valid entry, one of: "), &string_of(&v_called_1.clone())?)?, &s("."))?);
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("enum")], false, false, "context.get")?;
+    return Ok(add(&add(&crate::lit!("Please choose a valid entry, one of: "), &string_of(&v_called_1)?)?, &crate::lit!("."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -122,7 +122,7 @@ pub fn p_en_errors_errors_value_lambda_80(bound: &[V], args: &[V]) -> R {
 /// en_errors_errors_value_lambda_81 (packages/dictionary/src/en/errors.ts)
 /// @origin @ui-schema/dictionary@0.0.0/en/errors.ts:25#en_errors_errors_value_lambda_81
 pub fn p_en_errors_errors_value_lambda_81(bound: &[V], args: &[V]) -> R {
-    return Ok(s("Please choose a valid entry."));
+    return Ok(crate::lit!("Please choose a valid entry."));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -137,21 +137,21 @@ pub fn p_en_errors_errors_value_lambda_82(bound: &[V], args: &[V]) -> R {
     let mut v_called_3: V = V::Undef;
     let mut v_called_4: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("min")], false, false, "context.get")?;
-    if truthy(&not(&is_undefined(&v_called_1.clone()))) {
-        v_called_2 = method_call(&v_context.clone(), &s("get"), &[s("min")], false, false, "context.get")?;
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("min")], false, false, "context.get")?;
+    if truthy(&not(&is_undefined(&v_called_1))) {
+        v_called_2 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("min")], false, false, "context.get")?;
         v_t_6 = v_called_2.clone();
     } else {
-        v_called_3 = method_call(&v_context.clone(), &s("get"), &[s("exclMin")], false, false, "context.get")?;
-        if truthy(&not(&is_undefined(&v_called_3.clone()))) {
-            v_called_4 = method_call(&v_context.clone(), &s("get"), &[s("exclMin")], false, false, "context.get")?;
-            v_t_5 = add(&v_called_4.clone(), &n(1.0_f64))?;
+        v_called_3 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("exclMin")], false, false, "context.get")?;
+        if truthy(&not(&is_undefined(&v_called_3))) {
+            v_called_4 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("exclMin")], false, false, "context.get")?;
+            v_t_5 = add(&v_called_4, &n(1.0_f64))?;
         } else {
-            v_t_5 = s("-");
+            v_t_5 = crate::lit!("-");
         }
         v_t_6 = v_t_5.clone();
     }
-    return Ok(add(&add(&s("Min. Length: "), &string_of(&v_t_6.clone())?)?, &s("."))?);
+    return Ok(add(&add(&crate::lit!("Min. Length: "), &string_of(&v_t_6)?)?, &crate::lit!("."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -169,28 +169,28 @@ pub fn p_en_errors_errors_value_lambda_83(bound: &[V], args: &[V]) -> R {
     let mut v_called_5: V = V::Undef;
     let mut v_called_6: V = V::Undef;
     let mut v_t_7: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("max")], false, false, "context.get")?;
-    if truthy(&not(&is_undefined(&v_called_1.clone()))) {
-        v_called_2 = method_call(&v_context.clone(), &s("get"), &[s("max")], false, false, "context.get")?;
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("max")], false, false, "context.get")?;
+    if truthy(&not(&is_undefined(&v_called_1))) {
+        v_called_2 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("max")], false, false, "context.get")?;
         v_t_9 = v_called_2.clone();
     } else {
-        v_called_3 = method_call(&v_context.clone(), &s("get"), &[s("exclMin")], false, false, "context.get")?;
-        if truthy(&not(&is_undefined(&v_called_3.clone()))) {
-            v_called_4 = method_call(&v_context.clone(), &s("get"), &[s("exclMin")], false, false, "context.get")?;
-            v_t_8 = arith("sub", &v_called_4.clone(), &n(1.0_f64))?;
+        v_called_3 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("exclMin")], false, false, "context.get")?;
+        if truthy(&not(&is_undefined(&v_called_3))) {
+            v_called_4 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("exclMin")], false, false, "context.get")?;
+            v_t_8 = arith("sub", &v_called_4, &n(1.0_f64))?;
         } else {
-            v_called_5 = method_call(&v_context.clone(), &s("get"), &[s("exclMax")], false, false, "context.get")?;
-            if truthy(&not(&is_undefined(&v_called_5.clone()))) {
-                v_called_6 = method_call(&v_context.clone(), &s("get"), &[s("exclMax")], false, false, "context.get")?;
-                v_t_7 = arith("sub", &v_called_6.clone(), &n(1.0_f64))?;
+            v_called_5 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("exclMax")], false, false, "context.get")?;
+            if truthy(&not(&is_undefined(&v_called_5))) {
+                v_called_6 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("exclMax")], false, false, "context.get")?;
+                v_t_7 = arith("sub", &v_called_6, &n(1.0_f64))?;
             } else {
-                v_t_7 = s("-");
+                v_t_7 = crate::lit!("-");
             }
             v_t_8 = v_t_7.clone();
         }
         v_t_9 = v_t_8.clone();
     }
-    return Ok(add(&add(&s("Max. Length: "), &string_of(&v_t_9.clone())?)?, &s("."))?);
+    return Ok(add(&add(&crate::lit!("Max. Length: "), &string_of(&v_t_9)?)?, &crate::lit!("."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -200,8 +200,8 @@ pub fn p_en_errors_errors_value_lambda_83(bound: &[V], args: &[V]) -> R {
 pub fn p_en_errors_errors_value_lambda_84(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 0);
     let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("multipleOf")], false, false, "context.get")?;
-    return Ok(add(&add(&s("Must be multiple of "), &string_of(&v_called_1.clone())?)?, &s("."))?);
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("multipleOf")], false, false, "context.get")?;
+    return Ok(add(&add(&crate::lit!("Must be multiple of "), &string_of(&v_called_1)?)?, &crate::lit!("."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -213,13 +213,13 @@ pub fn p_en_errors_errors_value_lambda_85(bound: &[V], args: &[V]) -> R {
     let mut v_called_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
     let mut v_called_2: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("getIn"), &[arr(vec![s("patternError"), s("en")])], false, false, "context.getIn")?;
+    v_called_1 = method_call(&v_context, &crate::lit!("getIn"), &[arr(vec![crate::lit!("patternError"), crate::lit!("en")])], false, false, "context.getIn")?;
     v_t_3 = v_called_1.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_3.clone())))) {
-        v_called_2 = method_call(&v_context.clone(), &s("get"), &[s("pattern")], false, false, "context.get")?;
-        v_t_3 = add(&s("match "), &v_called_2.clone())?;
+    if truthy(&not(&V::Bool(truthy(&v_t_3)))) {
+        v_called_2 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("pattern")], false, false, "context.get")?;
+        v_t_3 = add(&crate::lit!("match "), &v_called_2)?;
     }
-    return Ok(add(&add(&s("Input is invalid, must "), &string_of(&v_t_3.clone())?)?, &s("."))?);
+    return Ok(add(&add(&crate::lit!("Input is invalid, must "), &string_of(&v_t_3)?)?, &crate::lit!("."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -231,10 +231,10 @@ pub fn p_en_errors_errors_value_lambda_86(bound: &[V], args: &[V]) -> R {
     let mut v_called_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_called_3: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("type")], false, false, "context.get")?;
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("type")], false, false, "context.get")?;
     v_r_2 = p_typeToString_typeToString(&[], &[v_called_1.clone()])?;
-    v_called_3 = method_call(&v_context.clone(), &s("get"), &[s("actual")], false, false, "context.get")?;
-    return Ok(add(&add(&add(&add(&s("Wrong type, expected "), &string_of(&v_r_2.clone())?)?, &s(" and got "))?, &string_of(&v_called_3.clone())?)?, &s("."))?);
+    v_called_3 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("actual")], false, false, "context.get")?;
+    return Ok(add(&add(&add(&add(&crate::lit!("Wrong type, expected "), &string_of(&v_r_2)?)?, &crate::lit!(" and got "))?, &string_of(&v_called_3)?)?, &crate::lit!("."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -244,8 +244,8 @@ pub fn p_en_errors_errors_value_lambda_86(bound: &[V], args: &[V]) -> R {
 pub fn p_en_errors_errors_value_lambda_87(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 0);
     let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("minContains")], false, false, "context.get")?;
-    return Ok(add(&add(&s("Must have at least "), &string_of(&v_called_1.clone())?)?, &s(" occurrences of the specified element."))?);
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("minContains")], false, false, "context.get")?;
+    return Ok(add(&add(&crate::lit!("Must have at least "), &string_of(&v_called_1)?)?, &crate::lit!(" occurrences of the specified element."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -255,8 +255,8 @@ pub fn p_en_errors_errors_value_lambda_87(bound: &[V], args: &[V]) -> R {
 pub fn p_en_errors_errors_value_lambda_88(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 0);
     let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("maxContains")], false, false, "context.get")?;
-    return Ok(add(&add(&s("Must have at max. "), &string_of(&v_called_1.clone())?)?, &s(" occurrences of the specified element."))?);
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("maxContains")], false, false, "context.get")?;
+    return Ok(add(&add(&crate::lit!("Must have at max. "), &string_of(&v_called_1)?)?, &crate::lit!(" occurrences of the specified element."))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -265,11 +265,11 @@ pub fn p_en_errors_errors_value_lambda_88(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/dictionary@0.0.0/en/labels.ts:1#labels (made once)
 pub fn p_en_labels_labels_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("en_labels_labels_value"))?) {
-        return Ok(property(&v_app.clone(), &s("en_labels_labels_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("en_labels_labels_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("en_labels_labels_value"))?);
     } else {
-        let _ = put(&v_app.clone(), &s("en_labels_labels_value"), obj(vec![("loading", s("Loading")), ("ok", s("Ok")), ("add", s("Add")), ("remove", s("Remove")), ("delete", s("Delete")), ("delete-confirm", s("Confirm deletion")), ("add-number", s("Add number")), ("add-entry", s("Add entry")), ("entry", s("Entry")), ("remove-entry", s("Remove entry")), ("add-item", proc_value(p_en_labels_labels_value_lambda_89, vec![], "add-item")), ("remove-item", proc_value(p_en_labels_labels_value_lambda_90, vec![], "remove-item")), ("add-row", s("Add row")), ("remove-row", s("Remove row")), ("remove-rows", s("Remove rows")), ("move-up", s("Move up")), ("move-down", s("Move down")), ("move-to-position", proc_value(p_en_labels_labels_value_lambda_91, vec![], "move-to-position"))])).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("en_labels_labels_value"))?);
+        let _ = put(&v_app, &crate::lit!("en_labels_labels_value"), obj(vec![("loading", crate::lit!("Loading")), ("ok", crate::lit!("Ok")), ("add", crate::lit!("Add")), ("remove", crate::lit!("Remove")), ("delete", crate::lit!("Delete")), ("delete-confirm", crate::lit!("Confirm deletion")), ("add-number", crate::lit!("Add number")), ("add-entry", crate::lit!("Add entry")), ("entry", crate::lit!("Entry")), ("remove-entry", crate::lit!("Remove entry")), ("add-item", proc_value(p_en_labels_labels_value_lambda_89, vec![], "add-item")), ("remove-item", proc_value(p_en_labels_labels_value_lambda_90, vec![], "remove-item")), ("add-row", crate::lit!("Add row")), ("remove-row", crate::lit!("Remove row")), ("remove-rows", crate::lit!("Remove rows")), ("move-up", crate::lit!("Move up")), ("move-down", crate::lit!("Move down")), ("move-to-position", proc_value(p_en_labels_labels_value_lambda_91, vec![], "move-to-position"))])).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("en_labels_labels_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -285,22 +285,22 @@ pub fn p_en_labels_labels_value_lambda_89(bound: &[V], args: &[V]) -> R {
     let mut v_opt_4: V = V::Undef;
     let mut v_called_3: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_context.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_context.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_context, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_context) } }) {
         v_opt_2 = V::Undef;
     } else {
-        v_called_1 = method_call(&v_context.clone(), &s("getIn"), &[arr(vec![s("actionLabels"), v_locale.clone(), s("add")])], true, false, "context?.getIn")?;
+        v_called_1 = method_call(&v_context, &crate::lit!("getIn"), &[arr(vec![crate::lit!("actionLabels"), v_locale.clone(), crate::lit!("add")])], true, false, "context?.getIn")?;
         v_opt_2 = v_called_1.clone();
     }
-    if truthy(&V::Bool(truthy(&v_opt_2.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_context.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_context.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_opt_2))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_context, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_context) } }) {
             v_opt_4 = V::Undef;
         } else {
-            v_called_3 = method_call(&v_context.clone(), &s("getIn"), &[arr(vec![s("actionLabels"), v_locale.clone(), s("add")])], true, false, "context?.getIn")?;
+            v_called_3 = method_call(&v_context, &crate::lit!("getIn"), &[arr(vec![crate::lit!("actionLabels"), v_locale.clone(), crate::lit!("add")])], true, false, "context?.getIn")?;
             v_opt_4 = v_called_3.clone();
         }
         v_t_5 = v_opt_4.clone();
     } else {
-        v_t_5 = s("Add item");
+        v_t_5 = crate::lit!("Add item");
     }
     return Ok(v_t_5.clone());
     #[allow(unreachable_code)]
@@ -317,22 +317,22 @@ pub fn p_en_labels_labels_value_lambda_90(bound: &[V], args: &[V]) -> R {
     let mut v_opt_4: V = V::Undef;
     let mut v_called_3: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_context.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_context.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_context, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_context) } }) {
         v_opt_2 = V::Undef;
     } else {
-        v_called_1 = method_call(&v_context.clone(), &s("getIn"), &[arr(vec![s("actionLabels"), v_locale.clone(), s("remove")])], true, false, "context?.getIn")?;
+        v_called_1 = method_call(&v_context, &crate::lit!("getIn"), &[arr(vec![crate::lit!("actionLabels"), v_locale.clone(), crate::lit!("remove")])], true, false, "context?.getIn")?;
         v_opt_2 = v_called_1.clone();
     }
-    if truthy(&V::Bool(truthy(&v_opt_2.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_context.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_context.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_opt_2))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_context, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_context) } }) {
             v_opt_4 = V::Undef;
         } else {
-            v_called_3 = method_call(&v_context.clone(), &s("getIn"), &[arr(vec![s("actionLabels"), v_locale.clone(), s("remove")])], true, false, "context?.getIn")?;
+            v_called_3 = method_call(&v_context, &crate::lit!("getIn"), &[arr(vec![crate::lit!("actionLabels"), v_locale.clone(), crate::lit!("remove")])], true, false, "context?.getIn")?;
             v_opt_4 = v_called_3.clone();
         }
         v_t_5 = v_opt_4.clone();
     } else {
-        v_t_5 = s("Remove item");
+        v_t_5 = crate::lit!("Remove item");
     }
     return Ok(v_t_5.clone());
     #[allow(unreachable_code)]
@@ -344,8 +344,8 @@ pub fn p_en_labels_labels_value_lambda_90(bound: &[V], args: &[V]) -> R {
 pub fn p_en_labels_labels_value_lambda_91(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 0);
     let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("get"), &[s("nextIndex")], false, false, "context.get")?;
-    return Ok(add(&add(&s("Move to "), &string_of(&v_called_1.clone())?)?, &s(". position"))?);
+    v_called_1 = method_call(&v_context, &crate::lit!("get"), &[crate::lit!("nextIndex")], false, false, "context.get")?;
+    return Ok(add(&add(&crate::lit!("Move to "), &string_of(&v_called_1)?)?, &crate::lit!(". position"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -354,11 +354,11 @@ pub fn p_en_labels_labels_value_lambda_91(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/dictionary@0.0.0/en/richText.ts:1#richText (made once)
 pub fn p_en_richText_richText_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("en_richText_richText_value"))?) {
-        return Ok(property(&v_app.clone(), &s("en_richText_richText_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("en_richText_richText_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("en_richText_richText_value"))?);
     } else {
-        let _ = put(&v_app.clone(), &s("en_richText_richText_value"), obj(vec![("rich-text-h1", s("Headline 1")), ("rich-text-h2", s("Headline 2")), ("rich-text-h3", s("Headline 3")), ("rich-text-h4", s("Headline 4")), ("rich-text-h5", s("Headline 5")), ("rich-text-h6", s("Headline 6")), ("rich-text-quote", s("Quote")), ("rich-text-li", s("List")), ("rich-text-ol", s("Ordered List")), ("rich-text-code", s("Code Block")), ("rich-text-code-inline", s("Code Part")), ("rich-text-bold", s("Format Bold")), ("rich-text-italic", s("Format Italic")), ("rich-text-underline", s("Format Underline")), ("rich-text-enabled-markdown", s("MarkDown enabled"))])).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("en_richText_richText_value"))?);
+        let _ = put(&v_app, &crate::lit!("en_richText_richText_value"), obj(vec![("rich-text-h1", crate::lit!("Headline 1")), ("rich-text-h2", crate::lit!("Headline 2")), ("rich-text-h3", crate::lit!("Headline 3")), ("rich-text-h4", crate::lit!("Headline 4")), ("rich-text-h5", crate::lit!("Headline 5")), ("rich-text-h6", crate::lit!("Headline 6")), ("rich-text-quote", crate::lit!("Quote")), ("rich-text-li", crate::lit!("List")), ("rich-text-ol", crate::lit!("Ordered List")), ("rich-text-code", crate::lit!("Code Block")), ("rich-text-code-inline", crate::lit!("Code Part")), ("rich-text-bold", crate::lit!("Format Bold")), ("rich-text-italic", crate::lit!("Format Italic")), ("rich-text-underline", crate::lit!("Format Underline")), ("rich-text-enabled-markdown", crate::lit!("MarkDown enabled"))])).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("en_richText_richText_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -368,11 +368,11 @@ pub fn p_en_richText_richText_value(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/dictionary@0.0.0/en/dnd.ts:1#dnd (made once)
 pub fn p_en_dnd_dnd_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("en_dnd_dnd_value"))?) {
-        return Ok(property(&v_app.clone(), &s("en_dnd_dnd_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("en_dnd_dnd_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("en_dnd_dnd_value"))?);
     } else {
-        let _ = put(&v_app.clone(), &s("en_dnd_dnd_value"), obj(vec![("dnd-close-selection", s("Close Selection")), ("dnd-add-new", proc_value(p_en_dnd_dnd_value_lambda_92, vec![], "dnd-add-new")), ("dnd-add-a-block", proc_value(p_en_dnd_dnd_value_lambda_93, vec![], "dnd-add-a-block")), ("dnd-selection-title", s("Select Block")), ("dnd-show-block-info", s("Show Info")), ("dnd-close-all", s("Close All")), ("dnd-open-all", s("Open All")), ("dnd-move-up-down", s("Move up or down"))])).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("en_dnd_dnd_value"))?);
+        let _ = put(&v_app, &crate::lit!("en_dnd_dnd_value"), obj(vec![("dnd-close-selection", crate::lit!("Close Selection")), ("dnd-add-new", proc_value(p_en_dnd_dnd_value_lambda_92, vec![], "dnd-add-new")), ("dnd-add-a-block", proc_value(p_en_dnd_dnd_value_lambda_93, vec![], "dnd-add-a-block")), ("dnd-selection-title", crate::lit!("Select Block")), ("dnd-show-block-info", crate::lit!("Show Info")), ("dnd-close-all", crate::lit!("Close All")), ("dnd-open-all", crate::lit!("Open All")), ("dnd-move-up-down", crate::lit!("Move up or down"))])).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("en_dnd_dnd_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -383,8 +383,8 @@ pub fn p_en_dnd_dnd_value(bound: &[V], args: &[V]) -> R {
 pub fn p_en_dnd_dnd_value_lambda_92(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 0);
     let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("getIn"), &[arr(vec![s("name"), s("en")])], false, false, "context.getIn")?;
-    return Ok(add(&s("Add new "), &(if truthy(&V::Bool(truthy(&v_called_1.clone()))) { v_called_1.clone() } else { s("block") }))?);
+    v_called_1 = method_call(&v_context, &crate::lit!("getIn"), &[arr(vec![crate::lit!("name"), crate::lit!("en")])], false, false, "context.getIn")?;
+    return Ok(add(&crate::lit!("Add new "), &(if truthy(&V::Bool(truthy(&v_called_1))) { v_called_1.clone() } else { crate::lit!("block") }))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -394,8 +394,8 @@ pub fn p_en_dnd_dnd_value_lambda_92(bound: &[V], args: &[V]) -> R {
 pub fn p_en_dnd_dnd_value_lambda_93(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 0);
     let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_context.clone(), &s("getIn"), &[arr(vec![s("name"), s("en")])], false, false, "context.getIn")?;
-    return Ok(add(&add(&s("Add a "), &(if truthy(&V::Bool(truthy(&v_called_1.clone()))) { v_called_1.clone() } else { s("block") }))?, &s("!"))?);
+    v_called_1 = method_call(&v_context, &crate::lit!("getIn"), &[arr(vec![crate::lit!("name"), crate::lit!("en")])], false, false, "context.getIn")?;
+    return Ok(add(&add(&crate::lit!("Add a "), &(if truthy(&V::Bool(truthy(&v_called_1))) { v_called_1.clone() } else { crate::lit!("block") }))?, &crate::lit!("!"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -404,11 +404,11 @@ pub fn p_en_dnd_dnd_value_lambda_93(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/dictionary@0.0.0/en/formats.ts:1#formats (made once)
 pub fn p_en_formats_formats_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("en_formats_formats_value"))?) {
-        return Ok(property(&v_app.clone(), &s("en_formats_formats_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("en_formats_formats_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("en_formats_formats_value"))?);
     } else {
-        let _ = put(&v_app.clone(), &s("en_formats_formats_value"), obj(vec![("css", s("CSS")), ("mysql", s("MySQL")), ("php", s("PHP")), ("html", s("HTML")), ("js", s("JS")), ("json", s("JSON")), ("jsx", s("ReactJS")), ("tsx", s("ReactTS")), ("ts", s("Typescript")), ("nodejs", s("NodeJS"))])).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("en_formats_formats_value"))?);
+        let _ = put(&v_app, &crate::lit!("en_formats_formats_value"), obj(vec![("css", crate::lit!("CSS")), ("mysql", crate::lit!("MySQL")), ("php", crate::lit!("PHP")), ("html", crate::lit!("HTML")), ("js", crate::lit!("JS")), ("json", crate::lit!("JSON")), ("jsx", crate::lit!("ReactJS")), ("tsx", crate::lit!("ReactTS")), ("ts", crate::lit!("Typescript")), ("nodejs", crate::lit!("NodeJS"))])).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("en_formats_formats_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -418,11 +418,11 @@ pub fn p_en_formats_formats_value(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/dictionary@0.0.0/en/pagination.ts:1#pagination (made once)
 pub fn p_en_pagination_pagination_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("en_pagination_pagination_value"))?) {
-        return Ok(property(&v_app.clone(), &s("en_pagination_pagination_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("en_pagination_pagination_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("en_pagination_pagination_value"))?);
     } else {
-        let _ = put(&v_app.clone(), &s("en_pagination_pagination_value"), obj(vec![("first-page", s("First page")), ("prev-page", s("Prev. page")), ("next-page", s("Next page")), ("last-page", s("Last page")), ("total", s("Total")), ("rows-per-page", s("Rows per page")), ("of", s("of")), ("all", s("all"))])).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("en_pagination_pagination_value"))?);
+        let _ = put(&v_app, &crate::lit!("en_pagination_pagination_value"), obj(vec![("first-page", crate::lit!("First page")), ("prev-page", crate::lit!("Prev. page")), ("next-page", crate::lit!("Next page")), ("last-page", crate::lit!("Last page")), ("total", crate::lit!("Total")), ("rows-per-page", crate::lit!("Rows per page")), ("of", crate::lit!("of")), ("all", crate::lit!("all"))])).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("en_pagination_pagination_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -432,7 +432,7 @@ pub fn p_en_pagination_pagination_value(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/dictionary@0.0.0/typeToString/typeToString.ts:1#typeToString
 pub fn p_typeToString_typeToString(bound: &[V], args: &[V]) -> R {
     let mut v_type = arg(args, 0);
-    return Ok((if truthy(&V::Bool(strict_eq(&type_of(&v_type.clone()), &s("string")))) { v_type.clone() } else { (if truthy(&{ let t = not(&is_undefined(&v_type.clone())); if truthy(&t) { has_property(&v_type.clone(), &s("join"))? } else { t } }) { string_join(&v_type.clone(), &s(", "))? } else { s("") }) }));
+    return Ok((if truthy(&V::Bool(strict_eq(&type_of(&v_type), &crate::lit!("string")))) { v_type.clone() } else { (if truthy(&{ let t = not(&is_undefined(&v_type)); if truthy(&t) { has_property(&v_type, &crate::lit!("join"))? } else { t } }) { string_join(&v_type, &crate::lit!(", "))? } else { crate::lit!("") }) }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }

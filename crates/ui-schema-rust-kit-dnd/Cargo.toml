@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-kit-dnd"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Unofficial: UI Schema's @ui-schema/kit-dnd (bemit), translated to Rust by a pipeline; builds, but can't draw yet: its drag-and-drop or date-picker parts aren't answered in Rust yet"
 license = "MIT"
@@ -16,4 +16,4 @@ publish = false
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "=0.1.1" }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "=0.1.2" }

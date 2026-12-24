@@ -203,13 +203,34 @@ fn render_node(v: &V, path: &str, out: &mut Vec<Node>) -> Result<(), V> {
         _ => Err(error("Error", "Objects are not valid as a React child")),
     }
 }
+/// a host element as a ref sees it: one per place, kept across renders; append(child) keeps the child
+#[cfg(feature = "code-editor")]
+fn host_element(here: &str, tag: &str) -> V {
+    thread_local! { static ELEMENTS: RefCell<HashMap<String, V>> = RefCell::new(HashMap::new()); }
+    ELEMENTS.with(|m| m.borrow_mut().entry(here.to_string()).or_insert_with(|| {
+        let kids = Rc::new(RefCell::new(Vec::new()));
+        let k2 = kids.clone();
+        obj(vec![("tagName", s(&tag.to_uppercase())), ("__children", V::Arr(kids)), ("append", native(move |a| { k2.borrow_mut().extend(a.iter().cloned()); Ok(V::Undef) }))])
+    }).clone())
+}
 fn type_name(ty: &V) -> String { match ty { V::Str(t) => t.to_string(), V::Func(f) => match &**f { Func::Proc { name, .. } if !name.is_empty() => name.clone(), _ => format!("fn{:x}", Rc::as_ptr(f) as *const u8 as usize) }, _ => tag_of(ty).unwrap_or_else(|| "?".into()) } }
 fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>) -> Result<(), V> {
     match ty {
         V::Str(t) if &**t == FRAGMENT => render_node(&field(props, "children"), here, out),
         V::Str(t) => {
             let mut kids = vec![]; render_node(&field(props, "children"), here, &mut kids)?;
-            let ps = if let V::Obj(o) = props { let o = o.borrow(); o.keys.iter().zip(&o.vals).filter(|(k, _)| k.as_str() != "children").map(|(k, x)| (k.clone(), x.clone())).collect() } else { vec![] };
+            #[allow(unused_mut)]
+            let mut ps: Vec<(String, V)> = if let V::Obj(o) = props { let o = o.borrow(); o.keys.iter().zip(&o.vals).filter(|(k, _)| k.as_str() != "children").map(|(k, x)| (k.clone(), x.clone())).collect() } else { vec![] };
+            // an object ref on a host element holds that element (with the code editor: what useCodeMirror appends
+            // the editor to); the node keeps the ref so egui can draw what was appended
+            #[cfg(feature = "code-editor")]
+            let held = if let V::Obj(r) = rf { if r.borrow().get("current").is_some() { r.borrow_mut().set("current", host_element(here, t)); ps.push(("ref".into(), rf.clone())); true } else { false } } else { false };
+            #[cfg(not(feature = "code-editor"))]
+            let held = false;
+            // otherwise a host element's ref: a ref object's current (or a callback ref's argument) is the element's
+            // handle, and the ref stays on the node, so a drawing adapter knows which element a library connected it to
+            // (react-dnd's drag and drop connectors, adapters/dnd.rs)
+            if !held && matches!(rf, V::Obj(_) | V::Func(_)) { attach_ref(rf, here, t, &ps)?; ps.push(("ref".into(), rf.clone())); ps.push(("$$aoPlace".into(), s(here))); }
             out.push(Node::Tag { tag: t.to_string(), props: ps, kids }); Ok(())
         }
         V::Func(_) => component(here, out, || call(ty, &[props.clone()])),
@@ -263,6 +284,31 @@ fn render_hooks(here: &str, f: impl Fn() -> R) -> R {
     }
     Err(error("Error", "Too many re-renders. React limits the number of renders to prevent an infinite loop."))
 }
+thread_local! {
+    // a host element's handle per place in the tree (one value for the element's life, as a DOM node is), and the
+    // callback ref last given it (called again only when the ref changes, as React does)
+    static HANDLES: RefCell<HashMap<String, (V, V)>> = RefCell::new(HashMap::new());
+}
+/// the handle a host element's ref receives: its tag, its data-* attributes as dataset, and getBoundingClientRect
+/// (the rectangle the drawing adapter last drew it in, adapters/dnd.rs keeps them)
+fn attach_ref(rf: &V, here: &str, tag: &str, props: &[(String, V)]) -> Result<(), V> {
+    let (handle, last) = HANDLES.with(|h| h.borrow().get(here).cloned()).unwrap_or_else(|| {
+        let key = here.to_string();
+        let rect = native(move |_| Ok(crate::adapters::dnd::rect_of(&key)));
+        (obj(vec![("tagName", s(&tag.to_uppercase())), ("nodeName", s(&tag.to_uppercase())), ("getBoundingClientRect", rect), ("focus", native(|_| Ok(V::Undef)))]), V::Undef)
+    });
+    let dataset = obj(vec![]);
+    for (k, x) in props { if let Some(d) = k.strip_prefix("data-") { let mut name = String::new(); let mut up = false; for c in d.chars() { if c == '-' { up = true; } else if up { name.extend(c.to_uppercase()); up = false; } else { name.push(c); } } put(&dataset, &s(&name), s(&to_str(x)?))?; } }
+    put(&handle, &s("dataset"), dataset)?;
+    put(&handle, &s("$$aoPlace"), s(here))?;
+    match rf {
+        V::Func(_) => { if !same_value(&last, rf) { call(rf, &[handle.clone()])?; } }
+        _ => put(rf, &s("current"), handle.clone())?,
+    }
+    HANDLES.with(|h| h.borrow_mut().insert(here.to_string(), (handle, rf.clone())));
+    Ok(())
+}
+
 // a class component (class X extends React.Component | PureComponent): the model's class an element's type names
 fn component_class(ty: &V) -> Option<Rc<Class>> {
     // the class as a value (class_value: an object carrying its class), or the model's {"@type": "class", class} form
@@ -383,7 +429,7 @@ pub fn markup(nodes: &[Node]) -> Result<String, V> {
                 for (k, x) in &props {
                     if k.starts_with("on") && k.len() > 2 && k.as_bytes()[2].is_ascii_uppercase() { continue; }
                     if k == "dangerouslySetInnerHTML" { inner = Some(to_str(&field(x, "__html"))?); continue; }
-                    if matches!(k.as_str(), "key" | "ref" | "suppressContentEditableWarning" | "suppressHydrationWarning" | "children") { continue; }
+                    if matches!(k.as_str(), "key" | "ref" | "$$aoPlace" | "suppressContentEditableWarning" | "suppressHydrationWarning" | "children") { continue; }
                     match x {
                         V::Undef | V::Null | V::Func(_) => {}
                         V::Bool(false) => if k.starts_with("aria-") || k.starts_with("data-") { b.push_str(&format!(" {}=\"false\"", k)); },
@@ -407,6 +453,7 @@ pub fn markup(nodes: &[Node]) -> Result<String, V> {
 /// unmount everything rendered: each effect's cleanup runs and every component's state is dropped
 pub fn unmount() -> Result<(), V> {
     LANES.with(|l| l.borrow_mut().clear());
+    HANDLES.with(|h| h.borrow_mut().clear());
     let all: Vec<Vec<V>> = SLOTS.with(|m| m.borrow_mut().drain().map(|(_, xs)| xs).collect());
     for xs in all { for x in xs { if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } }
     Ok(())

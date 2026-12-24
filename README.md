@@ -112,11 +112,11 @@ The original's whole test run recorded and replayed with each package swapped fo
 | `@ui-schema/ui-schema` | 2821 | 52 | 1455 (mostly calls made inside Rust (recursion), which have no JavaScript call to pair with) |
 | `@ui-schema/json-schema` | 2796 | 0 | 15 |
 
-The answers that differ come from 3 causes, each being fixed in the translator:
+The calls counted as different come from these causes:
 
-- `for...in` over an Immutable.js value visits nothing in Rust, so `is_equal_object_contents(Map{k:1}, {})` answers true where the original answers false
-- `is_equal_object(prev, next)` answers false where the original answers true when the props object or a function in it is made anew on each render (6 argument sets, 12 calls)
-- the root branch's value function is anonymous in the original and named `value` in Rust (`walk_branch`, 40 calls)
+- Fixed since that run: `for...in` over an Immutable.js value now visits what JavaScript visits, so `is_equal_object_contents(Map{k:1}, {})` answers false as the original does.
+- `walk_branch` (40 calls): the original's recording wrote the argument down after the call changed it (the root branch's value is replaced during the walk), while the Rust side wrote it down when the call started. Not a different answer; not compared yet.
+- `is_equal_object` (12 calls): the same kind of pairing gap in the recording, not yet traced call by call; not compared yet.
 
 ## Forms in egui (`ui-schema-rust-form`)
 
@@ -140,10 +140,9 @@ let values = form.values();
 
 ## What's missing
 
-- Code editor widget (`@ui-schema/material-code`, `kit-codemirror`): coming in the ui-schema-rust-codemirror repository.
 - Colour widgets (`material-color`, `material-colorful`): coming in the ui-schema-rust-color repository.
 - Date and time pickers (`material-pickers`) and drag and drop (`kit-dnd`, `material-dnd`): their crates are generated and build, but can't draw yet, because the date-picker and drag-and-drop parts they use aren't answered in Rust yet. They aren't published to crates.io until they draw.
-- `ds-bootstrap` is drawn as plain egui widgets, without Bootstrap's styling yet. `pro` has no tests of its own in the original.
+- `ds-bootstrap` is drawn with Bootstrap 5.3.7's look (values read from Bootstrap's own CSS); the font differs. `pro` has no tests of its own in the original.
 - Stepper and rich text: UI Schema's demo leaves them to custom widgets, so the demo screens show `missing-custom-Stepper` and `missing-custom-TextRich`, as the original's demo does without them.
 - Layout: spacing, line heights and a few widget sizes still differ slightly from the original drawn by Material UI in a browser.
 - Speed: the translated code keeps JavaScript's value model, so it is slower than the original; json-schema validation is about 20 times slower than UI Schema in Node today, which large forms feel. Making it fast is later work in the translator.

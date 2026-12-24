@@ -39,11 +39,11 @@ The original's whole test run recorded and replayed with each package swapped fo
 | `@ui-schema/ui-schema` | 2821 | 52 | 1455 (mostly calls made inside Rust (recursion), which have no JavaScript call to pair with) |
 | `@ui-schema/json-schema` | 2796 | 0 | 15 |
 
-The answers that differ come from 3 causes, each being fixed in the translator:
+The calls counted as different come from these causes:
 
-- `for...in` over an Immutable.js value visits nothing in Rust, so `is_equal_object_contents(Map{k:1}, {})` answers true where the original answers false
-- `is_equal_object(prev, next)` answers false where the original answers true when the props object or a function in it is made anew on each render (6 argument sets, 12 calls)
-- the root branch's value function is anonymous in the original and named `value` in Rust (`walk_branch`, 40 calls)
+- Fixed since that run: `for...in` over an Immutable.js value now visits what JavaScript visits, so `is_equal_object_contents(Map{k:1}, {})` answers false as the original does.
+- `walk_branch` (40 calls): the original's recording wrote the argument down after the call changed it (the root branch's value is replaced during the walk), while the Rust side wrote it down when the call started. Not a different answer; not compared yet.
+- `is_equal_object` (12 calls): the same kind of pairing gap in the recording, not yet traced call by call; not compared yet.
 
 ## The writer's own report
 

@@ -1,13 +1,13 @@
 # ui-schema-rust-form
 
-**Early version (0.1.1).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
+**Early version (0.1.2).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
 This is **not** an official UI Schema release and is not endorsed by its author.
 
 ## Use
 
 ```toml
 [dependencies]
-ui-schema-rust-form = "0.1.1"
+ui-schema-rust-form = "0.1.2"
 egui = "=0.37.0"
 eframe = "=0.37.0"
 ```
@@ -36,6 +36,8 @@ impl eframe::App for App {
         egui::Panel::right("values").show(ui, |ui| {
             ui.heading("Values");
             ui.monospace(self.form.values().to_json());
+            ui.heading(if self.form.is_valid() { "Valid" } else { "Not valid yet" });
+            ui.monospace(self.form.validity().to_json());
         });
         egui::CentralPanel::default().show(ui, |ui| {
             if let Err(e) = self.form.show(ui) { ui.colored_label(egui::Color32::RED, e.to_string()); }
@@ -51,7 +53,7 @@ fn main() -> eframe::Result<()> {
 }
 ```
 
-This is `examples/quickstart.rs` (`cargo run --example quickstart`); `--example demo` shows all of UI Schema's demo schemas. `Form::values()` gives the form's data as JSON after every frame. Validation messages show in the form (with `show_validity`); reading them back as data isn't in this version's API yet.
+This is `examples/quickstart.rs` (`cargo run --example quickstart`); `--example demo` shows all of UI Schema's demo schemas. `Form::values()` gives the form's data as JSON after every frame, `Form::validity()` each field's validity and errors as UI Schema's store keeps them, and `Form::is_valid()` whether the whole form is valid.
 
 Part of [ui-schema-rust](https://github.com/allheartsfarm/ui-schema-rust): its README says how the crates are made, what is proven to match the original and what is still missing.
 

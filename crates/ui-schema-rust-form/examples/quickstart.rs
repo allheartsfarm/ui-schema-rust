@@ -22,6 +22,8 @@ impl eframe::App for App {
         egui::Panel::right("values").show(ui, |ui| {
             ui.heading("Values");
             ui.monospace(self.form.values().to_json());
+            ui.heading(if self.form.is_valid() { "Valid" } else { "Not valid yet" });
+            ui.monospace(self.form.validity().to_json());
         });
         egui::CentralPanel::default().show(ui, |ui| {
             if let Err(e) = self.form.show(ui) { ui.colored_label(egui::Color32::RED, e.to_string()); }

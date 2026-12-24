@@ -11,8 +11,14 @@ pub mod popper;
 pub mod transition;
 #[cfg(feature = "ui-native")]
 pub mod react;
+// CodeMirror 6, answered by the code editor crate (rust/egui-code-editor) and drawn with egui (adapters/codemirror.rs)
+#[cfg(feature = "code-editor")]
+pub mod codemirror;
 #[cfg(feature = "ui-egui")]
 pub mod egui;
+// computed styles, popup places and transition amounts as egui values (for egui.rs to draw with)
+#[cfg(feature = "ui-egui")]
+pub mod egui_style;
 // the Material generation egui draws with (--material): 3 = egui-material3 (adapters/material.rs); plain = egui's own
 // widgets. A Material 2 module built on Material UI's own Rust translation can sit beside it as another feature.
 #[cfg(feature = "material3")]
@@ -20,12 +26,15 @@ pub mod material;
 #[cfg(feature = "ui-egui")]
 pub mod design {
     #[cfg(feature = "material3")]
-    pub use super::material::{draw, setup, role_color, theme_roles};
+    pub use super::material::{draw, setup, role_color, theme_roles, weight_font};
     #[cfg(not(feature = "material3"))]
     pub fn setup(_: &::egui::Context) {}
     /// plain egui has no colour roles: a palette name keeps the token set's own colour
     #[cfg(not(feature = "material3"))]
     pub fn role_color(_: &str) -> Option<::egui::Color32> { None }
+    /// plain egui has one weight: the proportional font at `size`
+    #[cfg(not(feature = "material3"))]
+    pub fn weight_font(_: &::egui::Context, size: f32, _: u16) -> ::egui::FontId { ::egui::FontId::proportional(size) }
     /// plain egui paints with no Material colour roles
     #[cfg(not(feature = "material3"))]
     pub fn theme_roles(_: &::egui::Context) -> Vec<(&'static str, String)> { vec![] }
@@ -33,13 +42,29 @@ pub mod design {
     #[cfg(not(feature = "material3"))]
     pub fn draw(_: &mut ::egui::Ui, _: &str, _: &[(String, crate::rt::V)], _: &[crate::adapters::react::Node], _: &str) -> Option<Result<Option<::egui::Response>, crate::rt::V>> { None }
 }
-// computed styles, popup places and transition amounts as egui values (for egui.rs to draw with)
+// Bootstrap's look: ds-bootstrap renders plain HTML with Bootstrap class names, drawn here with Bootstrap's own
+// values (bootstrap_table.rs, read from its CSS)
 #[cfg(feature = "ui-egui")]
-pub mod egui_style;
+pub mod bootstrap;
+#[cfg(feature = "ui-egui")]
+pub mod bootstrap_table;
 #[cfg(feature = "ui-native")]
 pub mod mui;
 #[cfg(feature = "ui-native")]
 pub mod mui_table;
+pub mod imm_for_in;
+#[cfg(feature = "ui-native")]
+pub mod dnd;
+#[cfg(feature = "ui-egui")]
+pub mod dnd_egui;
+#[cfg(feature = "ui-native")]
+pub mod dates;
+#[cfg(feature = "ui-native")]
+pub mod pickers;
+#[cfg(feature = "ui-native")]
+pub mod color;
+#[cfg(feature = "ui-egui")]
+pub mod widgets_egui;
 use crate::rt::*;
 use std::rc::Rc;
 
@@ -113,6 +138,9 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
             _ => method_call(&recv, &s(name), rest, false, false, text),
         };
     }
+    // CodeMirror and @lezer/highlight (adapters/codemirror.rs)
+    #[cfg(feature = "code-editor")]
+    if let Some(r) = codemirror::port(id, args) { return r; }
     // Emotion, stylis, dom-helpers and Popper, answered in Rust (adapters/styling.rs)
     if let Some(r) = styling::port(id, args) { return r; }
     // drawing without a JavaScript host: the framework and react ports answered here (adapters/react.rs)
@@ -121,6 +149,16 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
     // Material UI's components as host elements egui draws (adapters/mui.rs, its table adapters/mui.json)
     #[cfg(feature = "ui-native")]
     if let Some(r) = mui::port(id, args) { return r; }
+    // react-dnd's hooks and monitors over a drag and drop manager in Rust (adapters/dnd.rs; egui: dnd_egui.rs)
+    #[cfg(feature = "ui-native")]
+    if let Some(r) = dnd::port(id, args) { return r; }
+    // Luxon and Material UI's date pickers over the Rust date engine (adapters/dates.rs, pickers.rs)
+    #[cfg(feature = "ui-native")]
+    if let Some(r) = dates::port(id, args) { return r; }
+    #[cfg(feature = "ui-native")]
+    if let Some(r) = pickers::port(id, args) { return r; }
+    #[cfg(feature = "ui-native")]
+    if let Some(r) = color::port(id, args) { return r; }
     // a library no Rust adapter fills (framework, react ...): the host's own adapter answers the port (in a JavaScript host,
     // the JavaScript rebuild's adapters; a host without it answers the TypeError naming the port)
     let mut a = vec![s(id)]; a.extend(args.iter().cloned());
@@ -131,12 +169,16 @@ const JS_MEMBERS: &[&str] = &["origin", "pathname", "href", "search", "hash", "h
 const JS_METHODS: &[&str] = &["get", "set", "has", "delete", "add", "toString", "test", "exec", "keys", "values", "entries", "forEach", "clear"];
 
 pub fn host_member(h: &Rc<dyn Host>, name: &str) -> R {
+    #[cfg(feature = "code-editor")]
+    if let Some(r) = codemirror::host_member(h, name) { return r; }
     let v = V::Host(h.clone());
     if let Some(r) = js::member_of(&v, name) { return r; }
     immutable::member(&v, name).unwrap_or(Ok(V::Undef))
 }
 pub fn host_method(v: &V, name: &str, args: &[V], text: &str) -> R {
     if immutable::is_imm(v) { return immutable::method(v, name, args, text); }
+    #[cfg(feature = "code-editor")]
+    if let Some(r) = codemirror::host_method(v, name) { return r; }
     if let Some(r) = js::method_of(v, name, args, text) { return r; }
     Err(type_error(&format!("{} is not a function", if text.is_empty() { name } else { text })))
 }
@@ -148,6 +190,8 @@ pub fn host_put(v: &V, k: &str, x: V) -> Result<(), V> {
 pub fn host_text(h: &Rc<dyn Host>) -> Result<String, V> {
     if let Some(b) = h.as_any().downcast_ref::<js::BigIntV>() { return Ok(js::bigint_text(&b.0)); }
     if h.as_any().downcast_ref::<js::SymbolV>().is_some() { return Err(type_error("Cannot convert a Symbol value to a string")); }
+    #[cfg(feature = "code-editor")]
+    if let Some(t) = codemirror::host_text(h) { return Ok(t); }
     let v = V::Host(h.clone());
     if let Some(t) = js::text_of(&v) { return Ok(t); }
     immutable::text(&v).unwrap_or(Ok("[object Object]".into()))

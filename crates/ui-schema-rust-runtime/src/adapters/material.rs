@@ -53,6 +53,8 @@ pub fn role_color(name: &str) -> Option<eg::Color32> {
     };
     LOOK.with(|t| Some(t.color(role)))
 }
+// the design's font at `size` in `weight` (egui-material3's Roboto of that weight; the proportional font when it has none)
+pub fn weight_font(ctx: &eg::Context, size: f32, weight: u16) -> eg::FontId { eg::FontId::new(size, m3::tokens::typography::font_family(ctx, weight)) }
 // every colour role `ctx` paints with, camelCase -> #rrggbbaa
 pub fn theme_roles(ctx: &eg::Context) -> Vec<(&'static str, String)> {
     let theme = m3::MaterialTheme::of(ctx);
@@ -594,14 +596,27 @@ fn chip(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V
     // look (an input chip's selected colours: secondary-container, no outline), as the JavaScript design shows it;
     // others are Material Web's flat outlined assist chip. Either stays a plain button (role set back below)
     let chosen = !deletable && matches!(prop(props, "onClick"), Some(V::Func(_))) && text(props, "variant") != "outlined";
-    let mut on = true;
-    let mut c = if deletable { m3::MaterialChip::input(label.as_str()).removable(true) } else if chosen { m3::MaterialChip::input(label.as_str()).selected(&mut on) } else { m3::MaterialChip::assist(label.as_str()) };
+    // (drawn as the same assist chip, so it keeps the assist chip's size, elevated with its container, text and shadow
+    // roles set to the selected look while it draws, as the JavaScript design restyles Material Web's elevated chip)
+    let mut c = if deletable { m3::MaterialChip::input(label.as_str()).removable(true) } else { m3::MaterialChip::assist(label.as_str()).elevated(chosen) };
     if let Some(Ok(s)) = first_icon(kids) { c = c.leading_icon(s); }
+    // the outline in the outline role, as Material Web 2.5 draws its chips (--md-sys-color-outline); egui-material3
+    // outlines a flat chip in outline-variant, so the chip is drawn with outline-variant set to the outline's colour
+    // and the theme put back after it
+    let theme = m3::MaterialTheme::of(ui.ctx());
+    let mut chip_theme = (*theme).clone();
+    chip_theme.colors.set(m3::ColorRole::OutlineVariant, theme.color(m3::ColorRole::Outline));
+    if chosen {
+        chip_theme.colors.set(m3::ColorRole::SurfaceContainerLow, theme.color(m3::ColorRole::SecondaryContainer));
+        chip_theme.colors.set(m3::ColorRole::OnSurface, theme.color(m3::ColorRole::OnSecondaryContainer));
+        chip_theme.colors.set(m3::ColorRole::Shadow, eg::Color32::TRANSPARENT);
+    }
+    m3::MaterialTheme::set(ui.ctx(), chip_theme);
     let cr = c.enabled(enabled).show(ui);
+    m3::MaterialTheme::set(ui.ctx(), (*theme).clone());
     // a chip that does nothing when clicked is text, as the DOM's is (no role); the remove target shows no text (the
     // DOM's delete icon is an svg)
     if !matches!(prop(props, "onClick"), Some(V::Func(_))) && !deletable { ui.ctx().accesskit_node_builder(cr.response.id, |n| n.set_role(accesskit::Role::Label)); }
-    if chosen { ui.ctx().accesskit_node_builder(cr.response.id, |n| { n.set_role(accesskit::Role::Button); n.clear_toggled(); }); }
     if let Some(rm) = &cr.remove { ui.ctx().accesskit_node_builder(rm.id, |n| n.clear_label()); }
     if cr.clicked() && !cr.removed() { fire(props, "onClick", event(vec![]))?; }
     if cr.removed() { fire(props, "onDelete", event(vec![]))?; }

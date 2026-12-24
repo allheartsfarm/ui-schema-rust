@@ -51,58 +51,58 @@ pub fn p_ao_screen_host_src_index_Screen(bound: &[V], args: &[V]) -> R {
     let mut v_port_22: V = V::Undef;
     let mut v_port_23: V = V::Undef;
     let mut v_port_24: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("screen"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("screen"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("screen"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("screen"))?;
     v_screen = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("onStore"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("onStore"))?;
     v_onStore = v_part_3.clone();
     v_port_4 = or_not_iterable(adapters::port("react.useState", &[proc_value(p_ao_screen_host_src_index_Screen_lambda_1, vec![v_screen.clone()], "")], "React.useState"))?;
     v_port_5 = adapters::port("js.iterator", &[v_port_4.clone()], "")?;
     v_done_6 = V::Bool(false);
     v_part_7 = V::Undef;
-    if truthy(&not(&v_done_6.clone())) {
+    if truthy(&not(&v_done_6)) {
         v_port_8 = adapters::port("js.next", &[v_port_5.clone()], "")?;
-        if truthy(&member(&v_port_8.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_8, &crate::lit!("done"))?) {
             v_done_6 = V::Bool(true);
         } else {
-            v_part_7 = member(&v_port_8.clone(), &s("value"))?;
+            v_part_7 = member(&v_port_8, &crate::lit!("value"))?;
         }
     }
     v_store = v_part_7.clone();
     v_part_9 = V::Undef;
-    if truthy(&not(&v_done_6.clone())) {
+    if truthy(&not(&v_done_6)) {
         v_port_10 = adapters::port("js.next", &[v_port_5.clone()], "")?;
-        if truthy(&member(&v_port_10.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_10, &crate::lit!("done"))?) {
             v_done_6 = V::Bool(true);
         } else {
-            v_part_9 = member(&v_port_10.clone(), &s("value"))?;
+            v_part_9 = member(&v_port_10, &crate::lit!("value"))?;
         }
     }
     v_setStore = v_part_9.clone();
-    if truthy(&not(&v_done_6.clone())) {
+    if truthy(&not(&v_done_6)) {
         v_port_11 = adapters::port("js.iteratorClose", &[v_port_5.clone()], "")?;
     }
     v_port_12 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_src_index_Screen_lambda_2, vec![v_screen.clone()], ""), arr(vec![v_screen.clone()])], "React.useMemo")?;
     v_schema = v_port_12.clone();
     v_port_13 = adapters::port("react.useCallback", &[proc_value(p_ao_screen_host_src_index_Screen_lambda_3, vec![v_setStore.clone()], ""), arr(vec![])], "React.useCallback")?;
     v_onChange = v_port_13.clone();
-    if truthy(&V::Bool(truthy(&v_onStore.clone()))) {
-        v_called_14 = method_call(&v_store.clone(), &s("getValues"), &[], false, false, "store.getValues")?;
+    if truthy(&V::Bool(truthy(&v_onStore))) {
+        v_called_14 = method_call(&v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?;
         v_v = v_called_14.clone();
-        if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_v.clone()))) { member(&v_v.clone(), &s("toJS"))? } else { v_v.clone() })))) {
-            v_called_16 = method_call(&v_v.clone(), &s("toJS"), &[], false, false, "v.toJS")?;
+        if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_v))) { member(&v_v, &crate::lit!("toJS"))? } else { v_v.clone() })))) {
+            v_called_16 = method_call(&v_v, &crate::lit!("toJS"), &[], false, false, "v.toJS")?;
             v_t_17 = v_called_16.clone();
         } else {
-            v_t_17 = (if truthy(&{ let t = V::Bool(strict_eq(&v_v.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_v.clone()) } }) { V::Null } else { v_v.clone() });
+            v_t_17 = (if truthy(&{ let t = V::Bool(strict_eq(&v_v, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_v) } }) { V::Null } else { v_v.clone() });
         }
-        v_called_15 = call_text(&v_onStore.clone(), &[v_t_17.clone()], "onStore")?;
+        v_called_15 = call_text(&v_onStore, &[v_t_17.clone()], "onStore")?;
     }
     v_value_18 = p_ao_screen_host_src_index_binding_value(&[], &[])?;
     v_value_19 = p_ao_screen_host_src_index_t_value(&[], &[])?;
     v_value_20 = p_ao_screen_host_src_index_validate_value(&[], &[])?;
     v_port_21 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("isRoot", V::Bool(true)), ("schema", v_schema.clone())])], "")?;
     v_port_22 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_GridContainer_GridContainer_GridContainer, vec![], "GridContainer"), p_ds_material_src_GridContainer_GridContainer_GridContainer as ProcFn), V::Null, v_port_21.clone()], "")?;
-    v_port_23 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), obj(vec![("store", v_store.clone()), ("onChange", v_onChange.clone()), ("showValidity", not(&not(&V::Bool(truthy(&member(&v_screen.clone(), &s("showValidity"))?)))))]), v_port_22.clone()], "")?;
+    v_port_23 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), obj(vec![("store", v_store.clone()), ("onChange", v_onChange.clone()), ("showValidity", not(&not(&V::Bool(truthy(&member(&v_screen, &crate::lit!("showValidity"))?)))))]), v_port_22.clone()], "")?;
     v_port_24 = adapters::port("framework.element", &[declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), obj(vec![("binding", v_value_18.clone()), ("t", v_value_19.clone()), ("validate", v_value_20.clone())]), v_port_23.clone()], "")?;
     return Ok(v_port_24.clone());
     #[allow(unreachable_code)]
@@ -116,8 +116,8 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_1(bound: &[V], args: &[V]) -> R 
     let mut v_t_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_r_3: V = V::Undef;
-    v_t_1 = member(&v_screen.clone(), &s("data"))?;
-    v_r_2 = p_createMap_createOrdered(&[], &[(if truthy(&{ let t = V::Bool(strict_eq(&v_t_1.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_t_1.clone()) } }) { obj(vec![]) } else { v_t_1.clone() })])?;
+    v_t_1 = member(&v_screen, &crate::lit!("data"))?;
+    v_r_2 = p_createMap_createOrdered(&[], &[(if truthy(&{ let t = V::Bool(strict_eq(&v_t_1, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_t_1) } }) { obj(vec![]) } else { v_t_1.clone() })])?;
     v_r_3 = p_UIStore_createStore(&[], &[v_r_2.clone()])?;
     return Ok(v_r_3.clone());
     #[allow(unreachable_code)]
@@ -129,7 +129,7 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_1(bound: &[V], args: &[V]) -> R 
 pub fn p_ao_screen_host_src_index_Screen_lambda_2(bound: &[V], args: &[V]) -> R {
     let mut v_screen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_r_1: V = V::Undef;
-    v_r_1 = p_createMap_createOrderedMap(&[], &[member(&v_screen.clone(), &s("schema"))?])?;
+    v_r_1 = p_createMap_createOrderedMap(&[], &[member(&v_screen, &crate::lit!("schema"))?])?;
     return Ok(v_r_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -141,7 +141,7 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_3(bound: &[V], args: &[V]) -> R 
     let mut v_actions = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_setStore = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setStore.clone(), &[proc_value(p_ao_screen_host_src_index_Screen_lambda_3_lambda_4, vec![v_actions.clone()], "")], "setStore")?;
+    v_called_1 = call_text(&v_setStore, &[proc_value(p_ao_screen_host_src_index_Screen_lambda_3_lambda_4, vec![v_actions.clone()], "")], "setStore")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -161,8 +161,8 @@ pub fn p_ao_screen_host_src_index_binding_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_9: V = V::Undef;
     let mut v_field_10: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ao_screen_host_src_index_binding_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ao_screen_host_src_index_binding_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_binding_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_binding_value"))?);
     } else {
         v_value_1 = p_ds_material_src_Binding_Components_Components_bindingComponents_value(&[], &[])?;
         v_value_2 = p_ValidatorPlugin_validatorPlugin_value(&[], &[])?;
@@ -173,9 +173,9 @@ pub fn p_ao_screen_host_src_index_binding_value(bound: &[V], args: &[V]) -> R {
         v_value_7 = p_ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value(&[], &[])?;
         v_value_8 = p_ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value(&[], &[])?;
         v_value_9 = p_TableAdvanced_TableAdvanced_value(&[], &[])?;
-        v_field_10 = merge_maps(&arr(vec![v_value_6.clone(), v_value_7.clone(), obj(vec![("array", member(&v_value_8.clone(), &s("GenericList"))?), ("SelectChips", declared_value(proc_value(p_SelectChips_SelectChipsBase, vec![], "SelectChipsBase"), p_SelectChips_SelectChipsBase as ProcFn)), ("Table", declared_value(proc_value(p_ao_screen_host_src_index_CustomTable, vec![], "CustomTable"), p_ao_screen_host_src_index_CustomTable as ProcFn)), ("TableAdvanced", v_value_9.clone())])]))?;
-        let _ = put(&v_app.clone(), &s("ao_screen_host_src_index_binding_value"), merge_maps(&arr(vec![v_value_1.clone(), obj(vec![("InfoRenderer", declared_value(proc_value(p_InfoRenderer_InfoRenderer, vec![], "InfoRenderer"), p_InfoRenderer_InfoRenderer as ProcFn)), ("widgetPlugins", v_field_5.clone()), ("widgets", v_field_10.clone()), ("matchWidget", declared_value(proc_value(p_matchWidget_matchWidget, vec![], "matchWidget"), p_matchWidget_matchWidget as ProcFn)), ("GroupRenderer", declared_value(proc_value(p_GroupRenderer_GroupRenderer, vec![], "GroupRenderer"), p_GroupRenderer_GroupRenderer as ProcFn))])]))?).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ao_screen_host_src_index_binding_value"))?);
+        v_field_10 = merge_maps(&arr(vec![v_value_6.clone(), v_value_7.clone(), obj(vec![("array", member(&v_value_8, &crate::lit!("GenericList"))?), ("SelectChips", declared_value(proc_value(p_SelectChips_SelectChipsBase, vec![], "SelectChipsBase"), p_SelectChips_SelectChipsBase as ProcFn)), ("Table", declared_value(proc_value(p_ao_screen_host_src_index_CustomTable, vec![], "CustomTable"), p_ao_screen_host_src_index_CustomTable as ProcFn)), ("TableAdvanced", v_value_9.clone())])]))?;
+        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_binding_value"), merge_maps(&arr(vec![v_value_1.clone(), obj(vec![("InfoRenderer", declared_value(proc_value(p_InfoRenderer_InfoRenderer, vec![], "InfoRenderer"), p_InfoRenderer_InfoRenderer as ProcFn)), ("widgetPlugins", v_field_5.clone()), ("widgets", v_field_10.clone()), ("matchWidget", declared_value(proc_value(p_matchWidget_matchWidget, vec![], "matchWidget"), p_matchWidget_matchWidget as ProcFn)), ("GroupRenderer", declared_value(proc_value(p_GroupRenderer_GroupRenderer, vec![], "GroupRenderer"), p_GroupRenderer_GroupRenderer as ProcFn))])]))?).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_binding_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -187,13 +187,13 @@ pub fn p_ao_screen_host_src_index_t_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ao_screen_host_src_index_t_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ao_screen_host_src_index_t_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?);
     } else {
         v_value_1 = p_ao_screen_host_src_index_dicEN_value(&[], &[])?;
-        v_r_2 = p_makeTranslator_makeTranslator(&[], &[v_value_1.clone(), s("en")])?;
-        let _ = put(&v_app.clone(), &s("ao_screen_host_src_index_t_value"), v_r_2.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ao_screen_host_src_index_t_value"))?);
+        v_r_2 = p_makeTranslator_makeTranslator(&[], &[v_value_1.clone(), crate::lit!("en")])?;
+        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"), v_r_2.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -207,15 +207,15 @@ pub fn p_ao_screen_host_src_index_validate_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_3: V = V::Undef;
     let mut v_r_4: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ao_screen_host_src_index_validate_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ao_screen_host_src_index_validate_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?);
     } else {
         v_value_1 = p_StandardValidators_standardValidators_value(&[], &[])?;
         v_port_2 = adapters::port("js.items", &[v_value_1.clone()], "standardValidators")?;
         v_value_3 = p_RequiredValidatorLegacy_requiredValidatorLegacy_value(&[], &[])?;
         v_r_4 = p_Validator_Validator(&[], &[concatenate(&[v_port_2.clone(), arr(vec![v_value_3.clone()])])])?;
-        let _ = put(&v_app.clone(), &s("ao_screen_host_src_index_validate_value"), member(&v_r_4.clone(), &s("validate"))?).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ao_screen_host_src_index_validate_value"))?);
+        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"), member(&v_r_4, &crate::lit!("validate"))?).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -230,8 +230,8 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_3_lambda_4(bound: &[V], args: &[
     let mut v_called_2: V = V::Undef;
     let mut v_called_3: V = V::Undef;
     v_fn_1 = p_storeUpdater_storeUpdater_value(&[], &[])?;
-    v_called_2 = call_text(&v_fn_1.clone(), &[v_actions.clone()], "fn_1")?;
-    v_called_3 = call_text(&v_called_2.clone(), &[v_prev.clone()], "called_2")?;
+    v_called_2 = call_text(&v_fn_1, &[v_actions.clone()], "fn_1")?;
+    v_called_3 = call_text(&v_called_2, &[v_prev.clone()], "called_2")?;
     return Ok(v_called_3.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -249,10 +249,10 @@ pub fn p_ao_screen_host_src_index_CustomTable(bound: &[V], args: &[V]) -> R {
     let mut v_port_4: V = V::Undef;
     let mut v_cells: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("binding"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("binding"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("binding")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("binding")])], "")?;
     v_props = v_port_3.clone();
     v_port_4 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_src_index_CustomTable_lambda_23, vec![v_binding.clone()], ""), arr(vec![v_binding.clone()])], "React.useMemo")?;
     v_cells = v_port_4.clone();
@@ -273,8 +273,8 @@ pub fn p_ao_screen_host_src_index_dicEN_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_6: V = V::Undef;
     let mut v_r_7: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ao_screen_host_src_index_dicEN_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ao_screen_host_src_index_dicEN_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_dicEN_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_dicEN_value"))?);
     } else {
         v_value_1 = p_en_errors_errors_value(&[], &[])?;
         v_value_2 = p_en_labels_labels_value(&[], &[])?;
@@ -282,9 +282,9 @@ pub fn p_ao_screen_host_src_index_dicEN_value(bound: &[V], args: &[V]) -> R {
         v_value_4 = p_en_dnd_dnd_value(&[], &[])?;
         v_value_5 = p_en_formats_formats_value(&[], &[])?;
         v_value_6 = p_en_pagination_pagination_value(&[], &[])?;
-        v_r_7 = p_createMap_createMap(&[], &[obj(vec![("error", v_value_1.clone()), ("labels", merge_maps(&arr(vec![v_value_2.clone(), v_value_3.clone(), v_value_4.clone()]))?), ("formats", merge_maps(&arr(vec![v_value_5.clone()]))?), ("pagination", merge_maps(&arr(vec![v_value_6.clone()]))?), ("icons", obj(vec![("AccountBox", proc_value(p_ao_screen_host_src_index_dicEN_value_lambda_25, vec![], "AccountBox"))])), ("widget", obj(vec![("stepper", obj(vec![("step-1", obj(vec![("email", obj(vec![("title", s("Email"))])), ("date", obj(vec![("title", s("Date"))]))]))]))])), ("titles", obj(vec![("simple-number", s("Simple Number"))]))])])?;
-        let _ = put(&v_app.clone(), &s("ao_screen_host_src_index_dicEN_value"), v_r_7.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ao_screen_host_src_index_dicEN_value"))?);
+        v_r_7 = p_createMap_createMap(&[], &[obj(vec![("error", v_value_1.clone()), ("labels", merge_maps(&arr(vec![v_value_2.clone(), v_value_3.clone(), v_value_4.clone()]))?), ("formats", merge_maps(&arr(vec![v_value_5.clone()]))?), ("pagination", merge_maps(&arr(vec![v_value_6.clone()]))?), ("icons", obj(vec![("AccountBox", proc_value(p_ao_screen_host_src_index_dicEN_value_lambda_25, vec![], "AccountBox"))])), ("widget", obj(vec![("stepper", obj(vec![("step-1", obj(vec![("email", obj(vec![("title", crate::lit!("Email"))])), ("date", obj(vec![("title", crate::lit!("Date"))]))]))]))])), ("titles", obj(vec![("simple-number", crate::lit!("Simple Number"))]))])])?;
+        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_dicEN_value"), v_r_7.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_dicEN_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -295,7 +295,7 @@ pub fn p_ao_screen_host_src_index_dicEN_value(bound: &[V], args: &[V]) -> R {
 pub fn p_ao_screen_host_src_index_CustomTable_lambda_23(bound: &[V], args: &[V]) -> R {
     let mut v_binding = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_field_1: V = V::Undef;
-    v_field_1 = merge_maps(&arr(vec![(if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("widgets"))? }), obj(vec![("string", declared_value(proc_value(p_TextFieldCell_StringRendererCell, vec![], "StringRendererCell"), p_TextFieldCell_StringRendererCell as ProcFn)), ("number", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("integer", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("Text", declared_value(proc_value(p_TextFieldCell_TextRendererCell, vec![], "TextRendererCell"), p_TextFieldCell_TextRendererCell as ProcFn))])]))?;
+    v_field_1 = merge_maps(&arr(vec![(if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("widgets"))? }), obj(vec![("string", declared_value(proc_value(p_TextFieldCell_StringRendererCell, vec![], "StringRendererCell"), p_TextFieldCell_StringRendererCell as ProcFn)), ("number", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("integer", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("Text", declared_value(proc_value(p_TextFieldCell_TextRendererCell, vec![], "TextRendererCell"), p_TextFieldCell_TextRendererCell as ProcFn))])]))?;
     return Ok(merge_maps(&arr(vec![v_binding.clone(), obj(vec![("widgets", v_field_1.clone())])]))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)

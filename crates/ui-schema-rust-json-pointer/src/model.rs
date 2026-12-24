@@ -8,7 +8,7 @@ use crate::adapters;
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/escapePointer/escapePointer.ts:1#escapePointer
 pub fn p_escapePointer_escapePointer(bound: &[V], args: &[V]) -> R {
     let mut v_pointer = arg(args, 0);
-    return Ok(regex_replace(&regex_replace(&v_pointer.clone(), &s("~"), &s("~0"))?, &s("\\/"), &s("~1"))?);
+    return Ok(regex_replace(&regex_replace(&v_pointer, &crate::lit!("~"), &crate::lit!("~0"))?, &crate::lit!("\\/"), &crate::lit!("~1"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -22,12 +22,12 @@ pub fn p_pointerToKeySeq_pointerToKeySeq(bound: &[V], args: &[V]) -> R {
     let mut v_port_2: V = V::Undef;
     let mut v_pointerPoints: V = V::Undef;
     let mut v_port_3: V = V::Undef;
-    v_pointerContent = (if truthy(&V::Bool(truthy(&starts_with(&v_pointer.clone(), &s("/"))?))) { substring(&v_pointer.clone(), &n(2.0_f64), &V::Undef)? } else { (if truthy(&V::Bool(truthy(&starts_with(&v_pointer.clone(), &s("#/"))?))) { substring(&v_pointer.clone(), &n(3.0_f64), &V::Undef)? } else { (if truthy(&V::Bool(strict_eq(&v_pointer.clone(), &s("#")))) { s("") } else { v_pointer.clone() }) }) });
-    if truthy(&not(&V::Bool(truthy(&v_pointerContent.clone())))) {
+    v_pointerContent = (if truthy(&V::Bool(truthy(&starts_with(&v_pointer, &crate::lit!("/"))?))) { substring(&v_pointer, &n(2.0_f64), &V::Undef)? } else { (if truthy(&V::Bool(truthy(&starts_with(&v_pointer, &crate::lit!("#/"))?))) { substring(&v_pointer, &n(3.0_f64), &V::Undef)? } else { (if truthy(&V::Bool(strict_eq(&v_pointer, &crate::lit!("#")))) { crate::lit!("") } else { v_pointer.clone() }) }) });
+    if truthy(&not(&V::Bool(truthy(&v_pointerContent)))) {
         v_port_1 = adapters::port("immutable.List", &[], "List")?;
         return Ok(v_port_1.clone());
     } else {
-        v_port_2 = adapters::port("immutable.map", &[split(&v_pointerContent.clone(), &s("/"))?, declared_value(export_value(p_unescapePointer_unescapePointer, "unescapePointer", "unescapePointer_unescapePointer"), p_unescapePointer_unescapePointer as ProcFn)], "")?;
+        v_port_2 = adapters::port("immutable.map", &[split(&v_pointerContent, &crate::lit!("/"))?, declared_value(export_value(p_unescapePointer_unescapePointer, "unescapePointer", "unescapePointer_unescapePointer"), p_unescapePointer_unescapePointer as ProcFn)], "")?;
         v_pointerPoints = v_port_2.clone();
         v_port_3 = adapters::port("immutable.List", &[v_pointerPoints.clone()], "List")?;
         return Ok(v_port_3.clone());
@@ -60,31 +60,31 @@ pub fn p_toPointer_toPointer(bound: &[V], args: &[V]) -> R {
     let mut v_port_6: V = V::Undef;
     let mut v_port_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&kind_of(&v_keys.clone()), &s("list")))) {
-        if truthy(&not(&V::Bool(truthy(&length_of(&v_keys.clone()))))) {
-            return Ok(s(""));
-        } else if truthy(&{ let t = not(&V::Bool(strict_eq(&kind_of(&v_keys.clone()), &s("list")))); if truthy(&t) { not(&V::Bool(strict_eq(&kind_of(&property(&v_keys.clone(), &s("map"))?), &s("function")))) } else { t } }) {
-            v_port_5 = adapters::port("js.new.TypeError", &[s("keys.map is not a function")], "keys.map")?;
+    if truthy(&V::Bool(strict_eq(&kind_of(&v_keys), &crate::lit!("list")))) {
+        if truthy(&not(&V::Bool(truthy(&length_of(&v_keys))))) {
+            return Ok(crate::lit!(""));
+        } else if truthy(&{ let t = not(&V::Bool(strict_eq(&kind_of(&v_keys), &crate::lit!("list")))); if truthy(&t) { not(&V::Bool(strict_eq(&kind_of(&property(&v_keys, &crate::lit!("map"))?), &crate::lit!("function")))) } else { t } }) {
+            v_port_5 = adapters::port("js.new.TypeError", &[crate::lit!("keys.map is not a function")], "keys.map")?;
             return Err(v_port_5.clone());
         } else {
             v_acc_2 = arr(vec![]);
             v_i_1 = n(1.0_f64);
-            while truthy(&compare("le", &v_i_1.clone(), &count(&coalesce(&v_keys.clone(), &arr(vec![])))?)?) {
-                v_item_3 = at(&v_keys.clone(), &v_i_1.clone())?;
+            while truthy(&compare("le", &v_i_1, &count(&coalesce(&v_keys, &arr(vec![])))?)?) {
+                v_item_3 = at(&v_keys, &v_i_1)?;
                 v_r_4 = p_toPointer_transformKey(&[], &[v_item_3.clone()])?;
-                v_acc_2 = append(&v_acc_2.clone(), &[v_r_4.clone()])?;
-                v_i_1 = add(&v_i_1.clone(), &n(1.0_f64))?;
+                v_acc_2 = append(&v_acc_2, &[v_r_4.clone()])?;
+                v_i_1 = add(&v_i_1, &n(1.0_f64))?;
             }
-            return Ok(add(&s("/"), &string_join(&v_acc_2.clone(), &s("/"))?)?);
+            return Ok(add(&crate::lit!("/"), &string_join(&v_acc_2, &crate::lit!("/"))?)?);
         }
     } else {
         v_port_6 = adapters::port("immutable.size", &[v_keys.clone()], "")?;
-        if truthy(&not(&V::Bool(truthy(&v_port_6.clone())))) {
-            return Ok(s(""));
+        if truthy(&not(&V::Bool(truthy(&v_port_6)))) {
+            return Ok(crate::lit!(""));
         } else {
             v_port_7 = adapters::port("immutable.map", &[v_keys.clone(), declared_value(proc_value(p_toPointer_transformKey, vec![], "transformKey"), p_toPointer_transformKey as ProcFn)], "keys.map")?;
-            v_port_8 = adapters::port("immutable.join", &[v_port_7.clone(), s("/")], "")?;
-            return Ok(add(&s("/"), &v_port_8.clone())?);
+            v_port_8 = adapters::port("immutable.join", &[v_port_7.clone(), crate::lit!("/")], "")?;
+            return Ok(add(&crate::lit!("/"), &v_port_8)?);
         }
     }
     #[allow(unreachable_code)]
@@ -95,7 +95,7 @@ pub fn p_toPointer_toPointer(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/unescapePointer/unescapePointer.ts:1#unescapePointer
 pub fn p_unescapePointer_unescapePointer(bound: &[V], args: &[V]) -> R {
     let mut v_pointer = arg(args, 0);
-    return Ok(regex_replace(&regex_replace(&v_pointer.clone(), &s("~1"), &s("/"))?, &s("~0"), &s("~"))?);
+    return Ok(regex_replace(&regex_replace(&v_pointer, &crate::lit!("~1"), &crate::lit!("/"))?, &crate::lit!("~0"), &crate::lit!("~"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -117,19 +117,19 @@ pub fn p_walkPointer_walkPointer(bound: &[V], args: &[V]) -> R {
     v_r_1 = traced("pointerToKeySeq_pointerToKeySeq", &[v_pointer.clone()], p_pointerToKeySeq_pointerToKeySeq)?;
     v_keySeq = v_r_1.clone();
     v_port_2 = adapters::port("immutable.size", &[v_keySeq.clone()], "")?;
-    if truthy(&not(&V::Bool(truthy(&v_port_2.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_port_2)))) {
         return Ok(v_data.clone());
     } else {
         v_current = v_data.clone();
         v_port_3 = adapters::port("immutable.items", &[v_keySeq.clone()], "")?;
         v_i_4 = n(1.0_f64);
-        while truthy(&compare("le", &v_i_4.clone(), &count(&v_port_3.clone())?)?) {
-            v_key = at(&v_port_3.clone(), &v_i_4.clone())?;
-            if truthy(&is_undefined(&v_current.clone())) {
+        while truthy(&compare("le", &v_i_4, &count(&v_port_3)?)?) {
+            v_key = at(&v_port_3, &v_i_4)?;
+            if truthy(&is_undefined(&v_current)) {
             } else {
-                v_called_5 = call_text(&v_pick.clone(), &[v_current.clone(), v_key.clone()], "pick")?;
+                v_called_5 = call_text(&v_pick, &[v_current.clone(), v_key.clone()], "pick")?;
                 v_current = v_called_5.clone();
-                v_i_4 = add(&v_i_4.clone(), &n(1.0_f64))?;
+                v_i_4 = add(&v_i_4, &n(1.0_f64))?;
                 continue;
             }
             return Ok(V::Undef);
@@ -157,15 +157,15 @@ pub fn p_resolvePointer_resolvePointer_lambda_1(bound: &[V], args: &[V]) -> R {
     let mut v_port_9: V = V::Undef;
     let mut v_t_10: V = V::Undef;
     v_port_1 = adapters::port("immutable.List.isList", &[v_current.clone()], "List.isList")?;
-    if truthy(&{ let t = V::Bool(truthy(&v_port_1.clone())); if truthy(&t) { t } else { V::Bool(strict_eq(&kind_of(&v_current.clone()), &s("list"))) } }) {
+    if truthy(&{ let t = V::Bool(truthy(&v_port_1)); if truthy(&t) { t } else { V::Bool(strict_eq(&kind_of(&v_current), &crate::lit!("list"))) } }) {
         v_port_2 = adapters::port("js.Number", &[v_key.clone()], "Number")?;
         v_index = v_port_2.clone();
         v_port_3 = adapters::port("js.Number.isNaN", &[v_index.clone()], "Number.isNaN")?;
-        if truthy(&v_port_3.clone()) {
+        if truthy(&v_port_3) {
             return Ok(V::Undef);
         } else {
-            if truthy(&V::Bool(strict_eq(&kind_of(&v_current.clone()), &s("list")))) {
-                v_t_5 = member(&v_current.clone(), &v_index.clone())?;
+            if truthy(&V::Bool(strict_eq(&kind_of(&v_current), &crate::lit!("list")))) {
+                v_t_5 = member(&v_current, &v_index)?;
             } else {
                 v_port_4 = adapters::port("immutable.get", &[v_current.clone(), v_index.clone()], "current.get")?;
                 v_t_5 = v_port_4.clone();
@@ -175,17 +175,17 @@ pub fn p_resolvePointer_resolvePointer_lambda_1(bound: &[V], args: &[V]) -> R {
     } else {
         v_port_6 = adapters::port("immutable.Map.isMap", &[v_current.clone()], "Map.isMap")?;
         v_t_8 = v_port_6.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_8.clone())))) {
+        if truthy(&not(&V::Bool(truthy(&v_t_8)))) {
             v_port_7 = adapters::port("immutable.Record.isRecord", &[v_current.clone()], "Record.isRecord")?;
             v_t_8 = v_port_7.clone();
         }
-        if truthy(&V::Bool(truthy(&v_t_8.clone()))) {
+        if truthy(&V::Bool(truthy(&v_t_8))) {
             v_port_9 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
             return Ok(v_port_9.clone());
         } else {
-            v_t_10 = V::Bool(strict_eq(&type_of(&v_current.clone()), &s("object")));
-            if truthy(&{ let t = v_t_10.clone(); if truthy(&t) { V::Bool(truthy(&v_current.clone())) } else { t } }) {
-                return Ok(member(&v_current.clone(), &v_key.clone())?);
+            v_t_10 = V::Bool(strict_eq(&type_of(&v_current), &crate::lit!("object")));
+            if truthy(&{ let t = v_t_10.clone(); if truthy(&t) { V::Bool(truthy(&v_current)) } else { t } }) {
+                return Ok(member(&v_current, &v_key)?);
             } else {
                 return Ok(V::Undef);
             }
@@ -201,7 +201,7 @@ pub fn p_toPointer_transformKey(bound: &[V], args: &[V]) -> R {
     let mut v_key = arg(args, 0);
     let mut v_r_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&type_of(&v_key.clone()), &s("string")))) {
+    if truthy(&V::Bool(strict_eq(&type_of(&v_key), &crate::lit!("string")))) {
         v_r_1 = traced("escapePointer_escapePointer", &[v_key.clone()], p_escapePointer_escapePointer)?;
         v_t_2 = v_r_1.clone();
     } else {

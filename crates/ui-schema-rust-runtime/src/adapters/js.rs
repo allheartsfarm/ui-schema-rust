@@ -194,6 +194,21 @@ pub fn port_more(id: &str, args: &[V]) -> Option<R> {
             None => Err(type_error(&format!("{} is not a constructor", match a(0) { V::Func(_) => "value".to_string(), x => to_str(&x).unwrap_or_else(|_| "value".into()) }))),
         },
         "BigInt" => to_bigint(&a(0)),
+        // const { a, b, ...rest } = src: a new object with src's own keys except the ones taken, in src's order
+        "objectRest" => {
+            let taken: Vec<String> = match a(1) { V::Arr(xs) => xs.borrow().iter().filter_map(|k| to_str(k).ok()).collect(), _ => vec![] };
+            let src = a(0);
+            let entries: Vec<(String, V)> = match &src {
+                V::Undef | V::Null => return Some(Err(type_error(&format!("Cannot destructure '{}' as it is {}.", to_str(&src).unwrap_or_default(), if matches!(src, V::Null) { "null" } else { "undefined" })))),
+                h @ V::Host(_) if js_ref_of(h).is_some() => match ref_entries(h).unwrap() { Ok(es) => es, Err(e) => return Some(Err(e)) },
+                V::Obj(o) => { let keys: Vec<String> = o.borrow().keys.iter().cloned().collect(); let mut es = vec![]; for k in keys { match property(&src, &s(&k)) { Ok(v) => es.push((k, v)), Err(e) => return Some(Err(e)) } } es }
+                V::Arr(xs) => xs.borrow().iter().enumerate().map(|(i, v)| (i.to_string(), v.clone())).collect(),
+                _ => vec![],
+            };
+            let mut o = Obj::default();
+            for (k, v) in entries { if !taken.contains(&k) { o.set(&k, v); } }
+            Ok(V::Obj(Rc::new(RefCell::new(o))))
+        }
         // the host's own Math.random, so a host that seeds or stubs it (a recorded replay) is honoured
         "Math.random" => crate::bridge::host_global("Math.random", &[]),
         "Math.round" => to_num(&a(0)).map(|x| n(math_round(x))),
@@ -311,7 +326,15 @@ pub fn parse_url(input: &str, base: Option<&UrlV>) -> Result<UrlV, V> {
 fn url_origin(u: &UrlV) -> String { if u.special && u.protocol != "file:" { format!("{}//{}", u.protocol, u.host) } else { "null".into() } }
 fn url_href(u: &UrlV) -> String { if u.opaque { format!("{}{}{}{}", u.protocol, u.pathname, u.search, u.hash) } else { format!("{}//{}{}{}{}", u.protocol, u.host, u.pathname, u.search, u.hash) } }
 
-fn regex_of(r: &RegExpV) -> Result<regress::Regex, V> { regress::Regex::with_flags(&r.source, r.flags.replace(['g', 'y', 'd'], "").as_str()).map_err(|e| error("SyntaxError", &format!("Invalid regular expression: /{}/{}: {}", r.source, r.flags, e))) }
+thread_local! { static REGEX_CACHE: RefCell<std::collections::HashMap<(String, String), Rc<regress::Regex>>> = RefCell::new(std::collections::HashMap::new()); }
+/// a pattern compiled once per source and flags (pattern checks run the same few patterns many times)
+fn regex_of(r: &RegExpV) -> Result<Rc<regress::Regex>, V> {
+    let key = (r.source.clone(), r.flags.clone());
+    if let Some(re) = REGEX_CACHE.with(|c| c.borrow().get(&key).cloned()) { return Ok(re); }
+    let re = Rc::new(regress::Regex::with_flags(&r.source, r.flags.replace(['g', 'y', 'd'], "").as_str()).map_err(|e| error("SyntaxError", &format!("Invalid regular expression: /{}/{}: {}", r.source, r.flags, e)))?);
+    REGEX_CACHE.with(|c| { let mut c = c.borrow_mut(); if c.len() > 512 { c.clear(); } c.insert(key, re.clone()); });
+    Ok(re)
+}
 /// RegExp.prototype.exec: the match as [whole, ...groups] (index and input are not kept on the array yet), or null
 fn regexp_exec(r: &RegExpV, t: &str) -> R {
     let re = regex_of(r)?;

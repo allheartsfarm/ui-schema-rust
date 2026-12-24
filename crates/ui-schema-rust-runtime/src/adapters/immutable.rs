@@ -55,19 +55,19 @@ impl Kind {
 }
 
 /// one collection: indexed and set kinds keep values in `items`; keyed kinds keep [key, value] in `entries`
-pub struct Coll { pub kind: Kind, pub items: RefCell<Store<V>>, pub entries: RefCell<Store<(V, V)>>, pub mutable: Cell<bool>, pub name: String, pub rtype: Option<Rc<RecordType>> }
+pub struct Coll { pub kind: Kind, pub items: RefCell<Store<V>>, pub entries: RefCell<Store<(V, V)>>, pub mutable: Cell<bool>, pub name: String, pub rtype: Option<Rc<RecordType>>, pub idx: RefCell<Option<Rc<IdxMap>>> }
 impl Host for Coll { fn kind(&self) -> &'static str { self.kind.name() } fn as_any(&self) -> &dyn std::any::Any { self } }
 
 pub fn coll(kind: Kind, items: impl IntoIterator<Item = V>, entries: impl IntoIterator<Item = (V, V)>) -> V {
-    let (items, entries) = if kind.set_like() { (dedup(items), Store::new()) } else if kind.keyed() { (Store::new(), dedup_entries(entries)) } else { (store(items), Store::new()) };
-    V::Host(Rc::new(Coll { kind, items: RefCell::new(items), entries: RefCell::new(entries), mutable: Cell::new(false), name: String::new(), rtype: None }))
+    let (items, entries, idx) = if kind.set_like() { let (xs, ix) = dedup(items); (xs, Store::new(), ix) } else if kind.keyed() { let (es, ix) = dedup_entries(entries); (Store::new(), es, ix) } else { (store(items), Store::new(), None) };
+    V::Host(Rc::new(Coll { kind, items: RefCell::new(items), entries: RefCell::new(entries), mutable: Cell::new(false), name: String::new(), rtype: None, idx: RefCell::new(idx) }))
 }
 pub fn list(xs: Vec<V>) -> V { coll(Kind::List, xs, vec![]) }
 pub fn map(ordered: bool, entries: Vec<(V, V)>) -> V { coll(if ordered { Kind::OrderedMap } else { Kind::Map }, vec![], entries) }
 pub fn set(ordered: bool, items: Vec<V>) -> V { coll(if ordered { Kind::OrderedSet } else { Kind::Set }, items, vec![]) }
 pub fn record(name: &str, entries: impl IntoIterator<Item = (V, V)>) -> V { record_typed(None, name, entries) }
 /// a record of a type made here (Record({...}, name)): it keeps the type, whose defaults delete and clear go back to
-pub fn record_typed(rtype: Option<Rc<RecordType>>, name: &str, entries: impl IntoIterator<Item = (V, V)>) -> V { V::Host(Rc::new(Coll { kind: Kind::Record, items: RefCell::new(Store::new()), entries: RefCell::new(store(entries)), mutable: Cell::new(false), name: name.to_string(), rtype })) }
+pub fn record_typed(rtype: Option<Rc<RecordType>>, name: &str, entries: impl IntoIterator<Item = (V, V)>) -> V { V::Host(Rc::new(Coll { kind: Kind::Record, items: RefCell::new(Store::new()), entries: RefCell::new(store(entries)), mutable: Cell::new(false), name: name.to_string(), rtype, idx: RefCell::new(None) })) }
 
 /// Record(defaults, name?): a record type (a factory, called with or without new). Its records have exactly the
 /// defaults' keys, in their order; a key the values given don't name keeps its default; unknown keys are left out.
@@ -109,8 +109,69 @@ pub fn new_record(rt: &Rc<RecordType>, values: &V) -> R {
     let entries: Vec<(V, V)> = rt.defaults.iter().map(|(k, d)| (k.clone(), given.iter().rev().find(|(g, _)| is(g, k)).map(|(_, x)| x.clone()).filter(|x| !matches!(x, V::Undef)).unwrap_or_else(|| d.clone()))).collect();
     Ok(record_typed(Some(rt.clone()), &rt.name, entries))
 }
-fn dedup(xs: impl IntoIterator<Item = V>) -> Store<V> { let mut out: Store<V> = Store::new(); for x in xs { if !out.iter().any(|y| is(y, &x)) { out.push(x); } } out }
-fn dedup_entries(es: impl IntoIterator<Item = (V, V)>) -> Store<(V, V)> { let mut out: Store<(V, V)> = Store::new(); for (k, x) in es { if let Some(e) = out.iter_mut().find(|(k2, _)| is(k2, &k)) { e.1 = x; } else { out.push((k, x)); } } out }
+// ---- the key index: a hash that agrees with is(), so a lookup or a set reads one bucket instead of every key ---------
+// Numbers hash with -0 as 0 and every NaN alike, text by its content, arrays and objects by identity (what
+// SameValueZero compares); collections, functions and other host values share one bucket and are told apart by is().
+// The index only finds positions; the entries Store alone keeps the order immutable-js iterates in.
+#[cfg(feature = "imbl")]
+pub type IdxMap = imbl::HashMap<u64, Vec<usize>>;
+#[cfg(not(feature = "imbl"))]
+pub type IdxMap = std::collections::HashMap<u64, Vec<usize>>;
+/// below this many keys a straight scan is cheaper than hashing
+const IDX_MIN: usize = 9;
+pub fn key_hash(v: &V) -> u64 {
+    // FNV-1a over a tag and the value's bytes
+    let mut h: u64 = 0xcbf29ce484222325;
+    let mut eat = |bs: &[u8]| for b in bs { h ^= *b as u64; h = h.wrapping_mul(0x100000001b3); };
+    match v {
+        V::Undef => eat(&[0]), V::Null => eat(&[1]), V::Bool(b) => eat(&[2, *b as u8]),
+        V::Num(x) => { let x = if *x == 0.0 { 0.0 } else if x.is_nan() { f64::NAN } else { *x }; eat(&[3]); eat(&x.to_bits().to_le_bytes()); }
+        V::Str(t) => { eat(&[4]); eat(t.as_bytes()); }
+        V::Arr(a) => { eat(&[5]); eat(&(Rc::as_ptr(a) as *const u8 as usize).to_le_bytes()); }
+        V::Obj(o) => { eat(&[6]); eat(&(Rc::as_ptr(o) as *const u8 as usize).to_le_bytes()); }
+        _ => eat(&[7]),
+    }
+    h
+}
+fn idx_of<'a>(keys: impl Iterator<Item = &'a V>) -> IdxMap { let mut m = IdxMap::new(); for (i, k) in keys.enumerate() { m.entry(key_hash(k)).or_default().push(i); } m }
+/// the position of key k among a collection's keys (entries' keys, or a set's items), by its index when it is large
+fn pos_of(c: &Coll, k: &V) -> Option<usize> {
+    if c.kind.keyed() {
+        let es = c.entries.borrow();
+        if es.len() < IDX_MIN { return es.iter().position(|(k2, _)| is(k2, k)); }
+        let ix = idx_ready(c, || idx_of(es.iter().map(|(k, _)| k)));
+        ix.get(&key_hash(k)).and_then(|ps| ps.iter().copied().find(|&i| is(&es[i].0, k)))
+    } else {
+        let xs = c.items.borrow();
+        if xs.len() < IDX_MIN { return xs.iter().position(|x| is(x, k)); }
+        let ix = idx_ready(c, || idx_of(xs.iter()));
+        ix.get(&key_hash(k)).and_then(|ps| ps.iter().copied().find(|&i| is(&xs[i], k)))
+    }
+}
+fn idx_ready(c: &Coll, make: impl FnOnce() -> IdxMap) -> Rc<IdxMap> {
+    if let Some(ix) = c.idx.borrow().as_ref() { return ix.clone(); }
+    let ix = Rc::new(make()); *c.idx.borrow_mut() = Some(ix.clone()); ix
+}
+/// keys made unique by is(), first place kept (a later value for a key replaces the earlier one's value), with the index
+fn dedup(xs: impl IntoIterator<Item = V>) -> (Store<V>, Option<Rc<IdxMap>>) {
+    let mut out: Vec<V> = Vec::new(); let mut ix = IdxMap::new();
+    for x in xs { let h = key_hash(&x); let ps = ix.entry(h).or_default(); if !ps.iter().any(|&i| is(&out[i], &x)) { ps.push(out.len()); out.push(x); } }
+    let ix = if out.len() >= IDX_MIN { Some(Rc::new(ix)) } else { None };
+    (store(out), ix)
+}
+fn dedup_entries(es: impl IntoIterator<Item = (V, V)>) -> (Store<(V, V)>, Option<Rc<IdxMap>>) {
+    let mut out: Vec<(V, V)> = Vec::new(); let mut ix = IdxMap::new();
+    for (k, x) in es { let h = key_hash(&k); let ps = ix.entry(h).or_default(); match ps.iter().copied().find(|&i| is(&out[i].0, &k)) { Some(i) => out[i].1 = x, None => { ps.push(out.len()); out.push((k, x)); } } }
+    let ix = if out.len() >= IDX_MIN { Some(Rc::new(ix)) } else { None };
+    (store(out), ix)
+}
+/// a changed copy (or this value changed in place when mutable) whose entries are already unique, keeping index idx
+fn with_unique_entries(v: &V, es: Store<(V, V)>, idx: Option<Rc<IdxMap>>) -> V {
+    let c = as_coll(v).unwrap();
+    if c.mutable.get() { *c.entries.borrow_mut() = es; *c.idx.borrow_mut() = idx; return v.clone(); }
+    let (name, rtype) = if c.kind == Kind::Record { (c.name.clone(), c.rtype.clone()) } else { (String::new(), None) };
+    V::Host(Rc::new(Coll { kind: c.kind, items: RefCell::new(Store::new()), entries: RefCell::new(es), mutable: Cell::new(false), name, rtype, idx: RefCell::new(idx) }))
+}
 
 pub fn as_coll(v: &V) -> Option<&Coll> { if let V::Host(h) = v { h.as_any().downcast_ref::<Coll>() } else { None } }
 pub fn is_imm(v: &V) -> bool { as_coll(v).is_some() }
@@ -135,7 +196,7 @@ pub fn size(v: &V) -> Option<usize> { let c = as_coll(v)?; Some(if c.kind.keyed(
 fn rebuild(v: &V, kind: Kind, items: impl IntoIterator<Item = V>, entries: impl IntoIterator<Item = (V, V)>) -> V {
     let c = as_coll(v).unwrap();
     if c.mutable.get() && c.kind == kind {
-        if kind.set_like() { *c.items.borrow_mut() = dedup(items); } else if kind.keyed() { *c.entries.borrow_mut() = dedup_entries(entries); } else { *c.items.borrow_mut() = store(items); }
+        if kind.set_like() { let (xs, ix) = dedup(items); *c.items.borrow_mut() = xs; *c.idx.borrow_mut() = ix; } else if kind.keyed() { let (es, ix) = dedup_entries(entries); *c.entries.borrow_mut() = es; *c.idx.borrow_mut() = ix; } else { *c.items.borrow_mut() = store(items); }
         return v.clone();
     }
     if kind == Kind::Record { return record_typed(c.rtype.clone(), &c.name, entries); }
@@ -170,12 +231,12 @@ fn index_of_key(len: usize, k: &V) -> Option<usize> { match wrap_index(len, k) {
 pub fn get(v: &V, k: &V, not_set: &V) -> Option<V> {
     let c = as_coll(v)?;
     Some(if c.kind.indexed() { let xs = c.items.borrow(); index_of_key(xs.len(), k).map(|i| xs[i].clone()).unwrap_or_else(|| not_set.clone()) }
-        else if c.kind.set_like() { c.items.borrow().iter().find(|x| is(x, k)).cloned().unwrap_or_else(|| not_set.clone()) }
-        else { c.entries.borrow().iter().find(|(k2, _)| is(k2, k)).map(|(_, x)| x.clone()).unwrap_or_else(|| not_set.clone()) })
+        else if c.kind.set_like() { pos_of(c, k).map(|i| c.items.borrow()[i].clone()).unwrap_or_else(|| not_set.clone()) }
+        else { pos_of(c, k).map(|i| c.entries.borrow()[i].1.clone()).unwrap_or_else(|| not_set.clone()) })
 }
 pub fn has(v: &V, k: &V) -> bool {
     let c = match as_coll(v) { Some(c) => c, None => return false };
-    if c.kind.indexed() { index_of_key(c.items.borrow().len(), k).is_some() } else if c.kind.set_like() { c.items.borrow().iter().any(|x| is(x, k)) } else { c.entries.borrow().iter().any(|(k2, _)| is(k2, k)) }
+    if c.kind.indexed() { index_of_key(c.items.borrow().len(), k).is_some() } else { pos_of(c, k).is_some() }
 }
 fn set_key(v: &V, k: &V, x: V) -> R {
     let c = as_coll(v).unwrap();
@@ -185,10 +246,16 @@ fn set_key(v: &V, k: &V, x: V) -> R {
         while xs.len() <= i { xs.push(V::Undef); }
         xs[i] = x; return Ok(with_items(v, xs));
     }
-    if c.kind == Kind::Record && !c.entries.borrow().iter().any(|(k2, _)| is(k2, k)) { return Err(type_error(&format!("Cannot set unknown key \"{}\" on {}", to_str(k)?, c.name))); }
+    let at = pos_of(c, k);
+    if c.kind == Kind::Record && at.is_none() { return Err(type_error(&format!("Cannot set unknown key \"{}\" on {}", to_str(k)?, c.name))); }
     let mut es = c.entries.borrow().clone();
-    if let Some(e) = es.iter_mut().find(|(k2, _)| is(k2, k)) { e.1 = x; } else { es.push((k.clone(), x)); }
-    Ok(with_entries(v, es))
+    let idx = c.idx.borrow().clone();
+    // the key's place stays (the index is shared as it is); a new key goes last and joins the index
+    let idx = match at {
+        Some(i) => { es.get_mut(i).unwrap().1 = x; idx }
+        None => { es.push((k.clone(), x)); let len = es.len(); match idx { Some(ix) => { let mut m = (*ix).clone(); m.entry(key_hash(k)).or_default().push(len - 1); Some(Rc::new(m)) } None if len >= IDX_MIN => Some(Rc::new(idx_of(es.iter().map(|(k, _)| k)))), None => None } }
+    };
+    Ok(with_unique_entries(v, es, idx))
 }
 fn remove_key(v: &V, k: &V) -> R {
     let c = as_coll(v).unwrap();
@@ -198,11 +265,11 @@ fn remove_key(v: &V, k: &V) -> R {
     let swap = matches!(c.kind, Kind::Map | Kind::Set);
     if c.kind.set_like() {
         let mut xs = c.items.borrow().clone();
-        if let Some(i) = xs.iter().position(|x| is(x, k)) { if swap { xs.swap_remove(i); } else { xs.remove(i); } }
+        if let Some(i) = pos_of(c, k) { if swap { xs.swap_remove(i); } else { xs.remove(i); } }
         return Ok(with_items(v, xs));
     }
     let mut es = c.entries.borrow().clone();
-    if let Some(i) = es.iter().position(|(k2, _)| is(k2, k)) { if swap { es.swap_remove(i); } else { es.remove(i); } }
+    if let Some(i) = pos_of(c, k) { if swap { es.swap_remove(i); } else { es.remove(i); } }
     Ok(with_entries(v, es))
 }
 
@@ -357,9 +424,13 @@ fn merge_into(v: &V, others: &[V], deep: bool) -> R {
     }
     if c.kind.set_like() { let mut xs = c.items.borrow().clone(); for o in others { xs.extend(items_of_input(c.kind, o)?); } return Ok(with_items(v, xs)); }
     let mut es = c.entries.borrow().clone();
+    let mut ix = idx_of(es.iter().map(|(k, _)| k));
     for o in others {
         for (k, x) in entries_of_input(o)? {
-            if let Some(e) = es.iter_mut().find(|(k2, _)| is(k2, &k)) {
+            let h = key_hash(&k);
+            let at = ix.get(&h).and_then(|ps| ps.iter().copied().find(|&i| is(&es[i].0, &k)));
+            if at.is_none() { ix.entry(h).or_default().push(es.len()); }
+            if let Some(e) = at.and_then(|i| es.get_mut(i)) {
                 e.1 = if deep && is_imm(&e.1) && (is_imm(&x) || matches!(x, V::Obj(_) | V::Arr(_))) { merge_into(&e.1, &[x], true)? } else if deep && !is_imm(&e.1) { from_js(&x) } else { x };
             } else { es.push((k, if deep { from_js(&x) } else { x })); }
         }

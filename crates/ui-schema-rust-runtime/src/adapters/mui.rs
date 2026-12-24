@@ -274,7 +274,7 @@ fn input(export: &str, props: &V, adorn: &V, html: &V, disabled: bool, error: bo
         ("aria-label", first(&[p(html, "aria-label"), p(props, "aria-label")])), ("aria-labelledby", first(&[p(html, "aria-labelledby"), p(props, "aria-labelledby")])),
         ("aria-describedby", first(&[p(html, "aria-describedby"), p(props, "aria-describedby")])), ("rows", rows),
         // the native constraints its inputProps give (a number's bounds and step, a text's lengths)
-        ("min", p(html, "min")), ("max", p(html, "max")), ("step", p(html, "step")), ("minLength", p(html, "minLength")), ("maxLength", p(html, "maxLength")),
+        ("style", p(html, "style")), ("min", p(html, "min")), ("max", p(html, "max")), ("step", p(html, "step")), ("minLength", p(html, "minLength")), ("maxLength", p(html, "maxLength")),
         ("onChange", on_change(p(props, "onChange"), set, |ev| target(ev, "value"), false)),
     ], vec![])?;
     let (start, end) = (p(adorn, "startAdornment"), p(adorn, "endAdornment"));
@@ -389,11 +389,14 @@ fn pagination(props: &V) -> R {
 // the default theme's parts a component reads: spacing (8px a unit), palette, breakpoints, direction
 fn theme() -> V {
     made("theme", || {
-        let colour = |main: &str| obj(vec![("main", s(main))]);
+        // Material UI's default light palette: main, light and dark of each colour
+        let colour = |main: &str, light: &str, dark: &str| obj(vec![("main", s(main)), ("light", s(light)), ("dark", s(dark))]);
         obj(vec![
             ("spacing", native(spacing)),
+            ("shape", obj(vec![("borderRadius", n(4.0))])),
             ("direction", s("ltr")),
-            ("palette", obj(vec![("mode", s("light")), ("primary", colour("#1976d2")), ("secondary", colour("#9c27b0")), ("error", colour("#d32f2f")), ("warning", colour("#ed6c02")), ("info", colour("#0288d1")), ("success", colour("#2e7d32")),
+            ("palette", obj(vec![("mode", s("light")), ("primary", colour("#1976d2", "#42a5f5", "#1565c0")), ("secondary", colour("#9c27b0", "#ba68c8", "#7b1fa2")), ("error", colour("#d32f2f", "#ef5350", "#c62828")), ("warning", colour("#ed6c02", "#ff9800", "#e65100")), ("info", colour("#0288d1", "#03a9f4", "#01579b")), ("success", colour("#2e7d32", "#4caf50", "#1b5e20")),
+                ("background", obj(vec![("paper", s("#fff")), ("default", s("#fff"))])),
                 ("text", obj(vec![("primary", s("rgba(0, 0, 0, 0.87)")), ("secondary", s("rgba(0, 0, 0, 0.6)")), ("disabled", s("rgba(0, 0, 0, 0.38)"))])), ("divider", s("rgba(0, 0, 0, 0.12)"))])),
             ("breakpoints", obj(vec![("up", native(|a| Ok(s(&format!("@media (min-width:{}px)", bp(&arg(a, 0))))))), ("down", native(|a| Ok(s(&format!("@media (max-width:{}px)", bp(&arg(a, 0)) - 0.05)))))])),
         ])

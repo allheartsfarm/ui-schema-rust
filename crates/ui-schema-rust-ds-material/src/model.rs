@@ -25,19 +25,19 @@ pub fn p_ds_material_src_GridContainer_GridContainer_GridContainer(bound: &[V], 
     let mut v_props: V = V::Undef;
     let mut v_port_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("spacing"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("spacing"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("spacing"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("spacing"))?;
     v_spacing = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("children"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_5.clone();
-    v_port_6 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("spacing"), s("children"), s("schema"), s("storeKeys")])], "")?;
+    v_port_6 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("spacing"), crate::lit!("children"), crate::lit!("schema"), crate::lit!("storeKeys")])], "")?;
     v_props = v_port_6.clone();
     v_port_7 = adapters::port("@mui/material/Grid.value.Grid", &[], "")?;
-    v_port_8 = adapters::port("framework.element", &[v_port_7.clone(), merge_maps(&arr(vec![obj(vec![("container", V::Bool(true)), ("spacing", (if truthy(&V::Bool(truthy(&v_spacing.clone()))) { v_spacing.clone() } else { n(0.0_f64) }))]), v_props.clone()]))?, v_children.clone()], "")?;
+    v_port_8 = adapters::port("framework.element", &[v_port_7.clone(), merge_maps(&arr(vec![obj(vec![("container", V::Bool(true)), ("spacing", (if truthy(&V::Bool(truthy(&v_spacing))) { v_spacing.clone() } else { n(0.0_f64) }))]), v_props.clone()]))?, v_children.clone()], "")?;
     return Ok(v_port_8.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -47,11 +47,11 @@ pub fn p_ds_material_src_GridContainer_GridContainer_GridContainer(bound: &[V], 
 /// @origin @ui-schema/ds-material@0.0.0/Binding/Components/Components.ts:10#bindingComponents (made once)
 pub fn p_ds_material_src_Binding_Components_Components_bindingComponents_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ds_material_src_Binding_Components_Components_bindingComponents_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Binding_Components_Components_bindingComponents_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ds_material_src_Binding_Components_Components_bindingComponents_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Binding_Components_Components_bindingComponents_value"))?);
     } else {
-        let _ = put(&v_app.clone(), &s("ds_material_src_Binding_Components_Components_bindingComponents_value"), obj(vec![("WidgetRenderer", declared_value(proc_value(p_WidgetRenderer_WidgetRenderer, vec![], "WidgetRenderer"), p_WidgetRenderer_WidgetRenderer as ProcFn)), ("ErrorFallback", declared_value(proc_value(p_ErrorFallback_ErrorFallback, vec![], "ErrorFallback"), p_ErrorFallback_ErrorFallback as ProcFn)), ("GroupRenderer", declared_value(proc_value(p_GroupRenderer_GroupRenderer, vec![], "GroupRenderer"), p_GroupRenderer_GroupRenderer as ProcFn)), ("VirtualRenderer", declared_value(proc_value(p_VirtualWidgetRenderer_VirtualWidgetRenderer, vec![], "VirtualWidgetRenderer"), p_VirtualWidgetRenderer_VirtualWidgetRenderer as ProcFn)), ("NoWidget", declared_value(proc_value(p_NoWidget_NoWidget, vec![], "NoWidget"), p_NoWidget_NoWidget as ProcFn))])).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Binding_Components_Components_bindingComponents_value"))?);
+        let _ = put(&v_app, &crate::lit!("ds_material_src_Binding_Components_Components_bindingComponents_value"), obj(vec![("WidgetRenderer", declared_value(proc_value(p_WidgetRenderer_WidgetRenderer, vec![], "WidgetRenderer"), p_WidgetRenderer_WidgetRenderer as ProcFn)), ("ErrorFallback", declared_value(proc_value(p_ErrorFallback_ErrorFallback, vec![], "ErrorFallback"), p_ErrorFallback_ErrorFallback as ProcFn)), ("GroupRenderer", declared_value(proc_value(p_GroupRenderer_GroupRenderer, vec![], "GroupRenderer"), p_GroupRenderer_GroupRenderer as ProcFn)), ("VirtualRenderer", declared_value(proc_value(p_VirtualWidgetRenderer_VirtualWidgetRenderer, vec![], "VirtualWidgetRenderer"), p_VirtualWidgetRenderer_VirtualWidgetRenderer as ProcFn)), ("NoWidget", declared_value(proc_value(p_NoWidget_NoWidget, vec![], "NoWidget"), p_NoWidget_NoWidget as ProcFn))])).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Binding_Components_Components_bindingComponents_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -114,55 +114,55 @@ pub fn p_InfoRenderer_InfoRenderer(bound: &[V], args: &[V]) -> R {
     let mut v_port_43: V = V::Undef;
     let mut v_t_44: V = V::Undef;
     let mut v_port_45: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("variant"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("variant"))?;
     v_variant = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("openAs"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("openAs"))?;
     v_openAs = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("align"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("align"))?;
     v_align = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("dense"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("dense"))?;
     v_dense = v_part_6.clone();
     v_port_7 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
     v_port_8 = adapters::port("js.iterator", &[v_port_7.clone()], "")?;
     v_done_9 = V::Bool(false);
     v_part_10 = V::Undef;
-    if truthy(&not(&v_done_9.clone())) {
+    if truthy(&not(&v_done_9)) {
         v_port_11 = adapters::port("js.next", &[v_port_8.clone()], "")?;
-        if truthy(&member(&v_port_11.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_11, &crate::lit!("done"))?) {
             v_done_9 = V::Bool(true);
         } else {
-            v_part_10 = member(&v_port_11.clone(), &s("value"))?;
+            v_part_10 = member(&v_port_11, &crate::lit!("value"))?;
         }
     }
     v_open = v_part_10.clone();
     v_part_12 = V::Undef;
-    if truthy(&not(&v_done_9.clone())) {
+    if truthy(&not(&v_done_9)) {
         v_port_13 = adapters::port("js.next", &[v_port_8.clone()], "")?;
-        if truthy(&member(&v_port_13.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_13, &crate::lit!("done"))?) {
             v_done_9 = V::Bool(true);
         } else {
-            v_part_12 = member(&v_port_13.clone(), &s("value"))?;
+            v_part_12 = member(&v_port_13, &crate::lit!("value"))?;
         }
     }
     v_setOpen = v_part_12.clone();
-    if truthy(&not(&v_done_9.clone())) {
+    if truthy(&not(&v_done_9)) {
         v_port_14 = adapters::port("js.iteratorClose", &[v_port_8.clone()], "")?;
     }
     v_port_15 = adapters::port("framework.fragment", &[], "")?;
-    v_port_16 = adapters::port("immutable.get", &[v_schema.clone(), s("info")], "schema.get")?;
+    v_port_16 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("info")], "schema.get")?;
     v_port_17 = adapters::port("immutable.List.isList", &[v_port_16.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_17.clone()))) {
-        v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), s("info")], "schema.get")?;
+    if truthy(&V::Bool(truthy(&v_port_17))) {
+        v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("info")], "schema.get")?;
         v_port_19 = adapters::port("immutable.map", &[v_port_18.clone(), proc_value(p_InfoRenderer_InfoRenderer_lambda_10, vec![], "")], "")?;
         v_port_20 = adapters::port("immutable.valueSeq", &[v_port_19.clone()], "")?;
         v_t_24 = v_port_20.clone();
     } else {
-        v_port_21 = adapters::port("immutable.get", &[v_schema.clone(), s("info")], "schema.get")?;
-        if truthy(&V::Bool(strict_eq(&type_of(&v_port_21.clone()), &s("string")))) {
-            v_port_22 = adapters::port("immutable.get", &[v_schema.clone(), s("info")], "schema.get")?;
+        v_port_21 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("info")], "schema.get")?;
+        if truthy(&V::Bool(strict_eq(&type_of(&v_port_21), &crate::lit!("string")))) {
+            v_port_22 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("info")], "schema.get")?;
             v_t_23 = v_port_22.clone();
         } else {
             v_t_23 = V::Null;
@@ -172,31 +172,31 @@ pub fn p_InfoRenderer_InfoRenderer(bound: &[V], args: &[V]) -> R {
     v_port_25 = adapters::port("framework.element", &[v_port_15.clone(), V::Null, v_t_24.clone()], "")?;
     v_content = v_port_25.clone();
     v_port_26 = adapters::port("framework.fragment", &[], "")?;
-    if truthy(&V::Bool(strict_eq(&v_variant.clone(), &s("icon")))) {
+    if truthy(&V::Bool(strict_eq(&v_variant, &crate::lit!("icon")))) {
         v_port_27 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_port_28 = adapters::port("@mui/icons-material/Info.value.IcInfo", &[], "")?;
         v_port_29 = adapters::port("framework.element", &[v_port_28.clone(), V::Null], "")?;
-        v_port_30 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_11, vec![v_setOpen.clone()], "")), ("size", (if truthy(&V::Bool(truthy(&v_dense.clone()))) { s("small") } else { s("medium") })), ("style", obj(vec![("float", (if truthy(&V::Bool(truthy(&v_align.clone()))) { v_align.clone() } else { V::Undef }))]))]), v_port_29.clone()], "")?;
+        v_port_30 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_11, vec![v_setOpen.clone()], "")), ("size", (if truthy(&V::Bool(truthy(&v_dense))) { crate::lit!("small") } else { crate::lit!("medium") })), ("style", obj(vec![("float", (if truthy(&V::Bool(truthy(&v_align))) { v_align.clone() } else { V::Undef }))]))]), v_port_29.clone()], "")?;
         v_t_33 = v_port_30.clone();
     } else {
         v_port_31 = adapters::port("@mui/material/Button.value.Button", &[], "")?;
-        v_port_32 = adapters::port("framework.element", &[v_port_31.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_12, vec![v_setOpen.clone()], ""))]), s("Show Info")], "")?;
+        v_port_32 = adapters::port("framework.element", &[v_port_31.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_12, vec![v_setOpen.clone()], ""))]), crate::lit!("Show Info")], "")?;
         v_t_33 = v_port_32.clone();
     }
-    if truthy(&V::Bool(strict_eq(&v_openAs.clone(), &s("modal")))) {
+    if truthy(&V::Bool(strict_eq(&v_openAs, &crate::lit!("modal")))) {
         v_port_34 = adapters::port("@mui/material/Dialog.value.Dialog", &[], "")?;
         v_port_35 = adapters::port("@mui/material/DialogTitle.value.DialogTitle", &[], "")?;
-        v_port_36 = adapters::port("framework.element", &[v_port_35.clone(), V::Null, s("Info")], "")?;
+        v_port_36 = adapters::port("framework.element", &[v_port_35.clone(), V::Null, crate::lit!("Info")], "")?;
         v_port_37 = adapters::port("@mui/material/DialogContent.value.DialogContent", &[], "")?;
         v_port_38 = adapters::port("framework.element", &[v_port_37.clone(), V::Null, v_content.clone()], "")?;
         v_port_39 = adapters::port("@mui/material/DialogActions.value.DialogActions", &[], "")?;
         v_port_40 = adapters::port("@mui/material/Button.value.Button", &[], "")?;
-        v_port_41 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_14, vec![v_setOpen.clone()], ""))]), s("close")], "")?;
+        v_port_41 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_14, vec![v_setOpen.clone()], ""))]), crate::lit!("close")], "")?;
         v_port_42 = adapters::port("framework.element", &[v_port_39.clone(), V::Null, v_port_41.clone()], "")?;
         v_port_43 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("open", v_open.clone()), ("onClose", proc_value(p_InfoRenderer_InfoRenderer_lambda_13, vec![v_setOpen.clone()], ""))]), v_port_36.clone(), v_port_38.clone(), v_port_42.clone()], "")?;
         v_t_44 = v_port_43.clone();
     } else {
-        v_t_44 = (if truthy(&V::Bool(truthy(&v_open.clone()))) { v_content.clone() } else { V::Null });
+        v_t_44 = (if truthy(&V::Bool(truthy(&v_open))) { v_content.clone() } else { V::Null });
     }
     v_port_45 = adapters::port("framework.element", &[v_port_26.clone(), V::Null, v_t_33.clone(), v_t_44.clone()], "")?;
     return Ok(v_port_45.clone());
@@ -223,7 +223,7 @@ pub fn p_InfoRenderer_InfoRenderer_lambda_10(bound: &[V], args: &[V]) -> R {
 pub fn p_InfoRenderer_InfoRenderer_lambda_11(bound: &[V], args: &[V]) -> R {
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setOpen.clone(), &[V::Bool(true)], "setOpen")?;
+    v_called_1 = call_text(&v_setOpen, &[V::Bool(true)], "setOpen")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -234,7 +234,7 @@ pub fn p_InfoRenderer_InfoRenderer_lambda_11(bound: &[V], args: &[V]) -> R {
 pub fn p_InfoRenderer_InfoRenderer_lambda_12(bound: &[V], args: &[V]) -> R {
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setOpen.clone(), &[proc_value(p_InfoRenderer_InfoRenderer_lambda_12_lambda_57, vec![], "")], "setOpen")?;
+    v_called_1 = call_text(&v_setOpen, &[proc_value(p_InfoRenderer_InfoRenderer_lambda_12_lambda_57, vec![], "")], "setOpen")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -245,7 +245,7 @@ pub fn p_InfoRenderer_InfoRenderer_lambda_12(bound: &[V], args: &[V]) -> R {
 pub fn p_InfoRenderer_InfoRenderer_lambda_13(bound: &[V], args: &[V]) -> R {
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setOpen.clone(), &[V::Bool(false)], "setOpen")?;
+    v_called_1 = call_text(&v_setOpen, &[V::Bool(false)], "setOpen")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -256,7 +256,7 @@ pub fn p_InfoRenderer_InfoRenderer_lambda_13(bound: &[V], args: &[V]) -> R {
 pub fn p_InfoRenderer_InfoRenderer_lambda_14(bound: &[V], args: &[V]) -> R {
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setOpen.clone(), &[V::Bool(false)], "setOpen")?;
+    v_called_1 = call_text(&v_setOpen, &[V::Bool(false)], "setOpen")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -266,7 +266,7 @@ pub fn p_InfoRenderer_InfoRenderer_lambda_14(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:53#InfoRenderer_InfoRenderer_lambda_12_lambda_57
 pub fn p_InfoRenderer_InfoRenderer_lambda_12_lambda_57(bound: &[V], args: &[V]) -> R {
     let mut v_o = arg(args, 0);
-    return Ok(not(&V::Bool(truthy(&v_o.clone()))));
+    return Ok(not(&V::Bool(truthy(&v_o))));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -295,28 +295,28 @@ pub fn p_GridItemPlugin_GridItemPlugin(bound: &[V], args: &[V]) -> R {
     let mut v_nestedNext: V = V::Undef;
     let mut v_t_12: V = V::Undef;
     let mut v_port_11: V = V::Undef;
-    v_check_1 = destructure(&v_props.clone(), &s("schema"), &s("props"))?;
-    v_part_2 = member(&v_props.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_2 = member(&v_props, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_props.clone(), &s("noGrid"))?;
+    v_part_3 = member(&v_props, &crate::lit!("noGrid"))?;
     v_noGridProp = v_part_3.clone();
-    v_part_4 = member(&v_props.clone(), &s("isVirtual"))?;
+    v_part_4 = member(&v_props, &crate::lit!("isVirtual"))?;
     v_isVirtual = v_part_4.clone();
-    v_part_5 = member(&v_props.clone(), &s("Next"))?;
+    v_part_5 = member(&v_props, &crate::lit!("Next"))?;
     v_Next = v_part_5.clone();
-    v_port_6 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("align")])], "schema.getIn")?;
+    v_port_6 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("align")])], "schema.getIn")?;
     v_align = v_port_6.clone();
     v_port_7 = adapters::port("react.useMemo", &[proc_value(p_GridItemPlugin_GridItemPlugin_lambda_19, vec![v_align.clone()], ""), arr(vec![v_align.clone()])], "React.useMemo")?;
     v_style = v_port_7.clone();
-    v_t_9 = (if truthy(&V::Bool(truthy(&v_noGridProp.clone()))) { v_noGridProp.clone() } else { v_isVirtual.clone() });
-    if truthy(&not(&V::Bool(truthy(&v_t_9.clone())))) {
-        v_port_8 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("noGrid")])], "schema.getIn")?;
+    v_t_9 = (if truthy(&V::Bool(truthy(&v_noGridProp))) { v_noGridProp.clone() } else { v_isVirtual.clone() });
+    if truthy(&not(&V::Bool(truthy(&v_t_9)))) {
+        v_port_8 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("noGrid")])], "schema.getIn")?;
         v_t_9 = v_port_8.clone();
     }
     v_noGrid = v_t_9.clone();
-    v_port_10 = adapters::port("framework.element", &[member(&v_Next.clone(), &s("Component"))?, merge_maps(&arr(vec![v_props.clone()]))?], "")?;
+    v_port_10 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone()]))?], "")?;
     v_nestedNext = v_port_10.clone();
-    if truthy(&V::Bool(truthy(&v_noGrid.clone()))) {
+    if truthy(&V::Bool(truthy(&v_noGrid))) {
         v_t_12 = v_nestedNext.clone();
     } else {
         v_port_11 = adapters::port("framework.element", &[declared_value(proc_value(p_GridItemPlugin_SchemaGridItem, vec![], "SchemaGridItem"), p_GridItemPlugin_SchemaGridItem as ProcFn), obj(vec![("schema", v_schema.clone()), ("style", v_style.clone())]), v_nestedNext.clone()], "")?;
@@ -369,57 +369,57 @@ pub fn p_GridItemPlugin_SchemaGridItem(bound: &[V], args: &[V]) -> R {
     let mut v_size: V = V::Undef;
     let mut v_port_20: V = V::Undef;
     let mut v_port_21: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("children"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("defaultMd"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("defaultMd"))?;
     v_defaultMd = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("style"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("style"))?;
     v_style = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("className"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("className"))?;
     v_className = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("onContextMenu"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("onContextMenu"))?;
     v_onContextMenu = v_part_7.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_9 = V::Undef;
     } else {
-        v_port_8 = adapters::port("immutable.get", &[v_schema.clone(), s("view")], "schema?.get")?;
+        v_port_8 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("view")], "schema?.get")?;
         v_opt_9 = v_port_8.clone();
     }
     v_view = v_opt_9.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_view.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_view, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view) } }) {
         v_opt_11 = V::Undef;
     } else {
-        v_port_10 = adapters::port("immutable.get", &[v_view.clone(), s("sizeXs")], "view?.get")?;
+        v_port_10 = adapters::port("immutable.get", &[v_view.clone(), crate::lit!("sizeXs")], "view?.get")?;
         v_opt_11 = v_port_10.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_view.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_view, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view) } }) {
         v_opt_13 = V::Undef;
     } else {
-        v_port_12 = adapters::port("immutable.get", &[v_view.clone(), s("sizeSm")], "view?.get")?;
+        v_port_12 = adapters::port("immutable.get", &[v_view.clone(), crate::lit!("sizeSm")], "view?.get")?;
         v_opt_13 = v_port_12.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_view.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_view, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view) } }) {
         v_opt_15 = V::Undef;
     } else {
-        v_port_14 = adapters::port("immutable.get", &[v_view.clone(), s("sizeMd")], "view?.get")?;
+        v_port_14 = adapters::port("immutable.get", &[v_view.clone(), crate::lit!("sizeMd")], "view?.get")?;
         v_opt_15 = v_port_14.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_view.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_view, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view) } }) {
         v_opt_17 = V::Undef;
     } else {
-        v_port_16 = adapters::port("immutable.get", &[v_view.clone(), s("sizeLg")], "view?.get")?;
+        v_port_16 = adapters::port("immutable.get", &[v_view.clone(), crate::lit!("sizeLg")], "view?.get")?;
         v_opt_17 = v_port_16.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_view.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_view, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_view) } }) {
         v_opt_19 = V::Undef;
     } else {
-        v_port_18 = adapters::port("immutable.get", &[v_view.clone(), s("sizeXl")], "view?.get")?;
+        v_port_18 = adapters::port("immutable.get", &[v_view.clone(), crate::lit!("sizeXl")], "view?.get")?;
         v_opt_19 = v_port_18.clone();
     }
-    v_size = obj(vec![("xs", (if truthy(&{ let t = V::Bool(strict_eq(&v_opt_11.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_11.clone()) } }) { n(12.0_f64) } else { v_opt_11.clone() })), ("sm", v_opt_13.clone()), ("md", (if truthy(&{ let t = V::Bool(strict_eq(&v_opt_15.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_15.clone()) } }) { v_defaultMd.clone() } else { v_opt_15.clone() })), ("lg", v_opt_17.clone()), ("xl", v_opt_19.clone())]);
+    v_size = obj(vec![("xs", (if truthy(&{ let t = V::Bool(strict_eq(&v_opt_11, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_11) } }) { n(12.0_f64) } else { v_opt_11.clone() })), ("sm", v_opt_13.clone()), ("md", (if truthy(&{ let t = V::Bool(strict_eq(&v_opt_15, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_15) } }) { v_defaultMd.clone() } else { v_opt_15.clone() })), ("lg", v_opt_17.clone()), ("xl", v_opt_19.clone())]);
     v_port_20 = adapters::port("@mui/material/Grid.value.Grid", &[], "")?;
     v_port_21 = adapters::port("framework.element", &[v_port_20.clone(), obj(vec![("size", v_size.clone()), ("style", v_style.clone()), ("className", v_className.clone()), ("onContextMenu", v_onContextMenu.clone())]), v_children.clone()], "")?;
     return Ok(v_port_21.clone());
@@ -431,11 +431,11 @@ pub fn p_GridItemPlugin_SchemaGridItem(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/ds-material@0.0.0/Binding/WidgetsDefault/WidgetsDefault.ts:6#widgetsDefault (made once)
 pub fn p_ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"))?);
     } else {
-        let _ = put(&v_app.clone(), &s("ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"), obj(vec![("string", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_material_src_Widgets_TextField_TextField_StringRenderer as ProcFn)), ("boolean", declared_value(proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer, vec![], "BoolRenderer"), p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer as ProcFn)), ("number", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), p_ds_material_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("integer", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), p_ds_material_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("integer+number", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), p_ds_material_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("object", declared_value(proc_value(p_ObjectRenderer_ObjectRendererBase, vec![], "ObjectRendererBase"), p_ObjectRenderer_ObjectRendererBase as ProcFn))])).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"))?);
+        let _ = put(&v_app, &crate::lit!("ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"), obj(vec![("string", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_material_src_Widgets_TextField_TextField_StringRenderer as ProcFn)), ("boolean", declared_value(proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer, vec![], "BoolRenderer"), p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer as ProcFn)), ("number", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), p_ds_material_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("integer", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), p_ds_material_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("integer+number", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), p_ds_material_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("object", declared_value(proc_value(p_ObjectRenderer_ObjectRendererBase, vec![], "ObjectRendererBase"), p_ObjectRenderer_ObjectRendererBase as ProcFn))])).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -447,13 +447,13 @@ pub fn p_ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended
     let mut v_value_1: V = V::Undef;
     let mut v_fields_2: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"))?);
     } else {
         v_value_1 = p_Accordions_AccordionsRenderer_value(&[], &[])?;
         v_fields_2 = obj(vec![("Accordions", v_value_1.clone()), ("Text", declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_TextRenderer, vec![], "TextRenderer"), p_ds_material_src_Widgets_TextField_TextField_TextRenderer as ProcFn)), ("StringIcon", declared_value(proc_value(p_TextFieldIcon_StringIconRenderer, vec![], "StringIconRenderer"), p_TextFieldIcon_StringIconRenderer as ProcFn)), ("TextIcon", declared_value(proc_value(p_TextFieldIcon_TextIconRenderer, vec![], "TextIconRenderer"), p_TextFieldIcon_TextIconRenderer as ProcFn)), ("NumberIcon", declared_value(proc_value(p_TextFieldIcon_NumberIconRenderer, vec![], "NumberIconRenderer"), p_TextFieldIcon_NumberIconRenderer as ProcFn)), ("NumberSlider", declared_value(proc_value(p_NumberSlider_NumberSlider, vec![], "NumberSlider"), p_NumberSlider_NumberSlider as ProcFn)), ("SimpleList", declared_value(proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListWrapper, vec![], "SimpleListWrapper"), p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListWrapper as ProcFn)), ("GenericList", declared_value(proc_value(p_GenericList_GenericList, vec![], "GenericList"), p_GenericList_GenericList as ProcFn)), ("OptionsCheck", declared_value(proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck, vec![], "OptionsCheck"), p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck as ProcFn)), ("OptionsRadio", declared_value(proc_value(p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio, vec![], "OptionsRadio"), p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio as ProcFn)), ("Select", declared_value(proc_value(p_ds_material_src_Widgets_Select_Select_Select, vec![], "Select"), p_ds_material_src_Widgets_Select_Select_Select as ProcFn)), ("SelectMulti", declared_value(proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase, vec![], "SelectMultiBase"), p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase as ProcFn))]);
-        let _ = put(&v_app.clone(), &s("ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"), merge_maps(&arr(vec![v_fields_2.clone(), obj(vec![("Card", declared_value(proc_value(p_Card_CardRenderer, vec![], "CardRenderer"), p_Card_CardRenderer as ProcFn)), ("LabelBox", declared_value(proc_value(p_LabelBox_LabelBox, vec![], "LabelBox"), p_LabelBox_LabelBox as ProcFn)), ("FormGroup", declared_value(proc_value(p_FormGroup_FormGroupBase, vec![], "FormGroupBase"), p_FormGroup_FormGroupBase as ProcFn))])]))?).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"))?);
+        let _ = put(&v_app, &crate::lit!("ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"), merge_maps(&arr(vec![v_fields_2.clone(), obj(vec![("Card", declared_value(proc_value(p_Card_CardRenderer, vec![], "CardRenderer"), p_Card_CardRenderer as ProcFn)), ("LabelBox", declared_value(proc_value(p_LabelBox_LabelBox, vec![], "LabelBox"), p_LabelBox_LabelBox as ProcFn)), ("FormGroup", declared_value(proc_value(p_FormGroup_FormGroupBase, vec![], "FormGroupBase"), p_FormGroup_FormGroupBase as ProcFn))])]))?).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -504,36 +504,36 @@ pub fn p_SelectChips_SelectChipsBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_29: V = V::Undef;
     let mut v_port_30: V = V::Undef;
     let mut v_port_31: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("storeKeys"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("value"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_9.clone();
-    v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), s("items")], "schema.get")?;
+    v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
     v_r_11 = p_useOptionsFromSchema_useOptionsFromSchema(&[], &[v_storeKeys.clone(), v_port_10.clone()])?;
-    v_check_12 = destructure(&v_r_11.clone(), &s("valueSchemas"), &V::Null)?;
-    v_part_13 = member(&v_r_11.clone(), &s("valueSchemas"))?;
+    v_check_12 = destructure(&v_r_11, &crate::lit!("valueSchemas"), &V::Null)?;
+    v_part_13 = member(&v_r_11, &crate::lit!("valueSchemas"))?;
     v_valueSchemas = v_part_13.clone();
     v_port_14 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_14.clone()))) {
+    if truthy(&V::Bool(truthy(&v_port_14))) {
         v_t_19 = v_value.clone();
     } else {
-        v_port_15 = adapters::port("immutable.get", &[v_schema.clone(), s("default")], "schema.get")?;
+        v_port_15 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("default")], "schema.get")?;
         v_port_16 = adapters::port("immutable.List", &[v_port_15.clone()], "List")?;
         v_t_18 = v_port_16.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_18.clone())))) {
+        if truthy(&not(&V::Bool(truthy(&v_t_18)))) {
             v_port_17 = adapters::port("immutable.List", &[], "List")?;
             v_t_18 = v_port_17.clone();
         }
@@ -543,21 +543,21 @@ pub fn p_SelectChips_SelectChipsBase(bound: &[V], args: &[V]) -> R {
     v_port_20 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
     v_port_21 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
     v_port_22 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-    v_port_23 = adapters::port("framework.element", &[v_port_21.clone(), obj(vec![("color", (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_showValidity.clone()))) { not(&V::Bool(truthy(&v_valid.clone()))) } else { v_showValidity.clone() })))) { s("error") } else { V::Undef }))]), v_port_22.clone()], "")?;
+    v_port_23 = adapters::port("framework.element", &[v_port_21.clone(), obj(vec![("color", (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_showValidity))) { not(&V::Bool(truthy(&v_valid))) } else { v_showValidity.clone() })))) { crate::lit!("error") } else { V::Undef }))]), v_port_22.clone()], "")?;
     v_port_24 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_26 = V::Undef;
     } else {
         v_port_25 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_SelectChips_SelectChipsBase_lambda_22, vec![v_schema.clone(), v_currentValue.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone()], "")], "valueSchemas?.map")?;
         v_opt_26 = v_port_25.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_28 = V::Undef;
     } else {
         v_port_27 = adapters::port("immutable.valueSeq", &[v_opt_26.clone()], "")?;
         v_opt_28 = v_port_27.clone();
     }
-    v_port_29 = adapters::port("framework.element", &[v_port_24.clone(), obj(vec![("mt", n(1.0_f64)), ("style", obj(vec![("display", s("flex")), ("flexWrap", s("wrap"))]))]), v_opt_28.clone()], "")?;
+    v_port_29 = adapters::port("framework.element", &[v_port_24.clone(), obj(vec![("mt", n(1.0_f64)), ("style", obj(vec![("display", crate::lit!("flex")), ("flexWrap", crate::lit!("wrap"))]))]), v_opt_28.clone()], "")?;
     v_port_30 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
     v_port_31 = adapters::port("framework.element", &[v_port_20.clone(), V::Null, v_port_23.clone(), v_port_29.clone(), v_port_30.clone()], "")?;
     return Ok(v_port_31.clone());
@@ -600,46 +600,46 @@ pub fn p_SelectChips_SelectChipsBase_lambda_22(bound: &[V], args: &[V]) -> R {
     let mut v_port_18: V = V::Undef;
     let mut v_prop_19: V = V::Undef;
     let mut v_port_20: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_itemValue = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("text"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("text"))?;
     v_text = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("fallback"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("fallback"))?;
     v_fallback = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("context"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("context"))?;
     v_context = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_itemSchema = v_part_6.clone();
     v_port_7 = adapters::port("@mui/material/Chip.value.Chip", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_itemSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_itemSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemSchema) } }) {
         v_opt_9 = V::Undef;
     } else {
-        v_port_8 = adapters::port("immutable.get", &[v_itemSchema.clone(), s("t")], "itemSchema?.get")?;
+        v_port_8 = adapters::port("immutable.get", &[v_itemSchema.clone(), crate::lit!("t")], "itemSchema?.get")?;
         v_opt_9 = v_port_8.clone();
     }
     v_port_10 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("schema", v_opt_9.clone()), ("text", v_text.clone()), ("context", v_context.clone()), ("fallback", v_fallback.clone())])], "")?;
-    v_port_11 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("size")])], "schema.getIn")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_currentValue.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_currentValue.clone()) } }) {
+    v_port_11 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("size")])], "schema.getIn")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_currentValue, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_currentValue) } }) {
         v_opt_13 = V::Undef;
     } else {
         v_port_12 = adapters::port("immutable.indexOf", &[v_currentValue.clone(), v_itemValue.clone()], "currentValue?.indexOf")?;
         v_opt_13 = v_port_12.clone();
     }
-    v_port_14 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
+    v_port_14 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_t_17 = v_port_14.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_17.clone())))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_itemSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemSchema.clone()) } }) {
+    if truthy(&not(&V::Bool(truthy(&v_t_17)))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_itemSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemSchema) } }) {
             v_opt_16 = V::Undef;
         } else {
-            v_port_15 = adapters::port("immutable.get", &[v_itemSchema.clone(), s("readOnly")], "itemSchema?.get")?;
+            v_port_15 = adapters::port("immutable.get", &[v_itemSchema.clone(), crate::lit!("readOnly")], "itemSchema?.get")?;
             v_opt_16 = v_port_15.clone();
         }
         v_t_17 = v_opt_16.clone();
     }
-    v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("color")])], "schema.getIn")?;
+    v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("color")])], "schema.getIn")?;
     v_prop_19 = proc_value(p_SelectChips_SelectChipsBase_lambda_22_lambda_75, vec![v_schema.clone(), v_itemSchema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone(), v_itemValue.clone()], "");
-    v_port_20 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("key", v_itemValue.clone()), ("label", v_port_10.clone()), ("style", obj(vec![("marginRight", n(4.0_f64)), ("marginBottom", n(4.0_f64))])), ("size", (if truthy(&V::Bool(strict_eq(&v_port_11.clone(), &s("medium")))) { s("medium") } else { s("small") })), ("variant", (if truthy(&V::Bool(strict_eq(&v_opt_13.clone(), &n(-1.0_f64)))) { s("outlined") } else { s("filled") })), ("disabled", v_t_17.clone()), ("color", (if truthy(&V::Bool(truthy(&v_port_18.clone()))) { v_port_18.clone() } else { s("primary") })), ("onClick", v_prop_19.clone())])], "")?;
+    v_port_20 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("key", v_itemValue.clone()), ("label", v_port_10.clone()), ("style", obj(vec![("marginRight", n(4.0_f64)), ("marginBottom", n(4.0_f64))])), ("size", (if truthy(&V::Bool(strict_eq(&v_port_11, &crate::lit!("medium")))) { crate::lit!("medium") } else { crate::lit!("small") })), ("variant", (if truthy(&V::Bool(strict_eq(&v_opt_13, &n(-1.0_f64)))) { crate::lit!("outlined") } else { crate::lit!("filled") })), ("disabled", v_t_17.clone()), ("color", (if truthy(&V::Bool(truthy(&v_port_18))) { v_port_18.clone() } else { crate::lit!("primary") })), ("onClick", v_prop_19.clone())])], "")?;
     return Ok(v_port_20.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -661,20 +661,20 @@ pub fn p_SelectChips_SelectChipsBase_lambda_22_lambda_75(bound: &[V], args: &[V]
     let mut v_port_2: V = V::Undef;
     let mut v_field_6: V = V::Undef;
     let mut v_called_5: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
-    v_t_4 = not(&V::Bool(truthy(&v_port_1.clone())));
-    if truthy(&v_t_4.clone()) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_itemSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemSchema.clone()) } }) {
+    v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+    v_t_4 = not(&V::Bool(truthy(&v_port_1)));
+    if truthy(&v_t_4) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_itemSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemSchema) } }) {
             v_opt_3 = V::Undef;
         } else {
-            v_port_2 = adapters::port("immutable.get", &[v_itemSchema.clone(), s("readOnly")], "itemSchema?.get")?;
+            v_port_2 = adapters::port("immutable.get", &[v_itemSchema.clone(), crate::lit!("readOnly")], "itemSchema?.get")?;
             v_opt_3 = v_port_2.clone();
         }
-        v_t_4 = not(&V::Bool(truthy(&v_opt_3.clone())));
+        v_t_4 = not(&V::Bool(truthy(&v_opt_3)));
     }
-    if truthy(&V::Bool(truthy(&v_t_4.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_4))) {
         v_field_6 = proc_value(p_SelectChips_SelectChipsBase_lambda_22_lambda_75_lambda_141, vec![v_value.clone(), v_itemValue.clone()], "updater");
-        v_called_5 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("update")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("updater", v_field_6.clone())])], "onChange")?;
+        v_called_5 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("updater", v_field_6.clone())])], "onChange")?;
     }
     return Ok(V::Undef);
     #[allow(unreachable_code)]
@@ -697,15 +697,15 @@ pub fn p_SelectChips_SelectChipsBase_lambda_22_lambda_75_lambda_141(bound: &[V],
     let mut v_port_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
     let mut v_r_9: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
-    if truthy(&is_undefined(&v_part_2.clone())) {
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    if truthy(&is_undefined(&v_part_2)) {
         v_port_3 = adapters::port("immutable.List", &[], "List")?;
         v_part_2 = v_port_3.clone();
     }
     v_value = v_part_2.clone();
     v_port_4 = adapters::port("immutable.indexOf", &[v_value.clone(), v_itemValue.clone()], "value.indexOf")?;
-    if truthy(&V::Bool(strict_eq(&v_port_4.clone(), &n(-1.0_f64)))) {
+    if truthy(&V::Bool(strict_eq(&v_port_4, &n(-1.0_f64)))) {
         v_port_5 = adapters::port("immutable.push", &[v_value.clone(), v_itemValue.clone()], "value.push")?;
         v_r_6 = p_sortScalarList_sortScalarList(&[], &[v_port_5.clone()])?;
         v_t_10 = v_r_6.clone();
@@ -726,13 +726,13 @@ pub fn p_TableAdvanced_TableAdvanced_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("TableAdvanced_TableAdvanced_value"))?) {
-        return Ok(property(&v_app.clone(), &s("TableAdvanced_TableAdvanced_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("TableAdvanced_TableAdvanced_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("TableAdvanced_TableAdvanced_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_TableAdvanced_TableAdvancedBase, vec![], "TableAdvancedBase"), p_TableAdvanced_TableAdvancedBase as ProcFn)])?;
         v_r_2 = p_extractValue_extractValue(&[], &[v_r_1.clone()])?;
-        let _ = put(&v_app.clone(), &s("TableAdvanced_TableAdvanced_value"), v_r_2.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("TableAdvanced_TableAdvanced_value"))?);
+        let _ = put(&v_app, &crate::lit!("TableAdvanced_TableAdvanced_value"), v_r_2.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("TableAdvanced_TableAdvanced_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -759,21 +759,21 @@ pub fn p_TableAdvanced_TableAdvancedBase(bound: &[V], args: &[V]) -> R {
     let mut v_called_10: V = V::Undef;
     let mut v_port_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("showValidity"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("showValidity"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("showValidity"), s("schema")])], "")?;
+    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("showValidity"), crate::lit!("schema")])], "")?;
     v_props = v_port_4.clone();
-    v_check_5 = destructure(&v_props.clone(), &s("storeKeys"), &s("props"))?;
-    v_part_6 = member(&v_props.clone(), &s("storeKeys"))?;
+    v_check_5 = destructure(&v_props, &crate::lit!("storeKeys"), &crate::lit!("props"))?;
+    v_part_6 = member(&v_props, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_called_7 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
+    v_called_7 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
     v_readOnly = v_called_7.clone();
     v_port_8 = adapters::port("framework.fragment", &[], "")?;
-    v_called_9 = method_call(&v_storeKeys.clone(), &s("push"), &[s("data")], false, false, "storeKeys.push")?;
-    v_called_10 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("properties"), s("data")])], false, false, "schema.getIn")?;
+    v_called_9 = method_call(&v_storeKeys, &crate::lit!("push"), &[crate::lit!("data")], false, false, "storeKeys.push")?;
+    v_called_10 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("properties"), crate::lit!("data")])], false, false, "schema.getIn")?;
     v_port_11 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("showValidity", v_showValidity.clone()), ("storeKeys", v_called_9.clone()), ("schema", v_called_10.clone()), ("parentSchema", v_schema.clone()), ("readOnly", v_readOnly.clone()), ("noGrid", V::Bool(true))])], "")?;
     v_port_12 = adapters::port("framework.element", &[v_port_8.clone(), V::Null, v_port_11.clone()], "")?;
     return Ok(v_port_12.clone());
@@ -804,34 +804,34 @@ pub fn p_GroupRenderer_GroupRenderer(bound: &[V], args: &[V]) -> R {
     let mut v_called_10: V = V::Undef;
     let mut v_t_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("noGrid"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("noGrid"))?;
     v_noGrid = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("spacing"))?;
-    if truthy(&is_undefined(&v_part_4.clone())) {
+    v_part_4 = member(&v_arg_0, &crate::lit!("spacing"))?;
+    if truthy(&is_undefined(&v_part_4)) {
         v_part_4 = n(2.0_f64);
     }
     v_spacing = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("style"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("style"))?;
     v_style = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("className"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("className"))?;
     v_className = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("children"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_7.clone();
-    if truthy(&V::Bool(truthy(&v_noGrid.clone()))) {
+    if truthy(&V::Bool(truthy(&v_noGrid))) {
         v_t_13 = v_children.clone();
     } else {
         v_port_8 = adapters::port("@mui/material/Grid.value.Grid", &[], "")?;
-        v_called_9 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("spacing")])], false, false, "schema.getIn")?;
-        if truthy(&V::Bool(strict_eq(&type_of(&v_called_9.clone()), &s("number")))) {
-            v_called_10 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("spacing")])], false, false, "schema.getIn")?;
+        v_called_9 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("spacing")])], false, false, "schema.getIn")?;
+        if truthy(&V::Bool(strict_eq(&type_of(&v_called_9), &crate::lit!("number")))) {
+            v_called_10 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("spacing")])], false, false, "schema.getIn")?;
             v_t_11 = v_called_10.clone();
         } else {
             v_t_11 = v_spacing.clone();
         }
-        v_port_12 = adapters::port("framework.element", &[v_port_8.clone(), obj(vec![("container", V::Bool(true)), ("wrap", s("wrap")), ("spacing", v_t_11.clone()), ("style", v_style.clone()), ("className", v_className.clone())]), v_children.clone()], "")?;
+        v_port_12 = adapters::port("framework.element", &[v_port_8.clone(), obj(vec![("container", V::Bool(true)), ("wrap", crate::lit!("wrap")), ("spacing", v_t_11.clone()), ("style", v_style.clone()), ("className", v_className.clone())]), v_children.clone()], "")?;
         v_t_13 = v_port_12.clone();
     }
     return Ok(v_t_13.clone());
@@ -871,42 +871,42 @@ pub fn p_ErrorFallback_ErrorFallback(bound: &[V], args: &[V]) -> R {
     let mut v_port_23: V = V::Undef;
     let mut v_port_24: V = V::Undef;
     let mut v_port_25: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("type"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("type"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("type"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("type"))?;
     v_type = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("widget"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("widget"))?;
     v_widget = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_4.clone();
     v_port_5 = adapters::port("@mui/material/Alert.value.Alert", &[], "")?;
     v_port_6 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-    v_port_7 = adapters::port("framework.element", &[s("strong"), V::Null, s("System Error in Widget!")], "")?;
-    v_port_8 = adapters::port("framework.element", &[v_port_6.clone(), obj(vec![("color", s("error"))]), v_port_7.clone()], "")?;
+    v_port_7 = adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("System Error in Widget!")], "")?;
+    v_port_8 = adapters::port("framework.element", &[v_port_6.clone(), obj(vec![("color", crate::lit!("error"))]), v_port_7.clone()], "")?;
     v_port_9 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-    v_port_10 = adapters::port("framework.element", &[s("strong"), V::Null, s("Type:")], "")?;
+    v_port_10 = adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("Type:")], "")?;
     v_port_11 = adapters::port("immutable.List.isList", &[v_type.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_11.clone()))) {
-        v_port_12 = adapters::port("immutable.join", &[v_type.clone(), s(", ")], "type.join")?;
+    if truthy(&V::Bool(truthy(&v_port_11))) {
+        v_port_12 = adapters::port("immutable.join", &[v_type.clone(), crate::lit!(", ")], "type.join")?;
         v_t_13 = v_port_12.clone();
     } else {
-        v_t_13 = (if truthy(&V::Bool(truthy(&v_type.clone()))) { v_type.clone() } else { s("-") });
+        v_t_13 = (if truthy(&V::Bool(truthy(&v_type))) { v_type.clone() } else { crate::lit!("-") });
     }
-    v_port_14 = adapters::port("framework.element", &[v_port_9.clone(), V::Null, v_port_10.clone(), s(" "), v_t_13.clone()], "")?;
+    v_port_14 = adapters::port("framework.element", &[v_port_9.clone(), V::Null, v_port_10.clone(), crate::lit!(" "), v_t_13.clone()], "")?;
     v_port_15 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-    v_port_16 = adapters::port("framework.element", &[s("strong"), V::Null, s("Widget:")], "")?;
-    v_port_17 = adapters::port("framework.element", &[v_port_15.clone(), V::Null, v_port_16.clone(), s(" "), (if truthy(&V::Bool(truthy(&v_widget.clone()))) { v_widget.clone() } else { s("-") })], "")?;
+    v_port_16 = adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("Widget:")], "")?;
+    v_port_17 = adapters::port("framework.element", &[v_port_15.clone(), V::Null, v_port_16.clone(), crate::lit!(" "), (if truthy(&V::Bool(truthy(&v_widget))) { v_widget.clone() } else { crate::lit!("-") })], "")?;
     v_port_18 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-    v_port_19 = adapters::port("framework.element", &[s("strong"), V::Null, s("Keys:")], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_storeKeys.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_storeKeys.clone()) } }) {
+    v_port_19 = adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("Keys:")], "")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_storeKeys, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_storeKeys) } }) {
         v_opt_21 = V::Undef;
     } else {
         v_port_20 = adapters::port("immutable.toJS", &[v_storeKeys.clone()], "storeKeys?.toJS")?;
         v_opt_21 = v_port_20.clone();
     }
     v_port_22 = adapters::port("js.JSON.stringify", &[v_opt_21.clone()], "JSON.stringify")?;
-    v_port_23 = adapters::port("framework.element", &[s("code"), V::Null, v_port_22.clone()], "")?;
-    v_port_24 = adapters::port("framework.element", &[v_port_18.clone(), obj(vec![("variant", s("caption"))]), v_port_19.clone(), s(" "), v_port_23.clone()], "")?;
-    v_port_25 = adapters::port("framework.element", &[v_port_5.clone(), obj(vec![("severity", s("error"))]), v_port_8.clone(), v_port_14.clone(), v_port_17.clone(), v_port_24.clone()], "")?;
+    v_port_23 = adapters::port("framework.element", &[crate::lit!("code"), V::Null, v_port_22.clone()], "")?;
+    v_port_24 = adapters::port("framework.element", &[v_port_18.clone(), obj(vec![("variant", crate::lit!("caption"))]), v_port_19.clone(), crate::lit!(" "), v_port_23.clone()], "")?;
+    v_port_25 = adapters::port("framework.element", &[v_port_5.clone(), obj(vec![("severity", crate::lit!("error"))]), v_port_8.clone(), v_port_14.clone(), v_port_17.clone(), v_port_24.clone()], "")?;
     return Ok(v_port_25.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1003,122 +1003,122 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer(bound: &[V],
     let mut v_port_55: V = V::Undef;
     let mut v_port_56: V = V::Undef;
     let mut v_port_57: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("type"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("type"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("type"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("type"))?;
     v_type = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("multiline"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("multiline"))?;
     v_multiline = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("minRows"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("minRows"))?;
     v_minRows = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("maxRows"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("maxRows"))?;
     v_maxRows = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("value"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_13.clone();
-    v_part_14 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_14 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_14.clone();
-    v_part_15 = member(&v_arg_0.clone(), &s("style"))?;
+    v_part_15 = member(&v_arg_0, &crate::lit!("style"))?;
     v_style = v_part_15.clone();
-    v_part_16 = member(&v_arg_0.clone(), &s("onClick"))?;
+    v_part_16 = member(&v_arg_0, &crate::lit!("onClick"))?;
     v_onClick = v_part_16.clone();
-    v_part_17 = member(&v_arg_0.clone(), &s("onFocus"))?;
+    v_part_17 = member(&v_arg_0, &crate::lit!("onFocus"))?;
     v_onFocus = v_part_17.clone();
-    v_part_18 = member(&v_arg_0.clone(), &s("onBlur"))?;
+    v_part_18 = member(&v_arg_0, &crate::lit!("onBlur"))?;
     v_onBlur = v_part_18.clone();
-    v_part_19 = member(&v_arg_0.clone(), &s("onKeyUp"))?;
+    v_part_19 = member(&v_arg_0, &crate::lit!("onKeyUp"))?;
     v_onKeyUp = v_part_19.clone();
-    v_part_20 = member(&v_arg_0.clone(), &s("onKeyDown"))?;
+    v_part_20 = member(&v_arg_0, &crate::lit!("onKeyDown"))?;
     v_onKeyDown = v_part_20.clone();
-    v_part_21 = member(&v_arg_0.clone(), &s("onKeyPress"))?;
+    v_part_21 = member(&v_arg_0, &crate::lit!("onKeyPress"))?;
     v_onKeyPress = v_part_21.clone();
-    v_part_22 = member(&v_arg_0.clone(), &s("inputProps"))?;
-    if truthy(&is_undefined(&v_part_22.clone())) {
+    v_part_22 = member(&v_arg_0, &crate::lit!("inputProps"))?;
+    if truthy(&is_undefined(&v_part_22)) {
         v_part_22 = obj(vec![]);
     }
     v_inputProps = v_part_22.clone();
-    v_part_23 = member(&v_arg_0.clone(), &s("InputProps"))?;
-    if truthy(&is_undefined(&v_part_23.clone())) {
+    v_part_23 = member(&v_arg_0, &crate::lit!("InputProps"))?;
+    if truthy(&is_undefined(&v_part_23)) {
         v_part_23 = obj(vec![]);
     }
     v_InputProps = v_part_23.clone();
-    v_part_24 = member(&v_arg_0.clone(), &s("inputRef"))?;
+    v_part_24 = member(&v_arg_0, &crate::lit!("inputRef"))?;
     v_customInputRef = v_part_24.clone();
-    v_part_25 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_part_25 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_25.clone();
     v_port_26 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_26.clone();
     v_t_28 = v_customInputRef.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_28.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_t_28)))) {
         v_port_27 = adapters::port("react.useRef", &[V::Null], "React.useRef")?;
         v_t_28 = v_port_27.clone();
     }
     v_inputRef = v_t_28.clone();
-    v_called_29 = method_call(&v_schema.clone(), &s("get"), &[s("format")], false, false, "schema.get")?;
+    v_called_29 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("format")], false, false, "schema.get")?;
     v_format = v_called_29.clone();
     v_r_30 = p_schemaRulesToNative_schemaRulesToNative(&[], &[v_schema.clone()])?;
     v_inputPropsFromSchema = v_r_30.clone();
-    v_called_31 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("hideTitle")])], false, false, "schema.getIn")?;
+    v_called_31 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], false, false, "schema.getIn")?;
     v_hideTitle = v_called_31.clone();
-    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("InfoRenderer"))? });
+    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("InfoRenderer"))? });
     v_t_34 = v_InfoRenderer.clone();
-    if truthy(&V::Bool(truthy(&v_t_34.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_t_34))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_33 = V::Undef;
         } else {
-            v_called_32 = method_call(&v_schema.clone(), &s("get"), &[s("info")], true, false, "schema?.get")?;
+            v_called_32 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("info")], true, false, "schema?.get")?;
             v_opt_33 = v_called_32.clone();
         }
         v_t_34 = v_opt_33.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_34.clone()))) {
-        v_key_35 = s("endAdornment");
+    if truthy(&V::Bool(truthy(&v_t_34))) {
+        v_key_35 = crate::lit!("endAdornment");
         v_port_36 = adapters::port("@mui/material/InputAdornment.value.InputAdornment", &[], "")?;
-        v_port_37 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", s("icon")), ("openAs", s("modal")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
-        v_port_38 = adapters::port("framework.element", &[v_port_36.clone(), obj(vec![("position", s("end"))]), v_port_37.clone()], "")?;
-        let _ = put(&v_InputProps.clone(), &v_key_35.clone(), v_port_38.clone()).map(|_| V::Null)?;
+        v_port_37 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", crate::lit!("icon")), ("openAs", crate::lit!("modal")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
+        v_port_38 = adapters::port("framework.element", &[v_port_36.clone(), obj(vec![("position", crate::lit!("end"))]), v_port_37.clone()], "")?;
+        let _ = put(&v_InputProps, &v_key_35, v_port_38.clone()).map(|_| V::Null)?;
     }
     v_port_39 = adapters::port("react.value.Fragment", &[], "")?;
     v_port_40 = adapters::port("@mui/material/TextField.value.TextField", &[], "")?;
-    if truthy(&V::Bool(truthy(&v_hideTitle.clone()))) {
+    if truthy(&V::Bool(truthy(&v_hideTitle))) {
         v_t_42 = V::Undef;
     } else {
         v_port_41 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
         v_t_42 = v_port_41.clone();
     }
-    if truthy(&V::Bool(truthy(&v_hideTitle.clone()))) {
+    if truthy(&V::Bool(truthy(&v_hideTitle))) {
         v_port_43 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
         v_t_44 = v_port_43.clone();
     } else {
         v_t_44 = V::Undef;
     }
-    v_called_45 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
-    v_t_46 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_called_47 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("variant")])], false, false, "schema.getIn")?;
-    v_called_48 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("margin")])], false, false, "schema.getIn")?;
-    v_called_49 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("dense")])], false, false, "schema.getIn")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName.clone()) } }) {
+    v_called_45 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
+    v_t_46 = not(&V::Bool(truthy(&v_valid)));
+    v_called_47 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("variant")])], false, false, "schema.getIn")?;
+    v_called_48 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("margin")])], false, false, "schema.getIn")?;
+    v_called_49 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("dense")])], false, false, "schema.getIn")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName) } }) {
         v_called_50 = V::Undef;
     } else {
-        v_called_50 = call_text(&v_keysToName.clone(), &[v_storeKeys.clone()], "keysToName")?;
+        v_called_50 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_51 = (if truthy(&V::Bool(truthy(&v_onKeyDown.clone()))) { v_onKeyDown.clone() } else { proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_62, vec![v_schema.clone()], "") });
+    v_prop_51 = (if truthy(&V::Bool(truthy(&v_onKeyDown))) { v_onKeyDown.clone() } else { proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_62, vec![v_schema.clone()], "") });
     v_prop_52 = proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_63, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
-    v_called_53 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("shrink")])], false, false, "schema.getIn")?;
-    v_prop_54 = (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_inputProps.clone()))) { v_inputPropsFromSchema.clone() } else { v_inputProps.clone() })))) { merge_maps(&arr(vec![v_inputPropsFromSchema.clone(), v_inputProps.clone()]))? } else { (if truthy(&V::Bool(truthy(&v_inputProps.clone()))) { v_inputProps.clone() } else { v_inputPropsFromSchema.clone() }) });
-    v_port_55 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("label", v_t_42.clone()), ("aria-label", v_t_44.clone()), ("type", (if truthy(&V::Bool(truthy(&v_format.clone()))) { v_format.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value.clone()), &s("string"))); if truthy(&t) { V::Bool(strict_eq(&v_type.clone(), &s("number"))) } else { t } }) { s("text") } else { v_type.clone() }) })), ("disabled", v_called_45.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_46.clone()) { v_showValidity.clone() } else { v_t_46.clone() })), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("inputRef", v_inputRef.clone()), ("fullWidth", V::Bool(true)), ("variant", v_called_47.clone()), ("margin", v_called_48.clone()), ("size", (if truthy(&V::Bool(truthy(&v_called_49.clone()))) { s("small") } else { s("medium") })), ("name", v_called_50.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value.clone()), &s("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_value.clone()), &s("number"))) } }) { v_value.clone() } else { s("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_onBlur.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", v_prop_51.clone()), ("onKeyPress", v_onKeyPress.clone()), ("style", v_style.clone()), ("id", add(&s("uis-"), &v_uid.clone())?), ("onChange", v_prop_52.clone()), ("InputLabelProps", obj(vec![("shrink", v_called_53.clone())])), ("InputProps", v_InputProps.clone()), ("inputProps", v_prop_54.clone())])], "")?;
+    v_called_53 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("shrink")])], false, false, "schema.getIn")?;
+    v_prop_54 = (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputPropsFromSchema.clone() } else { v_inputProps.clone() })))) { merge_maps(&arr(vec![v_inputPropsFromSchema.clone(), v_inputProps.clone()]))? } else { (if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputProps.clone() } else { v_inputPropsFromSchema.clone() }) });
+    v_port_55 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("label", v_t_42.clone()), ("aria-label", v_t_44.clone()), ("type", (if truthy(&V::Bool(truthy(&v_format))) { v_format.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string"))); if truthy(&t) { V::Bool(strict_eq(&v_type, &crate::lit!("number"))) } else { t } }) { crate::lit!("text") } else { v_type.clone() }) })), ("disabled", v_called_45.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_46) { v_showValidity.clone() } else { v_t_46.clone() })), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("inputRef", v_inputRef.clone()), ("fullWidth", V::Bool(true)), ("variant", v_called_47.clone()), ("margin", v_called_48.clone()), ("size", (if truthy(&V::Bool(truthy(&v_called_49))) { crate::lit!("small") } else { crate::lit!("medium") })), ("name", v_called_50.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("number"))) } }) { v_value.clone() } else { crate::lit!("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_onBlur.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", v_prop_51.clone()), ("onKeyPress", v_onKeyPress.clone()), ("style", v_style.clone()), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("onChange", v_prop_52.clone()), ("InputLabelProps", obj(vec![("shrink", v_called_53.clone())])), ("InputProps", v_InputProps.clone()), ("inputProps", v_prop_54.clone())])], "")?;
     v_port_56 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
     v_port_57 = adapters::port("framework.element", &[v_port_39.clone(), V::Null, v_port_55.clone(), v_port_56.clone()], "")?;
     return Ok(v_port_57.clone());
@@ -1142,24 +1142,24 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V],
     let mut v_port_6: V = V::Undef;
     let mut v_inputProps: V = V::Undef;
     let mut v_port_7: V = V::Undef;
-    v_check_1 = destructure(&v_props.clone(), &s("schema"), &s("props"))?;
-    v_part_2 = member(&v_props.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_2 = member(&v_props, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_props.clone(), &s("inputProps"))?;
-    if truthy(&is_undefined(&v_part_3.clone())) {
+    v_part_3 = member(&v_props, &crate::lit!("inputProps"))?;
+    if truthy(&is_undefined(&v_part_3)) {
         v_part_3 = obj(vec![]);
     }
     v_inputPropsProps = v_part_3.clone();
-    v_part_4 = member(&v_props.clone(), &s("steps"))?;
-    if truthy(&is_undefined(&v_part_4.clone())) {
-        v_part_4 = s("any");
+    v_part_4 = member(&v_props, &crate::lit!("steps"))?;
+    if truthy(&is_undefined(&v_part_4)) {
+        v_part_4 = crate::lit!("any");
     }
     v_steps = v_part_4.clone();
-    v_called_5 = method_call(&v_schema.clone(), &s("get"), &[s("type")], false, false, "schema.get")?;
+    v_called_5 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
     v_schemaType = v_called_5.clone();
     v_port_6 = adapters::port("react.useMemo", &[proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_65, vec![v_schemaType.clone(), v_inputPropsProps.clone(), v_steps.clone()], ""), arr(vec![v_inputPropsProps.clone(), v_steps.clone(), v_schemaType.clone()])], "React.useMemo")?;
     v_inputProps = v_port_6.clone();
-    v_port_7 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_material_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("inputProps", v_inputProps.clone()), ("type", s("number"))])]))?], "")?;
+    v_port_7 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_material_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("inputProps", v_inputProps.clone()), ("type", crate::lit!("number"))])]))?], "")?;
     return Ok(v_port_7.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1179,21 +1179,21 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_TextRenderer(bound: &[V], a
     let mut v_t_7: V = V::Undef;
     let mut v_called_6: V = V::Undef;
     let mut v_port_8: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("schema")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema")])], "")?;
     v_props = v_port_3.clone();
-    if truthy(&V::Bool(strict_eq(&type_of(&member(&v_props.clone(), &s("minRows"))?), &s("number")))) {
-        v_t_5 = member(&v_props.clone(), &s("minRows"))?;
+    if truthy(&V::Bool(strict_eq(&type_of(&member(&v_props, &crate::lit!("minRows"))?), &crate::lit!("number")))) {
+        v_t_5 = member(&v_props, &crate::lit!("minRows"))?;
     } else {
-        v_called_4 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("rows")])], false, false, "schema.getIn")?;
+        v_called_4 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("rows")])], false, false, "schema.getIn")?;
         v_t_5 = v_called_4.clone();
     }
-    if truthy(&V::Bool(strict_eq(&type_of(&member(&v_props.clone(), &s("maxRows"))?), &s("number")))) {
-        v_t_7 = member(&v_props.clone(), &s("maxRows"))?;
+    if truthy(&V::Bool(strict_eq(&type_of(&member(&v_props, &crate::lit!("maxRows"))?), &crate::lit!("number")))) {
+        v_t_7 = member(&v_props, &crate::lit!("maxRows"))?;
     } else {
-        v_called_6 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("rowsMax")])], false, false, "schema.getIn")?;
+        v_called_6 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("rowsMax")])], false, false, "schema.getIn")?;
         v_t_7 = v_called_6.clone();
     }
     v_port_8 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_material_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("minRows", v_t_5.clone()), ("maxRows", v_t_7.clone()), ("multiline", V::Bool(true))])]))?], "")?;
@@ -1209,8 +1209,8 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_62(bo
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
-    v_called_1 = method_call(&v_schema.clone(), &s("get"), &[s("type")], false, false, "schema.get")?;
-    v_r_2 = p_forbidInvalidNumber_forbidInvalidNumber(&[], &[member(&v_e.clone(), &s("nativeEvent"))?, v_called_1.clone()])?;
+    v_called_1 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
+    v_r_2 = p_forbidInvalidNumber_forbidInvalidNumber(&[], &[member(&v_e, &crate::lit!("nativeEvent"))?, v_called_1.clone()])?;
     return Ok(v_r_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1232,17 +1232,17 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_63(bo
     let mut v_r_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
     let mut v_called_5: V = V::Undef;
-    v_val = member(&member(&v_e.clone(), &s("target"))?, &s("value"))?;
-    v_called_1 = method_call(&v_schema.clone(), &s("get"), &[s("type")], false, false, "schema.get")?;
+    v_val = member(&member(&v_e, &crate::lit!("target"))?, &crate::lit!("value"))?;
+    v_called_1 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
     v_schemaType = v_called_1.clone();
     v_r_2 = p_convertStringToNumber_convertStringToNumber(&[], &[v_val.clone(), v_schemaType.clone()])?;
     v_newVal = v_r_2.clone();
     v_r_3 = p_schemaTypeIs_schemaTypeIsNumeric(&[], &[v_schemaType.clone()])?;
-    v_t_4 = (if truthy(&V::Bool(truthy(&v_r_3.clone()))) { V::Bool(strict_eq(&v_newVal.clone(), &s(""))) } else { v_r_3.clone() });
-    if truthy(&{ let t = V::Bool(truthy(&v_t_4.clone())); if truthy(&t) { V::Bool(truthy(&member(&member(&member(&v_e.clone(), &s("target"))?, &s("validity"))?, &s("badInput"))?)) } else { t } }) {
+    v_t_4 = (if truthy(&V::Bool(truthy(&v_r_3))) { V::Bool(strict_eq(&v_newVal, &crate::lit!(""))) } else { v_r_3.clone() });
+    if truthy(&{ let t = V::Bool(truthy(&v_t_4)); if truthy(&t) { V::Bool(truthy(&member(&member(&member(&v_e, &crate::lit!("target"))?, &crate::lit!("validity"))?, &crate::lit!("badInput"))?)) } else { t } }) {
         return Ok(V::Undef);
     } else {
-        v_called_5 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("set")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", v_newVal.clone())]))])], "onChange")?;
+        v_called_5 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", v_newVal.clone())]))])], "onChange")?;
         return Ok(V::Undef);
     }
     #[allow(unreachable_code)]
@@ -1256,8 +1256,8 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_65(bo
     let mut v_inputPropsProps = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_steps = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_r_1: V = V::Undef;
-    v_r_1 = p_schemaTypeIs_schemaTypeIs(&[], &[v_schemaType.clone(), s("number")])?;
-    if truthy(&{ let t = V::Bool(truthy(&v_r_1.clone())); if truthy(&t) { is_undefined(&member(&v_inputPropsProps.clone(), &s("step"))?) } else { t } }) {
+    v_r_1 = p_schemaTypeIs_schemaTypeIs(&[], &[v_schemaType.clone(), crate::lit!("number")])?;
+    if truthy(&{ let t = V::Bool(truthy(&v_r_1)); if truthy(&t) { is_undefined(&member(&v_inputPropsProps, &crate::lit!("step"))?) } else { t } }) {
         return Ok(merge_maps(&arr(vec![v_inputPropsProps.clone(), obj(vec![("step", v_steps.clone())])]))?);
     } else {
         return Ok(v_inputPropsProps.clone());
@@ -1323,66 +1323,66 @@ pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(boun
     let mut v_port_34: V = V::Undef;
     let mut v_port_36: V = V::Undef;
     let mut v_port_37: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("labelledBy"))?;
-    if truthy(&is_undefined(&v_part_11.clone())) {
+    v_part_11 = member(&v_arg_0, &crate::lit!("labelledBy"))?;
+    if truthy(&is_undefined(&v_part_11)) {
         v_part_11 = V::Undef;
     }
     v_labelledBy = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("checkedIcon"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("checkedIcon"))?;
     v_checkedIcon = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("edge"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("edge"))?;
     v_edge = v_part_13.clone();
-    v_part_14 = member(&v_arg_0.clone(), &s("icon"))?;
+    v_part_14 = member(&v_arg_0, &crate::lit!("icon"))?;
     v_icon = v_part_14.clone();
-    v_currentVal = V::Bool(truthy(&v_value.clone()));
-    v_iconProps = merge_maps(&arr(vec![(if truthy(&V::Bool(truthy(&v_checkedIcon.clone()))) { obj(vec![("checkedIcon", v_checkedIcon.clone())]) } else { obj(vec![]) }), (if truthy(&V::Bool(truthy(&v_icon.clone()))) { obj(vec![("icon", v_icon.clone())]) } else { obj(vec![]) })]))?;
+    v_currentVal = V::Bool(truthy(&v_value));
+    v_iconProps = merge_maps(&arr(vec![(if truthy(&V::Bool(truthy(&v_checkedIcon))) { obj(vec![("checkedIcon", v_checkedIcon.clone())]) } else { obj(vec![]) }), (if truthy(&V::Bool(truthy(&v_icon))) { obj(vec![("icon", v_icon.clone())]) } else { obj(vec![]) })]))?;
     v_port_15 = adapters::port("@mui/material/Switch.value.Switch", &[], "")?;
-    v_t_16 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_t_17 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_prop_18 = obj(vec![("& .MuiSwitch-switchBase", obj(vec![("color", (if truthy(&V::Bool(truthy(&(if truthy(&v_t_16.clone()) { v_showValidity.clone() } else { v_t_16.clone() })))) { s("error.main") } else { V::Undef }))])), ("& .MuiSwitch-track", obj(vec![("backgroundColor", (if truthy(&V::Bool(truthy(&(if truthy(&v_t_17.clone()) { v_showValidity.clone() } else { v_t_17.clone() })))) { s("error.dark") } else { V::Undef }))]))]);
-    v_called_19 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("color")])], false, false, "schema.getIn")?;
-    v_called_20 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
-    v_called_21 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("dense")])], false, false, "schema.getIn")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName.clone()) } }) {
+    v_t_16 = not(&V::Bool(truthy(&v_valid)));
+    v_t_17 = not(&V::Bool(truthy(&v_valid)));
+    v_prop_18 = obj(vec![("& .MuiSwitch-switchBase", obj(vec![("color", (if truthy(&V::Bool(truthy(&(if truthy(&v_t_16) { v_showValidity.clone() } else { v_t_16.clone() })))) { crate::lit!("error.main") } else { V::Undef }))])), ("& .MuiSwitch-track", obj(vec![("backgroundColor", (if truthy(&V::Bool(truthy(&(if truthy(&v_t_17) { v_showValidity.clone() } else { v_t_17.clone() })))) { crate::lit!("error.dark") } else { V::Undef }))]))]);
+    v_called_19 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("color")])], false, false, "schema.getIn")?;
+    v_called_20 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
+    v_called_21 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("dense")])], false, false, "schema.getIn")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName) } }) {
         v_called_22 = V::Undef;
     } else {
-        v_called_22 = call_text(&v_keysToName.clone(), &[v_storeKeys.clone()], "keysToName")?;
+        v_called_22 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
     v_prop_23 = proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_64, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
-    v_port_24 = adapters::port("framework.element", &[v_port_15.clone(), merge_maps(&arr(vec![obj(vec![("sx", v_prop_18.clone()), ("color", v_called_19.clone()), ("required", v_required.clone()), ("checked", v_currentVal.clone()), ("disabled", v_called_20.clone()), ("inputProps", obj(vec![("aria-labelledby", v_labelledBy.clone())])), ("size", (if truthy(&V::Bool(truthy(&v_called_21.clone()))) { s("small") } else { V::Undef })), ("name", v_called_22.clone()), ("edge", v_edge.clone())]), v_iconProps.clone(), obj(vec![("onChange", v_prop_23.clone())])]))?], "")?;
+    v_port_24 = adapters::port("framework.element", &[v_port_15.clone(), merge_maps(&arr(vec![obj(vec![("sx", v_prop_18.clone()), ("color", v_called_19.clone()), ("required", v_required.clone()), ("checked", v_currentVal.clone()), ("disabled", v_called_20.clone()), ("inputProps", obj(vec![("aria-labelledby", v_labelledBy.clone())])), ("size", (if truthy(&V::Bool(truthy(&v_called_21))) { crate::lit!("small") } else { V::Undef })), ("name", v_called_22.clone()), ("edge", v_edge.clone())]), v_iconProps.clone(), obj(vec![("onChange", v_prop_23.clone())])]))?], "")?;
     v_control = v_port_24.clone();
     v_port_25 = adapters::port("framework.fragment", &[], "")?;
-    v_called_26 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("hideTitle")])], false, false, "schema.getIn")?;
-    if truthy(&V::Bool(truthy(&v_called_26.clone()))) {
+    v_called_26 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], false, false, "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_called_26))) {
         v_t_35 = v_control.clone();
     } else {
         v_port_27 = adapters::port("@mui/material/FormControlLabel.value.FormControlLabel", &[], "")?;
-        v_called_28 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
-        v_called_29 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("labelPlacement")])], false, false, "schema.getIn")?;
-        v_called_30 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("titleVariant")])], false, false, "schema.getIn")?;
+        v_called_28 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
+        v_called_29 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("labelPlacement")])], false, false, "schema.getIn")?;
+        v_called_30 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], false, false, "schema.getIn")?;
         v_t_32 = v_called_30.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_32.clone())))) {
-            v_called_31 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("dense")])], false, false, "schema.getIn")?;
-            v_t_32 = (if truthy(&V::Bool(truthy(&v_called_31.clone()))) { s("body2") } else { V::Undef });
+        if truthy(&not(&V::Bool(truthy(&v_t_32)))) {
+            v_called_31 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("dense")])], false, false, "schema.getIn")?;
+            v_t_32 = (if truthy(&V::Bool(truthy(&v_called_31))) { crate::lit!("body2") } else { V::Undef });
         }
         v_port_33 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
         v_port_34 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("disabled", v_called_28.clone()), ("control", v_control.clone()), ("labelPlacement", v_called_29.clone()), ("componentsProps", obj(vec![("typography", obj(vec![("variant", v_t_32.clone())]))])), ("label", v_port_33.clone())])], "")?;
@@ -1403,7 +1403,7 @@ pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lamb
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("update")), ("updater", proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_64_lambda_122, vec![], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_64_lambda_122, vec![], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1416,10 +1416,10 @@ pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lamb
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_storeValue: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_storeValue = v_part_2.clone();
-    return Ok(obj(vec![("value", not(&V::Bool(truthy(&v_storeValue.clone()))))]));
+    return Ok(obj(vec![("value", not(&V::Bool(truthy(&v_storeValue))))]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1429,12 +1429,12 @@ pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lamb
 pub fn p_Accordions_AccordionsRenderer_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("Accordions_AccordionsRenderer_value"))?) {
-        return Ok(property(&v_app.clone(), &s("Accordions_AccordionsRenderer_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("Accordions_AccordionsRenderer_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("Accordions_AccordionsRenderer_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_Accordions_AccordionsRendererBase, vec![], "AccordionsRendererBase"), p_Accordions_AccordionsRendererBase as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("Accordions_AccordionsRenderer_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("Accordions_AccordionsRenderer_value"))?);
+        let _ = put(&v_app, &crate::lit!("Accordions_AccordionsRenderer_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("Accordions_AccordionsRenderer_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1481,64 +1481,64 @@ pub fn p_Accordions_AccordionsRendererBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_25: V = V::Undef;
     let mut v_port_27: V = V::Undef;
     let mut v_port_28: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_5.clone();
-    v_port_6 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("schema"), s("storeKeys"), s("errors"), s("showValidity")])], "")?;
+    v_port_6 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema"), crate::lit!("storeKeys"), crate::lit!("errors"), crate::lit!("showValidity")])], "")?;
     v_props = v_port_6.clone();
     v_r_7 = p_UIStoreProvider_useUIStore(&[], &[])?;
-    v_check_8 = destructure(&v_r_7.clone(), &s("store"), &V::Null)?;
-    v_part_9 = member(&v_r_7.clone(), &s("store"))?;
+    v_check_8 = destructure(&v_r_7, &crate::lit!("store"), &V::Null)?;
+    v_part_9 = member(&v_r_7, &crate::lit!("store"))?;
     v_store = v_part_9.clone();
-    v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), s("defaultExpanded")], "schema.get")?;
-    v_port_11 = or_not_iterable(adapters::port("react.useState", &[(if truthy(&V::Bool(truthy(&v_port_10.clone()))) { v_port_10.clone() } else { s("") })], "React.useState"))?;
+    v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("defaultExpanded")], "schema.get")?;
+    v_port_11 = or_not_iterable(adapters::port("react.useState", &[(if truthy(&V::Bool(truthy(&v_port_10))) { v_port_10.clone() } else { crate::lit!("") })], "React.useState"))?;
     v_port_12 = adapters::port("js.iterator", &[v_port_11.clone()], "")?;
     v_done_13 = V::Bool(false);
     v_part_14 = V::Undef;
-    if truthy(&not(&v_done_13.clone())) {
+    if truthy(&not(&v_done_13)) {
         v_port_15 = adapters::port("js.next", &[v_port_12.clone()], "")?;
-        if truthy(&member(&v_port_15.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_15, &crate::lit!("done"))?) {
             v_done_13 = V::Bool(true);
         } else {
-            v_part_14 = member(&v_port_15.clone(), &s("value"))?;
+            v_part_14 = member(&v_port_15, &crate::lit!("value"))?;
         }
     }
     v_open = v_part_14.clone();
     v_part_16 = V::Undef;
-    if truthy(&not(&v_done_13.clone())) {
+    if truthy(&not(&v_done_13)) {
         v_port_17 = adapters::port("js.next", &[v_port_12.clone()], "")?;
-        if truthy(&member(&v_port_17.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_17, &crate::lit!("done"))?) {
             v_done_13 = V::Bool(true);
         } else {
-            v_part_16 = member(&v_port_17.clone(), &s("value"))?;
+            v_part_16 = member(&v_port_17, &crate::lit!("value"))?;
         }
     }
     v_setOpen = v_part_16.clone();
-    if truthy(&not(&v_done_13.clone())) {
+    if truthy(&not(&v_done_13)) {
         v_port_18 = adapters::port("js.iteratorClose", &[v_port_12.clone()], "")?;
     }
-    v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), s("properties")], "schema.get")?;
+    v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("properties")], "schema.get")?;
     v_properties = v_port_19.clone();
     v_port_20 = adapters::port("framework.fragment", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_properties.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_properties, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties) } }) {
         v_opt_22 = V::Undef;
     } else {
         v_port_21 = adapters::port("immutable.map", &[v_properties.clone(), proc_value(p_Accordions_AccordionsRendererBase_lambda_123, vec![v_props.clone(), v_schema.clone(), v_storeKeys.clone(), v_open.clone(), v_setOpen.clone(), v_showValidity.clone(), v_store.clone()], "")], "properties?.map")?;
         v_opt_22 = v_port_21.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_properties.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_properties, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties) } }) {
         v_opt_24 = V::Undef;
     } else {
         v_port_23 = adapters::port("immutable.valueSeq", &[v_opt_22.clone()], "")?;
         v_opt_24 = v_port_23.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_properties.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_properties, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties) } }) {
         v_opt_26 = V::Undef;
     } else {
         v_port_25 = adapters::port("immutable.toArray", &[v_opt_24.clone()], "")?;
@@ -1571,14 +1571,14 @@ pub fn p_Accordions_AccordionsRendererBase_lambda_123(bound: &[V], args: &[V]) -
     let mut v_port_6: V = V::Undef;
     v_value_1 = p_Accordions_AccordionStack_value(&[], &[])?;
     v_port_2 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_childKey.clone()], "storeKeys.push")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_store.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_store.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_store, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_store) } }) {
         v_opt_5 = V::Undef;
     } else {
         v_port_4 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_childKey.clone()], "storeKeys.push")?;
-        v_called_3 = method_call(&v_store.clone(), &s("extractValidity"), &[v_port_4.clone()], true, false, "store?.extractValidity")?;
+        v_called_3 = method_call(&v_store, &crate::lit!("extractValidity"), &[v_port_4.clone()], true, false, "store?.extractValidity")?;
         v_opt_5 = v_called_3.clone();
     }
-    v_port_6 = adapters::port("framework.element", &[v_value_1.clone(), merge_maps(&arr(vec![obj(vec![("key", v_childKey.clone())]), v_props.clone(), obj(vec![("schema", v_childSchema.clone()), ("parentSchema", v_schema.clone()), ("storeKeys", v_port_2.clone()), ("isOpen", V::Bool(strict_eq(&v_open.clone(), &v_childKey.clone()))), ("setOpen", v_setOpen.clone()), ("showValidity", v_showValidity.clone()), ("validity", v_opt_5.clone())])]))?], "")?;
+    v_port_6 = adapters::port("framework.element", &[v_value_1.clone(), merge_maps(&arr(vec![obj(vec![("key", v_childKey.clone())]), v_props.clone(), obj(vec![("schema", v_childSchema.clone()), ("parentSchema", v_schema.clone()), ("storeKeys", v_port_2.clone()), ("isOpen", V::Bool(strict_eq(&v_open, &v_childKey))), ("setOpen", v_setOpen.clone()), ("showValidity", v_showValidity.clone()), ("validity", v_opt_5.clone())])]))?], "")?;
     return Ok(v_port_6.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1589,12 +1589,12 @@ pub fn p_Accordions_AccordionsRendererBase_lambda_123(bound: &[V], args: &[V]) -
 pub fn p_Accordions_AccordionStack_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("Accordions_AccordionStack_value"))?) {
-        return Ok(property(&v_app.clone(), &s("Accordions_AccordionStack_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("Accordions_AccordionStack_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("Accordions_AccordionStack_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_Accordions_AccordionStackBase, vec![], "AccordionStackBase"), p_Accordions_AccordionStackBase as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("Accordions_AccordionStack_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("Accordions_AccordionStack_value"))?);
+        let _ = put(&v_app, &crate::lit!("Accordions_AccordionStack_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("Accordions_AccordionStack_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1674,117 +1674,117 @@ pub fn p_Accordions_AccordionStackBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_49: V = V::Undef;
     let mut v_port_50: V = V::Undef;
     let mut v_port_51: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("validity"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("validity"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("validity"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("validity"))?;
     v_validity = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("SummaryTitle"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("SummaryTitle"))?;
     v_SummaryTitle = v_part_3.clone();
-    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("validity"), s("SummaryTitle")])], "")?;
+    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("validity"), crate::lit!("SummaryTitle")])], "")?;
     v_props = v_port_4.clone();
     v_port_5 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_5.clone();
-    v_check_6 = destructure(&v_props.clone(), &s("storeKeys"), &s("props"))?;
-    v_part_7 = member(&v_props.clone(), &s("storeKeys"))?;
+    v_check_6 = destructure(&v_props, &crate::lit!("storeKeys"), &crate::lit!("props"))?;
+    v_part_7 = member(&v_props, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_7.clone();
-    v_part_8 = member(&v_props.clone(), &s("schema"))?;
+    v_part_8 = member(&v_props, &crate::lit!("schema"))?;
     v_schema = v_part_8.clone();
-    v_part_9 = member(&v_props.clone(), &s("parentSchema"))?;
+    v_part_9 = member(&v_props, &crate::lit!("parentSchema"))?;
     v_parentSchema = v_part_9.clone();
-    v_part_10 = member(&v_props.clone(), &s("showValidity"))?;
+    v_part_10 = member(&v_props, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_10.clone();
-    v_part_11 = member(&v_props.clone(), &s("isOpen"))?;
+    v_part_11 = member(&v_props, &crate::lit!("isOpen"))?;
     v_isOpen = v_part_11.clone();
-    v_part_12 = member(&v_props.clone(), &s("setOpen"))?;
+    v_part_12 = member(&v_props, &crate::lit!("setOpen"))?;
     v_setOpen = v_part_12.clone();
-    v_part_13 = member(&v_props.clone(), &s("valid"))?;
+    v_part_13 = member(&v_props, &crate::lit!("valid"))?;
     v_valid = v_part_13.clone();
-    v_part_14 = member(&v_props.clone(), &s("binding"))?;
+    v_part_14 = member(&v_props, &crate::lit!("binding"))?;
     v_binding = v_part_14.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_validity.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_validity.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_validity, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_validity) } }) {
         v_opt_16 = V::Undef;
     } else {
-        v_port_15 = adapters::port("immutable.get", &[v_validity.clone(), s("errors")], "validity?.get")?;
+        v_port_15 = adapters::port("immutable.get", &[v_validity.clone(), crate::lit!("errors")], "validity?.get")?;
         v_opt_16 = v_port_15.clone();
     }
     v_errors = v_opt_16.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema) } }) {
         v_opt_18 = V::Undef;
     } else {
-        v_port_17 = adapters::port("immutable.getIn", &[v_parentSchema.clone(), arr(vec![s("view"), s("ev")])], "parentSchema?.getIn")?;
+        v_port_17 = adapters::port("immutable.getIn", &[v_parentSchema.clone(), arr(vec![crate::lit!("view"), crate::lit!("ev")])], "parentSchema?.getIn")?;
         v_opt_18 = v_port_17.clone();
     }
     v_elevation = v_opt_18.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema) } }) {
         v_opt_20 = V::Undef;
     } else {
-        v_port_19 = adapters::port("immutable.getIn", &[v_parentSchema.clone(), arr(vec![s("view"), s("variant")])], "parentSchema?.getIn")?;
+        v_port_19 = adapters::port("immutable.getIn", &[v_parentSchema.clone(), arr(vec![crate::lit!("view"), crate::lit!("variant")])], "parentSchema?.getIn")?;
         v_opt_20 = v_port_19.clone();
     }
     v_variant = v_opt_20.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema) } }) {
         v_opt_22 = V::Undef;
     } else {
-        v_port_21 = adapters::port("immutable.getIn", &[v_parentSchema.clone(), arr(vec![s("view"), s("titleVariant")])], "parentSchema?.getIn")?;
+        v_port_21 = adapters::port("immutable.getIn", &[v_parentSchema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "parentSchema?.getIn")?;
         v_opt_22 = v_port_21.clone();
     }
     v_titleVariant = v_opt_22.clone();
     v_r_23 = p_isInvalid_isInvalid(&[], &[v_validity.clone(), V::Undef])?;
     v_childInvalid = v_r_23.clone();
-    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("InfoRenderer"))? });
+    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("InfoRenderer"))? });
     v_port_24 = adapters::port("immutable.last", &[v_storeKeys.clone()], "storeKeys.last")?;
     v_ownKey = v_port_24.clone();
     v_port_25 = adapters::port("@mui/material/Accordion.value.Accordion", &[], "")?;
     v_port_26 = adapters::port("@mui/material/AccordionSummary.value.AccordionSummary", &[], "")?;
     v_port_27 = adapters::port("@mui/icons-material/ExpandMore.value.ExpandMoreIcon", &[], "")?;
     v_port_28 = adapters::port("framework.element", &[v_port_27.clone(), V::Null], "")?;
-    if truthy(&V::Bool(truthy(&v_SummaryTitle.clone()))) {
-        v_port_29 = adapters::port("framework.element", &[v_SummaryTitle.clone(), obj(vec![("valid", V::Bool(truthy(&v_valid.clone()))), ("childInvalid", compare("gt", &v_childInvalid.clone(), &n(0.0_f64))?), ("storeKeys", v_storeKeys.clone()), ("parentSchema", v_parentSchema.clone()), ("schema", v_schema.clone()), ("isOpen", v_isOpen.clone())])], "")?;
+    if truthy(&V::Bool(truthy(&v_SummaryTitle))) {
+        v_port_29 = adapters::port("framework.element", &[v_SummaryTitle.clone(), obj(vec![("valid", V::Bool(truthy(&v_valid))), ("childInvalid", compare("gt", &v_childInvalid, &n(0.0_f64))?), ("storeKeys", v_storeKeys.clone()), ("parentSchema", v_parentSchema.clone()), ("schema", v_schema.clone()), ("isOpen", v_isOpen.clone())])], "")?;
         v_t_35 = v_port_29.clone();
     } else {
         v_port_30 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-        v_t_32 = not(&V::Bool(truthy(&v_showValidity.clone())));
-        if truthy(&not(&v_t_32.clone())) {
-            v_t_31 = not(&V::Bool(truthy(&v_childInvalid.clone())));
-            v_t_32 = (if truthy(&v_t_31.clone()) { v_valid.clone() } else { v_t_31.clone() });
+        v_t_32 = not(&V::Bool(truthy(&v_showValidity)));
+        if truthy(&not(&v_t_32)) {
+            v_t_31 = not(&V::Bool(truthy(&v_childInvalid)));
+            v_t_32 = (if truthy(&v_t_31) { v_valid.clone() } else { v_t_31.clone() });
         }
         v_port_33 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_34 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("color", (if truthy(&V::Bool(truthy(&v_t_32.clone()))) { V::Undef } else { s("error") })), ("variant", v_titleVariant.clone())]), v_port_33.clone()], "")?;
+        v_port_34 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("color", (if truthy(&V::Bool(truthy(&v_t_32))) { V::Undef } else { crate::lit!("error") })), ("variant", v_titleVariant.clone())]), v_port_33.clone()], "")?;
         v_t_35 = v_port_34.clone();
     }
-    v_port_36 = adapters::port("framework.element", &[v_port_26.clone(), obj(vec![("expandIcon", v_port_28.clone()), ("id", add(&s("uis-"), &v_uid.clone())?)]), v_t_35.clone()], "")?;
+    v_port_36 = adapters::port("framework.element", &[v_port_26.clone(), obj(vec![("expandIcon", v_port_28.clone()), ("id", add(&crate::lit!("uis-"), &v_uid)?)]), v_t_35.clone()], "")?;
     v_port_37 = adapters::port("@mui/material/AccordionDetails.value.AccordionDetails", &[], "")?;
     v_t_40 = v_InfoRenderer.clone();
-    if truthy(&V::Bool(truthy(&v_t_40.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_t_40))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_39 = V::Undef;
         } else {
-            v_port_38 = adapters::port("immutable.get", &[v_schema.clone(), s("info")], "schema?.get")?;
+            v_port_38 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("info")], "schema?.get")?;
             v_opt_39 = v_port_38.clone();
         }
         v_t_40 = v_opt_39.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_40.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_40))) {
         v_port_41 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-        v_port_42 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", s("preview")), ("openAs", s("embed")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
+        v_port_42 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", crate::lit!("preview")), ("openAs", crate::lit!("embed")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
         v_port_43 = adapters::port("framework.element", &[v_port_41.clone(), V::Null, v_port_42.clone()], "")?;
         v_t_44 = v_port_43.clone();
     } else {
         v_t_44 = V::Undef;
     }
-    v_t_47 = member(&v_props.clone(), &s("isVirtual"))?;
-    if truthy(&not(&V::Bool(truthy(&v_t_47.clone())))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema.clone()) } }) {
+    v_t_47 = member(&v_props, &crate::lit!("isVirtual"))?;
+    if truthy(&not(&V::Bool(truthy(&v_t_47)))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema) } }) {
             v_opt_46 = V::Undef;
         } else {
-            v_port_45 = adapters::port("immutable.get", &[v_parentSchema.clone(), s("onClosedHidden")], "parentSchema?.get")?;
+            v_port_45 = adapters::port("immutable.get", &[v_parentSchema.clone(), crate::lit!("onClosedHidden")], "parentSchema?.get")?;
             v_opt_46 = v_port_45.clone();
         }
-        v_t_47 = (if truthy(&V::Bool(truthy(&v_opt_46.clone()))) { not(&V::Bool(truthy(&v_isOpen.clone()))) } else { v_opt_46.clone() });
+        v_t_47 = (if truthy(&V::Bool(truthy(&v_opt_46))) { not(&V::Bool(truthy(&v_isOpen))) } else { v_opt_46.clone() });
     }
     v_port_48 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("parentSchema", v_parentSchema.clone()), ("storeKeys", v_storeKeys.clone()), ("isVirtual", v_t_47.clone())])]))?], "")?;
     v_port_49 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
-    v_port_50 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("style", obj(vec![("flexDirection", s("column"))]))]), v_t_44.clone(), v_port_48.clone(), v_port_49.clone()], "")?;
-    v_port_51 = adapters::port("framework.element", &[v_port_25.clone(), obj(vec![("style", obj(vec![("width", s("100%"))])), ("expanded", v_isOpen.clone()), ("onChange", proc_value(p_Accordions_AccordionStackBase_lambda_217, vec![v_setOpen.clone(), v_ownKey.clone()], "")), ("variant", v_variant.clone()), ("elevation", v_elevation.clone())]), v_port_36.clone(), v_port_50.clone()], "")?;
+    v_port_50 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("style", obj(vec![("flexDirection", crate::lit!("column"))]))]), v_t_44.clone(), v_port_48.clone(), v_port_49.clone()], "")?;
+    v_port_51 = adapters::port("framework.element", &[v_port_25.clone(), obj(vec![("style", obj(vec![("width", crate::lit!("100%"))])), ("expanded", v_isOpen.clone()), ("onChange", proc_value(p_Accordions_AccordionStackBase_lambda_217, vec![v_setOpen.clone(), v_ownKey.clone()], "")), ("variant", v_variant.clone()), ("elevation", v_elevation.clone())]), v_port_36.clone(), v_port_50.clone()], "")?;
     return Ok(v_port_51.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1796,7 +1796,7 @@ pub fn p_Accordions_AccordionStackBase_lambda_217(bound: &[V], args: &[V]) -> R 
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_ownKey = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setOpen.clone(), &[proc_value(p_Accordions_AccordionStackBase_lambda_217_lambda_222, vec![v_ownKey.clone()], "")], "setOpen")?;
+    v_called_1 = call_text(&v_setOpen, &[proc_value(p_Accordions_AccordionStackBase_lambda_217_lambda_222, vec![v_ownKey.clone()], "")], "setOpen")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1807,7 +1807,7 @@ pub fn p_Accordions_AccordionStackBase_lambda_217(bound: &[V], args: &[V]) -> R 
 pub fn p_Accordions_AccordionStackBase_lambda_217_lambda_222(bound: &[V], args: &[V]) -> R {
     let mut v_k = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_ownKey = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    return Ok((if truthy(&V::Bool(strict_eq(&v_k.clone(), &v_ownKey.clone()))) { s("") } else { v_ownKey.clone() }));
+    return Ok((if truthy(&V::Bool(strict_eq(&v_k, &v_ownKey))) { crate::lit!("") } else { v_ownKey.clone() }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1824,12 +1824,12 @@ pub fn p_TextFieldIcon_StringIconRenderer(bound: &[V], args: &[V]) -> R {
     let mut v_r_4: V = V::Undef;
     let mut v_InputProps: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("schema")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema")])], "")?;
     v_props = v_port_3.clone();
-    v_r_4 = p_TextFieldIcon_useComputeIcon(&[], &[v_schema.clone(), member(&v_props.clone(), &s("InputProps"))?])?;
+    v_r_4 = p_TextFieldIcon_useComputeIcon(&[], &[v_schema.clone(), member(&v_props, &crate::lit!("InputProps"))?])?;
     v_InputProps = v_r_4.clone();
     v_port_5 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_material_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("InputProps", v_InputProps.clone())])]))?], "")?;
     return Ok(v_port_5.clone());
@@ -1849,12 +1849,12 @@ pub fn p_TextFieldIcon_TextIconRenderer(bound: &[V], args: &[V]) -> R {
     let mut v_r_4: V = V::Undef;
     let mut v_InputProps: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("schema")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema")])], "")?;
     v_props = v_port_3.clone();
-    v_r_4 = p_TextFieldIcon_useComputeIcon(&[], &[v_schema.clone(), member(&v_props.clone(), &s("InputProps"))?])?;
+    v_r_4 = p_TextFieldIcon_useComputeIcon(&[], &[v_schema.clone(), member(&v_props, &crate::lit!("InputProps"))?])?;
     v_InputProps = v_r_4.clone();
     v_port_5 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_TextRenderer, vec![], "TextRenderer"), p_ds_material_src_Widgets_TextField_TextField_TextRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("InputProps", v_InputProps.clone())])]))?], "")?;
     return Ok(v_port_5.clone());
@@ -1874,12 +1874,12 @@ pub fn p_TextFieldIcon_NumberIconRenderer(bound: &[V], args: &[V]) -> R {
     let mut v_r_4: V = V::Undef;
     let mut v_InputProps: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("schema")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema")])], "")?;
     v_props = v_port_3.clone();
-    v_r_4 = p_TextFieldIcon_useComputeIcon(&[], &[v_schema.clone(), member(&v_props.clone(), &s("InputProps"))?])?;
+    v_r_4 = p_TextFieldIcon_useComputeIcon(&[], &[v_schema.clone(), member(&v_props, &crate::lit!("InputProps"))?])?;
     v_InputProps = v_r_4.clone();
     v_port_5 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), p_ds_material_src_Widgets_TextField_TextField_NumberRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("InputProps", v_InputProps.clone())])]))?], "")?;
     return Ok(v_port_5.clone());
@@ -1897,9 +1897,9 @@ pub fn p_TextFieldIcon_useComputeIcon(bound: &[V], args: &[V]) -> R {
     let mut v_called_2: V = V::Undef;
     let mut v_iconEnd: V = V::Undef;
     let mut v_port_3: V = V::Undef;
-    v_called_1 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("icon")])], false, false, "schema.getIn")?;
+    v_called_1 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("icon")])], false, false, "schema.getIn")?;
     v_icon = v_called_1.clone();
-    v_called_2 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("iconEnd")])], false, false, "schema.getIn")?;
+    v_called_2 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("iconEnd")])], false, false, "schema.getIn")?;
     v_iconEnd = v_called_2.clone();
     v_port_3 = adapters::port("react.useMemo", &[proc_value(p_TextFieldIcon_useComputeIcon_lambda_124, vec![v_baseInputProps.clone(), v_icon.clone(), v_iconEnd.clone()], ""), arr(vec![v_icon.clone(), v_iconEnd.clone(), v_baseInputProps.clone()])], "React.useMemo")?;
     return Ok(v_port_3.clone());
@@ -1923,21 +1923,21 @@ pub fn p_TextFieldIcon_useComputeIcon_lambda_124(bound: &[V], args: &[V]) -> R {
     let mut v_port_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
-    v_inputProps = (if truthy(&V::Bool(truthy(&v_baseInputProps.clone()))) { v_baseInputProps.clone() } else { obj(vec![]) });
-    if truthy(&{ let t = V::Bool(truthy(&v_icon.clone())); if truthy(&t) { { let t = { let t = V::Bool(strict_eq(&type_of(&v_iconEnd.clone()), &s("boolean"))); if truthy(&t) { not(&V::Bool(truthy(&v_iconEnd.clone()))) } else { t } }; if truthy(&t) { t } else { not(&V::Bool(strict_eq(&type_of(&v_iconEnd.clone()), &s("boolean")))) } } } else { t } }) {
-        v_key_1 = s("startAdornment");
+    v_inputProps = (if truthy(&V::Bool(truthy(&v_baseInputProps))) { v_baseInputProps.clone() } else { obj(vec![]) });
+    if truthy(&{ let t = V::Bool(truthy(&v_icon)); if truthy(&t) { { let t = { let t = V::Bool(strict_eq(&type_of(&v_iconEnd), &crate::lit!("boolean"))); if truthy(&t) { not(&V::Bool(truthy(&v_iconEnd))) } else { t } }; if truthy(&t) { t } else { not(&V::Bool(strict_eq(&type_of(&v_iconEnd), &crate::lit!("boolean")))) } } } else { t } }) {
+        v_key_1 = crate::lit!("startAdornment");
         v_port_2 = adapters::port("@mui/material/InputAdornment.value.InputAdornment", &[], "")?;
-        v_port_3 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", add(&s("icons."), &v_icon.clone())?)])], "")?;
-        v_port_4 = adapters::port("framework.element", &[v_port_2.clone(), obj(vec![("position", s("start"))]), v_port_3.clone()], "")?;
-        let _ = put(&v_inputProps.clone(), &v_key_1.clone(), v_port_4.clone()).map(|_| V::Null)?;
+        v_port_3 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", add(&crate::lit!("icons."), &v_icon)?)])], "")?;
+        v_port_4 = adapters::port("framework.element", &[v_port_2.clone(), obj(vec![("position", crate::lit!("start"))]), v_port_3.clone()], "")?;
+        let _ = put(&v_inputProps, &v_key_1, v_port_4.clone()).map(|_| V::Null)?;
     }
-    v_t_5 = not(&V::Bool(strict_eq(&type_of(&v_iconEnd.clone()), &s("boolean"))));
-    if truthy(&{ let t = v_t_5.clone(); if truthy(&t) { V::Bool(truthy(&v_iconEnd.clone())) } else { t } }) {
-        v_key_6 = s("endAdornment");
+    v_t_5 = not(&V::Bool(strict_eq(&type_of(&v_iconEnd), &crate::lit!("boolean"))));
+    if truthy(&{ let t = v_t_5.clone(); if truthy(&t) { V::Bool(truthy(&v_iconEnd)) } else { t } }) {
+        v_key_6 = crate::lit!("endAdornment");
         v_port_7 = adapters::port("@mui/material/InputAdornment.value.InputAdornment", &[], "")?;
-        v_port_8 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", add(&s("icons."), &v_iconEnd.clone())?)])], "")?;
-        v_port_9 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("position", s("end"))]), v_port_8.clone()], "")?;
-        let _ = put(&v_inputProps.clone(), &v_key_6.clone(), v_port_9.clone()).map(|_| V::Null)?;
+        v_port_8 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", add(&crate::lit!("icons."), &v_iconEnd)?)])], "")?;
+        v_port_9 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("position", crate::lit!("end"))]), v_port_8.clone()], "")?;
+        let _ = put(&v_inputProps, &v_key_6, v_port_9.clone()).map(|_| V::Null)?;
     }
     return Ok(v_inputProps.clone());
     #[allow(unreachable_code)]
@@ -2010,134 +2010,134 @@ pub fn p_NumberSlider_NumberSlider(bound: &[V], args: &[V]) -> R {
     let mut v_port_49: V = V::Undef;
     let mut v_port_50: V = V::Undef;
     let mut v_port_51: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("schema")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema")])], "")?;
     v_props = v_port_3.clone();
     v_scope_4 = obj(vec![]);
-    v_check_5 = destructure(&v_props.clone(), &s("value"), &s("props"))?;
-    v_part_6 = member(&v_props.clone(), &s("value"))?;
+    v_check_5 = destructure(&v_props, &crate::lit!("value"), &crate::lit!("props"))?;
+    v_part_6 = member(&v_props, &crate::lit!("value"))?;
     v_value = v_part_6.clone();
-    v_port_7 = adapters::port("immutable.get", &[v_schema.clone(), s("type")], "schema.get")?;
+    v_port_7 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema.get")?;
     v_type = v_port_7.clone();
-    v_r_8 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), s("array")])?;
+    v_r_8 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("array")])?;
     v_t_11 = v_r_8.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_11.clone())))) {
-        v_t_10 = not(&V::Bool(truthy(&v_type.clone())));
-        if truthy(&v_t_10.clone()) {
+    if truthy(&not(&V::Bool(truthy(&v_t_11)))) {
+        v_t_10 = not(&V::Bool(truthy(&v_type)));
+        if truthy(&v_t_10) {
             v_port_9 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
             v_t_10 = v_port_9.clone();
         }
         v_t_11 = v_t_10.clone();
     }
     v_listMode = v_t_11.clone();
-    let _ = put(&v_scope_4.clone(), &s("min"), n(0.0_f64)).map(|_| V::Null)?;
+    let _ = put(&v_scope_4, &crate::lit!("min"), n(0.0_f64)).map(|_| V::Null)?;
     v_max = n(100.0_f64);
     v_defaultVal = V::Undef;
     v_multipleOf = V::Undef;
     v_minItems = V::Undef;
     v_maxItems = V::Undef;
-    if truthy(&V::Bool(truthy(&v_listMode.clone()))) {
-        v_port_12 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("type")])], "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_listMode))) {
+        v_port_12 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("type")])], "schema.getIn")?;
         v_r_13 = p_schemaTypeIs_schemaTypeIsNumeric(&[], &[v_port_12.clone()])?;
-        if truthy(&not(&V::Bool(truthy(&v_r_13.clone())))) {
+        if truthy(&not(&V::Bool(truthy(&v_r_13)))) {
             return Ok(V::Null);
         } else {
-            v_port_14 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("minimum")])], "schema.getIn")?;
-            if truthy(&V::Bool(strict_eq(&type_of(&v_port_14.clone()), &s("number")))) {
-                v_port_15 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("minimum")])], "schema.getIn")?;
+            v_port_14 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("minimum")])], "schema.getIn")?;
+            if truthy(&V::Bool(strict_eq(&type_of(&v_port_14), &crate::lit!("number")))) {
+                v_port_15 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("minimum")])], "schema.getIn")?;
                 v_t_19 = v_port_15.clone();
             } else {
-                v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("exclusiveMinimum")])], "schema.getIn")?;
-                if truthy(&V::Bool(strict_eq(&type_of(&v_port_16.clone()), &s("number")))) {
-                    v_port_17 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("exclusiveMinimum")])], "schema.getIn")?;
-                    v_t_18 = add(&v_port_17.clone(), &n(1.0_f64))?;
+                v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("exclusiveMinimum")])], "schema.getIn")?;
+                if truthy(&V::Bool(strict_eq(&type_of(&v_port_16), &crate::lit!("number")))) {
+                    v_port_17 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("exclusiveMinimum")])], "schema.getIn")?;
+                    v_t_18 = add(&v_port_17, &n(1.0_f64))?;
                 } else {
-                    v_t_18 = member(&v_scope_4.clone(), &s("min"))?;
+                    v_t_18 = member(&v_scope_4, &crate::lit!("min"))?;
                 }
                 v_t_19 = v_t_18.clone();
             }
-            let _ = put(&v_scope_4.clone(), &s("min"), v_t_19.clone()).map(|_| V::Null)?;
-            v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("maximum")])], "schema.getIn")?;
-            if truthy(&V::Bool(strict_eq(&type_of(&v_port_20.clone()), &s("number")))) {
-                v_port_21 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("maximum")])], "schema.getIn")?;
+            let _ = put(&v_scope_4, &crate::lit!("min"), v_t_19.clone()).map(|_| V::Null)?;
+            v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("maximum")])], "schema.getIn")?;
+            if truthy(&V::Bool(strict_eq(&type_of(&v_port_20), &crate::lit!("number")))) {
+                v_port_21 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("maximum")])], "schema.getIn")?;
                 v_t_25 = v_port_21.clone();
             } else {
-                v_port_22 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("exclusiveMaximum")])], "schema.getIn")?;
-                if truthy(&V::Bool(strict_eq(&type_of(&v_port_22.clone()), &s("number")))) {
-                    v_port_23 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("exclusiveMaximum")])], "schema.getIn")?;
-                    v_t_24 = arith("sub", &v_port_23.clone(), &n(1.0_f64))?;
+                v_port_22 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("exclusiveMaximum")])], "schema.getIn")?;
+                if truthy(&V::Bool(strict_eq(&type_of(&v_port_22), &crate::lit!("number")))) {
+                    v_port_23 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("exclusiveMaximum")])], "schema.getIn")?;
+                    v_t_24 = arith("sub", &v_port_23, &n(1.0_f64))?;
                 } else {
                     v_t_24 = v_max.clone();
                 }
                 v_t_25 = v_t_24.clone();
             }
             v_max = v_t_25.clone();
-            v_port_26 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("items"), s("multipleOf")])], "schema.getIn")?;
+            v_port_26 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("multipleOf")])], "schema.getIn")?;
             v_multipleOf = v_port_26.clone();
-            v_port_27 = adapters::port("immutable.get", &[v_schema.clone(), s("minItems")], "schema.get")?;
+            v_port_27 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("minItems")], "schema.get")?;
             v_minItems = v_port_27.clone();
-            v_port_28 = adapters::port("immutable.get", &[v_schema.clone(), s("maxItems")], "schema.get")?;
+            v_port_28 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("maxItems")], "schema.get")?;
             v_maxItems = v_port_28.clone();
-            if truthy(&{ let t = compare("lt", &v_minItems.clone(), &n(2.0_f64))?; if truthy(&t) { t } else { not(&V::Bool(truthy(&v_minItems.clone()))) } }) {
+            if truthy(&{ let t = compare("lt", &v_minItems, &n(2.0_f64))?; if truthy(&t) { t } else { not(&V::Bool(truthy(&v_minItems))) } }) {
                 v_minItems = n(2.0_f64);
             }
             v_port_29 = adapters::port("js.new.Array", &[v_minItems.clone()], "")?;
-            v_called_30 = method_call(&v_port_29.clone(), &s("fill"), &[V::Null], false, false, "")?;
+            v_called_30 = method_call(&v_port_29, &crate::lit!("fill"), &[V::Null], false, false, "")?;
             v_port_31 = adapters::port("immutable.map", &[v_called_30.clone(), proc_value(p_NumberSlider_NumberSlider_lambda_67, vec![v_scope_4.clone()], "")], "")?;
             v_defaultVal = v_port_31.clone();
-            v_port_32 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("track")])], "schema.getIn")?;
-            if truthy(&V::Bool(strict_eq(&v_port_32.clone(), &s("inverted")))) {
-                v_key_33 = arith("sub", &member(&v_defaultVal.clone(), &s("length"))?, &n(1.0_f64))?;
-                let _ = put(&v_defaultVal.clone(), &v_key_33.clone(), v_max.clone()).map(|_| V::Null)?;
+            v_port_32 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("track")])], "schema.getIn")?;
+            if truthy(&V::Bool(strict_eq(&v_port_32, &crate::lit!("inverted")))) {
+                v_key_33 = arith("sub", &member(&v_defaultVal, &crate::lit!("length"))?, &n(1.0_f64))?;
+                let _ = put(&v_defaultVal, &v_key_33, v_max.clone()).map(|_| V::Null)?;
             }
         }
     } else {
-        v_port_34 = adapters::port("immutable.get", &[v_schema.clone(), s("minimum")], "schema.get")?;
-        if truthy(&V::Bool(strict_eq(&type_of(&v_port_34.clone()), &s("number")))) {
-            v_port_35 = adapters::port("immutable.get", &[v_schema.clone(), s("minimum")], "schema.get")?;
+        v_port_34 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("minimum")], "schema.get")?;
+        if truthy(&V::Bool(strict_eq(&type_of(&v_port_34), &crate::lit!("number")))) {
+            v_port_35 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("minimum")], "schema.get")?;
             v_t_39 = v_port_35.clone();
         } else {
-            v_port_36 = adapters::port("immutable.get", &[v_schema.clone(), s("exclusiveMinimum")], "schema.get")?;
-            if truthy(&V::Bool(strict_eq(&type_of(&v_port_36.clone()), &s("number")))) {
-                v_port_37 = adapters::port("immutable.get", &[v_schema.clone(), s("exclusiveMinimum")], "schema.get")?;
-                v_t_38 = add(&v_port_37.clone(), &n(1.0_f64))?;
+            v_port_36 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("exclusiveMinimum")], "schema.get")?;
+            if truthy(&V::Bool(strict_eq(&type_of(&v_port_36), &crate::lit!("number")))) {
+                v_port_37 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("exclusiveMinimum")], "schema.get")?;
+                v_t_38 = add(&v_port_37, &n(1.0_f64))?;
             } else {
-                v_t_38 = member(&v_scope_4.clone(), &s("min"))?;
+                v_t_38 = member(&v_scope_4, &crate::lit!("min"))?;
             }
             v_t_39 = v_t_38.clone();
         }
-        let _ = put(&v_scope_4.clone(), &s("min"), v_t_39.clone()).map(|_| V::Null)?;
-        v_port_40 = adapters::port("immutable.get", &[v_schema.clone(), s("maximum")], "schema.get")?;
-        if truthy(&V::Bool(strict_eq(&type_of(&v_port_40.clone()), &s("number")))) {
-            v_port_41 = adapters::port("immutable.get", &[v_schema.clone(), s("maximum")], "schema.get")?;
+        let _ = put(&v_scope_4, &crate::lit!("min"), v_t_39.clone()).map(|_| V::Null)?;
+        v_port_40 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("maximum")], "schema.get")?;
+        if truthy(&V::Bool(strict_eq(&type_of(&v_port_40), &crate::lit!("number")))) {
+            v_port_41 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("maximum")], "schema.get")?;
             v_t_45 = v_port_41.clone();
         } else {
-            v_port_42 = adapters::port("immutable.get", &[v_schema.clone(), s("exclusiveMaximum")], "schema.get")?;
-            if truthy(&V::Bool(strict_eq(&type_of(&v_port_42.clone()), &s("number")))) {
-                v_port_43 = adapters::port("immutable.get", &[v_schema.clone(), s("exclusiveMaximum")], "schema.get")?;
-                v_t_44 = arith("sub", &v_port_43.clone(), &n(1.0_f64))?;
+            v_port_42 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("exclusiveMaximum")], "schema.get")?;
+            if truthy(&V::Bool(strict_eq(&type_of(&v_port_42), &crate::lit!("number")))) {
+                v_port_43 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("exclusiveMaximum")], "schema.get")?;
+                v_t_44 = arith("sub", &v_port_43, &n(1.0_f64))?;
             } else {
                 v_t_44 = v_max.clone();
             }
             v_t_45 = v_t_44.clone();
         }
         v_max = v_t_45.clone();
-        v_port_46 = adapters::port("immutable.get", &[v_schema.clone(), s("multipleOf")], "schema.get")?;
+        v_port_46 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("multipleOf")], "schema.get")?;
         v_multipleOf = v_port_46.clone();
-        v_defaultVal = member(&v_scope_4.clone(), &s("min"))?;
+        v_defaultVal = member(&v_scope_4, &crate::lit!("min"))?;
     }
-    if truthy(&V::Bool(truthy(&v_listMode.clone()))) {
+    if truthy(&V::Bool(truthy(&v_listMode))) {
         v_value_47 = p_NumberSlider_ValueNumberSliderRenderer_value(&[], &[])?;
         v_t_48 = v_value_47.clone();
     } else {
         v_t_48 = declared_value(proc_value(p_NumberSlider_NumberSliderRenderer, vec![], "NumberSliderRenderer"), p_NumberSlider_NumberSliderRenderer as ProcFn);
     }
     v_Component = v_t_48.clone();
-    v_port_49 = adapters::port("immutable.get", &[v_schema.clone(), s("enum")], "schema.get")?;
-    v_port_50 = adapters::port("immutable.get", &[v_schema.clone(), s("const")], "schema.get")?;
-    v_port_51 = adapters::port("framework.element", &[v_Component.clone(), merge_maps(&arr(vec![obj(vec![("multipleOf", v_multipleOf.clone()), ("min", member(&v_scope_4.clone(), &s("min"))?), ("max", v_max.clone()), ("minItems", v_minItems.clone()), ("maxItems", v_maxItems.clone()), ("enumVal", v_port_49.clone()), ("constVal", v_port_50.clone()), ("defaultVal", v_defaultVal.clone()), ("schema", v_schema.clone())]), v_props.clone()]))?], "")?;
+    v_port_49 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("enum")], "schema.get")?;
+    v_port_50 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("const")], "schema.get")?;
+    v_port_51 = adapters::port("framework.element", &[v_Component.clone(), merge_maps(&arr(vec![obj(vec![("multipleOf", v_multipleOf.clone()), ("min", member(&v_scope_4, &crate::lit!("min"))?), ("max", v_max.clone()), ("minItems", v_minItems.clone()), ("maxItems", v_maxItems.clone()), ("enumVal", v_port_49.clone()), ("constVal", v_port_50.clone()), ("defaultVal", v_defaultVal.clone()), ("schema", v_schema.clone())]), v_props.clone()]))?], "")?;
     return Ok(v_port_51.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2147,7 +2147,7 @@ pub fn p_NumberSlider_NumberSlider(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:230#NumberSlider_NumberSlider_lambda_67
 pub fn p_NumberSlider_NumberSlider_lambda_67(bound: &[V], args: &[V]) -> R {
     let mut v_scope_4 = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    return Ok(member(&v_scope_4.clone(), &s("min"))?);
+    return Ok(member(&v_scope_4, &crate::lit!("min"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2158,13 +2158,13 @@ pub fn p_NumberSlider_ValueNumberSliderRenderer_value(bound: &[V], args: &[V]) -
     let mut v_r_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("NumberSlider_ValueNumberSliderRenderer_value"))?) {
-        return Ok(property(&v_app.clone(), &s("NumberSlider_ValueNumberSliderRenderer_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("NumberSlider_ValueNumberSliderRenderer_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("NumberSlider_ValueNumberSliderRenderer_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_NumberSlider_NumberSliderRenderer, vec![], "NumberSliderRenderer"), p_NumberSlider_NumberSliderRenderer as ProcFn)])?;
         v_r_2 = p_extractValue_extractValue(&[], &[v_r_1.clone()])?;
-        let _ = put(&v_app.clone(), &s("NumberSlider_ValueNumberSliderRenderer_value"), v_r_2.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("NumberSlider_ValueNumberSliderRenderer_value"))?);
+        let _ = put(&v_app, &crate::lit!("NumberSlider_ValueNumberSliderRenderer_value"), v_r_2.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("NumberSlider_ValueNumberSliderRenderer_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2284,148 +2284,148 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
     let mut v_port_83: V = V::Undef;
     let mut v_port_84: V = V::Undef;
     let mut v_port_85: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("multipleOf"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("multipleOf"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("multipleOf"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("multipleOf"))?;
     v_multipleOf = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("min"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("min"))?;
     v_min = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("max"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("max"))?;
     v_max = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("enumVal"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("enumVal"))?;
     v_enumVal = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("constVal"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("constVal"))?;
     v_constVal = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("defaultVal"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("defaultVal"))?;
     v_defaultVal = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("value"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_13.clone();
-    v_part_14 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_14 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_14.clone();
-    v_part_15 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_15 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_15.clone();
-    v_part_16 = member(&v_arg_0.clone(), &s("minItems"))?;
+    v_part_16 = member(&v_arg_0, &crate::lit!("minItems"))?;
     v_minItems = v_part_16.clone();
-    v_part_17 = member(&v_arg_0.clone(), &s("maxItems"))?;
+    v_part_17 = member(&v_arg_0, &crate::lit!("maxItems"))?;
     v_maxItems = v_part_17.clone();
     v_port_18 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_18.clone();
-    v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), s("type")], "schema.get")?;
+    v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema.get")?;
     v_type = v_port_19.clone();
     v_hasMulti = V::Bool(false);
     v_canAdd = V::Bool(false);
-    v_r_20 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), s("array")])?;
+    v_r_20 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("array")])?;
     v_t_23 = v_r_20.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_23.clone())))) {
-        v_t_22 = not(&V::Bool(truthy(&v_type.clone())));
-        if truthy(&v_t_22.clone()) {
+    if truthy(&not(&V::Bool(truthy(&v_t_23)))) {
+        v_t_22 = not(&V::Bool(truthy(&v_type)));
+        if truthy(&v_t_22) {
             v_port_21 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
             v_t_22 = v_port_21.clone();
         }
         v_t_23 = v_t_22.clone();
     }
     v_listMode = v_t_23.clone();
-    if truthy(&V::Bool(truthy(&v_listMode.clone()))) {
-        v_hasMulti = { let t = is_undefined(&v_maxItems.clone()); if truthy(&t) { t } else { compare("lt", &v_minItems.clone(), &v_maxItems.clone())? } };
-        v_t_27 = is_undefined(&v_maxItems.clone());
-        if truthy(&not(&v_t_27.clone())) {
+    if truthy(&V::Bool(truthy(&v_listMode))) {
+        v_hasMulti = { let t = is_undefined(&v_maxItems); if truthy(&t) { t } else { compare("lt", &v_minItems, &v_maxItems)? } };
+        v_t_27 = is_undefined(&v_maxItems);
+        if truthy(&not(&v_t_27)) {
             v_port_24 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-            v_t_26 = not(&V::Bool(truthy(&v_port_24.clone())));
-            if truthy(&not(&v_t_26.clone())) {
+            v_t_26 = not(&V::Bool(truthy(&v_port_24)));
+            if truthy(&not(&v_t_26)) {
                 v_port_25 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-                v_t_26 = (if truthy(&V::Bool(truthy(&v_port_25.clone()))) { compare("lt", &member(&v_value.clone(), &s("size"))?, &v_maxItems.clone())? } else { v_port_25.clone() });
+                v_t_26 = (if truthy(&V::Bool(truthy(&v_port_25))) { compare("lt", &member(&v_value, &crate::lit!("size"))?, &v_maxItems)? } else { v_port_25.clone() });
             }
             v_t_27 = v_t_26.clone();
         }
         v_canAdd = v_t_27.clone();
     }
-    v_port_28 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("marksLabel")])], "schema.getIn")?;
+    v_port_28 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("marksLabel")])], "schema.getIn")?;
     v_marksLabel = v_port_28.clone();
     v_port_29 = adapters::port("react.useCallback", &[proc_value(p_NumberSlider_NumberSliderRenderer_lambda_125, vec![v_marksLabel.clone()], ""), arr(vec![v_marksLabel.clone()])], "React.useCallback")?;
     v_valuetext = v_port_29.clone();
     v_marksValues = v_constVal.clone();
-    v_t_31 = not(&V::Bool(strict_eq(&type_of(&v_marksValues.clone()), &s("number"))));
-    if truthy(&v_t_31.clone()) {
+    v_t_31 = not(&V::Bool(strict_eq(&type_of(&v_marksValues), &crate::lit!("number"))));
+    if truthy(&v_t_31) {
         v_port_30 = adapters::port("immutable.List.isList", &[v_marksValues.clone()], "List.isList")?;
-        v_t_31 = not(&V::Bool(truthy(&v_port_30.clone())));
+        v_t_31 = not(&V::Bool(truthy(&v_port_30)));
     }
-    if truthy(&V::Bool(truthy(&v_t_31.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_31))) {
         v_marksValues = v_enumVal.clone();
         v_port_32 = adapters::port("immutable.List.isList", &[v_marksValues.clone()], "List.isList")?;
-        if truthy(&not(&V::Bool(truthy(&v_port_32.clone())))) {
-            v_port_33 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("marks")])], "schema.getIn")?;
+        if truthy(&not(&V::Bool(truthy(&v_port_32)))) {
+            v_port_33 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("marks")])], "schema.getIn")?;
             v_marksValues = v_port_33.clone();
         }
     }
     v_marks = arr(vec![]);
-    if truthy(&not(&is_undefined(&v_marksValues.clone()))) {
-        if truthy(&V::Bool(strict_eq(&type_of(&v_marksValues.clone()), &s("number")))) {
-            v_called_35 = call_text(&v_valuetext.clone(), &[v_marksValues.clone()], "valuetext")?;
-            v_called_34 = method_call(&v_marks.clone(), &s("push"), &[obj(vec![("value", v_marksValues.clone()), ("label", v_called_35.clone())])], false, false, "marks.push")?;
+    if truthy(&not(&is_undefined(&v_marksValues))) {
+        if truthy(&V::Bool(strict_eq(&type_of(&v_marksValues), &crate::lit!("number")))) {
+            v_called_35 = call_text(&v_valuetext, &[v_marksValues.clone()], "valuetext")?;
+            v_called_34 = method_call(&v_marks, &crate::lit!("push"), &[obj(vec![("value", v_marksValues.clone()), ("label", v_called_35.clone())])], false, false, "marks.push")?;
         } else {
             v_port_36 = adapters::port("immutable.List.isList", &[v_marksValues.clone()], "List.isList")?;
-            if truthy(&V::Bool(truthy(&v_port_36.clone()))) {
+            if truthy(&V::Bool(truthy(&v_port_36))) {
                 v_port_37 = adapters::port("immutable.forEach", &[v_marksValues.clone(), proc_value(p_NumberSlider_NumberSliderRenderer_lambda_126, vec![v_marks.clone(), v_valuetext.clone()], "")], "marksValues.forEach")?;
             }
         }
     }
     v_port_38 = adapters::port("react.value.Fragment", &[], "")?;
     v_port_39 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-    v_t_40 = not(&V::Bool(truthy(&v_valid.clone())));
+    v_t_40 = not(&V::Bool(truthy(&v_valid)));
     v_port_41 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-    v_port_42 = adapters::port("framework.element", &[v_port_39.clone(), obj(vec![("id", add(&s("uis-"), &v_uid.clone())?), ("gutterBottom", V::Bool(true)), ("color", (if truthy(&V::Bool(truthy(&(if truthy(&v_t_40.clone()) { v_showValidity.clone() } else { v_t_40.clone() })))) { s("error") } else { V::Undef }))]), v_port_41.clone(), (if truthy(&V::Bool(truthy(&v_required.clone()))) { s(" *") } else { V::Null })], "")?;
+    v_port_42 = adapters::port("framework.element", &[v_port_39.clone(), obj(vec![("id", add(&crate::lit!("uis-"), &v_uid)?), ("gutterBottom", V::Bool(true)), ("color", (if truthy(&V::Bool(truthy(&(if truthy(&v_t_40) { v_showValidity.clone() } else { v_t_40.clone() })))) { crate::lit!("error") } else { V::Undef }))]), v_port_41.clone(), (if truthy(&V::Bool(truthy(&v_required))) { crate::lit!(" *") } else { V::Null })], "")?;
     v_port_43 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    v_port_44 = adapters::port("immutable.get", &[v_schema.clone(), s("view")], "schema.get")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_port_44.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_44.clone()) } }) {
+    v_port_44 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("view")], "schema.get")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_port_44, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_44) } }) {
         v_opt_46 = V::Undef;
     } else {
-        v_port_45 = adapters::port("immutable.get", &[v_port_44.clone(), s("mt")], "")?;
+        v_port_45 = adapters::port("immutable.get", &[v_port_44.clone(), crate::lit!("mt")], "")?;
         v_opt_46 = v_port_45.clone();
     }
-    v_port_47 = adapters::port("immutable.get", &[v_schema.clone(), s("view")], "schema.get")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_port_47.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_47.clone()) } }) {
+    v_port_47 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("view")], "schema.get")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_port_47, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_47) } }) {
         v_opt_49 = V::Undef;
     } else {
-        v_port_48 = adapters::port("immutable.get", &[v_port_47.clone(), s("mb")], "")?;
+        v_port_48 = adapters::port("immutable.get", &[v_port_47.clone(), crate::lit!("mb")], "")?;
         v_opt_49 = v_port_48.clone();
     }
     v_port_50 = adapters::port("@mui/material/Slider.value.Slider", &[], "")?;
-    v_port_51 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("tooltip")])], "schema.getIn")?;
-    v_port_52 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("track")])], "schema.getIn")?;
-    if truthy(&V::Bool(truthy(&length_of(&v_marks.clone())))) {
+    v_port_51 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("tooltip")])], "schema.getIn")?;
+    v_port_52 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("track")])], "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&length_of(&v_marks)))) {
         v_t_54 = v_marks.clone();
     } else {
-        v_port_53 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("marks")])], "schema.getIn")?;
+        v_port_53 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("marks")])], "schema.getIn")?;
         v_t_54 = v_port_53.clone();
     }
-    v_port_55 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("size")])], "schema.getIn")?;
-    v_field_56 = (if truthy(&V::Bool(truthy(&v_hasMulti.clone()))) { proc_value(p_NumberSlider_NumberSliderRenderer_lambda_127, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "") } else { V::Undef });
-    v_t_58 = (if truthy(&V::Bool(truthy(&v_hasMulti.clone()))) { v_value.clone() } else { v_hasMulti.clone() });
-    if truthy(&V::Bool(truthy(&v_t_58.clone()))) {
+    v_port_55 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("size")])], "schema.getIn")?;
+    v_field_56 = (if truthy(&V::Bool(truthy(&v_hasMulti))) { proc_value(p_NumberSlider_NumberSliderRenderer_lambda_127, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "") } else { V::Undef });
+    v_t_58 = (if truthy(&V::Bool(truthy(&v_hasMulti))) { v_value.clone() } else { v_hasMulti.clone() });
+    if truthy(&V::Bool(truthy(&v_t_58))) {
         v_port_57 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
         v_t_58 = v_port_57.clone();
     }
-    if truthy(&V::Bool(truthy(&v_listMode.clone()))) {
+    if truthy(&V::Bool(truthy(&v_listMode))) {
         v_t_60 = v_value.clone();
-        if truthy(&V::Bool(truthy(&v_t_60.clone()))) {
+        if truthy(&V::Bool(truthy(&v_t_60))) {
             v_port_59 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
             v_t_60 = v_port_59.clone();
         }
-        if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_60.clone()))) { member(&v_value.clone(), &s("size"))? } else { v_t_60.clone() })))) {
+        if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_60))) { member(&v_value, &crate::lit!("size"))? } else { v_t_60.clone() })))) {
             v_port_61 = adapters::port("immutable.toJS", &[v_value.clone()], "value.toJS")?;
             v_t_65 = v_port_61.clone();
         } else {
             v_port_62 = adapters::port("immutable.List.isList", &[v_defaultVal.clone()], "List.isList")?;
-            if truthy(&V::Bool(truthy(&v_port_62.clone()))) {
+            if truthy(&V::Bool(truthy(&v_port_62))) {
                 v_port_63 = adapters::port("immutable.toJS", &[v_defaultVal.clone()], "defaultVal.toJS")?;
                 v_t_64 = v_port_63.clone();
             } else {
@@ -2435,11 +2435,11 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
         }
         v_t_70 = v_t_65.clone();
     } else {
-        if truthy(&V::Bool(strict_eq(&type_of(&v_value.clone()), &s("number")))) {
+        if truthy(&V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("number")))) {
             v_t_69 = v_value.clone();
         } else {
             v_port_66 = adapters::port("immutable.List.isList", &[v_defaultVal.clone()], "List.isList")?;
-            if truthy(&V::Bool(truthy(&v_port_66.clone()))) {
+            if truthy(&V::Bool(truthy(&v_port_66))) {
                 v_port_67 = adapters::port("immutable.toJS", &[v_defaultVal.clone()], "defaultVal.toJS")?;
                 v_t_68 = v_port_67.clone();
             } else {
@@ -2450,22 +2450,22 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
         v_t_70 = v_t_69.clone();
     }
     v_prop_71 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_128, vec![v_listMode.clone(), v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
-    v_port_72 = adapters::port("framework.element", &[v_port_50.clone(), obj(vec![("getAriaValueText", v_valuetext.clone()), ("aria-labelledby", add(&s("uis-"), &v_uid.clone())?), ("valueLabelDisplay", v_port_51.clone()), ("step", (if truthy(&{ let t = not(&is_undefined(&v_enumVal.clone())); if truthy(&t) { t } else { not(&is_undefined(&v_constVal.clone())) } }) { V::Null } else { v_multipleOf.clone() })), ("track", v_port_52.clone()), ("marks", v_t_54.clone()), ("size", v_port_55.clone()), ("min", v_min.clone()), ("max", v_max.clone()), ("slots", obj(vec![("thumb", declared_value(proc_value(p_NumberSlider_ThumbComponent, vec![], "ThumbComponent"), p_NumberSlider_ThumbComponent as ProcFn))])), ("slotProps", obj(vec![("thumb", obj(vec![("onDelete", v_field_56.clone()), ("canDelete", V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_58.clone()))) { compare("gt", &member(&v_value.clone(), &s("size"))?, &v_minItems.clone())? } else { v_t_58.clone() }))))]))])), ("value", v_t_70.clone()), ("onChange", v_prop_71.clone())])], "")?;
-    v_port_73 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
-    v_t_74 = not(&V::Bool(truthy(&v_port_73.clone())));
-    if truthy(&V::Bool(truthy(&(if truthy(&v_t_74.clone()) { v_hasMulti.clone() } else { v_t_74.clone() })))) {
+    v_port_72 = adapters::port("framework.element", &[v_port_50.clone(), obj(vec![("getAriaValueText", v_valuetext.clone()), ("aria-labelledby", add(&crate::lit!("uis-"), &v_uid)?), ("valueLabelDisplay", v_port_51.clone()), ("step", (if truthy(&{ let t = not(&is_undefined(&v_enumVal)); if truthy(&t) { t } else { not(&is_undefined(&v_constVal)) } }) { V::Null } else { v_multipleOf.clone() })), ("track", v_port_52.clone()), ("marks", v_t_54.clone()), ("size", v_port_55.clone()), ("min", v_min.clone()), ("max", v_max.clone()), ("slots", obj(vec![("thumb", declared_value(proc_value(p_NumberSlider_ThumbComponent, vec![], "ThumbComponent"), p_NumberSlider_ThumbComponent as ProcFn))])), ("slotProps", obj(vec![("thumb", obj(vec![("onDelete", v_field_56.clone()), ("canDelete", V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_58))) { compare("gt", &member(&v_value, &crate::lit!("size"))?, &v_minItems)? } else { v_t_58.clone() }))))]))])), ("value", v_t_70.clone()), ("onChange", v_prop_71.clone())])], "")?;
+    v_port_73 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+    v_t_74 = not(&V::Bool(truthy(&v_port_73)));
+    if truthy(&V::Bool(truthy(&(if truthy(&v_t_74) { v_hasMulti.clone() } else { v_t_74.clone() })))) {
         v_port_75 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_prop_76 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_129, vec![v_onChange.clone(), v_storeKeys.clone(), v_min.clone(), v_defaultVal.clone(), v_schema.clone(), v_required.clone()], "");
-        v_port_77 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.add-number"))])], "")?;
+        v_port_77 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-number"))])], "")?;
         v_port_78 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
-        v_port_79 = adapters::port("framework.element", &[v_port_78.clone(), obj(vec![("fontSize", s("inherit"))])], "")?;
+        v_port_79 = adapters::port("framework.element", &[v_port_78.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
         v_port_80 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_77.clone())]), v_port_79.clone()], "")?;
-        v_port_81 = adapters::port("framework.element", &[v_port_75.clone(), obj(vec![("size", s("small")), ("disabled", not(&V::Bool(truthy(&v_canAdd.clone())))), ("style", obj(vec![("margin", s("auto 6px"))])), ("onClick", v_prop_76.clone())]), v_port_80.clone()], "")?;
+        v_port_81 = adapters::port("framework.element", &[v_port_75.clone(), obj(vec![("size", crate::lit!("small")), ("disabled", not(&V::Bool(truthy(&v_canAdd)))), ("style", obj(vec![("margin", crate::lit!("auto 6px"))])), ("onClick", v_prop_76.clone())]), v_port_80.clone()], "")?;
         v_t_82 = v_port_81.clone();
     } else {
         v_t_82 = V::Null;
     }
-    v_port_83 = adapters::port("framework.element", &[v_port_43.clone(), obj(vec![("style", obj(vec![("display", s("flex"))])), ("mt", v_opt_46.clone()), ("mb", v_opt_49.clone())]), v_port_72.clone(), v_t_82.clone()], "")?;
+    v_port_83 = adapters::port("framework.element", &[v_port_43.clone(), obj(vec![("style", obj(vec![("display", crate::lit!("flex"))])), ("mt", v_opt_46.clone()), ("mb", v_opt_49.clone())]), v_port_72.clone(), v_t_82.clone()], "")?;
     v_port_84 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
     v_port_85 = adapters::port("framework.element", &[v_port_38.clone(), V::Null, v_port_42.clone(), v_port_83.clone(), v_port_84.clone()], "")?;
     return Ok(v_port_85.clone());
@@ -2478,10 +2478,10 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
 pub fn p_NumberSlider_NumberSliderRenderer_lambda_125(bound: &[V], args: &[V]) -> R {
     let mut v_valueSingle = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_marksLabel = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    if truthy(&not(&V::Bool(truthy(&v_marksLabel.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_marksLabel)))) {
         return Ok(v_valueSingle.clone());
     } else {
-        return Ok(add(&string_of(&v_valueSingle.clone())?, &string_of(&v_marksLabel.clone())?)?);
+        return Ok(add(&string_of(&v_valueSingle)?, &string_of(&v_marksLabel)?)?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2495,8 +2495,8 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_126(bound: &[V], args: &[V]) -
     let mut v_valuetext = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_called_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    v_called_2 = call_text(&v_valuetext.clone(), &[v_markValue.clone()], "valuetext")?;
-    v_called_1 = method_call(&v_marks.clone(), &s("push"), &[obj(vec![("value", v_markValue.clone()), ("label", v_called_2.clone())])], false, false, "marks.push")?;
+    v_called_2 = call_text(&v_valuetext, &[v_markValue.clone()], "valuetext")?;
+    v_called_1 = method_call(&v_marks, &crate::lit!("push"), &[obj(vec![("value", v_markValue.clone()), ("label", v_called_2.clone())])], false, false, "marks.push")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2536,62 +2536,62 @@ pub fn p_NumberSlider_ThumbComponent(bound: &[V], args: &[V]) -> R {
     let mut v_port_22: V = V::Undef;
     let mut v_t_23: V = V::Undef;
     let mut v_port_24: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("onDelete"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("onDelete"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("onDelete"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("onDelete"))?;
     v_onDelete = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("canDelete"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("canDelete"))?;
     v_canDelete = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("children"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_4.clone();
-    v_port_5 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("onDelete"), s("canDelete"), s("children")])], "")?;
+    v_port_5 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("onDelete"), crate::lit!("canDelete"), crate::lit!("children")])], "")?;
     v_p = v_port_5.clone();
     v_port_6 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
     v_port_7 = adapters::port("js.iterator", &[v_port_6.clone()], "")?;
     v_done_8 = V::Bool(false);
     v_part_9 = V::Undef;
-    if truthy(&not(&v_done_8.clone())) {
+    if truthy(&not(&v_done_8)) {
         v_port_10 = adapters::port("js.next", &[v_port_7.clone()], "")?;
-        if truthy(&member(&v_port_10.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_10, &crate::lit!("done"))?) {
             v_done_8 = V::Bool(true);
         } else {
-            v_part_9 = member(&v_port_10.clone(), &s("value"))?;
+            v_part_9 = member(&v_port_10, &crate::lit!("value"))?;
         }
     }
     v_hover = v_part_9.clone();
     v_part_11 = V::Undef;
-    if truthy(&not(&v_done_8.clone())) {
+    if truthy(&not(&v_done_8)) {
         v_port_12 = adapters::port("js.next", &[v_port_7.clone()], "")?;
-        if truthy(&member(&v_port_12.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_12, &crate::lit!("done"))?) {
             v_done_8 = V::Bool(true);
         } else {
-            v_part_11 = member(&v_port_12.clone(), &s("value"))?;
+            v_part_11 = member(&v_port_12, &crate::lit!("value"))?;
         }
     }
     v_setHover = v_part_11.clone();
-    if truthy(&not(&v_done_8.clone())) {
+    if truthy(&not(&v_done_8)) {
         v_port_13 = adapters::port("js.iteratorClose", &[v_port_7.clone()], "")?;
     }
     v_port_14 = adapters::port("@mui/material/Slider.value.SliderThumb", &[], "")?;
-    v_t_18 = (if truthy(&V::Bool(truthy(&v_onDelete.clone()))) { v_canDelete.clone() } else { v_onDelete.clone() });
-    if truthy(&V::Bool(truthy(&v_t_18.clone()))) {
+    v_t_18 = (if truthy(&V::Bool(truthy(&v_onDelete))) { v_canDelete.clone() } else { v_onDelete.clone() });
+    if truthy(&V::Bool(truthy(&v_t_18))) {
         v_t_17 = v_hover.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_17.clone())))) {
+        if truthy(&not(&V::Bool(truthy(&v_t_17)))) {
             v_left_16 = n(-1.0_f64);
-            v_port_15 = adapters::port("immutable.indexOf", &[member(&v_p.clone(), &s("className"))?, s("-active")], "p.className.indexOf")?;
-            v_t_17 = V::Bool(!strict_eq(&v_left_16.clone(), &v_port_15.clone()));
+            v_port_15 = adapters::port("immutable.indexOf", &[member(&v_p, &crate::lit!("className"))?, crate::lit!("-active")], "p.className.indexOf")?;
+            v_t_17 = V::Bool(!strict_eq(&v_left_16, &v_port_15));
         }
         v_t_18 = v_t_17.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_18.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_18))) {
         v_port_19 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_port_20 = adapters::port("@mui/icons-material/Delete.value.Delete", &[], "")?;
-        v_port_21 = adapters::port("framework.element", &[v_port_20.clone(), obj(vec![("fontSize", s("inherit"))])], "")?;
-        v_port_22 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("size", s("small")), ("style", obj(vec![("position", s("absolute")), ("zIndex", n(100.0_f64)), ("bottom", n(-30.0_f64)), ("padding", n(6.0_f64))])), ("onClick", proc_value(p_NumberSlider_ThumbComponent_lambda_162, vec![v_onDelete.clone(), v_p.clone()], ""))]), v_port_21.clone()], "")?;
+        v_port_21 = adapters::port("framework.element", &[v_port_20.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
+        v_port_22 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("size", crate::lit!("small")), ("style", obj(vec![("position", crate::lit!("absolute")), ("zIndex", n(100.0_f64)), ("bottom", n(-30.0_f64)), ("padding", n(6.0_f64))])), ("onClick", proc_value(p_NumberSlider_ThumbComponent_lambda_162, vec![v_onDelete.clone(), v_p.clone()], ""))]), v_port_21.clone()], "")?;
         v_t_23 = v_port_22.clone();
     } else {
         v_t_23 = V::Null;
     }
-    v_port_24 = adapters::port("framework.element", &[v_port_14.clone(), merge_maps(&arr(vec![v_p.clone(), obj(vec![("onFocus", (if truthy(&V::Bool(truthy(&v_onDelete.clone()))) { proc_value(p_NumberSlider_ThumbComponent_lambda_158, vec![v_setHover.clone()], "") } else { V::Undef })), ("onBlur", (if truthy(&V::Bool(truthy(&v_onDelete.clone()))) { proc_value(p_NumberSlider_ThumbComponent_lambda_159, vec![v_setHover.clone()], "") } else { V::Undef })), ("onMouseEnter", (if truthy(&V::Bool(truthy(&v_onDelete.clone()))) { proc_value(p_NumberSlider_ThumbComponent_lambda_160, vec![v_setHover.clone()], "") } else { V::Undef })), ("onMouseLeave", (if truthy(&V::Bool(truthy(&v_onDelete.clone()))) { proc_value(p_NumberSlider_ThumbComponent_lambda_161, vec![v_setHover.clone()], "") } else { V::Undef }))])]))?, v_children.clone(), v_t_23.clone()], "")?;
+    v_port_24 = adapters::port("framework.element", &[v_port_14.clone(), merge_maps(&arr(vec![v_p.clone(), obj(vec![("onFocus", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_158, vec![v_setHover.clone()], "") } else { V::Undef })), ("onBlur", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_159, vec![v_setHover.clone()], "") } else { V::Undef })), ("onMouseEnter", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_160, vec![v_setHover.clone()], "") } else { V::Undef })), ("onMouseLeave", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_161, vec![v_setHover.clone()], "") } else { V::Undef }))])]))?, v_children.clone(), v_t_23.clone()], "")?;
     return Ok(v_port_24.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2606,7 +2606,7 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_127(bound: &[V], args: &[V]) -
     let mut v_schema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
     let mut v_required = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 3) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("update")), ("updater", proc_value(p_NumberSlider_NumberSliderRenderer_lambda_127_lambda_163, vec![v_index.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_NumberSlider_NumberSliderRenderer_lambda_127_lambda_163, vec![v_index.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2628,21 +2628,21 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_128(bound: &[V], args: &[V]) -
     let mut v_port_4: V = V::Undef;
     let mut v_field_6: V = V::Undef;
     let mut v_called_5: V = V::Undef;
-    v_t_2 = not(&V::Bool(truthy(&v_listMode.clone())));
-    if truthy(&v_t_2.clone()) {
-        v_port_1 = adapters::port("js.isNaN", &[arith("mul", &v_newValue.clone(), &n(1.0_f64))?], "isNaN")?;
+    v_t_2 = not(&V::Bool(truthy(&v_listMode)));
+    if truthy(&v_t_2) {
+        v_port_1 = adapters::port("js.isNaN", &[arith("mul", &v_newValue, &n(1.0_f64))?], "isNaN")?;
         v_t_2 = v_port_1.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_2.clone()))) {
-        v_port_3 = adapters::port("js.console.error", &[s("Invalid Type: input not a number in:"), member(&v_e.clone(), &s("target"))?, v_newValue.clone()], "console.error")?;
+    if truthy(&V::Bool(truthy(&v_t_2))) {
+        v_port_3 = adapters::port("js.console.error", &[crate::lit!("Invalid Type: input not a number in:"), member(&v_e, &crate::lit!("target"))?, v_newValue.clone()], "console.error")?;
         return Ok(V::Undef);
     } else {
-        v_port_4 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
-        if truthy(&V::Bool(truthy(&v_port_4.clone()))) {
+        v_port_4 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+        if truthy(&V::Bool(truthy(&v_port_4))) {
             return Ok(V::Undef);
         } else {
             v_field_6 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_128_lambda_164, vec![v_listMode.clone(), v_newValue.clone()], "updater");
-            v_called_5 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("update")), ("updater", v_field_6.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+            v_called_5 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_6.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
             return Ok(V::Undef);
         }
     }
@@ -2660,7 +2660,7 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_129(bound: &[V], args: &[V]) -
     let mut v_schema = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_required = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 5) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("update")), ("updater", proc_value(p_NumberSlider_NumberSliderRenderer_lambda_129_lambda_165, vec![v_min.clone(), v_defaultVal.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_NumberSlider_NumberSliderRenderer_lambda_129_lambda_165, vec![v_min.clone(), v_defaultVal.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2671,7 +2671,7 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_129(bound: &[V], args: &[V]) -
 pub fn p_NumberSlider_ThumbComponent_lambda_158(bound: &[V], args: &[V]) -> R {
     let mut v_setHover = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setHover.clone(), &[V::Bool(true)], "setHover")?;
+    v_called_1 = call_text(&v_setHover, &[V::Bool(true)], "setHover")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2682,7 +2682,7 @@ pub fn p_NumberSlider_ThumbComponent_lambda_158(bound: &[V], args: &[V]) -> R {
 pub fn p_NumberSlider_ThumbComponent_lambda_159(bound: &[V], args: &[V]) -> R {
     let mut v_setHover = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setHover.clone(), &[V::Bool(false)], "setHover")?;
+    v_called_1 = call_text(&v_setHover, &[V::Bool(false)], "setHover")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2693,7 +2693,7 @@ pub fn p_NumberSlider_ThumbComponent_lambda_159(bound: &[V], args: &[V]) -> R {
 pub fn p_NumberSlider_ThumbComponent_lambda_160(bound: &[V], args: &[V]) -> R {
     let mut v_setHover = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setHover.clone(), &[V::Bool(true)], "setHover")?;
+    v_called_1 = call_text(&v_setHover, &[V::Bool(true)], "setHover")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2704,7 +2704,7 @@ pub fn p_NumberSlider_ThumbComponent_lambda_160(bound: &[V], args: &[V]) -> R {
 pub fn p_NumberSlider_ThumbComponent_lambda_161(bound: &[V], args: &[V]) -> R {
     let mut v_setHover = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setHover.clone(), &[V::Bool(false)], "setHover")?;
+    v_called_1 = call_text(&v_setHover, &[V::Bool(false)], "setHover")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2716,7 +2716,7 @@ pub fn p_NumberSlider_ThumbComponent_lambda_162(bound: &[V], args: &[V]) -> R {
     let mut v_onDelete = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_p = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onDelete.clone(), &[member(&v_p.clone(), &s("data-index"))?], "onDelete")?;
+    v_called_1 = call_text(&v_onDelete, &[member(&v_p, &crate::lit!("data-index"))?], "onDelete")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2731,8 +2731,8 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_127_lambda_163(bound: &[V], ar
     let mut v_part_2: V = V::Undef;
     let mut v_storeValue: V = V::Undef;
     let mut v_port_3: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_storeValue = v_part_2.clone();
     v_port_3 = adapters::port("immutable.splice", &[v_storeValue.clone(), v_index.clone(), n(1.0_f64)], "storeValue.splice")?;
     return Ok(obj(vec![("value", v_port_3.clone())]));
@@ -2747,11 +2747,11 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_128_lambda_164(bound: &[V], ar
     let mut v_newValue = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_port_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
-    if truthy(&V::Bool(truthy(&v_listMode.clone()))) {
+    if truthy(&V::Bool(truthy(&v_listMode))) {
         v_port_1 = adapters::port("immutable.List", &[v_newValue.clone()], "List")?;
         v_t_2 = v_port_1.clone();
     } else {
-        v_t_2 = arith("mul", &v_newValue.clone(), &n(1.0_f64))?;
+        v_t_2 = arith("mul", &v_newValue, &n(1.0_f64))?;
     }
     return Ok(obj(vec![("value", v_t_2.clone())]));
     #[allow(unreachable_code)]
@@ -2771,10 +2771,10 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_129_lambda_165(bound: &[V], ar
     let mut v_t_6: V = V::Undef;
     let mut v_port_4: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_storeValue = v_part_2.clone();
-    if truthy(&V::Bool(truthy(&v_storeValue.clone()))) {
+    if truthy(&V::Bool(truthy(&v_storeValue))) {
         v_port_3 = adapters::port("immutable.push", &[v_storeValue.clone(), v_min.clone()], "storeValue.push")?;
         v_t_6 = v_port_3.clone();
     } else {
@@ -2803,16 +2803,16 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListWrapper(bound: 
     let mut v_port_7: V = V::Undef;
     let mut v_t_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("internalValue"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("internalValue"))?;
     v_internalValue = v_part_3.clone();
-    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("value"), s("internalValue")])], "")?;
+    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("value"), crate::lit!("internalValue")])], "")?;
     v_props = v_port_4.clone();
     v_value_5 = p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value(&[], &[])?;
     v_port_6 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_6.clone()))) {
+    if truthy(&V::Bool(truthy(&v_port_6))) {
         v_port_7 = adapters::port("immutable.size", &[v_value.clone()], "")?;
         v_t_8 = v_port_7.clone();
     } else {
@@ -2829,12 +2829,12 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListWrapper(bound: 
 pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner, vec![], "SimpleListInner"), p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value"))?);
+        let _ = put(&v_app, &crate::lit!("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2931,116 +2931,116 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner(bound: &[
     let mut v_port_61: V = V::Undef;
     let mut v_t_62: V = V::Undef;
     let mut v_port_63: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("storeKeys"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("listSize"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("listSize"))?;
     v_listSize = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("btnAddShowLabel"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("btnAddShowLabel"))?;
     v_btnAddShowLabel = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("btnAddStyle"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("btnAddStyle"))?;
     v_btnAddStyle = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("btnSize"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSizeProp = v_part_13.clone();
-    v_part_14 = member(&v_arg_0.clone(), &s("btnVariant"))?;
+    v_part_14 = member(&v_arg_0, &crate::lit!("btnVariant"))?;
     v_btnVariantProp = v_part_14.clone();
-    v_part_15 = member(&v_arg_0.clone(), &s("btnColor"))?;
+    v_part_15 = member(&v_arg_0, &crate::lit!("btnColor"))?;
     v_btnColorProp = v_part_15.clone();
-    v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("btnSize")])], "schema.getIn")?;
-    v_t_17 = (if truthy(&V::Bool(truthy(&v_port_16.clone()))) { v_port_16.clone() } else { v_btnSizeProp.clone() });
-    v_btnSize = (if truthy(&V::Bool(truthy(&v_t_17.clone()))) { v_t_17.clone() } else { s("small") });
-    v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("btnVariant")])], "schema.getIn")?;
-    v_t_19 = (if truthy(&V::Bool(truthy(&v_port_18.clone()))) { v_port_18.clone() } else { v_btnVariantProp.clone() });
-    v_btnVariant = (if truthy(&V::Bool(truthy(&v_t_19.clone()))) { v_t_19.clone() } else { V::Undef });
-    v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("btnColor")])], "schema.getIn")?;
-    v_t_21 = (if truthy(&V::Bool(truthy(&v_port_20.clone()))) { v_port_20.clone() } else { v_btnColorProp.clone() });
-    v_btnColor = (if truthy(&V::Bool(truthy(&v_t_21.clone()))) { v_t_21.clone() } else { V::Undef });
-    v_port_22 = adapters::port("immutable.get", &[v_schema.clone(), s("notAddable")], "schema.get")?;
+    v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
+    v_t_17 = (if truthy(&V::Bool(truthy(&v_port_16))) { v_port_16.clone() } else { v_btnSizeProp.clone() });
+    v_btnSize = (if truthy(&V::Bool(truthy(&v_t_17))) { v_t_17.clone() } else { crate::lit!("small") });
+    v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnVariant")])], "schema.getIn")?;
+    v_t_19 = (if truthy(&V::Bool(truthy(&v_port_18))) { v_port_18.clone() } else { v_btnVariantProp.clone() });
+    v_btnVariant = (if truthy(&V::Bool(truthy(&v_t_19))) { v_t_19.clone() } else { V::Undef });
+    v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnColor")])], "schema.getIn")?;
+    v_t_21 = (if truthy(&V::Bool(truthy(&v_port_20))) { v_port_20.clone() } else { v_btnColorProp.clone() });
+    v_btnColor = (if truthy(&V::Bool(truthy(&v_t_21))) { v_t_21.clone() } else { V::Undef });
+    v_port_22 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("notAddable")], "schema.get")?;
     v_notAddable = v_port_22.clone();
-    v_port_23 = adapters::port("immutable.get", &[v_schema.clone(), s("notDeletable")], "schema.get")?;
+    v_port_23 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("notDeletable")], "schema.get")?;
     v_notDeletable = v_port_23.clone();
-    v_port_24 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
+    v_port_24 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_readOnly = v_port_24.clone();
-    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("InfoRenderer"))? });
-    v_canAdd = { let t = not(&V::Bool(truthy(&v_readOnly.clone()))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable.clone()))) } else { t } };
+    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("InfoRenderer"))? });
+    v_canAdd = { let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable))) } else { t } };
     v_port_25 = adapters::port("@mui/material/FormControl.value.FormControl", &[], "")?;
-    v_t_26 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_port_27 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("hideTitle")])], "schema.getIn")?;
-    if truthy(&not(&V::Bool(truthy(&v_port_27.clone())))) {
+    v_t_26 = not(&V::Bool(truthy(&v_valid)));
+    v_port_27 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], "schema.getIn")?;
+    if truthy(&not(&V::Bool(truthy(&v_port_27)))) {
         v_port_28 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         v_port_29 = adapters::port("@mui/material/FormLabel.value.FormLabel", &[], "")?;
         v_port_30 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_31 = adapters::port("framework.element", &[v_port_29.clone(), obj(vec![("component", s("legend"))]), v_port_30.clone()], "")?;
+        v_port_31 = adapters::port("framework.element", &[v_port_29.clone(), obj(vec![("component", crate::lit!("legend"))]), v_port_30.clone()], "")?;
         v_port_32 = adapters::port("framework.element", &[v_port_28.clone(), V::Null, v_port_31.clone()], "")?;
         v_t_33 = v_port_32.clone();
     } else {
         v_t_33 = V::Null;
     }
     v_t_36 = v_InfoRenderer.clone();
-    if truthy(&V::Bool(truthy(&v_t_36.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_t_36))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_35 = V::Undef;
         } else {
-            v_port_34 = adapters::port("immutable.get", &[v_schema.clone(), s("info")], "schema?.get")?;
+            v_port_34 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("info")], "schema?.get")?;
             v_opt_35 = v_port_34.clone();
         }
         v_t_36 = v_opt_35.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_36.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_36))) {
         v_port_37 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-        v_port_38 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", s("preview")), ("openAs", s("embed")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
+        v_port_38 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", crate::lit!("preview")), ("openAs", crate::lit!("embed")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
         v_port_39 = adapters::port("framework.element", &[v_port_37.clone(), V::Null, v_port_38.clone()], "")?;
         v_t_40 = v_port_39.clone();
     } else {
         v_t_40 = V::Undef;
     }
-    if truthy(&V::Bool(truthy(&v_listSize.clone()))) {
+    if truthy(&V::Bool(truthy(&v_listSize))) {
         v_port_41 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-        v_port_42 = adapters::port("js.Array", &[(if truthy(&V::Bool(truthy(&v_listSize.clone()))) { v_listSize.clone() } else { n(0.0_f64) })], "Array")?;
+        v_port_42 = adapters::port("js.Array", &[(if truthy(&V::Bool(truthy(&v_listSize))) { v_listSize.clone() } else { n(0.0_f64) })], "Array")?;
         v_port_43 = adapters::port("js.Array.from", &[v_port_42.clone()], "Array.from")?;
-        if truthy(&{ let t = not(&V::Bool(strict_eq(&kind_of(&v_port_43.clone()), &s("list")))); if truthy(&t) { not(&V::Bool(strict_eq(&kind_of(&property(&v_port_43.clone(), &s("map"))?), &s("function")))) } else { t } }) {
-            v_port_46 = adapters::port("js.new.TypeError", &[s("Array.from(Array(listSize || 0)).map is not a function")], "")?;
+        if truthy(&{ let t = not(&V::Bool(strict_eq(&kind_of(&v_port_43), &crate::lit!("list")))); if truthy(&t) { not(&V::Bool(strict_eq(&kind_of(&property(&v_port_43, &crate::lit!("map"))?), &crate::lit!("function")))) } else { t } }) {
+            v_port_46 = adapters::port("js.new.TypeError", &[crate::lit!("Array.from(Array(listSize || 0)).map is not a function")], "")?;
             return Err(v_port_46.clone());
         } else {
             v_acc_45 = arr(vec![]);
             v_i_44 = n(1.0_f64);
-            while truthy(&compare("le", &v_i_44.clone(), &count(&coalesce(&v_port_43.clone(), &arr(vec![])))?)?) {
-                v__itemVal = at(&v_port_43.clone(), &v_i_44.clone())?;
-                v_i = arith("sub", &v_i_44.clone(), &n(1.0_f64))?;
+            while truthy(&compare("le", &v_i_44, &count(&coalesce(&v_port_43, &arr(vec![])))?)?) {
+                v__itemVal = at(&v_port_43, &v_i_44)?;
+                v_i = arith("sub", &v_i_44, &n(1.0_f64))?;
                 v_value_47 = p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value(&[], &[])?;
                 v_port_48 = adapters::port("framework.element", &[v_value_47.clone(), obj(vec![("key", v_i.clone()), ("index", v_i.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone()), ("btnSize", v_btnSize.clone()), ("notDeletable", v_notDeletable.clone()), ("readOnly", v_readOnly.clone()), ("required", v_required.clone()), ("onChange", v_onChange.clone())])], "")?;
-                v_acc_45 = append(&v_acc_45.clone(), &[v_port_48.clone()])?;
-                v_i_44 = add(&v_i_44.clone(), &n(1.0_f64))?;
+                v_acc_45 = append(&v_acc_45, &[v_port_48.clone()])?;
+                v_i_44 = add(&v_i_44, &n(1.0_f64))?;
             }
-            v_port_49 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("display", s("flex")), ("flexDirection", s("column")), ("rowGap", n(2.0_f64))]), v_acc_45.clone()], "")?;
+            v_port_49 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("display", crate::lit!("flex")), ("flexDirection", crate::lit!("column")), ("rowGap", n(2.0_f64))]), v_acc_45.clone()], "")?;
             v_t_50 = v_port_49.clone();
         }
     } else {
         v_t_50 = V::Null;
     }
-    v_t_51 = (if truthy(&{ let t = V::Bool(strict_eq(&v_errors.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors.clone()) } }) { V::Undef } else { member(&v_errors.clone(), &s("size"))? });
-    if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_51.clone()))) { v_t_51.clone() } else { v_canAdd.clone() })))) {
+    v_t_51 = (if truthy(&{ let t = V::Bool(strict_eq(&v_errors, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors) } }) { V::Undef } else { member(&v_errors, &crate::lit!("size"))? });
+    if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_51))) { v_t_51.clone() } else { v_canAdd.clone() })))) {
         v_port_52 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-        if truthy(&V::Bool(truthy(&v_canAdd.clone()))) {
+        if truthy(&V::Bool(truthy(&v_canAdd))) {
             v_prop_53 = proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_166, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
             v_port_54 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
-            v_port_55 = adapters::port("immutable.get", &[v_schema.clone(), s("tableActionLabels")], "schema.get")?;
+            v_port_55 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("tableActionLabels")], "schema.get")?;
             v_port_56 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_port_55.clone())])], "Map")?;
-            v_port_57 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.add-entry")), ("context", v_port_56.clone())])], "")?;
+            v_port_57 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-entry")), ("context", v_port_56.clone())])], "")?;
             v_port_58 = adapters::port("framework.element", &[declared_value(proc_value(p_ListButton_ListButton, vec![], "ListButton"), p_ListButton_ListButton as ProcFn), obj(vec![("onClick", v_prop_53.clone()), ("btnSize", v_btnSize.clone()), ("btnVariant", v_btnVariant.clone()), ("btnColor", v_btnColor.clone()), ("showLabel", v_btnAddShowLabel.clone()), ("style", v_btnAddStyle.clone()), ("Icon", v_port_54.clone()), ("title", v_port_57.clone())])], "")?;
             v_t_59 = v_port_58.clone();
         } else {
@@ -3052,7 +3052,7 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner(bound: &[
     } else {
         v_t_62 = V::Null;
     }
-    v_port_63 = adapters::port("framework.element", &[v_port_25.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_26.clone()) { v_showValidity.clone() } else { v_t_26.clone() })), ("component", s("fieldset")), ("sx", obj(vec![("width", s("100%")), ("display", s("flex")), ("flexDirection", s("column")), ("rowGap", n(1.0_f64))]))]), v_t_33.clone(), v_t_40.clone(), v_t_50.clone(), v_t_62.clone()], "")?;
+    v_port_63 = adapters::port("framework.element", &[v_port_25.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_26) { v_showValidity.clone() } else { v_t_26.clone() })), ("component", crate::lit!("fieldset")), ("sx", obj(vec![("width", crate::lit!("100%")), ("display", crate::lit!("flex")), ("flexDirection", crate::lit!("column")), ("rowGap", n(1.0_f64))]))]), v_t_33.clone(), v_t_40.clone(), v_t_50.clone(), v_t_62.clone()], "")?;
     return Ok(v_port_63.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3063,12 +3063,12 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner(bound: &[
 pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase, vec![], "SimpleListItemBase"), p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value"))?);
+        let _ = put(&v_app, &crate::lit!("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3082,7 +3082,7 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_16
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", s("list-item-add")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-add")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3125,43 +3125,43 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase(bound:
     let mut v_port_22: V = V::Undef;
     let mut v_t_23: V = V::Undef;
     let mut v_port_24: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("showValidity"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("showValidity"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("notDeletable"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("notDeletable"))?;
     v_notDeletable = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("readOnly"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("readOnly"))?;
     v_readOnly = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("index"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("index"))?;
     v_index = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("btnSize"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSize = v_part_10.clone();
     v_port_11 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    v_port_12 = adapters::port("immutable.get", &[v_schema.clone(), s("items")], "schema.get")?;
+    v_port_12 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
     v_port_13 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_index.clone()], "storeKeys.push")?;
     v_port_14 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("showValidity", v_showValidity.clone()), ("noGrid", V::Bool(true)), ("schema", v_port_12.clone()), ("parentSchema", v_schema.clone()), ("storeKeys", v_port_13.clone())])], "")?;
-    v_port_15 = adapters::port("framework.element", &[s("div"), obj(vec![("style", obj(vec![("display", s("flex")), ("flexDirection", s("column")), ("flexGrow", n(2.0_f64))]))]), v_port_14.clone()], "")?;
-    if truthy(&{ let t = not(&V::Bool(truthy(&v_readOnly.clone()))); if truthy(&t) { not(&V::Bool(truthy(&v_notDeletable.clone()))) } else { t } }) {
+    v_port_15 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("style", obj(vec![("display", crate::lit!("flex")), ("flexDirection", crate::lit!("column")), ("flexGrow", n(2.0_f64))]))]), v_port_14.clone()], "")?;
+    if truthy(&{ let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notDeletable))) } else { t } }) {
         v_port_16 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_prop_17 = proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_218, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_required.clone()], "");
-        v_port_18 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.remove-entry"))])], "")?;
+        v_port_18 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.remove-entry"))])], "")?;
         v_port_19 = adapters::port("@mui/icons-material/Remove.value.Remove", &[], "")?;
-        v_port_20 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("fontSize", s("inherit")), ("style", obj(vec![("margin", n(2.0_f64))]))])], "")?;
+        v_port_20 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("fontSize", crate::lit!("inherit")), ("style", obj(vec![("margin", n(2.0_f64))]))])], "")?;
         v_port_21 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_18.clone())]), v_port_20.clone()], "")?;
-        v_port_22 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("onClick", v_prop_17.clone()), ("size", (if truthy(&V::Bool(truthy(&v_btnSize.clone()))) { v_btnSize.clone() } else { s("small") })), ("style", obj(vec![("margin", s("auto 6px")), ("flexShrink", n(0.0_f64))]))]), v_port_21.clone()], "")?;
+        v_port_22 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("onClick", v_prop_17.clone()), ("size", (if truthy(&V::Bool(truthy(&v_btnSize))) { v_btnSize.clone() } else { crate::lit!("small") })), ("style", obj(vec![("margin", crate::lit!("auto 6px")), ("flexShrink", n(0.0_f64))]))]), v_port_21.clone()], "")?;
         v_t_23 = v_port_22.clone();
     } else {
         v_t_23 = V::Null;
     }
-    v_port_24 = adapters::port("framework.element", &[v_port_11.clone(), obj(vec![("style", obj(vec![("display", s("flex"))]))]), v_port_15.clone(), v_t_23.clone()], "")?;
+    v_port_24 = adapters::port("framework.element", &[v_port_11.clone(), obj(vec![("style", obj(vec![("display", crate::lit!("flex"))]))]), v_port_15.clone(), v_t_23.clone()], "")?;
     return Ok(v_port_24.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3176,7 +3176,7 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda
     let mut v_schema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_required = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", s("list-item-delete")), ("index", v_index.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-delete")), ("index", v_index.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3199,16 +3199,16 @@ pub fn p_GenericList_GenericList(bound: &[V], args: &[V]) -> R {
     let mut v_t_8: V = V::Undef;
     let mut v_value_9: V = V::Undef;
     let mut v_port_10: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("internalValue"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("internalValue"))?;
     v_internalValue = v_part_3.clone();
-    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("value"), s("internalValue")])], "")?;
+    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("value"), crate::lit!("internalValue")])], "")?;
     v_props = v_port_4.clone();
     v_value_5 = p_GenericList_GenericListContentMemo_value(&[], &[])?;
     v_port_6 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_6.clone()))) {
+    if truthy(&V::Bool(truthy(&v_port_6))) {
         v_port_7 = adapters::port("immutable.size", &[v_value.clone()], "")?;
         v_t_8 = v_port_7.clone();
     } else {
@@ -3226,12 +3226,12 @@ pub fn p_GenericList_GenericList(bound: &[V], args: &[V]) -> R {
 pub fn p_GenericList_GenericListContentMemo_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("GenericList_GenericListContentMemo_value"))?) {
-        return Ok(property(&v_app.clone(), &s("GenericList_GenericListContentMemo_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("GenericList_GenericListContentMemo_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("GenericList_GenericListContentMemo_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_GenericListContent_GenericListContent, vec![], "GenericListContent"), p_GenericListContent_GenericListContent as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("GenericList_GenericListContentMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("GenericList_GenericListContentMemo_value"))?);
+        let _ = put(&v_app, &crate::lit!("GenericList_GenericListContentMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("GenericList_GenericListContentMemo_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3285,61 +3285,61 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound: &
     let mut v_port_31: V = V::Undef;
     let mut v_port_32: V = V::Undef;
     let mut v_port_33: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("row"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("row"))?;
     v_row = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_10.clone();
-    v_port_11 = adapters::port("immutable.get", &[v_schema.clone(), s("items")], "schema.get")?;
+    v_port_11 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
     v_r_12 = p_useOptionsFromSchema_useOptionsFromSchema(&[], &[v_storeKeys.clone(), v_port_11.clone()])?;
-    v_check_13 = destructure(&v_r_12.clone(), &s("valueSchemas"), &V::Null)?;
-    v_part_14 = member(&v_r_12.clone(), &s("valueSchemas"))?;
+    v_check_13 = destructure(&v_r_12, &crate::lit!("valueSchemas"), &V::Null)?;
+    v_part_14 = member(&v_r_12, &crate::lit!("valueSchemas"))?;
     v_valueSchemas = v_part_14.clone();
-    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("InfoRenderer"))? });
+    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("InfoRenderer"))? });
     v_port_15 = adapters::port("@mui/material/FormControl.value.FormControl", &[], "")?;
-    v_t_16 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_port_17 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("dense")])], "schema.getIn")?;
-    v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
+    v_t_16 = not(&V::Bool(truthy(&v_valid)));
+    v_port_17 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("dense")])], "schema.getIn")?;
+    v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_port_19 = adapters::port("@mui/material/FormLabel.value.FormLabel", &[], "")?;
     v_port_20 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
     v_t_23 = v_InfoRenderer.clone();
-    if truthy(&V::Bool(truthy(&v_t_23.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_t_23))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_22 = V::Undef;
         } else {
-            v_port_21 = adapters::port("immutable.get", &[v_schema.clone(), s("info")], "schema?.get")?;
+            v_port_21 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("info")], "schema?.get")?;
             v_opt_22 = v_port_21.clone();
         }
         v_t_23 = v_opt_22.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_23.clone()))) {
-        v_port_24 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", s("icon")), ("openAs", s("modal")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone()), ("align", s("right")), ("dense", V::Bool(true))])], "")?;
+    if truthy(&V::Bool(truthy(&v_t_23))) {
+        v_port_24 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", crate::lit!("icon")), ("openAs", crate::lit!("modal")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone()), ("align", crate::lit!("right")), ("dense", V::Bool(true))])], "")?;
         v_t_25 = v_port_24.clone();
     } else {
         v_t_25 = V::Undef;
     }
-    v_port_26 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("component", s("legend")), ("style", obj(vec![("width", s("100%"))]))]), v_port_20.clone(), v_t_25.clone()], "")?;
+    v_port_26 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("component", crate::lit!("legend")), ("style", obj(vec![("width", crate::lit!("100%"))]))]), v_port_20.clone(), v_t_25.clone()], "")?;
     v_port_27 = adapters::port("@mui/material/FormGroup.value.FormGroup", &[], "")?;
     v_value_28 = p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value(&[], &[])?;
-    v_port_29 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
+    v_port_29 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_port_30 = adapters::port("framework.element", &[v_value_28.clone(), obj(vec![("valueSchemas", v_valueSchemas.clone()), ("storeKeys", v_storeKeys.clone()), ("keysToName", v_keysToName.clone()), ("required", v_required.clone()), ("schema", v_schema.clone()), ("disabled", v_port_29.clone())])], "")?;
     v_port_31 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("row", v_row.clone())]), v_port_30.clone()], "")?;
     v_port_32 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
-    v_port_33 = adapters::port("framework.element", &[v_port_15.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_16.clone()) { v_showValidity.clone() } else { v_t_16.clone() })), ("component", s("fieldset")), ("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_port_17.clone()))) { s("small") } else { V::Undef })), ("disabled", v_port_18.clone())]), v_port_26.clone(), v_port_31.clone(), v_port_32.clone()], "")?;
+    v_port_33 = adapters::port("framework.element", &[v_port_15.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_16) { v_showValidity.clone() } else { v_t_16.clone() })), ("component", crate::lit!("fieldset")), ("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_port_17))) { crate::lit!("small") } else { V::Undef })), ("disabled", v_port_18.clone())]), v_port_26.clone(), v_port_31.clone(), v_port_32.clone()], "")?;
     return Ok(v_port_33.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3351,13 +3351,13 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_va
     let mut v_r_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value"))?) {
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase, vec![], "OptionsCheckValuesBase"), p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase as ProcFn)])?;
         v_r_2 = p_extractValue_extractValue(&[], &[v_r_1.clone()])?;
-        let _ = put(&v_app.clone(), &s("ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value"), v_r_2.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value"))?);
+        let _ = put(&v_app, &crate::lit!("ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value"), v_r_2.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3387,24 +3387,24 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBas
     let mut v_port_10: V = V::Undef;
     let mut v_port_11: V = V::Undef;
     let mut v_t_12: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("valueSchemas"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("valueSchemas"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("valueSchemas"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("valueSchemas"))?;
     v_valueSchemas = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("value"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_parentSchema = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("disabled"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("disabled"))?;
     v_disabled = v_part_9.clone();
-    if truthy(&V::Bool(truthy(&v_valueSchemas.clone()))) {
+    if truthy(&V::Bool(truthy(&v_valueSchemas))) {
         v_port_10 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_169, vec![v_value.clone(), v_disabled.clone(), v_storeKeys.clone(), v_keysToName.clone(), v_onChange.clone(), v_parentSchema.clone(), v_required.clone()], "")], "valueSchemas.map")?;
         v_port_11 = adapters::port("immutable.valueSeq", &[v_port_10.clone()], "")?;
         v_t_12 = v_port_11.clone();
@@ -3449,38 +3449,38 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBas
     let mut v_port_12: V = V::Undef;
     let mut v_port_14: V = V::Undef;
     let mut v_port_15: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_oneOfVal = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("text"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("text"))?;
     v_text = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("fallback"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("fallback"))?;
     v_fallback = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("context"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("context"))?;
     v_context = v_part_6.clone();
     v_r_7 = p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_checkActive(&[], &[v_value.clone(), v_oneOfVal.clone()])?;
     v_isActive = v_r_7.clone();
     v_t_10 = v_disabled.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_10.clone())))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&not(&V::Bool(truthy(&v_t_10)))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_9 = V::Undef;
         } else {
-            v_port_8 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema?.get")?;
+            v_port_8 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema?.get")?;
             v_opt_9 = v_port_8.clone();
         }
         v_t_10 = v_opt_9.clone();
     }
     v_prop_11 = proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_169_lambda_202, vec![v_onChange.clone(), v_storeKeys.clone(), v_oneOfVal.clone(), v_parentSchema.clone(), v_required.clone()], "");
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_13 = V::Undef;
     } else {
-        v_port_12 = adapters::port("immutable.get", &[v_schema.clone(), s("t")], "schema?.get")?;
+        v_port_12 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("t")], "schema?.get")?;
         v_opt_13 = v_port_12.clone();
     }
     v_port_14 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("schema", v_opt_13.clone()), ("text", v_text.clone()), ("context", v_context.clone()), ("fallback", v_fallback.clone())])], "")?;
-    v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionCheck, vec![], "OptionCheck"), p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionCheck as ProcFn), obj(vec![("key", v_i.clone()), ("checked", v_isActive.clone()), ("disabled", V::Bool(truthy(&v_t_10.clone()))), ("storeKeys", v_storeKeys.clone()), ("keysToName", v_keysToName.clone()), ("onChange", v_prop_11.clone()), ("label", v_port_14.clone())])], "")?;
+    v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionCheck, vec![], "OptionCheck"), p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionCheck as ProcFn), obj(vec![("key", v_i.clone()), ("checked", v_isActive.clone()), ("disabled", V::Bool(truthy(&v_t_10))), ("storeKeys", v_storeKeys.clone()), ("keysToName", v_keysToName.clone()), ("onChange", v_prop_11.clone()), ("label", v_port_14.clone())])], "")?;
     return Ok(v_port_15.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3495,12 +3495,12 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_checkActive(bound: &[
     let mut v_port_1: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    v_t_2 = (if truthy(&V::Bool(truthy(&v_list.clone()))) { member(&v_list.clone(), &s("contains"))? } else { v_list.clone() });
-    if truthy(&V::Bool(truthy(&v_t_2.clone()))) {
+    v_t_2 = (if truthy(&V::Bool(truthy(&v_list))) { member(&v_list, &crate::lit!("contains"))? } else { v_list.clone() });
+    if truthy(&V::Bool(truthy(&v_t_2))) {
         v_port_1 = adapters::port("immutable.contains", &[v_list.clone(), v_name.clone()], "list.contains")?;
-        v_t_2 = not(&is_undefined(&v_port_1.clone()));
+        v_t_2 = not(&is_undefined(&v_port_1));
     }
-    if truthy(&V::Bool(truthy(&v_t_2.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_2))) {
         v_port_3 = adapters::port("immutable.contains", &[v_list.clone(), v_name.clone()], "list.contains")?;
         v_t_4 = v_port_3.clone();
     } else {
@@ -3535,30 +3535,30 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionCheck(bound: &[
     let mut v_called_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
     let mut v_port_13: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("disabled"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("disabled"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("disabled"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("disabled"))?;
     v_disabled = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("checked"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("checked"))?;
     v_checked = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("label"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("label"))?;
     v_label = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_7.clone();
     v_port_8 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_8.clone();
     v_port_9 = adapters::port("@mui/material/FormControlLabel.value.FormControlLabel", &[], "")?;
     v_port_10 = adapters::port("@mui/material/Checkbox.value.Checkbox", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName) } }) {
         v_called_11 = V::Undef;
     } else {
-        v_called_11 = call_text(&v_keysToName.clone(), &[v_storeKeys.clone()], "keysToName")?;
+        v_called_11 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_port_12 = adapters::port("framework.element", &[v_port_10.clone(), obj(vec![("id", add(&s("uis-"), &v_uid.clone())?), ("checked", v_checked.clone()), ("onChange", v_onChange.clone()), ("disabled", v_disabled.clone()), ("name", v_called_11.clone())])], "")?;
-    v_port_13 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("id", add(&s("uis-"), &v_uid.clone())?), ("control", v_port_12.clone()), ("disabled", v_disabled.clone()), ("label", v_label.clone())])], "")?;
+    v_port_12 = adapters::port("framework.element", &[v_port_10.clone(), obj(vec![("id", add(&crate::lit!("uis-"), &v_uid)?), ("checked", v_checked.clone()), ("onChange", v_onChange.clone()), ("disabled", v_disabled.clone()), ("name", v_called_11.clone())])], "")?;
+    v_port_13 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("id", add(&crate::lit!("uis-"), &v_uid)?), ("control", v_port_12.clone()), ("disabled", v_disabled.clone()), ("label", v_label.clone())])], "")?;
     return Ok(v_port_13.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3575,7 +3575,7 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBas
     let mut v_field_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
     v_field_2 = proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_169_lambda_202_lambda_219, vec![v_oneOfVal.clone()], "updater");
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("update")), ("updater", v_field_2.clone()), ("schema", v_parentSchema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_parentSchema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3596,15 +3596,15 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBas
     let mut v_t_8: V = V::Undef;
     let mut v_port_7: V = V::Undef;
     let mut v_r_9: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
-    if truthy(&is_undefined(&v_part_2.clone())) {
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    if truthy(&is_undefined(&v_part_2)) {
         v_port_3 = adapters::port("immutable.List", &[], "List")?;
         v_part_2 = v_port_3.clone();
     }
     v_val = v_part_2.clone();
     v_r_4 = p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_checkActive(&[], &[v_val.clone(), v_oneOfVal.clone()])?;
-    if truthy(&V::Bool(truthy(&v_r_4.clone()))) {
+    if truthy(&V::Bool(truthy(&v_r_4))) {
         v_port_5 = adapters::port("immutable.indexOf", &[v_val.clone(), v_oneOfVal.clone()], "val.indexOf")?;
         v_port_6 = adapters::port("immutable.delete", &[v_val.clone(), v_port_5.clone()], "val.delete")?;
         v_t_8 = v_port_6.clone();
@@ -3673,80 +3673,80 @@ pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: &
     let mut v_port_35: V = V::Undef;
     let mut v_port_36: V = V::Undef;
     let mut v_port_37: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("value"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("row"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("row"))?;
     v_row = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_12.clone();
     v_r_13 = p_useOptionsFromSchema_useOptionsFromSchema(&[], &[v_storeKeys.clone(), v_schema.clone()])?;
-    v_check_14 = destructure(&v_r_13.clone(), &s("valueSchemas"), &V::Null)?;
-    v_part_15 = member(&v_r_13.clone(), &s("valueSchemas"))?;
+    v_check_14 = destructure(&v_r_13, &crate::lit!("valueSchemas"), &V::Null)?;
+    v_part_15 = member(&v_r_13, &crate::lit!("valueSchemas"))?;
     v_valueSchemas = v_part_15.clone();
-    if truthy(&not(&is_undefined(&v_value.clone()))) {
+    if truthy(&not(&is_undefined(&v_value))) {
         v_t_17 = v_value.clone();
     } else {
-        v_called_16 = method_call(&v_schema.clone(), &s("get"), &[s("default")], false, false, "schema.get")?;
-        v_t_17 = (if truthy(&V::Bool(truthy(&v_called_16.clone()))) { v_called_16.clone() } else { s("") });
+        v_called_16 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("default")], false, false, "schema.get")?;
+        v_t_17 = (if truthy(&V::Bool(truthy(&v_called_16))) { v_called_16.clone() } else { crate::lit!("") });
     }
     v_activeValue = v_t_17.clone();
-    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("InfoRenderer"))? });
+    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("InfoRenderer"))? });
     v_port_18 = adapters::port("@mui/material/FormControl.value.FormControl", &[], "")?;
-    v_t_19 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_called_20 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("dense")])], false, false, "schema.getIn")?;
-    v_called_21 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
+    v_t_19 = not(&V::Bool(truthy(&v_valid)));
+    v_called_20 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("dense")])], false, false, "schema.getIn")?;
+    v_called_21 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
     v_port_22 = adapters::port("@mui/material/FormLabel.value.FormLabel", &[], "")?;
     v_port_23 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
     v_t_26 = v_InfoRenderer.clone();
-    if truthy(&V::Bool(truthy(&v_t_26.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_t_26))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_25 = V::Undef;
         } else {
-            v_called_24 = method_call(&v_schema.clone(), &s("get"), &[s("info")], true, false, "schema?.get")?;
+            v_called_24 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("info")], true, false, "schema?.get")?;
             v_opt_25 = v_called_24.clone();
         }
         v_t_26 = v_opt_25.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_26.clone()))) {
-        v_port_27 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", s("icon")), ("openAs", s("modal")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone()), ("align", s("right")), ("dense", V::Bool(true))])], "")?;
+    if truthy(&V::Bool(truthy(&v_t_26))) {
+        v_port_27 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", crate::lit!("icon")), ("openAs", crate::lit!("modal")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone()), ("align", crate::lit!("right")), ("dense", V::Bool(true))])], "")?;
         v_t_28 = v_port_27.clone();
     } else {
         v_t_28 = V::Undef;
     }
-    v_port_29 = adapters::port("framework.element", &[v_port_22.clone(), obj(vec![("component", s("legend")), ("style", obj(vec![("width", s("100%"))]))]), v_port_23.clone(), v_t_28.clone()], "")?;
+    v_port_29 = adapters::port("framework.element", &[v_port_22.clone(), obj(vec![("component", crate::lit!("legend")), ("style", obj(vec![("width", crate::lit!("100%"))]))]), v_port_23.clone(), v_t_28.clone()], "")?;
     v_port_30 = adapters::port("@mui/material/RadioGroup.value.RadioGroup", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_32 = V::Undef;
     } else {
-        v_called_31 = method_call(&v_valueSchemas.clone(), &s("map"), &[proc_value(p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_68, vec![v_schema.clone(), v_value.clone(), v_activeValue.clone(), v_keysToName.clone(), v_storeKeys.clone(), v_onChange.clone(), v_required.clone()], "")], true, false, "valueSchemas?.map")?;
+        v_called_31 = method_call(&v_valueSchemas, &crate::lit!("map"), &[proc_value(p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_68, vec![v_schema.clone(), v_value.clone(), v_activeValue.clone(), v_keysToName.clone(), v_storeKeys.clone(), v_onChange.clone(), v_required.clone()], "")], true, false, "valueSchemas?.map")?;
         v_opt_32 = v_called_31.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_34 = V::Undef;
     } else {
-        v_called_33 = method_call(&v_opt_32.clone(), &s("valueSeq"), &[], false, false, "")?;
+        v_called_33 = method_call(&v_opt_32, &crate::lit!("valueSeq"), &[], false, false, "")?;
         v_opt_34 = v_called_33.clone();
     }
     v_port_35 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("row", v_row.clone())]), v_opt_34.clone()], "")?;
     v_port_36 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
-    v_port_37 = adapters::port("framework.element", &[v_port_18.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_19.clone()) { v_showValidity.clone() } else { v_t_19.clone() })), ("component", s("fieldset")), ("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_called_20.clone()))) { s("small") } else { V::Undef })), ("disabled", v_called_21.clone())]), v_port_29.clone(), v_port_35.clone(), v_port_36.clone()], "")?;
+    v_port_37 = adapters::port("framework.element", &[v_port_18.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_19) { v_showValidity.clone() } else { v_t_19.clone() })), ("component", crate::lit!("fieldset")), ("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_called_20))) { crate::lit!("small") } else { V::Undef })), ("disabled", v_called_21.clone())]), v_port_29.clone(), v_port_35.clone(), v_port_36.clone()], "")?;
     return Ok(v_port_37.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3785,32 +3785,32 @@ pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_6
     let mut v_called_14: V = V::Undef;
     let mut v_port_16: V = V::Undef;
     let mut v_port_17: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("text"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("text"))?;
     v_text = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("fallback"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("fallback"))?;
     v_fallback = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("context"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("context"))?;
     v_context = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_valueSchema = v_part_6.clone();
     v_port_7 = adapters::port("@mui/material/FormControlLabel.value.FormControlLabel", &[], "")?;
-    v_called_8 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
+    v_called_8 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
     v_port_9 = adapters::port("@mui/material/Radio.value.Radio", &[], "")?;
-    v_called_10 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName.clone()) } }) {
+    v_called_10 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName) } }) {
         v_called_11 = V::Undef;
     } else {
-        v_called_11 = call_text(&v_keysToName.clone(), &[v_storeKeys.clone()], "keysToName")?;
+        v_called_11 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
     v_prop_12 = proc_value(p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_68_lambda_134, vec![v_valueSchema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone()], "");
-    v_port_13 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("value", v_value.clone()), ("disabled", v_called_10.clone()), ("checked", V::Bool(strict_eq(&v_value.clone(), &v_activeValue.clone()))), ("name", v_called_11.clone()), ("onChange", v_prop_12.clone())])], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema.clone()) } }) {
+    v_port_13 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("value", v_value.clone()), ("disabled", v_called_10.clone()), ("checked", V::Bool(strict_eq(&v_value, &v_activeValue))), ("name", v_called_11.clone()), ("onChange", v_prop_12.clone())])], "")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) {
         v_opt_15 = V::Undef;
     } else {
-        v_called_14 = method_call(&v_valueSchema.clone(), &s("get"), &[s("t")], true, false, "valueSchema?.get")?;
+        v_called_14 = method_call(&v_valueSchema, &crate::lit!("get"), &[crate::lit!("t")], true, false, "valueSchema?.get")?;
         v_opt_15 = v_called_14.clone();
     }
     v_port_16 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("schema", v_opt_15.clone()), ("text", v_text.clone()), ("context", v_context.clone()), ("fallback", v_fallback.clone())])], "")?;
@@ -3832,15 +3832,15 @@ pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_6
     let mut v_called_1: V = V::Undef;
     let mut v_t_4: V = V::Undef;
     let mut v_called_3: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) {
         v_opt_2 = V::Undef;
     } else {
-        v_called_1 = method_call(&v_valueSchema.clone(), &s("get"), &[s("readOnly")], true, false, "valueSchema?.get")?;
+        v_called_1 = method_call(&v_valueSchema, &crate::lit!("get"), &[crate::lit!("readOnly")], true, false, "valueSchema?.get")?;
         v_opt_2 = v_called_1.clone();
     }
-    v_t_4 = not(&V::Bool(truthy(&v_opt_2.clone())));
-    if truthy(&v_t_4.clone()) {
-        v_called_3 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("set")), ("schema", v_valueSchema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", v_value.clone())]))])], "onChange")?;
+    v_t_4 = not(&V::Bool(truthy(&v_opt_2)));
+    if truthy(&v_t_4) {
+        v_called_3 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("schema", v_valueSchema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", v_value.clone())]))])], "onChange")?;
         v_t_4 = v_called_3.clone();
     }
     return Ok(v_t_4.clone());
@@ -3908,82 +3908,82 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) -
     let mut v_port_39: V = V::Undef;
     let mut v_port_40: V = V::Undef;
     let mut v_port_41: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("storeKeys"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("value"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("variant"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("variant"))?;
     v_variant = v_part_11.clone();
     v_r_12 = p_UIMeta_useUIMeta(&[], &[])?;
-    v_check_13 = destructure(&v_r_12.clone(), &s("t"), &V::Null)?;
-    v_part_14 = member(&v_r_12.clone(), &s("t"))?;
+    v_check_13 = destructure(&v_r_12, &crate::lit!("t"), &V::Null)?;
+    v_part_14 = member(&v_r_12, &crate::lit!("t"))?;
     v_t = v_part_14.clone();
     v_port_15 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_15.clone();
     v_r_16 = p_useOptionsFromSchema_useOptionsFromSchema(&[], &[v_storeKeys.clone(), v_schema.clone()])?;
-    v_check_17 = destructure(&v_r_16.clone(), &s("valueSchemas"), &V::Null)?;
-    v_part_18 = member(&v_r_16.clone(), &s("valueSchemas"))?;
+    v_check_17 = destructure(&v_r_16, &crate::lit!("valueSchemas"), &V::Null)?;
+    v_part_18 = member(&v_r_16, &crate::lit!("valueSchemas"))?;
     v_valueSchemas = v_part_18.clone();
-    if truthy(&not(&is_undefined(&v_value.clone()))) {
+    if truthy(&not(&is_undefined(&v_value))) {
         v_t_21 = v_value.clone();
     } else {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_20 = V::Undef;
         } else {
-            v_called_19 = method_call(&v_schema.clone(), &s("get"), &[s("default")], true, false, "schema?.get")?;
+            v_called_19 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("default")], true, false, "schema?.get")?;
             v_opt_20 = v_called_19.clone();
         }
-        v_t_21 = (if truthy(&V::Bool(truthy(&v_opt_20.clone()))) { v_opt_20.clone() } else { s("") });
+        v_t_21 = (if truthy(&V::Bool(truthy(&v_opt_20))) { v_opt_20.clone() } else { crate::lit!("") });
     }
     v_currentValue = v_t_21.clone();
-    v_called_22 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("denseOptions")])], false, false, "schema.getIn")?;
+    v_called_22 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("denseOptions")])], false, false, "schema.getIn")?;
     v_denseOptions = v_called_22.clone();
     v_port_23 = adapters::port("@mui/material/FormControl.value.FormControl", &[], "")?;
-    v_t_24 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_called_25 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("dense")])], false, false, "schema.getIn")?;
-    v_called_26 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
+    v_t_24 = not(&V::Bool(truthy(&v_valid)));
+    v_called_25 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("dense")])], false, false, "schema.getIn")?;
+    v_called_26 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
     v_port_27 = adapters::port("@mui/material/InputLabel.value.InputLabel", &[], "")?;
     v_port_28 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-    v_port_29 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("id", add(&add(&s("uis-"), &v_uid.clone())?, &s("-label"))?)]), v_port_28.clone()], "")?;
+    v_port_29 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("id", add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-label"))?)]), v_port_28.clone()], "")?;
     v_port_30 = adapters::port("@mui/material/Select.value.MuiSelect", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName) } }) {
         v_called_31 = V::Undef;
     } else {
-        v_called_31 = call_text(&v_keysToName.clone(), &[v_storeKeys.clone()], "keysToName")?;
+        v_called_31 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
     v_port_32 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-    v_called_33 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
+    v_called_33 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
     v_prop_34 = proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_70, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_36 = V::Undef;
     } else {
-        v_called_35 = method_call(&v_valueSchemas.clone(), &s("map"), &[proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_71, vec![v_value.clone(), v_denseOptions.clone(), v_schema.clone()], "")], true, false, "valueSchemas?.map")?;
+        v_called_35 = method_call(&v_valueSchemas, &crate::lit!("map"), &[proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_71, vec![v_value.clone(), v_denseOptions.clone(), v_schema.clone()], "")], true, false, "valueSchemas?.map")?;
         v_opt_36 = v_called_35.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_38 = V::Undef;
     } else {
-        v_called_37 = method_call(&v_opt_36.clone(), &s("valueSeq"), &[], false, false, "")?;
+        v_called_37 = method_call(&v_opt_36, &crate::lit!("valueSeq"), &[], false, false, "")?;
         v_opt_38 = v_called_37.clone();
     }
-    v_port_39 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("labelId", add(&add(&s("uis-"), &v_uid.clone())?, &s("-label"))?), ("id", add(&s("uis-"), &v_uid.clone())?), ("name", v_called_31.clone()), ("value", v_currentValue.clone()), ("variant", v_variant.clone()), ("label", v_port_32.clone()), ("renderValue", proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_69, vec![v_valueSchemas.clone(), v_t.clone()], "")), ("disabled", v_called_33.clone()), ("onChange", v_prop_34.clone())]), v_opt_38.clone()], "")?;
+    v_port_39 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("labelId", add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-label"))?), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("name", v_called_31.clone()), ("value", v_currentValue.clone()), ("variant", v_variant.clone()), ("label", v_port_32.clone()), ("renderValue", proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_69, vec![v_valueSchemas.clone(), v_t.clone()], "")), ("disabled", v_called_33.clone()), ("onChange", v_prop_34.clone())]), v_opt_38.clone()], "")?;
     v_port_40 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
-    v_port_41 = adapters::port("framework.element", &[v_port_23.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_24.clone()) { v_showValidity.clone() } else { v_t_24.clone() })), ("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_called_25.clone()))) { s("small") } else { V::Undef })), ("disabled", v_called_26.clone()), ("variant", v_variant.clone())]), v_port_29.clone(), v_port_39.clone(), v_port_40.clone()], "")?;
+    v_port_41 = adapters::port("framework.element", &[v_port_23.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_24) { v_showValidity.clone() } else { v_t_24.clone() })), ("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_called_25))) { crate::lit!("small") } else { V::Undef })), ("disabled", v_called_26.clone()), ("variant", v_variant.clone())]), v_port_29.clone(), v_port_39.clone(), v_port_40.clone()], "")?;
     return Ok(v_port_41.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4002,24 +4002,24 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_69(bound: &[V], arg
     let mut v_called_4: V = V::Undef;
     let mut v_called_3: V = V::Undef;
     let mut v_Translated: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_2 = V::Undef;
     } else {
-        v_called_1 = method_call(&v_valueSchemas.clone(), &s("find"), &[proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_69_lambda_135, vec![v_selected.clone()], "")], true, false, "valueSchemas?.find")?;
+        v_called_1 = method_call(&v_valueSchemas, &crate::lit!("find"), &[proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_69_lambda_135, vec![v_selected.clone()], "")], true, false, "valueSchemas?.find")?;
         v_opt_2 = v_called_1.clone();
     }
     v_valueSchema = v_opt_2.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) {
         v_opt_5 = V::Undef;
-    } else if truthy(&{ let t = V::Bool(strict_eq(&member(&v_valueSchema.clone(), &s("schema"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_valueSchema.clone(), &s("schema"))?) } }) {
+    } else if truthy(&{ let t = V::Bool(strict_eq(&member(&v_valueSchema, &crate::lit!("schema"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_valueSchema, &crate::lit!("schema"))?) } }) {
         v_opt_5 = V::Undef;
     } else {
-        v_called_4 = method_call(&member(&v_valueSchema.clone(), &s("schema"))?, &s("get"), &[s("t")], true, false, "valueSchema?.schema?.get")?;
+        v_called_4 = method_call(&member(&v_valueSchema, &crate::lit!("schema"))?, &crate::lit!("get"), &[crate::lit!("t")], true, false, "valueSchema?.schema?.get")?;
         v_opt_5 = v_called_4.clone();
     }
-    v_called_3 = call_text(&v_t.clone(), &[v_selected.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema.clone()) } }) { V::Undef } else { member(&v_valueSchema.clone(), &s("context"))? }), v_opt_5.clone()], "t")?;
+    v_called_3 = call_text(&v_t, &[v_selected.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) { V::Undef } else { member(&v_valueSchema, &crate::lit!("context"))? }), v_opt_5.clone()], "t")?;
     v_Translated = v_called_3.clone();
-    return Ok((if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_Translated.clone()), &s("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_Translated.clone()), &s("number"))) } }) { v_Translated.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema.clone()) } }) { V::Undef } else { member(&v_valueSchema.clone(), &s("fallback"))? }) }));
+    return Ok((if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_Translated), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_Translated), &crate::lit!("number"))) } }) { v_Translated.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) { V::Undef } else { member(&v_valueSchema, &crate::lit!("fallback"))? }) }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4035,10 +4035,10 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_70(bound: &[V], arg
     let mut v_called_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
     let mut v_called_2: V = V::Undef;
-    v_called_1 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
-    v_t_3 = not(&V::Bool(truthy(&v_called_1.clone())));
-    if truthy(&v_t_3.clone()) {
-        v_called_2 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("set")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", member(&member(&v_e.clone(), &s("target"))?, &s("value"))?)]))])], "onChange")?;
+    v_called_1 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
+    v_t_3 = not(&V::Bool(truthy(&v_called_1)));
+    if truthy(&v_t_3) {
+        v_called_2 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", member(&member(&v_e, &crate::lit!("target"))?, &crate::lit!("value"))?)]))])], "onChange")?;
         v_t_3 = v_called_2.clone();
     }
     return Ok(v_t_3.clone());
@@ -4070,32 +4070,32 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_71(bound: &[V], arg
     let mut v_called_10: V = V::Undef;
     let mut v_port_12: V = V::Undef;
     let mut v_port_13: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("text"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("text"))?;
     v_text = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("fallback"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("fallback"))?;
     v_fallback = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("context"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("context"))?;
     v_context = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_6.clone();
     v_port_7 = adapters::port("@mui/material/MenuItem.value.MenuItem", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_9 = V::Undef;
     } else {
-        v_called_8 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], true, false, "schema?.get")?;
+        v_called_8 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], true, false, "schema?.get")?;
         v_opt_9 = v_called_8.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_11 = V::Undef;
     } else {
-        v_called_10 = method_call(&v_schema.clone(), &s("get"), &[s("t")], true, false, "schema?.get")?;
+        v_called_10 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("t")], true, false, "schema?.get")?;
         v_opt_11 = v_called_10.clone();
     }
     v_port_12 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("schema", v_opt_11.clone()), ("text", v_text.clone()), ("context", v_context.clone()), ("fallback", v_fallback.clone())])], "")?;
-    v_port_13 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("key", add(&add(&v_value.clone(), &s("-"))?, &v_i.clone())?), ("value", v_value.clone()), ("dense", v_denseOptions.clone()), ("disabled", v_opt_9.clone())]), v_port_12.clone()], "")?;
+    v_port_13 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("key", add(&add(&v_value, &crate::lit!("-"))?, &v_i)?), ("value", v_value.clone()), ("dense", v_denseOptions.clone()), ("disabled", v_opt_9.clone())]), v_port_12.clone()], "")?;
     return Ok(v_port_13.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4106,7 +4106,7 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_71(bound: &[V], arg
 pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_69_lambda_135(bound: &[V], args: &[V]) -> R {
     let mut v_oof = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_selected = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    return Ok(V::Bool(strict_eq(&member(&v_oof.clone(), &s("value"))?, &v_selected.clone())));
+    return Ok(V::Bool(strict_eq(&member(&v_oof, &crate::lit!("value"))?, &v_selected)));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4178,44 +4178,44 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase(bound: &[V],
     let mut v_port_46: V = V::Undef;
     let mut v_port_47: V = V::Undef;
     let mut v_port_48: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("storeKeys"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("value"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("variant"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("variant"))?;
     v_variant = v_part_11.clone();
     v_port_12 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_12.clone();
     v_r_13 = p_UIMeta_useUIMeta(&[], &[])?;
-    v_check_14 = destructure(&v_r_13.clone(), &s("t"), &V::Null)?;
-    v_part_15 = member(&v_r_13.clone(), &s("t"))?;
+    v_check_14 = destructure(&v_r_13, &crate::lit!("t"), &V::Null)?;
+    v_part_15 = member(&v_r_13, &crate::lit!("t"))?;
     v_t = v_part_15.clone();
-    v_port_16 = adapters::port("immutable.get", &[v_schema.clone(), s("items")], "schema.get")?;
+    v_port_16 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
     v_r_17 = p_useOptionsFromSchema_useOptionsFromSchema(&[], &[v_storeKeys.clone(), v_port_16.clone()])?;
-    v_check_18 = destructure(&v_r_17.clone(), &s("valueSchemas"), &V::Null)?;
-    v_part_19 = member(&v_r_17.clone(), &s("valueSchemas"))?;
+    v_check_18 = destructure(&v_r_17, &crate::lit!("valueSchemas"), &V::Null)?;
+    v_part_19 = member(&v_r_17, &crate::lit!("valueSchemas"))?;
     v_valueSchemas = v_part_19.clone();
-    if truthy(&not(&is_undefined(&v_value.clone()))) {
+    if truthy(&not(&is_undefined(&v_value))) {
         v_t_25 = v_value.clone();
     } else {
-        v_port_20 = adapters::port("immutable.get", &[v_schema.clone(), s("default")], "schema.get")?;
-        if truthy(&V::Bool(truthy(&v_port_20.clone()))) {
-            v_port_21 = adapters::port("immutable.get", &[v_schema.clone(), s("default")], "schema.get")?;
+        v_port_20 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("default")], "schema.get")?;
+        if truthy(&V::Bool(truthy(&v_port_20))) {
+            v_port_21 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("default")], "schema.get")?;
             v_port_22 = adapters::port("immutable.List", &[v_port_21.clone()], "List")?;
             v_t_24 = v_port_22.clone();
         } else {
@@ -4225,46 +4225,46 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase(bound: &[V],
         v_t_25 = v_t_24.clone();
     }
     v_currentValue = v_t_25.clone();
-    v_port_26 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("denseOptions")])], "schema.getIn")?;
+    v_port_26 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("denseOptions")])], "schema.getIn")?;
     v_denseOptions = v_port_26.clone();
     v_port_27 = adapters::port("@mui/material/FormControl.value.FormControl", &[], "")?;
-    v_t_28 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_port_29 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
-    v_port_30 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("dense")])], "schema.getIn")?;
+    v_t_28 = not(&V::Bool(truthy(&v_valid)));
+    v_port_29 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+    v_port_30 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("dense")])], "schema.getIn")?;
     v_port_31 = adapters::port("@mui/material/InputLabel.value.InputLabel", &[], "")?;
     v_port_32 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-    v_port_33 = adapters::port("framework.element", &[v_port_31.clone(), obj(vec![("id", add(&add(&s("uis-"), &v_uid.clone())?, &s("-label"))?)]), v_port_32.clone()], "")?;
+    v_port_33 = adapters::port("framework.element", &[v_port_31.clone(), obj(vec![("id", add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-label"))?)]), v_port_32.clone()], "")?;
     v_port_34 = adapters::port("@mui/material/Select.value.MuiSelect", &[], "")?;
     v_port_35 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName) } }) {
         v_called_36 = V::Undef;
     } else {
-        v_called_36 = call_text(&v_keysToName.clone(), &[v_storeKeys.clone()], "keysToName")?;
+        v_called_36 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
     v_port_37 = adapters::port("immutable.List.isList", &[v_currentValue.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_37.clone()))) {
+    if truthy(&V::Bool(truthy(&v_port_37))) {
         v_port_38 = adapters::port("immutable.toArray", &[v_currentValue.clone()], "currentValue.toArray")?;
         v_t_39 = v_port_38.clone();
     } else {
-        v_t_39 = (if truthy(&V::Bool(strict_eq(&kind_of(&v_currentValue.clone()), &s("list")))) { v_currentValue.clone() } else { V::Null });
+        v_t_39 = (if truthy(&V::Bool(strict_eq(&kind_of(&v_currentValue), &crate::lit!("list")))) { v_currentValue.clone() } else { V::Null });
     }
-    v_port_40 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
+    v_port_40 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_prop_41 = proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_73, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_43 = V::Undef;
     } else {
         v_port_42 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_74, vec![v_value.clone(), v_denseOptions.clone(), v_schema.clone(), v_currentValue.clone()], "")], "valueSchemas?.map")?;
         v_opt_43 = v_port_42.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_45 = V::Undef;
     } else {
         v_port_44 = adapters::port("immutable.valueSeq", &[v_opt_43.clone()], "")?;
         v_opt_45 = v_port_44.clone();
     }
-    v_port_46 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("labelId", add(&add(&s("uis-"), &v_uid.clone())?, &s("-label"))?), ("id", add(&s("uis-"), &v_uid.clone())?), ("variant", v_variant.clone()), ("label", v_port_35.clone()), ("name", v_called_36.clone()), ("value", v_t_39.clone()), ("multiple", V::Bool(true)), ("renderValue", proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_72, vec![v_valueSchemas.clone(), v_t.clone()], "")), ("disabled", v_port_40.clone()), ("onChange", v_prop_41.clone())]), v_opt_45.clone()], "")?;
+    v_port_46 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("labelId", add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-label"))?), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("variant", v_variant.clone()), ("label", v_port_35.clone()), ("name", v_called_36.clone()), ("value", v_t_39.clone()), ("multiple", V::Bool(true)), ("renderValue", proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_72, vec![v_valueSchemas.clone(), v_t.clone()], "")), ("disabled", v_port_40.clone()), ("onChange", v_prop_41.clone())]), v_opt_45.clone()], "")?;
     v_port_47 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
-    v_port_48 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_28.clone()) { v_showValidity.clone() } else { v_t_28.clone() })), ("fullWidth", V::Bool(true)), ("disabled", v_port_29.clone()), ("size", (if truthy(&V::Bool(truthy(&v_port_30.clone()))) { s("small") } else { V::Undef })), ("variant", v_variant.clone())]), v_port_33.clone(), v_port_46.clone(), v_port_47.clone()], "")?;
+    v_port_48 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_28) { v_showValidity.clone() } else { v_t_28.clone() })), ("fullWidth", V::Bool(true)), ("disabled", v_port_29.clone()), ("size", (if truthy(&V::Bool(truthy(&v_port_30))) { crate::lit!("small") } else { V::Undef })), ("variant", v_variant.clone())]), v_port_33.clone(), v_port_46.clone(), v_port_47.clone()], "")?;
     return Ok(v_port_48.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4281,7 +4281,7 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_72(bo
     let mut v_port_2: V = V::Undef;
     v_sel = v_selected.clone();
     v_port_1 = adapters::port("immutable.map", &[v_sel.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_72_lambda_136, vec![v_valueSchemas.clone(), v_t.clone()], "")], "sel.map")?;
-    v_port_2 = adapters::port("immutable.join", &[v_port_1.clone(), s(", ")], "")?;
+    v_port_2 = adapters::port("immutable.join", &[v_port_1.clone(), crate::lit!(", ")], "")?;
     return Ok(v_port_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4300,12 +4300,12 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_73(bo
     let mut v_port_3: V = V::Undef;
     let mut v_r_4: V = V::Undef;
     let mut v_called_2: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
-    v_t_5 = not(&V::Bool(truthy(&v_port_1.clone())));
-    if truthy(&v_t_5.clone()) {
-        v_port_3 = adapters::port("immutable.List", &[member(&member(&v_e.clone(), &s("target"))?, &s("value"))?], "List")?;
+    v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+    v_t_5 = not(&V::Bool(truthy(&v_port_1)));
+    if truthy(&v_t_5) {
+        v_port_3 = adapters::port("immutable.List", &[member(&member(&v_e, &crate::lit!("target"))?, &crate::lit!("value"))?], "List")?;
         v_r_4 = p_sortScalarList_sortScalarList(&[], &[v_port_3.clone()])?;
-        v_called_2 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("set")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", v_r_4.clone())]))])], "onChange")?;
+        v_called_2 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", v_r_4.clone())]))])], "onChange")?;
         v_t_5 = v_called_2.clone();
     }
     return Ok(v_t_5.clone());
@@ -4348,35 +4348,35 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_74(bo
     let mut v_port_21: V = V::Undef;
     let mut v_port_22: V = V::Undef;
     let mut v_port_23: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("text"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("text"))?;
     v_text = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("fallback"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("fallback"))?;
     v_fallback = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("context"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("context"))?;
     v_context = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_6.clone();
     v_port_7 = adapters::port("@mui/material/MenuItem.value.MenuItem", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_9 = V::Undef;
     } else {
-        v_port_8 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema?.get")?;
+        v_port_8 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema?.get")?;
         v_opt_9 = v_port_8.clone();
     }
     v_port_10 = adapters::port("@mui/material/Checkbox.value.Checkbox", &[], "")?;
     v_port_11 = adapters::port("immutable.List.isList", &[v_currentValue.clone()], "List.isList")?;
     v_t_13 = v_port_11.clone();
-    if truthy(&V::Bool(truthy(&v_t_13.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_13))) {
         v_port_12 = adapters::port("immutable.contains", &[v_currentValue.clone(), v_value.clone()], "currentValue.contains")?;
         v_t_13 = v_port_12.clone();
     }
     v_t_16 = v_t_13.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_16.clone())))) {
-        v_t_15 = V::Bool(strict_eq(&kind_of(&v_currentValue.clone()), &s("list")));
-        if truthy(&v_t_15.clone()) {
+    if truthy(&not(&V::Bool(truthy(&v_t_16)))) {
+        v_t_15 = V::Bool(strict_eq(&kind_of(&v_currentValue), &crate::lit!("list")));
+        if truthy(&v_t_15) {
             v_port_14 = adapters::port("immutable.includes", &[v_currentValue.clone(), v_value.clone()], "currentValue.includes")?;
             v_t_15 = v_port_14.clone();
         }
@@ -4384,15 +4384,15 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_74(bo
     }
     v_port_17 = adapters::port("framework.element", &[v_port_10.clone(), obj(vec![("checked", v_t_16.clone())])], "")?;
     v_port_18 = adapters::port("@mui/material/ListItemText.value.ListItemText", &[], "")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_20 = V::Undef;
     } else {
-        v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), s("t")], "schema?.get")?;
+        v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("t")], "schema?.get")?;
         v_opt_20 = v_port_19.clone();
     }
     v_port_21 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("schema", v_opt_20.clone()), ("text", v_text.clone()), ("context", v_context.clone()), ("fallback", v_fallback.clone())])], "")?;
     v_port_22 = adapters::port("framework.element", &[v_port_18.clone(), obj(vec![("primary", v_port_21.clone())])], "")?;
-    v_port_23 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("key", add(&add(&v_value.clone(), &s("-"))?, &v_i.clone())?), ("value", v_value.clone()), ("dense", v_denseOptions.clone()), ("disabled", v_opt_9.clone())]), v_port_17.clone(), v_port_22.clone()], "")?;
+    v_port_23 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("key", add(&add(&v_value, &crate::lit!("-"))?, &v_i)?), ("value", v_value.clone()), ("dense", v_denseOptions.clone()), ("disabled", v_opt_9.clone())]), v_port_17.clone(), v_port_22.clone()], "")?;
     return Ok(v_port_23.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4411,24 +4411,24 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_72_la
     let mut v_port_4: V = V::Undef;
     let mut v_called_3: V = V::Undef;
     let mut v_Translated: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_2 = V::Undef;
     } else {
         v_port_1 = adapters::port("immutable.find", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_72_lambda_136_lambda_170, vec![v_s.clone()], "")], "valueSchemas?.find")?;
         v_opt_2 = v_port_1.clone();
     }
     v_valueSchema = v_opt_2.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) {
         v_opt_5 = V::Undef;
-    } else if truthy(&{ let t = V::Bool(strict_eq(&member(&v_valueSchema.clone(), &s("schema"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_valueSchema.clone(), &s("schema"))?) } }) {
+    } else if truthy(&{ let t = V::Bool(strict_eq(&member(&v_valueSchema, &crate::lit!("schema"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_valueSchema, &crate::lit!("schema"))?) } }) {
         v_opt_5 = V::Undef;
     } else {
-        v_port_4 = adapters::port("immutable.get", &[member(&v_valueSchema.clone(), &s("schema"))?, s("t")], "valueSchema?.schema?.get")?;
+        v_port_4 = adapters::port("immutable.get", &[member(&v_valueSchema, &crate::lit!("schema"))?, crate::lit!("t")], "valueSchema?.schema?.get")?;
         v_opt_5 = v_port_4.clone();
     }
-    v_called_3 = call_text(&v_t.clone(), &[v_s.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema.clone()) } }) { V::Undef } else { member(&v_valueSchema.clone(), &s("context"))? }), v_opt_5.clone()], "t")?;
+    v_called_3 = call_text(&v_t, &[v_s.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) { V::Undef } else { member(&v_valueSchema, &crate::lit!("context"))? }), v_opt_5.clone()], "t")?;
     v_Translated = v_called_3.clone();
-    return Ok((if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_Translated.clone()), &s("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_Translated.clone()), &s("number"))) } }) { v_Translated.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema.clone()) } }) { V::Undef } else { member(&v_valueSchema.clone(), &s("fallback"))? }) }));
+    return Ok((if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_Translated), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_Translated), &crate::lit!("number"))) } }) { v_Translated.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) { V::Undef } else { member(&v_valueSchema, &crate::lit!("fallback"))? }) }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4438,7 +4438,7 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_72_la
 pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_72_lambda_136_lambda_170(bound: &[V], args: &[V]) -> R {
     let mut v_oof = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_s = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    return Ok(V::Bool(strict_eq(&member(&v_oof.clone(), &s("value"))?, &v_s.clone())));
+    return Ok(V::Bool(strict_eq(&member(&v_oof, &crate::lit!("value"))?, &v_s)));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4469,32 +4469,32 @@ pub fn p_Card_CardRenderer(bound: &[V], args: &[V]) -> R {
     let mut v_port_18: V = V::Undef;
     let mut v_port_19: V = V::Undef;
     let mut v_port_20: V = V::Undef;
-    v_check_1 = destructure(&v_props.clone(), &s("schema"), &s("props"))?;
-    v_part_2 = member(&v_props.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_2 = member(&v_props, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_props.clone(), &s("storeKeys"))?;
+    v_part_3 = member(&v_props, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
     v_port_4 = adapters::port("@mui/material/Card.value.Card", &[], "")?;
-    v_called_5 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("ev")])], false, false, "schema.getIn")?;
-    v_called_6 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("variant")])], false, false, "schema.getIn")?;
-    v_called_7 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("bg")])], false, false, "schema.getIn")?;
+    v_called_5 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("ev")])], false, false, "schema.getIn")?;
+    v_called_6 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("variant")])], false, false, "schema.getIn")?;
+    v_called_7 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("bg")])], false, false, "schema.getIn")?;
     v_port_8 = adapters::port("@mui/material/CardContent.value.CardContent", &[], "")?;
-    v_called_9 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("hideTitle")])], false, false, "schema.getIn")?;
-    if truthy(&V::Bool(truthy(&v_called_9.clone()))) {
+    v_called_9 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], false, false, "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_called_9))) {
         v_t_15 = V::Null;
     } else {
         v_port_10 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-        v_called_11 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("titleVariant")])], false, false, "schema.getIn")?;
-        v_called_12 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("titleComp")])], false, false, "schema.getIn")?;
+        v_called_11 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], false, false, "schema.getIn")?;
+        v_called_12 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], false, false, "schema.getIn")?;
         v_port_13 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_14 = adapters::port("framework.element", &[v_port_10.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_called_11.clone()))) { v_called_11.clone() } else { s("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_called_12.clone()))) { v_called_12.clone() } else { s("p") })), ("gutterBottom", V::Bool(true))]), v_port_13.clone()], "")?;
+        v_port_14 = adapters::port("framework.element", &[v_port_10.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_called_11))) { v_called_11.clone() } else { crate::lit!("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_called_12))) { v_called_12.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_13.clone()], "")?;
         v_t_15 = v_port_14.clone();
     }
     v_port_16 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
     v_port_17 = adapters::port("framework.element", &[declared_value(proc_value(p_ObjectRenderer_ObjectRendererBase, vec![], "ObjectRendererBase"), p_ObjectRenderer_ObjectRendererBase as ProcFn), merge_maps(&arr(vec![v_props.clone()]))?], "")?;
     v_port_18 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("py", n(1.0_f64))]), v_port_17.clone()], "")?;
     v_port_19 = adapters::port("framework.element", &[v_port_8.clone(), V::Null, v_t_15.clone(), v_port_18.clone()], "")?;
-    v_port_20 = adapters::port("framework.element", &[v_port_4.clone(), obj(vec![("elevation", v_called_5.clone()), ("variant", v_called_6.clone()), ("style", (if truthy(&V::Bool(strict_eq(&v_called_7.clone(), &V::Bool(false)))) { obj(vec![("background", s("transparent"))]) } else { V::Undef }))]), v_port_19.clone()], "")?;
+    v_port_20 = adapters::port("framework.element", &[v_port_4.clone(), obj(vec![("elevation", v_called_5.clone()), ("variant", v_called_6.clone()), ("style", (if truthy(&V::Bool(strict_eq(&v_called_7, &V::Bool(false)))) { obj(vec![("background", crate::lit!("transparent"))]) } else { V::Undef }))]), v_port_19.clone()], "")?;
     return Ok(v_port_20.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4527,29 +4527,29 @@ pub fn p_LabelBox_LabelBox(bound: &[V], args: &[V]) -> R {
     let mut v_port_18: V = V::Undef;
     let mut v_port_20: V = V::Undef;
     let mut v_port_21: V = V::Undef;
-    v_check_1 = destructure(&v_props.clone(), &s("schema"), &s("props"))?;
-    v_part_2 = member(&v_props.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_2 = member(&v_props, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_props.clone(), &s("storeKeys"))?;
+    v_part_3 = member(&v_props, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
     v_port_4 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    v_called_5 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("mt")])], false, false, "schema.getIn")?;
-    v_called_6 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("mr")])], false, false, "schema.getIn")?;
-    v_called_7 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("mb")])], false, false, "schema.getIn")?;
-    v_called_8 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("ml")])], false, false, "schema.getIn")?;
-    v_called_9 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("pt")])], false, false, "schema.getIn")?;
-    v_called_10 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("pr")])], false, false, "schema.getIn")?;
-    v_called_11 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("pb")])], false, false, "schema.getIn")?;
-    v_called_12 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("pl")])], false, false, "schema.getIn")?;
-    v_called_13 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("hideTitle")])], false, false, "schema.getIn")?;
-    if truthy(&V::Bool(truthy(&v_called_13.clone()))) {
+    v_called_5 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("mt")])], false, false, "schema.getIn")?;
+    v_called_6 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("mr")])], false, false, "schema.getIn")?;
+    v_called_7 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("mb")])], false, false, "schema.getIn")?;
+    v_called_8 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("ml")])], false, false, "schema.getIn")?;
+    v_called_9 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("pt")])], false, false, "schema.getIn")?;
+    v_called_10 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("pr")])], false, false, "schema.getIn")?;
+    v_called_11 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("pb")])], false, false, "schema.getIn")?;
+    v_called_12 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("pl")])], false, false, "schema.getIn")?;
+    v_called_13 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], false, false, "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_called_13))) {
         v_t_19 = V::Null;
     } else {
         v_port_14 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-        v_called_15 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("titleVariant")])], false, false, "schema.getIn")?;
-        v_called_16 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("titleComp")])], false, false, "schema.getIn")?;
+        v_called_15 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], false, false, "schema.getIn")?;
+        v_called_16 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], false, false, "schema.getIn")?;
         v_port_17 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_18 = adapters::port("framework.element", &[v_port_14.clone(), obj(vec![("gutterBottom", V::Bool(true)), ("variant", (if truthy(&V::Bool(truthy(&v_called_15.clone()))) { v_called_15.clone() } else { s("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_called_16.clone()))) { v_called_16.clone() } else { s("p") }))]), v_port_17.clone()], "")?;
+        v_port_18 = adapters::port("framework.element", &[v_port_14.clone(), obj(vec![("gutterBottom", V::Bool(true)), ("variant", (if truthy(&V::Bool(truthy(&v_called_15))) { v_called_15.clone() } else { crate::lit!("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_called_16))) { v_called_16.clone() } else { crate::lit!("p") }))]), v_port_17.clone()], "")?;
         v_t_19 = v_port_18.clone();
     }
     v_port_20 = adapters::port("framework.element", &[declared_value(proc_value(p_ObjectRenderer_ObjectRendererBase, vec![], "ObjectRendererBase"), p_ObjectRenderer_ObjectRendererBase as ProcFn), merge_maps(&arr(vec![v_props.clone()]))?], "")?;
@@ -4589,43 +4589,43 @@ pub fn p_FormGroup_FormGroupBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_19: V = V::Undef;
     let mut v_port_20: V = V::Undef;
     let mut v_port_21: V = V::Undef;
-    v_check_1 = destructure(&v_props.clone(), &s("storeKeys"), &s("props"))?;
-    v_part_2 = member(&v_props.clone(), &s("storeKeys"))?;
+    v_check_1 = destructure(&v_props, &crate::lit!("storeKeys"), &crate::lit!("props"))?;
+    v_part_2 = member(&v_props, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_2.clone();
-    v_part_3 = member(&v_props.clone(), &s("binding"))?;
+    v_part_3 = member(&v_props, &crate::lit!("binding"))?;
     v_binding = v_part_3.clone();
-    v_part_4 = member(&v_props.clone(), &s("schema"))?;
+    v_part_4 = member(&v_props, &crate::lit!("schema"))?;
     v_schema = v_part_4.clone();
     v_port_5 = adapters::port("@mui/material/styles.useTheme", &[], "useTheme")?;
-    v_check_6 = destructure(&v_port_5.clone(), &s("spacing"), &V::Null)?;
-    v_part_7 = member(&v_port_5.clone(), &s("spacing"))?;
+    v_check_6 = destructure(&v_port_5, &crate::lit!("spacing"), &V::Null)?;
+    v_part_7 = member(&v_port_5, &crate::lit!("spacing"))?;
     v_spacing = v_part_7.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) {
         v_opt_10 = V::Undef;
     } else {
-        if truthy(&{ let t = V::Bool(strict_eq(&member(&v_binding.clone(), &s("matchWidget"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_binding.clone(), &s("matchWidget"))?) } }) {
+        if truthy(&{ let t = V::Bool(strict_eq(&member(&v_binding, &crate::lit!("matchWidget"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_binding, &crate::lit!("matchWidget"))?) } }) {
             v_called_8 = V::Undef;
         } else {
-            v_called_9 = method_call(&v_schema.clone(), &s("get"), &[s("type")], false, false, "schema.get")?;
-            v_called_8 = method_call(&v_binding.clone(), &s("matchWidget"), &[obj(vec![("widgetName", V::Undef), ("schemaType", v_called_9.clone()), ("widgets", (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("widgets"))? }))])], true, true, "binding?.matchWidget")?;
+            v_called_9 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
+            v_called_8 = method_call(&v_binding, &crate::lit!("matchWidget"), &[obj(vec![("widgetName", V::Undef), ("schemaType", v_called_9.clone()), ("widgets", (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("widgets"))? }))])], true, true, "binding?.matchWidget")?;
         }
         v_opt_10 = v_called_8.clone();
     }
-    v_Widget = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { (if truthy(&{ let t = V::Bool(strict_eq(&v_opt_10.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_10.clone()) } }) { V::Undef } else { member(&v_opt_10.clone(), &s("Widget"))? }) });
-    if truthy(&not(&V::Bool(truthy(&v_Widget.clone())))) {
+    v_Widget = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { (if truthy(&{ let t = V::Bool(strict_eq(&v_opt_10, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_10) } }) { V::Undef } else { member(&v_opt_10, &crate::lit!("Widget"))? }) });
+    if truthy(&not(&V::Bool(truthy(&v_Widget)))) {
         return Ok(V::Null);
     } else {
         v_port_11 = adapters::port("@mui/material/FormControl.value.FormControl", &[], "")?;
-        v_called_12 = call_text(&v_spacing.clone(), &[n(1.0_f64)], "spacing")?;
+        v_called_12 = call_text(&v_spacing, &[n(1.0_f64)], "spacing")?;
         v_port_13 = adapters::port("@mui/material/FormLabel.value.FormLabel", &[], "")?;
         v_port_14 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_15 = adapters::port("framework.element", &[v_port_13.clone(), obj(vec![("component", s("legend"))]), v_port_14.clone()], "")?;
+        v_port_15 = adapters::port("framework.element", &[v_port_13.clone(), obj(vec![("component", crate::lit!("legend"))]), v_port_14.clone()], "")?;
         v_port_16 = adapters::port("@mui/material/FormGroup.value.MuiFormGroup", &[], "")?;
-        v_called_17 = call_text(&v_spacing.clone(), &[n(1.0_f64)], "spacing")?;
-        v_called_18 = call_text(&v_spacing.clone(), &[n(1.0_f64)], "spacing")?;
+        v_called_17 = call_text(&v_spacing, &[n(1.0_f64)], "spacing")?;
+        v_called_18 = call_text(&v_spacing, &[n(1.0_f64)], "spacing")?;
         v_port_19 = adapters::port("framework.element", &[v_Widget.clone(), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone())])]))?], "")?;
         v_port_20 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("style", obj(vec![("marginTop", v_called_17.clone()), ("marginBottom", v_called_18.clone())]))]), v_port_19.clone()], "")?;
-        v_port_21 = adapters::port("framework.element", &[v_port_11.clone(), obj(vec![("component", s("fieldset")), ("style", obj(vec![("display", s("block")), ("marginBottom", v_called_12.clone())]))]), v_port_15.clone(), v_port_20.clone()], "")?;
+        v_port_21 = adapters::port("framework.element", &[v_port_11.clone(), obj(vec![("component", crate::lit!("fieldset")), ("style", obj(vec![("display", crate::lit!("block")), ("marginBottom", v_called_12.clone())]))]), v_port_15.clone(), v_port_20.clone()], "")?;
         return Ok(v_port_21.clone());
     }
     #[allow(unreachable_code)]
@@ -4665,24 +4665,24 @@ pub fn p_useOptionsFromSchema_getOptionsFromSchema(bound: &[V], args: &[V]) -> R
     let mut v_port_10: V = V::Undef;
     let mut v_uniqueValueSchemas: V = V::Undef;
     let mut v_port_11: V = V::Undef;
-    if truthy(&not(&V::Bool(truthy(&v_schema.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_schema)))) {
         return Ok(obj(vec![("enumValues", V::Undef), ("valueSchemas", V::Undef)]));
     } else {
-        v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), s("ttEnum")], "schema.get")?;
+        v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("ttEnum")], "schema.get")?;
         v_ttEnum = v_port_1.clone();
-        v_port_2 = adapters::port("immutable.has", &[v_schema.clone(), s("enum")], "schema.has")?;
-        if truthy(&V::Bool(truthy(&v_port_2.clone()))) {
-            v_port_3 = adapters::port("immutable.get", &[v_schema.clone(), s("enum")], "schema.get")?;
+        v_port_2 = adapters::port("immutable.has", &[v_schema.clone(), crate::lit!("enum")], "schema.has")?;
+        if truthy(&V::Bool(truthy(&v_port_2))) {
+            v_port_3 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("enum")], "schema.get")?;
             v_enumValues = v_port_3.clone();
             v_port_4 = adapters::port("immutable.map", &[v_enumValues.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_137, vec![v_schema.clone(), v_storeKeys.clone(), v_ttEnum.clone()], "")], "enumValues.map")?;
             v_valueSchemas = v_port_4.clone();
             return Ok(obj(vec![("enumValues", v_enumValues.clone()), ("valueSchemas", v_valueSchemas.clone())]));
         } else {
-            v_port_5 = adapters::port("immutable.delete", &[v_schema.clone(), s("const")], "schema.delete")?;
+            v_port_5 = adapters::port("immutable.delete", &[v_schema.clone(), crate::lit!("const")], "schema.delete")?;
             v_r_6 = p_useOptionsFromSchema_flattenSchemaOptions(&[], &[v_port_5.clone(), v_ttEnum.clone()])?;
             v_schemasFromApplicators = v_r_6.clone();
             v_port_7 = adapters::port("immutable.size", &[v_schemasFromApplicators.clone()], "")?;
-            if truthy(&compare("gt", &v_port_7.clone(), &n(0.0_f64))?) {
+            if truthy(&compare("gt", &v_port_7, &n(0.0_f64))?) {
                 v_port_8 = adapters::port("immutable.groupBy", &[v_schemasFromApplicators.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_138, vec![], "")], "")?;
                 v_port_9 = adapters::port("immutable.map", &[v_port_8.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_139, vec![], "")], "")?;
                 v_port_10 = adapters::port("immutable.toList", &[v_port_9.clone()], "")?;
@@ -4716,17 +4716,17 @@ pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_137(bound: &[V], args:
     let mut v_r_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
     let mut v_port_10: V = V::Undef;
-    v_port_1 = adapters::port("immutable.insert", &[v_storeKeys.clone(), n(0.0_f64), s("widget")], "storeKeys.insert")?;
+    v_port_1 = adapters::port("immutable.insert", &[v_storeKeys.clone(), n(0.0_f64), crate::lit!("widget")], "storeKeys.insert")?;
     v_r_2 = p_getTranslatableEnum_getTranslatableEnum(&[], &[v_enumVal.clone()])?;
-    v_port_3 = adapters::port("immutable.List", &[arr(vec![s("enum"), v_r_2.clone()])], "List")?;
+    v_port_3 = adapters::port("immutable.List", &[arr(vec![crate::lit!("enum"), v_r_2.clone()])], "List")?;
     v_port_4 = adapters::port("immutable.concat", &[v_port_1.clone(), v_port_3.clone()], "")?;
-    v_port_5 = adapters::port("immutable.join", &[v_port_4.clone(), s(".")], "")?;
+    v_port_5 = adapters::port("immutable.join", &[v_port_4.clone(), crate::lit!(".")], "")?;
     v_r_6 = p_getTranslatableEnum_getTranslatableEnum(&[], &[v_enumVal.clone()])?;
     v_r_7 = p_beautify_beautifyKey(&[], &[v_r_6.clone(), v_ttEnum.clone()])?;
     v_r_8 = p_getTranslatableEnum_getTranslatableEnum(&[], &[v_enumVal.clone()])?;
-    v_port_9 = adapters::port("immutable.List", &[arr(vec![s("enum"), v_r_8.clone()])], "List")?;
+    v_port_9 = adapters::port("immutable.List", &[arr(vec![crate::lit!("enum"), v_r_8.clone()])], "List")?;
     v_port_10 = adapters::port("immutable.Map", &[obj(vec![("relative", v_port_9.clone())])], "Map")?;
-    return Ok(obj(vec![("value", v_enumVal.clone()), ("schema", v_schema.clone()), ("text", v_port_5.clone()), ("fallback", add(&v_r_7.clone(), &s(""))?), ("context", v_port_10.clone())]));
+    return Ok(obj(vec![("value", v_enumVal.clone()), ("schema", v_schema.clone()), ("text", v_port_5.clone()), ("fallback", add(&v_r_7, &crate::lit!(""))?), ("context", v_port_10.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4764,44 +4764,44 @@ pub fn p_useOptionsFromSchema_flattenSchemaOptions(bound: &[V], args: &[V]) -> R
     let mut v_port_21: V = V::Undef;
     let mut v_anyOfOptions: V = V::Undef;
     let mut v_port_22: V = V::Undef;
-    v_port_1 = adapters::port("immutable.has", &[v_schema.clone(), s("const")], "schema.has")?;
-    if truthy(&V::Bool(truthy(&v_port_1.clone()))) {
-        v_port_2 = adapters::port("immutable.get", &[v_schema.clone(), s("const")], "schema.get")?;
+    v_port_1 = adapters::port("immutable.has", &[v_schema.clone(), crate::lit!("const")], "schema.has")?;
+    if truthy(&V::Bool(truthy(&v_port_1))) {
+        v_port_2 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("const")], "schema.get")?;
         v_constVal = v_port_2.clone();
-        v_port_3 = adapters::port("immutable.get", &[v_schema.clone(), s("title")], "schema.get")?;
+        v_port_3 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("title")], "schema.get")?;
         v_t_5 = v_port_3.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_5.clone())))) {
+        if truthy(&not(&V::Bool(truthy(&v_t_5)))) {
             v_r_4 = p_getTranslatableEnum_getTranslatableEnum(&[], &[v_constVal.clone()])?;
             v_t_5 = v_r_4.clone();
         }
-        v_port_6 = adapters::port("immutable.get", &[v_schema.clone(), s("title")], "schema.get")?;
+        v_port_6 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("title")], "schema.get")?;
         v_t_10 = v_port_6.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_10.clone())))) {
+        if truthy(&not(&V::Bool(truthy(&v_t_10)))) {
             v_r_7 = p_getTranslatableEnum_getTranslatableEnum(&[], &[v_constVal.clone()])?;
-            v_port_8 = adapters::port("immutable.get", &[v_schema.clone(), s("tt")], "schema.get")?;
-            v_r_9 = p_beautify_beautifyKey(&[], &[v_r_7.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_port_8.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_8.clone()) } }) { v_tt.clone() } else { v_port_8.clone() })])?;
+            v_port_8 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("tt")], "schema.get")?;
+            v_r_9 = p_beautify_beautifyKey(&[], &[v_r_7.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_port_8, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_8) } }) { v_tt.clone() } else { v_port_8.clone() })])?;
             v_t_10 = v_r_9.clone();
         }
-        v_port_11 = adapters::port("immutable.List", &[arr(vec![s("title")])], "List")?;
+        v_port_11 = adapters::port("immutable.List", &[arr(vec![crate::lit!("title")])], "List")?;
         v_port_12 = adapters::port("immutable.Map", &[obj(vec![("relative", v_port_11.clone())])], "Map")?;
         v_port_13 = adapters::port("immutable.List", &[arr(vec![obj(vec![("value", v_constVal.clone()), ("schema", v_schema.clone()), ("text", v_t_5.clone()), ("fallback", v_t_10.clone()), ("context", v_port_12.clone())])])], "List")?;
         return Ok(v_port_13.clone());
     } else {
         v_port_14 = adapters::port("immutable.List", &[], "List")?;
         v_collectedOptions = v_port_14.clone();
-        v_port_15 = adapters::port("immutable.get", &[v_schema.clone(), s("oneOf")], "schema.get")?;
+        v_port_15 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("oneOf")], "schema.get")?;
         v_oneOf = v_port_15.clone();
         v_port_16 = adapters::port("immutable.List.isList", &[v_oneOf.clone()], "List.isList")?;
-        if truthy(&V::Bool(truthy(&v_port_16.clone()))) {
+        if truthy(&V::Bool(truthy(&v_port_16))) {
             v_port_17 = adapters::port("immutable.flatMap", &[v_oneOf.clone(), proc_value(p_useOptionsFromSchema_flattenSchemaOptions_lambda_172, vec![v_schema.clone(), v_tt.clone()], "")], "oneOf.flatMap")?;
             v_oneOfOptions = v_port_17.clone();
             v_port_18 = adapters::port("immutable.concat", &[v_collectedOptions.clone(), v_oneOfOptions.clone()], "collectedOptions.concat")?;
             v_collectedOptions = v_port_18.clone();
         }
-        v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), s("anyOf")], "schema.get")?;
+        v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("anyOf")], "schema.get")?;
         v_anyOf = v_port_19.clone();
         v_port_20 = adapters::port("immutable.List.isList", &[v_anyOf.clone()], "List.isList")?;
-        if truthy(&V::Bool(truthy(&v_port_20.clone()))) {
+        if truthy(&V::Bool(truthy(&v_port_20))) {
             v_port_21 = adapters::port("immutable.flatMap", &[v_anyOf.clone(), proc_value(p_useOptionsFromSchema_flattenSchemaOptions_lambda_173, vec![v_schema.clone(), v_tt.clone()], "")], "anyOf.flatMap")?;
             v_anyOfOptions = v_port_21.clone();
             v_port_22 = adapters::port("immutable.concat", &[v_collectedOptions.clone(), v_anyOfOptions.clone()], "collectedOptions.concat")?;
@@ -4817,7 +4817,7 @@ pub fn p_useOptionsFromSchema_flattenSchemaOptions(bound: &[V], args: &[V]) -> R
 /// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:124#useOptionsFromSchema_getOptionsFromSchema_lambda_138
 pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_138(bound: &[V], args: &[V]) -> R {
     let mut v_o = arg(args, 0);
-    return Ok(member(&v_o.clone(), &s("value"))?);
+    return Ok(member(&v_o, &crate::lit!("value"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4837,7 +4837,7 @@ pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_139(bound: &[V], args:
 /// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:129#useOptionsFromSchema_getOptionsFromSchema_lambda_140
 pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_140(bound: &[V], args: &[V]) -> R {
     let mut v_vs = arg(args, 0);
-    return Ok(member(&v_vs.clone(), &s("value"))?);
+    return Ok(member(&v_vs, &crate::lit!("value"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4850,8 +4850,8 @@ pub fn p_useOptionsFromSchema_flattenSchemaOptions_lambda_172(bound: &[V], args:
     let mut v_tt = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_port_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), s("ttEnum")], "schema.get")?;
-    v_r_2 = p_useOptionsFromSchema_flattenSchemaOptions(&[], &[v_subSchema.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_port_1.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_1.clone()) } }) { v_tt.clone() } else { v_port_1.clone() })])?;
+    v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("ttEnum")], "schema.get")?;
+    v_r_2 = p_useOptionsFromSchema_flattenSchemaOptions(&[], &[v_subSchema.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_port_1, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_1) } }) { v_tt.clone() } else { v_port_1.clone() })])?;
     return Ok(v_r_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4865,8 +4865,8 @@ pub fn p_useOptionsFromSchema_flattenSchemaOptions_lambda_173(bound: &[V], args:
     let mut v_tt = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_port_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), s("ttEnum")], "schema.get")?;
-    v_r_2 = p_useOptionsFromSchema_flattenSchemaOptions(&[], &[v_subSchema.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_port_1.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_1.clone()) } }) { v_tt.clone() } else { v_port_1.clone() })])?;
+    v_port_1 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("ttEnum")], "schema.get")?;
+    v_r_2 = p_useOptionsFromSchema_flattenSchemaOptions(&[], &[v_subSchema.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_port_1, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_1) } }) { v_tt.clone() } else { v_port_1.clone() })])?;
     return Ok(v_r_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4893,25 +4893,25 @@ pub fn p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHel
     let mut v_called_10: V = V::Undef;
     let mut v_called_11: V = V::Undef;
     let mut v_t_12: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("showValidity"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("showValidity"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("browserError"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("browserError"))?;
     v_browserError = v_part_5.clone();
-    v_called_6 = method_call(&v_schema.clone(), &s("get"), &[s("tBy")], false, false, "schema.get")?;
-    v_t_7 = V::Bool(strict_eq(&v_called_6.clone(), &s("browser")));
-    if truthy(&V::Bool(truthy(&(if truthy(&v_t_7.clone()) { v_browserError.clone() } else { v_t_7.clone() })))) {
+    v_called_6 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("tBy")], false, false, "schema.get")?;
+    v_t_7 = V::Bool(strict_eq(&v_called_6, &crate::lit!("browser")));
+    if truthy(&V::Bool(truthy(&(if truthy(&v_t_7) { v_browserError.clone() } else { v_t_7.clone() })))) {
         v_port_8 = adapters::port("@mui/material/FormHelperText.value.FormHelperText", &[], "")?;
         v_port_9 = adapters::port("framework.element", &[v_port_8.clone(), obj(vec![("error", V::Bool(true))]), v_browserError.clone()], "")?;
         v_t_13 = v_port_9.clone();
     } else {
-        if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_showValidity.clone()))) { (if truthy(&{ let t = V::Bool(strict_eq(&v_errors.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors.clone()) } }) { V::Undef } else { member(&v_errors.clone(), &s("size"))? }) } else { v_showValidity.clone() })))) {
-            v_called_10 = method_call(&v_errors.clone(), &s("map"), &[proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_76, vec![v_schema.clone()], "")], false, false, "errors.map")?;
-            v_called_11 = method_call(&v_called_10.clone(), &s("valueSeq"), &[], false, false, "")?;
+        if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_showValidity))) { (if truthy(&{ let t = V::Bool(strict_eq(&v_errors, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors) } }) { V::Undef } else { member(&v_errors, &crate::lit!("size"))? }) } else { v_showValidity.clone() })))) {
+            v_called_10 = method_call(&v_errors, &crate::lit!("map"), &[proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_76, vec![v_schema.clone()], "")], false, false, "errors.map")?;
+            v_called_11 = method_call(&v_called_10, &crate::lit!("valueSeq"), &[], false, false, "")?;
             v_t_12 = v_called_11.clone();
         } else {
             v_t_12 = V::Null;
@@ -4933,10 +4933,10 @@ pub fn p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHel
     let mut v_called_2: V = V::Undef;
     let mut v_called_3: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    v_called_1 = method_call(&v_err.clone(), &s("get"), &[s("error")], false, false, "err.get")?;
-    v_called_2 = method_call(&v_err.clone(), &s("get"), &[s("error")], false, false, "err.get")?;
-    v_called_3 = method_call(&v_err.clone(), &s("get"), &[s("context")], false, false, "err.get")?;
-    v_port_4 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText, vec![], "LocaleHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText as ProcFn), obj(vec![("key", add(&add(&v_called_1.clone(), &s("."))?, &v_i.clone())?), ("schema", v_schema.clone()), ("error", V::Bool(true)), ("text", add(&s("error."), &v_called_2.clone())?), ("context", v_called_3.clone())])], "")?;
+    v_called_1 = method_call(&v_err, &crate::lit!("get"), &[crate::lit!("error")], false, false, "err.get")?;
+    v_called_2 = method_call(&v_err, &crate::lit!("get"), &[crate::lit!("error")], false, false, "err.get")?;
+    v_called_3 = method_call(&v_err, &crate::lit!("get"), &[crate::lit!("context")], false, false, "err.get")?;
+    v_port_4 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText, vec![], "LocaleHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText as ProcFn), obj(vec![("key", add(&add(&v_called_1, &crate::lit!("."))?, &v_i)?), ("schema", v_schema.clone()), ("error", V::Bool(true)), ("text", add(&crate::lit!("error."), &v_called_2)?), ("context", v_called_3.clone())])], "")?;
     return Ok(v_port_4.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4963,24 +4963,24 @@ pub fn p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelpe
     let mut v_t_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
     let mut v_port_13: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("text"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("text"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("text"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("text"))?;
     v_text = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("context"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("context"))?;
     v_context = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("error"))?;
-    if truthy(&is_undefined(&v_part_5.clone())) {
+    v_part_5 = member(&v_arg_0, &crate::lit!("error"))?;
+    if truthy(&is_undefined(&v_part_5)) {
         v_part_5 = V::Bool(false);
     }
     v_error_ = v_part_5.clone();
     v_port_6 = adapters::port("@mui/material/FormHelperText.value.FormHelperText", &[], "")?;
-    if truthy(&V::Bool(truthy(&v_context.clone()))) {
-        v_called_8 = method_call(&v_schema.clone(), &s("get"), &[s("type")], false, false, "schema.get")?;
-        v_called_7 = method_call(&v_context.clone(), &s("set"), &[s("type"), v_called_8.clone()], false, false, "context.set")?;
-        v_called_10 = method_call(&v_schema.clone(), &s("get"), &[s("widget")], false, false, "schema.get")?;
-        v_called_9 = method_call(&v_called_7.clone(), &s("set"), &[s("widget"), v_called_10.clone()], false, false, "")?;
+    if truthy(&V::Bool(truthy(&v_context))) {
+        v_called_8 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
+        v_called_7 = method_call(&v_context, &crate::lit!("set"), &[crate::lit!("type"), v_called_8.clone()], false, false, "context.set")?;
+        v_called_10 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("widget")], false, false, "schema.get")?;
+        v_called_9 = method_call(&v_called_7, &crate::lit!("set"), &[crate::lit!("widget"), v_called_10.clone()], false, false, "")?;
         v_t_11 = v_called_9.clone();
     } else {
         v_t_11 = V::Undef;
@@ -5007,13 +5007,13 @@ pub fn p_Table_Table(bound: &[V], args: &[V]) -> R {
     v_value_1 = p_Table_TableRowRendererMemo_value(&[], &[])?;
     v_value_2 = p_TableFooter_TableFooter_value(&[], &[])?;
     v_value_3 = p_Table_TableHeaderMemo_value(&[], &[])?;
-    v_port_4 = adapters::port("immutable.getIn", &[member(&v_props.clone(), &s("schema"))?, arr(vec![s("view"), s("rowsPerPage")])], "props.schema.getIn")?;
+    v_port_4 = adapters::port("immutable.getIn", &[member(&v_props, &crate::lit!("schema"))?, arr(vec![crate::lit!("view"), crate::lit!("rowsPerPage")])], "props.schema.getIn")?;
     v_t_6 = v_port_4.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_6.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_t_6)))) {
         v_value_5 = p_Table_rowsPerPageDefault_value(&[], &[])?;
         v_t_6 = v_value_5.clone();
     }
-    v_port_7 = adapters::port("immutable.getIn", &[member(&v_props.clone(), &s("schema"))?, arr(vec![s("view"), s("rowsShowAll")])], "props.schema.getIn")?;
+    v_port_7 = adapters::port("immutable.getIn", &[member(&v_props, &crate::lit!("schema"))?, arr(vec![crate::lit!("view"), crate::lit!("rowsShowAll")])], "props.schema.getIn")?;
     v_port_8 = adapters::port("framework.element", &[declared_value(proc_value(p_TableRenderer_TableRendererExtractor, vec![], "TableRendererExtractor"), p_TableRenderer_TableRendererExtractor as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("TableRowRenderer", v_value_1.clone()), ("TableFooter", v_value_2.clone()), ("TableHeader", v_value_3.clone()), ("rowsPerPage", v_t_6.clone()), ("rowsShowAll", v_port_7.clone())])]))?], "")?;
     return Ok(v_port_8.clone());
     #[allow(unreachable_code)]
@@ -5025,12 +5025,12 @@ pub fn p_Table_Table(bound: &[V], args: &[V]) -> R {
 pub fn p_Table_TableRowRendererMemo_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("Table_TableRowRendererMemo_value"))?) {
-        return Ok(property(&v_app.clone(), &s("Table_TableRowRendererMemo_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("Table_TableRowRendererMemo_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("Table_TableRowRendererMemo_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_TableRowRenderer_TableRowRenderer, vec![], "TableRowRenderer"), p_TableRowRenderer_TableRowRenderer as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("Table_TableRowRendererMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("Table_TableRowRendererMemo_value"))?);
+        let _ = put(&v_app, &crate::lit!("Table_TableRowRendererMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("Table_TableRowRendererMemo_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5041,12 +5041,12 @@ pub fn p_Table_TableRowRendererMemo_value(bound: &[V], args: &[V]) -> R {
 pub fn p_Table_TableHeaderMemo_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("Table_TableHeaderMemo_value"))?) {
-        return Ok(property(&v_app.clone(), &s("Table_TableHeaderMemo_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("Table_TableHeaderMemo_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("Table_TableHeaderMemo_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_TableHeader_TableHeader, vec![], "TableHeader"), p_TableHeader_TableHeader as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("Table_TableHeaderMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("Table_TableHeaderMemo_value"))?);
+        let _ = put(&v_app, &crate::lit!("Table_TableHeaderMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("Table_TableHeaderMemo_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5057,12 +5057,12 @@ pub fn p_Table_TableHeaderMemo_value(bound: &[V], args: &[V]) -> R {
 pub fn p_Table_rowsPerPageDefault_value(bound: &[V], args: &[V]) -> R {
     let mut v_port_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("Table_rowsPerPageDefault_value"))?) {
-        return Ok(property(&v_app.clone(), &s("Table_rowsPerPageDefault_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("Table_rowsPerPageDefault_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("Table_rowsPerPageDefault_value"))?);
     } else {
         v_port_1 = adapters::port("immutable.List", &[arr(vec![n(5.0_f64), n(10.0_f64), n(25.0_f64)])], "List")?;
-        let _ = put(&v_app.clone(), &s("Table_rowsPerPageDefault_value"), v_port_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("Table_rowsPerPageDefault_value"))?);
+        let _ = put(&v_app, &crate::lit!("Table_rowsPerPageDefault_value"), v_port_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("Table_rowsPerPageDefault_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5116,56 +5116,56 @@ pub fn p_GenericListItemPos_GenericListItemPos(bound: &[V], args: &[V]) -> R {
     let mut v_port_33: V = V::Undef;
     let mut v_t_34: V = V::Undef;
     let mut v_port_35: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("index"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("index"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("index"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("index"))?;
     v_index = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("listSize"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("listSize"))?;
     v_listSize = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("listRequired"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("listRequired"))?;
     v_listRequired = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("notSortable"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("notSortable"))?;
     v_notSortable = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("btnSize"))?;
-    if truthy(&is_undefined(&v_part_9.clone())) {
-        v_part_9 = s("small");
+    v_part_9 = member(&v_arg_0, &crate::lit!("btnSize"))?;
+    if truthy(&is_undefined(&v_part_9)) {
+        v_part_9 = crate::lit!("small");
     }
     v_btnSize = v_part_9.clone();
-    v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
+    v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_readOnly = v_port_10.clone();
     v_port_11 = adapters::port("react.value.Fragment", &[], "")?;
-    if truthy(&{ let t = { let t = not(&V::Bool(truthy(&v_readOnly.clone()))); if truthy(&t) { not(&V::Bool(truthy(&v_notSortable.clone()))) } else { t } }; if truthy(&t) { compare("gt", &v_index.clone(), &n(0.0_f64))? } else { t } }) {
+    if truthy(&{ let t = { let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notSortable))) } else { t } }; if truthy(&t) { compare("gt", &v_index, &n(0.0_f64))? } else { t } }) {
         v_port_12 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_prop_13 = proc_value(p_GenericListItemPos_GenericListItemPos_lambda_130, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
-        v_port_14 = adapters::port("immutable.Map", &[obj(vec![("nextIndex", arith("sub", &add(&v_index.clone(), &n(1.0_f64))?, &n(1.0_f64))?)])], "Map")?;
-        v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.move-to-position")), ("context", v_port_14.clone())])], "")?;
+        v_port_14 = adapters::port("immutable.Map", &[obj(vec![("nextIndex", arith("sub", &add(&v_index, &n(1.0_f64))?, &n(1.0_f64))?)])], "Map")?;
+        v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.move-to-position")), ("context", v_port_14.clone())])], "")?;
         v_port_16 = adapters::port("@mui/icons-material/KeyboardArrowUp.value.KeyboardArrowUp", &[], "")?;
-        v_port_17 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("fontSize", s("inherit")), ("style", obj(vec![("margin", (if truthy(&V::Bool(strict_eq(&v_btnSize.clone(), &s("small")))) { n(2.0_f64) } else { V::Undef }))]))])], "")?;
+        v_port_17 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("fontSize", crate::lit!("inherit")), ("style", obj(vec![("margin", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))]))])], "")?;
         v_port_18 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_15.clone())]), v_port_17.clone()], "")?;
-        v_port_19 = adapters::port("framework.element", &[v_port_12.clone(), obj(vec![("size", v_btnSize.clone()), ("style", obj(vec![("margin", s("0 auto"))])), ("onClick", v_prop_13.clone())]), v_port_18.clone()], "")?;
+        v_port_19 = adapters::port("framework.element", &[v_port_12.clone(), obj(vec![("size", v_btnSize.clone()), ("style", obj(vec![("margin", crate::lit!("0 auto"))])), ("onClick", v_prop_13.clone())]), v_port_18.clone()], "")?;
         v_t_20 = v_port_19.clone();
     } else {
         v_t_20 = V::Null;
     }
     v_port_21 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
     v_port_22 = adapters::port("@mui/utils.value.visuallyHidden", &[], "")?;
-    v_port_23 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.entry"))])], "")?;
-    v_port_24 = adapters::port("framework.element", &[s("span"), obj(vec![("style", v_port_22.clone())]), v_port_23.clone()], "")?;
-    v_port_25 = adapters::port("framework.element", &[v_port_21.clone(), obj(vec![("component", s("p")), ("variant", s("caption")), ("align", s("center")), ("style", obj(vec![("margin", s("6px 0")), ("minWidth", s("2rem"))]))]), add(&v_index.clone(), &n(1.0_f64))?, s("."), v_port_24.clone()], "")?;
-    if truthy(&{ let t = { let t = not(&V::Bool(truthy(&v_readOnly.clone()))); if truthy(&t) { not(&V::Bool(truthy(&v_notSortable.clone()))) } else { t } }; if truthy(&t) { compare("lt", &v_index.clone(), &arith("sub", &v_listSize.clone(), &n(1.0_f64))?)? } else { t } }) {
+    v_port_23 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.entry"))])], "")?;
+    v_port_24 = adapters::port("framework.element", &[crate::lit!("span"), obj(vec![("style", v_port_22.clone())]), v_port_23.clone()], "")?;
+    v_port_25 = adapters::port("framework.element", &[v_port_21.clone(), obj(vec![("component", crate::lit!("p")), ("variant", crate::lit!("caption")), ("align", crate::lit!("center")), ("style", obj(vec![("margin", crate::lit!("6px 0")), ("minWidth", crate::lit!("2rem"))]))]), add(&v_index, &n(1.0_f64))?, crate::lit!("."), v_port_24.clone()], "")?;
+    if truthy(&{ let t = { let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notSortable))) } else { t } }; if truthy(&t) { compare("lt", &v_index, &arith("sub", &v_listSize, &n(1.0_f64))?)? } else { t } }) {
         v_port_26 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_prop_27 = proc_value(p_GenericListItemPos_GenericListItemPos_lambda_131, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
-        v_port_28 = adapters::port("immutable.Map", &[obj(vec![("nextIndex", add(&add(&v_index.clone(), &n(1.0_f64))?, &n(1.0_f64))?)])], "Map")?;
-        v_port_29 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.move-to-position")), ("context", v_port_28.clone())])], "")?;
+        v_port_28 = adapters::port("immutable.Map", &[obj(vec![("nextIndex", add(&add(&v_index, &n(1.0_f64))?, &n(1.0_f64))?)])], "Map")?;
+        v_port_29 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.move-to-position")), ("context", v_port_28.clone())])], "")?;
         v_port_30 = adapters::port("@mui/icons-material/KeyboardArrowDown.value.KeyboardArrowDown", &[], "")?;
-        v_port_31 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("fontSize", s("inherit")), ("style", obj(vec![("margin", (if truthy(&V::Bool(strict_eq(&v_btnSize.clone(), &s("small")))) { n(2.0_f64) } else { V::Undef }))]))])], "")?;
+        v_port_31 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("fontSize", crate::lit!("inherit")), ("style", obj(vec![("margin", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))]))])], "")?;
         v_port_32 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_29.clone())]), v_port_31.clone()], "")?;
-        v_port_33 = adapters::port("framework.element", &[v_port_26.clone(), obj(vec![("size", v_btnSize.clone()), ("style", obj(vec![("margin", s("0 auto"))])), ("onClick", v_prop_27.clone())]), v_port_32.clone()], "")?;
+        v_port_33 = adapters::port("framework.element", &[v_port_26.clone(), obj(vec![("size", v_btnSize.clone()), ("style", obj(vec![("margin", crate::lit!("0 auto"))])), ("onClick", v_prop_27.clone())]), v_port_32.clone()], "")?;
         v_t_34 = v_port_33.clone();
     } else {
         v_t_34 = V::Null;
@@ -5185,7 +5185,7 @@ pub fn p_GenericListItemPos_GenericListItemPos_lambda_130(bound: &[V], args: &[V
     let mut v_schema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_listRequired = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", s("list-item-move")), ("fromIndex", v_index.clone()), ("toIndex", arith("sub", &v_index.clone(), &n(1.0_f64))?), ("schema", v_schema.clone()), ("required", v_listRequired.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-move")), ("fromIndex", v_index.clone()), ("toIndex", arith("sub", &v_index, &n(1.0_f64))?), ("schema", v_schema.clone()), ("required", v_listRequired.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5200,7 +5200,7 @@ pub fn p_GenericListItemPos_GenericListItemPos_lambda_131(bound: &[V], args: &[V
     let mut v_schema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_listRequired = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", s("list-item-move")), ("fromIndex", v_index.clone()), ("toIndex", add(&v_index.clone(), &n(1.0_f64))?), ("schema", v_schema.clone()), ("required", v_listRequired.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-move")), ("fromIndex", v_index.clone()), ("toIndex", add(&v_index, &n(1.0_f64))?), ("schema", v_schema.clone()), ("required", v_listRequired.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5239,37 +5239,37 @@ pub fn p_GenericListItemMore_GenericListItemMore(bound: &[V], args: &[V]) -> R {
     let mut v_port_19: V = V::Undef;
     let mut v_t_20: V = V::Undef;
     let mut v_port_21: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("index"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("index"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("index"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("index"))?;
     v_index = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("listRequired"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("listRequired"))?;
     v_listRequired = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("notDeletable"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("notDeletable"))?;
     v_notDeletable = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("btnSize"))?;
-    if truthy(&is_undefined(&v_part_8.clone())) {
-        v_part_8 = s("small");
+    v_part_8 = member(&v_arg_0, &crate::lit!("btnSize"))?;
+    if truthy(&is_undefined(&v_part_8)) {
+        v_part_8 = crate::lit!("small");
     }
     v_btnSize = v_part_8.clone();
-    v_port_9 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
+    v_port_9 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_readOnly = v_port_9.clone();
     v_port_10 = adapters::port("react.value.Fragment", &[], "")?;
-    if truthy(&{ let t = not(&V::Bool(truthy(&v_readOnly.clone()))); if truthy(&t) { not(&V::Bool(truthy(&v_notDeletable.clone()))) } else { t } }) {
+    if truthy(&{ let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notDeletable))) } else { t } }) {
         v_port_11 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_prop_12 = proc_value(p_GenericListItemMore_GenericListItemMore_lambda_132, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
-        v_port_13 = adapters::port("immutable.get", &[v_schema.clone(), s("listActionLabels")], "schema.get")?;
+        v_port_13 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("listActionLabels")], "schema.get")?;
         v_port_14 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_port_13.clone())])], "Map")?;
-        v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.remove-item")), ("context", v_port_14.clone())])], "")?;
+        v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.remove-item")), ("context", v_port_14.clone())])], "")?;
         v_port_16 = adapters::port("@mui/icons-material/Delete.value.Delete", &[], "")?;
-        v_port_17 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("fontSize", s("inherit")), ("style", obj(vec![("margin", (if truthy(&V::Bool(strict_eq(&v_btnSize.clone(), &s("small")))) { n(2.0_f64) } else { V::Undef }))]))])], "")?;
+        v_port_17 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("fontSize", crate::lit!("inherit")), ("style", obj(vec![("margin", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))]))])], "")?;
         v_port_18 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_15.clone())]), v_port_17.clone()], "")?;
-        v_port_19 = adapters::port("framework.element", &[v_port_11.clone(), obj(vec![("onClick", v_prop_12.clone()), ("size", v_btnSize.clone()), ("style", obj(vec![("margin", s("0 0 auto 0"))]))]), v_port_18.clone()], "")?;
+        v_port_19 = adapters::port("framework.element", &[v_port_11.clone(), obj(vec![("onClick", v_prop_12.clone()), ("size", v_btnSize.clone()), ("style", obj(vec![("margin", crate::lit!("0 0 auto 0"))]))]), v_port_18.clone()], "")?;
         v_t_20 = v_port_19.clone();
     } else {
         v_t_20 = V::Null;
@@ -5289,7 +5289,7 @@ pub fn p_GenericListItemMore_GenericListItemMore_lambda_132(bound: &[V], args: &
     let mut v_schema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_listRequired = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", s("list-item-delete")), ("index", v_index.clone()), ("schema", v_schema.clone()), ("required", v_listRequired.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-delete")), ("index", v_index.clone()), ("schema", v_schema.clone()), ("required", v_listRequired.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5300,12 +5300,12 @@ pub fn p_GenericListItemMore_GenericListItemMore_lambda_132(bound: &[V], args: &
 pub fn p_GenericListItem_GenericListItem_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("GenericListItem_GenericListItem_value"))?) {
-        return Ok(property(&v_app.clone(), &s("GenericListItem_GenericListItem_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("GenericListItem_GenericListItem_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("GenericListItem_GenericListItem_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_GenericListItem_GenericListItemBase, vec![], "GenericListItemBase"), p_GenericListItem_GenericListItemBase as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("GenericListItem_GenericListItem_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("GenericListItem_GenericListItem_value"))?);
+        let _ = put(&v_app, &crate::lit!("GenericListItem_GenericListItem_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("GenericListItem_GenericListItem_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5378,71 +5378,71 @@ pub fn p_GenericListItem_GenericListItemBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_49: V = V::Undef;
     let mut v_port_50: V = V::Undef;
     let mut v_t_51: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("ComponentPos"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("ComponentPos"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("ComponentPos"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("ComponentPos"))?;
     v_ComponentPos = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("ComponentMore"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("ComponentMore"))?;
     v_ComponentMore = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("spacing"))?;
-    if truthy(&is_undefined(&v_part_4.clone())) {
+    v_part_4 = member(&v_arg_0, &crate::lit!("spacing"))?;
+    if truthy(&is_undefined(&v_part_4)) {
         v_part_4 = n(2.0_f64);
     }
     v_spacing = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("btnSize"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSize = v_part_5.clone();
-    v_port_6 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("ComponentPos"), s("ComponentMore"), s("spacing"), s("btnSize")])], "")?;
+    v_port_6 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("ComponentPos"), crate::lit!("ComponentMore"), crate::lit!("spacing"), crate::lit!("btnSize")])], "")?;
     v_props = v_port_6.clone();
-    v_check_7 = destructure(&v_props.clone(), &s("index"), &s("props"))?;
-    v_part_8 = member(&v_props.clone(), &s("index"))?;
+    v_check_7 = destructure(&v_props, &crate::lit!("index"), &crate::lit!("props"))?;
+    v_part_8 = member(&v_props, &crate::lit!("index"))?;
     v_index = v_part_8.clone();
-    v_part_9 = member(&v_props.clone(), &s("listSize"))?;
+    v_part_9 = member(&v_props, &crate::lit!("listSize"))?;
     v_listSize = v_part_9.clone();
-    v_part_10 = member(&v_props.clone(), &s("schema"))?;
+    v_part_10 = member(&v_props, &crate::lit!("schema"))?;
     v_schema = v_part_10.clone();
-    v_part_11 = member(&v_props.clone(), &s("storeKeys"))?;
+    v_part_11 = member(&v_props, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_11.clone();
-    v_part_12 = member(&v_props.clone(), &s("showValidity"))?;
+    v_part_12 = member(&v_props, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_12.clone();
     v_port_13 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_index.clone()], "storeKeys.push")?;
     v_ownKeys = v_port_13.clone();
-    v_port_14 = adapters::port("immutable.get", &[v_schema.clone(), s("items")], "schema.get")?;
+    v_port_14 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
     v_itemsSchema = v_port_14.clone();
     v_port_15 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
     v_port_16 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    if truthy(&V::Bool(truthy(&v_ComponentPos.clone()))) {
+    if truthy(&V::Bool(truthy(&v_ComponentPos))) {
         v_port_17 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         v_port_18 = adapters::port("framework.element", &[v_ComponentPos.clone(), merge_maps(&arr(vec![v_props.clone()]))?], "")?;
-        v_port_19 = adapters::port("framework.element", &[v_port_17.clone(), obj(vec![("style", obj(vec![("display", s("flex")), ("flexDirection", s("column")), ("flexShrink", n(0.0_f64))]))]), v_port_18.clone()], "")?;
+        v_port_19 = adapters::port("framework.element", &[v_port_17.clone(), obj(vec![("style", obj(vec![("display", crate::lit!("flex")), ("flexDirection", crate::lit!("column")), ("flexShrink", n(0.0_f64))]))]), v_port_18.clone()], "")?;
         v_t_20 = v_port_19.clone();
     } else {
         v_t_20 = V::Null;
     }
     v_t_22 = v_itemsSchema.clone();
-    if truthy(&V::Bool(truthy(&v_t_22.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_22))) {
         v_port_21 = adapters::port("immutable.List.isList", &[v_itemsSchema.clone()], "List.isList")?;
         v_t_22 = v_port_21.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_22.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_22))) {
         v_t_40 = V::Null;
     } else {
-        v_port_23 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("type")], "itemsSchema.get")?;
-        v_r_24 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_23.clone(), s("array")])?;
+        v_port_23 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("type")], "itemsSchema.get")?;
+        v_r_24 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_23.clone(), crate::lit!("array")])?;
         v_t_26 = v_r_24.clone();
-        if truthy(&V::Bool(truthy(&v_t_26.clone()))) {
-            v_port_25 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("items")], "itemsSchema.get")?;
+        if truthy(&V::Bool(truthy(&v_t_26))) {
+            v_port_25 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("items")], "itemsSchema.get")?;
             v_t_26 = v_port_25.clone();
         }
-        if truthy(&V::Bool(truthy(&v_t_26.clone()))) {
+        if truthy(&V::Bool(truthy(&v_t_26))) {
             v_port_27 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
             v_port_28 = adapters::port("@mui/material/Grid.value.Grid", &[], "")?;
-            v_port_29 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("items")], "itemsSchema.get")?;
-            if truthy(&{ let t = V::Bool(strict_eq(&v_port_29.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_29.clone()) } }) {
+            v_port_29 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("items")], "itemsSchema.get")?;
+            if truthy(&{ let t = V::Bool(strict_eq(&v_port_29, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_29) } }) {
                 v_opt_31 = V::Undef;
             } else {
                 v_port_30 = adapters::port("immutable.map", &[v_port_29.clone(), proc_value(p_GenericListItem_GenericListItemBase_lambda_168, vec![v_showValidity.clone(), v_ownKeys.clone(), v_schema.clone()], "")], "")?;
                 v_opt_31 = v_port_30.clone();
             }
-            if truthy(&{ let t = V::Bool(strict_eq(&v_port_29.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_29.clone()) } }) {
+            if truthy(&{ let t = V::Bool(strict_eq(&v_port_29, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_29) } }) {
                 v_opt_33 = V::Undef;
             } else {
                 v_port_32 = adapters::port("immutable.valueSeq", &[v_opt_31.clone()], "")?;
@@ -5459,21 +5459,21 @@ pub fn p_GenericListItem_GenericListItemBase(bound: &[V], args: &[V]) -> R {
         }
         v_t_40 = v_t_39.clone();
     }
-    if truthy(&V::Bool(truthy(&v_ComponentMore.clone()))) {
+    if truthy(&V::Bool(truthy(&v_ComponentMore))) {
         v_port_41 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         v_port_42 = adapters::port("framework.element", &[v_ComponentMore.clone(), merge_maps(&arr(vec![v_props.clone(), obj(vec![("btnSize", v_btnSize.clone())])]))?], "")?;
-        v_port_43 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("style", obj(vec![("display", s("flex")), ("flexShrink", n(0.0_f64))]))]), v_port_42.clone()], "")?;
+        v_port_43 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("style", obj(vec![("display", crate::lit!("flex")), ("flexShrink", n(0.0_f64))]))]), v_port_42.clone()], "")?;
         v_t_44 = v_port_43.clone();
     } else {
         v_t_44 = V::Null;
     }
-    v_port_45 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("display", s("flex")), ("gap", v_spacing.clone())]), v_t_20.clone(), v_t_40.clone(), v_t_44.clone()], "")?;
-    v_port_46 = adapters::port("framework.element", &[v_port_15.clone(), obj(vec![("key", s("a"))]), v_port_45.clone()], "")?;
-    if truthy(&compare("lt", &v_index.clone(), &arith("sub", &v_listSize.clone(), &n(1.0_f64))?)?) {
+    v_port_45 = adapters::port("framework.element", &[v_port_16.clone(), obj(vec![("display", crate::lit!("flex")), ("gap", v_spacing.clone())]), v_t_20.clone(), v_t_40.clone(), v_t_44.clone()], "")?;
+    v_port_46 = adapters::port("framework.element", &[v_port_15.clone(), obj(vec![("key", crate::lit!("a"))]), v_port_45.clone()], "")?;
+    if truthy(&compare("lt", &v_index, &arith("sub", &v_listSize, &n(1.0_f64))?)?) {
         v_port_47 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         v_port_48 = adapters::port("@mui/material/Divider.value.Divider", &[], "")?;
-        v_port_49 = adapters::port("framework.element", &[v_port_48.clone(), obj(vec![("style", obj(vec![("width", s("100%"))]))])], "")?;
-        v_port_50 = adapters::port("framework.element", &[v_port_47.clone(), obj(vec![("key", s("b")), ("display", s("flex"))]), v_port_49.clone()], "")?;
+        v_port_49 = adapters::port("framework.element", &[v_port_48.clone(), obj(vec![("style", obj(vec![("width", crate::lit!("100%"))]))])], "")?;
+        v_port_50 = adapters::port("framework.element", &[v_port_47.clone(), obj(vec![("key", crate::lit!("b")), ("display", crate::lit!("flex"))]), v_port_49.clone()], "")?;
         v_t_51 = v_port_50.clone();
     } else {
         v_t_51 = V::Null;
@@ -5541,43 +5541,43 @@ pub fn p_GenericListFooter_GenericListFooter(bound: &[V], args: &[V]) -> R {
     let mut v_t_22: V = V::Undef;
     let mut v_port_23: V = V::Undef;
     let mut v_port_24: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("notAddable"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("notAddable"))?;
     v_notAddable = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("btnColor"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("btnColor"))?;
     v_btnColor = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("btnVariant"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("btnVariant"))?;
     v_btnVariant = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("btnSize"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSize = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("btnAddShowLabel"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("btnAddShowLabel"))?;
     v_btnAddShowLabel = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("btnAddStyle"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("btnAddStyle"))?;
     v_btnAddStyle = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_13.clone();
-    v_port_14 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
-    v_canAdd = { let t = not(&V::Bool(truthy(&v_port_14.clone()))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable.clone()))) } else { t } };
-    if truthy(&{ let t = not(&V::Bool(truthy(&v_canAdd.clone()))); if truthy(&t) { not(&V::Bool(truthy(&(if truthy(&{ let t = V::Bool(strict_eq(&v_errors.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors.clone()) } }) { V::Undef } else { member(&v_errors.clone(), &s("size"))? })))) } else { t } }) {
+    v_port_14 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+    v_canAdd = { let t = not(&V::Bool(truthy(&v_port_14))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable))) } else { t } };
+    if truthy(&{ let t = not(&V::Bool(truthy(&v_canAdd))); if truthy(&t) { not(&V::Bool(truthy(&(if truthy(&{ let t = V::Bool(strict_eq(&v_errors, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors) } }) { V::Undef } else { member(&v_errors, &crate::lit!("size"))? })))) } else { t } }) {
         return Ok(V::Null);
     } else {
         v_port_15 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-        if truthy(&V::Bool(truthy(&v_canAdd.clone()))) {
+        if truthy(&V::Bool(truthy(&v_canAdd))) {
             v_prop_16 = proc_value(p_GenericListFooter_GenericListFooter_lambda_133, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
             v_port_17 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
-            v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), s("listActionLabels")], "schema.get")?;
+            v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("listActionLabels")], "schema.get")?;
             v_port_19 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_port_18.clone())])], "Map")?;
-            v_port_20 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.add-item")), ("context", v_port_19.clone())])], "")?;
+            v_port_20 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-item")), ("context", v_port_19.clone())])], "")?;
             v_port_21 = adapters::port("framework.element", &[declared_value(proc_value(p_ListButton_ListButton, vec![], "ListButton"), p_ListButton_ListButton as ProcFn), obj(vec![("onClick", v_prop_16.clone()), ("btnSize", v_btnSize.clone()), ("btnVariant", v_btnVariant.clone()), ("btnColor", v_btnColor.clone()), ("showLabel", v_btnAddShowLabel.clone()), ("style", v_btnAddStyle.clone()), ("Icon", v_port_17.clone()), ("title", v_port_20.clone())])], "")?;
             v_t_22 = v_port_21.clone();
         } else {
@@ -5599,7 +5599,7 @@ pub fn p_GenericListFooter_GenericListFooter_lambda_133(bound: &[V], args: &[V])
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", s("list-item-add")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-add")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5703,151 +5703,151 @@ pub fn p_TextFieldCell_StringRendererCell(bound: &[V], args: &[V]) -> R {
     let mut v_port_60: V = V::Undef;
     let mut v_port_61: V = V::Undef;
     let mut v_port_62: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("type"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("type"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("type"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("type"))?;
     v_type = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("multiline"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("multiline"))?;
     v_multiline = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("minRows"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("minRows"))?;
     v_minRows = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("maxRows"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("maxRows"))?;
     v_maxRows = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("value"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("keysToName"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_13.clone();
-    v_part_14 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_14 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_14.clone();
-    v_part_15 = member(&v_arg_0.clone(), &s("style"))?;
-    if truthy(&is_undefined(&v_part_15.clone())) {
+    v_part_15 = member(&v_arg_0, &crate::lit!("style"))?;
+    if truthy(&is_undefined(&v_part_15)) {
         v_part_15 = obj(vec![]);
     }
     v_style = v_part_15.clone();
-    v_part_16 = member(&v_arg_0.clone(), &s("onClick"))?;
+    v_part_16 = member(&v_arg_0, &crate::lit!("onClick"))?;
     v_onClick = v_part_16.clone();
-    v_part_17 = member(&v_arg_0.clone(), &s("onFocus"))?;
+    v_part_17 = member(&v_arg_0, &crate::lit!("onFocus"))?;
     v_onFocus = v_part_17.clone();
-    v_part_18 = member(&v_arg_0.clone(), &s("onBlur"))?;
+    v_part_18 = member(&v_arg_0, &crate::lit!("onBlur"))?;
     v_onBlur = v_part_18.clone();
-    v_part_19 = member(&v_arg_0.clone(), &s("onKeyUp"))?;
+    v_part_19 = member(&v_arg_0, &crate::lit!("onKeyUp"))?;
     v_onKeyUp = v_part_19.clone();
-    v_part_20 = member(&v_arg_0.clone(), &s("onKeyDown"))?;
+    v_part_20 = member(&v_arg_0, &crate::lit!("onKeyDown"))?;
     v_onKeyDown = v_part_20.clone();
-    v_part_21 = member(&v_arg_0.clone(), &s("onKeyPress"))?;
+    v_part_21 = member(&v_arg_0, &crate::lit!("onKeyPress"))?;
     v_onKeyPress = v_part_21.clone();
-    v_part_22 = member(&v_arg_0.clone(), &s("inputProps"))?;
-    if truthy(&is_undefined(&v_part_22.clone())) {
+    v_part_22 = member(&v_arg_0, &crate::lit!("inputProps"))?;
+    if truthy(&is_undefined(&v_part_22)) {
         v_part_22 = obj(vec![]);
     }
     v_inputPropsProp = v_part_22.clone();
-    v_part_23 = member(&v_arg_0.clone(), &s("inputRef"))?;
+    v_part_23 = member(&v_arg_0, &crate::lit!("inputRef"))?;
     v_customInputRef = v_part_23.clone();
-    v_part_24 = member(&v_arg_0.clone(), &s("labelledBy"))?;
+    v_part_24 = member(&v_arg_0, &crate::lit!("labelledBy"))?;
     v_labelledBy = v_part_24.clone();
-    v_part_25 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_part_25 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_25.clone();
     v_port_26 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_26.clone();
     v_t_28 = v_customInputRef.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_28.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_t_28)))) {
         v_port_27 = adapters::port("react.useRef", &[V::Null], "React.useRef")?;
         v_t_28 = v_port_27.clone();
     }
     v_inputRef = v_t_28.clone();
-    v_called_29 = method_call(&v_schema.clone(), &s("get"), &[s("format")], false, false, "schema.get")?;
+    v_called_29 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("format")], false, false, "schema.get")?;
     v_format = v_called_29.clone();
-    v_currentRef = member(&v_inputRef.clone(), &s("current"))?;
+    v_currentRef = member(&v_inputRef, &crate::lit!("current"))?;
     v_r_30 = p_schemaRulesToNative_schemaRulesToNative(&[], &[v_schema.clone()])?;
     v_inputPropsFromSchema = v_r_30.clone();
     v_inputProps = merge_maps(&arr(vec![v_inputPropsProp.clone()]))?;
-    v_called_31 = method_call(&v_schema.clone(), &s("get"), &[s("type")], false, false, "schema.get")?;
-    v_r_32 = p_schemaTypeIs_schemaTypeIs(&[], &[v_called_31.clone(), s("number")])?;
-    if truthy(&{ let t = V::Bool(truthy(&v_r_32.clone())); if truthy(&t) { is_undefined(&member(&v_inputPropsFromSchema.clone(), &s("step"))?) } else { t } }) {
+    v_called_31 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
+    v_r_32 = p_schemaTypeIs_schemaTypeIs(&[], &[v_called_31.clone(), crate::lit!("number")])?;
+    if truthy(&{ let t = V::Bool(truthy(&v_r_32)); if truthy(&t) { is_undefined(&member(&v_inputPropsFromSchema, &crate::lit!("step"))?) } else { t } }) {
     }
-    if truthy(&V::Bool(strict_eq(&type_of(&v_labelledBy.clone()), &s("string")))) {
-        v_key_33 = s("aria-labelledby");
-        let _ = put(&v_inputProps.clone(), &v_key_33.clone(), v_labelledBy.clone()).map(|_| V::Null)?;
+    if truthy(&V::Bool(strict_eq(&type_of(&v_labelledBy), &crate::lit!("string")))) {
+        v_key_33 = crate::lit!("aria-labelledby");
+        let _ = put(&v_inputProps, &v_key_33, v_labelledBy.clone()).map(|_| V::Null)?;
     } else {
-        v_key_34 = s("aria-labelledby");
-        let _ = put(&v_inputProps.clone(), &v_key_34.clone(), add(&s("uis-"), &v_uid.clone())?).map(|_| V::Null)?;
+        v_key_34 = crate::lit!("aria-labelledby");
+        let _ = put(&v_inputProps, &v_key_34, add(&crate::lit!("uis-"), &v_uid)?).map(|_| V::Null)?;
     }
-    if truthy(&not(&V::Bool(truthy(&member(&v_inputProps.clone(), &s("style"))?)))) {
-        let _ = put(&v_inputProps.clone(), &s("style"), obj(vec![])).map(|_| V::Null)?;
+    if truthy(&not(&V::Bool(truthy(&member(&v_inputProps, &crate::lit!("style"))?)))) {
+        let _ = put(&v_inputProps, &crate::lit!("style"), obj(vec![])).map(|_| V::Null)?;
     }
-    v_called_35 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("align")])], false, false, "schema.getIn")?;
+    v_called_35 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("align")])], false, false, "schema.getIn")?;
     v_schemaAlign = v_called_35.clone();
-    v_t_36 = not(&V::Bool(truthy(&member(&member(&v_inputProps.clone(), &s("style"))?, &s("textAlign"))?)));
-    if truthy(&{ let t = v_t_36.clone(); if truthy(&t) { V::Bool(truthy(&v_schemaAlign.clone())) } else { t } }) {
-        v_obj_37 = member(&v_inputProps.clone(), &s("style"))?;
-        let _ = put(&v_obj_37.clone(), &s("textAlign"), v_schemaAlign.clone()).map(|_| V::Null)?;
+    v_t_36 = not(&V::Bool(truthy(&member(&member(&v_inputProps, &crate::lit!("style"))?, &crate::lit!("textAlign"))?)));
+    if truthy(&{ let t = v_t_36.clone(); if truthy(&t) { V::Bool(truthy(&v_schemaAlign)) } else { t } }) {
+        v_obj_37 = member(&v_inputProps, &crate::lit!("style"))?;
+        let _ = put(&v_obj_37, &crate::lit!("textAlign"), v_schemaAlign.clone()).map(|_| V::Null)?;
     }
-    if truthy(&V::Bool(strict_eq(&v_type.clone(), &s("number")))) {
-        if truthy(&not(&V::Bool(truthy(&member(&member(&v_inputProps.clone(), &s("style"))?, &s("textAlign"))?)))) {
-            v_obj_38 = member(&v_inputProps.clone(), &s("style"))?;
-            let _ = put(&v_obj_38.clone(), &s("textAlign"), s("right")).map(|_| V::Null)?;
+    if truthy(&V::Bool(strict_eq(&v_type, &crate::lit!("number")))) {
+        if truthy(&not(&V::Bool(truthy(&member(&member(&v_inputProps, &crate::lit!("style"))?, &crate::lit!("textAlign"))?)))) {
+            v_obj_38 = member(&v_inputProps, &crate::lit!("style"))?;
+            let _ = put(&v_obj_38, &crate::lit!("textAlign"), crate::lit!("right")).map(|_| V::Null)?;
         }
-        if truthy(&{ let t = V::Bool(strict_eq(&member(&member(&v_inputProps.clone(), &s("style"))?, &s("textAlign"))?, &s("right"))); if truthy(&t) { not(&V::Bool(truthy(&member(&member(&v_inputProps.clone(), &s("style"))?, &s("MozAppearance"))?))) } else { t } }) {
-            v_obj_39 = member(&v_inputProps.clone(), &s("style"))?;
-            v_key_40 = s("MozAppearance");
-            let _ = put(&v_obj_39.clone(), &v_key_40.clone(), s("textfield")).map(|_| V::Null)?;
+        if truthy(&{ let t = V::Bool(strict_eq(&member(&member(&v_inputProps, &crate::lit!("style"))?, &crate::lit!("textAlign"))?, &crate::lit!("right"))); if truthy(&t) { not(&V::Bool(truthy(&member(&member(&v_inputProps, &crate::lit!("style"))?, &crate::lit!("MozAppearance"))?))) } else { t } }) {
+            v_obj_39 = member(&v_inputProps, &crate::lit!("style"))?;
+            v_key_40 = crate::lit!("MozAppearance");
+            let _ = put(&v_obj_39, &v_key_40, crate::lit!("textfield")).map(|_| V::Null)?;
         }
     }
-    if truthy(&is_undefined(&member(&member(&v_inputProps.clone(), &s("style"))?, &s("minWidth"))?)) {
-        v_obj_41 = member(&v_inputProps.clone(), &s("style"))?;
-        v_called_42 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("minWidth")])], false, false, "schema.getIn")?;
-        let _ = put(&v_obj_41.clone(), &s("minWidth"), (if truthy(&V::Bool(truthy(&v_called_42.clone()))) { v_called_42.clone() } else { s("40px") })).map(|_| V::Null)?;
+    if truthy(&is_undefined(&member(&member(&v_inputProps, &crate::lit!("style"))?, &crate::lit!("minWidth"))?)) {
+        v_obj_41 = member(&v_inputProps, &crate::lit!("style"))?;
+        v_called_42 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("minWidth")])], false, false, "schema.getIn")?;
+        let _ = put(&v_obj_41, &crate::lit!("minWidth"), (if truthy(&V::Bool(truthy(&v_called_42))) { v_called_42.clone() } else { crate::lit!("40px") })).map(|_| V::Null)?;
     }
-    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("InfoRenderer"))? });
+    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("InfoRenderer"))? });
     v_port_43 = adapters::port("framework.fragment", &[], "")?;
-    if truthy(&not(&V::Bool(truthy(&v_labelledBy.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_labelledBy)))) {
         v_port_44 = adapters::port("@mui/utils/visuallyHidden.value.visuallyHidden", &[], "")?;
         v_port_45 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_46 = adapters::port("framework.element", &[s("span"), obj(vec![("style", v_port_44.clone()), ("id", member(&v_inputProps.clone(), &s("aria-labelledby"))?)]), v_port_45.clone()], "")?;
+        v_port_46 = adapters::port("framework.element", &[crate::lit!("span"), obj(vec![("style", v_port_44.clone()), ("id", member(&v_inputProps, &crate::lit!("aria-labelledby"))?)]), v_port_45.clone()], "")?;
         v_t_47 = v_port_46.clone();
     } else {
         v_t_47 = V::Null;
     }
     v_port_48 = adapters::port("@mui/material/InputBase.value.InputBase", &[], "")?;
-    v_called_49 = method_call(&v_schema.clone(), &s("get"), &[s("readOnly")], false, false, "schema.get")?;
-    v_t_50 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_called_51 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("margin")])], false, false, "schema.getIn")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName.clone()) } }) {
+    v_called_49 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
+    v_t_50 = not(&V::Bool(truthy(&v_valid)));
+    v_called_51 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("margin")])], false, false, "schema.getIn")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_keysToName, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_keysToName) } }) {
         v_called_52 = V::Undef;
     } else {
-        v_called_52 = call_text(&v_keysToName.clone(), &[v_storeKeys.clone()], "keysToName")?;
+        v_called_52 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
     v_prop_53 = proc_value(p_TextFieldCell_StringRendererCell_lambda_143, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
-    v_prop_54 = (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_inputProps.clone()))) { v_inputPropsFromSchema.clone() } else { v_inputProps.clone() })))) { merge_maps(&arr(vec![v_inputPropsFromSchema.clone(), v_inputProps.clone()]))? } else { (if truthy(&V::Bool(truthy(&v_inputProps.clone()))) { v_inputProps.clone() } else { v_inputPropsFromSchema.clone() }) });
+    v_prop_54 = (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputPropsFromSchema.clone() } else { v_inputProps.clone() })))) { merge_maps(&arr(vec![v_inputPropsFromSchema.clone(), v_inputProps.clone()]))? } else { (if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputProps.clone() } else { v_inputPropsFromSchema.clone() }) });
     v_t_57 = v_InfoRenderer.clone();
-    if truthy(&V::Bool(truthy(&v_t_57.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_t_57))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_56 = V::Undef;
         } else {
-            v_called_55 = method_call(&v_schema.clone(), &s("get"), &[s("info")], true, false, "schema?.get")?;
+            v_called_55 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("info")], true, false, "schema?.get")?;
             v_opt_56 = v_called_55.clone();
         }
         v_t_57 = v_opt_56.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_57.clone()))) {
-        v_port_58 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", s("icon")), ("openAs", s("modal")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
+    if truthy(&V::Bool(truthy(&v_t_57))) {
+        v_port_58 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", crate::lit!("icon")), ("openAs", crate::lit!("modal")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
         v_t_59 = v_port_58.clone();
     } else {
         v_t_59 = V::Undef;
     }
-    v_port_60 = adapters::port("framework.element", &[v_port_48.clone(), obj(vec![("type", (if truthy(&V::Bool(truthy(&v_format.clone()))) { v_format.clone() } else { v_type.clone() })), ("disabled", v_called_49.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_50.clone()) { v_showValidity.clone() } else { v_t_50.clone() })), ("inputRef", v_inputRef.clone()), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("fullWidth", V::Bool(true)), ("margin", v_called_51.clone()), ("name", v_called_52.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value.clone()), &s("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_value.clone()), &s("number"))) } }) { v_value.clone() } else { s("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_onBlur.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", (if truthy(&V::Bool(truthy(&v_onKeyDown.clone()))) { v_onKeyDown.clone() } else { proc_value(p_TextFieldCell_StringRendererCell_lambda_142, vec![v_schema.clone()], "") })), ("onKeyPress", v_onKeyPress.clone()), ("style", v_style.clone()), ("onChange", v_prop_53.clone()), ("inputProps", v_prop_54.clone()), ("endAdornment", v_t_59.clone())])], "")?;
-    v_port_61 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone()), ("browserError", (if truthy(&V::Bool(truthy(&v_currentRef.clone()))) { member(&v_currentRef.clone(), &s("validationMessage"))? } else { s("") }))])], "")?;
+    v_port_60 = adapters::port("framework.element", &[v_port_48.clone(), obj(vec![("type", (if truthy(&V::Bool(truthy(&v_format))) { v_format.clone() } else { v_type.clone() })), ("disabled", v_called_49.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_50) { v_showValidity.clone() } else { v_t_50.clone() })), ("inputRef", v_inputRef.clone()), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("fullWidth", V::Bool(true)), ("margin", v_called_51.clone()), ("name", v_called_52.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("number"))) } }) { v_value.clone() } else { crate::lit!("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_onBlur.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", (if truthy(&V::Bool(truthy(&v_onKeyDown))) { v_onKeyDown.clone() } else { proc_value(p_TextFieldCell_StringRendererCell_lambda_142, vec![v_schema.clone()], "") })), ("onKeyPress", v_onKeyPress.clone()), ("style", v_style.clone()), ("onChange", v_prop_53.clone()), ("inputProps", v_prop_54.clone()), ("endAdornment", v_t_59.clone())])], "")?;
+    v_port_61 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone()), ("browserError", (if truthy(&V::Bool(truthy(&v_currentRef))) { member(&v_currentRef, &crate::lit!("validationMessage"))? } else { crate::lit!("") }))])], "")?;
     v_port_62 = adapters::port("framework.element", &[v_port_43.clone(), V::Null, v_t_47.clone(), v_port_60.clone(), v_port_61.clone()], "")?;
     return Ok(v_port_62.clone());
     #[allow(unreachable_code)]
@@ -5859,7 +5859,7 @@ pub fn p_TextFieldCell_StringRendererCell(bound: &[V], args: &[V]) -> R {
 pub fn p_TextFieldCell_NumberRendererCell(bound: &[V], args: &[V]) -> R {
     let mut v_props = arg(args, 0);
     let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("framework.element", &[declared_value(proc_value(p_TextFieldCell_StringRendererCell, vec![], "StringRendererCell"), p_TextFieldCell_StringRendererCell as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("type", s("number"))])]))?], "")?;
+    v_port_1 = adapters::port("framework.element", &[declared_value(proc_value(p_TextFieldCell_StringRendererCell, vec![], "StringRendererCell"), p_TextFieldCell_StringRendererCell as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("type", crate::lit!("number"))])]))?], "")?;
     return Ok(v_port_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5879,21 +5879,21 @@ pub fn p_TextFieldCell_TextRendererCell(bound: &[V], args: &[V]) -> R {
     let mut v_t_7: V = V::Undef;
     let mut v_called_6: V = V::Undef;
     let mut v_port_8: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("schema")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema")])], "")?;
     v_props = v_port_3.clone();
-    if truthy(&V::Bool(strict_eq(&type_of(&member(&v_props.clone(), &s("minRows"))?), &s("number")))) {
-        v_t_5 = member(&v_props.clone(), &s("minRows"))?;
+    if truthy(&V::Bool(strict_eq(&type_of(&member(&v_props, &crate::lit!("minRows"))?), &crate::lit!("number")))) {
+        v_t_5 = member(&v_props, &crate::lit!("minRows"))?;
     } else {
-        v_called_4 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("rows")])], false, false, "schema.getIn")?;
+        v_called_4 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("rows")])], false, false, "schema.getIn")?;
         v_t_5 = v_called_4.clone();
     }
-    if truthy(&V::Bool(strict_eq(&type_of(&member(&v_props.clone(), &s("maxRows"))?), &s("number")))) {
-        v_t_7 = member(&v_props.clone(), &s("maxRows"))?;
+    if truthy(&V::Bool(strict_eq(&type_of(&member(&v_props, &crate::lit!("maxRows"))?), &crate::lit!("number")))) {
+        v_t_7 = member(&v_props, &crate::lit!("maxRows"))?;
     } else {
-        v_called_6 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("rowsMax")])], false, false, "schema.getIn")?;
+        v_called_6 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("rowsMax")])], false, false, "schema.getIn")?;
         v_t_7 = v_called_6.clone();
     }
     v_port_8 = adapters::port("framework.element", &[declared_value(proc_value(p_TextFieldCell_StringRendererCell, vec![], "StringRendererCell"), p_TextFieldCell_StringRendererCell as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("minRows", v_t_5.clone()), ("maxRows", v_t_7.clone()), ("multiline", V::Bool(true))])]))?], "")?;
@@ -5909,8 +5909,8 @@ pub fn p_TextFieldCell_StringRendererCell_lambda_142(bound: &[V], args: &[V]) ->
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
-    v_called_1 = method_call(&v_schema.clone(), &s("get"), &[s("type")], false, false, "schema.get")?;
-    v_r_2 = p_forbidInvalidNumber_forbidInvalidNumber(&[], &[member(&v_e.clone(), &s("nativeEvent"))?, v_called_1.clone()])?;
+    v_called_1 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
+    v_r_2 = p_forbidInvalidNumber_forbidInvalidNumber(&[], &[member(&v_e, &crate::lit!("nativeEvent"))?, v_called_1.clone()])?;
     return Ok(v_r_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5932,17 +5932,17 @@ pub fn p_TextFieldCell_StringRendererCell_lambda_143(bound: &[V], args: &[V]) ->
     let mut v_r_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
     let mut v_called_5: V = V::Undef;
-    v_val = member(&member(&v_e.clone(), &s("target"))?, &s("value"))?;
-    v_called_1 = method_call(&v_schema.clone(), &s("get"), &[s("type")], false, false, "schema.get")?;
+    v_val = member(&member(&v_e, &crate::lit!("target"))?, &crate::lit!("value"))?;
+    v_called_1 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
     v_schemaType = v_called_1.clone();
     v_r_2 = p_convertStringToNumber_convertStringToNumber(&[], &[v_val.clone(), v_schemaType.clone()])?;
     v_newVal = v_r_2.clone();
     v_r_3 = p_schemaTypeIs_schemaTypeIsNumeric(&[], &[v_schemaType.clone()])?;
-    v_t_4 = (if truthy(&V::Bool(truthy(&v_r_3.clone()))) { V::Bool(strict_eq(&v_newVal.clone(), &s(""))) } else { v_r_3.clone() });
-    if truthy(&{ let t = V::Bool(truthy(&v_t_4.clone())); if truthy(&t) { V::Bool(truthy(&member(&member(&member(&v_e.clone(), &s("target"))?, &s("validity"))?, &s("badInput"))?)) } else { t } }) {
+    v_t_4 = (if truthy(&V::Bool(truthy(&v_r_3))) { V::Bool(strict_eq(&v_newVal, &crate::lit!(""))) } else { v_r_3.clone() });
+    if truthy(&{ let t = V::Bool(truthy(&v_t_4)); if truthy(&t) { V::Bool(truthy(&member(&member(&member(&v_e, &crate::lit!("target"))?, &crate::lit!("validity"))?, &crate::lit!("badInput"))?)) } else { t } }) {
         return Ok(V::Undef);
     } else {
-        v_called_5 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![s("value")])), ("type", s("set")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", v_newVal.clone())]))])], "onChange")?;
+        v_called_5 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("data", obj(vec![("value", v_newVal.clone())]))])], "onChange")?;
         return Ok(V::Undef);
     }
     #[allow(unreachable_code)]
@@ -5971,28 +5971,28 @@ pub fn p_TableRenderer_TableRendererExtractor(bound: &[V], args: &[V]) -> R {
     let mut v_t_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
     let mut v_port_13: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("internalValue"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("internalValue"))?;
     v_internalValue = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_5.clone();
-    v_port_6 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![s("value"), s("internalValue"), s("errors"), s("valid")])], "")?;
+    v_port_6 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("value"), crate::lit!("internalValue"), crate::lit!("errors"), crate::lit!("valid")])], "")?;
     v_props = v_port_6.clone();
     v_value_7 = p_TableContext_TableContext_value(&[], &[])?;
     v_value_8 = p_TableRenderer_TableRendererBaseMemo_value(&[], &[])?;
     v_port_9 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_9.clone()))) {
+    if truthy(&V::Bool(truthy(&v_port_9))) {
         v_port_10 = adapters::port("immutable.size", &[v_value.clone()], "")?;
         v_t_11 = v_port_10.clone();
     } else {
         v_t_11 = n(0.0_f64);
     }
     v_port_12 = adapters::port("framework.element", &[v_value_8.clone(), merge_maps(&arr(vec![v_props.clone(), obj(vec![("listSize", v_t_11.clone())])]))?], "")?;
-    v_port_13 = adapters::port("framework.element", &[member(&v_value_7.clone(), &s("Provider"))?, obj(vec![("value", obj(vec![("errors", v_errors.clone()), ("valid", v_valid.clone())]))]), v_port_12.clone()], "")?;
+    v_port_13 = adapters::port("framework.element", &[member(&v_value_7, &crate::lit!("Provider"))?, obj(vec![("value", obj(vec![("errors", v_errors.clone()), ("valid", v_valid.clone())]))]), v_port_12.clone()], "")?;
     return Ok(v_port_13.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6003,12 +6003,12 @@ pub fn p_TableRenderer_TableRendererExtractor(bound: &[V], args: &[V]) -> R {
 pub fn p_TableRenderer_TableRendererBaseMemo_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("TableRenderer_TableRendererBaseMemo_value"))?) {
-        return Ok(property(&v_app.clone(), &s("TableRenderer_TableRendererBaseMemo_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("TableRenderer_TableRendererBaseMemo_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("TableRenderer_TableRendererBaseMemo_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_TableRenderer_TableRendererBase, vec![], "TableRendererBase"), p_TableRenderer_TableRendererBase as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("TableRenderer_TableRendererBaseMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("TableRenderer_TableRendererBaseMemo_value"))?);
+        let _ = put(&v_app, &crate::lit!("TableRenderer_TableRendererBaseMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("TableRenderer_TableRendererBaseMemo_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6151,148 +6151,148 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_95: V = V::Undef;
     let mut v_port_96: V = V::Undef;
     let mut v_port_97: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("storeKeys"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("TableRowRenderer"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("TableRowRenderer"))?;
     v_TableRowRenderer = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("TableFooter"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("TableFooter"))?;
     v_TableFooter = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("TableHeader"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("TableHeader"))?;
     v_TableHeader = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("listSize"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("listSize"))?;
     v_listSize = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("t"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("t"))?;
     v_t = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("noFirstPageButton"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("noFirstPageButton"))?;
     v_noFirstPageButton = v_part_13.clone();
-    v_part_14 = member(&v_arg_0.clone(), &s("noLastPageButton"))?;
+    v_part_14 = member(&v_arg_0, &crate::lit!("noLastPageButton"))?;
     v_noLastPageButton = v_part_14.clone();
-    v_part_15 = member(&v_arg_0.clone(), &s("btnAddShowLabel"))?;
+    v_part_15 = member(&v_arg_0, &crate::lit!("btnAddShowLabel"))?;
     v_btnAddShowLabel = v_part_15.clone();
-    v_part_16 = member(&v_arg_0.clone(), &s("btnAddStyle"))?;
+    v_part_16 = member(&v_arg_0, &crate::lit!("btnAddStyle"))?;
     v_btnAddStyle = v_part_16.clone();
-    v_part_17 = member(&v_arg_0.clone(), &s("rowsPerPage"))?;
+    v_part_17 = member(&v_arg_0, &crate::lit!("rowsPerPage"))?;
     v_rowsPerPage = v_part_17.clone();
-    v_part_18 = member(&v_arg_0.clone(), &s("rowsShowAll"))?;
+    v_part_18 = member(&v_arg_0, &crate::lit!("rowsShowAll"))?;
     v_rowsShowAll = v_part_18.clone();
-    v_part_19 = member(&v_arg_0.clone(), &s("btnSize"))?;
+    v_part_19 = member(&v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSizeProp = v_part_19.clone();
-    v_part_20 = member(&v_arg_0.clone(), &s("btnVariant"))?;
+    v_part_20 = member(&v_arg_0, &crate::lit!("btnVariant"))?;
     v_btnVariantProp = v_part_20.clone();
-    v_part_21 = member(&v_arg_0.clone(), &s("btnColor"))?;
+    v_part_21 = member(&v_arg_0, &crate::lit!("btnColor"))?;
     v_btnColorProp = v_part_21.clone();
     v_port_22 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_22.clone();
     v_r_23 = p_SchemaResourceProvider_useSchemaResource(&[], &[])?;
-    v_check_24 = destructure(&v_r_23.clone(), &s("resource"), &V::Null)?;
-    v_part_25 = member(&v_r_23.clone(), &s("resource"))?;
+    v_check_24 = destructure(&v_r_23, &crate::lit!("resource"), &V::Null)?;
+    v_part_25 = member(&v_r_23, &crate::lit!("resource"))?;
     v_resource = v_part_25.clone();
     v_port_26 = or_not_iterable(adapters::port("react.useState", &[n(0.0_f64)], "React.useState"))?;
     v_port_27 = adapters::port("js.iterator", &[v_port_26.clone()], "")?;
     v_done_28 = V::Bool(false);
     v_part_29 = V::Undef;
-    if truthy(&not(&v_done_28.clone())) {
+    if truthy(&not(&v_done_28)) {
         v_port_30 = adapters::port("js.next", &[v_port_27.clone()], "")?;
-        if truthy(&member(&v_port_30.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_30, &crate::lit!("done"))?) {
             v_done_28 = V::Bool(true);
         } else {
-            v_part_29 = member(&v_port_30.clone(), &s("value"))?;
+            v_part_29 = member(&v_port_30, &crate::lit!("value"))?;
         }
     }
     v_page = v_part_29.clone();
     v_part_31 = V::Undef;
-    if truthy(&not(&v_done_28.clone())) {
+    if truthy(&not(&v_done_28)) {
         v_port_32 = adapters::port("js.next", &[v_port_27.clone()], "")?;
-        if truthy(&member(&v_port_32.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_32, &crate::lit!("done"))?) {
             v_done_28 = V::Bool(true);
         } else {
-            v_part_31 = member(&v_port_32.clone(), &s("value"))?;
+            v_part_31 = member(&v_port_32, &crate::lit!("value"))?;
         }
     }
     v_setPage = v_part_31.clone();
-    if truthy(&not(&v_done_28.clone())) {
+    if truthy(&not(&v_done_28)) {
         v_port_33 = adapters::port("js.iteratorClose", &[v_port_27.clone()], "")?;
     }
     v_port_34 = adapters::port("immutable.first", &[v_rowsPerPage.clone()], "rowsPerPage.first")?;
-    v_port_35 = or_not_iterable(adapters::port("react.useState", &[(if truthy(&V::Bool(truthy(&v_port_34.clone()))) { v_port_34.clone() } else { n(5.0_f64) })], "React.useState"))?;
+    v_port_35 = or_not_iterable(adapters::port("react.useState", &[(if truthy(&V::Bool(truthy(&v_port_34))) { v_port_34.clone() } else { n(5.0_f64) })], "React.useState"))?;
     v_port_36 = adapters::port("js.iterator", &[v_port_35.clone()], "")?;
     v_done_37 = V::Bool(false);
     v_part_38 = V::Undef;
-    if truthy(&not(&v_done_37.clone())) {
+    if truthy(&not(&v_done_37)) {
         v_port_39 = adapters::port("js.next", &[v_port_36.clone()], "")?;
-        if truthy(&member(&v_port_39.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_39, &crate::lit!("done"))?) {
             v_done_37 = V::Bool(true);
         } else {
-            v_part_38 = member(&v_port_39.clone(), &s("value"))?;
+            v_part_38 = member(&v_port_39, &crate::lit!("value"))?;
         }
     }
     v_rows = v_part_38.clone();
     v_part_40 = V::Undef;
-    if truthy(&not(&v_done_37.clone())) {
+    if truthy(&not(&v_done_37)) {
         v_port_41 = adapters::port("js.next", &[v_port_36.clone()], "")?;
-        if truthy(&member(&v_port_41.clone(), &s("done"))?) {
+        if truthy(&member(&v_port_41, &crate::lit!("done"))?) {
             v_done_37 = V::Bool(true);
         } else {
-            v_part_40 = member(&v_port_41.clone(), &s("value"))?;
+            v_part_40 = member(&v_port_41, &crate::lit!("value"))?;
         }
     }
     v_setRows = v_part_40.clone();
-    if truthy(&not(&v_done_37.clone())) {
+    if truthy(&not(&v_done_37)) {
         v_port_42 = adapters::port("js.iteratorClose", &[v_port_36.clone()], "")?;
     }
-    v_port_43 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("btnSize")])], "schema.getIn")?;
-    v_t_44 = (if truthy(&V::Bool(truthy(&v_port_43.clone()))) { v_port_43.clone() } else { v_btnSizeProp.clone() });
-    v_btnSize = (if truthy(&V::Bool(truthy(&v_t_44.clone()))) { v_t_44.clone() } else { s("small") });
-    v_port_45 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("btnVariant")])], "schema.getIn")?;
-    v_t_46 = (if truthy(&V::Bool(truthy(&v_port_45.clone()))) { v_port_45.clone() } else { v_btnVariantProp.clone() });
-    v_btnVariant = (if truthy(&V::Bool(truthy(&v_t_46.clone()))) { v_t_46.clone() } else { V::Undef });
-    v_port_47 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("btnColor")])], "schema.getIn")?;
-    v_t_48 = (if truthy(&V::Bool(truthy(&v_port_47.clone()))) { v_port_47.clone() } else { v_btnColorProp.clone() });
-    v_btnColor = (if truthy(&V::Bool(truthy(&v_t_48.clone()))) { v_t_48.clone() } else { V::Undef });
-    v_port_49 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("dense")])], "schema.getIn")?;
-    v_dense = (if truthy(&V::Bool(truthy(&v_port_49.clone()))) { v_port_49.clone() } else { V::Bool(false) });
+    v_port_43 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
+    v_t_44 = (if truthy(&V::Bool(truthy(&v_port_43))) { v_port_43.clone() } else { v_btnSizeProp.clone() });
+    v_btnSize = (if truthy(&V::Bool(truthy(&v_t_44))) { v_t_44.clone() } else { crate::lit!("small") });
+    v_port_45 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnVariant")])], "schema.getIn")?;
+    v_t_46 = (if truthy(&V::Bool(truthy(&v_port_45))) { v_port_45.clone() } else { v_btnVariantProp.clone() });
+    v_btnVariant = (if truthy(&V::Bool(truthy(&v_t_46))) { v_t_46.clone() } else { V::Undef });
+    v_port_47 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnColor")])], "schema.getIn")?;
+    v_t_48 = (if truthy(&V::Bool(truthy(&v_port_47))) { v_port_47.clone() } else { v_btnColorProp.clone() });
+    v_btnColor = (if truthy(&V::Bool(truthy(&v_t_48))) { v_t_48.clone() } else { V::Undef });
+    v_port_49 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("dense")])], "schema.getIn")?;
+    v_dense = (if truthy(&V::Bool(truthy(&v_port_49))) { v_port_49.clone() } else { V::Bool(false) });
     v_port_50 = adapters::port("react.useMemo", &[proc_value(p_TableRenderer_TableRendererBase_lambda_203, vec![v_schema.clone(), v_resource.clone()], ""), arr(vec![v_schema.clone(), v_resource.clone()])], "React.useMemo")?;
     v_itemsSchema = v_port_50.clone();
-    v_port_51 = adapters::port("immutable.get", &[v_schema.clone(), s("readOnly")], "schema.get")?;
+    v_port_51 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_readOnly = v_port_51.clone();
-    v_currentRows = (if truthy(&V::Bool(strict_eq(&v_rows.clone(), &n(-1.0_f64)))) { (if truthy(&V::Bool(truthy(&v_listSize.clone()))) { v_listSize.clone() } else { n(0.0_f64) }) } else { v_rows.clone() });
-    v_currentRowsStartVisible = arith("mul", &v_page.clone(), &v_currentRows.clone())?;
+    v_currentRows = (if truthy(&V::Bool(strict_eq(&v_rows, &n(-1.0_f64)))) { (if truthy(&V::Bool(truthy(&v_listSize))) { v_listSize.clone() } else { n(0.0_f64) }) } else { v_rows.clone() });
+    v_currentRowsStartVisible = arith("mul", &v_page, &v_currentRows)?;
     v_t_61 = v_itemsSchema.clone();
-    if truthy(&V::Bool(truthy(&v_t_61.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_t_61))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema) } }) {
             v_opt_53 = V::Undef;
         } else {
-            v_port_52 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("prefixItems")], "itemsSchema?.get")?;
+            v_port_52 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("prefixItems")], "itemsSchema?.get")?;
             v_opt_53 = v_port_52.clone();
         }
         v_t_57 = v_opt_53.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_57.clone())))) {
-            if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema.clone()) } }) {
+        if truthy(&not(&V::Bool(truthy(&v_t_57)))) {
+            if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema) } }) {
                 v_opt_55 = V::Undef;
             } else {
-                v_port_54 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("items")], "itemsSchema?.get")?;
+                v_port_54 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("items")], "itemsSchema?.get")?;
                 v_opt_55 = v_port_54.clone();
             }
             v_port_56 = adapters::port("immutable.List.isList", &[v_opt_55.clone()], "List.isList")?;
             v_t_57 = v_port_56.clone();
         }
         v_t_60 = v_t_57.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_60.clone())))) {
-            if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema.clone()) } }) {
+        if truthy(&not(&V::Bool(truthy(&v_t_60)))) {
+            if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema) } }) {
                 v_opt_59 = V::Undef;
             } else {
-                v_port_58 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("properties")], "itemsSchema?.get")?;
+                v_port_58 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("properties")], "itemsSchema?.get")?;
                 v_opt_59 = v_port_58.clone();
             }
             v_t_60 = v_opt_59.clone();
@@ -6300,30 +6300,30 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
         v_t_61 = v_t_60.clone();
     }
     v_validItemSchema = v_t_61.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema) } }) {
         v_opt_63 = V::Undef;
     } else {
-        v_port_62 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("prefixItems")], "itemsSchema?.get")?;
+        v_port_62 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("prefixItems")], "itemsSchema?.get")?;
         v_opt_63 = v_port_62.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_opt_63.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_63.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_opt_63, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_63) } }) {
         v_opt_65 = V::Undef;
     } else {
         v_port_64 = adapters::port("immutable.filter", &[v_opt_63.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_204, vec![], "")], "")?;
         v_opt_65 = v_port_64.clone();
     }
     v_t_73 = v_opt_65.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_73.clone())))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema.clone()) } }) {
+    if truthy(&not(&V::Bool(truthy(&v_t_73)))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema) } }) {
             v_opt_67 = V::Undef;
         } else {
-            v_port_66 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("items")], "itemsSchema?.get")?;
+            v_port_66 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("items")], "itemsSchema?.get")?;
             v_opt_67 = v_port_66.clone();
         }
         v_port_68 = adapters::port("immutable.List.isList", &[v_opt_67.clone()], "List.isList")?;
-        if truthy(&V::Bool(truthy(&v_port_68.clone()))) {
-            v_port_69 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("items")], "itemsSchema.get")?;
-            if truthy(&{ let t = V::Bool(strict_eq(&v_port_69.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_69.clone()) } }) {
+        if truthy(&V::Bool(truthy(&v_port_68))) {
+            v_port_69 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("items")], "itemsSchema.get")?;
+            if truthy(&{ let t = V::Bool(strict_eq(&v_port_69, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_69) } }) {
                 v_opt_71 = V::Undef;
             } else {
                 v_port_70 = adapters::port("immutable.filter", &[v_port_69.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_205, vec![], "")], "")?;
@@ -6336,15 +6336,15 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
         v_t_73 = v_t_72.clone();
     }
     v_t_79 = v_t_73.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_79.clone())))) {
-        v_port_74 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("properties")], "itemsSchema.get")?;
-        if truthy(&{ let t = V::Bool(strict_eq(&v_port_74.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_74.clone()) } }) {
+    if truthy(&not(&V::Bool(truthy(&v_t_79)))) {
+        v_port_74 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("properties")], "itemsSchema.get")?;
+        if truthy(&{ let t = V::Bool(strict_eq(&v_port_74, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_74) } }) {
             v_opt_76 = V::Undef;
         } else {
             v_port_75 = adapters::port("immutable.filter", &[v_port_74.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_206, vec![], "")], "")?;
             v_opt_76 = v_port_75.clone();
         }
-        if truthy(&{ let t = V::Bool(strict_eq(&v_port_74.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_74.clone()) } }) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_port_74, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_74) } }) {
             v_opt_78 = V::Undef;
         } else {
             v_port_77 = adapters::port("immutable.keySeq", &[v_opt_76.clone()], "")?;
@@ -6354,8 +6354,8 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
     }
     v_visibleCols = v_t_79.clone();
     v_port_80 = adapters::port("framework.fragment", &[], "")?;
-    v_port_81 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("hideTitle")])], "schema.getIn")?;
-    if truthy(&not(&V::Bool(truthy(&v_port_81.clone())))) {
+    v_port_81 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], "schema.getIn")?;
+    if truthy(&not(&V::Bool(truthy(&v_port_81)))) {
         v_port_82 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
         v_t_83 = v_port_82.clone();
     } else {
@@ -6365,18 +6365,18 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
     v_port_85 = adapters::port("@mui/material/Table.value.MuiTable", &[], "")?;
     v_port_86 = adapters::port("framework.element", &[v_TableHeader.clone(), obj(vec![("uid", v_uid.clone()), ("validItemSchema", v_validItemSchema.clone()), ("itemsSchema", v_itemsSchema.clone()), ("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone()), ("dense", v_dense.clone()), ("readOnly", v_readOnly.clone())])], "")?;
     v_port_87 = adapters::port("@mui/material/TableBody.value.TableBody", &[], "")?;
-    if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_validItemSchema.clone()))) { v_listSize.clone() } else { v_validItemSchema.clone() })))) {
+    if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_validItemSchema))) { v_listSize.clone() } else { v_validItemSchema.clone() })))) {
         v_port_88 = adapters::port("js.Array", &[v_listSize.clone()], "Array")?;
-        v_called_89 = method_call(&v_port_88.clone(), &s("fill"), &[V::Null], false, false, "")?;
+        v_called_89 = method_call(&v_port_88, &crate::lit!("fill"), &[V::Null], false, false, "")?;
         v_port_90 = adapters::port("immutable.map", &[v_called_89.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_207, vec![v_currentRowsStartVisible.clone(), v_currentRows.clone(), v_TableRowRenderer.clone(), v_storeKeys.clone(), v_itemsSchema.clone(), v_schema.clone(), v_binding.clone(), v_setPage.clone(), v_rows.clone(), v_required.clone(), v_uid.clone(), v_dense.clone()], "")], "")?;
         v_t_91 = v_port_90.clone();
     } else {
         v_t_91 = V::Null;
     }
     v_port_92 = adapters::port("framework.element", &[v_port_87.clone(), V::Null, v_t_91.clone()], "")?;
-    v_t_93 = (if truthy(&{ let t = V::Bool(strict_eq(&v_visibleCols.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_visibleCols.clone()) } }) { V::Undef } else { member(&v_visibleCols.clone(), &s("size"))? });
-    v_port_94 = adapters::port("framework.element", &[v_TableFooter.clone(), obj(vec![("colSize", (if truthy(&V::Bool(truthy(&v_t_93.clone()))) { v_t_93.clone() } else { n(0.0_f64) })), ("t", v_t.clone()), ("listSize", v_listSize.clone()), ("listSizeCurrent", v_listSize.clone()), ("btnSize", v_btnSize.clone()), ("btnVariant", v_btnVariant.clone()), ("btnColor", v_btnColor.clone()), ("btnShowLabel", v_btnAddShowLabel.clone()), ("btnStyle", v_btnAddStyle.clone()), ("schema", v_schema.clone()), ("setPage", v_setPage.clone()), ("page", v_page.clone()), ("setRows", v_setRows.clone()), ("rows", v_rows.clone()), ("storeKeys", v_storeKeys.clone()), ("showValidity", v_showValidity.clone()), ("onChange", v_onChange.clone()), ("dense", v_dense.clone()), ("readOnly", v_readOnly.clone()), ("rowsPerPage", v_rowsPerPage.clone()), ("rowsShowAll", v_rowsShowAll.clone()), ("noFirstPageButton", v_noFirstPageButton.clone()), ("noLastPageButton", v_noLastPageButton.clone())])], "")?;
-    v_port_95 = adapters::port("framework.element", &[v_port_85.clone(), obj(vec![("size", (if truthy(&V::Bool(truthy(&v_dense.clone()))) { s("small") } else { s("medium") }))]), v_port_86.clone(), v_port_92.clone(), v_port_94.clone()], "")?;
+    v_t_93 = (if truthy(&{ let t = V::Bool(strict_eq(&v_visibleCols, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_visibleCols) } }) { V::Undef } else { member(&v_visibleCols, &crate::lit!("size"))? });
+    v_port_94 = adapters::port("framework.element", &[v_TableFooter.clone(), obj(vec![("colSize", (if truthy(&V::Bool(truthy(&v_t_93))) { v_t_93.clone() } else { n(0.0_f64) })), ("t", v_t.clone()), ("listSize", v_listSize.clone()), ("listSizeCurrent", v_listSize.clone()), ("btnSize", v_btnSize.clone()), ("btnVariant", v_btnVariant.clone()), ("btnColor", v_btnColor.clone()), ("btnShowLabel", v_btnAddShowLabel.clone()), ("btnStyle", v_btnAddStyle.clone()), ("schema", v_schema.clone()), ("setPage", v_setPage.clone()), ("page", v_page.clone()), ("setRows", v_setRows.clone()), ("rows", v_rows.clone()), ("storeKeys", v_storeKeys.clone()), ("showValidity", v_showValidity.clone()), ("onChange", v_onChange.clone()), ("dense", v_dense.clone()), ("readOnly", v_readOnly.clone()), ("rowsPerPage", v_rowsPerPage.clone()), ("rowsShowAll", v_rowsShowAll.clone()), ("noFirstPageButton", v_noFirstPageButton.clone()), ("noLastPageButton", v_noLastPageButton.clone())])], "")?;
+    v_port_95 = adapters::port("framework.element", &[v_port_85.clone(), obj(vec![("size", (if truthy(&V::Bool(truthy(&v_dense))) { crate::lit!("small") } else { crate::lit!("medium") }))]), v_port_86.clone(), v_port_92.clone(), v_port_94.clone()], "")?;
     v_port_96 = adapters::port("framework.element", &[v_port_84.clone(), V::Null, v_port_95.clone()], "")?;
     v_port_97 = adapters::port("framework.element", &[v_port_80.clone(), V::Null, v_t_83.clone(), v_port_96.clone()], "")?;
     return Ok(v_port_97.clone());
@@ -6397,12 +6397,12 @@ pub fn p_TableRenderer_TableRendererBase_lambda_203(bound: &[V], args: &[V]) -> 
     let mut v_port_3: V = V::Undef;
     v_r_1 = p_getFields_getFields(&[], &[v_schema.clone(), obj(vec![("resource", v_resource.clone())])])?;
     v_schemaFields = v_r_1.clone();
-    v_called_2 = method_call(&v_schemaFields.clone(), &s("getStaticSchema"), &[], false, false, "schemaFields.getStaticSchema")?;
+    v_called_2 = method_call(&v_schemaFields, &crate::lit!("getStaticSchema"), &[], false, false, "schemaFields.getStaticSchema")?;
     v_staticSchema = v_called_2.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_staticSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_staticSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_staticSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_staticSchema) } }) {
         v_opt_4 = V::Undef;
     } else {
-        v_port_3 = adapters::port("immutable.get", &[v_staticSchema.clone(), s("items")], "staticSchema?.get")?;
+        v_port_3 = adapters::port("immutable.get", &[v_staticSchema.clone(), crate::lit!("items")], "staticSchema?.get")?;
         v_opt_4 = v_port_3.clone();
     }
     return Ok(v_opt_4.clone());
@@ -6415,8 +6415,8 @@ pub fn p_TableRenderer_TableRendererBase_lambda_203(bound: &[V], args: &[V]) -> 
 pub fn p_TableRenderer_TableRendererBase_lambda_204(bound: &[V], args: &[V]) -> R {
     let mut v_p = arg(args, 0);
     let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_p.clone(), s("hidden")], "p.get")?;
-    return Ok(not(&V::Bool(truthy(&v_port_1.clone()))));
+    v_port_1 = adapters::port("immutable.get", &[v_p.clone(), crate::lit!("hidden")], "p.get")?;
+    return Ok(not(&V::Bool(truthy(&v_port_1))));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6426,8 +6426,8 @@ pub fn p_TableRenderer_TableRendererBase_lambda_204(bound: &[V], args: &[V]) -> 
 pub fn p_TableRenderer_TableRendererBase_lambda_205(bound: &[V], args: &[V]) -> R {
     let mut v_p = arg(args, 0);
     let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_p.clone(), s("hidden")], "p.get")?;
-    return Ok(not(&V::Bool(truthy(&v_port_1.clone()))));
+    v_port_1 = adapters::port("immutable.get", &[v_p.clone(), crate::lit!("hidden")], "p.get")?;
+    return Ok(not(&V::Bool(truthy(&v_port_1))));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6437,8 +6437,8 @@ pub fn p_TableRenderer_TableRendererBase_lambda_205(bound: &[V], args: &[V]) -> 
 pub fn p_TableRenderer_TableRendererBase_lambda_206(bound: &[V], args: &[V]) -> R {
     let mut v_p = arg(args, 0);
     let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_p.clone(), s("hidden")], "p.get")?;
-    return Ok(not(&V::Bool(truthy(&v_port_1.clone()))));
+    v_port_1 = adapters::port("immutable.get", &[v_p.clone(), crate::lit!("hidden")], "p.get")?;
+    return Ok(not(&V::Bool(truthy(&v_port_1))));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6463,9 +6463,9 @@ pub fn p_TableRenderer_TableRendererBase_lambda_207(bound: &[V], args: &[V]) -> 
     let mut v_isVirtual: V = V::Undef;
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
-    v_isVirtual = { let t = compare("lt", &v_i.clone(), &v_currentRowsStartVisible.clone())?; if truthy(&t) { t } else { compare("ge", &v_i.clone(), &add(&v_currentRowsStartVisible.clone(), &v_currentRows.clone())?)? } };
+    v_isVirtual = { let t = compare("lt", &v_i, &v_currentRowsStartVisible)?; if truthy(&t) { t } else { compare("ge", &v_i, &add(&v_currentRowsStartVisible, &v_currentRows)?)? } };
     v_port_1 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_i.clone()], "storeKeys.push")?;
-    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("key", v_i.clone()), ("storeKeys", v_port_1.clone()), ("schema", v_itemsSchema.clone()), ("parentSchema", v_schema.clone()), ("isVirtual", v_isVirtual.clone()), ("noGrid", V::Bool(true)), ("binding", v_binding.clone()), ("WidgetOverride", v_TableRowRenderer.clone()), ("setPage", v_setPage.clone()), ("showRows", (if truthy(&V::Bool(truthy(&v_isVirtual.clone()))) { V::Undef } else { v_rows.clone() })), ("requiredList", v_required.clone()), ("uid", v_uid.clone()), ("dense", v_dense.clone())])], "")?;
+    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("key", v_i.clone()), ("storeKeys", v_port_1.clone()), ("schema", v_itemsSchema.clone()), ("parentSchema", v_schema.clone()), ("isVirtual", v_isVirtual.clone()), ("noGrid", V::Bool(true)), ("binding", v_binding.clone()), ("WidgetOverride", v_TableRowRenderer.clone()), ("setPage", v_setPage.clone()), ("showRows", (if truthy(&V::Bool(truthy(&v_isVirtual))) { V::Undef } else { v_rows.clone() })), ("requiredList", v_required.clone()), ("uid", v_uid.clone()), ("dense", v_dense.clone())])], "")?;
     return Ok(v_port_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6476,12 +6476,12 @@ pub fn p_TableRenderer_TableRendererBase_lambda_207(bound: &[V], args: &[V]) -> 
 pub fn p_TableFooter_TableFooter_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("TableFooter_TableFooter_value"))?) {
-        return Ok(property(&v_app.clone(), &s("TableFooter_TableFooter_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("TableFooter_TableFooter_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("TableFooter_TableFooter_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_TableFooter_TableFooterBase, vec![], "TableFooterBase"), p_TableFooter_TableFooterBase as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("TableFooter_TableFooter_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("TableFooter_TableFooter_value"))?);
+        let _ = put(&v_app, &crate::lit!("TableFooter_TableFooter_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("TableFooter_TableFooter_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6565,75 +6565,75 @@ pub fn p_TableFooter_TableFooterBase(bound: &[V], args: &[V]) -> R {
     let mut v_value_49: V = V::Undef;
     let mut v_port_50: V = V::Undef;
     let mut v_port_51: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("t"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("t"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("t"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("t"))?;
     v_t = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("dense"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("dense"))?;
     v_dense = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("readOnly"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("readOnly"))?;
     v_readOnly = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("page"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("page"))?;
     v_page = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("setPage"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("setPage"))?;
     v_setPage = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("setRows"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("setRows"))?;
     v_setRows = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("listSize"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("listSize"))?;
     v_listSize = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("listSizeCurrent"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("listSizeCurrent"))?;
     v_listSizeCurrent = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("rows"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("rows"))?;
     v_rows = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_13.clone();
-    v_part_14 = member(&v_arg_0.clone(), &s("btnSize"))?;
+    v_part_14 = member(&v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSize = v_part_14.clone();
-    v_part_15 = member(&v_arg_0.clone(), &s("btnStyle"))?;
+    v_part_15 = member(&v_arg_0, &crate::lit!("btnStyle"))?;
     v_btnStyle = v_part_15.clone();
-    v_part_16 = member(&v_arg_0.clone(), &s("btnVariant"))?;
+    v_part_16 = member(&v_arg_0, &crate::lit!("btnVariant"))?;
     v_btnVariant = v_part_16.clone();
-    v_part_17 = member(&v_arg_0.clone(), &s("btnColor"))?;
+    v_part_17 = member(&v_arg_0, &crate::lit!("btnColor"))?;
     v_btnColor = v_part_17.clone();
-    v_part_18 = member(&v_arg_0.clone(), &s("btnShowLabel"))?;
+    v_part_18 = member(&v_arg_0, &crate::lit!("btnShowLabel"))?;
     v_btnShowLabel = v_part_18.clone();
-    v_part_19 = member(&v_arg_0.clone(), &s("colSize"))?;
+    v_part_19 = member(&v_arg_0, &crate::lit!("colSize"))?;
     v_colSize = v_part_19.clone();
-    v_part_20 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_20 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_20.clone();
-    v_part_21 = member(&v_arg_0.clone(), &s("rowsPerPage"))?;
+    v_part_21 = member(&v_arg_0, &crate::lit!("rowsPerPage"))?;
     v_rowsPerPage = v_part_21.clone();
-    v_part_22 = member(&v_arg_0.clone(), &s("rowsShowAll"))?;
+    v_part_22 = member(&v_arg_0, &crate::lit!("rowsShowAll"))?;
     v_rowsShowAll = v_part_22.clone();
-    v_part_23 = member(&v_arg_0.clone(), &s("noFirstPageButton"))?;
+    v_part_23 = member(&v_arg_0, &crate::lit!("noFirstPageButton"))?;
     v_noFirstPageButton = v_part_23.clone();
-    v_part_24 = member(&v_arg_0.clone(), &s("noLastPageButton"))?;
+    v_part_24 = member(&v_arg_0, &crate::lit!("noLastPageButton"))?;
     v_noLastPageButton = v_part_24.clone();
     v_port_25 = adapters::port("@mui/material/TableFooter.value.MuiTableFooter", &[], "")?;
     v_port_26 = adapters::port("@mui/material/TableRow.value.TableRow", &[], "")?;
     v_port_27 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
-    if truthy(&not(&V::Bool(truthy(&v_readOnly.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_readOnly)))) {
         v_prop_28 = proc_value(p_TableFooter_TableFooterBase_lambda_177, vec![v_rows.clone(), v_setPage.clone(), v_listSizeCurrent.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone()], "");
         v_port_29 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
-        v_port_30 = adapters::port("immutable.get", &[v_schema.clone(), s("tableActionLabels")], "schema.get")?;
+        v_port_30 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("tableActionLabels")], "schema.get")?;
         v_port_31 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_port_30.clone())])], "Map")?;
-        v_port_32 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.add-row")), ("context", v_port_31.clone())])], "")?;
+        v_port_32 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-row")), ("context", v_port_31.clone())])], "")?;
         v_port_33 = adapters::port("framework.element", &[declared_value(proc_value(p_ListButton_ListButton, vec![], "ListButton"), p_ListButton_ListButton as ProcFn), obj(vec![("onClick", v_prop_28.clone()), ("btnSize", v_btnSize.clone()), ("btnVariant", v_btnVariant.clone()), ("btnColor", v_btnColor.clone()), ("showLabel", v_btnShowLabel.clone()), ("style", v_btnStyle.clone()), ("Icon", v_port_29.clone()), ("title", v_port_32.clone())])], "")?;
         v_t_34 = v_port_33.clone();
     } else {
         v_t_34 = V::Null;
     }
-    v_port_35 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("size", (if truthy(&V::Bool(truthy(&v_dense.clone()))) { s("small") } else { s("medium") }))]), v_t_34.clone()], "")?;
+    v_port_35 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("size", (if truthy(&V::Bool(truthy(&v_dense))) { crate::lit!("small") } else { crate::lit!("medium") }))]), v_t_34.clone()], "")?;
     v_port_36 = adapters::port("@mui/material/TablePagination.value.TablePagination", &[], "")?;
-    if truthy(&V::Bool(truthy(&v_rowsShowAll.clone()))) {
-        if truthy(&V::Bool(truthy(&v_t.clone()))) {
-            v_called_37 = call_text(&v_t.clone(), &[s("pagination.all")], "t")?;
+    if truthy(&V::Bool(truthy(&v_rowsShowAll))) {
+        if truthy(&V::Bool(truthy(&v_t))) {
+            v_called_37 = call_text(&v_t, &[crate::lit!("pagination.all")], "t")?;
             v_t_38 = v_called_37.clone();
         } else {
-            v_t_38 = s("all");
+            v_t_38 = crate::lit!("all");
         }
         v_port_39 = adapters::port("immutable.push", &[v_rowsPerPage.clone(), obj(vec![("label", v_t_38.clone()), ("value", n(-1.0_f64))])], "rowsPerPage.push")?;
         v_port_40 = adapters::port("immutable.toArray", &[v_port_39.clone()], "")?;
@@ -6642,19 +6642,19 @@ pub fn p_TableFooter_TableFooterBase(bound: &[V], args: &[V]) -> R {
         v_port_41 = adapters::port("immutable.toArray", &[v_rowsPerPage.clone()], "rowsPerPage.toArray")?;
         v_t_42 = v_port_41.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t.clone()))) {
-        v_called_43 = call_text(&v_t.clone(), &[s("pagination.rows-per-page")], "t")?;
+    if truthy(&V::Bool(truthy(&v_t))) {
+        v_called_43 = call_text(&v_t, &[crate::lit!("pagination.rows-per-page")], "t")?;
         v_t_44 = v_called_43.clone();
     } else {
-        v_t_44 = s("per Page");
+        v_t_44 = crate::lit!("per Page");
     }
-    if truthy(&V::Bool(truthy(&v_t.clone()))) {
-        v_called_45 = call_text(&v_t.clone(), &[s("pagination.rows-per-page")], "t")?;
-        v_t_46 = add(&v_called_45.clone(), &s(":"))?;
+    if truthy(&V::Bool(truthy(&v_t))) {
+        v_called_45 = call_text(&v_t, &[crate::lit!("pagination.rows-per-page")], "t")?;
+        v_t_46 = add(&v_called_45, &crate::lit!(":"))?;
     } else {
         v_t_46 = V::Undef;
     }
-    v_port_47 = adapters::port("framework.element", &[v_port_36.clone(), obj(vec![("rowsPerPageOptions", v_t_42.clone()), ("colSpan", add(&v_colSize.clone(), &n(1.0_f64))?), ("count", (if truthy(&V::Bool(truthy(&v_listSize.clone()))) { v_listSize.clone() } else { n(0.0_f64) })), ("rowsPerPage", v_rows.clone()), ("page", v_page.clone()), ("sx", obj(vec![("& .MuiToolbar-root", obj(vec![("overflow", s("auto")), ("scrollbarWidth", s("thin"))]))])), ("SelectProps", obj(vec![("inputProps", obj(vec![("aria-label", v_t_44.clone())]))])), ("onPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_178, vec![v_setPage.clone()], "")), ("onRowsPerPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_179, vec![v_setPage.clone(), v_setRows.clone()], "")), ("backIconButtonProps", obj(vec![("size", v_btnSize.clone()), ("noFirstPageButton", v_noFirstPageButton.clone())])), ("nextIconButtonProps", obj(vec![("size", v_btnSize.clone()), ("style", obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize.clone(), &s("small")))) { n(2.0_f64) } else { V::Undef }))])), ("noLastPageButton", v_noLastPageButton.clone())])), ("ActionsComponent", declared_value(proc_value(p_TablePaginationActions_TablePaginationActions, vec![], "TablePaginationActions"), p_TablePaginationActions_TablePaginationActions as ProcFn)), ("labelRowsPerPage", v_t_46.clone()), ("labelDisplayedRows", proc_value(p_TableFooter_TableFooterBase_lambda_180, vec![v_t.clone()], ""))])], "")?;
+    v_port_47 = adapters::port("framework.element", &[v_port_36.clone(), obj(vec![("rowsPerPageOptions", v_t_42.clone()), ("colSpan", add(&v_colSize, &n(1.0_f64))?), ("count", (if truthy(&V::Bool(truthy(&v_listSize))) { v_listSize.clone() } else { n(0.0_f64) })), ("rowsPerPage", v_rows.clone()), ("page", v_page.clone()), ("sx", obj(vec![("& .MuiToolbar-root", obj(vec![("overflow", crate::lit!("auto")), ("scrollbarWidth", crate::lit!("thin"))]))])), ("SelectProps", obj(vec![("inputProps", obj(vec![("aria-label", v_t_44.clone())]))])), ("onPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_178, vec![v_setPage.clone()], "")), ("onRowsPerPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_179, vec![v_setPage.clone(), v_setRows.clone()], "")), ("backIconButtonProps", obj(vec![("size", v_btnSize.clone()), ("noFirstPageButton", v_noFirstPageButton.clone())])), ("nextIconButtonProps", obj(vec![("size", v_btnSize.clone()), ("style", obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))])), ("noLastPageButton", v_noLastPageButton.clone())])), ("ActionsComponent", declared_value(proc_value(p_TablePaginationActions_TablePaginationActions, vec![], "TablePaginationActions"), p_TablePaginationActions_TablePaginationActions as ProcFn)), ("labelRowsPerPage", v_t_46.clone()), ("labelDisplayedRows", proc_value(p_TableFooter_TableFooterBase_lambda_180, vec![v_t.clone()], ""))])], "")?;
     v_port_48 = adapters::port("framework.element", &[v_port_26.clone(), V::Null, v_port_35.clone(), v_port_47.clone()], "")?;
     v_value_49 = p_TableFooter_TableFooterErrors_value(&[], &[])?;
     v_port_50 = adapters::port("framework.element", &[v_value_49.clone(), obj(vec![("colSize", v_colSize.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
@@ -6677,12 +6677,12 @@ pub fn p_TableFooter_TableFooterBase_lambda_177(bound: &[V], args: &[V]) -> R {
     let mut v_port_3: V = V::Undef;
     let mut v_called_1: V = V::Undef;
     let mut v_called_4: V = V::Undef;
-    if truthy(&V::Bool(!strict_eq(&v_rows.clone(), &n(-1.0_f64)))) {
-        v_port_2 = adapters::port("js.Math.ceil", &[arith("div", &add(&v_listSizeCurrent.clone(), &n(1.0_f64))?, &v_rows.clone())?], "Math.ceil")?;
+    if truthy(&V::Bool(!strict_eq(&v_rows, &n(-1.0_f64)))) {
+        v_port_2 = adapters::port("js.Math.ceil", &[arith("div", &add(&v_listSizeCurrent, &n(1.0_f64))?, &v_rows)?], "Math.ceil")?;
         v_port_3 = adapters::port("js.Number", &[v_port_2.clone()], "Number")?;
-        v_called_1 = call_text(&v_setPage.clone(), &[arith("sub", &v_port_3.clone(), &n(1.0_f64))?], "setPage")?;
+        v_called_1 = call_text(&v_setPage, &[arith("sub", &v_port_3, &n(1.0_f64))?], "setPage")?;
     }
-    v_called_4 = call_text(&v_onChange.clone(), &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", s("list-item-add")), ("schema", v_schema.clone())])], "onChange")?;
+    v_called_4 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-add")), ("schema", v_schema.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6695,7 +6695,7 @@ pub fn p_TableFooter_TableFooterBase_lambda_178(bound: &[V], args: &[V]) -> R {
     let mut v_p = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_setPage = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setPage.clone(), &[v_p.clone()], "setPage")?;
+    v_called_1 = call_text(&v_setPage, &[v_p.clone()], "setPage")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6710,9 +6710,9 @@ pub fn p_TableFooter_TableFooterBase_lambda_179(bound: &[V], args: &[V]) -> R {
     let mut v_called_1: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_called_2: V = V::Undef;
-    v_called_1 = call_text(&v_setPage.clone(), &[n(0.0_f64)], "setPage")?;
-    v_port_3 = adapters::port("js.Number", &[member(&member(&v_e.clone(), &s("target"))?, &s("value"))?], "Number")?;
-    v_called_2 = call_text(&v_setRows.clone(), &[v_port_3.clone()], "setRows")?;
+    v_called_1 = call_text(&v_setPage, &[n(0.0_f64)], "setPage")?;
+    v_port_3 = adapters::port("js.Number", &[member(&member(&v_e, &crate::lit!("target"))?, &crate::lit!("value"))?], "Number")?;
+    v_called_2 = call_text(&v_setRows, &[v_port_3.clone()], "setRows")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6732,20 +6732,20 @@ pub fn p_TableFooter_TableFooterBase_lambda_180(bound: &[V], args: &[V]) -> R {
     let mut v_count_: V = V::Undef;
     let mut v_called_5: V = V::Undef;
     let mut v_t_6: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("from"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("from"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("from"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("from"))?;
     v_from = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("to"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("to"))?;
     v_to = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("count"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("count"))?;
     v_count_ = v_part_4.clone();
-    if truthy(&V::Bool(truthy(&v_t.clone()))) {
-        v_called_5 = call_text(&v_t.clone(), &[s("pagination.of")], "t")?;
+    if truthy(&V::Bool(truthy(&v_t))) {
+        v_called_5 = call_text(&v_t, &[crate::lit!("pagination.of")], "t")?;
         v_t_6 = v_called_5.clone();
     } else {
-        v_t_6 = s("of");
+        v_t_6 = crate::lit!("of");
     }
-    return Ok(add(&add(&add(&add(&string_of(&(if truthy(&V::Bool(!strict_eq(&v_to.clone(), &n(-1.0_f64)))) { add(&add(&v_from.clone(), &s("-"))?, &v_to.clone())? } else { v_count_.clone() }))?, &s(" "))?, &string_of(&v_t_6.clone())?)?, &s(" "))?, &string_of(&(if truthy(&V::Bool(!strict_eq(&v_count_.clone(), &n(-1.0_f64)))) { v_count_.clone() } else { n(0.0_f64) }))?)?);
+    return Ok(add(&add(&add(&add(&string_of(&(if truthy(&V::Bool(!strict_eq(&v_to, &n(-1.0_f64)))) { add(&add(&v_from, &crate::lit!("-"))?, &v_to)? } else { v_count_.clone() }))?, &crate::lit!(" "))?, &string_of(&v_t_6)?)?, &crate::lit!(" "))?, &string_of(&(if truthy(&V::Bool(!strict_eq(&v_count_, &n(-1.0_f64)))) { v_count_.clone() } else { n(0.0_f64) }))?)?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6756,13 +6756,13 @@ pub fn p_TableFooter_TableFooterErrors_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("TableFooter_TableFooterErrors_value"))?) {
-        return Ok(property(&v_app.clone(), &s("TableFooter_TableFooterErrors_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("TableFooter_TableFooterErrors_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("TableFooter_TableFooterErrors_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_TableFooter_TableFooterErrorsBase, vec![], "TableFooterErrorsBase"), p_TableFooter_TableFooterErrorsBase as ProcFn)])?;
         v_r_2 = p_TableContext_withTable(&[], &[v_r_1.clone()])?;
-        let _ = put(&v_app.clone(), &s("TableFooter_TableFooterErrors_value"), v_r_2.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("TableFooter_TableFooterErrors_value"))?);
+        let _ = put(&v_app, &crate::lit!("TableFooter_TableFooterErrors_value"), v_r_2.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("TableFooter_TableFooterErrors_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6790,26 +6790,26 @@ pub fn p_TableFooter_TableFooterErrorsBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
     let mut v_t_13: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("colSize"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("colSize"))?;
-    if truthy(&is_undefined(&v_part_2.clone())) {
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("colSize"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("colSize"))?;
+    if truthy(&is_undefined(&v_part_2)) {
         v_part_2 = n(0.0_f64);
     }
     v_colSize = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_6.clone();
-    v_t_7 = not(&V::Bool(truthy(&v_valid.clone())));
-    if truthy(&V::Bool(truthy(&(if truthy(&v_t_7.clone()) { v_showValidity.clone() } else { v_t_7.clone() })))) {
+    v_t_7 = not(&V::Bool(truthy(&v_valid)));
+    if truthy(&V::Bool(truthy(&(if truthy(&v_t_7) { v_showValidity.clone() } else { v_t_7.clone() })))) {
         v_port_8 = adapters::port("@mui/material/TableRow.value.TableRow", &[], "")?;
         v_port_9 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
         v_port_10 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
-        v_port_11 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("colSpan", add(&v_colSize.clone(), &n(1.0_f64))?)]), v_port_10.clone()], "")?;
+        v_port_11 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("colSpan", add(&v_colSize, &n(1.0_f64))?)]), v_port_10.clone()], "")?;
         v_port_12 = adapters::port("framework.element", &[v_port_8.clone(), V::Null, v_port_11.clone()], "")?;
         v_t_13 = v_port_12.clone();
     } else {
@@ -6834,17 +6834,17 @@ pub fn p_forbidInvalidNumber_forbidInvalidNumber(bound: &[V], args: &[V]) -> R {
     let mut v_called_7: V = V::Undef;
     let mut v_called_8: V = V::Undef;
     v_r_1 = p_schemaTypeIs_schemaTypeIsNumeric(&[], &[v_type.clone()])?;
-    v_t_2 = (if truthy(&V::Bool(truthy(&v_r_1.clone()))) { not(&V::Bool(truthy(&member(&v_e.clone(), &s("altKey"))?))) } else { v_r_1.clone() });
-    v_t_3 = (if truthy(&V::Bool(truthy(&v_t_2.clone()))) { not(&V::Bool(truthy(&member(&v_e.clone(), &s("ctrlKey"))?))) } else { v_t_2.clone() });
-    v_t_6 = (if truthy(&V::Bool(truthy(&v_t_3.clone()))) { not(&V::Bool(truthy(&member(&v_e.clone(), &s("metaKey"))?))) } else { v_t_3.clone() });
-    if truthy(&V::Bool(truthy(&v_t_6.clone()))) {
+    v_t_2 = (if truthy(&V::Bool(truthy(&v_r_1))) { not(&V::Bool(truthy(&member(&v_e, &crate::lit!("altKey"))?))) } else { v_r_1.clone() });
+    v_t_3 = (if truthy(&V::Bool(truthy(&v_t_2))) { not(&V::Bool(truthy(&member(&v_e, &crate::lit!("ctrlKey"))?))) } else { v_t_2.clone() });
+    v_t_6 = (if truthy(&V::Bool(truthy(&v_t_3))) { not(&V::Bool(truthy(&member(&v_e, &crate::lit!("metaKey"))?))) } else { v_t_3.clone() });
+    if truthy(&V::Bool(truthy(&v_t_6))) {
         v_value_4 = p_forbidInvalidNumber_numberKeys_value(&[], &[])?;
-        v_called_5 = method_call(&v_value_4.clone(), &s("has"), &[member(&v_e.clone(), &s("key"))?], false, false, "numberKeys.has")?;
-        v_t_6 = not(&V::Bool(truthy(&v_called_5.clone())));
+        v_called_5 = method_call(&v_value_4, &crate::lit!("has"), &[member(&v_e, &crate::lit!("key"))?], false, false, "numberKeys.has")?;
+        v_t_6 = not(&V::Bool(truthy(&v_called_5)));
     }
-    if truthy(&V::Bool(truthy(&v_t_6.clone()))) {
-        v_called_7 = method_call(&v_e.clone(), &s("preventDefault"), &[], false, false, "e.preventDefault")?;
-        v_called_8 = method_call(&v_e.clone(), &s("stopPropagation"), &[], false, false, "e.stopPropagation")?;
+    if truthy(&V::Bool(truthy(&v_t_6))) {
+        v_called_7 = method_call(&v_e, &crate::lit!("preventDefault"), &[], false, false, "e.preventDefault")?;
+        v_called_8 = method_call(&v_e, &crate::lit!("stopPropagation"), &[], false, false, "e.stopPropagation")?;
         return Ok(V::Bool(true));
     } else {
         return Ok(V::Bool(false));
@@ -6858,12 +6858,12 @@ pub fn p_forbidInvalidNumber_forbidInvalidNumber(bound: &[V], args: &[V]) -> R {
 pub fn p_forbidInvalidNumber_numberKeys_value(bound: &[V], args: &[V]) -> R {
     let mut v_port_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("forbidInvalidNumber_numberKeys_value"))?) {
-        return Ok(property(&v_app.clone(), &s("forbidInvalidNumber_numberKeys_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("forbidInvalidNumber_numberKeys_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("forbidInvalidNumber_numberKeys_value"))?);
     } else {
-        v_port_1 = adapters::port("js.new.Set", &[arr(vec![s("0"), s("1"), s("2"), s("3"), s("4"), s("5"), s("6"), s("7"), s("8"), s("9"), s("."), s(","), s("-"), s("Backspace"), s("Delete"), s("ArrowUp"), s("ArrowDown"), s("ArrowLeft"), s("ArrowRight"), s("Home"), s("End"), s("Tab"), s("Enter"), s("Numpad0"), s("Numpad1"), s("Numpad2"), s("Numpad3"), s("Numpad4"), s("Numpad5"), s("Numpad6"), s("Numpad7"), s("Numpad8"), s("Numpad9"), s("NumpadDecimal"), s("NumpadSubtract"), s("Decimal")])], "")?;
-        let _ = put(&v_app.clone(), &s("forbidInvalidNumber_numberKeys_value"), v_port_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("forbidInvalidNumber_numberKeys_value"))?);
+        v_port_1 = adapters::port("js.new.Set", &[arr(vec![crate::lit!("0"), crate::lit!("1"), crate::lit!("2"), crate::lit!("3"), crate::lit!("4"), crate::lit!("5"), crate::lit!("6"), crate::lit!("7"), crate::lit!("8"), crate::lit!("9"), crate::lit!("."), crate::lit!(","), crate::lit!("-"), crate::lit!("Backspace"), crate::lit!("Delete"), crate::lit!("ArrowUp"), crate::lit!("ArrowDown"), crate::lit!("ArrowLeft"), crate::lit!("ArrowRight"), crate::lit!("Home"), crate::lit!("End"), crate::lit!("Tab"), crate::lit!("Enter"), crate::lit!("Numpad0"), crate::lit!("Numpad1"), crate::lit!("Numpad2"), crate::lit!("Numpad3"), crate::lit!("Numpad4"), crate::lit!("Numpad5"), crate::lit!("Numpad6"), crate::lit!("Numpad7"), crate::lit!("Numpad8"), crate::lit!("Numpad9"), crate::lit!("NumpadDecimal"), crate::lit!("NumpadSubtract"), crate::lit!("Decimal")])], "")?;
+        let _ = put(&v_app, &crate::lit!("forbidInvalidNumber_numberKeys_value"), v_port_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("forbidInvalidNumber_numberKeys_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6878,13 +6878,13 @@ pub fn p_convertStringToNumber_convertStringToNumber(bound: &[V], args: &[V]) ->
     let mut v_port_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     v_r_1 = p_schemaTypeIs_schemaTypeIsNumeric(&[], &[v_type.clone()])?;
-    if truthy(&V::Bool(truthy(&v_r_1.clone()))) {
-        v_port_2 = adapters::port("js.isNaN", &[arith("mul", &v_value.clone(), &n(1.0_f64))?], "isNaN")?;
-        if truthy(&V::Bool(truthy(&v_port_2.clone()))) {
-            v_port_3 = adapters::port("js.console.error", &[s("Invalid Type: input not a number in")], "console.error")?;
+    if truthy(&V::Bool(truthy(&v_r_1))) {
+        v_port_2 = adapters::port("js.isNaN", &[arith("mul", &v_value, &n(1.0_f64))?], "isNaN")?;
+        if truthy(&V::Bool(truthy(&v_port_2))) {
+            v_port_3 = adapters::port("js.console.error", &[crate::lit!("Invalid Type: input not a number in")], "console.error")?;
             return Ok(V::Undef);
         } else {
-            return Ok((if truthy(&V::Bool(strict_eq(&v_value.clone(), &s("")))) { s("") } else { arith("mul", &v_value.clone(), &n(1.0_f64))? }));
+            return Ok((if truthy(&V::Bool(strict_eq(&v_value, &crate::lit!("")))) { crate::lit!("") } else { arith("mul", &v_value, &n(1.0_f64))? }));
         }
     } else {
         return Ok(v_value.clone());
@@ -6908,16 +6908,16 @@ pub fn p_Tooltip_AccessTooltipIcon(bound: &[V], args: &[V]) -> R {
     let mut v_port_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("title"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("title"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("title"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("title"))?;
     v_title = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("children"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_3.clone();
     v_port_4 = adapters::port("react.value.Fragment", &[], "")?;
     v_port_5 = adapters::port("@mui/material/Tooltip.value.Tooltip", &[], "")?;
     v_port_6 = adapters::port("framework.element", &[v_port_5.clone(), obj(vec![("title", v_title.clone())]), v_children.clone()], "")?;
     v_port_7 = adapters::port("@mui/utils.value.visuallyHidden", &[], "")?;
-    v_port_8 = adapters::port("framework.element", &[s("span"), obj(vec![("style", v_port_7.clone())]), v_title.clone()], "")?;
+    v_port_8 = adapters::port("framework.element", &[crate::lit!("span"), obj(vec![("style", v_port_7.clone())]), v_title.clone()], "")?;
     v_port_9 = adapters::port("framework.element", &[v_port_4.clone(), V::Null, v_port_6.clone(), v_port_8.clone()], "")?;
     return Ok(v_port_9.clone());
     #[allow(unreachable_code)]
@@ -7013,121 +7013,121 @@ pub fn p_GenericListContent_GenericListContent(bound: &[V], args: &[V]) -> R {
     let mut v_port_55: V = V::Undef;
     let mut v_t_56: V = V::Undef;
     let mut v_port_57: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("storeKeys"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("listSize"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("listSize"))?;
     v_listSize = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("valid"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("valid"))?;
     v_valid = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("errors"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("required"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("ComponentItemMore"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("ComponentItemMore"))?;
     v_ComponentItemMore = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("ComponentItemPos"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("ComponentItemPos"))?;
     v_ComponentItemPos = v_part_12.clone();
-    v_part_13 = member(&v_arg_0.clone(), &s("ComponentItem"))?;
+    v_part_13 = member(&v_arg_0, &crate::lit!("ComponentItem"))?;
     v_ComponentItem = v_part_13.clone();
-    v_part_14 = member(&v_arg_0.clone(), &s("ComponentFooter"))?;
+    v_part_14 = member(&v_arg_0, &crate::lit!("ComponentFooter"))?;
     v_ComponentFooter = v_part_14.clone();
-    v_part_15 = member(&v_arg_0.clone(), &s("btnAddShowLabel"))?;
+    v_part_15 = member(&v_arg_0, &crate::lit!("btnAddShowLabel"))?;
     v_btnAddShowLabel = v_part_15.clone();
-    v_part_16 = member(&v_arg_0.clone(), &s("btnAddStyle"))?;
+    v_part_16 = member(&v_arg_0, &crate::lit!("btnAddStyle"))?;
     v_btnAddStyle = v_part_16.clone();
-    v_part_17 = member(&v_arg_0.clone(), &s("btnSize"))?;
+    v_part_17 = member(&v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSizeProp = v_part_17.clone();
-    v_part_18 = member(&v_arg_0.clone(), &s("btnVariant"))?;
+    v_part_18 = member(&v_arg_0, &crate::lit!("btnVariant"))?;
     v_btnVariantProp = v_part_18.clone();
-    v_part_19 = member(&v_arg_0.clone(), &s("btnColor"))?;
+    v_part_19 = member(&v_arg_0, &crate::lit!("btnColor"))?;
     v_btnColorProp = v_part_19.clone();
-    v_part_20 = member(&v_arg_0.clone(), &s("listSpacing"))?;
-    if truthy(&is_undefined(&v_part_20.clone())) {
+    v_part_20 = member(&v_arg_0, &crate::lit!("listSpacing"))?;
+    if truthy(&is_undefined(&v_part_20)) {
         v_part_20 = n(3.0_f64);
     }
     v_listSpacing = v_part_20.clone();
-    v_called_21 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("btnSize")])], false, false, "schema.getIn")?;
-    v_t_22 = (if truthy(&V::Bool(truthy(&v_called_21.clone()))) { v_called_21.clone() } else { v_btnSizeProp.clone() });
-    v_btnSize = (if truthy(&V::Bool(truthy(&v_t_22.clone()))) { v_t_22.clone() } else { s("small") });
-    v_called_23 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("deleteBtnSize")])], false, false, "schema.getIn")?;
-    v_t_24 = (if truthy(&V::Bool(truthy(&v_called_23.clone()))) { v_called_23.clone() } else { v_btnSizeProp.clone() });
-    v_deleteBtnSize = (if truthy(&V::Bool(truthy(&v_t_24.clone()))) { v_t_24.clone() } else { s("small") });
-    v_called_25 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("btnVariant")])], false, false, "schema.getIn")?;
-    v_t_26 = (if truthy(&V::Bool(truthy(&v_called_25.clone()))) { v_called_25.clone() } else { v_btnVariantProp.clone() });
-    v_btnVariant = (if truthy(&V::Bool(truthy(&v_t_26.clone()))) { v_t_26.clone() } else { V::Undef });
-    v_called_27 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("btnColor")])], false, false, "schema.getIn")?;
-    v_t_28 = (if truthy(&V::Bool(truthy(&v_called_27.clone()))) { v_called_27.clone() } else { v_btnColorProp.clone() });
-    v_btnColor = (if truthy(&V::Bool(truthy(&v_t_28.clone()))) { v_t_28.clone() } else { V::Undef });
-    v_called_29 = method_call(&v_schema.clone(), &s("get"), &[s("notSortable")], false, false, "schema.get")?;
+    v_called_21 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], false, false, "schema.getIn")?;
+    v_t_22 = (if truthy(&V::Bool(truthy(&v_called_21))) { v_called_21.clone() } else { v_btnSizeProp.clone() });
+    v_btnSize = (if truthy(&V::Bool(truthy(&v_t_22))) { v_t_22.clone() } else { crate::lit!("small") });
+    v_called_23 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("deleteBtnSize")])], false, false, "schema.getIn")?;
+    v_t_24 = (if truthy(&V::Bool(truthy(&v_called_23))) { v_called_23.clone() } else { v_btnSizeProp.clone() });
+    v_deleteBtnSize = (if truthy(&V::Bool(truthy(&v_t_24))) { v_t_24.clone() } else { crate::lit!("small") });
+    v_called_25 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("btnVariant")])], false, false, "schema.getIn")?;
+    v_t_26 = (if truthy(&V::Bool(truthy(&v_called_25))) { v_called_25.clone() } else { v_btnVariantProp.clone() });
+    v_btnVariant = (if truthy(&V::Bool(truthy(&v_t_26))) { v_t_26.clone() } else { V::Undef });
+    v_called_27 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("btnColor")])], false, false, "schema.getIn")?;
+    v_t_28 = (if truthy(&V::Bool(truthy(&v_called_27))) { v_called_27.clone() } else { v_btnColorProp.clone() });
+    v_btnColor = (if truthy(&V::Bool(truthy(&v_t_28))) { v_t_28.clone() } else { V::Undef });
+    v_called_29 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("notSortable")], false, false, "schema.get")?;
     v_notSortable = v_called_29.clone();
-    v_called_30 = method_call(&v_schema.clone(), &s("get"), &[s("notAddable")], false, false, "schema.get")?;
+    v_called_30 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("notAddable")], false, false, "schema.get")?;
     v_notAddable = v_called_30.clone();
-    v_called_31 = method_call(&v_schema.clone(), &s("get"), &[s("notDeletable")], false, false, "schema.get")?;
+    v_called_31 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("notDeletable")], false, false, "schema.get")?;
     v_notDeletable = v_called_31.clone();
-    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("InfoRenderer"))? });
+    v_InfoRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("InfoRenderer"))? });
     v_t_34 = v_InfoRenderer.clone();
-    if truthy(&V::Bool(truthy(&v_t_34.clone()))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&V::Bool(truthy(&v_t_34))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_33 = V::Undef;
         } else {
-            v_called_32 = method_call(&v_schema.clone(), &s("get"), &[s("info")], true, false, "schema?.get")?;
+            v_called_32 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("info")], true, false, "schema?.get")?;
             v_opt_33 = v_called_32.clone();
         }
         v_t_34 = v_opt_33.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_34.clone()))) {
-        v_port_35 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", s("preview")), ("openAs", s("embed")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
+    if truthy(&V::Bool(truthy(&v_t_34))) {
+        v_port_35 = adapters::port("framework.element", &[v_InfoRenderer.clone(), obj(vec![("schema", v_schema.clone()), ("variant", crate::lit!("preview")), ("openAs", crate::lit!("embed")), ("storeKeys", v_storeKeys.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone())])], "")?;
         v_t_36 = v_port_35.clone();
     } else {
         v_t_36 = V::Null;
     }
     v_info = v_t_36.clone();
     v_port_37 = adapters::port("@mui/material/FormControl.value.FormControl", &[], "")?;
-    v_t_38 = not(&V::Bool(truthy(&v_valid.clone())));
-    v_called_39 = method_call(&v_schema.clone(), &s("getIn"), &[arr(vec![s("view"), s("hideTitle")])], false, false, "schema.getIn")?;
-    if truthy(&V::Bool(truthy(&v_called_39.clone()))) {
+    v_t_38 = not(&V::Bool(truthy(&v_valid)));
+    v_called_39 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], false, false, "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_called_39))) {
         v_t_45 = V::Null;
     } else {
         v_port_40 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         v_port_41 = adapters::port("@mui/material/FormLabel.value.FormLabel", &[], "")?;
         v_port_42 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_43 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("component", s("legend"))]), v_port_42.clone()], "")?;
+        v_port_43 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("component", crate::lit!("legend"))]), v_port_42.clone()], "")?;
         v_port_44 = adapters::port("framework.element", &[v_port_40.clone(), V::Null, v_port_43.clone()], "")?;
         v_t_45 = v_port_44.clone();
     }
-    if truthy(&V::Bool(truthy(&v_info.clone()))) {
+    if truthy(&V::Bool(truthy(&v_info))) {
         v_port_46 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         v_port_47 = adapters::port("framework.element", &[v_port_46.clone(), V::Null, v_info.clone()], "")?;
         v_t_48 = v_port_47.clone();
     } else {
         v_t_48 = V::Null;
     }
-    if truthy(&V::Bool(truthy(&v_listSize.clone()))) {
+    if truthy(&V::Bool(truthy(&v_listSize))) {
         v_port_49 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         v_port_50 = adapters::port("js.Array", &[v_listSize.clone()], "Array")?;
-        v_called_51 = method_call(&v_port_50.clone(), &s("fill"), &[V::Null], false, false, "")?;
-        v_called_52 = method_call(&v_called_51.clone(), &s("map"), &[proc_value(p_GenericListContent_GenericListContent_lambda_167, vec![v_ComponentItem.clone(), v_listSize.clone(), v_storeKeys.clone(), v_schema.clone(), v_onChange.clone(), v_required.clone(), v_deleteBtnSize.clone(), v_notSortable.clone(), v_notDeletable.clone(), v_showValidity.clone(), v_ComponentItemPos.clone(), v_ComponentItemMore.clone()], "")], false, false, "")?;
-        v_port_53 = adapters::port("framework.element", &[v_port_49.clone(), obj(vec![("display", s("flex")), ("flexDirection", s("column")), ("rowGap", v_listSpacing.clone())]), v_called_52.clone()], "")?;
+        v_called_51 = method_call(&v_port_50, &crate::lit!("fill"), &[V::Null], false, false, "")?;
+        v_called_52 = method_call(&v_called_51, &crate::lit!("map"), &[proc_value(p_GenericListContent_GenericListContent_lambda_167, vec![v_ComponentItem.clone(), v_listSize.clone(), v_storeKeys.clone(), v_schema.clone(), v_onChange.clone(), v_required.clone(), v_deleteBtnSize.clone(), v_notSortable.clone(), v_notDeletable.clone(), v_showValidity.clone(), v_ComponentItemPos.clone(), v_ComponentItemMore.clone()], "")], false, false, "")?;
+        v_port_53 = adapters::port("framework.element", &[v_port_49.clone(), obj(vec![("display", crate::lit!("flex")), ("flexDirection", crate::lit!("column")), ("rowGap", v_listSpacing.clone())]), v_called_52.clone()], "")?;
         v_t_54 = v_port_53.clone();
     } else {
         v_t_54 = V::Null;
     }
-    if truthy(&V::Bool(truthy(&v_ComponentFooter.clone()))) {
+    if truthy(&V::Bool(truthy(&v_ComponentFooter))) {
         v_port_55 = adapters::port("framework.element", &[v_ComponentFooter.clone(), obj(vec![("schema", v_schema.clone()), ("required", v_required.clone()), ("storeKeys", v_storeKeys.clone()), ("onChange", v_onChange.clone()), ("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("btnSize", v_btnSize.clone()), ("btnAddShowLabel", v_btnAddShowLabel.clone()), ("btnAddStyle", v_btnAddStyle.clone()), ("btnColor", v_btnColor.clone()), ("btnVariant", v_btnVariant.clone()), ("notAddable", v_notAddable.clone()), ("notSortable", v_notSortable.clone()), ("notDeletable", v_notDeletable.clone())])], "")?;
         v_t_56 = v_port_55.clone();
     } else {
         v_t_56 = V::Null;
     }
-    v_port_57 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_38.clone()) { v_showValidity.clone() } else { v_t_38.clone() })), ("component", s("fieldset")), ("sx", obj(vec![("width", s("100%")), ("display", s("flex")), ("flexDirection", s("column")), ("rowGap", n(1.0_f64))]))]), v_t_45.clone(), v_t_48.clone(), v_t_54.clone(), v_t_56.clone()], "")?;
+    v_port_57 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_38) { v_showValidity.clone() } else { v_t_38.clone() })), ("component", crate::lit!("fieldset")), ("sx", obj(vec![("width", crate::lit!("100%")), ("display", crate::lit!("flex")), ("flexDirection", crate::lit!("column")), ("rowGap", n(1.0_f64))]))]), v_t_45.clone(), v_t_48.clone(), v_t_54.clone(), v_t_56.clone()], "")?;
     return Ok(v_port_57.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7190,35 +7190,35 @@ pub fn p_ListButton_ListButton(bound: &[V], args: &[V]) -> R {
     let mut v_t_18: V = V::Undef;
     let mut v_port_19: V = V::Undef;
     let mut v_port_21: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("onClick"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("onClick"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("onClick"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("onClick"))?;
     v_onClick = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("Icon"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("Icon"))?;
     v_Icon = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("title"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("title"))?;
     v_title = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("btnSize"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSize = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("btnVariant"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("btnVariant"))?;
     v_btnVariant = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("btnColor"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("btnColor"))?;
     v_btnColor = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("style"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("style"))?;
     v_style = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("showLabel"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("showLabel"))?;
     v_showLabel = v_part_9.clone();
     v_port_10 = adapters::port("framework.fragment", &[], "")?;
-    v_t_11 = not(&V::Bool(truthy(&v_showLabel.clone())));
-    if truthy(&V::Bool(truthy(&(if truthy(&v_t_11.clone()) { v_Icon.clone() } else { v_t_11.clone() })))) {
+    v_t_11 = not(&V::Bool(truthy(&v_showLabel)));
+    if truthy(&V::Bool(truthy(&(if truthy(&v_t_11) { v_Icon.clone() } else { v_t_11.clone() })))) {
         v_port_12 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_port_13 = adapters::port("framework.element", &[v_Icon.clone(), obj(vec![("fontSize", s("inherit")), ("style", obj(vec![("margin", (if truthy(&V::Bool(strict_eq(&v_btnSize.clone(), &s("small")))) { n(2.0_f64) } else { V::Undef }))]))])], "")?;
+        v_port_13 = adapters::port("framework.element", &[v_Icon.clone(), obj(vec![("fontSize", crate::lit!("inherit")), ("style", obj(vec![("margin", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))]))])], "")?;
         v_port_14 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_title.clone())]), v_port_13.clone()], "")?;
         v_port_15 = adapters::port("framework.element", &[v_port_12.clone(), obj(vec![("onClick", v_onClick.clone()), ("size", v_btnSize.clone()), ("color", v_btnColor.clone()), ("style", v_style.clone())]), v_port_14.clone()], "")?;
         v_t_20 = v_port_15.clone();
     } else {
         v_port_16 = adapters::port("@mui/material/Button.value.Button", &[], "")?;
-        if truthy(&V::Bool(truthy(&v_Icon.clone()))) {
-            v_port_17 = adapters::port("framework.element", &[v_Icon.clone(), obj(vec![("fontSize", s("inherit"))])], "")?;
+        if truthy(&V::Bool(truthy(&v_Icon))) {
+            v_port_17 = adapters::port("framework.element", &[v_Icon.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
             v_t_18 = v_port_17.clone();
         } else {
             v_t_18 = V::Undef;
@@ -7237,12 +7237,12 @@ pub fn p_ListButton_ListButton(bound: &[V], args: &[V]) -> R {
 pub fn p_TableContext_TableContext_value(bound: &[V], args: &[V]) -> R {
     let mut v_port_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("TableContext_TableContext_value"))?) {
-        return Ok(property(&v_app.clone(), &s("TableContext_TableContext_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("TableContext_TableContext_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("TableContext_TableContext_value"))?);
     } else {
         v_port_1 = adapters::port("react.createContext", &[obj(vec![])], "React.createContext")?;
-        let _ = put(&v_app.clone(), &s("TableContext_TableContext_value"), v_port_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("TableContext_TableContext_value"))?);
+        let _ = put(&v_app, &crate::lit!("TableContext_TableContext_value"), v_port_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("TableContext_TableContext_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7256,7 +7256,7 @@ pub fn p_TableContext_withTable(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     v_WithTable = proc_value(p_TableContext_withTable_lambda_221, vec![v_Component.clone()], "WithTable");
     v_r_1 = p_getDisplayName_getDisplayName(&[], &[v_Component.clone()])?;
-    let _ = put(&v_WithTable.clone(), &s("displayName"), add(&add(&s("WithTable("), &string_of(&v_r_1.clone())?)?, &s(")"))?).map(|_| V::Null)?;
+    let _ = put(&v_WithTable, &crate::lit!("displayName"), add(&add(&crate::lit!("WithTable("), &string_of(&v_r_1)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
     return Ok(v_WithTable.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7275,10 +7275,10 @@ pub fn p_TableContext_withTable_lambda_221(bound: &[V], args: &[V]) -> R {
     let mut v_valid: V = V::Undef;
     let mut v_port_5: V = V::Undef;
     v_r_1 = p_TableContext_useTable(&[], &[])?;
-    v_check_2 = destructure(&v_r_1.clone(), &s("errors"), &V::Null)?;
-    v_part_3 = member(&v_r_1.clone(), &s("errors"))?;
+    v_check_2 = destructure(&v_r_1, &crate::lit!("errors"), &V::Null)?;
+    v_part_3 = member(&v_r_1, &crate::lit!("errors"))?;
     v_errors = v_part_3.clone();
-    v_part_4 = member(&v_r_1.clone(), &s("valid"))?;
+    v_part_4 = member(&v_r_1, &crate::lit!("valid"))?;
     v_valid = v_part_4.clone();
     v_port_5 = adapters::port("framework.element", &[v_Component.clone(), merge_maps(&arr(vec![obj(vec![("valid", v_valid.clone()), ("errors", v_errors.clone())]), v_p.clone()]))?], "")?;
     return Ok(v_port_5.clone());
@@ -7364,46 +7364,46 @@ pub fn p_TableRowRenderer_TableRowRenderer(bound: &[V], args: &[V]) -> R {
     let mut v_port_44: V = V::Undef;
     let mut v_t_45: V = V::Undef;
     let mut v_port_46: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("parentSchema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("parentSchema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("parentSchema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("parentSchema"))?;
     v_parentSchema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("showValidity"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("binding"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("uid"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("uid"))?;
     v_uid = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_8.clone();
-    v_part_9 = member(&v_arg_0.clone(), &s("dense"))?;
+    v_part_9 = member(&v_arg_0, &crate::lit!("dense"))?;
     v_dense = v_part_9.clone();
-    v_part_10 = member(&v_arg_0.clone(), &s("setPage"))?;
+    v_part_10 = member(&v_arg_0, &crate::lit!("setPage"))?;
     v_setPage = v_part_10.clone();
-    v_part_11 = member(&v_arg_0.clone(), &s("showRows"))?;
+    v_part_11 = member(&v_arg_0, &crate::lit!("showRows"))?;
     v_showRows = v_part_11.clone();
-    v_part_12 = member(&v_arg_0.clone(), &s("requiredList"))?;
+    v_part_12 = member(&v_arg_0, &crate::lit!("requiredList"))?;
     v_requiredList = v_part_12.clone();
     v_scope_13 = obj(vec![]);
     v_port_14 = adapters::port("@mui/material/styles.useTheme", &[], "useTheme")?;
     v_theme = v_port_14.clone();
     v_r_15 = p_TableRowRenderer_useStyles(&[], &[v_theme.clone(), obj(vec![("dense", v_dense.clone())])])?;
     v_styles = v_r_15.clone();
-    v_port_16 = adapters::port("immutable.get", &[v_schema.clone(), s("prefixItems")], "schema.get")?;
+    v_port_16 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("prefixItems")], "schema.get")?;
     v_t_22 = v_port_16.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_22.clone())))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&not(&V::Bool(truthy(&v_t_22)))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
             v_opt_18 = V::Undef;
         } else {
-            v_port_17 = adapters::port("immutable.get", &[v_schema.clone(), s("items")], "schema?.get")?;
+            v_port_17 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema?.get")?;
             v_opt_18 = v_port_17.clone();
         }
         v_port_19 = adapters::port("immutable.List.isList", &[v_opt_18.clone()], "List.isList")?;
-        if truthy(&V::Bool(truthy(&v_port_19.clone()))) {
-            v_port_20 = adapters::port("immutable.get", &[v_schema.clone(), s("items")], "schema.get")?;
+        if truthy(&V::Bool(truthy(&v_port_19))) {
+            v_port_20 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
             v_t_21 = v_port_20.clone();
         } else {
             v_t_21 = V::Undef;
@@ -7411,53 +7411,53 @@ pub fn p_TableRowRenderer_TableRowRenderer(bound: &[V], args: &[V]) -> R {
         v_t_22 = v_t_21.clone();
     }
     v_t_24 = v_t_22.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_24.clone())))) {
-        v_port_23 = adapters::port("immutable.get", &[v_schema.clone(), s("properties")], "schema.get")?;
+    if truthy(&not(&V::Bool(truthy(&v_t_24)))) {
+        v_port_23 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("properties")], "schema.get")?;
         v_t_24 = v_port_23.clone();
     }
-    let _ = put(&v_scope_13.clone(), &s("cellSchema"), v_t_24.clone()).map(|_| V::Null)?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema.clone()) } }) {
+    let _ = put(&v_scope_13, &crate::lit!("cellSchema"), v_t_24.clone()).map(|_| V::Null)?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema) } }) {
         v_opt_26 = V::Undef;
     } else {
-        v_port_25 = adapters::port("immutable.get", &[v_parentSchema.clone(), s("readOnly")], "parentSchema?.get")?;
+        v_port_25 = adapters::port("immutable.get", &[v_parentSchema.clone(), crate::lit!("readOnly")], "parentSchema?.get")?;
         v_opt_26 = v_port_25.clone();
     }
-    v_readOnly = V::Bool(truthy(&v_opt_26.clone()));
-    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema.clone()) } }) {
+    v_readOnly = V::Bool(truthy(&v_opt_26));
+    if truthy(&{ let t = V::Bool(strict_eq(&v_parentSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_parentSchema) } }) {
         v_opt_28 = V::Undef;
     } else {
-        v_port_27 = adapters::port("immutable.get", &[v_parentSchema.clone(), s("deleteOnEmpty")], "parentSchema?.get")?;
+        v_port_27 = adapters::port("immutable.get", &[v_parentSchema.clone(), crate::lit!("deleteOnEmpty")], "parentSchema?.get")?;
         v_opt_28 = v_port_27.clone();
     }
-    v_deleteOnEmpty = (if truthy(&V::Bool(truthy(&v_opt_28.clone()))) { v_opt_28.clone() } else { v_requiredList.clone() });
-    v_port_29 = adapters::port("immutable.get", &[v_schema.clone(), s("type")], "schema.get")?;
-    v_r_30 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_29.clone(), s("object")])?;
+    v_deleteOnEmpty = (if truthy(&V::Bool(truthy(&v_opt_28))) { v_opt_28.clone() } else { v_requiredList.clone() });
+    v_port_29 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema.get")?;
+    v_r_30 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_29.clone(), crate::lit!("object")])?;
     v_t_32 = v_r_30.clone();
-    if truthy(&V::Bool(truthy(&v_t_32.clone()))) {
-        v_port_31 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("rowSortOrder")])], "schema.getIn")?;
-        v_t_32 = (if truthy(&{ let t = V::Bool(strict_eq(&v_port_31.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_31.clone()) } }) { V::Undef } else { member(&v_port_31.clone(), &s("size"))? });
+    if truthy(&V::Bool(truthy(&v_t_32))) {
+        v_port_31 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("rowSortOrder")])], "schema.getIn")?;
+        v_t_32 = (if truthy(&{ let t = V::Bool(strict_eq(&v_port_31, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_31) } }) { V::Undef } else { member(&v_port_31, &crate::lit!("size"))? });
     }
-    if truthy(&V::Bool(truthy(&v_t_32.clone()))) {
+    if truthy(&V::Bool(truthy(&v_t_32))) {
         v_port_33 = adapters::port("immutable.OrderedMap", &[], "OrderedMap")?;
-        let _ = put(&v_scope_13.clone(), &s("orderedCellSchema"), v_port_33.clone()).map(|_| V::Null)?;
-        v_port_34 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("rowSortOrder")])], "schema.getIn")?;
+        let _ = put(&v_scope_13, &crate::lit!("orderedCellSchema"), v_port_33.clone()).map(|_| V::Null)?;
+        v_port_34 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("rowSortOrder")])], "schema.getIn")?;
         v_port_35 = adapters::port("immutable.forEach", &[v_port_34.clone(), proc_value(p_TableRowRenderer_TableRowRenderer_lambda_175, vec![v_scope_13.clone()], "")], "")?;
-        let _ = put(&v_scope_13.clone(), &s("cellSchema"), member(&v_scope_13.clone(), &s("orderedCellSchema"))?).map(|_| V::Null)?;
+        let _ = put(&v_scope_13, &crate::lit!("cellSchema"), member(&v_scope_13, &crate::lit!("orderedCellSchema"))?).map(|_| V::Null)?;
     }
-    v_t_37 = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding.clone()) } }) { V::Undef } else { member(&v_binding.clone(), &s("GroupRenderer"))? });
-    if truthy(&not(&V::Bool(truthy(&v_t_37.clone())))) {
+    v_t_37 = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("GroupRenderer"))? });
+    if truthy(&not(&V::Bool(truthy(&v_t_37)))) {
         v_port_36 = adapters::port("react.value.Fragment", &[], "")?;
         v_t_37 = v_port_36.clone();
     }
     v_GroupRenderer = v_t_37.clone();
     v_port_38 = adapters::port("@mui/material/TableRow.value.TableRow", &[], "")?;
-    v_port_39 = adapters::port("immutable.map", &[member(&v_scope_13.clone(), &s("cellSchema"))?, proc_value(p_TableRowRenderer_TableRowRenderer_lambda_176, vec![v_storeKeys.clone(), v_schema.clone(), v_styles.clone(), v_GroupRenderer.clone(), v_showValidity.clone(), v_readOnly.clone(), v_binding.clone(), v_uid.clone()], "")], "cellSchema.map")?;
+    v_port_39 = adapters::port("immutable.map", &[member(&v_scope_13, &crate::lit!("cellSchema"))?, proc_value(p_TableRowRenderer_TableRowRenderer_lambda_176, vec![v_storeKeys.clone(), v_schema.clone(), v_styles.clone(), v_GroupRenderer.clone(), v_showValidity.clone(), v_readOnly.clone(), v_binding.clone(), v_uid.clone()], "")], "cellSchema.map")?;
     v_port_40 = adapters::port("immutable.valueSeq", &[v_port_39.clone()], "")?;
-    if truthy(&not(&V::Bool(truthy(&v_readOnly.clone())))) {
+    if truthy(&not(&V::Bool(truthy(&v_readOnly)))) {
         v_port_41 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
         v_port_42 = adapters::port("immutable.last", &[v_storeKeys.clone()], "storeKeys.last")?;
         v_port_43 = adapters::port("framework.element", &[declared_value(proc_value(p_TableRowActionDelete_TableRowActionDelete, vec![], "TableRowActionDelete"), p_TableRowActionDelete_TableRowActionDelete as ProcFn), obj(vec![("storeKeys", v_storeKeys.clone()), ("onChange", v_onChange.clone()), ("setPage", v_setPage.clone()), ("index", v_port_42.clone()), ("deleteOnEmpty", v_deleteOnEmpty.clone()), ("showRows", v_showRows.clone()), ("schema", v_parentSchema.clone())])], "")?;
-        v_port_44 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("sx", merge_maps(&arr(vec![v_styles.clone(), obj(vec![("width", s("1px"))])]))?)]), v_port_43.clone()], "")?;
+        v_port_44 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("sx", merge_maps(&arr(vec![v_styles.clone(), obj(vec![("width", crate::lit!("1px"))])]))?)]), v_port_43.clone()], "")?;
         v_t_45 = v_port_44.clone();
     } else {
         v_t_45 = V::Null;
@@ -7481,19 +7481,19 @@ pub fn p_TableRowRenderer_useStyles(bound: &[V], args: &[V]) -> R {
     let mut v_t_7: V = V::Undef;
     let mut v_port_5: V = V::Undef;
     let mut v_port_6: V = V::Undef;
-    v_check_1 = destructure(&v_arg_1.clone(), &s("dense"), &V::Null)?;
-    v_part_2 = member(&v_arg_1.clone(), &s("dense"))?;
+    v_check_1 = destructure(&v_arg_1, &crate::lit!("dense"), &V::Null)?;
+    v_part_2 = member(&v_arg_1, &crate::lit!("dense"))?;
     v_dense = v_part_2.clone();
-    if truthy(&V::Bool(truthy(&v_dense.clone()))) {
+    if truthy(&V::Bool(truthy(&v_dense))) {
         v_port_3 = adapters::port("@mui/material/styles.spacing", &[v_theme.clone(), n(0.0_f64)], "theme.spacing")?;
         v_port_4 = adapters::port("@mui/material/styles.spacing", &[v_theme.clone(), n(0.5_f64)], "theme.spacing")?;
-        v_t_7 = add(&add(&string_of(&v_port_3.clone())?, &s(" "))?, &string_of(&v_port_4.clone())?)?;
+        v_t_7 = add(&add(&string_of(&v_port_3)?, &crate::lit!(" "))?, &string_of(&v_port_4)?)?;
     } else {
         v_port_5 = adapters::port("@mui/material/styles.spacing", &[v_theme.clone(), n(1.0_f64)], "theme.spacing")?;
         v_port_6 = adapters::port("@mui/material/styles.spacing", &[v_theme.clone(), n(1.5_f64)], "theme.spacing")?;
-        v_t_7 = add(&add(&string_of(&v_port_5.clone())?, &s(" "))?, &string_of(&v_port_6.clone())?)?;
+        v_t_7 = add(&add(&string_of(&v_port_5)?, &crate::lit!(" "))?, &string_of(&v_port_6)?)?;
     }
-    return Ok(obj(vec![("padding", v_t_7.clone()), ("overflow", s("hidden"))]));
+    return Ok(obj(vec![("padding", v_t_7.clone()), ("overflow", crate::lit!("hidden"))]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -7505,9 +7505,9 @@ pub fn p_TableRowRenderer_TableRowRenderer_lambda_175(bound: &[V], args: &[V]) -
     let mut v_scope_13 = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[member(&v_scope_13.clone(), &s("cellSchema"))?, v_key.clone()], "cellSchema.get")?;
-    v_port_2 = adapters::port("immutable.set", &[member(&v_scope_13.clone(), &s("orderedCellSchema"))?, v_key.clone(), v_port_1.clone()], "orderedCellSchema.set")?;
-    let _ = put(&v_scope_13.clone(), &s("orderedCellSchema"), v_port_2.clone()).map(|_| V::Null)?;
+    v_port_1 = adapters::port("immutable.get", &[member(&v_scope_13, &crate::lit!("cellSchema"))?, v_key.clone()], "cellSchema.get")?;
+    v_port_2 = adapters::port("immutable.set", &[member(&v_scope_13, &crate::lit!("orderedCellSchema"))?, v_key.clone(), v_port_1.clone()], "orderedCellSchema.set")?;
+    let _ = put(&v_scope_13, &crate::lit!("orderedCellSchema"), v_port_2.clone()).map(|_| V::Null)?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7547,33 +7547,33 @@ pub fn p_TableRowRenderer_TableRowRenderer_lambda_176(bound: &[V], args: &[V]) -
     let mut v_port_17: V = V::Undef;
     let mut v_port_18: V = V::Undef;
     let mut v_port_20: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_item.clone(), s("hidden")], "item.get")?;
-    if truthy(&V::Bool(strict_eq(&v_port_1.clone(), &V::Bool(true)))) {
+    v_port_1 = adapters::port("immutable.get", &[v_item.clone(), crate::lit!("hidden")], "item.get")?;
+    if truthy(&V::Bool(strict_eq(&v_port_1, &V::Bool(true)))) {
         v_value_2 = p_TableRowRenderer_WidgetEngineMemo_value(&[], &[])?;
         v_port_3 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_j.clone()], "storeKeys.push")?;
         v_port_4 = adapters::port("framework.element", &[v_value_2.clone(), obj(vec![("key", v_j.clone()), ("storeKeys", v_port_3.clone()), ("schema", v_item.clone()), ("parentSchema", v_schema.clone()), ("isVirtual", V::Bool(true))])], "")?;
         v_t_21 = v_port_4.clone();
     } else {
         v_port_5 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
-        v_port_6 = adapters::port("immutable.get", &[v_item.clone(), s("type")], "item.get")?;
-        v_r_7 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_6.clone(), s("boolean")])?;
-        v_port_8 = adapters::port("immutable.get", &[v_item.clone(), s("type")], "item.get")?;
-        v_r_9 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_8.clone(), s("object")])?;
-        if truthy(&V::Bool(truthy(&v_r_9.clone()))) {
+        v_port_6 = adapters::port("immutable.get", &[v_item.clone(), crate::lit!("type")], "item.get")?;
+        v_r_7 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_6.clone(), crate::lit!("boolean")])?;
+        v_port_8 = adapters::port("immutable.get", &[v_item.clone(), crate::lit!("type")], "item.get")?;
+        v_r_9 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_8.clone(), crate::lit!("object")])?;
+        if truthy(&V::Bool(truthy(&v_r_9))) {
             v_value_10 = p_TableRowRenderer_WidgetEngineMemo_value(&[], &[])?;
             v_port_11 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_j.clone()], "storeKeys.push")?;
-            v_port_12 = adapters::port("immutable.setIn", &[v_item.clone(), arr(vec![s("view"), s("hideTitle")]), V::Bool(true)], "item.setIn")?;
+            v_port_12 = adapters::port("immutable.setIn", &[v_item.clone(), arr(vec![crate::lit!("view"), crate::lit!("hideTitle")]), V::Bool(true)], "item.setIn")?;
             v_port_13 = adapters::port("framework.element", &[v_value_10.clone(), obj(vec![("showValidity", v_showValidity.clone()), ("storeKeys", v_port_11.clone()), ("schema", v_port_12.clone()), ("parentSchema", v_schema.clone()), ("readOnly", v_readOnly.clone()), ("binding", v_binding.clone())])], "")?;
             v_port_14 = adapters::port("framework.element", &[v_GroupRenderer.clone(), obj(vec![("schema", v_item.clone()), ("storeKeys", v_storeKeys.clone())]), v_port_13.clone()], "")?;
             v_t_19 = v_port_14.clone();
         } else {
             v_value_15 = p_TableRowRenderer_WidgetEngineMemo_value(&[], &[])?;
             v_port_16 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_j.clone()], "storeKeys.push")?;
-            v_port_17 = adapters::port("immutable.setIn", &[v_item.clone(), arr(vec![s("view"), s("hideTitle")]), V::Bool(true)], "item.setIn")?;
-            v_port_18 = adapters::port("framework.element", &[v_value_15.clone(), obj(vec![("showValidity", v_showValidity.clone()), ("storeKeys", v_port_16.clone()), ("schema", v_port_17.clone()), ("parentSchema", v_schema.clone()), ("readOnly", v_readOnly.clone()), ("noGrid", V::Bool(true)), ("binding", v_binding.clone()), ("labelledBy", add(&add(&add(&s("uis-"), &v_uid.clone())?, &s("-tbl-"))?, &v_j.clone())?)])], "")?;
+            v_port_17 = adapters::port("immutable.setIn", &[v_item.clone(), arr(vec![crate::lit!("view"), crate::lit!("hideTitle")]), V::Bool(true)], "item.setIn")?;
+            v_port_18 = adapters::port("framework.element", &[v_value_15.clone(), obj(vec![("showValidity", v_showValidity.clone()), ("storeKeys", v_port_16.clone()), ("schema", v_port_17.clone()), ("parentSchema", v_schema.clone()), ("readOnly", v_readOnly.clone()), ("noGrid", V::Bool(true)), ("binding", v_binding.clone()), ("labelledBy", add(&add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-tbl-"))?, &v_j)?)])], "")?;
             v_t_19 = v_port_18.clone();
         }
-        v_port_20 = adapters::port("framework.element", &[v_port_5.clone(), obj(vec![("key", v_j.clone()), ("sx", v_styles.clone()), ("align", (if truthy(&V::Bool(truthy(&v_r_7.clone()))) { s("center") } else { V::Undef }))]), v_t_19.clone()], "")?;
+        v_port_20 = adapters::port("framework.element", &[v_port_5.clone(), obj(vec![("key", v_j.clone()), ("sx", v_styles.clone()), ("align", (if truthy(&V::Bool(truthy(&v_r_7))) { crate::lit!("center") } else { V::Undef }))]), v_t_19.clone()], "")?;
         v_t_21 = v_port_20.clone();
     }
     return Ok(v_t_21.clone());
@@ -7586,12 +7586,12 @@ pub fn p_TableRowRenderer_TableRowRenderer_lambda_176(bound: &[V], args: &[V]) -
 pub fn p_TableRowRenderer_WidgetEngineMemo_value(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_app = app_state();
-    if truthy(&has_own(&v_app.clone(), &s("TableRowRenderer_WidgetEngineMemo_value"))?) {
-        return Ok(property(&v_app.clone(), &s("TableRowRenderer_WidgetEngineMemo_value"))?);
+    if truthy(&has_own(&v_app, &crate::lit!("TableRowRenderer_WidgetEngineMemo_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("TableRowRenderer_WidgetEngineMemo_value"))?);
     } else {
         v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn)])?;
-        let _ = put(&v_app.clone(), &s("TableRowRenderer_WidgetEngineMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app.clone(), &s("TableRowRenderer_WidgetEngineMemo_value"))?);
+        let _ = put(&v_app, &crate::lit!("TableRowRenderer_WidgetEngineMemo_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("TableRowRenderer_WidgetEngineMemo_value"))?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7641,37 +7641,37 @@ pub fn p_TableHeader_TableHeader(bound: &[V], args: &[V]) -> R {
     let mut v_port_32: V = V::Undef;
     let mut v_t_33: V = V::Undef;
     let mut v_port_34: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("validItemSchema"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("validItemSchema"))?;
     v_validItemSchema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("uid"))?;
+    v_part_4 = member(&v_arg_0, &crate::lit!("uid"))?;
     v_uid = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("itemsSchema"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("itemsSchema"))?;
     v_itemsSchema = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("readOnly"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("readOnly"))?;
     v_readOnly = v_part_7.clone();
     v_scope_8 = obj(vec![]);
-    if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema) } }) {
         v_opt_10 = V::Undef;
     } else {
-        v_port_9 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("prefixItems")], "itemsSchema?.get")?;
+        v_port_9 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("prefixItems")], "itemsSchema?.get")?;
         v_opt_10 = v_port_9.clone();
     }
     v_t_16 = v_opt_10.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_16.clone())))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema.clone()) } }) {
+    if truthy(&not(&V::Bool(truthy(&v_t_16)))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_itemsSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_itemsSchema) } }) {
             v_opt_12 = V::Undef;
         } else {
-            v_port_11 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("items")], "itemsSchema?.get")?;
+            v_port_11 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("items")], "itemsSchema?.get")?;
             v_opt_12 = v_port_11.clone();
         }
         v_port_13 = adapters::port("immutable.List.isList", &[v_opt_12.clone()], "List.isList")?;
-        if truthy(&V::Bool(truthy(&v_port_13.clone()))) {
-            v_port_14 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("items")], "itemsSchema.get")?;
+        if truthy(&V::Bool(truthy(&v_port_13))) {
+            v_port_14 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("items")], "itemsSchema.get")?;
             v_t_15 = v_port_14.clone();
         } else {
             v_t_15 = V::Undef;
@@ -7679,31 +7679,31 @@ pub fn p_TableHeader_TableHeader(bound: &[V], args: &[V]) -> R {
         v_t_16 = v_t_15.clone();
     }
     v_t_18 = v_t_16.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_18.clone())))) {
-        v_port_17 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("properties")], "itemsSchema.get")?;
+    if truthy(&not(&V::Bool(truthy(&v_t_18)))) {
+        v_port_17 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("properties")], "itemsSchema.get")?;
         v_t_18 = v_port_17.clone();
     }
-    let _ = put(&v_scope_8.clone(), &s("cellSchema"), v_t_18.clone()).map(|_| V::Null)?;
-    v_port_19 = adapters::port("immutable.get", &[v_itemsSchema.clone(), s("type")], "itemsSchema.get")?;
-    v_r_20 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_19.clone(), s("object")])?;
+    let _ = put(&v_scope_8, &crate::lit!("cellSchema"), v_t_18.clone()).map(|_| V::Null)?;
+    v_port_19 = adapters::port("immutable.get", &[v_itemsSchema.clone(), crate::lit!("type")], "itemsSchema.get")?;
+    v_r_20 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_19.clone(), crate::lit!("object")])?;
     v_t_22 = v_r_20.clone();
-    if truthy(&V::Bool(truthy(&v_t_22.clone()))) {
-        v_port_21 = adapters::port("immutable.getIn", &[v_itemsSchema.clone(), arr(vec![s("rowSortOrder")])], "itemsSchema.getIn")?;
-        v_t_22 = (if truthy(&{ let t = V::Bool(strict_eq(&v_port_21.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_21.clone()) } }) { V::Undef } else { member(&v_port_21.clone(), &s("size"))? });
+    if truthy(&V::Bool(truthy(&v_t_22))) {
+        v_port_21 = adapters::port("immutable.getIn", &[v_itemsSchema.clone(), arr(vec![crate::lit!("rowSortOrder")])], "itemsSchema.getIn")?;
+        v_t_22 = (if truthy(&{ let t = V::Bool(strict_eq(&v_port_21, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_21) } }) { V::Undef } else { member(&v_port_21, &crate::lit!("size"))? });
     }
-    if truthy(&V::Bool(truthy(&v_t_22.clone()))) {
-        v_port_23 = adapters::port("immutable.getIn", &[v_itemsSchema.clone(), arr(vec![s("rowSortOrder")])], "itemsSchema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_t_22))) {
+        v_port_23 = adapters::port("immutable.getIn", &[v_itemsSchema.clone(), arr(vec![crate::lit!("rowSortOrder")])], "itemsSchema.getIn")?;
         v_port_24 = adapters::port("immutable.map", &[v_port_23.clone(), proc_value(p_TableHeader_TableHeader_lambda_181, vec![v_scope_8.clone()], "")], "")?;
-        let _ = put(&v_scope_8.clone(), &s("cellSchema"), v_port_24.clone()).map(|_| V::Null)?;
+        let _ = put(&v_scope_8, &crate::lit!("cellSchema"), v_port_24.clone()).map(|_| V::Null)?;
     }
     v_port_25 = adapters::port("@mui/material/TableHead.value.TableHead", &[], "")?;
-    if truthy(&V::Bool(truthy(&v_validItemSchema.clone()))) {
+    if truthy(&V::Bool(truthy(&v_validItemSchema))) {
         v_port_26 = adapters::port("@mui/material/TableRow.value.TableRow", &[], "")?;
-        v_port_27 = adapters::port("immutable.map", &[member(&v_scope_8.clone(), &s("cellSchema"))?, proc_value(p_TableHeader_TableHeader_lambda_182, vec![v_uid.clone(), v_storeKeys.clone(), v_schema.clone()], "")], "cellSchema.map")?;
+        v_port_27 = adapters::port("immutable.map", &[member(&v_scope_8, &crate::lit!("cellSchema"))?, proc_value(p_TableHeader_TableHeader_lambda_182, vec![v_uid.clone(), v_storeKeys.clone(), v_schema.clone()], "")], "cellSchema.map")?;
         v_port_28 = adapters::port("immutable.valueSeq", &[v_port_27.clone()], "")?;
-        if truthy(&not(&V::Bool(truthy(&v_readOnly.clone())))) {
+        if truthy(&not(&V::Bool(truthy(&v_readOnly)))) {
             v_port_29 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
-            v_port_30 = adapters::port("framework.element", &[v_port_29.clone(), obj(vec![("sx", obj(vec![("width", s("1px"))]))])], "")?;
+            v_port_30 = adapters::port("framework.element", &[v_port_29.clone(), obj(vec![("sx", obj(vec![("width", crate::lit!("1px"))]))])], "")?;
             v_t_31 = v_port_30.clone();
         } else {
             v_t_31 = V::Null;
@@ -7725,7 +7725,7 @@ pub fn p_TableHeader_TableHeader_lambda_181(bound: &[V], args: &[V]) -> R {
     let mut v_key = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_scope_8 = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[member(&v_scope_8.clone(), &s("cellSchema"))?, v_key.clone()], "cellSchema.get")?;
+    v_port_1 = adapters::port("immutable.get", &[member(&v_scope_8, &crate::lit!("cellSchema"))?, v_key.clone()], "cellSchema.get")?;
     return Ok(v_port_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7759,44 +7759,44 @@ pub fn p_TableHeader_TableHeader_lambda_182(bound: &[V], args: &[V]) -> R {
     let mut v_port_18: V = V::Undef;
     let mut v_port_19: V = V::Undef;
     let mut v_t_20: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_item.clone(), s("hidden")], "item.get")?;
-    if truthy(&not(&V::Bool(truthy(&v_port_1.clone())))) {
+    v_port_1 = adapters::port("immutable.get", &[v_item.clone(), crate::lit!("hidden")], "item.get")?;
+    if truthy(&not(&V::Bool(truthy(&v_port_1)))) {
         v_port_2 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
         v_port_3 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_j.clone()], "storeKeys.push")?;
         v_port_4 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_item.clone()), ("storeKeys", v_port_3.clone())])], "")?;
-        v_port_5 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![s("view"), s("hideItemsTitle")])], "schema.getIn")?;
-        v_t_8 = not(&V::Bool(truthy(&v_port_5.clone())));
-        if truthy(&v_t_8.clone()) {
-            v_port_6 = adapters::port("immutable.get", &[v_item.clone(), s("type")], "item.get")?;
-            v_r_7 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_6.clone(), s("object")])?;
+        v_port_5 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("hideItemsTitle")])], "schema.getIn")?;
+        v_t_8 = not(&V::Bool(truthy(&v_port_5)));
+        if truthy(&v_t_8) {
+            v_port_6 = adapters::port("immutable.get", &[v_item.clone(), crate::lit!("type")], "item.get")?;
+            v_r_7 = p_schemaTypeIs_schemaTypeIs(&[], &[v_port_6.clone(), crate::lit!("object")])?;
             v_t_8 = v_r_7.clone();
         }
-        if truthy(&V::Bool(truthy(&v_t_8.clone()))) {
-            v_port_9 = adapters::port("immutable.get", &[v_item.clone(), s("properties")], "item.get")?;
-            if truthy(&{ let t = V::Bool(strict_eq(&v_port_9.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_9.clone()) } }) {
+        if truthy(&V::Bool(truthy(&v_t_8))) {
+            v_port_9 = adapters::port("immutable.get", &[v_item.clone(), crate::lit!("properties")], "item.get")?;
+            if truthy(&{ let t = V::Bool(strict_eq(&v_port_9, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_9) } }) {
                 v_opt_11 = V::Undef;
             } else {
                 v_port_10 = adapters::port("immutable.keySeq", &[v_port_9.clone()], "")?;
                 v_opt_11 = v_port_10.clone();
             }
-            if truthy(&{ let t = V::Bool(strict_eq(&v_port_9.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_9.clone()) } }) {
+            if truthy(&{ let t = V::Bool(strict_eq(&v_port_9, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_9) } }) {
                 v_opt_13 = V::Undef;
             } else {
                 v_port_12 = adapters::port("immutable.map", &[v_opt_11.clone(), proc_value(p_TableHeader_TableHeader_lambda_182_lambda_213, vec![v_item.clone(), v_storeKeys.clone(), v_j.clone()], "")], "")?;
                 v_opt_13 = v_port_12.clone();
             }
-            if truthy(&{ let t = V::Bool(strict_eq(&v_port_9.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_9.clone()) } }) {
+            if truthy(&{ let t = V::Bool(strict_eq(&v_port_9, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_9) } }) {
                 v_opt_15 = V::Undef;
             } else {
                 v_port_14 = adapters::port("immutable.valueSeq", &[v_opt_13.clone()], "")?;
                 v_opt_15 = v_port_14.clone();
             }
-            v_port_16 = adapters::port("framework.element", &[s("div"), V::Null, s(" ("), v_opt_15.clone(), s(")")], "")?;
+            v_port_16 = adapters::port("framework.element", &[crate::lit!("div"), V::Null, crate::lit!(" ("), v_opt_15.clone(), crate::lit!(")")], "")?;
             v_t_17 = v_port_16.clone();
         } else {
-            v_t_17 = s("");
+            v_t_17 = crate::lit!("");
         }
-        v_port_18 = adapters::port("framework.element", &[s("div"), obj(vec![("id", add(&add(&add(&s("uis-"), &v_uid.clone())?, &s("-tbl-"))?, &v_j.clone())?)]), v_port_4.clone(), v_t_17.clone()], "")?;
+        v_port_18 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("id", add(&add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-tbl-"))?, &v_j)?)]), v_port_4.clone(), v_t_17.clone()], "")?;
         v_port_19 = adapters::port("framework.element", &[v_port_2.clone(), obj(vec![("key", v_j.clone())]), v_port_18.clone()], "")?;
         v_t_20 = v_port_19.clone();
     } else {
@@ -7828,25 +7828,25 @@ pub fn p_TableHeader_TableHeader_lambda_182_lambda_213(bound: &[V], args: &[V]) 
     let mut v_port_9: V = V::Undef;
     let mut v_port_12: V = V::Undef;
     v_port_1 = adapters::port("react.value.Fragment", &[], "")?;
-    v_port_2 = adapters::port("immutable.getIn", &[v_item.clone(), arr(vec![s("properties"), v_key.clone()])], "item.getIn")?;
+    v_port_2 = adapters::port("immutable.getIn", &[v_item.clone(), arr(vec![crate::lit!("properties"), v_key.clone()])], "item.getIn")?;
     v_port_3 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_j.clone()], "storeKeys.push")?;
     v_port_4 = adapters::port("immutable.push", &[v_port_3.clone(), v_key.clone()], "")?;
     v_port_5 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_port_2.clone()), ("storeKeys", v_port_4.clone())])], "")?;
     v_left_11 = v_i.clone();
-    v_port_6 = adapters::port("immutable.get", &[v_item.clone(), s("properties")], "item.get")?;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_port_6.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_6.clone()) } }) {
+    v_port_6 = adapters::port("immutable.get", &[v_item.clone(), crate::lit!("properties")], "item.get")?;
+    if truthy(&{ let t = V::Bool(strict_eq(&v_port_6, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_6) } }) {
         v_opt_8 = V::Undef;
     } else {
         v_port_7 = adapters::port("immutable.keySeq", &[v_port_6.clone()], "")?;
         v_opt_8 = v_port_7.clone();
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_port_6.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_6.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_port_6, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_6) } }) {
         v_opt_10 = V::Undef;
     } else {
         v_port_9 = adapters::port("immutable.size", &[v_opt_8.clone()], "")?;
         v_opt_10 = v_port_9.clone();
     }
-    v_port_12 = adapters::port("framework.element", &[v_port_1.clone(), obj(vec![("key", v_key.clone())]), v_port_5.clone(), (if truthy(&compare("lt", &v_left_11.clone(), &arith("sub", &v_opt_10.clone(), &n(1.0_f64))?)?) { s(", ") } else { s("") })], "")?;
+    v_port_12 = adapters::port("framework.element", &[v_port_1.clone(), obj(vec![("key", v_key.clone())]), v_port_5.clone(), (if truthy(&compare("lt", &v_left_11, &arith("sub", &v_opt_10, &n(1.0_f64))?)?) { crate::lit!(", ") } else { crate::lit!("") })], "")?;
     return Ok(v_port_12.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7881,38 +7881,38 @@ pub fn p_TableRowActionDelete_TableRowActionDelete(bound: &[V], args: &[V]) -> R
     let mut v_port_16: V = V::Undef;
     let mut v_port_17: V = V::Undef;
     let mut v_port_18: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("onChange"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("onChange"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("onChange"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_2.clone();
-    v_part_3 = member(&v_arg_0.clone(), &s("storeKeys"))?;
+    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0.clone(), &s("showRows"))?;
-    if truthy(&is_undefined(&v_part_4.clone())) {
+    v_part_4 = member(&v_arg_0, &crate::lit!("showRows"))?;
+    if truthy(&is_undefined(&v_part_4)) {
         v_part_4 = n(0.0_f64);
     }
     v_showRows = v_part_4.clone();
-    v_part_5 = member(&v_arg_0.clone(), &s("setPage"))?;
+    v_part_5 = member(&v_arg_0, &crate::lit!("setPage"))?;
     v_setPage = v_part_5.clone();
-    v_part_6 = member(&v_arg_0.clone(), &s("index"))?;
+    v_part_6 = member(&v_arg_0, &crate::lit!("index"))?;
     v_index = v_part_6.clone();
-    v_part_7 = member(&v_arg_0.clone(), &s("deleteOnEmpty"))?;
+    v_part_7 = member(&v_arg_0, &crate::lit!("deleteOnEmpty"))?;
     v_deleteOnEmpty = v_part_7.clone();
-    v_part_8 = member(&v_arg_0.clone(), &s("schema"))?;
+    v_part_8 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_8.clone();
     v_port_9 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
     v_prop_10 = proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_208, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_showRows.clone(), v_setPage.clone(), v_deleteOnEmpty.clone()], "");
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema.clone()) } }) {
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_12 = V::Undef;
     } else {
-        v_port_11 = adapters::port("immutable.get", &[v_schema.clone(), s("tableActionLabels")], "schema?.get")?;
+        v_port_11 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("tableActionLabels")], "schema?.get")?;
         v_opt_12 = v_port_11.clone();
     }
     v_port_13 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_opt_12.clone())])], "Map")?;
-    v_port_14 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("labels.remove-row")), ("context", v_port_13.clone())])], "")?;
+    v_port_14 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.remove-row")), ("context", v_port_13.clone())])], "")?;
     v_port_15 = adapters::port("@mui/icons-material/Delete.value.Delete", &[], "")?;
-    v_port_16 = adapters::port("framework.element", &[v_port_15.clone(), obj(vec![("fontSize", s("inherit")), ("style", obj(vec![("margin", n(2.0_f64))]))])], "")?;
+    v_port_16 = adapters::port("framework.element", &[v_port_15.clone(), obj(vec![("fontSize", crate::lit!("inherit")), ("style", obj(vec![("margin", n(2.0_f64))]))])], "")?;
     v_port_17 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_14.clone())]), v_port_16.clone()], "")?;
-    v_port_18 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("color", s("inherit")), ("onClick", v_prop_10.clone()), ("size", s("small"))]), v_port_17.clone()], "")?;
+    v_port_18 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("color", crate::lit!("inherit")), ("onClick", v_prop_10.clone()), ("size", crate::lit!("small"))]), v_port_17.clone()], "")?;
     return Ok(v_port_18.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7933,8 +7933,8 @@ pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_208(bound: &[V], args:
     let mut v_called_1: V = V::Undef;
     v_port_2 = adapters::port("immutable.splice", &[v_storeKeys.clone(), n(-1.0_f64), n(1.0_f64)], "storeKeys.splice")?;
     v_field_3 = proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_208_lambda_220, vec![v_showRows.clone(), v_setPage.clone()], "effect");
-    v_port_4 = adapters::port("immutable.Map", &[obj(vec![("type", s("array"))])], "Map")?;
-    v_called_1 = call_text(&v_onChange.clone(), &[obj(vec![("type", s("list-item-delete")), ("storeKeys", v_port_2.clone()), ("index", v_index.clone()), ("effect", v_field_3.clone()), ("schema", v_port_4.clone()), ("required", v_deleteOnEmpty.clone())])], "onChange")?;
+    v_port_4 = adapters::port("immutable.Map", &[obj(vec![("type", crate::lit!("array"))])], "Map")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("type", crate::lit!("list-item-delete")), ("storeKeys", v_port_2.clone()), ("index", v_index.clone()), ("effect", v_field_3.clone()), ("schema", v_port_4.clone()), ("required", v_deleteOnEmpty.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -7950,11 +7950,11 @@ pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_208_lambda_220(bound: 
     let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
     let mut v_called_3: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0.clone(), &s("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0.clone(), &s("value"))?;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    if truthy(&{ let t = V::Bool(truthy(&v_value.clone())); if truthy(&t) { V::Bool(!strict_eq(&v_showRows.clone(), &n(-1.0_f64))) } else { t } }) {
-        v_called_3 = call_text(&v_setPage.clone(), &[proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_208_lambda_220_lambda_225, vec![v_value.clone(), v_showRows.clone()], "")], "setPage")?;
+    if truthy(&{ let t = V::Bool(truthy(&v_value)); if truthy(&t) { V::Bool(!strict_eq(&v_showRows, &n(-1.0_f64))) } else { t } }) {
+        v_called_3 = call_text(&v_setPage, &[proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_208_lambda_220_lambda_225, vec![v_value.clone(), v_showRows.clone()], "")], "setPage")?;
     }
     return Ok(V::Undef);
     #[allow(unreachable_code)]
@@ -7969,9 +7969,9 @@ pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_208_lambda_220_lambda_
     let mut v_showRows = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_port_1: V = V::Undef;
     let mut v_nextPage: V = V::Undef;
-    v_port_1 = adapters::port("js.Math.ceil", &[arith("div", &member(&v_value.clone(), &s("size"))?, &v_showRows.clone())?], "Math.ceil")?;
-    v_nextPage = arith("sub", &(if truthy(&V::Bool(truthy(&v_port_1.clone()))) { v_port_1.clone() } else { n(1.0_f64) }), &n(1.0_f64))?;
-    return Ok((if truthy(&compare("lt", &v_p.clone(), &v_nextPage.clone())?) { v_p.clone() } else { v_nextPage.clone() }));
+    v_port_1 = adapters::port("js.Math.ceil", &[arith("div", &member(&v_value, &crate::lit!("size"))?, &v_showRows)?], "Math.ceil")?;
+    v_nextPage = arith("sub", &(if truthy(&V::Bool(truthy(&v_port_1))) { v_port_1.clone() } else { n(1.0_f64) }), &n(1.0_f64))?;
+    return Ok((if truthy(&compare("lt", &v_p, &v_nextPage)?) { v_p.clone() } else { v_nextPage.clone() }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -8059,44 +8059,44 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
     let mut v_port_60: V = V::Undef;
     v_port_1 = adapters::port("@mui/material/styles.useTheme", &[], "useTheme")?;
     v_theme = v_port_1.clone();
-    v_check_2 = destructure(&v_props.clone(), &s("count"), &s("props"))?;
-    v_part_3 = member(&v_props.clone(), &s("count"))?;
+    v_check_2 = destructure(&v_props, &crate::lit!("count"), &crate::lit!("props"))?;
+    v_part_3 = member(&v_props, &crate::lit!("count"))?;
     v_count_ = v_part_3.clone();
-    v_part_4 = member(&v_props.clone(), &s("page"))?;
+    v_part_4 = member(&v_props, &crate::lit!("page"))?;
     v_page = v_part_4.clone();
-    v_part_5 = member(&v_props.clone(), &s("rowsPerPage"))?;
+    v_part_5 = member(&v_props, &crate::lit!("rowsPerPage"))?;
     v_rowsPerPage = v_part_5.clone();
-    v_part_6 = member(&v_props.clone(), &s("onPageChange"))?;
+    v_part_6 = member(&v_props, &crate::lit!("onPageChange"))?;
     v_onPageChange = v_part_6.clone();
-    v_part_7 = member(&v_props.clone(), &s("backIconButtonProps"))?;
+    v_part_7 = member(&v_props, &crate::lit!("backIconButtonProps"))?;
     v_backIconButtonPropsTmp = v_part_7.clone();
-    v_part_8 = member(&v_props.clone(), &s("nextIconButtonProps"))?;
+    v_part_8 = member(&v_props, &crate::lit!("nextIconButtonProps"))?;
     v_nextIconButtonPropsTmp = v_part_8.clone();
-    v_btnSize = (if truthy(&{ let t = V::Bool(strict_eq(&v_backIconButtonPropsTmp.clone(), &V::Null)); if truthy(&t) { t } else { is_undefined(&v_backIconButtonPropsTmp.clone()) } }) { V::Undef } else { member(&v_backIconButtonPropsTmp.clone(), &s("size"))? });
-    v_obj_9 = (if truthy(&V::Bool(truthy(&v_backIconButtonPropsTmp.clone()))) { v_backIconButtonPropsTmp.clone() } else { obj(vec![]) });
-    v_check_10 = destructure(&v_obj_9.clone(), &s("noFirstPageButton"), &s("backIconButtonPropsTmp || {}"))?;
-    v_part_11 = member(&v_obj_9.clone(), &s("noFirstPageButton"))?;
+    v_btnSize = (if truthy(&{ let t = V::Bool(strict_eq(&v_backIconButtonPropsTmp, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_backIconButtonPropsTmp) } }) { V::Undef } else { member(&v_backIconButtonPropsTmp, &crate::lit!("size"))? });
+    v_obj_9 = (if truthy(&V::Bool(truthy(&v_backIconButtonPropsTmp))) { v_backIconButtonPropsTmp.clone() } else { obj(vec![]) });
+    v_check_10 = destructure(&v_obj_9, &crate::lit!("noFirstPageButton"), &crate::lit!("backIconButtonPropsTmp || {}"))?;
+    v_part_11 = member(&v_obj_9, &crate::lit!("noFirstPageButton"))?;
     v_noFirstPageButton = v_part_11.clone();
-    v_port_12 = adapters::port("js.objectRest", &[v_obj_9.clone(), arr(vec![s("noFirstPageButton")])], "")?;
+    v_port_12 = adapters::port("js.objectRest", &[v_obj_9.clone(), arr(vec![crate::lit!("noFirstPageButton")])], "")?;
     v_backIconButtonProps = v_port_12.clone();
-    v_obj_13 = (if truthy(&V::Bool(truthy(&v_nextIconButtonPropsTmp.clone()))) { v_nextIconButtonPropsTmp.clone() } else { obj(vec![]) });
-    v_check_14 = destructure(&v_obj_13.clone(), &s("noLastPageButton"), &s("nextIconButtonPropsTmp || {}"))?;
-    v_part_15 = member(&v_obj_13.clone(), &s("noLastPageButton"))?;
+    v_obj_13 = (if truthy(&V::Bool(truthy(&v_nextIconButtonPropsTmp))) { v_nextIconButtonPropsTmp.clone() } else { obj(vec![]) });
+    v_check_14 = destructure(&v_obj_13, &crate::lit!("noLastPageButton"), &crate::lit!("nextIconButtonPropsTmp || {}"))?;
+    v_part_15 = member(&v_obj_13, &crate::lit!("noLastPageButton"))?;
     v_noLastPageButton = v_part_15.clone();
-    v_port_16 = adapters::port("js.objectRest", &[v_obj_13.clone(), arr(vec![s("noLastPageButton")])], "")?;
+    v_port_16 = adapters::port("js.objectRest", &[v_obj_13.clone(), arr(vec![crate::lit!("noLastPageButton")])], "")?;
     v_nextIconButtonProps = v_port_16.clone();
     v_handleFirstPageButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_209, vec![v_onPageChange.clone()], "handleFirstPageButtonClick");
     v_handleBackButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_210, vec![v_onPageChange.clone(), v_page.clone()], "handleBackButtonClick");
     v_handleNextButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_211, vec![v_onPageChange.clone(), v_page.clone()], "handleNextButtonClick");
     v_handleLastPageButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_212, vec![v_onPageChange.clone(), v_count_.clone(), v_rowsPerPage.clone()], "handleLastPageButtonClick");
-    v_iconStyle = obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize.clone(), &s("small")))) { n(2.0_f64) } else { V::Undef }))]);
-    v_called_17 = method_call(&v_theme.clone(), &s("spacing"), &[n(2.5_f64)], false, false, "theme.spacing")?;
-    if truthy(&V::Bool(truthy(&v_noFirstPageButton.clone()))) {
+    v_iconStyle = obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))]);
+    v_called_17 = method_call(&v_theme, &crate::lit!("spacing"), &[n(2.5_f64)], false, false, "theme.spacing")?;
+    if truthy(&V::Bool(truthy(&v_noFirstPageButton))) {
         v_t_27 = V::Null;
     } else {
         v_port_18 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_port_19 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("pagination.first-page"))])], "")?;
-        if truthy(&V::Bool(strict_eq(&member(&v_theme.clone(), &s("direction"))?, &s("rtl")))) {
+        v_port_19 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("pagination.first-page"))])], "")?;
+        if truthy(&V::Bool(strict_eq(&member(&v_theme, &crate::lit!("direction"))?, &crate::lit!("rtl")))) {
             v_port_20 = adapters::port("@mui/icons-material/LastPage.value.LastPageIcon", &[], "")?;
             v_port_21 = adapters::port("framework.element", &[v_port_20.clone(), obj(vec![("style", v_iconStyle.clone())])], "")?;
             v_t_24 = v_port_21.clone();
@@ -8106,12 +8106,12 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
             v_t_24 = v_port_23.clone();
         }
         v_port_25 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_19.clone())]), v_t_24.clone()], "")?;
-        v_port_26 = adapters::port("framework.element", &[v_port_18.clone(), obj(vec![("onClick", v_handleFirstPageButtonClick.clone()), ("disabled", V::Bool(strict_eq(&v_page.clone(), &n(0.0_f64)))), ("size", v_btnSize.clone())]), v_port_25.clone()], "")?;
+        v_port_26 = adapters::port("framework.element", &[v_port_18.clone(), obj(vec![("onClick", v_handleFirstPageButtonClick.clone()), ("disabled", V::Bool(strict_eq(&v_page, &n(0.0_f64)))), ("size", v_btnSize.clone())]), v_port_25.clone()], "")?;
         v_t_27 = v_port_26.clone();
     }
     v_port_28 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-    v_port_29 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("pagination.prev-page"))])], "")?;
-    if truthy(&V::Bool(strict_eq(&member(&v_theme.clone(), &s("direction"))?, &s("rtl")))) {
+    v_port_29 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("pagination.prev-page"))])], "")?;
+    if truthy(&V::Bool(strict_eq(&member(&v_theme, &crate::lit!("direction"))?, &crate::lit!("rtl")))) {
         v_port_30 = adapters::port("@mui/icons-material/KeyboardArrowRight.value.KeyboardArrowRight", &[], "")?;
         v_port_31 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("style", v_iconStyle.clone())])], "")?;
         v_t_34 = v_port_31.clone();
@@ -8121,12 +8121,12 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
         v_t_34 = v_port_33.clone();
     }
     v_port_35 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_29.clone())]), v_t_34.clone()], "")?;
-    v_port_36 = adapters::port("framework.element", &[v_port_28.clone(), merge_maps(&arr(vec![obj(vec![("onClick", v_handleBackButtonClick.clone()), ("disabled", V::Bool(strict_eq(&v_page.clone(), &n(0.0_f64)))), ("size", v_btnSize.clone())]), v_backIconButtonProps.clone()]))?, v_port_35.clone()], "")?;
+    v_port_36 = adapters::port("framework.element", &[v_port_28.clone(), merge_maps(&arr(vec![obj(vec![("onClick", v_handleBackButtonClick.clone()), ("disabled", V::Bool(strict_eq(&v_page, &n(0.0_f64)))), ("size", v_btnSize.clone())]), v_backIconButtonProps.clone()]))?, v_port_35.clone()], "")?;
     v_port_37 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
     v_left_39 = v_page.clone();
-    v_port_38 = adapters::port("js.Math.ceil", &[arith("div", &v_count_.clone(), &v_rowsPerPage.clone())?], "Math.ceil")?;
-    v_port_40 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("pagination.next-page"))])], "")?;
-    if truthy(&V::Bool(strict_eq(&member(&v_theme.clone(), &s("direction"))?, &s("rtl")))) {
+    v_port_38 = adapters::port("js.Math.ceil", &[arith("div", &v_count_, &v_rowsPerPage)?], "Math.ceil")?;
+    v_port_40 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("pagination.next-page"))])], "")?;
+    if truthy(&V::Bool(strict_eq(&member(&v_theme, &crate::lit!("direction"))?, &crate::lit!("rtl")))) {
         v_port_41 = adapters::port("@mui/icons-material/KeyboardArrowLeft.value.KeyboardArrowLeft", &[], "")?;
         v_port_42 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("style", v_iconStyle.clone())])], "")?;
         v_t_45 = v_port_42.clone();
@@ -8136,15 +8136,15 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
         v_t_45 = v_port_44.clone();
     }
     v_port_46 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_40.clone())]), v_t_45.clone()], "")?;
-    v_port_47 = adapters::port("framework.element", &[v_port_37.clone(), merge_maps(&arr(vec![obj(vec![("onClick", v_handleNextButtonClick.clone()), ("disabled", compare("ge", &v_left_39.clone(), &arith("sub", &v_port_38.clone(), &n(1.0_f64))?)?), ("style", obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize.clone(), &s("small")))) { n(2.0_f64) } else { V::Undef }))])), ("size", v_btnSize.clone())]), v_nextIconButtonProps.clone()]))?, v_port_46.clone()], "")?;
-    if truthy(&V::Bool(truthy(&v_noLastPageButton.clone()))) {
+    v_port_47 = adapters::port("framework.element", &[v_port_37.clone(), merge_maps(&arr(vec![obj(vec![("onClick", v_handleNextButtonClick.clone()), ("disabled", compare("ge", &v_left_39, &arith("sub", &v_port_38, &n(1.0_f64))?)?), ("style", obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))])), ("size", v_btnSize.clone())]), v_nextIconButtonProps.clone()]))?, v_port_46.clone()], "")?;
+    if truthy(&V::Bool(truthy(&v_noLastPageButton))) {
         v_t_59 = V::Null;
     } else {
         v_port_48 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_left_50 = v_page.clone();
-        v_port_49 = adapters::port("js.Math.ceil", &[arith("div", &v_count_.clone(), &v_rowsPerPage.clone())?], "Math.ceil")?;
-        v_port_51 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", s("pagination.last-page"))])], "")?;
-        if truthy(&V::Bool(strict_eq(&member(&v_theme.clone(), &s("direction"))?, &s("rtl")))) {
+        v_port_49 = adapters::port("js.Math.ceil", &[arith("div", &v_count_, &v_rowsPerPage)?], "Math.ceil")?;
+        v_port_51 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("pagination.last-page"))])], "")?;
+        if truthy(&V::Bool(strict_eq(&member(&v_theme, &crate::lit!("direction"))?, &crate::lit!("rtl")))) {
             v_port_52 = adapters::port("@mui/icons-material/FirstPage.value.FirstPageIcon", &[], "")?;
             v_port_53 = adapters::port("framework.element", &[v_port_52.clone(), obj(vec![("style", v_iconStyle.clone())])], "")?;
             v_t_56 = v_port_53.clone();
@@ -8154,10 +8154,10 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
             v_t_56 = v_port_55.clone();
         }
         v_port_57 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_51.clone())]), v_t_56.clone()], "")?;
-        v_port_58 = adapters::port("framework.element", &[v_port_48.clone(), obj(vec![("onClick", v_handleLastPageButtonClick.clone()), ("disabled", compare("ge", &v_left_50.clone(), &arith("sub", &v_port_49.clone(), &n(1.0_f64))?)?), ("size", v_btnSize.clone()), ("style", obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize.clone(), &s("small")))) { n(2.0_f64) } else { V::Undef }))]))]), v_port_57.clone()], "")?;
+        v_port_58 = adapters::port("framework.element", &[v_port_48.clone(), obj(vec![("onClick", v_handleLastPageButtonClick.clone()), ("disabled", compare("ge", &v_left_50, &arith("sub", &v_port_49, &n(1.0_f64))?)?), ("size", v_btnSize.clone()), ("style", obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))]))]), v_port_57.clone()], "")?;
         v_t_59 = v_port_58.clone();
     }
-    v_port_60 = adapters::port("framework.element", &[s("div"), obj(vec![("style", obj(vec![("flexShrink", n(0.0_f64)), ("marginLeft", v_called_17.clone())]))]), v_t_27.clone(), v_port_36.clone(), v_port_47.clone(), v_t_59.clone()], "")?;
+    v_port_60 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("style", obj(vec![("flexShrink", n(0.0_f64)), ("marginLeft", v_called_17.clone())]))]), v_t_27.clone(), v_port_36.clone(), v_port_47.clone(), v_t_59.clone()], "")?;
     return Ok(v_port_60.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -8169,7 +8169,7 @@ pub fn p_TablePaginationActions_TablePaginationActions_lambda_209(bound: &[V], a
     let mut v_event = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onPageChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onPageChange.clone(), &[v_event.clone(), n(0.0_f64)], "onPageChange")?;
+    v_called_1 = call_text(&v_onPageChange, &[v_event.clone(), n(0.0_f64)], "onPageChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -8182,7 +8182,7 @@ pub fn p_TablePaginationActions_TablePaginationActions_lambda_210(bound: &[V], a
     let mut v_onPageChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_page = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onPageChange.clone(), &[v_event.clone(), arith("sub", &v_page.clone(), &n(1.0_f64))?], "onPageChange")?;
+    v_called_1 = call_text(&v_onPageChange, &[v_event.clone(), arith("sub", &v_page, &n(1.0_f64))?], "onPageChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -8195,7 +8195,7 @@ pub fn p_TablePaginationActions_TablePaginationActions_lambda_211(bound: &[V], a
     let mut v_onPageChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_page = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onPageChange.clone(), &[v_event.clone(), add(&v_page.clone(), &n(1.0_f64))?], "onPageChange")?;
+    v_called_1 = call_text(&v_onPageChange, &[v_event.clone(), add(&v_page, &n(1.0_f64))?], "onPageChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -8211,9 +8211,9 @@ pub fn p_TablePaginationActions_TablePaginationActions_lambda_212(bound: &[V], a
     let mut v_port_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    v_port_2 = adapters::port("js.Math.ceil", &[arith("div", &v_count_.clone(), &v_rowsPerPage.clone())?], "Math.ceil")?;
-    v_port_3 = adapters::port("js.Math.max", &[n(0.0_f64), arith("sub", &v_port_2.clone(), &n(1.0_f64))?], "Math.max")?;
-    v_called_1 = call_text(&v_onPageChange.clone(), &[v_event.clone(), v_port_3.clone()], "onPageChange")?;
+    v_port_2 = adapters::port("js.Math.ceil", &[arith("div", &v_count_, &v_rowsPerPage)?], "Math.ceil")?;
+    v_port_3 = adapters::port("js.Math.max", &[n(0.0_f64), arith("sub", &v_port_2, &n(1.0_f64))?], "Math.max")?;
+    v_called_1 = call_text(&v_onPageChange, &[v_event.clone(), v_port_3.clone()], "onPageChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)

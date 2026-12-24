@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-runtime"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Unofficial: the runtime of ui-schema-rust, the translated UI Schema crates"
 license = "MIT"
@@ -21,6 +21,7 @@ num-traits = "0.2"
 imbl = { version = "=7.1.0", optional = true }
 egui = { version = "=0.37.0", optional = true, default-features = false, features = ["default_fonts"] }
 egui-material3 = { version = "=0.37.1", optional = true, default-features = false }
+ui-schema-rust-code-editor = { path = "../ui-schema-rust-code-editor", version = "=0.1.2", optional = true }
 
 [features]
 default = ["imbl"]
@@ -28,3 +29,4 @@ imbl = ["dep:imbl"]
 ui-native = []
 ui-egui = ["ui-native", "dep:egui"]
 material3 = ["ui-egui", "dep:egui-material3"]
+code-editor = ["ui-egui", "dep:ui-schema-rust-code-editor"]

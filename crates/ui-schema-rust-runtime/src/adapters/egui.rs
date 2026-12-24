@@ -65,6 +65,10 @@ pub(crate) fn fire(props: &[(String, V)], name: &str, ev: V) -> Result<(), V> { 
 // two values a select compares as Material UI does (String(a) === String(b) for primitives)
 pub(crate) fn same_option(a: &V, b: &V) -> bool { match (a, b) { (V::Obj(_) | V::Arr(_), _) | (_, V::Obj(_) | V::Arr(_)) => same_value(a, b), _ => to_str(a).ok() == to_str(b).ok() } }
 // text a screen reader alone reads (Material UI's visuallyHidden style): in the tree, never drawn
+// text runs as the browser shows them: a <br> is a line break, a visually hidden part shows nothing
+fn flow_text(nodes: &[Node]) -> String {
+    nodes.iter().map(|n| match n { Node::Text(t) => t.to_string(), Node::Tag { tag, .. } if tag == "br" => "\n".into(), Node::Tag { props, .. } if visually_hidden(props) => String::new(), Node::Tag { kids, .. } => flow_text(kids) }).collect()
+}
 // a part with style float: right, or holding one
 fn floats_right(n: &Node) -> bool {
     match n { Node::Tag { props, kids, .. } => matches!(prop(props, "style").map(|st| property(st, &s("float"))), Some(Ok(V::Str(f))) if &*f == "right") || kids.iter().any(floats_right), _ => false }
@@ -171,7 +175,11 @@ pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
     let nodes = render(root)?;
     COUNTERS.with(|c| c.borrow_mut().clear());
     TREE.with(|t| *t.borrow_mut() = nodes.clone());
-    draw_nodes(ui, &nodes).map(|_| ())
+    crate::adapters::dnd_egui::frame_start();
+    draw_nodes(ui, &nodes)?;
+    // what the pointer and keys did to drag and drop this frame (adapters/dnd_egui.rs); the next frame draws it
+    if crate::adapters::dnd_egui::frame_end(ui)? { ui.ctx().request_repaint(); }
+    Ok(())
 }
 thread_local! { static TREE: std::cell::RefCell<Vec<Node>> = std::cell::RefCell::new(vec![]); }
 fn by_dom_id<'a>(nodes: &'a [Node], id: &str) -> Option<&'a Node> {
@@ -237,12 +245,22 @@ pub(crate) fn draw_gapped(ui: &mut egui::Ui, nodes: &[Node], gap: f32) -> Result
     Ok(first)
 }
 pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
+    // an element a drag and drop connector was given: a source or target (adapters/dnd_egui.rs)
+    if let Node::Tag { props, .. } = nd { if crate::adapters::dnd_egui::connected(props) { return crate::adapters::dnd_egui::wrap(ui, props, |ui| draw_tag(ui, nd)); } }
+    draw_tag(ui, nd)
+}
+fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
     let Node::Tag { tag, props, kids } = nd else { if let Node::Text(t) = nd { if !t.is_empty() { ui.label(t.as_str()); } } return Ok(None); };
     if visually_hidden(props) { return Ok(None); }
     // a part a design system's table gives an egui-material3 widget (data-draw, from adapters/mui.json): drawn by
     // adapters/material.rs, which answers None for a shape the widget can't take (then it is drawn here)
     let look = text(props, "data-draw");
+    // a host element an editor was appended to (useCodeMirror's container): the code editor draws there
+    #[cfg(feature = "code-editor")]
+    if let Some(rf) = prop(props, "ref") { if let Some(r) = crate::adapters::codemirror::draw(ui, rf) { return r; } }
     if look.starts_with("Material") { if let Some(r) = material::draw(ui, tag, props, kids, &look) { return r; } }
+    // ds-bootstrap's Bootstrap class names, drawn with Bootstrap's own values (adapters/bootstrap.rs); None for the rest
+    if let Some(r) = crate::adapters::bootstrap::draw(ui, tag, props, kids) { return r; }
     let disabled = flag(props, "disabled");
     match tag.as_str() {
         "input" | "textarea" => {
@@ -255,6 +273,12 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
             } else {
                 let mut t = text(props, "value");
                 let edit = if tag == "textarea" { egui::TextEdit::multiline(&mut t).desired_rows(prop(props, "rows").and_then(|r| to_str(r).ok()?.parse().ok()).unwrap_or(2)) } else { egui::TextEdit::singleline(&mut t) };
+                // Material UI's InputBase as the design draws it: no frame, the font it inherits (a table cell's 14px on
+                // its 1.43 line, else the page's 16px on 1.5), 4px above and 5px below, the whole width, and its style's
+                // text-align (a number cell's text at the end)
+                let align = match prop(props, "style").map(|st| property(st, &s("textAlign"))) { Some(Ok(V::Str(a))) if &*a == "right" || &*a == "end" => egui::Align::Max, Some(Ok(V::Str(a))) if &*a == "center" => egui::Align::Center, _ => egui::Align::Min };
+                let (size, line) = if TABLES.with(|c| !c.borrow().is_empty()) { (14.0, 14.0 * 1.43) } else { (16.0, 24.0) };
+                let edit = edit.frame(egui::Frame::NONE).margin(egui::Margin { left: 0, right: 0, top: 4, bottom: 5 }).font(egui::FontId::proportional(size)).horizontal_align(align).vertical_align(egui::Align::Center).desired_width(f32::INFINITY).min_size(egui::vec2(0.0, (line + 9.0_f32).round()));
                 let edit = edit.interactive(!flag(props, "readOnly")).password(kind == "password").hint_text(text(props, "placeholder"));
                 let shown = text(props, "value");
                 let r = ui.add_enabled(!disabled, edit);
@@ -430,6 +454,9 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
         "hr" => { ui.separator(); Ok(None) }
         "br" => { ui.end_row(); Ok(None) }
         "ao-field" => draw_field(ui, props, kids),
+        // the date pickers' and colour pickers' elements (adapters/widgets_egui.rs)
+        "ao-date" => crate::adapters::widgets_egui::draw_date(ui, props, kids),
+        "ao-color" => crate::adapters::widgets_egui::draw_color(ui, props),
         "ao-label" => {
             let (name, required) = (text_of(kids), flag(props, "required"));
             let t = required_mark(&name, required);
@@ -638,10 +665,13 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
                             let layout = if end { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) };
                             let body = ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), h - 12.0), layout, |ui| {
                                 ui.spacing_mut().item_spacing.x = 4.0;
-                                if !named.is_empty() && kids.iter().all(|k| matches!(k, Node::Text(_)) || tag_is(k, "span")) {
+                                if !named.is_empty() {
+                                    // a cell of text: its runs as the browser flows them (a <br> breaks the line, a visually
+                                    // hidden part shows nothing), Material UI's 14px, a column header in its 500 weight
                                     let id = ui.unique_id(); ui.ctx().accesskit_node_builder(id, |n| { n.set_role(role); n.set_label(named.clone()); });
                                     let color = palette_color("text.primary").unwrap_or(ui.visuals().text_color());
-                                    ui.label(RichText::new(named.as_str()).size(14.0).color(color));
+                                    let font = material::weight_font(ui.ctx(), 14.0, if t == "th" { 500 } else { 400 });
+                                    ui.label(RichText::new(flow_text(kids)).font(font).color(color));
                                     Ok(None)
                                 } else { inner(ui) }
                             });
@@ -851,6 +881,8 @@ fn frame_again(ctx: &egui::Context, root: &V, events: Vec<egui::Event>) -> Resul
     let tree = tree_of(out);
     Ok((tree, again))
 }
+// the first node in reading order that `ok` accepts
+fn t_order_first(t: &Tree, ok: impl Fn(&ak::Node) -> bool) -> Option<NodeId> { t.order.iter().copied().find(|id| ok(&t.nodes[id])) }
 fn tree_of(out: egui::FullOutput) -> Tree {
     let mut tree = Tree { nodes: Nodes::new(), order: vec![] };
     let Some(update) = out.platform_output.accesskit_update else { return tree };
@@ -990,8 +1022,6 @@ fn find_aria(t: &Tree, role: &str, name: &str) -> Result<NodeId, V> {
 /// the AccessKit tree of one frame drawing `root`, in tree order, as [role, text, states] rows (text: label or value)
 pub fn accessibility(root: &V) -> Result<V, V> { drive(root, &[]) }
 
-/// Draw `root`, then do each step as a person would through the accessibility tree; answers the rows after the first
-/// frame and after each step (one frame per step, then one more so the handler's state change is drawn).
 // ---- what a person sees: the frame's drawing, for pictures -----------------------------------------------------------
 // The last settled frame's shapes, tessellated as egui's own painters do, and the textures egui handed out (the font
 // atlas, images), kept up to date from every frame's delta. A host paints the meshes (premultiplied sRGBA vertices,
@@ -1053,21 +1083,36 @@ fn base64(bytes: &[u8]) -> String {
     out
 }
 
+/// Draw `root`, then do each step as a person would through the accessibility tree; answers the rows after the first
+/// frame and after each step (one frame per step, then frames until the screen is still, so the handler's state change
+/// is drawn).
 /// Steps by what a control shows (text rows): ["click", text] clicks the widget showing text, ["type", text, typed]
-/// focuses it and types, ["pick", text, option] opens the select showing text and clicks the option showing option.
+/// focuses it and types (a field showing text first; "" finds the first empty field), ["pick", text, option] opens the
+/// select showing text and clicks the option showing option.
 /// Steps by role and name (a screen file's steps, as a screen reader finds a control): ["click", role, name],
 /// ["type", role, name, text] (replaces the text; "" empties it), ["key", role, name, key] (focuses it and presses a
 /// key named as egui names keys: ArrowRight, Enter, Space ...).
+/// Drag and drop (adapters/dnd_egui.rs): ["drag", text] presses on what shows text and moves past the drag distance,
+/// ["over", text] moves the pointer onto it, ["drop", text] releases there, ["key", text, key] focuses the drag source
+/// showing text and presses key (Space, Enter, ArrowDown, Escape ...: keyboard sorting). Areas with no name of their own
+/// (a colour area) are found by the id their widget gives them: ["slide", part, x, y] presses at (x, y) from its top
+/// left corner and lets go, ["press", part, key] focuses it and presses key.
 /// A leading step that is an object sets how the rows read: {rows: "aria"} answers ARIA rows (aria_rows) for each frame.
 pub fn drive(root: &V, steps: &[V]) -> Result<V, V> {
+    crate::adapters::dnd::reset();
     let answer = drive_frames(root, steps);
     PICTURE.with(|p| *p.borrow_mut() = None);
     crate::adapters::react::unmount()?;
+    crate::adapters::dnd::reset();
     answer
 }
 fn action(id: NodeId, action: ak::Action) -> egui::Event { egui::Event::AccessKitActionRequest(ak::ActionRequest { action, target_tree: ak::TreeId::ROOT, target_node: id, data: None }) }
 fn key(key: egui::Key, modifiers: egui::Modifiers) -> Vec<egui::Event> {
     vec![egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers }, egui::Event::Key { key, physical_key: None, pressed: false, repeat: false, modifiers }]
+}
+fn center(nodes: &Nodes, id: NodeId) -> Option<(egui::Pos2, f32)> {
+    let b = nodes.get(&id)?.bounds()?;
+    Some((egui::pos2(((b.x0 + b.x1) / 2.0) as f32, ((b.y0 + b.y1) / 2.0) as f32), ((b.x1 - b.x0) / 2.0) as f32))
 }
 fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
     let (aria, picture, steps) = match steps.first() {
@@ -1085,37 +1130,93 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
     material::setup(&ctx);
     let mut tree = settle(&ctx, root)?;
     let mut answers = vec![answer(&tree)];
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
+    let pressed = |key| egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
     for step in steps {
         let parts = match step { V::Arr(a) => a.borrow().iter().cloned().collect::<Vec<_>>(), _ => vec![] };
         let part = |i: usize| parts.get(i).map(|v| to_str(v).unwrap_or_default()).unwrap_or_default();
         let kind = part(0);
-        let by_role = (kind == "click" && parts.len() >= 3) || (kind == "type" && parts.len() >= 4) || kind == "key";
+        let by_role = (kind == "click" && parts.len() >= 3) || (kind == "type" && parts.len() >= 4) || (kind == "key" && parts.len() >= 4);
+        let nodes = &tree.nodes;
         let id = if by_role { find_aria(&tree, &part(1), &part(2))? } else {
             let rows = text_rows(&tree);
             let text = part(1);
-            match rows.iter().find(|(_, _, t, _)| *t == text) { Some((id, ..)) => *id, None => return Err(s(&format!("no widget shows {text:?} (shown: {:?})", rows.iter().map(|r| r.2.as_str()).collect::<Vec<_>>()))) }
+            let is_input = |id: &NodeId| nodes.get(id).map_or(false, |nd| nd.role() == Role::TextInput);
+            // typing goes to a field showing the text before anything else showing it (a swatch named the same)
+            let field = || if kind == "type" { rows.iter().find(|(rid, _, t, _)| *t == text && is_input(rid)).map(|r| r.0) } else { None };
+            // an empty field shows no text: ["type", "", typed] finds the first empty text input
+            let empty = || if kind == "type" && text.is_empty() { t_order_first(&tree, |nd| nd.role() == Role::TextInput && nd.value().map_or(true, |v| v.is_empty())) } else { None };
+            // a part with no name of its own (a colour area, an unnamed toggle) is found by the id its widget gives it
+            let by_author = || tree.order.iter().copied().find(|id| nodes[id].author_id() == Some(text.as_str()));
+            match field().or_else(|| rows.iter().find(|(_, _, t, _)| *t == text).map(|r| r.0)).or_else(empty).or_else(by_author) {
+                Some(id) => id,
+                None => return Err(s(&format!("no widget shows {text:?} (shown: {:?})", rows.iter().map(|r| r.2.as_str()).collect::<Vec<_>>()))),
+            }
         };
-        let mut events = vec![action(id, if kind == "type" || kind == "key" { ak::Action::Focus } else { ak::Action::Click })];
-        if kind == "pick" {
-            // open the list, let it draw (a menu in an area of its own may take a frame or two to size itself), then click
-            // the option
-            frame(&ctx, root, events)?;
-            let option = part(2);
-            let mut open = text_rows(&frame(&ctx, root, vec![])?);
-            for _ in 0..3 { if open.iter().any(|(_, _, t, _)| *t == option) { break; } open = text_rows(&frame(&ctx, root, vec![])?); }
-            let Some((oid, ..)) = open.iter().rev().find(|(_, _, t, _)| *t == option).cloned() else { return Err(s(&format!("no option shows {option:?} (shown: {:?})", open.iter().map(|r| r.2.as_str()).collect::<Vec<_>>()))) };
-            events = vec![action(oid, ak::Action::Click)];
-        } else if kind == "type" {
-            frame(&ctx, root, events)?;
-            let typed = part(if by_role { 3 } else { 2 });
-            events = key(egui::Key::A, egui::Modifiers::COMMAND);
-            if typed.is_empty() { events.extend(key(egui::Key::Backspace, egui::Modifiers::NONE)); } else { events.push(egui::Event::Text(typed)); }
-        } else if kind == "key" {
-            frame(&ctx, root, events)?;
-            let name = part(3);
-            let Some(k) = egui::Key::from_name(&name) else { return Err(s(&format!("no key named {name:?}"))) };
-            events = key(k, egui::Modifiers::NONE);
-        } else if kind != "click" { return Err(s(&format!("unknown step {kind:?}"))); }
+        let at = || center(nodes, id).ok_or_else(|| s(&format!("{:?} has no place on screen", part(1))));
+        let key_named = |name: String| egui::Key::from_name(&name).ok_or_else(|| s(&format!("no key named {name:?}")));
+        let events = match kind.as_str() {
+            "click" => vec![action(id, ak::Action::Click)],
+            "pick" => {
+                // open the list, let it draw (a menu in an area of its own may take a frame or two to size itself), then
+                // click the option
+                frame(&ctx, root, vec![action(id, ak::Action::Click)])?;
+                let option = part(2);
+                let mut open = text_rows(&frame(&ctx, root, vec![])?);
+                for _ in 0..3 { if open.iter().any(|(_, _, t, _)| *t == option) { break; } open = text_rows(&frame(&ctx, root, vec![])?); }
+                let Some((oid, ..)) = open.iter().rev().find(|(_, _, t, _)| *t == option).cloned() else { return Err(s(&format!("no option shows {option:?} (shown: {:?})", open.iter().map(|r| r.2.as_str()).collect::<Vec<_>>()))) };
+                vec![action(oid, ak::Action::Click)]
+            }
+            "type" => {
+                frame(&ctx, root, vec![action(id, ak::Action::Focus)])?;
+                let typed = part(if by_role { 3 } else { 2 });
+                // select all, then the typed text replaces it (nothing typed: the selection is deleted)
+                let mut evs = key(egui::Key::A, egui::Modifiers::COMMAND);
+                if typed.is_empty() { evs.extend(key(egui::Key::Backspace, egui::Modifiers::NONE)); } else { evs.push(egui::Event::Text(typed)); }
+                evs
+            }
+            "key" if by_role => {
+                frame(&ctx, root, vec![action(id, ak::Action::Focus)])?;
+                key(key_named(part(3))?, egui::Modifiers::NONE)
+            }
+            "drag" => {
+                // past the drag distance (6 points), staying on the element
+                let (c, half) = at()?;
+                frame(&ctx, root, vec![egui::Event::PointerMoved(c), button(c, true)])?;
+                vec![egui::Event::PointerMoved(c + egui::vec2(7.0_f32.min(half.max(7.0)), 0.0))]
+            }
+            // onto the element (a point off its centre when the pointer is there already: a move)
+            "over" => { let (c, _) = at()?; let now = ctx.input(|i| i.pointer.latest_pos()); vec![egui::Event::PointerMoved(if now == Some(c) { c + egui::vec2(1.0, 0.0) } else { c })] }
+            "drop" => { let (c, _) = at()?; vec![egui::Event::PointerMoved(c), button(c, false)] }
+            // ["press", part, key]: focus the element, then press the key
+            "press" => {
+                let k = key_named(part(2))?;
+                frame(&ctx, root, vec![action(id, ak::Action::Focus)])?;
+                vec![pressed(k)]
+            }
+            // ["slide", part, x, y]: press at (x, y) from the element's top left corner, then let go (a second frame)
+            "slide" => {
+                let rect = nodes.get(&id).and_then(|nd| nd.bounds()).ok_or_else(|| s(&format!("{:?} has no place on screen", part(1))))?;
+                let off = |i: usize| parts.get(i).map(|v| to_num(v).unwrap_or(0.0)).unwrap_or(0.0) as f32;
+                let at = egui::pos2(rect.x0 as f32 + off(2), rect.y0 as f32 + off(3));
+                // press inside the element (a point on its edge may belong to the widget drawn next to it), then move
+                // to the point while pressed, so the element keeps the pointer as a browser's pointer capture does
+                let inside = egui::pos2(at.x.min(rect.x1 as f32 - 0.5), at.y.min(rect.y1 as f32 - 0.5));
+                frame(&ctx, root, vec![egui::Event::PointerMoved(inside), button(inside, true)])?;
+                if inside != at { frame(&ctx, root, vec![egui::Event::PointerMoved(at)])?; }
+                vec![button(at, false)]
+            }
+            // ["key", text, key]: keyboard drag and drop (the drag source holding text is focused unless a drag is on)
+            "key" => {
+                let k = key_named(part(2))?;
+                if !crate::adapters::dnd::is_dragging() {
+                    let Some(src) = crate::adapters::dnd_egui::source_containing(nodes, id) else { return Err(s(&format!("{:?} is in no drag source", part(1)))) };
+                    frame(&ctx, root, vec![action(src, ak::Action::Focus)])?;
+                }
+                vec![pressed(k)]
+            }
+            _ => return Err(s(&format!("unknown step {kind:?}"))),
+        };
         frame(&ctx, root, events)?;
         tree = settle(&ctx, root)?;
         answers.push(answer(&tree));

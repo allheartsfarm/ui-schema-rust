@@ -16,6 +16,7 @@ use std::rc::Rc;
 pub struct Form {
     root: V,
     values: Rc<RefCell<Value>>,
+    validity: Rc<RefCell<Value>>,
 }
 
 impl Form {
@@ -32,10 +33,13 @@ impl Form {
         let values = Rc::new(RefCell::new(Value::null()));
         let seen = values.clone();
         let on_store = rt::native(move |args: &[V]| { *seen.borrow_mut() = Value(rt::arg(args, 0)); Ok(V::Undef) });
-        let props = rt::obj(vec![("screen", screen.0.clone()), ("onStore", on_store)]);
+        let validity = Rc::new(RefCell::new(Value::null()));
+        let heard = validity.clone();
+        let on_validity = rt::native(move |args: &[V]| { *heard.borrow_mut() = Value(rt::arg(args, 0)); Ok(V::Undef) });
+        let props = rt::obj(vec![("screen", screen.0.clone()), ("onStore", on_store), ("onValidity", on_validity)]);
         let component = rt::export_value(crate::model::p_ao_screen_host_src_index_Screen, "Screen", "ao_screen_host_src_index_Screen");
         let root = crate::support::run(|| adapters::react::element(&[component, props]))?.0;
-        Ok(Form { root, values })
+        Ok(Form { root, values, validity })
     }
     /// Draws the form into `ui` (call once per frame).
     pub fn show(&mut self, ui: &mut egui::Ui) -> Result<()> {
@@ -44,6 +48,10 @@ impl Form {
     }
     /// The form's values now, as plain JSON values.
     pub fn values(&self) -> Value { self.values.borrow().clone() }
+    /// The form's validity now, as UI Schema's store keeps it: per field (by its keys) `__valid` and `errors`, plain JSON.
+    pub fn validity(&self) -> Value { self.validity.borrow().clone() }
+    /// Whether every field is valid now (no `"__valid": false` anywhere in [`Form::validity`]).
+    pub fn is_valid(&self) -> bool { !self.validity.borrow().to_json().replace(' ', "").contains("\"__valid\":false") }
 }
 
 impl Drop for Form {

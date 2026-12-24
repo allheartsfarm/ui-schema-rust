@@ -107,6 +107,9 @@ pub trait Host {
 #[derive(Clone)]
 pub enum V { Undef, Null, Bool(bool), Num(f64), Str(Rc<str>), Arr(Rc<RefCell<Vec<V>>>), Obj(Rc<RefCell<Obj>>), Func(Rc<Func>), Host(Rc<dyn Host>) }
 
+/// a constant text value, made once per place in the written code (the writer's constant-text pattern)
+#[macro_export]
+macro_rules! lit { ($t:literal) => {{ thread_local! { static L: $crate::rt::V = $crate::rt::s($t); } L.with(|v| v.clone()) }} }
 pub fn s(x: &str) -> V { V::Str(Rc::from(pair_lone(x).as_ref())) }
 pub fn n(x: f64) -> V { V::Num(x) }
 pub fn arr(xs: Vec<V>) -> V { V::Arr(Rc::new(RefCell::new(xs))) }
@@ -551,6 +554,8 @@ pub fn keys_in(v: &V) -> R {
         V::Obj(o) => { let o = o.borrow(); o.keys.iter().filter(|k| !(o.class.is_some() && *k == "message") && !k.starts_with(crate::adapters::js::SYM_KEY)).map(|k| s(k)).collect() }
         V::Arr(xs) => (0..xs.borrow().len()).map(|i| s(&i.to_string())).collect(),
         V::Str(t) => (0..len16(t)).map(|i| s(&i.to_string())).collect(),
+        // an Immutable.js value: its own fields and its prototypes' enumerable members, as the original's for...in visits
+        V::Host(_) if crate::adapters::immutable::kind_of(v).is_some() => crate::adapters::imm_for_in::keys(crate::adapters::immutable::kind_of(v).unwrap().name()).unwrap_or(&[]).iter().map(|k| s(k)).collect(),
         V::Host(_) if crate::adapters::js::js_ref_of(v).is_some() => crate::adapters::js::ref_entries(v).unwrap()?.into_iter().map(|(k, _)| s(&k)).collect(),
         _ => vec![],
     }))
