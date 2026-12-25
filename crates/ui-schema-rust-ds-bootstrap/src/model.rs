@@ -154,7 +154,7 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHe
     v_part_4 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_4.clone();
     if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_showValidity))) { (if truthy(&{ let t = V::Bool(strict_eq(&v_errors, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors) } }) { V::Undef } else { member(&v_errors, &crate::lit!("size"))? }) } else { v_showValidity.clone() })))) {
-        v_port_5 = adapters::port("immutable.map", &[v_errors.clone(), proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_159, vec![v_schema.clone()], "")], "errors.map")?;
+        v_port_5 = adapters::port("immutable.map", &[v_errors.clone(), proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_191, vec![v_schema.clone()], "")], "errors.map")?;
         v_port_6 = adapters::port("immutable.valueSeq", &[v_port_5.clone()], "")?;
         v_t_7 = v_port_6.clone();
     } else {
@@ -165,9 +165,9 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHe
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_159 (packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:30#ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_159
-pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_159(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_191 (packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:30#ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_191
+pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_191(bound: &[V], args: &[V]) -> R {
     let mut v_err = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -261,7 +261,7 @@ pub fn p_Icons_BaseIcon(bound: &[V], args: &[V]) -> R {
     v_check_7 = destructure(&v_r_6, &crate::lit!("t"), &V::Null)?;
     v_part_8 = member(&v_r_6, &crate::lit!("t"))?;
     v_t = v_part_8.clone();
-    v_port_9 = adapters::port("react.useEffect", &[proc_value(p_Icons_BaseIcon_lambda_260, vec![], ""), arr(vec![])], "React.useEffect")?;
+    v_port_9 = adapters::port("react.useEffect", &[proc_value(p_Icons_BaseIcon_lambda_291, vec![], ""), arr(vec![])], "React.useEffect")?;
     v_btnScale = V::Undef;
     if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) {
         v_btnScale = n(0.5_f64);
@@ -280,9 +280,9 @@ pub fn p_Icons_BaseIcon(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// Icons_BaseIcon_lambda_260 (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:16#Icons_BaseIcon_lambda_260
-pub fn p_Icons_BaseIcon_lambda_260(bound: &[V], args: &[V]) -> R {
+/// Icons_BaseIcon_lambda_291 (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:16#Icons_BaseIcon_lambda_291
+pub fn p_Icons_BaseIcon_lambda_291(bound: &[V], args: &[V]) -> R {
     let mut v_port_1: V = V::Undef;
     let mut v_called_2: V = V::Undef;
     let mut v_called_3: V = V::Undef;
@@ -590,7 +590,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bou
     } else {
         v_called_13 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_14 = proc_value(p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+    v_prop_14 = proc_value(p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
     v_port_15 = adapters::port("framework.element", &[crate::lit!("input"), obj(vec![("type", crate::lit!("checkbox")), ("className", string_join(&v_classFormControl, &crate::lit!(" "))?), ("id", add(&crate::lit!("uis-"), &v_id)?), ("role", crate::lit!("switch")), ("checked", v_currentChecked.clone()), ("required", v_required.clone()), ("name", v_called_13.clone()), ("onChange", v_prop_14.clone())])], "")?;
     v_port_16 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
     v_port_17 = adapters::port("framework.element", &[declared_value(proc_value(p_Required_Required, vec![], "Required"), p_Required_Required as ProcFn), obj(vec![("required", v_required.clone())])], "")?;
@@ -602,25 +602,25 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bou
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160 (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:34#ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160
-pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192 (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:34#ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192
+pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_field_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160_lambda_261, vec![], "updater");
+    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292, vec![], "updater");
     v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160_lambda_261 (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:39#ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160_lambda_261
-pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160_lambda_261(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292 (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:39#ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292
+pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = arg(args, 0);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
@@ -760,7 +760,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bo
     v_part_11 = member(&v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_11.clone();
     if truthy(&V::Bool(truthy(&v_oneOfValues))) {
-        v_port_12 = adapters::port("immutable.map", &[v_oneOfValues.clone(), proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262, vec![v_value.clone(), v_classForm.clone(), v_classLabel.clone(), v_classFormControl.clone(), v_storeKeys.clone(), v_keysToName.clone(), v_onChange.clone(), v_schema.clone(), v_required.clone()], "")], "oneOfValues.map")?;
+        v_port_12 = adapters::port("immutable.map", &[v_oneOfValues.clone(), proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293, vec![v_value.clone(), v_classForm.clone(), v_classLabel.clone(), v_classFormControl.clone(), v_storeKeys.clone(), v_keysToName.clone(), v_onChange.clone(), v_schema.clone(), v_required.clone()], "")], "oneOfValues.map")?;
         v_port_13 = adapters::port("immutable.valueSeq", &[v_port_12.clone()], "")?;
         v_t_14 = v_port_13.clone();
     } else {
@@ -771,9 +771,9 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bo
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:37#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262
-pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:37#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293
+pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293(bound: &[V], args: &[V]) -> R {
     let mut v_oneOfSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_classForm = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -806,7 +806,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
     v_oneOfVal = v_port_1.clone();
     v_r_2 = p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_checkActive(&[], &[v_value.clone(), v_oneOfVal.clone()])?;
     v_isActive = v_r_2.clone();
-    v_prop_3 = proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343, vec![v_onChange.clone(), v_storeKeys.clone(), v_oneOfVal.clone(), v_schema.clone(), v_required.clone()], "");
+    v_prop_3 = proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358, vec![v_onChange.clone(), v_storeKeys.clone(), v_oneOfVal.clone(), v_schema.clone(), v_required.clone()], "");
     v_port_4 = adapters::port("immutable.get", &[v_oneOfSchema.clone(), crate::lit!("t")], "oneOfSchema.get")?;
     v_port_5 = adapters::port("immutable.get", &[v_oneOfSchema.clone(), crate::lit!("title")], "oneOfSchema.get")?;
     v_t_7 = v_port_5.clone();
@@ -919,9 +919,9 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput(bound: &[
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:50#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343
-pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:50#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358
+pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_oneOfVal = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -929,16 +929,16 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
     let mut v_required = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_field_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343_lambda_368, vec![v_oneOfVal.clone()], "updater");
+    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358_lambda_383, vec![v_oneOfVal.clone()], "updater");
     v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343_lambda_368 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:55#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343_lambda_368
-pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343_lambda_368(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358_lambda_383 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:55#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358_lambda_383
+pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358_lambda_383(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_oneOfVal = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_check_1: V = V::Undef;
@@ -1044,7 +1044,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: 
         v_port_14 = adapters::port("framework.element", &[declared_value(proc_value(p_Required_Required, vec![], "Required"), p_Required_Required as ProcFn), obj(vec![("required", v_required.clone())])], "")?;
         v_port_15 = adapters::port("framework.element", &[crate::lit!("label"), obj(vec![("className", crate::lit!("form-label d-block"))]), v_port_13.clone(), v_port_14.clone()], "")?;
         if truthy(&V::Bool(truthy(&v_enumVal))) {
-            v_port_16 = adapters::port("immutable.map", &[v_enumVal.clone(), proc_value(p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_161, vec![v_classForm.clone(), v_classLabel.clone(), v_required.clone(), v_classFormControl.clone(), v_value.clone(), v_onChange.clone(), v_keysToName.clone(), v_storeKeys.clone(), v_schema.clone()], "")], "enumVal.map")?;
+            v_port_16 = adapters::port("immutable.map", &[v_enumVal.clone(), proc_value(p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_193, vec![v_classForm.clone(), v_classLabel.clone(), v_required.clone(), v_classFormControl.clone(), v_value.clone(), v_onChange.clone(), v_keysToName.clone(), v_storeKeys.clone(), v_schema.clone()], "")], "enumVal.map")?;
             v_port_17 = adapters::port("immutable.valueSeq", &[v_port_16.clone()], "")?;
             v_t_18 = v_port_17.clone();
         } else {
@@ -1058,9 +1058,9 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: 
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_161 (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:62#ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_161
-pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_161(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_193 (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:62#ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_193
+pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_193(bound: &[V], args: &[V]) -> R {
     let mut v_enum_name = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_classForm = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_classLabel = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1162,7 +1162,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound: &[
     } else {
         v_called_14 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_15 = proc_value(p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_344, vec![v_onChange.clone(), v_storeKeys.clone(), v_enumName.clone(), v_schema.clone(), v_required.clone()], "");
+    v_prop_15 = proc_value(p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_359, vec![v_onChange.clone(), v_storeKeys.clone(), v_enumName.clone(), v_schema.clone(), v_required.clone()], "");
     v_port_16 = adapters::port("framework.element", &[crate::lit!("input"), obj(vec![("required", v_required.clone()), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("type", crate::lit!("radio")), ("className", string_join(&v_classFormControl, &crate::lit!(" "))?), ("checked", V::Bool(strict_eq(&v_enumName, &v_value))), ("name", v_called_14.clone()), ("onChange", v_prop_15.clone())])], "")?;
     v_port_17 = adapters::port("framework.element", &[crate::lit!("label"), obj(vec![("className", string_join(&v_classLabel, &crate::lit!(" "))?), ("htmlFor", add(&crate::lit!("uis-"), &v_uid)?)]), v_label.clone()], "")?;
     v_port_18 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("className", string_join(&v_classForm, &crate::lit!(" "))?)]), v_port_16.clone(), v_port_17.clone()], "")?;
@@ -1171,9 +1171,9 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound: &[
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_344 (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:23#ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_344
-pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_344(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_359 (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:23#ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_359
+pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_359(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_enumName = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -1286,9 +1286,9 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) 
         } else {
             v_called_22 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
         }
-        v_prop_23 = proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+        v_prop_23 = proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
         if truthy(&V::Bool(truthy(&v_enum_val))) {
-            v_port_24 = adapters::port("immutable.map", &[v_enum_val.clone(), proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_163, vec![v_t.clone(), v_schema.clone()], "")], "enum_val.map")?;
+            v_port_24 = adapters::port("immutable.map", &[v_enum_val.clone(), proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195, vec![v_t.clone(), v_schema.clone()], "")], "enum_val.map")?;
             v_port_25 = adapters::port("immutable.valueSeq", &[v_port_24.clone()], "")?;
             v_t_26 = v_port_25.clone();
         } else {
@@ -1303,9 +1303,9 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) 
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:38#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162
-pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:38#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194
+pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1314,15 +1314,15 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162(bound: &[V], a
     let mut v_target: V = V::Undef;
     let mut v_called_1: V = V::Undef;
     v_target = member(&v_e, &crate::lit!("target"))?;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162_lambda_263, vec![v_target.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194_lambda_294, vec![v_target.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_163 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:51#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_163
-pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_163(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:51#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195
+pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195(bound: &[V], args: &[V]) -> R {
     let mut v_enum_name = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_t = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1355,9 +1355,9 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_163(bound: &[V], a
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162_lambda_263 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:44#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162_lambda_263
-pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162_lambda_263(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194_lambda_294 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:44#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194_lambda_294
+pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194_lambda_294(bound: &[V], args: &[V]) -> R {
     let mut v_target = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     return Ok(obj(vec![("value", member(&v_target, &crate::lit!("value"))?)]));
     #[allow(unreachable_code)]
@@ -1373,7 +1373,7 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value(bound: &[
     if truthy(&has_own(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value"))?) {
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value"))?);
     } else {
-        v_r_1 = p_memo_memo(&[], &[proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164, vec![], "")])?;
+        v_r_1 = p_memo_memo(&[], &[proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196, vec![], "")])?;
         v_r_2 = p_extractValue_extractValue(&[], &[v_r_1.clone()])?;
         let _ = put(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value"))?);
@@ -1382,9 +1382,9 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value(bound: &[
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:13#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164
-pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:13#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196
+pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = arg(args, 0);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
@@ -1500,10 +1500,10 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_16
             } else {
                 v_called_28 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
             }
-            v_prop_29 = proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+            v_prop_29 = proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
             v_port_30 = adapters::port("immutable.List.isList", &[v_oneOfValues.clone()], "List.isList")?;
             if truthy(&V::Bool(truthy(&v_port_30))) {
-                v_port_31 = adapters::port("immutable.map", &[v_oneOfValues.clone(), proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_265, vec![v_t.clone()], "")], "oneOfValues.map")?;
+                v_port_31 = adapters::port("immutable.map", &[v_oneOfValues.clone(), proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_296, vec![v_t.clone()], "")], "oneOfValues.map")?;
                 v_port_32 = adapters::port("immutable.valueSeq", &[v_port_31.clone()], "")?;
                 v_t_33 = v_port_32.clone();
             } else {
@@ -1519,9 +1519,9 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_16
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:43#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264
-pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:43#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295
+pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1531,16 +1531,16 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_16
     let mut v_field_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
     v_target = member(&v_e, &crate::lit!("target"))?;
-    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345, vec![v_target.clone()], "updater");
+    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360, vec![v_target.clone()], "updater");
     v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_265 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:57#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_265
-pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_265(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_296 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:57#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_296
+pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_296(bound: &[V], args: &[V]) -> R {
     let mut v_oneOfSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_t = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
@@ -1580,9 +1580,9 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_16
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:49#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345
-pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:49#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360
+pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360(bound: &[V], args: &[V]) -> R {
     let mut v_target = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
@@ -1590,8 +1590,8 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_16
     let mut v_port_4: V = V::Undef;
     let mut v_r_5: V = V::Undef;
     v_port_1 = adapters::port("js.items", &[member(&v_target, &crate::lit!("options"))?], "target.options")?;
-    v_port_2 = adapters::port("immutable.filter", &[v_port_1.clone(), proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_369, vec![], "")], "")?;
-    v_port_3 = adapters::port("immutable.map", &[v_port_2.clone(), proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_370, vec![], "")], "")?;
+    v_port_2 = adapters::port("immutable.filter", &[v_port_1.clone(), proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384, vec![], "")], "")?;
+    v_port_3 = adapters::port("immutable.map", &[v_port_2.clone(), proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385, vec![], "")], "")?;
     v_port_4 = adapters::port("immutable.List", &[v_port_3.clone()], "List")?;
     v_r_5 = p_sortScalarList_sortScalarList(&[], &[v_port_4.clone()])?;
     return Ok(obj(vec![("value", v_r_5.clone())]));
@@ -1599,18 +1599,18 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_16
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_369 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:50#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_369
-pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_369(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:50#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384
+pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384(bound: &[V], args: &[V]) -> R {
     let mut v_o = arg(args, 0);
     return Ok(member(&v_o, &crate::lit!("selected"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_370 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:50#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_370
-pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_370(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:50#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385
+pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385(bound: &[V], args: &[V]) -> R {
     let mut v_o = arg(args, 0);
     return Ok(member(&v_o, &crate::lit!("value"))?);
     #[allow(unreachable_code)]
@@ -1626,7 +1626,7 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value(bound: 
     if truthy(&has_own(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value"))?) {
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value"))?);
     } else {
-        v_r_1 = p_memo_memo(&[], &[proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165, vec![], "")])?;
+        v_r_1 = p_memo_memo(&[], &[proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197, vec![], "")])?;
         v_r_2 = p_extractValue_extractValue(&[], &[v_r_1.clone()])?;
         let _ = put(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value"))?);
@@ -1635,9 +1635,9 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value(bound: 
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:13#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165
-pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:13#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197
+pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = arg(args, 0);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
@@ -1693,13 +1693,13 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     v_port_13 = adapters::port("framework.element", &[crate::lit!("p"), obj(vec![("className", crate::lit!("form-label"))]), v_port_11.clone(), v_port_12.clone()], "")?;
     v_port_14 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
     if truthy(&V::Bool(truthy(&v_port_14))) {
-        v_port_15 = adapters::port("immutable.map", &[v_value.clone(), proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266, vec![v_showValidity.clone(), v_storeKeys.clone(), v_schema.clone(), v_btnSize.clone(), v_onChange.clone(), v_required.clone()], "")], "value.map")?;
+        v_port_15 = adapters::port("immutable.map", &[v_value.clone(), proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297, vec![v_showValidity.clone(), v_storeKeys.clone(), v_schema.clone(), v_btnSize.clone(), v_onChange.clone(), v_required.clone()], "")], "value.map")?;
         v_port_16 = adapters::port("immutable.valueSeq", &[v_port_15.clone()], "")?;
         v_t_17 = v_port_16.clone();
     } else {
         v_t_17 = V::Null;
     }
-    v_prop_18 = proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+    v_prop_18 = proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
     v_port_19 = adapters::port("framework.element", &[declared_value(proc_value(p_Icons_IconPlus, vec![], "IconPlus"), p_Icons_IconPlus as ProcFn), obj(vec![("btnSize", v_btnSize.clone()), ("onClick", v_prop_18.clone())])], "")?;
     v_port_20 = adapters::port("framework.element", &[crate::lit!("div"), V::Null, v_port_19.clone()], "")?;
     v_port_21 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("className", crate::lit!("d-flex flex-column row-gap-3"))]), v_t_17.clone(), v_port_20.clone()], "")?;
@@ -1710,9 +1710,9 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:27#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266
-pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:27#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297
+pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297(bound: &[V], args: &[V]) -> R {
     let mut v__val = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_showValidity = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -1733,7 +1733,7 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     v_port_2 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
     v_port_3 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("showValidity", v_showValidity.clone()), ("storeKeys", v_port_1.clone()), ("parentSchema", v_schema.clone()), ("schema", v_port_2.clone()), ("noGrid", V::Bool(true))])], "")?;
     v_port_4 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("className", crate::lit!("flex-grow-1"))]), v_port_3.clone()], "")?;
-    v_prop_5 = proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346, vec![v_onChange.clone(), v_storeKeys.clone(), v_i.clone(), v_schema.clone(), v_required.clone()], "");
+    v_prop_5 = proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361, vec![v_onChange.clone(), v_storeKeys.clone(), v_i.clone(), v_schema.clone(), v_required.clone()], "");
     v_port_6 = adapters::port("framework.element", &[declared_value(proc_value(p_Icons_IconMinus, vec![], "IconMinus"), p_Icons_IconMinus as ProcFn), obj(vec![("btnSize", v_btnSize.clone()), ("onClick", v_prop_5.clone())])], "")?;
     v_port_7 = adapters::port("framework.element", &[crate::lit!("div"), V::Null, v_port_6.clone()], "")?;
     v_port_8 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("key", v_i.clone()), ("className", crate::lit!("d-flex align-items-center"))]), v_port_4.clone(), v_port_7.clone()], "")?;
@@ -1742,25 +1742,25 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:62#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267
-pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:62#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298
+pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_field_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267_lambda_347, vec![], "updater");
+    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362, vec![], "updater");
     v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:46#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346
-pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:46#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361
+pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_i = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -1768,16 +1768,16 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_required = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_field_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346_lambda_371, vec![v_i.clone()], "updater");
+    v_field_2 = proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361_lambda_386, vec![v_i.clone()], "updater");
     v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267_lambda_347 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:67#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267_lambda_347
-pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267_lambda_347(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:67#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362
+pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = arg(args, 0);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
@@ -1797,9 +1797,9 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346_lambda_371 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:51#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346_lambda_371
-pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346_lambda_371(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361_lambda_386 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:51#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361_lambda_386
+pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361_lambda_386(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_check_1: V = V::Undef;
@@ -1925,7 +1925,7 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
     if truthy(&{ let t = V::Bool(truthy(&v_showValidity)); if truthy(&t) { not(&V::Bool(truthy(&(if truthy(&{ let t = V::Bool(strict_eq(&v_errors, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors) } }) { V::Undef } else { member(&v_errors, &crate::lit!("size"))? })))) } else { t } }) {
         v_called_16 = method_call(&v_classFormGroup, &crate::lit!("push"), &[crate::lit!("was-validated")], false, false, "classFormGroup.push")?;
     }
-    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_166, vec![v_schema.clone()], ""), arr(vec![v_schema.clone()])], "useMemo")?;
+    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_198, vec![v_schema.clone()], ""), arr(vec![v_schema.clone()])], "useMemo")?;
     v_inputPropsFromSchema = v_port_17.clone();
     v_port_18 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
     v_port_19 = adapters::port("framework.element", &[declared_value(proc_value(p_Required_Required, vec![], "Required"), p_Required_Required as ProcFn), obj(vec![("required", v_required.clone())])], "")?;
@@ -1935,7 +1935,7 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
     } else {
         v_called_21 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_22 = proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_167, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+    v_prop_22 = proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
     v_port_23 = adapters::port("framework.element", &[v_Renderer.clone(), merge_maps(&arr(vec![obj(vec![("id", add(&crate::lit!("uis-"), &v_uid)?), ("className", string_join(&v_classFormControl, &crate::lit!(" "))?), ("type", (if truthy(&V::Bool(truthy(&v_format))) { v_format.clone() } else { v_type.clone() })), ("required", v_required.clone()), ("rows", v_rows.clone()), ("name", v_called_21.clone())]), v_inputPropsFromSchema.clone(), obj(vec![("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("number"))) } }) { v_value.clone() } else { crate::lit!("") })), ("onChange", v_prop_22.clone())])]))?], "")?;
     v_port_24 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
     v_port_25 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("className", string_join(&v_classFormGroup, &crate::lit!(" "))?)]), v_port_20.clone(), v_port_23.clone(), v_port_24.clone()], "")?;
@@ -1988,9 +1988,9 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer(bound: &[V], 
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_166 (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:48#ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_166
-pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_166(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_198 (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:48#ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_198
+pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_198(bound: &[V], args: &[V]) -> R {
     let mut v_schema = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_r_1: V = V::Undef;
     v_r_1 = p_schemaRulesToNative_schemaRulesToNative(&[], &[v_schema.clone()])?;
@@ -1999,9 +1999,9 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_166(
     Ok(V::Undef)
 }
 
-/// ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_167 (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
-/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:64#ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_167
-pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_167(bound: &[V], args: &[V]) -> R {
+/// ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199 (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
+/// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:64#ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199
+pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -2029,11 +2029,11 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value" => Some((p_ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value as ProcFn, &[])),
         "ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText" => Some((p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText as ProcFn, &["arg_0"])),
         "ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText" => Some((p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_159" => Some((p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_159 as ProcFn, &["err", "i", "schema"])),
+        "ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_191" => Some((p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_191 as ProcFn, &["err", "i", "schema"])),
         "Icons_IconPlus" => Some((p_Icons_IconPlus as ProcFn, &["arg_0"])),
         "Icons_IconMinus" => Some((p_Icons_IconMinus as ProcFn, &["arg_0"])),
         "Icons_BaseIcon" => Some((p_Icons_BaseIcon as ProcFn, &["arg_0"])),
-        "Icons_BaseIcon_lambda_260" => Some((p_Icons_BaseIcon_lambda_260 as ProcFn, &[])),
+        "Icons_BaseIcon_lambda_291" => Some((p_Icons_BaseIcon_lambda_291 as ProcFn, &[])),
         "Required_Required" => Some((p_Required_Required as ProcFn, &["arg_0"])),
         "ds_bootstrap_src_Grid_Grid_getGridClasses" => Some((p_ds_bootstrap_src_Grid_Grid_getGridClasses as ProcFn, &["schema"])),
         "ds_bootstrap_src_Grid_Grid_SchemaGridHandler" => Some((p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler as ProcFn, &["props"])),
@@ -2041,43 +2041,43 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "ds_bootstrap_src_Grid_Grid_GroupRenderer" => Some((p_ds_bootstrap_src_Grid_Grid_GroupRenderer as ProcFn, &["arg_0"])),
         "ds_bootstrap_src_GridContainer_GridContainer_GridContainer" => Some((p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer as ProcFn, &["arg_0"])),
         "ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer" => Some((p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160" => Some((p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
-        "ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160_lambda_261" => Some((p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_160_lambda_261 as ProcFn, &["arg_0"])),
+        "ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192" => Some((p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292" => Some((p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292 as ProcFn, &["arg_0"])),
         "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck as ProcFn, &["arg_0"])),
         "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262 as ProcFn, &["oneOfSchema", "value", "classForm", "classLabel", "classFormControl", "storeKeys", "keysToName", "onChange", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293 as ProcFn, &["oneOfSchema", "value", "classForm", "classLabel", "classFormControl", "storeKeys", "keysToName", "onChange", "schema", "required"])),
         "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_checkActive" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_checkActive as ProcFn, &["list", "name"])),
         "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343 as ProcFn, &["onChange", "storeKeys", "oneOfVal", "schema", "required"])),
-        "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343_lambda_368" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_262_lambda_343_lambda_368 as ProcFn, &["arg_0", "oneOfVal"])),
+        "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358 as ProcFn, &["onChange", "storeKeys", "oneOfVal", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358_lambda_383" => Some((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293_lambda_358_lambda_383 as ProcFn, &["arg_0", "oneOfVal"])),
         "ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio" => Some((p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_161" => Some((p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_161 as ProcFn, &["enum_name", "classForm", "classLabel", "required", "classFormControl", "value", "onChange", "keysToName", "storeKeys", "schema"])),
+        "ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_193" => Some((p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_193 as ProcFn, &["enum_name", "classForm", "classLabel", "required", "classFormControl", "value", "onChange", "keysToName", "storeKeys", "schema"])),
         "ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput" => Some((p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_344" => Some((p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_344 as ProcFn, &["onChange", "storeKeys", "enumName", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_359" => Some((p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_359 as ProcFn, &["onChange", "storeKeys", "enumName", "schema", "required"])),
         "ds_bootstrap_src_Widgets_Select_Select_Select" => Some((p_ds_bootstrap_src_Widgets_Select_Select_Select as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162" => Some((p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162 as ProcFn, &["e", "onChange", "storeKeys", "schema", "required"])),
-        "ds_bootstrap_src_Widgets_Select_Select_Select_lambda_163" => Some((p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_163 as ProcFn, &["enum_name", "t", "schema"])),
-        "ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162_lambda_263" => Some((p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_162_lambda_263 as ProcFn, &["target"])),
+        "ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194" => Some((p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194 as ProcFn, &["e", "onChange", "storeKeys", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195" => Some((p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195 as ProcFn, &["enum_name", "t", "schema"])),
+        "ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194_lambda_294" => Some((p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_194_lambda_294 as ProcFn, &["target"])),
         "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value as ProcFn, &[])),
-        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164 as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264 as ProcFn, &["e", "onChange", "storeKeys", "schema", "required"])),
-        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_265" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_265 as ProcFn, &["oneOfSchema", "t"])),
-        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345 as ProcFn, &["target"])),
-        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_369" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_369 as ProcFn, &["o"])),
-        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_370" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_164_lambda_264_lambda_345_lambda_370 as ProcFn, &["o"])),
+        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196 as ProcFn, &["arg_0"])),
+        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295 as ProcFn, &["e", "onChange", "storeKeys", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_296" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_296 as ProcFn, &["oneOfSchema", "t"])),
+        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360 as ProcFn, &["target"])),
+        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384 as ProcFn, &["o"])),
+        "ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385" => Some((p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385 as ProcFn, &["o"])),
         "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value as ProcFn, &[])),
-        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165 as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266 as ProcFn, &["_val", "i", "showValidity", "storeKeys", "schema", "btnSize", "onChange", "required"])),
-        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
-        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346 as ProcFn, &["onChange", "storeKeys", "i", "schema", "required"])),
-        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267_lambda_347" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_267_lambda_347 as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346_lambda_371" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_165_lambda_266_lambda_346_lambda_371 as ProcFn, &["arg_0", "i"])),
+        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197 as ProcFn, &["arg_0"])),
+        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297 as ProcFn, &["_val", "i", "showValidity", "storeKeys", "schema", "btnSize", "onChange", "required"])),
+        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361 as ProcFn, &["onChange", "storeKeys", "i", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362 as ProcFn, &["arg_0"])),
+        "ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361_lambda_386" => Some((p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_297_lambda_361_lambda_386 as ProcFn, &["arg_0", "i"])),
         "ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber" => Some((p_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber as ProcFn, &["value", "type"])),
         "ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer" => Some((p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as ProcFn, &["arg_0"])),
         "ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer" => Some((p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer as ProcFn, &["arg_0"])),
         "ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer" => Some((p_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer as ProcFn, &["arg_0"])),
-        "ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_166" => Some((p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_166 as ProcFn, &["schema"])),
-        "ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_167" => Some((p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_167 as ProcFn, &["e", "onChange", "storeKeys", "schema", "required"])),
+        "ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_198" => Some((p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_198 as ProcFn, &["schema"])),
+        "ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199" => Some((p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199 as ProcFn, &["e", "onChange", "storeKeys", "schema", "required"])),
         _ => None,
     }
 }

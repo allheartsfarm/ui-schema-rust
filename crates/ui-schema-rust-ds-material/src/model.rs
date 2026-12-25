@@ -65,7 +65,7 @@ pub fn p_TableContext_withTable(bound: &[V], args: &[V]) -> R {
     let mut v_Component = arg(args, 0);
     let mut v_WithTable: V = V::Undef;
     let mut v_r_1: V = V::Undef;
-    v_WithTable = proc_value(p_TableContext_withTable_lambda_56, vec![v_Component.clone()], "WithTable");
+    v_WithTable = proc_value(p_TableContext_withTable_lambda_87, vec![v_Component.clone()], "WithTable");
     v_r_1 = p_getDisplayName_getDisplayName(&[], &[v_Component.clone()])?;
     let _ = put(&v_WithTable, &crate::lit!("displayName"), add(&add(&crate::lit!("WithTable("), &string_of(&v_r_1)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
     return Ok(v_WithTable.clone());
@@ -85,9 +85,9 @@ pub fn p_TableContext_useTable(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableContext_withTable_lambda_56 (packages/ds-material/src/BaseComponents/Table/TableContext.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableContext.tsx:14#TableContext_withTable_lambda_56
-pub fn p_TableContext_withTable_lambda_56(bound: &[V], args: &[V]) -> R {
+/// TableContext_withTable_lambda_87 (packages/ds-material/src/BaseComponents/Table/TableContext.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableContext.tsx:14#TableContext_withTable_lambda_87
+pub fn p_TableContext_withTable_lambda_87(bound: &[V], args: &[V]) -> R {
     let mut v_p = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_Component = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_r_1: V = V::Undef;
@@ -308,7 +308,7 @@ pub fn p_TableFooter_TableFooterBase(bound: &[V], args: &[V]) -> R {
     v_port_26 = adapters::port("@mui/material/TableRow.value.TableRow", &[], "")?;
     v_port_27 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
     if truthy(&not(&V::Bool(truthy(&v_readOnly)))) {
-        v_prop_28 = proc_value(p_TableFooter_TableFooterBase_lambda_57, vec![v_rows.clone(), v_setPage.clone(), v_listSizeCurrent.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone()], "");
+        v_prop_28 = proc_value(p_TableFooter_TableFooterBase_lambda_88, vec![v_rows.clone(), v_setPage.clone(), v_listSizeCurrent.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone()], "");
         v_port_29 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
         v_port_30 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("tableActionLabels")], "schema.get")?;
         v_port_31 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_port_30.clone())])], "Map")?;
@@ -346,7 +346,7 @@ pub fn p_TableFooter_TableFooterBase(bound: &[V], args: &[V]) -> R {
     } else {
         v_t_46 = V::Undef;
     }
-    v_port_47 = adapters::port("framework.element", &[v_port_36.clone(), obj(vec![("rowsPerPageOptions", v_t_42.clone()), ("colSpan", add(&v_colSize, &n(1.0_f64))?), ("count", (if truthy(&V::Bool(truthy(&v_listSize))) { v_listSize.clone() } else { n(0.0_f64) })), ("rowsPerPage", v_rows.clone()), ("page", v_page.clone()), ("sx", obj(vec![("& .MuiToolbar-root", obj(vec![("overflow", crate::lit!("auto")), ("scrollbarWidth", crate::lit!("thin"))]))])), ("SelectProps", obj(vec![("inputProps", obj(vec![("aria-label", v_t_44.clone())]))])), ("onPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_58, vec![v_setPage.clone()], "")), ("onRowsPerPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_59, vec![v_setPage.clone(), v_setRows.clone()], "")), ("backIconButtonProps", obj(vec![("size", v_btnSize.clone()), ("noFirstPageButton", v_noFirstPageButton.clone())])), ("nextIconButtonProps", obj(vec![("size", v_btnSize.clone()), ("style", obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))])), ("noLastPageButton", v_noLastPageButton.clone())])), ("ActionsComponent", declared_value(proc_value(p_TablePaginationActions_TablePaginationActions, vec![], "TablePaginationActions"), p_TablePaginationActions_TablePaginationActions as ProcFn)), ("labelRowsPerPage", v_t_46.clone()), ("labelDisplayedRows", proc_value(p_TableFooter_TableFooterBase_lambda_60, vec![v_t.clone()], ""))])], "")?;
+    v_port_47 = adapters::port("framework.element", &[v_port_36.clone(), obj(vec![("rowsPerPageOptions", v_t_42.clone()), ("colSpan", add(&v_colSize, &n(1.0_f64))?), ("count", (if truthy(&V::Bool(truthy(&v_listSize))) { v_listSize.clone() } else { n(0.0_f64) })), ("rowsPerPage", v_rows.clone()), ("page", v_page.clone()), ("sx", obj(vec![("& .MuiToolbar-root", obj(vec![("overflow", crate::lit!("auto")), ("scrollbarWidth", crate::lit!("thin"))]))])), ("SelectProps", obj(vec![("inputProps", obj(vec![("aria-label", v_t_44.clone())]))])), ("onPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_89, vec![v_setPage.clone()], "")), ("onRowsPerPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_90, vec![v_setPage.clone(), v_setRows.clone()], "")), ("backIconButtonProps", obj(vec![("size", v_btnSize.clone()), ("noFirstPageButton", v_noFirstPageButton.clone())])), ("nextIconButtonProps", obj(vec![("size", v_btnSize.clone()), ("style", obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))])), ("noLastPageButton", v_noLastPageButton.clone())])), ("ActionsComponent", declared_value(proc_value(p_TablePaginationActions_TablePaginationActions, vec![], "TablePaginationActions"), p_TablePaginationActions_TablePaginationActions as ProcFn)), ("labelRowsPerPage", v_t_46.clone()), ("labelDisplayedRows", proc_value(p_TableFooter_TableFooterBase_lambda_91, vec![v_t.clone()], ""))])], "")?;
     v_port_48 = adapters::port("framework.element", &[v_port_26.clone(), V::Null, v_port_35.clone(), v_port_47.clone()], "")?;
     v_value_49 = p_TableFooter_TableFooterErrors_value(&[], &[])?;
     v_port_50 = adapters::port("framework.element", &[v_value_49.clone(), obj(vec![("colSize", v_colSize.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
@@ -372,9 +372,9 @@ pub fn p_TableFooter_TableFooter_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableFooter_TableFooterBase_lambda_57 (packages/ds-material/src/BaseComponents/Table/TableFooter.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableFooter.tsx:78#TableFooter_TableFooterBase_lambda_57
-pub fn p_TableFooter_TableFooterBase_lambda_57(bound: &[V], args: &[V]) -> R {
+/// TableFooter_TableFooterBase_lambda_88 (packages/ds-material/src/BaseComponents/Table/TableFooter.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableFooter.tsx:78#TableFooter_TableFooterBase_lambda_88
+pub fn p_TableFooter_TableFooterBase_lambda_88(bound: &[V], args: &[V]) -> R {
     let mut v_rows = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_setPage = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_listSizeCurrent = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -396,9 +396,9 @@ pub fn p_TableFooter_TableFooterBase_lambda_57(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableFooter_TableFooterBase_lambda_58 (packages/ds-material/src/BaseComponents/Table/TableFooter.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableFooter.tsx:127#TableFooter_TableFooterBase_lambda_58
-pub fn p_TableFooter_TableFooterBase_lambda_58(bound: &[V], args: &[V]) -> R {
+/// TableFooter_TableFooterBase_lambda_89 (packages/ds-material/src/BaseComponents/Table/TableFooter.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableFooter.tsx:127#TableFooter_TableFooterBase_lambda_89
+pub fn p_TableFooter_TableFooterBase_lambda_89(bound: &[V], args: &[V]) -> R {
     let mut v__e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_p = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_setPage = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -409,9 +409,9 @@ pub fn p_TableFooter_TableFooterBase_lambda_58(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableFooter_TableFooterBase_lambda_59 (packages/ds-material/src/BaseComponents/Table/TableFooter.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableFooter.tsx:128#TableFooter_TableFooterBase_lambda_59
-pub fn p_TableFooter_TableFooterBase_lambda_59(bound: &[V], args: &[V]) -> R {
+/// TableFooter_TableFooterBase_lambda_90 (packages/ds-material/src/BaseComponents/Table/TableFooter.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableFooter.tsx:128#TableFooter_TableFooterBase_lambda_90
+pub fn p_TableFooter_TableFooterBase_lambda_90(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_setPage = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_setRows = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -426,9 +426,9 @@ pub fn p_TableFooter_TableFooterBase_lambda_59(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableFooter_TableFooterBase_lambda_60 (packages/ds-material/src/BaseComponents/Table/TableFooter.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableFooter.tsx:149#TableFooter_TableFooterBase_lambda_60
-pub fn p_TableFooter_TableFooterBase_lambda_60(bound: &[V], args: &[V]) -> R {
+/// TableFooter_TableFooterBase_lambda_91 (packages/ds-material/src/BaseComponents/Table/TableFooter.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableFooter.tsx:149#TableFooter_TableFooterBase_lambda_91
+pub fn p_TableFooter_TableFooterBase_lambda_91(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_t = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_check_1: V = V::Undef;
@@ -554,13 +554,13 @@ pub fn p_TableHeader_TableHeader(bound: &[V], args: &[V]) -> R {
     }
     if truthy(&V::Bool(truthy(&v_t_22))) {
         v_port_23 = adapters::port("immutable.getIn", &[v_itemsSchema.clone(), arr(vec![crate::lit!("rowSortOrder")])], "itemsSchema.getIn")?;
-        v_port_24 = adapters::port("immutable.map", &[v_port_23.clone(), proc_value(p_TableHeader_TableHeader_lambda_61, vec![v_scope_8.clone()], "")], "")?;
+        v_port_24 = adapters::port("immutable.map", &[v_port_23.clone(), proc_value(p_TableHeader_TableHeader_lambda_92, vec![v_scope_8.clone()], "")], "")?;
         let _ = put(&v_scope_8, &crate::lit!("cellSchema"), v_port_24.clone()).map(|_| V::Null)?;
     }
     v_port_25 = adapters::port("@mui/material/TableHead.value.TableHead", &[], "")?;
     if truthy(&V::Bool(truthy(&v_validItemSchema))) {
         v_port_26 = adapters::port("@mui/material/TableRow.value.TableRow", &[], "")?;
-        v_port_27 = adapters::port("immutable.map", &[member(&v_scope_8, &crate::lit!("cellSchema"))?, proc_value(p_TableHeader_TableHeader_lambda_62, vec![v_uid.clone(), v_storeKeys.clone(), v_schema.clone()], "")], "cellSchema.map")?;
+        v_port_27 = adapters::port("immutable.map", &[member(&v_scope_8, &crate::lit!("cellSchema"))?, proc_value(p_TableHeader_TableHeader_lambda_93, vec![v_uid.clone(), v_storeKeys.clone(), v_schema.clone()], "")], "cellSchema.map")?;
         v_port_28 = adapters::port("immutable.valueSeq", &[v_port_27.clone()], "")?;
         if truthy(&not(&V::Bool(truthy(&v_readOnly)))) {
             v_port_29 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
@@ -580,9 +580,9 @@ pub fn p_TableHeader_TableHeader(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableHeader_TableHeader_lambda_61 (packages/ds-material/src/BaseComponents/Table/TableHeader.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableHeader.tsx:31#TableHeader_TableHeader_lambda_61
-pub fn p_TableHeader_TableHeader_lambda_61(bound: &[V], args: &[V]) -> R {
+/// TableHeader_TableHeader_lambda_92 (packages/ds-material/src/BaseComponents/Table/TableHeader.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableHeader.tsx:31#TableHeader_TableHeader_lambda_92
+pub fn p_TableHeader_TableHeader_lambda_92(bound: &[V], args: &[V]) -> R {
     let mut v_key = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_scope_8 = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
@@ -592,9 +592,9 @@ pub fn p_TableHeader_TableHeader_lambda_61(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableHeader_TableHeader_lambda_62 (packages/ds-material/src/BaseComponents/Table/TableHeader.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableHeader.tsx:36#TableHeader_TableHeader_lambda_62
-pub fn p_TableHeader_TableHeader_lambda_62(bound: &[V], args: &[V]) -> R {
+/// TableHeader_TableHeader_lambda_93 (packages/ds-material/src/BaseComponents/Table/TableHeader.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableHeader.tsx:36#TableHeader_TableHeader_lambda_93
+pub fn p_TableHeader_TableHeader_lambda_93(bound: &[V], args: &[V]) -> R {
     let mut v_item = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_j = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_uid = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -643,7 +643,7 @@ pub fn p_TableHeader_TableHeader_lambda_62(bound: &[V], args: &[V]) -> R {
             if truthy(&{ let t = V::Bool(strict_eq(&v_port_9, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_9) } }) {
                 v_opt_13 = V::Undef;
             } else {
-                v_port_12 = adapters::port("immutable.map", &[v_opt_11.clone(), proc_value(p_TableHeader_TableHeader_lambda_62_lambda_224, vec![v_item.clone(), v_storeKeys.clone(), v_j.clone()], "")], "")?;
+                v_port_12 = adapters::port("immutable.map", &[v_opt_11.clone(), proc_value(p_TableHeader_TableHeader_lambda_93_lambda_255, vec![v_item.clone(), v_storeKeys.clone(), v_j.clone()], "")], "")?;
                 v_opt_13 = v_port_12.clone();
             }
             if truthy(&{ let t = V::Bool(strict_eq(&v_port_9, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_9) } }) {
@@ -668,9 +668,9 @@ pub fn p_TableHeader_TableHeader_lambda_62(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableHeader_TableHeader_lambda_62_lambda_224 (packages/ds-material/src/BaseComponents/Table/TableHeader.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableHeader.tsx:49#TableHeader_TableHeader_lambda_62_lambda_224
-pub fn p_TableHeader_TableHeader_lambda_62_lambda_224(bound: &[V], args: &[V]) -> R {
+/// TableHeader_TableHeader_lambda_93_lambda_255 (packages/ds-material/src/BaseComponents/Table/TableHeader.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableHeader.tsx:49#TableHeader_TableHeader_lambda_93_lambda_255
+pub fn p_TableHeader_TableHeader_lambda_93_lambda_255(bound: &[V], args: &[V]) -> R {
     let mut v_key = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -822,10 +822,10 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
     v_noLastPageButton = v_part_15.clone();
     v_port_16 = adapters::port("js.objectRest", &[v_obj_13.clone(), arr(vec![crate::lit!("noLastPageButton")])], "")?;
     v_nextIconButtonProps = v_port_16.clone();
-    v_handleFirstPageButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_63, vec![v_onPageChange.clone()], "handleFirstPageButtonClick");
-    v_handleBackButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_64, vec![v_onPageChange.clone(), v_page.clone()], "handleBackButtonClick");
-    v_handleNextButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_65, vec![v_onPageChange.clone(), v_page.clone()], "handleNextButtonClick");
-    v_handleLastPageButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_66, vec![v_onPageChange.clone(), v_count_.clone(), v_rowsPerPage.clone()], "handleLastPageButtonClick");
+    v_handleFirstPageButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_94, vec![v_onPageChange.clone()], "handleFirstPageButtonClick");
+    v_handleBackButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_95, vec![v_onPageChange.clone(), v_page.clone()], "handleBackButtonClick");
+    v_handleNextButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_96, vec![v_onPageChange.clone(), v_page.clone()], "handleNextButtonClick");
+    v_handleLastPageButtonClick = proc_value(p_TablePaginationActions_TablePaginationActions_lambda_97, vec![v_onPageChange.clone(), v_count_.clone(), v_rowsPerPage.clone()], "handleLastPageButtonClick");
     v_iconStyle = obj(vec![("padding", (if truthy(&V::Bool(strict_eq(&v_btnSize, &crate::lit!("small")))) { n(2.0_f64) } else { V::Undef }))]);
     v_called_17 = method_call(&v_theme, &crate::lit!("spacing"), &[n(2.5_f64)], false, false, "theme.spacing")?;
     if truthy(&V::Bool(truthy(&v_noFirstPageButton))) {
@@ -900,9 +900,9 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
     Ok(V::Undef)
 }
 
-/// TablePaginationActions_TablePaginationActions_lambda_63 (packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TablePaginationActions.tsx:26#TablePaginationActions_TablePaginationActions_lambda_63
-pub fn p_TablePaginationActions_TablePaginationActions_lambda_63(bound: &[V], args: &[V]) -> R {
+/// TablePaginationActions_TablePaginationActions_lambda_94 (packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TablePaginationActions.tsx:26#TablePaginationActions_TablePaginationActions_lambda_94
+pub fn p_TablePaginationActions_TablePaginationActions_lambda_94(bound: &[V], args: &[V]) -> R {
     let mut v_event = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onPageChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
@@ -912,9 +912,9 @@ pub fn p_TablePaginationActions_TablePaginationActions_lambda_63(bound: &[V], ar
     Ok(V::Undef)
 }
 
-/// TablePaginationActions_TablePaginationActions_lambda_64 (packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TablePaginationActions.tsx:30#TablePaginationActions_TablePaginationActions_lambda_64
-pub fn p_TablePaginationActions_TablePaginationActions_lambda_64(bound: &[V], args: &[V]) -> R {
+/// TablePaginationActions_TablePaginationActions_lambda_95 (packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TablePaginationActions.tsx:30#TablePaginationActions_TablePaginationActions_lambda_95
+pub fn p_TablePaginationActions_TablePaginationActions_lambda_95(bound: &[V], args: &[V]) -> R {
     let mut v_event = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onPageChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_page = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -925,9 +925,9 @@ pub fn p_TablePaginationActions_TablePaginationActions_lambda_64(bound: &[V], ar
     Ok(V::Undef)
 }
 
-/// TablePaginationActions_TablePaginationActions_lambda_65 (packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TablePaginationActions.tsx:34#TablePaginationActions_TablePaginationActions_lambda_65
-pub fn p_TablePaginationActions_TablePaginationActions_lambda_65(bound: &[V], args: &[V]) -> R {
+/// TablePaginationActions_TablePaginationActions_lambda_96 (packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TablePaginationActions.tsx:34#TablePaginationActions_TablePaginationActions_lambda_96
+pub fn p_TablePaginationActions_TablePaginationActions_lambda_96(bound: &[V], args: &[V]) -> R {
     let mut v_event = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onPageChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_page = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -938,9 +938,9 @@ pub fn p_TablePaginationActions_TablePaginationActions_lambda_65(bound: &[V], ar
     Ok(V::Undef)
 }
 
-/// TablePaginationActions_TablePaginationActions_lambda_66 (packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TablePaginationActions.tsx:38#TablePaginationActions_TablePaginationActions_lambda_66
-pub fn p_TablePaginationActions_TablePaginationActions_lambda_66(bound: &[V], args: &[V]) -> R {
+/// TablePaginationActions_TablePaginationActions_lambda_97 (packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TablePaginationActions.tsx:38#TablePaginationActions_TablePaginationActions_lambda_97
+pub fn p_TablePaginationActions_TablePaginationActions_lambda_97(bound: &[V], args: &[V]) -> R {
     let mut v_event = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onPageChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_count_ = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1204,7 +1204,7 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
     v_btnColor = (if truthy(&V::Bool(truthy(&v_t_48))) { v_t_48.clone() } else { V::Undef });
     v_port_49 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("dense")])], "schema.getIn")?;
     v_dense = (if truthy(&V::Bool(truthy(&v_port_49))) { v_port_49.clone() } else { V::Bool(false) });
-    v_port_50 = adapters::port("react.useMemo", &[proc_value(p_TableRenderer_TableRendererBase_lambda_67, vec![v_schema.clone(), v_resource.clone()], ""), arr(vec![v_schema.clone(), v_resource.clone()])], "React.useMemo")?;
+    v_port_50 = adapters::port("react.useMemo", &[proc_value(p_TableRenderer_TableRendererBase_lambda_98, vec![v_schema.clone(), v_resource.clone()], ""), arr(vec![v_schema.clone(), v_resource.clone()])], "React.useMemo")?;
     v_itemsSchema = v_port_50.clone();
     v_port_51 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_readOnly = v_port_51.clone();
@@ -1251,7 +1251,7 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
     if truthy(&{ let t = V::Bool(strict_eq(&v_opt_63, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_63) } }) {
         v_opt_65 = V::Undef;
     } else {
-        v_port_64 = adapters::port("immutable.filter", &[v_opt_63.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_68, vec![], "")], "")?;
+        v_port_64 = adapters::port("immutable.filter", &[v_opt_63.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_99, vec![], "")], "")?;
         v_opt_65 = v_port_64.clone();
     }
     v_t_73 = v_opt_65.clone();
@@ -1268,7 +1268,7 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
             if truthy(&{ let t = V::Bool(strict_eq(&v_port_69, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_69) } }) {
                 v_opt_71 = V::Undef;
             } else {
-                v_port_70 = adapters::port("immutable.filter", &[v_port_69.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_69, vec![], "")], "")?;
+                v_port_70 = adapters::port("immutable.filter", &[v_port_69.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_100, vec![], "")], "")?;
                 v_opt_71 = v_port_70.clone();
             }
             v_t_72 = v_opt_71.clone();
@@ -1283,7 +1283,7 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
         if truthy(&{ let t = V::Bool(strict_eq(&v_port_74, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_74) } }) {
             v_opt_76 = V::Undef;
         } else {
-            v_port_75 = adapters::port("immutable.filter", &[v_port_74.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_70, vec![], "")], "")?;
+            v_port_75 = adapters::port("immutable.filter", &[v_port_74.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_101, vec![], "")], "")?;
             v_opt_76 = v_port_75.clone();
         }
         if truthy(&{ let t = V::Bool(strict_eq(&v_port_74, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_74) } }) {
@@ -1310,7 +1310,7 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
     if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_validItemSchema))) { v_listSize.clone() } else { v_validItemSchema.clone() })))) {
         v_port_88 = adapters::port("js.Array", &[v_listSize.clone()], "Array")?;
         v_called_89 = method_call(&v_port_88, &crate::lit!("fill"), &[V::Null], false, false, "")?;
-        v_port_90 = adapters::port("immutable.map", &[v_called_89.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_71, vec![v_currentRowsStartVisible.clone(), v_currentRows.clone(), v_TableRowRenderer.clone(), v_storeKeys.clone(), v_itemsSchema.clone(), v_schema.clone(), v_binding.clone(), v_setPage.clone(), v_rows.clone(), v_required.clone(), v_uid.clone(), v_dense.clone()], "")], "")?;
+        v_port_90 = adapters::port("immutable.map", &[v_called_89.clone(), proc_value(p_TableRenderer_TableRendererBase_lambda_102, vec![v_currentRowsStartVisible.clone(), v_currentRows.clone(), v_TableRowRenderer.clone(), v_storeKeys.clone(), v_itemsSchema.clone(), v_schema.clone(), v_binding.clone(), v_setPage.clone(), v_rows.clone(), v_required.clone(), v_uid.clone(), v_dense.clone()], "")], "")?;
         v_t_91 = v_port_90.clone();
     } else {
         v_t_91 = V::Null;
@@ -1425,9 +1425,9 @@ pub fn p_TableRenderer_TableRenderer_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableRenderer_TableRendererBase_lambda_67 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:45#TableRenderer_TableRendererBase_lambda_67
-pub fn p_TableRenderer_TableRendererBase_lambda_67(bound: &[V], args: &[V]) -> R {
+/// TableRenderer_TableRendererBase_lambda_98 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:45#TableRenderer_TableRendererBase_lambda_98
+pub fn p_TableRenderer_TableRendererBase_lambda_98(bound: &[V], args: &[V]) -> R {
     let mut v_schema = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_resource = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_r_1: V = V::Undef;
@@ -1451,9 +1451,9 @@ pub fn p_TableRenderer_TableRendererBase_lambda_67(bound: &[V], args: &[V]) -> R
     Ok(V::Undef)
 }
 
-/// TableRenderer_TableRendererBase_lambda_68 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:66#TableRenderer_TableRendererBase_lambda_68
-pub fn p_TableRenderer_TableRendererBase_lambda_68(bound: &[V], args: &[V]) -> R {
+/// TableRenderer_TableRendererBase_lambda_99 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:66#TableRenderer_TableRendererBase_lambda_99
+pub fn p_TableRenderer_TableRendererBase_lambda_99(bound: &[V], args: &[V]) -> R {
     let mut v_p = arg(args, 0);
     let mut v_port_1: V = V::Undef;
     v_port_1 = adapters::port("immutable.get", &[v_p.clone(), crate::lit!("hidden")], "p.get")?;
@@ -1462,9 +1462,9 @@ pub fn p_TableRenderer_TableRendererBase_lambda_68(bound: &[V], args: &[V]) -> R
     Ok(V::Undef)
 }
 
-/// TableRenderer_TableRendererBase_lambda_69 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:67#TableRenderer_TableRendererBase_lambda_69
-pub fn p_TableRenderer_TableRendererBase_lambda_69(bound: &[V], args: &[V]) -> R {
+/// TableRenderer_TableRendererBase_lambda_100 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:67#TableRenderer_TableRendererBase_lambda_100
+pub fn p_TableRenderer_TableRendererBase_lambda_100(bound: &[V], args: &[V]) -> R {
     let mut v_p = arg(args, 0);
     let mut v_port_1: V = V::Undef;
     v_port_1 = adapters::port("immutable.get", &[v_p.clone(), crate::lit!("hidden")], "p.get")?;
@@ -1473,9 +1473,9 @@ pub fn p_TableRenderer_TableRendererBase_lambda_69(bound: &[V], args: &[V]) -> R
     Ok(V::Undef)
 }
 
-/// TableRenderer_TableRendererBase_lambda_70 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:68#TableRenderer_TableRendererBase_lambda_70
-pub fn p_TableRenderer_TableRendererBase_lambda_70(bound: &[V], args: &[V]) -> R {
+/// TableRenderer_TableRendererBase_lambda_101 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:68#TableRenderer_TableRendererBase_lambda_101
+pub fn p_TableRenderer_TableRendererBase_lambda_101(bound: &[V], args: &[V]) -> R {
     let mut v_p = arg(args, 0);
     let mut v_port_1: V = V::Undef;
     v_port_1 = adapters::port("immutable.get", &[v_p.clone(), crate::lit!("hidden")], "p.get")?;
@@ -1484,9 +1484,9 @@ pub fn p_TableRenderer_TableRendererBase_lambda_70(bound: &[V], args: &[V]) -> R
     Ok(V::Undef)
 }
 
-/// TableRenderer_TableRendererBase_lambda_71 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:89#TableRenderer_TableRendererBase_lambda_71
-pub fn p_TableRenderer_TableRendererBase_lambda_71(bound: &[V], args: &[V]) -> R {
+/// TableRenderer_TableRendererBase_lambda_102 (packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRenderer.tsx:89#TableRenderer_TableRendererBase_lambda_102
+pub fn p_TableRenderer_TableRendererBase_lambda_102(bound: &[V], args: &[V]) -> R {
     let mut v__val = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_currentRowsStartVisible = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -1560,7 +1560,7 @@ pub fn p_TableRowActionDelete_TableRowActionDelete(bound: &[V], args: &[V]) -> R
     v_part_8 = member(&v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_8.clone();
     v_port_9 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-    v_prop_10 = proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_72, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_showRows.clone(), v_setPage.clone(), v_deleteOnEmpty.clone()], "");
+    v_prop_10 = proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_103, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_showRows.clone(), v_setPage.clone(), v_deleteOnEmpty.clone()], "");
     if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_12 = V::Undef;
     } else {
@@ -1578,9 +1578,9 @@ pub fn p_TableRowActionDelete_TableRowActionDelete(bound: &[V], args: &[V]) -> R
     Ok(V::Undef)
 }
 
-/// TableRowActionDelete_TableRowActionDelete_lambda_72 (packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowActionDelete.tsx:30#TableRowActionDelete_TableRowActionDelete_lambda_72
-pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_72(bound: &[V], args: &[V]) -> R {
+/// TableRowActionDelete_TableRowActionDelete_lambda_103 (packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowActionDelete.tsx:30#TableRowActionDelete_TableRowActionDelete_lambda_103
+pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_103(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_index = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -1592,7 +1592,7 @@ pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_72(bound: &[V], args: 
     let mut v_port_4: V = V::Undef;
     let mut v_called_1: V = V::Undef;
     v_port_2 = adapters::port("immutable.splice", &[v_storeKeys.clone(), n(-1.0_f64), n(1.0_f64)], "storeKeys.splice")?;
-    v_field_3 = proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225, vec![v_showRows.clone(), v_setPage.clone()], "effect");
+    v_field_3 = proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256, vec![v_showRows.clone(), v_setPage.clone()], "effect");
     v_port_4 = adapters::port("immutable.Map", &[obj(vec![("type", crate::lit!("array"))])], "Map")?;
     v_called_1 = call_text(&v_onChange, &[obj(vec![("type", crate::lit!("list-item-delete")), ("storeKeys", v_port_2.clone()), ("index", v_index.clone()), ("effect", v_field_3.clone()), ("schema", v_port_4.clone()), ("required", v_deleteOnEmpty.clone())])], "onChange")?;
     return Ok(V::Undef);
@@ -1600,9 +1600,9 @@ pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_72(bound: &[V], args: 
     Ok(V::Undef)
 }
 
-/// TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225 (packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowActionDelete.tsx:35#TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225
-pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225(bound: &[V], args: &[V]) -> R {
+/// TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256 (packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowActionDelete.tsx:35#TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256
+pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_showRows = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_setPage = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1614,16 +1614,16 @@ pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225(bound: &
     v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
     if truthy(&{ let t = V::Bool(truthy(&v_value)); if truthy(&t) { V::Bool(!strict_eq(&v_showRows, &n(-1.0_f64))) } else { t } }) {
-        v_called_3 = call_text(&v_setPage, &[proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225_lambda_321, vec![v_value.clone(), v_showRows.clone()], "")], "setPage")?;
+        v_called_3 = call_text(&v_setPage, &[proc_value(p_TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256_lambda_336, vec![v_value.clone(), v_showRows.clone()], "")], "setPage")?;
     }
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225_lambda_321 (packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowActionDelete.tsx:37#TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225_lambda_321
-pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225_lambda_321(bound: &[V], args: &[V]) -> R {
+/// TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256_lambda_336 (packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowActionDelete.tsx:37#TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256_lambda_336
+pub fn p_TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256_lambda_336(bound: &[V], args: &[V]) -> R {
     let mut v_p = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_showRows = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1779,7 +1779,7 @@ pub fn p_TableRowRenderer_TableRowRenderer(bound: &[V], args: &[V]) -> R {
         v_port_33 = adapters::port("immutable.OrderedMap", &[], "OrderedMap")?;
         let _ = put(&v_scope_13, &crate::lit!("orderedCellSchema"), v_port_33.clone()).map(|_| V::Null)?;
         v_port_34 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("rowSortOrder")])], "schema.getIn")?;
-        v_port_35 = adapters::port("immutable.forEach", &[v_port_34.clone(), proc_value(p_TableRowRenderer_TableRowRenderer_lambda_73, vec![v_scope_13.clone()], "")], "")?;
+        v_port_35 = adapters::port("immutable.forEach", &[v_port_34.clone(), proc_value(p_TableRowRenderer_TableRowRenderer_lambda_104, vec![v_scope_13.clone()], "")], "")?;
         let _ = put(&v_scope_13, &crate::lit!("cellSchema"), member(&v_scope_13, &crate::lit!("orderedCellSchema"))?).map(|_| V::Null)?;
     }
     v_t_37 = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("GroupRenderer"))? });
@@ -1789,7 +1789,7 @@ pub fn p_TableRowRenderer_TableRowRenderer(bound: &[V], args: &[V]) -> R {
     }
     v_GroupRenderer = v_t_37.clone();
     v_port_38 = adapters::port("@mui/material/TableRow.value.TableRow", &[], "")?;
-    v_port_39 = adapters::port("immutable.map", &[member(&v_scope_13, &crate::lit!("cellSchema"))?, proc_value(p_TableRowRenderer_TableRowRenderer_lambda_74, vec![v_storeKeys.clone(), v_schema.clone(), v_styles.clone(), v_GroupRenderer.clone(), v_showValidity.clone(), v_readOnly.clone(), v_binding.clone(), v_uid.clone()], "")], "cellSchema.map")?;
+    v_port_39 = adapters::port("immutable.map", &[member(&v_scope_13, &crate::lit!("cellSchema"))?, proc_value(p_TableRowRenderer_TableRowRenderer_lambda_105, vec![v_storeKeys.clone(), v_schema.clone(), v_styles.clone(), v_GroupRenderer.clone(), v_showValidity.clone(), v_readOnly.clone(), v_binding.clone(), v_uid.clone()], "")], "cellSchema.map")?;
     v_port_40 = adapters::port("immutable.valueSeq", &[v_port_39.clone()], "")?;
     if truthy(&not(&V::Bool(truthy(&v_readOnly)))) {
         v_port_41 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
@@ -1836,9 +1836,9 @@ pub fn p_TableRowRenderer_useStyles(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TableRowRenderer_TableRowRenderer_lambda_73 (packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowRenderer.tsx:57#TableRowRenderer_TableRowRenderer_lambda_73
-pub fn p_TableRowRenderer_TableRowRenderer_lambda_73(bound: &[V], args: &[V]) -> R {
+/// TableRowRenderer_TableRowRenderer_lambda_104 (packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowRenderer.tsx:57#TableRowRenderer_TableRowRenderer_lambda_104
+pub fn p_TableRowRenderer_TableRowRenderer_lambda_104(bound: &[V], args: &[V]) -> R {
     let mut v_key = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_scope_13 = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
@@ -1851,9 +1851,9 @@ pub fn p_TableRowRenderer_TableRowRenderer_lambda_73(bound: &[V], args: &[V]) ->
     Ok(V::Undef)
 }
 
-/// TableRowRenderer_TableRowRenderer_lambda_74 (packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowRenderer.tsx:67#TableRowRenderer_TableRowRenderer_lambda_74
-pub fn p_TableRowRenderer_TableRowRenderer_lambda_74(bound: &[V], args: &[V]) -> R {
+/// TableRowRenderer_TableRowRenderer_lambda_105 (packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/Table/TableRowRenderer.tsx:67#TableRowRenderer_TableRowRenderer_lambda_105
+pub fn p_TableRowRenderer_TableRowRenderer_lambda_105(bound: &[V], args: &[V]) -> R {
     let mut v_item = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_j = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -2126,7 +2126,7 @@ pub fn p_GenericListContent_GenericListContent(bound: &[V], args: &[V]) -> R {
         v_port_49 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         v_port_50 = adapters::port("js.Array", &[v_listSize.clone()], "Array")?;
         v_called_51 = method_call(&v_port_50, &crate::lit!("fill"), &[V::Null], false, false, "")?;
-        v_called_52 = method_call(&v_called_51, &crate::lit!("map"), &[proc_value(p_GenericListContent_GenericListContent_lambda_75, vec![v_ComponentItem.clone(), v_listSize.clone(), v_storeKeys.clone(), v_schema.clone(), v_onChange.clone(), v_required.clone(), v_deleteBtnSize.clone(), v_notSortable.clone(), v_notDeletable.clone(), v_showValidity.clone(), v_ComponentItemPos.clone(), v_ComponentItemMore.clone()], "")], false, false, "")?;
+        v_called_52 = method_call(&v_called_51, &crate::lit!("map"), &[proc_value(p_GenericListContent_GenericListContent_lambda_106, vec![v_ComponentItem.clone(), v_listSize.clone(), v_storeKeys.clone(), v_schema.clone(), v_onChange.clone(), v_required.clone(), v_deleteBtnSize.clone(), v_notSortable.clone(), v_notDeletable.clone(), v_showValidity.clone(), v_ComponentItemPos.clone(), v_ComponentItemMore.clone()], "")], false, false, "")?;
         v_port_53 = adapters::port("framework.element", &[v_port_49.clone(), obj(vec![("display", crate::lit!("flex")), ("flexDirection", crate::lit!("column")), ("rowGap", v_listSpacing.clone())]), v_called_52.clone()], "")?;
         v_t_54 = v_port_53.clone();
     } else {
@@ -2144,9 +2144,9 @@ pub fn p_GenericListContent_GenericListContent(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// GenericListContent_GenericListContent_lambda_75 (packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListContent.tsx:73#GenericListContent_GenericListContent_lambda_75
-pub fn p_GenericListContent_GenericListContent_lambda_75(bound: &[V], args: &[V]) -> R {
+/// GenericListContent_GenericListContent_lambda_106 (packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListContent.tsx:73#GenericListContent_GenericListContent_lambda_106
+pub fn p_GenericListContent_GenericListContent_lambda_106(bound: &[V], args: &[V]) -> R {
     let mut v__val = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_ComponentItem = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -2241,7 +2241,7 @@ pub fn p_GenericListFooter_GenericListFooter(bound: &[V], args: &[V]) -> R {
     } else {
         v_port_15 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         if truthy(&V::Bool(truthy(&v_canAdd))) {
-            v_prop_16 = proc_value(p_GenericListFooter_GenericListFooter_lambda_76, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+            v_prop_16 = proc_value(p_GenericListFooter_GenericListFooter_lambda_107, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
             v_port_17 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
             v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("listActionLabels")], "schema.get")?;
             v_port_19 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_port_18.clone())])], "Map")?;
@@ -2259,9 +2259,9 @@ pub fn p_GenericListFooter_GenericListFooter(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// GenericListFooter_GenericListFooter_lambda_76 (packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListFooter.tsx:43#GenericListFooter_GenericListFooter_lambda_76
-pub fn p_GenericListFooter_GenericListFooter_lambda_76(bound: &[V], args: &[V]) -> R {
+/// GenericListFooter_GenericListFooter_lambda_107 (packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListFooter.tsx:43#GenericListFooter_GenericListFooter_lambda_107
+pub fn p_GenericListFooter_GenericListFooter_lambda_107(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -2401,7 +2401,7 @@ pub fn p_GenericListItem_GenericListItemBase(bound: &[V], args: &[V]) -> R {
             if truthy(&{ let t = V::Bool(strict_eq(&v_port_29, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_29) } }) {
                 v_opt_31 = V::Undef;
             } else {
-                v_port_30 = adapters::port("immutable.map", &[v_port_29.clone(), proc_value(p_GenericListItem_GenericListItemBase_lambda_77, vec![v_showValidity.clone(), v_ownKeys.clone(), v_schema.clone()], "")], "")?;
+                v_port_30 = adapters::port("immutable.map", &[v_port_29.clone(), proc_value(p_GenericListItem_GenericListItemBase_lambda_108, vec![v_showValidity.clone(), v_ownKeys.clone(), v_schema.clone()], "")], "")?;
                 v_opt_31 = v_port_30.clone();
             }
             if truthy(&{ let t = V::Bool(strict_eq(&v_port_29, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_29) } }) {
@@ -2461,9 +2461,9 @@ pub fn p_GenericListItem_GenericListItem_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// GenericListItem_GenericListItemBase_lambda_77 (packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListItem.tsx:67#GenericListItem_GenericListItemBase_lambda_77
-pub fn p_GenericListItem_GenericListItemBase_lambda_77(bound: &[V], args: &[V]) -> R {
+/// GenericListItem_GenericListItemBase_lambda_108 (packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListItem.tsx:67#GenericListItem_GenericListItemBase_lambda_108
+pub fn p_GenericListItem_GenericListItemBase_lambda_108(bound: &[V], args: &[V]) -> R {
     let mut v_item = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_j = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_showValidity = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -2534,7 +2534,7 @@ pub fn p_GenericListItemMore_GenericListItemMore(bound: &[V], args: &[V]) -> R {
     v_port_10 = adapters::port("react.value.Fragment", &[], "")?;
     if truthy(&{ let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notDeletable))) } else { t } }) {
         v_port_11 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_prop_12 = proc_value(p_GenericListItemMore_GenericListItemMore_lambda_78, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
+        v_prop_12 = proc_value(p_GenericListItemMore_GenericListItemMore_lambda_109, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
         v_port_13 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("listActionLabels")], "schema.get")?;
         v_port_14 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_port_13.clone())])], "Map")?;
         v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.remove-item")), ("context", v_port_14.clone())])], "")?;
@@ -2552,9 +2552,9 @@ pub fn p_GenericListItemMore_GenericListItemMore(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// GenericListItemMore_GenericListItemMore_lambda_78 (packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListItemMore.tsx:19#GenericListItemMore_GenericListItemMore_lambda_78
-pub fn p_GenericListItemMore_GenericListItemMore_lambda_78(bound: &[V], args: &[V]) -> R {
+/// GenericListItemMore_GenericListItemMore_lambda_109 (packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListItemMore.tsx:19#GenericListItemMore_GenericListItemMore_lambda_109
+pub fn p_GenericListItemMore_GenericListItemMore_lambda_109(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_index = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -2640,7 +2640,7 @@ pub fn p_GenericListItemPos_GenericListItemPos(bound: &[V], args: &[V]) -> R {
     v_port_11 = adapters::port("react.value.Fragment", &[], "")?;
     if truthy(&{ let t = { let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notSortable))) } else { t } }; if truthy(&t) { compare("gt", &v_index, &n(0.0_f64))? } else { t } }) {
         v_port_12 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_prop_13 = proc_value(p_GenericListItemPos_GenericListItemPos_lambda_79, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
+        v_prop_13 = proc_value(p_GenericListItemPos_GenericListItemPos_lambda_110, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
         v_port_14 = adapters::port("immutable.Map", &[obj(vec![("nextIndex", arith("sub", &add(&v_index, &n(1.0_f64))?, &n(1.0_f64))?)])], "Map")?;
         v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.move-to-position")), ("context", v_port_14.clone())])], "")?;
         v_port_16 = adapters::port("@mui/icons-material/KeyboardArrowUp.value.KeyboardArrowUp", &[], "")?;
@@ -2658,7 +2658,7 @@ pub fn p_GenericListItemPos_GenericListItemPos(bound: &[V], args: &[V]) -> R {
     v_port_25 = adapters::port("framework.element", &[v_port_21.clone(), obj(vec![("component", crate::lit!("p")), ("variant", crate::lit!("caption")), ("align", crate::lit!("center")), ("style", obj(vec![("margin", crate::lit!("6px 0")), ("minWidth", crate::lit!("2rem"))]))]), add(&v_index, &n(1.0_f64))?, crate::lit!("."), v_port_24.clone()], "")?;
     if truthy(&{ let t = { let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notSortable))) } else { t } }; if truthy(&t) { compare("lt", &v_index, &arith("sub", &v_listSize, &n(1.0_f64))?)? } else { t } }) {
         v_port_26 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_prop_27 = proc_value(p_GenericListItemPos_GenericListItemPos_lambda_80, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
+        v_prop_27 = proc_value(p_GenericListItemPos_GenericListItemPos_lambda_111, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
         v_port_28 = adapters::port("immutable.Map", &[obj(vec![("nextIndex", add(&add(&v_index, &n(1.0_f64))?, &n(1.0_f64))?)])], "Map")?;
         v_port_29 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.move-to-position")), ("context", v_port_28.clone())])], "")?;
         v_port_30 = adapters::port("@mui/icons-material/KeyboardArrowDown.value.KeyboardArrowDown", &[], "")?;
@@ -2675,9 +2675,9 @@ pub fn p_GenericListItemPos_GenericListItemPos(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// GenericListItemPos_GenericListItemPos_lambda_79 (packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListItemPos.tsx:24#GenericListItemPos_GenericListItemPos_lambda_79
-pub fn p_GenericListItemPos_GenericListItemPos_lambda_79(bound: &[V], args: &[V]) -> R {
+/// GenericListItemPos_GenericListItemPos_lambda_110 (packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListItemPos.tsx:24#GenericListItemPos_GenericListItemPos_lambda_110
+pub fn p_GenericListItemPos_GenericListItemPos_lambda_110(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_index = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -2690,9 +2690,9 @@ pub fn p_GenericListItemPos_GenericListItemPos_lambda_79(bound: &[V], args: &[V]
     Ok(V::Undef)
 }
 
-/// GenericListItemPos_GenericListItemPos_lambda_80 (packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListItemPos.tsx:51#GenericListItemPos_GenericListItemPos_lambda_80
-pub fn p_GenericListItemPos_GenericListItemPos_lambda_80(bound: &[V], args: &[V]) -> R {
+/// GenericListItemPos_GenericListItemPos_lambda_111 (packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/BaseComponents/GenericList/GenericListItemPos.tsx:51#GenericListItemPos_GenericListItemPos_lambda_111
+pub fn p_GenericListItemPos_GenericListItemPos_lambda_111(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_index = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -2850,7 +2850,7 @@ pub fn p_InfoRenderer_InfoRenderer(bound: &[V], args: &[V]) -> R {
     v_port_17 = adapters::port("immutable.List.isList", &[v_port_16.clone()], "List.isList")?;
     if truthy(&V::Bool(truthy(&v_port_17))) {
         v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("info")], "schema.get")?;
-        v_port_19 = adapters::port("immutable.map", &[v_port_18.clone(), proc_value(p_InfoRenderer_InfoRenderer_lambda_81, vec![], "")], "")?;
+        v_port_19 = adapters::port("immutable.map", &[v_port_18.clone(), proc_value(p_InfoRenderer_InfoRenderer_lambda_112, vec![], "")], "")?;
         v_port_20 = adapters::port("immutable.valueSeq", &[v_port_19.clone()], "")?;
         v_t_24 = v_port_20.clone();
     } else {
@@ -2870,11 +2870,11 @@ pub fn p_InfoRenderer_InfoRenderer(bound: &[V], args: &[V]) -> R {
         v_port_27 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_port_28 = adapters::port("@mui/icons-material/Info.value.IcInfo", &[], "")?;
         v_port_29 = adapters::port("framework.element", &[v_port_28.clone(), V::Null], "")?;
-        v_port_30 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_82, vec![v_setOpen.clone()], "")), ("size", (if truthy(&V::Bool(truthy(&v_dense))) { crate::lit!("small") } else { crate::lit!("medium") })), ("style", obj(vec![("float", (if truthy(&V::Bool(truthy(&v_align))) { v_align.clone() } else { V::Undef }))]))]), v_port_29.clone()], "")?;
+        v_port_30 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_113, vec![v_setOpen.clone()], "")), ("size", (if truthy(&V::Bool(truthy(&v_dense))) { crate::lit!("small") } else { crate::lit!("medium") })), ("style", obj(vec![("float", (if truthy(&V::Bool(truthy(&v_align))) { v_align.clone() } else { V::Undef }))]))]), v_port_29.clone()], "")?;
         v_t_33 = v_port_30.clone();
     } else {
         v_port_31 = adapters::port("@mui/material/Button.value.Button", &[], "")?;
-        v_port_32 = adapters::port("framework.element", &[v_port_31.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_83, vec![v_setOpen.clone()], ""))]), crate::lit!("Show Info")], "")?;
+        v_port_32 = adapters::port("framework.element", &[v_port_31.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_114, vec![v_setOpen.clone()], ""))]), crate::lit!("Show Info")], "")?;
         v_t_33 = v_port_32.clone();
     }
     if truthy(&V::Bool(strict_eq(&v_openAs, &crate::lit!("modal")))) {
@@ -2885,9 +2885,9 @@ pub fn p_InfoRenderer_InfoRenderer(bound: &[V], args: &[V]) -> R {
         v_port_38 = adapters::port("framework.element", &[v_port_37.clone(), V::Null, v_content.clone()], "")?;
         v_port_39 = adapters::port("@mui/material/DialogActions.value.DialogActions", &[], "")?;
         v_port_40 = adapters::port("@mui/material/Button.value.Button", &[], "")?;
-        v_port_41 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_85, vec![v_setOpen.clone()], ""))]), crate::lit!("close")], "")?;
+        v_port_41 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("onClick", proc_value(p_InfoRenderer_InfoRenderer_lambda_116, vec![v_setOpen.clone()], ""))]), crate::lit!("close")], "")?;
         v_port_42 = adapters::port("framework.element", &[v_port_39.clone(), V::Null, v_port_41.clone()], "")?;
-        v_port_43 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("open", v_open.clone()), ("onClose", proc_value(p_InfoRenderer_InfoRenderer_lambda_84, vec![v_setOpen.clone()], ""))]), v_port_36.clone(), v_port_38.clone(), v_port_42.clone()], "")?;
+        v_port_43 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("open", v_open.clone()), ("onClose", proc_value(p_InfoRenderer_InfoRenderer_lambda_115, vec![v_setOpen.clone()], ""))]), v_port_36.clone(), v_port_38.clone(), v_port_42.clone()], "")?;
         v_t_44 = v_port_43.clone();
     } else {
         v_t_44 = (if truthy(&V::Bool(truthy(&v_open))) { v_content.clone() } else { V::Null });
@@ -2898,9 +2898,9 @@ pub fn p_InfoRenderer_InfoRenderer(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// InfoRenderer_InfoRenderer_lambda_81 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:39#InfoRenderer_InfoRenderer_lambda_81
-pub fn p_InfoRenderer_InfoRenderer_lambda_81(bound: &[V], args: &[V]) -> R {
+/// InfoRenderer_InfoRenderer_lambda_112 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:39#InfoRenderer_InfoRenderer_lambda_112
+pub fn p_InfoRenderer_InfoRenderer_lambda_112(bound: &[V], args: &[V]) -> R {
     let mut v_line = arg(args, 0);
     let mut v_i = arg(args, 1);
     let mut v_port_1: V = V::Undef;
@@ -2912,9 +2912,9 @@ pub fn p_InfoRenderer_InfoRenderer_lambda_81(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// InfoRenderer_InfoRenderer_lambda_82 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:46#InfoRenderer_InfoRenderer_lambda_82
-pub fn p_InfoRenderer_InfoRenderer_lambda_82(bound: &[V], args: &[V]) -> R {
+/// InfoRenderer_InfoRenderer_lambda_113 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:46#InfoRenderer_InfoRenderer_lambda_113
+pub fn p_InfoRenderer_InfoRenderer_lambda_113(bound: &[V], args: &[V]) -> R {
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     v_called_1 = call_text(&v_setOpen, &[V::Bool(true)], "setOpen")?;
@@ -2923,31 +2923,20 @@ pub fn p_InfoRenderer_InfoRenderer_lambda_82(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// InfoRenderer_InfoRenderer_lambda_83 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:53#InfoRenderer_InfoRenderer_lambda_83
-pub fn p_InfoRenderer_InfoRenderer_lambda_83(bound: &[V], args: &[V]) -> R {
+/// InfoRenderer_InfoRenderer_lambda_114 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:53#InfoRenderer_InfoRenderer_lambda_114
+pub fn p_InfoRenderer_InfoRenderer_lambda_114(bound: &[V], args: &[V]) -> R {
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setOpen, &[proc_value(p_InfoRenderer_InfoRenderer_lambda_83_lambda_226, vec![], "")], "setOpen")?;
+    v_called_1 = call_text(&v_setOpen, &[proc_value(p_InfoRenderer_InfoRenderer_lambda_114_lambda_257, vec![], "")], "setOpen")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// InfoRenderer_InfoRenderer_lambda_84 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:59#InfoRenderer_InfoRenderer_lambda_84
-pub fn p_InfoRenderer_InfoRenderer_lambda_84(bound: &[V], args: &[V]) -> R {
-    let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setOpen, &[V::Bool(false)], "setOpen")?;
-    return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// InfoRenderer_InfoRenderer_lambda_85 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:65#InfoRenderer_InfoRenderer_lambda_85
-pub fn p_InfoRenderer_InfoRenderer_lambda_85(bound: &[V], args: &[V]) -> R {
+/// InfoRenderer_InfoRenderer_lambda_115 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:59#InfoRenderer_InfoRenderer_lambda_115
+pub fn p_InfoRenderer_InfoRenderer_lambda_115(bound: &[V], args: &[V]) -> R {
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     v_called_1 = call_text(&v_setOpen, &[V::Bool(false)], "setOpen")?;
@@ -2956,9 +2945,20 @@ pub fn p_InfoRenderer_InfoRenderer_lambda_85(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// InfoRenderer_InfoRenderer_lambda_83_lambda_226 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:53#InfoRenderer_InfoRenderer_lambda_83_lambda_226
-pub fn p_InfoRenderer_InfoRenderer_lambda_83_lambda_226(bound: &[V], args: &[V]) -> R {
+/// InfoRenderer_InfoRenderer_lambda_116 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:65#InfoRenderer_InfoRenderer_lambda_116
+pub fn p_InfoRenderer_InfoRenderer_lambda_116(bound: &[V], args: &[V]) -> R {
+    let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_called_1: V = V::Undef;
+    v_called_1 = call_text(&v_setOpen, &[V::Bool(false)], "setOpen")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// InfoRenderer_InfoRenderer_lambda_114_lambda_257 (packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Component/InfoRenderer/InfoRenderer.tsx:53#InfoRenderer_InfoRenderer_lambda_114_lambda_257
+pub fn p_InfoRenderer_InfoRenderer_lambda_114_lambda_257(bound: &[V], args: &[V]) -> R {
     let mut v_o = arg(args, 0);
     return Ok(not(&V::Bool(truthy(&v_o))));
     #[allow(unreachable_code)]
@@ -3128,7 +3128,7 @@ pub fn p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHel
         v_t_13 = v_port_9.clone();
     } else {
         if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_showValidity))) { (if truthy(&{ let t = V::Bool(strict_eq(&v_errors, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors) } }) { V::Undef } else { member(&v_errors, &crate::lit!("size"))? }) } else { v_showValidity.clone() })))) {
-            v_called_10 = method_call(&v_errors, &crate::lit!("map"), &[proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_86, vec![v_schema.clone()], "")], false, false, "errors.map")?;
+            v_called_10 = method_call(&v_errors, &crate::lit!("map"), &[proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_117, vec![v_schema.clone()], "")], false, false, "errors.map")?;
             v_called_11 = method_call(&v_called_10, &crate::lit!("valueSeq"), &[], false, false, "")?;
             v_t_12 = v_called_11.clone();
         } else {
@@ -3141,9 +3141,9 @@ pub fn p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHel
     Ok(V::Undef)
 }
 
-/// ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_86 (packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:45#ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_86
-pub fn p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_86(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_117 (packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:45#ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_117
+pub fn p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_117(bound: &[V], args: &[V]) -> R {
     let mut v_err = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -3488,7 +3488,7 @@ pub fn p_ds_material_src_Grid_Grid_SchemaGridHandler(bound: &[V], args: &[V]) ->
     v_Next = v_part_5.clone();
     v_port_6 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("align")])], "schema.getIn")?;
     v_align = v_port_6.clone();
-    v_port_7 = adapters::port("react.useMemo", &[proc_value(p_ds_material_src_Grid_Grid_SchemaGridHandler_lambda_87, vec![v_align.clone()], ""), arr(vec![v_align.clone()])], "React.useMemo")?;
+    v_port_7 = adapters::port("react.useMemo", &[proc_value(p_ds_material_src_Grid_Grid_SchemaGridHandler_lambda_118, vec![v_align.clone()], ""), arr(vec![v_align.clone()])], "React.useMemo")?;
     v_style = v_port_7.clone();
     v_t_9 = (if truthy(&V::Bool(truthy(&v_noGridProp))) { v_noGridProp.clone() } else { v_isVirtual.clone() });
     if truthy(&not(&V::Bool(truthy(&v_t_9)))) {
@@ -3509,9 +3509,9 @@ pub fn p_ds_material_src_Grid_Grid_SchemaGridHandler(bound: &[V], args: &[V]) ->
     Ok(V::Undef)
 }
 
-/// ds_material_src_Grid_Grid_SchemaGridHandler_lambda_87 (packages/ds-material/src/Grid/Grid.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Grid/Grid.tsx:65#ds_material_src_Grid_Grid_SchemaGridHandler_lambda_87
-pub fn p_ds_material_src_Grid_Grid_SchemaGridHandler_lambda_87(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Grid_Grid_SchemaGridHandler_lambda_118 (packages/ds-material/src/Grid/Grid.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Grid/Grid.tsx:65#ds_material_src_Grid_Grid_SchemaGridHandler_lambda_118
+pub fn p_ds_material_src_Grid_Grid_SchemaGridHandler_lambda_118(bound: &[V], args: &[V]) -> R {
     let mut v_align = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     return Ok(obj(vec![("textAlign", v_align.clone())]));
     #[allow(unreachable_code)]
@@ -3621,7 +3621,7 @@ pub fn p_useOptionsFromSchema_getOptionsFromSchema(bound: &[V], args: &[V]) -> R
         if truthy(&V::Bool(truthy(&v_port_2))) {
             v_port_3 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("enum")], "schema.get")?;
             v_enumValues = v_port_3.clone();
-            v_port_4 = adapters::port("immutable.map", &[v_enumValues.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_88, vec![v_schema.clone(), v_storeKeys.clone(), v_ttEnum.clone()], "")], "enumValues.map")?;
+            v_port_4 = adapters::port("immutable.map", &[v_enumValues.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_119, vec![v_schema.clone(), v_storeKeys.clone(), v_ttEnum.clone()], "")], "enumValues.map")?;
             v_valueSchemas = v_port_4.clone();
             return Ok(obj(vec![("enumValues", v_enumValues.clone()), ("valueSchemas", v_valueSchemas.clone())]));
         } else {
@@ -3630,11 +3630,11 @@ pub fn p_useOptionsFromSchema_getOptionsFromSchema(bound: &[V], args: &[V]) -> R
             v_schemasFromApplicators = v_r_6.clone();
             v_port_7 = adapters::port("immutable.size", &[v_schemasFromApplicators.clone()], "")?;
             if truthy(&compare("gt", &v_port_7, &n(0.0_f64))?) {
-                v_port_8 = adapters::port("immutable.groupBy", &[v_schemasFromApplicators.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_89, vec![], "")], "")?;
-                v_port_9 = adapters::port("immutable.map", &[v_port_8.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_90, vec![], "")], "")?;
+                v_port_8 = adapters::port("immutable.groupBy", &[v_schemasFromApplicators.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_120, vec![], "")], "")?;
+                v_port_9 = adapters::port("immutable.map", &[v_port_8.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_121, vec![], "")], "")?;
                 v_port_10 = adapters::port("immutable.toList", &[v_port_9.clone()], "")?;
                 v_uniqueValueSchemas = v_port_10.clone();
-                v_port_11 = adapters::port("immutable.map", &[v_uniqueValueSchemas.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_91, vec![], "")], "uniqueValueSchemas.map")?;
+                v_port_11 = adapters::port("immutable.map", &[v_uniqueValueSchemas.clone(), proc_value(p_useOptionsFromSchema_getOptionsFromSchema_lambda_122, vec![], "")], "uniqueValueSchemas.map")?;
                 v_enumValues = v_port_11.clone();
                 return Ok(obj(vec![("enumValues", v_enumValues.clone()), ("valueSchemas", v_uniqueValueSchemas.clone())]));
             } else {
@@ -3658,9 +3658,9 @@ pub fn p_useOptionsFromSchema_useOptionsFromSchema(bound: &[V], args: &[V]) -> R
     Ok(V::Undef)
 }
 
-/// useOptionsFromSchema_getOptionsFromSchema_lambda_88 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
-/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:98#useOptionsFromSchema_getOptionsFromSchema_lambda_88
-pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_88(bound: &[V], args: &[V]) -> R {
+/// useOptionsFromSchema_getOptionsFromSchema_lambda_119 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
+/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:98#useOptionsFromSchema_getOptionsFromSchema_lambda_119
+pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_119(bound: &[V], args: &[V]) -> R {
     let mut v_enumVal = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -3752,7 +3752,7 @@ pub fn p_useOptionsFromSchema_flattenSchemaOptions(bound: &[V], args: &[V]) -> R
         v_oneOf = v_port_15.clone();
         v_port_16 = adapters::port("immutable.List.isList", &[v_oneOf.clone()], "List.isList")?;
         if truthy(&V::Bool(truthy(&v_port_16))) {
-            v_port_17 = adapters::port("immutable.flatMap", &[v_oneOf.clone(), proc_value(p_useOptionsFromSchema_flattenSchemaOptions_lambda_227, vec![v_schema.clone(), v_tt.clone()], "")], "oneOf.flatMap")?;
+            v_port_17 = adapters::port("immutable.flatMap", &[v_oneOf.clone(), proc_value(p_useOptionsFromSchema_flattenSchemaOptions_lambda_258, vec![v_schema.clone(), v_tt.clone()], "")], "oneOf.flatMap")?;
             v_oneOfOptions = v_port_17.clone();
             v_port_18 = adapters::port("immutable.concat", &[v_collectedOptions.clone(), v_oneOfOptions.clone()], "collectedOptions.concat")?;
             v_collectedOptions = v_port_18.clone();
@@ -3761,7 +3761,7 @@ pub fn p_useOptionsFromSchema_flattenSchemaOptions(bound: &[V], args: &[V]) -> R
         v_anyOf = v_port_19.clone();
         v_port_20 = adapters::port("immutable.List.isList", &[v_anyOf.clone()], "List.isList")?;
         if truthy(&V::Bool(truthy(&v_port_20))) {
-            v_port_21 = adapters::port("immutable.flatMap", &[v_anyOf.clone(), proc_value(p_useOptionsFromSchema_flattenSchemaOptions_lambda_228, vec![v_schema.clone(), v_tt.clone()], "")], "anyOf.flatMap")?;
+            v_port_21 = adapters::port("immutable.flatMap", &[v_anyOf.clone(), proc_value(p_useOptionsFromSchema_flattenSchemaOptions_lambda_259, vec![v_schema.clone(), v_tt.clone()], "")], "anyOf.flatMap")?;
             v_anyOfOptions = v_port_21.clone();
             v_port_22 = adapters::port("immutable.concat", &[v_collectedOptions.clone(), v_anyOfOptions.clone()], "collectedOptions.concat")?;
             v_collectedOptions = v_port_22.clone();
@@ -3772,18 +3772,18 @@ pub fn p_useOptionsFromSchema_flattenSchemaOptions(bound: &[V], args: &[V]) -> R
     Ok(V::Undef)
 }
 
-/// useOptionsFromSchema_getOptionsFromSchema_lambda_89 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
-/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:124#useOptionsFromSchema_getOptionsFromSchema_lambda_89
-pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_89(bound: &[V], args: &[V]) -> R {
+/// useOptionsFromSchema_getOptionsFromSchema_lambda_120 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
+/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:124#useOptionsFromSchema_getOptionsFromSchema_lambda_120
+pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_120(bound: &[V], args: &[V]) -> R {
     let mut v_o = arg(args, 0);
     return Ok(member(&v_o, &crate::lit!("value"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// useOptionsFromSchema_getOptionsFromSchema_lambda_90 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
-/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:125#useOptionsFromSchema_getOptionsFromSchema_lambda_90
-pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_90(bound: &[V], args: &[V]) -> R {
+/// useOptionsFromSchema_getOptionsFromSchema_lambda_121 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
+/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:125#useOptionsFromSchema_getOptionsFromSchema_lambda_121
+pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_121(bound: &[V], args: &[V]) -> R {
     let mut v_group = arg(args, 0);
     let mut v_port_1: V = V::Undef;
     v_port_1 = adapters::port("immutable.first", &[v_group.clone(), V::Undef], "group.first")?;
@@ -3792,18 +3792,18 @@ pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_90(bound: &[V], args: 
     Ok(V::Undef)
 }
 
-/// useOptionsFromSchema_getOptionsFromSchema_lambda_91 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
-/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:129#useOptionsFromSchema_getOptionsFromSchema_lambda_91
-pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_91(bound: &[V], args: &[V]) -> R {
+/// useOptionsFromSchema_getOptionsFromSchema_lambda_122 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
+/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:129#useOptionsFromSchema_getOptionsFromSchema_lambda_122
+pub fn p_useOptionsFromSchema_getOptionsFromSchema_lambda_122(bound: &[V], args: &[V]) -> R {
     let mut v_vs = arg(args, 0);
     return Ok(member(&v_vs, &crate::lit!("value"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// useOptionsFromSchema_flattenSchemaOptions_lambda_227 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
-/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:42#useOptionsFromSchema_flattenSchemaOptions_lambda_227
-pub fn p_useOptionsFromSchema_flattenSchemaOptions_lambda_227(bound: &[V], args: &[V]) -> R {
+/// useOptionsFromSchema_flattenSchemaOptions_lambda_258 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
+/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:42#useOptionsFromSchema_flattenSchemaOptions_lambda_258
+pub fn p_useOptionsFromSchema_flattenSchemaOptions_lambda_258(bound: &[V], args: &[V]) -> R {
     let mut v_subSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_tt = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -3816,9 +3816,9 @@ pub fn p_useOptionsFromSchema_flattenSchemaOptions_lambda_227(bound: &[V], args:
     Ok(V::Undef)
 }
 
-/// useOptionsFromSchema_flattenSchemaOptions_lambda_228 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
-/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:50#useOptionsFromSchema_flattenSchemaOptions_lambda_228
-pub fn p_useOptionsFromSchema_flattenSchemaOptions_lambda_228(bound: &[V], args: &[V]) -> R {
+/// useOptionsFromSchema_flattenSchemaOptions_lambda_259 (packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts)
+/// @origin @ui-schema/ds-material@0.0.0/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:50#useOptionsFromSchema_flattenSchemaOptions_lambda_259
+pub fn p_useOptionsFromSchema_flattenSchemaOptions_lambda_259(bound: &[V], args: &[V]) -> R {
     let mut v_subSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_tt = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -3936,7 +3936,7 @@ pub fn p_Accordions_AccordionsRendererBase(bound: &[V], args: &[V]) -> R {
     if truthy(&{ let t = V::Bool(strict_eq(&v_properties, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties) } }) {
         v_opt_22 = V::Undef;
     } else {
-        v_port_21 = adapters::port("immutable.map", &[v_properties.clone(), proc_value(p_Accordions_AccordionsRendererBase_lambda_92, vec![v_props.clone(), v_schema.clone(), v_storeKeys.clone(), v_open.clone(), v_setOpen.clone(), v_showValidity.clone(), v_store.clone()], "")], "properties?.map")?;
+        v_port_21 = adapters::port("immutable.map", &[v_properties.clone(), proc_value(p_Accordions_AccordionsRendererBase_lambda_123, vec![v_props.clone(), v_schema.clone(), v_storeKeys.clone(), v_open.clone(), v_setOpen.clone(), v_showValidity.clone(), v_store.clone()], "")], "properties?.map")?;
         v_opt_22 = v_port_21.clone();
     }
     if truthy(&{ let t = V::Bool(strict_eq(&v_properties, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties) } }) {
@@ -4158,15 +4158,15 @@ pub fn p_Accordions_AccordionStackBase(bound: &[V], args: &[V]) -> R {
     v_port_48 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("parentSchema", v_parentSchema.clone()), ("storeKeys", v_storeKeys.clone()), ("isVirtual", v_t_47.clone())])]))?], "")?;
     v_port_49 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
     v_port_50 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("style", obj(vec![("flexDirection", crate::lit!("column"))]))]), v_t_44.clone(), v_port_48.clone(), v_port_49.clone()], "")?;
-    v_port_51 = adapters::port("framework.element", &[v_port_25.clone(), obj(vec![("style", obj(vec![("width", crate::lit!("100%"))])), ("expanded", v_isOpen.clone()), ("onChange", proc_value(p_Accordions_AccordionStackBase_lambda_229, vec![v_setOpen.clone(), v_ownKey.clone()], "")), ("variant", v_variant.clone()), ("elevation", v_elevation.clone())]), v_port_36.clone(), v_port_50.clone()], "")?;
+    v_port_51 = adapters::port("framework.element", &[v_port_25.clone(), obj(vec![("style", obj(vec![("width", crate::lit!("100%"))])), ("expanded", v_isOpen.clone()), ("onChange", proc_value(p_Accordions_AccordionStackBase_lambda_260, vec![v_setOpen.clone(), v_ownKey.clone()], "")), ("variant", v_variant.clone()), ("elevation", v_elevation.clone())]), v_port_36.clone(), v_port_50.clone()], "")?;
     return Ok(v_port_51.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// Accordions_AccordionsRendererBase_lambda_92 (packages/ds-material/src/Widgets/Accordions/Accordions.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Accordions/Accordions.tsx:116#Accordions_AccordionsRendererBase_lambda_92
-pub fn p_Accordions_AccordionsRendererBase_lambda_92(bound: &[V], args: &[V]) -> R {
+/// Accordions_AccordionsRendererBase_lambda_123 (packages/ds-material/src/Widgets/Accordions/Accordions.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Accordions/Accordions.tsx:116#Accordions_AccordionsRendererBase_lambda_123
+pub fn p_Accordions_AccordionsRendererBase_lambda_123(bound: &[V], args: &[V]) -> R {
     let mut v_childSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_childKey = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_props = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -4197,21 +4197,21 @@ pub fn p_Accordions_AccordionsRendererBase_lambda_92(bound: &[V], args: &[V]) ->
     Ok(V::Undef)
 }
 
-/// Accordions_AccordionStackBase_lambda_229 (packages/ds-material/src/Widgets/Accordions/Accordions.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Accordions/Accordions.tsx:47#Accordions_AccordionStackBase_lambda_229
-pub fn p_Accordions_AccordionStackBase_lambda_229(bound: &[V], args: &[V]) -> R {
+/// Accordions_AccordionStackBase_lambda_260 (packages/ds-material/src/Widgets/Accordions/Accordions.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Accordions/Accordions.tsx:47#Accordions_AccordionStackBase_lambda_260
+pub fn p_Accordions_AccordionStackBase_lambda_260(bound: &[V], args: &[V]) -> R {
     let mut v_setOpen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_ownKey = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setOpen, &[proc_value(p_Accordions_AccordionStackBase_lambda_229_lambda_322, vec![v_ownKey.clone()], "")], "setOpen")?;
+    v_called_1 = call_text(&v_setOpen, &[proc_value(p_Accordions_AccordionStackBase_lambda_260_lambda_337, vec![v_ownKey.clone()], "")], "setOpen")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// Accordions_AccordionStackBase_lambda_229_lambda_322 (packages/ds-material/src/Widgets/Accordions/Accordions.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Accordions/Accordions.tsx:47#Accordions_AccordionStackBase_lambda_229_lambda_322
-pub fn p_Accordions_AccordionStackBase_lambda_229_lambda_322(bound: &[V], args: &[V]) -> R {
+/// Accordions_AccordionStackBase_lambda_260_lambda_337 (packages/ds-material/src/Widgets/Accordions/Accordions.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Accordions/Accordions.tsx:47#Accordions_AccordionStackBase_lambda_260_lambda_337
+pub fn p_Accordions_AccordionStackBase_lambda_260_lambda_337(bound: &[V], args: &[V]) -> R {
     let mut v_k = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_ownKey = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     return Ok((if truthy(&V::Bool(strict_eq(&v_k, &v_ownKey))) { crate::lit!("") } else { v_ownKey.clone() }));
@@ -4622,7 +4622,7 @@ pub fn p_NumberSlider_NumberSlider(bound: &[V], args: &[V]) -> R {
             }
             v_port_29 = adapters::port("js.new.Array", &[v_minItems.clone()], "")?;
             v_called_30 = method_call(&v_port_29, &crate::lit!("fill"), &[V::Null], false, false, "")?;
-            v_port_31 = adapters::port("immutable.map", &[v_called_30.clone(), proc_value(p_NumberSlider_NumberSlider_lambda_93, vec![v_scope_4.clone()], "")], "")?;
+            v_port_31 = adapters::port("immutable.map", &[v_called_30.clone(), proc_value(p_NumberSlider_NumberSlider_lambda_124, vec![v_scope_4.clone()], "")], "")?;
             v_defaultVal = v_port_31.clone();
             v_port_32 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("track")])], "schema.getIn")?;
             if truthy(&V::Bool(strict_eq(&v_port_32, &crate::lit!("inverted")))) {
@@ -4680,9 +4680,9 @@ pub fn p_NumberSlider_NumberSlider(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSlider_lambda_93 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:230#NumberSlider_NumberSlider_lambda_93
-pub fn p_NumberSlider_NumberSlider_lambda_93(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSlider_lambda_124 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:230#NumberSlider_NumberSlider_lambda_124
+pub fn p_NumberSlider_NumberSlider_lambda_124(bound: &[V], args: &[V]) -> R {
     let mut v_scope_4 = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     return Ok(member(&v_scope_4, &crate::lit!("min"))?);
     #[allow(unreachable_code)]
@@ -4887,7 +4887,7 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
     }
     v_port_28 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("marksLabel")])], "schema.getIn")?;
     v_marksLabel = v_port_28.clone();
-    v_port_29 = adapters::port("react.useCallback", &[proc_value(p_NumberSlider_NumberSliderRenderer_lambda_230, vec![v_marksLabel.clone()], ""), arr(vec![v_marksLabel.clone()])], "React.useCallback")?;
+    v_port_29 = adapters::port("react.useCallback", &[proc_value(p_NumberSlider_NumberSliderRenderer_lambda_261, vec![v_marksLabel.clone()], ""), arr(vec![v_marksLabel.clone()])], "React.useCallback")?;
     v_valuetext = v_port_29.clone();
     v_marksValues = v_constVal.clone();
     v_t_31 = not(&V::Bool(strict_eq(&type_of(&v_marksValues), &crate::lit!("number"))));
@@ -4911,7 +4911,7 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
         } else {
             v_port_36 = adapters::port("immutable.List.isList", &[v_marksValues.clone()], "List.isList")?;
             if truthy(&V::Bool(truthy(&v_port_36))) {
-                v_port_37 = adapters::port("immutable.forEach", &[v_marksValues.clone(), proc_value(p_NumberSlider_NumberSliderRenderer_lambda_231, vec![v_marks.clone(), v_valuetext.clone()], "")], "marksValues.forEach")?;
+                v_port_37 = adapters::port("immutable.forEach", &[v_marksValues.clone(), proc_value(p_NumberSlider_NumberSliderRenderer_lambda_262, vec![v_marks.clone(), v_valuetext.clone()], "")], "marksValues.forEach")?;
             }
         }
     }
@@ -4945,7 +4945,7 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
         v_t_54 = v_port_53.clone();
     }
     v_port_55 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("size")])], "schema.getIn")?;
-    v_field_56 = (if truthy(&V::Bool(truthy(&v_hasMulti))) { proc_value(p_NumberSlider_NumberSliderRenderer_lambda_232, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "") } else { V::Undef });
+    v_field_56 = (if truthy(&V::Bool(truthy(&v_hasMulti))) { proc_value(p_NumberSlider_NumberSliderRenderer_lambda_263, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "") } else { V::Undef });
     v_t_58 = (if truthy(&V::Bool(truthy(&v_hasMulti))) { v_value.clone() } else { v_hasMulti.clone() });
     if truthy(&V::Bool(truthy(&v_t_58))) {
         v_port_57 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
@@ -4986,13 +4986,13 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
         }
         v_t_70 = v_t_69.clone();
     }
-    v_prop_71 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_233, vec![v_listMode.clone(), v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
+    v_prop_71 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_264, vec![v_listMode.clone(), v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
     v_port_72 = adapters::port("framework.element", &[v_port_50.clone(), obj(vec![("getAriaValueText", v_valuetext.clone()), ("aria-labelledby", add(&crate::lit!("uis-"), &v_uid)?), ("valueLabelDisplay", v_port_51.clone()), ("step", (if truthy(&{ let t = not(&is_undefined(&v_enumVal)); if truthy(&t) { t } else { not(&is_undefined(&v_constVal)) } }) { V::Null } else { v_multipleOf.clone() })), ("track", v_port_52.clone()), ("marks", v_t_54.clone()), ("size", v_port_55.clone()), ("min", v_min.clone()), ("max", v_max.clone()), ("slots", obj(vec![("thumb", declared_value(proc_value(p_NumberSlider_ThumbComponent, vec![], "ThumbComponent"), p_NumberSlider_ThumbComponent as ProcFn))])), ("slotProps", obj(vec![("thumb", obj(vec![("onDelete", v_field_56.clone()), ("canDelete", V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_58))) { compare("gt", &member(&v_value, &crate::lit!("size"))?, &v_minItems)? } else { v_t_58.clone() }))))]))])), ("value", v_t_70.clone()), ("onChange", v_prop_71.clone())])], "")?;
     v_port_73 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
     v_t_74 = not(&V::Bool(truthy(&v_port_73)));
     if truthy(&V::Bool(truthy(&(if truthy(&v_t_74) { v_hasMulti.clone() } else { v_t_74.clone() })))) {
         v_port_75 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_prop_76 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_234, vec![v_onChange.clone(), v_storeKeys.clone(), v_min.clone(), v_defaultVal.clone(), v_schema.clone(), v_required.clone()], "");
+        v_prop_76 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_265, vec![v_onChange.clone(), v_storeKeys.clone(), v_min.clone(), v_defaultVal.clone(), v_schema.clone(), v_required.clone()], "");
         v_port_77 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-number"))])], "")?;
         v_port_78 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
         v_port_79 = adapters::port("framework.element", &[v_port_78.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
@@ -5010,9 +5010,9 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSliderRenderer_lambda_230 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:77#NumberSlider_NumberSliderRenderer_lambda_230
-pub fn p_NumberSlider_NumberSliderRenderer_lambda_230(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSliderRenderer_lambda_261 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:77#NumberSlider_NumberSliderRenderer_lambda_261
+pub fn p_NumberSlider_NumberSliderRenderer_lambda_261(bound: &[V], args: &[V]) -> R {
     let mut v_valueSingle = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_marksLabel = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     if truthy(&not(&V::Bool(truthy(&v_marksLabel)))) {
@@ -5024,9 +5024,9 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_230(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSliderRenderer_lambda_231 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:95#NumberSlider_NumberSliderRenderer_lambda_231
-pub fn p_NumberSlider_NumberSliderRenderer_lambda_231(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSliderRenderer_lambda_262 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:95#NumberSlider_NumberSliderRenderer_lambda_262
+pub fn p_NumberSlider_NumberSliderRenderer_lambda_262(bound: &[V], args: &[V]) -> R {
     let mut v_markValue = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_marks = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_valuetext = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -5123,35 +5123,35 @@ pub fn p_NumberSlider_ThumbComponent(bound: &[V], args: &[V]) -> R {
         v_port_19 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_port_20 = adapters::port("@mui/icons-material/Delete.value.Delete", &[], "")?;
         v_port_21 = adapters::port("framework.element", &[v_port_20.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
-        v_port_22 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("size", crate::lit!("small")), ("style", obj(vec![("position", crate::lit!("absolute")), ("zIndex", n(100.0_f64)), ("bottom", n(-30.0_f64)), ("padding", n(6.0_f64))])), ("onClick", proc_value(p_NumberSlider_ThumbComponent_lambda_327, vec![v_onDelete.clone(), v_p.clone()], ""))]), v_port_21.clone()], "")?;
+        v_port_22 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("size", crate::lit!("small")), ("style", obj(vec![("position", crate::lit!("absolute")), ("zIndex", n(100.0_f64)), ("bottom", n(-30.0_f64)), ("padding", n(6.0_f64))])), ("onClick", proc_value(p_NumberSlider_ThumbComponent_lambda_342, vec![v_onDelete.clone(), v_p.clone()], ""))]), v_port_21.clone()], "")?;
         v_t_23 = v_port_22.clone();
     } else {
         v_t_23 = V::Null;
     }
-    v_port_24 = adapters::port("framework.element", &[v_port_14.clone(), merge_maps(&arr(vec![v_p.clone(), obj(vec![("onFocus", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_323, vec![v_setHover.clone()], "") } else { V::Undef })), ("onBlur", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_324, vec![v_setHover.clone()], "") } else { V::Undef })), ("onMouseEnter", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_325, vec![v_setHover.clone()], "") } else { V::Undef })), ("onMouseLeave", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_326, vec![v_setHover.clone()], "") } else { V::Undef }))])]))?, v_children.clone(), v_t_23.clone()], "")?;
+    v_port_24 = adapters::port("framework.element", &[v_port_14.clone(), merge_maps(&arr(vec![v_p.clone(), obj(vec![("onFocus", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_338, vec![v_setHover.clone()], "") } else { V::Undef })), ("onBlur", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_339, vec![v_setHover.clone()], "") } else { V::Undef })), ("onMouseEnter", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_340, vec![v_setHover.clone()], "") } else { V::Undef })), ("onMouseLeave", (if truthy(&V::Bool(truthy(&v_onDelete))) { proc_value(p_NumberSlider_ThumbComponent_lambda_341, vec![v_setHover.clone()], "") } else { V::Undef }))])]))?, v_children.clone(), v_t_23.clone()], "")?;
     return Ok(v_port_24.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSliderRenderer_lambda_232 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:139#NumberSlider_NumberSliderRenderer_lambda_232
-pub fn p_NumberSlider_NumberSliderRenderer_lambda_232(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSliderRenderer_lambda_263 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:139#NumberSlider_NumberSliderRenderer_lambda_263
+pub fn p_NumberSlider_NumberSliderRenderer_lambda_263(bound: &[V], args: &[V]) -> R {
     let mut v_index = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
     let mut v_required = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 3) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_NumberSlider_NumberSliderRenderer_lambda_232_lambda_328, vec![v_index.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_NumberSlider_NumberSliderRenderer_lambda_263_lambda_343, vec![v_index.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSliderRenderer_lambda_233 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:154#NumberSlider_NumberSliderRenderer_lambda_233
-pub fn p_NumberSlider_NumberSliderRenderer_lambda_233(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSliderRenderer_lambda_264 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:154#NumberSlider_NumberSliderRenderer_lambda_264
+pub fn p_NumberSlider_NumberSliderRenderer_lambda_264(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_newValue = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_listMode = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -5178,7 +5178,7 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_233(bound: &[V], args: &[V]) -
         if truthy(&V::Bool(truthy(&v_port_4))) {
             return Ok(V::Undef);
         } else {
-            v_field_6 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_233_lambda_329, vec![v_listMode.clone(), v_newValue.clone()], "updater");
+            v_field_6 = proc_value(p_NumberSlider_NumberSliderRenderer_lambda_264_lambda_344, vec![v_listMode.clone(), v_newValue.clone()], "updater");
             v_called_5 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_6.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
             return Ok(V::Undef);
         }
@@ -5187,9 +5187,9 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_233(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSliderRenderer_lambda_234 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:176#NumberSlider_NumberSliderRenderer_lambda_234
-pub fn p_NumberSlider_NumberSliderRenderer_lambda_234(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSliderRenderer_lambda_265 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:176#NumberSlider_NumberSliderRenderer_lambda_265
+pub fn p_NumberSlider_NumberSliderRenderer_lambda_265(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_min = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -5197,15 +5197,15 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_234(bound: &[V], args: &[V]) -
     let mut v_schema = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_required = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 5) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_NumberSlider_NumberSliderRenderer_lambda_234_lambda_330, vec![v_min.clone(), v_defaultVal.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_NumberSlider_NumberSliderRenderer_lambda_265_lambda_345, vec![v_min.clone(), v_defaultVal.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// NumberSlider_ThumbComponent_lambda_323 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:26#NumberSlider_ThumbComponent_lambda_323
-pub fn p_NumberSlider_ThumbComponent_lambda_323(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_ThumbComponent_lambda_338 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:26#NumberSlider_ThumbComponent_lambda_338
+pub fn p_NumberSlider_ThumbComponent_lambda_338(bound: &[V], args: &[V]) -> R {
     let mut v_setHover = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     v_called_1 = call_text(&v_setHover, &[V::Bool(true)], "setHover")?;
@@ -5214,9 +5214,9 @@ pub fn p_NumberSlider_ThumbComponent_lambda_323(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// NumberSlider_ThumbComponent_lambda_324 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:27#NumberSlider_ThumbComponent_lambda_324
-pub fn p_NumberSlider_ThumbComponent_lambda_324(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_ThumbComponent_lambda_339 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:27#NumberSlider_ThumbComponent_lambda_339
+pub fn p_NumberSlider_ThumbComponent_lambda_339(bound: &[V], args: &[V]) -> R {
     let mut v_setHover = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     v_called_1 = call_text(&v_setHover, &[V::Bool(false)], "setHover")?;
@@ -5225,9 +5225,9 @@ pub fn p_NumberSlider_ThumbComponent_lambda_324(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// NumberSlider_ThumbComponent_lambda_325 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:28#NumberSlider_ThumbComponent_lambda_325
-pub fn p_NumberSlider_ThumbComponent_lambda_325(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_ThumbComponent_lambda_340 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:28#NumberSlider_ThumbComponent_lambda_340
+pub fn p_NumberSlider_ThumbComponent_lambda_340(bound: &[V], args: &[V]) -> R {
     let mut v_setHover = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     v_called_1 = call_text(&v_setHover, &[V::Bool(true)], "setHover")?;
@@ -5236,9 +5236,9 @@ pub fn p_NumberSlider_ThumbComponent_lambda_325(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// NumberSlider_ThumbComponent_lambda_326 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:29#NumberSlider_ThumbComponent_lambda_326
-pub fn p_NumberSlider_ThumbComponent_lambda_326(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_ThumbComponent_lambda_341 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:29#NumberSlider_ThumbComponent_lambda_341
+pub fn p_NumberSlider_ThumbComponent_lambda_341(bound: &[V], args: &[V]) -> R {
     let mut v_setHover = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     v_called_1 = call_text(&v_setHover, &[V::Bool(false)], "setHover")?;
@@ -5247,9 +5247,9 @@ pub fn p_NumberSlider_ThumbComponent_lambda_326(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// NumberSlider_ThumbComponent_lambda_327 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:37#NumberSlider_ThumbComponent_lambda_327
-pub fn p_NumberSlider_ThumbComponent_lambda_327(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_ThumbComponent_lambda_342 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:37#NumberSlider_ThumbComponent_lambda_342
+pub fn p_NumberSlider_ThumbComponent_lambda_342(bound: &[V], args: &[V]) -> R {
     let mut v_onDelete = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_p = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
@@ -5259,9 +5259,9 @@ pub fn p_NumberSlider_ThumbComponent_lambda_327(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSliderRenderer_lambda_232_lambda_328 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:144#NumberSlider_NumberSliderRenderer_lambda_232_lambda_328
-pub fn p_NumberSlider_NumberSliderRenderer_lambda_232_lambda_328(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSliderRenderer_lambda_263_lambda_343 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:144#NumberSlider_NumberSliderRenderer_lambda_263_lambda_343
+pub fn p_NumberSlider_NumberSliderRenderer_lambda_263_lambda_343(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_index = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_check_1: V = V::Undef;
@@ -5277,9 +5277,9 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_232_lambda_328(bound: &[V], ar
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSliderRenderer_lambda_233_lambda_329 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:167#NumberSlider_NumberSliderRenderer_lambda_233_lambda_329
-pub fn p_NumberSlider_NumberSliderRenderer_lambda_233_lambda_329(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSliderRenderer_lambda_264_lambda_344 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:167#NumberSlider_NumberSliderRenderer_lambda_264_lambda_344
+pub fn p_NumberSlider_NumberSliderRenderer_lambda_264_lambda_344(bound: &[V], args: &[V]) -> R {
     let mut v_listMode = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_newValue = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_port_1: V = V::Undef;
@@ -5295,9 +5295,9 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_233_lambda_329(bound: &[V], ar
     Ok(V::Undef)
 }
 
-/// NumberSlider_NumberSliderRenderer_lambda_234_lambda_330 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:182#NumberSlider_NumberSliderRenderer_lambda_234_lambda_330
-pub fn p_NumberSlider_NumberSliderRenderer_lambda_234_lambda_330(bound: &[V], args: &[V]) -> R {
+/// NumberSlider_NumberSliderRenderer_lambda_265_lambda_345 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:182#NumberSlider_NumberSliderRenderer_lambda_265_lambda_345
+pub fn p_NumberSlider_NumberSliderRenderer_lambda_265_lambda_345(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_min = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_defaultVal = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -5425,7 +5425,7 @@ pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(boun
     } else {
         v_called_22 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_23 = proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+    v_prop_23 = proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
     v_port_24 = adapters::port("framework.element", &[v_port_15.clone(), merge_maps(&arr(vec![obj(vec![("sx", v_prop_18.clone()), ("color", v_called_19.clone()), ("required", v_required.clone()), ("checked", v_currentVal.clone()), ("disabled", v_called_20.clone()), ("inputProps", obj(vec![("aria-labelledby", v_labelledBy.clone())])), ("size", (if truthy(&V::Bool(truthy(&v_called_21))) { crate::lit!("small") } else { V::Undef })), ("name", v_called_22.clone()), ("edge", v_edge.clone())]), v_iconProps.clone(), obj(vec![("onChange", v_prop_23.clone())])]))?], "")?;
     v_control = v_port_24.clone();
     v_port_25 = adapters::port("framework.fragment", &[], "")?;
@@ -5453,23 +5453,23 @@ pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(boun
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94 (packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:53#ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94
-pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125 (packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:53#ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125
+pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94_lambda_235, vec![], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125_lambda_266, vec![], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94_lambda_235 (packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:58#ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94_lambda_235
-pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94_lambda_235(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125_lambda_266 (packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:58#ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125_lambda_266
+pub fn p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125_lambda_266(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = arg(args, 0);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
@@ -5650,7 +5650,7 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBas
     v_part_9 = member(&v_arg_0, &crate::lit!("disabled"))?;
     v_disabled = v_part_9.clone();
     if truthy(&V::Bool(truthy(&v_valueSchemas))) {
-        v_port_10 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331, vec![v_value.clone(), v_disabled.clone(), v_storeKeys.clone(), v_keysToName.clone(), v_onChange.clone(), v_parentSchema.clone(), v_required.clone()], "")], "valueSchemas.map")?;
+        v_port_10 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346, vec![v_value.clone(), v_disabled.clone(), v_storeKeys.clone(), v_keysToName.clone(), v_onChange.clone(), v_parentSchema.clone(), v_required.clone()], "")], "valueSchemas.map")?;
         v_port_11 = adapters::port("immutable.valueSeq", &[v_port_10.clone()], "")?;
         v_t_12 = v_port_11.clone();
     } else {
@@ -5661,9 +5661,9 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBas
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331 (packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:62#ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331
-pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346 (packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:62#ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346
+pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_value = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -5717,7 +5717,7 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBas
         }
         v_t_10 = v_opt_9.clone();
     }
-    v_prop_11 = proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365, vec![v_onChange.clone(), v_storeKeys.clone(), v_oneOfVal.clone(), v_parentSchema.clone(), v_required.clone()], "");
+    v_prop_11 = proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380, vec![v_onChange.clone(), v_storeKeys.clone(), v_oneOfVal.clone(), v_parentSchema.clone(), v_required.clone()], "");
     if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
         v_opt_13 = V::Undef;
     } else {
@@ -5809,9 +5809,9 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionCheck(bound: &[
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365 (packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:70#ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365
-pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380 (packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:70#ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380
+pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_oneOfVal = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -5819,16 +5819,16 @@ pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBas
     let mut v_required = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_field_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    v_field_2 = proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365_lambda_384, vec![v_oneOfVal.clone()], "updater");
+    v_field_2 = proc_value(p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380_lambda_399, vec![v_oneOfVal.clone()], "updater");
     v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_parentSchema.clone()), ("required", v_required.clone())])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365_lambda_384 (packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:75#ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365_lambda_384
-pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365_lambda_384(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380_lambda_399 (packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:75#ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380_lambda_399
+pub fn p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380_lambda_399(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_oneOfVal = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_check_1: V = V::Undef;
@@ -5980,7 +5980,7 @@ pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: &
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_32 = V::Undef;
     } else {
-        v_called_31 = method_call(&v_valueSchemas, &crate::lit!("map"), &[proc_value(p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95, vec![v_schema.clone(), v_value.clone(), v_activeValue.clone(), v_keysToName.clone(), v_storeKeys.clone(), v_onChange.clone(), v_required.clone()], "")], true, false, "valueSchemas?.map")?;
+        v_called_31 = method_call(&v_valueSchemas, &crate::lit!("map"), &[proc_value(p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126, vec![v_schema.clone(), v_value.clone(), v_activeValue.clone(), v_keysToName.clone(), v_storeKeys.clone(), v_onChange.clone(), v_required.clone()], "")], true, false, "valueSchemas?.map")?;
         v_opt_32 = v_called_31.clone();
     }
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
@@ -5997,9 +5997,9 @@ pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: &
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95 (packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:45#ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95
-pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126 (packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:45#ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126
+pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -6050,7 +6050,7 @@ pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_9
     } else {
         v_called_11 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_12 = proc_value(p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95_lambda_236, vec![v_valueSchema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone()], "");
+    v_prop_12 = proc_value(p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126_lambda_267, vec![v_valueSchema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone()], "");
     v_port_13 = adapters::port("framework.element", &[v_port_9.clone(), obj(vec![("value", v_value.clone()), ("disabled", v_called_10.clone()), ("checked", V::Bool(strict_eq(&v_value, &v_activeValue))), ("name", v_called_11.clone()), ("onChange", v_prop_12.clone())])], "")?;
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchema) } }) {
         v_opt_15 = V::Undef;
@@ -6065,9 +6065,9 @@ pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_9
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95_lambda_236 (packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:54#ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95_lambda_236
-pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95_lambda_236(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126_lambda_267 (packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:54#ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126_lambda_267
+pub fn p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126_lambda_267(bound: &[V], args: &[V]) -> R {
     let mut v_valueSchema = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -6213,11 +6213,11 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) -
     }
     v_port_32 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
     v_called_33 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("readOnly")], false, false, "schema.get")?;
-    v_prop_34 = proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_97, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
+    v_prop_34 = proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_128, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_36 = V::Undef;
     } else {
-        v_called_35 = method_call(&v_valueSchemas, &crate::lit!("map"), &[proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_98, vec![v_value.clone(), v_denseOptions.clone(), v_schema.clone()], "")], true, false, "valueSchemas?.map")?;
+        v_called_35 = method_call(&v_valueSchemas, &crate::lit!("map"), &[proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_129, vec![v_value.clone(), v_denseOptions.clone(), v_schema.clone()], "")], true, false, "valueSchemas?.map")?;
         v_opt_36 = v_called_35.clone();
     }
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
@@ -6226,7 +6226,7 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) -
         v_called_37 = method_call(&v_opt_36, &crate::lit!("valueSeq"), &[], false, false, "")?;
         v_opt_38 = v_called_37.clone();
     }
-    v_port_39 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("labelId", add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-label"))?), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("name", v_called_31.clone()), ("value", v_currentValue.clone()), ("variant", v_variant.clone()), ("label", v_port_32.clone()), ("renderValue", proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_96, vec![v_valueSchemas.clone(), v_t.clone()], "")), ("disabled", v_called_33.clone()), ("onChange", v_prop_34.clone())]), v_opt_38.clone()], "")?;
+    v_port_39 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("labelId", add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-label"))?), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("name", v_called_31.clone()), ("value", v_currentValue.clone()), ("variant", v_variant.clone()), ("label", v_port_32.clone()), ("renderValue", proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_127, vec![v_valueSchemas.clone(), v_t.clone()], "")), ("disabled", v_called_33.clone()), ("onChange", v_prop_34.clone())]), v_opt_38.clone()], "")?;
     v_port_40 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
     v_port_41 = adapters::port("framework.element", &[v_port_23.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_24) { v_showValidity.clone() } else { v_t_24.clone() })), ("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_called_25))) { crate::lit!("small") } else { V::Undef })), ("disabled", v_called_26.clone()), ("variant", v_variant.clone())]), v_port_29.clone(), v_port_39.clone(), v_port_40.clone()], "")?;
     return Ok(v_port_41.clone());
@@ -6234,9 +6234,9 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_Select_Select_lambda_96 (packages/ds-material/src/Widgets/Select/Select.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/Select.tsx:47#ds_material_src_Widgets_Select_Select_Select_lambda_96
-pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_96(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_Select_Select_lambda_127 (packages/ds-material/src/Widgets/Select/Select.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/Select.tsx:47#ds_material_src_Widgets_Select_Select_Select_lambda_127
+pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_127(bound: &[V], args: &[V]) -> R {
     let mut v_selected = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_valueSchemas = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_t = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -6250,7 +6250,7 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_96(bound: &[V], arg
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_2 = V::Undef;
     } else {
-        v_called_1 = method_call(&v_valueSchemas, &crate::lit!("find"), &[proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_96_lambda_237, vec![v_selected.clone()], "")], true, false, "valueSchemas?.find")?;
+        v_called_1 = method_call(&v_valueSchemas, &crate::lit!("find"), &[proc_value(p_ds_material_src_Widgets_Select_Select_Select_lambda_127_lambda_268, vec![v_selected.clone()], "")], true, false, "valueSchemas?.find")?;
         v_opt_2 = v_called_1.clone();
     }
     v_valueSchema = v_opt_2.clone();
@@ -6269,9 +6269,9 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_96(bound: &[V], arg
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_Select_Select_lambda_97 (packages/ds-material/src/Widgets/Select/Select.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/Select.tsx:55#ds_material_src_Widgets_Select_Select_Select_lambda_97
-pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_97(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_Select_Select_lambda_128 (packages/ds-material/src/Widgets/Select/Select.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/Select.tsx:55#ds_material_src_Widgets_Select_Select_Select_lambda_128
+pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_128(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -6291,9 +6291,9 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_97(bound: &[V], arg
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_Select_Select_lambda_98 (packages/ds-material/src/Widgets/Select/Select.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/Select.tsx:69#ds_material_src_Widgets_Select_Select_Select_lambda_98
-pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_98(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_Select_Select_lambda_129 (packages/ds-material/src/Widgets/Select/Select.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/Select.tsx:69#ds_material_src_Widgets_Select_Select_Select_lambda_129
+pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_129(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_value = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -6346,9 +6346,9 @@ pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_98(bound: &[V], arg
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_Select_Select_lambda_96_lambda_237 (packages/ds-material/src/Widgets/Select/Select.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/Select.tsx:48#ds_material_src_Widgets_Select_Select_Select_lambda_96_lambda_237
-pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_96_lambda_237(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_Select_Select_lambda_127_lambda_268 (packages/ds-material/src/Widgets/Select/Select.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/Select.tsx:48#ds_material_src_Widgets_Select_Select_Select_lambda_127_lambda_268
+pub fn p_ds_material_src_Widgets_Select_Select_Select_lambda_127_lambda_268(bound: &[V], args: &[V]) -> R {
     let mut v_oof = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_selected = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     return Ok(V::Bool(strict_eq(&member(&v_oof, &crate::lit!("value"))?, &v_selected)));
@@ -6494,11 +6494,11 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase(bound: &[V],
         v_t_39 = (if truthy(&V::Bool(strict_eq(&kind_of(&v_currentValue), &crate::lit!("list")))) { v_currentValue.clone() } else { V::Null });
     }
     v_port_40 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
-    v_prop_41 = proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_100, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
+    v_prop_41 = proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_43 = V::Undef;
     } else {
-        v_port_42 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_101, vec![v_value.clone(), v_denseOptions.clone(), v_schema.clone(), v_currentValue.clone()], "")], "valueSchemas?.map")?;
+        v_port_42 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_132, vec![v_value.clone(), v_denseOptions.clone(), v_schema.clone(), v_currentValue.clone()], "")], "valueSchemas?.map")?;
         v_opt_43 = v_port_42.clone();
     }
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
@@ -6507,7 +6507,7 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase(bound: &[V],
         v_port_44 = adapters::port("immutable.valueSeq", &[v_opt_43.clone()], "")?;
         v_opt_45 = v_port_44.clone();
     }
-    v_port_46 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("labelId", add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-label"))?), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("variant", v_variant.clone()), ("label", v_port_35.clone()), ("name", v_called_36.clone()), ("value", v_t_39.clone()), ("multiple", V::Bool(true)), ("renderValue", proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99, vec![v_valueSchemas.clone(), v_t.clone()], "")), ("disabled", v_port_40.clone()), ("onChange", v_prop_41.clone())]), v_opt_45.clone()], "")?;
+    v_port_46 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("labelId", add(&add(&crate::lit!("uis-"), &v_uid)?, &crate::lit!("-label"))?), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("variant", v_variant.clone()), ("label", v_port_35.clone()), ("name", v_called_36.clone()), ("value", v_t_39.clone()), ("multiple", V::Bool(true)), ("renderValue", proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130, vec![v_valueSchemas.clone(), v_t.clone()], "")), ("disabled", v_port_40.clone()), ("onChange", v_prop_41.clone())]), v_opt_45.clone()], "")?;
     v_port_47 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
     v_port_48 = adapters::port("framework.element", &[v_port_27.clone(), obj(vec![("required", v_required.clone()), ("error", (if truthy(&v_t_28) { v_showValidity.clone() } else { v_t_28.clone() })), ("fullWidth", V::Bool(true)), ("disabled", v_port_29.clone()), ("size", (if truthy(&V::Bool(truthy(&v_port_30))) { crate::lit!("small") } else { V::Undef })), ("variant", v_variant.clone())]), v_port_33.clone(), v_port_46.clone(), v_port_47.clone()], "")?;
     return Ok(v_port_48.clone());
@@ -6533,9 +6533,9 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMulti_value(bound: &[V
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:54#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99
-pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:54#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130
+pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130(bound: &[V], args: &[V]) -> R {
     let mut v_selected = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_valueSchemas = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_t = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -6543,16 +6543,16 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99(bo
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     v_sel = v_selected.clone();
-    v_port_1 = adapters::port("immutable.map", &[v_sel.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238, vec![v_valueSchemas.clone(), v_t.clone()], "")], "sel.map")?;
+    v_port_1 = adapters::port("immutable.map", &[v_sel.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269, vec![v_valueSchemas.clone(), v_t.clone()], "")], "sel.map")?;
     v_port_2 = adapters::port("immutable.join", &[v_port_1.clone(), crate::lit!(", ")], "")?;
     return Ok(v_port_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_100 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:65#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_100
-pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_100(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:65#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131
+pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -6576,9 +6576,9 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_100(b
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_101 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:79#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_101
-pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_101(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_132 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:79#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_132
+pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_132(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_value = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -6661,9 +6661,9 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_101(b
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:56#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238
-pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:56#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269
+pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269(bound: &[V], args: &[V]) -> R {
     let mut v_s = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_valueSchemas = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_t = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -6677,7 +6677,7 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_la
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_2 = V::Undef;
     } else {
-        v_port_1 = adapters::port("immutable.find", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238_lambda_332, vec![v_s.clone()], "")], "valueSchemas?.find")?;
+        v_port_1 = adapters::port("immutable.find", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269_lambda_347, vec![v_s.clone()], "")], "valueSchemas?.find")?;
         v_opt_2 = v_port_1.clone();
     }
     v_valueSchema = v_opt_2.clone();
@@ -6696,9 +6696,9 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_la
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238_lambda_332 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:57#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238_lambda_332
-pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238_lambda_332(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269_lambda_347 (packages/ds-material/src/Widgets/Select/SelectMulti.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/Select/SelectMulti.tsx:57#ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269_lambda_347
+pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269_lambda_347(bound: &[V], args: &[V]) -> R {
     let mut v_oof = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_s = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     return Ok(V::Bool(strict_eq(&member(&v_oof, &crate::lit!("value"))?, &v_s)));
@@ -6795,7 +6795,7 @@ pub fn p_SelectChips_SelectChipsBase(bound: &[V], args: &[V]) -> R {
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_26 = V::Undef;
     } else {
-        v_port_25 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_SelectChips_SelectChipsBase_lambda_102, vec![v_schema.clone(), v_currentValue.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone()], "")], "valueSchemas?.map")?;
+        v_port_25 = adapters::port("immutable.map", &[v_valueSchemas.clone(), proc_value(p_SelectChips_SelectChipsBase_lambda_133, vec![v_schema.clone(), v_currentValue.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone()], "")], "valueSchemas?.map")?;
         v_opt_26 = v_port_25.clone();
     }
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
@@ -6830,9 +6830,9 @@ pub fn p_SelectChips_SelectChips_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// SelectChips_SelectChipsBase_lambda_102 (packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/SelectChips/SelectChips.tsx:33#SelectChips_SelectChipsBase_lambda_102
-pub fn p_SelectChips_SelectChipsBase_lambda_102(bound: &[V], args: &[V]) -> R {
+/// SelectChips_SelectChipsBase_lambda_133 (packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/SelectChips/SelectChips.tsx:33#SelectChips_SelectChipsBase_lambda_133
+pub fn p_SelectChips_SelectChipsBase_lambda_133(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_currentValue = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -6903,16 +6903,16 @@ pub fn p_SelectChips_SelectChipsBase_lambda_102(bound: &[V], args: &[V]) -> R {
         v_t_17 = v_opt_16.clone();
     }
     v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("color")])], "schema.getIn")?;
-    v_prop_19 = proc_value(p_SelectChips_SelectChipsBase_lambda_102_lambda_239, vec![v_schema.clone(), v_itemSchema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone(), v_itemValue.clone()], "");
+    v_prop_19 = proc_value(p_SelectChips_SelectChipsBase_lambda_133_lambda_270, vec![v_schema.clone(), v_itemSchema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone(), v_value.clone(), v_itemValue.clone()], "");
     v_port_20 = adapters::port("framework.element", &[v_port_7.clone(), obj(vec![("key", v_itemValue.clone()), ("label", v_port_10.clone()), ("style", obj(vec![("marginRight", n(4.0_f64)), ("marginBottom", n(4.0_f64))])), ("size", (if truthy(&V::Bool(strict_eq(&v_port_11, &crate::lit!("medium")))) { crate::lit!("medium") } else { crate::lit!("small") })), ("variant", (if truthy(&V::Bool(strict_eq(&v_opt_13, &n(-1.0_f64)))) { crate::lit!("outlined") } else { crate::lit!("filled") })), ("disabled", v_t_17.clone()), ("color", (if truthy(&V::Bool(truthy(&v_port_18))) { v_port_18.clone() } else { crate::lit!("primary") })), ("onClick", v_prop_19.clone())])], "")?;
     return Ok(v_port_20.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// SelectChips_SelectChipsBase_lambda_102_lambda_239 (packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/SelectChips/SelectChips.tsx:49#SelectChips_SelectChipsBase_lambda_102_lambda_239
-pub fn p_SelectChips_SelectChipsBase_lambda_102_lambda_239(bound: &[V], args: &[V]) -> R {
+/// SelectChips_SelectChipsBase_lambda_133_lambda_270 (packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/SelectChips/SelectChips.tsx:49#SelectChips_SelectChipsBase_lambda_133_lambda_270
+pub fn p_SelectChips_SelectChipsBase_lambda_133_lambda_270(bound: &[V], args: &[V]) -> R {
     let mut v_schema = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_itemSchema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_onChange = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -6938,7 +6938,7 @@ pub fn p_SelectChips_SelectChipsBase_lambda_102_lambda_239(bound: &[V], args: &[
         v_t_4 = not(&V::Bool(truthy(&v_opt_3)));
     }
     if truthy(&V::Bool(truthy(&v_t_4))) {
-        v_field_6 = proc_value(p_SelectChips_SelectChipsBase_lambda_102_lambda_239_lambda_334, vec![v_value.clone(), v_itemValue.clone()], "updater");
+        v_field_6 = proc_value(p_SelectChips_SelectChipsBase_lambda_133_lambda_270_lambda_349, vec![v_value.clone(), v_itemValue.clone()], "updater");
         v_called_5 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("schema", v_schema.clone()), ("required", v_required.clone()), ("updater", v_field_6.clone())])], "onChange")?;
     }
     return Ok(V::Undef);
@@ -6946,9 +6946,9 @@ pub fn p_SelectChips_SelectChipsBase_lambda_102_lambda_239(bound: &[V], args: &[
     Ok(V::Undef)
 }
 
-/// SelectChips_SelectChipsBase_lambda_102_lambda_239_lambda_334 (packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/SelectChips/SelectChips.tsx:60#SelectChips_SelectChipsBase_lambda_102_lambda_239_lambda_334
-pub fn p_SelectChips_SelectChipsBase_lambda_102_lambda_239_lambda_334(bound: &[V], args: &[V]) -> R {
+/// SelectChips_SelectChipsBase_lambda_133_lambda_270_lambda_349 (packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/SelectChips/SelectChips.tsx:60#SelectChips_SelectChipsBase_lambda_133_lambda_270_lambda_349
+pub fn p_SelectChips_SelectChipsBase_lambda_133_lambda_270_lambda_349(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_itemValue = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -7048,7 +7048,7 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase(bound:
     v_port_15 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("style", obj(vec![("display", crate::lit!("flex")), ("flexDirection", crate::lit!("column")), ("flexGrow", n(2.0_f64))]))]), v_port_14.clone()], "")?;
     if truthy(&{ let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notDeletable))) } else { t } }) {
         v_port_16 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_prop_17 = proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_103, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_required.clone()], "");
+        v_prop_17 = proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_134, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_required.clone()], "");
         v_port_18 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.remove-entry"))])], "")?;
         v_port_19 = adapters::port("@mui/icons-material/Remove.value.Remove", &[], "")?;
         v_port_20 = adapters::port("framework.element", &[v_port_19.clone(), obj(vec![("fontSize", crate::lit!("inherit")), ("style", obj(vec![("margin", n(2.0_f64))]))])], "")?;
@@ -7276,7 +7276,7 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner(bound: &[
     if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_51))) { v_t_51.clone() } else { v_canAdd.clone() })))) {
         v_port_52 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
         if truthy(&V::Bool(truthy(&v_canAdd))) {
-            v_prop_53 = proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_104, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+            v_prop_53 = proc_value(p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_135, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
             v_port_54 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
             v_port_55 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("tableActionLabels")], "schema.get")?;
             v_port_56 = adapters::port("immutable.Map", &[obj(vec![("actionLabels", v_port_55.clone())])], "Map")?;
@@ -7367,9 +7367,9 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleList_value(bound: &
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_103 (packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/SimpleList/SimpleList.tsx:47#ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_103
-pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_103(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_134 (packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/SimpleList/SimpleList.tsx:47#ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_134
+pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_134(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_index = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -7382,9 +7382,9 @@ pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_104 (packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/SimpleList/SimpleList.tsx:134#ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_104
-pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_104(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_135 (packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/SimpleList/SimpleList.tsx:134#ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_135
+pub fn p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_135(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -7735,8 +7735,8 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer(bound: &[V],
     } else {
         v_called_50 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_51 = (if truthy(&V::Bool(truthy(&v_onKeyDown))) { v_onKeyDown.clone() } else { proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_105, vec![v_schema.clone()], "") });
-    v_prop_52 = proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_106, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
+    v_prop_51 = (if truthy(&V::Bool(truthy(&v_onKeyDown))) { v_onKeyDown.clone() } else { proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_136, vec![v_schema.clone()], "") });
+    v_prop_52 = proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_137, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
     v_called_53 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("shrink")])], false, false, "schema.getIn")?;
     v_prop_54 = (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputPropsFromSchema.clone() } else { v_inputProps.clone() })))) { merge_maps(&arr(vec![v_inputPropsFromSchema.clone(), v_inputProps.clone()]))? } else { (if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputProps.clone() } else { v_inputPropsFromSchema.clone() }) });
     v_port_55 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("label", v_t_42.clone()), ("aria-label", v_t_44.clone()), ("type", (if truthy(&V::Bool(truthy(&v_format))) { v_format.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string"))); if truthy(&t) { V::Bool(strict_eq(&v_type, &crate::lit!("number"))) } else { t } }) { crate::lit!("text") } else { v_type.clone() }) })), ("disabled", v_called_45.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_46) { v_showValidity.clone() } else { v_t_46.clone() })), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("inputRef", v_inputRef.clone()), ("fullWidth", V::Bool(true)), ("variant", v_called_47.clone()), ("margin", v_called_48.clone()), ("size", (if truthy(&V::Bool(truthy(&v_called_49))) { crate::lit!("small") } else { crate::lit!("medium") })), ("name", v_called_50.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("number"))) } }) { v_value.clone() } else { crate::lit!("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_onBlur.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", v_prop_51.clone()), ("onKeyPress", v_onKeyPress.clone()), ("style", v_style.clone()), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("onChange", v_prop_52.clone()), ("InputLabelProps", obj(vec![("shrink", v_called_53.clone())])), ("InputProps", v_InputProps.clone()), ("inputProps", v_prop_54.clone())])], "")?;
@@ -7815,7 +7815,7 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V],
     v_steps = v_part_4.clone();
     v_called_5 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
     v_schemaType = v_called_5.clone();
-    v_port_6 = adapters::port("react.useMemo", &[proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_107, vec![v_schemaType.clone(), v_inputPropsProps.clone(), v_steps.clone()], ""), arr(vec![v_inputPropsProps.clone(), v_steps.clone(), v_schemaType.clone()])], "React.useMemo")?;
+    v_port_6 = adapters::port("react.useMemo", &[proc_value(p_ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_138, vec![v_schemaType.clone(), v_inputPropsProps.clone(), v_steps.clone()], ""), arr(vec![v_inputPropsProps.clone(), v_steps.clone(), v_schemaType.clone()])], "React.useMemo")?;
     v_inputProps = v_port_6.clone();
     v_port_7 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_material_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("inputProps", v_inputProps.clone()), ("type", crate::lit!("number"))])]))?], "")?;
     return Ok(v_port_7.clone());
@@ -7823,9 +7823,9 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V],
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_105 (packages/ds-material/src/Widgets/TextField/TextField.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextField/TextField.tsx:105#ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_105
-pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_105(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_136 (packages/ds-material/src/Widgets/TextField/TextField.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextField/TextField.tsx:105#ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_136
+pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_136(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
@@ -7837,9 +7837,9 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_105(b
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_106 (packages/ds-material/src/Widgets/TextField/TextField.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextField/TextField.tsx:111#ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_106
-pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_106(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_137 (packages/ds-material/src/Widgets/TextField/TextField.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextField/TextField.tsx:111#ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_137
+pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_137(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -7870,9 +7870,9 @@ pub fn p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_106(b
     Ok(V::Undef)
 }
 
-/// ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_107 (packages/ds-material/src/Widgets/TextField/TextField.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextField/TextField.tsx:164#ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_107
-pub fn p_ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_107(bound: &[V], args: &[V]) -> R {
+/// ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_138 (packages/ds-material/src/Widgets/TextField/TextField.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextField/TextField.tsx:164#ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_138
+pub fn p_ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_138(bound: &[V], args: &[V]) -> R {
     let mut v_schemaType = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_inputPropsProps = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_steps = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -8110,7 +8110,7 @@ pub fn p_TextFieldCell_StringRendererCell(bound: &[V], args: &[V]) -> R {
     } else {
         v_called_52 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_53 = proc_value(p_TextFieldCell_StringRendererCell_lambda_109, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
+    v_prop_53 = proc_value(p_TextFieldCell_StringRendererCell_lambda_140, vec![v_schema.clone(), v_onChange.clone(), v_storeKeys.clone(), v_required.clone()], "");
     v_prop_54 = (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputPropsFromSchema.clone() } else { v_inputProps.clone() })))) { merge_maps(&arr(vec![v_inputPropsFromSchema.clone(), v_inputProps.clone()]))? } else { (if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputProps.clone() } else { v_inputPropsFromSchema.clone() }) });
     v_t_57 = v_InfoRenderer.clone();
     if truthy(&V::Bool(truthy(&v_t_57))) {
@@ -8128,7 +8128,7 @@ pub fn p_TextFieldCell_StringRendererCell(bound: &[V], args: &[V]) -> R {
     } else {
         v_t_59 = V::Undef;
     }
-    v_port_60 = adapters::port("framework.element", &[v_port_48.clone(), obj(vec![("type", (if truthy(&V::Bool(truthy(&v_format))) { v_format.clone() } else { v_type.clone() })), ("disabled", v_called_49.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_50) { v_showValidity.clone() } else { v_t_50.clone() })), ("inputRef", v_inputRef.clone()), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("fullWidth", V::Bool(true)), ("margin", v_called_51.clone()), ("name", v_called_52.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("number"))) } }) { v_value.clone() } else { crate::lit!("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_onBlur.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", (if truthy(&V::Bool(truthy(&v_onKeyDown))) { v_onKeyDown.clone() } else { proc_value(p_TextFieldCell_StringRendererCell_lambda_108, vec![v_schema.clone()], "") })), ("onKeyPress", v_onKeyPress.clone()), ("style", v_style.clone()), ("onChange", v_prop_53.clone()), ("inputProps", v_prop_54.clone()), ("endAdornment", v_t_59.clone())])], "")?;
+    v_port_60 = adapters::port("framework.element", &[v_port_48.clone(), obj(vec![("type", (if truthy(&V::Bool(truthy(&v_format))) { v_format.clone() } else { v_type.clone() })), ("disabled", v_called_49.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_50) { v_showValidity.clone() } else { v_t_50.clone() })), ("inputRef", v_inputRef.clone()), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("fullWidth", V::Bool(true)), ("margin", v_called_51.clone()), ("name", v_called_52.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("number"))) } }) { v_value.clone() } else { crate::lit!("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_onBlur.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", (if truthy(&V::Bool(truthy(&v_onKeyDown))) { v_onKeyDown.clone() } else { proc_value(p_TextFieldCell_StringRendererCell_lambda_139, vec![v_schema.clone()], "") })), ("onKeyPress", v_onKeyPress.clone()), ("style", v_style.clone()), ("onChange", v_prop_53.clone()), ("inputProps", v_prop_54.clone()), ("endAdornment", v_t_59.clone())])], "")?;
     v_port_61 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone()), ("browserError", (if truthy(&V::Bool(truthy(&v_currentRef))) { member(&v_currentRef, &crate::lit!("validationMessage"))? } else { crate::lit!("") }))])], "")?;
     v_port_62 = adapters::port("framework.element", &[v_port_43.clone(), V::Null, v_t_47.clone(), v_port_60.clone(), v_port_61.clone()], "")?;
     return Ok(v_port_62.clone());
@@ -8184,9 +8184,9 @@ pub fn p_TextFieldCell_NumberRendererCell(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// TextFieldCell_StringRendererCell_lambda_108 (packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldCell/TextFieldCell.tsx:119#TextFieldCell_StringRendererCell_lambda_108
-pub fn p_TextFieldCell_StringRendererCell_lambda_108(bound: &[V], args: &[V]) -> R {
+/// TextFieldCell_StringRendererCell_lambda_139 (packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldCell/TextFieldCell.tsx:119#TextFieldCell_StringRendererCell_lambda_139
+pub fn p_TextFieldCell_StringRendererCell_lambda_139(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
@@ -8198,9 +8198,9 @@ pub fn p_TextFieldCell_StringRendererCell_lambda_108(bound: &[V], args: &[V]) ->
     Ok(V::Undef)
 }
 
-/// TextFieldCell_StringRendererCell_lambda_109 (packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldCell/TextFieldCell.tsx:124#TextFieldCell_StringRendererCell_lambda_109
-pub fn p_TextFieldCell_StringRendererCell_lambda_109(bound: &[V], args: &[V]) -> R {
+/// TextFieldCell_StringRendererCell_lambda_140 (packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldCell/TextFieldCell.tsx:124#TextFieldCell_StringRendererCell_lambda_140
+pub fn p_TextFieldCell_StringRendererCell_lambda_140(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -8402,7 +8402,7 @@ pub fn p_TextFieldDebounced_StringRendererDebounced(bound: &[V], args: &[V]) -> 
         v_t_29 = v_port_28.clone();
     }
     v_inputRef = v_t_29.clone();
-    v_port_30 = adapters::port("react.useCallback", &[proc_value(p_TextFieldDebounced_StringRendererDebounced_lambda_110, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], ""), arr(vec![v_storeKeys.clone(), v_onChange.clone(), v_schema.clone(), v_required.clone()])], "React.useCallback")?;
+    v_port_30 = adapters::port("react.useCallback", &[proc_value(p_TextFieldDebounced_StringRendererDebounced_lambda_141, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], ""), arr(vec![v_storeKeys.clone(), v_onChange.clone(), v_schema.clone(), v_required.clone()])], "React.useCallback")?;
     v_setter = v_port_30.clone();
     v_r_31 = p_useDebounceValue_useDebounceValue(&[], &[v_value.clone(), v_debounceTime.clone(), v_setter.clone()])?;
     v_check_32 = destructure(&v_r_31, &crate::lit!("bounceVal"), &V::Null)?;
@@ -8460,11 +8460,11 @@ pub fn p_TextFieldDebounced_StringRendererDebounced(bound: &[V], args: &[V]) -> 
     } else {
         v_called_57 = call_text(&v_keysToName, &[v_storeKeys.clone()], "keysToName")?;
     }
-    v_prop_58 = (if truthy(&V::Bool(truthy(&v_onBlur))) { v_onBlur.clone() } else { proc_value(p_TextFieldDebounced_StringRendererDebounced_lambda_111, vec![v_bubbleBounce.clone(), v_value.clone()], "") });
-    v_prop_59 = (if truthy(&V::Bool(truthy(&v_onKeyDown))) { v_onKeyDown.clone() } else { proc_value(p_TextFieldDebounced_StringRendererDebounced_lambda_112, vec![v_schema.clone()], "") });
+    v_prop_58 = (if truthy(&V::Bool(truthy(&v_onBlur))) { v_onBlur.clone() } else { proc_value(p_TextFieldDebounced_StringRendererDebounced_lambda_142, vec![v_bubbleBounce.clone(), v_value.clone()], "") });
+    v_prop_59 = (if truthy(&V::Bool(truthy(&v_onKeyDown))) { v_onKeyDown.clone() } else { proc_value(p_TextFieldDebounced_StringRendererDebounced_lambda_143, vec![v_schema.clone()], "") });
     v_called_60 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("shrink")])], false, false, "schema.getIn")?;
     v_prop_61 = (if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputPropsFromSchema.clone() } else { v_inputProps.clone() })))) { merge_maps(&arr(vec![v_inputPropsFromSchema.clone(), v_inputProps.clone()]))? } else { (if truthy(&V::Bool(truthy(&v_inputProps))) { v_inputProps.clone() } else { v_inputPropsFromSchema.clone() }) });
-    v_port_62 = adapters::port("framework.element", &[v_port_47.clone(), obj(vec![("label", v_t_49.clone()), ("aria-label", v_t_51.clone()), ("type", (if truthy(&V::Bool(truthy(&v_format))) { v_format.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&member(&v_bounceVal, &crate::lit!("value"))?), &crate::lit!("string"))); if truthy(&t) { V::Bool(strict_eq(&v_type, &crate::lit!("number"))) } else { t } }) { crate::lit!("text") } else { v_type.clone() }) })), ("disabled", v_called_52.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_53) { v_showValidity.clone() } else { v_t_53.clone() })), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("inputRef", v_inputRef.clone()), ("fullWidth", V::Bool(true)), ("variant", v_called_54.clone()), ("margin", v_called_55.clone()), ("size", (if truthy(&V::Bool(truthy(&v_called_56))) { crate::lit!("small") } else { crate::lit!("medium") })), ("name", v_called_57.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&member(&v_bounceVal, &crate::lit!("value"))?), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&member(&v_bounceVal, &crate::lit!("value"))?), &crate::lit!("number"))) } }) { member(&v_bounceVal, &crate::lit!("value"))? } else { crate::lit!("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_prop_58.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", v_prop_59.clone()), ("onKeyPress", v_onKeyPress.clone()), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("style", v_style.clone()), ("onChange", proc_value(p_TextFieldDebounced_StringRendererDebounced_lambda_113, vec![v_schema.clone(), v_setBounceVal.clone()], "")), ("InputLabelProps", obj(vec![("shrink", v_called_60.clone())])), ("InputProps", v_InputProps.clone()), ("inputProps", v_prop_61.clone())])], "")?;
+    v_port_62 = adapters::port("framework.element", &[v_port_47.clone(), obj(vec![("label", v_t_49.clone()), ("aria-label", v_t_51.clone()), ("type", (if truthy(&V::Bool(truthy(&v_format))) { v_format.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&member(&v_bounceVal, &crate::lit!("value"))?), &crate::lit!("string"))); if truthy(&t) { V::Bool(strict_eq(&v_type, &crate::lit!("number"))) } else { t } }) { crate::lit!("text") } else { v_type.clone() }) })), ("disabled", v_called_52.clone()), ("multiline", v_multiline.clone()), ("required", v_required.clone()), ("error", (if truthy(&v_t_53) { v_showValidity.clone() } else { v_t_53.clone() })), ("minRows", v_minRows.clone()), ("maxRows", v_maxRows.clone()), ("inputRef", v_inputRef.clone()), ("fullWidth", V::Bool(true)), ("variant", v_called_54.clone()), ("margin", v_called_55.clone()), ("size", (if truthy(&V::Bool(truthy(&v_called_56))) { crate::lit!("small") } else { crate::lit!("medium") })), ("name", v_called_57.clone()), ("value", (if truthy(&{ let t = V::Bool(strict_eq(&type_of(&member(&v_bounceVal, &crate::lit!("value"))?), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&member(&v_bounceVal, &crate::lit!("value"))?), &crate::lit!("number"))) } }) { member(&v_bounceVal, &crate::lit!("value"))? } else { crate::lit!("") })), ("onClick", v_onClick.clone()), ("onFocus", v_onFocus.clone()), ("onBlur", v_prop_58.clone()), ("onKeyUp", v_onKeyUp.clone()), ("onKeyDown", v_prop_59.clone()), ("onKeyPress", v_onKeyPress.clone()), ("id", add(&crate::lit!("uis-"), &v_uid)?), ("style", v_style.clone()), ("onChange", proc_value(p_TextFieldDebounced_StringRendererDebounced_lambda_144, vec![v_schema.clone(), v_setBounceVal.clone()], "")), ("InputLabelProps", obj(vec![("shrink", v_called_60.clone())])), ("InputProps", v_InputProps.clone()), ("inputProps", v_prop_61.clone())])], "")?;
     v_port_63 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), obj(vec![("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())])], "")?;
     v_port_64 = adapters::port("framework.element", &[v_port_46.clone(), V::Null, v_port_62.clone(), v_port_63.clone()], "")?;
     return Ok(v_port_64.clone());
@@ -8540,7 +8540,7 @@ pub fn p_TextFieldDebounced_NumberRendererDebounced(bound: &[V], args: &[V]) -> 
     v_steps = v_part_4.clone();
     v_called_5 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?;
     v_schemaType = v_called_5.clone();
-    v_port_6 = adapters::port("react.useMemo", &[proc_value(p_TextFieldDebounced_NumberRendererDebounced_lambda_114, vec![v_schemaType.clone(), v_inputPropsProps.clone(), v_steps.clone()], ""), arr(vec![v_inputPropsProps.clone(), v_steps.clone(), v_schemaType.clone()])], "React.useMemo")?;
+    v_port_6 = adapters::port("react.useMemo", &[proc_value(p_TextFieldDebounced_NumberRendererDebounced_lambda_145, vec![v_schemaType.clone(), v_inputPropsProps.clone(), v_steps.clone()], ""), arr(vec![v_inputPropsProps.clone(), v_steps.clone(), v_schemaType.clone()])], "React.useMemo")?;
     v_inputProps = v_port_6.clone();
     v_port_7 = adapters::port("framework.element", &[declared_value(proc_value(p_TextFieldDebounced_StringRendererDebounced, vec![], "StringRendererDebounced"), p_TextFieldDebounced_StringRendererDebounced as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("inputProps", v_inputProps.clone()), ("type", crate::lit!("number"))])]))?], "")?;
     return Ok(v_port_7.clone());
@@ -8548,9 +8548,9 @@ pub fn p_TextFieldDebounced_NumberRendererDebounced(bound: &[V], args: &[V]) -> 
     Ok(V::Undef)
 }
 
-/// TextFieldDebounced_StringRendererDebounced_lambda_110 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:44#TextFieldDebounced_StringRendererDebounced_lambda_110
-pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_110(bound: &[V], args: &[V]) -> R {
+/// TextFieldDebounced_StringRendererDebounced_lambda_141 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:44#TextFieldDebounced_StringRendererDebounced_lambda_141
+pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_141(bound: &[V], args: &[V]) -> R {
     let mut v_newVal = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -8563,9 +8563,9 @@ pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_110(bound: &[V], args
     Ok(V::Undef)
 }
 
-/// TextFieldDebounced_StringRendererDebounced_lambda_111 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:93#TextFieldDebounced_StringRendererDebounced_lambda_111
-pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_111(bound: &[V], args: &[V]) -> R {
+/// TextFieldDebounced_StringRendererDebounced_lambda_142 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:93#TextFieldDebounced_StringRendererDebounced_lambda_142
+pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_142(bound: &[V], args: &[V]) -> R {
     let mut v_bubbleBounce = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
@@ -8575,9 +8575,9 @@ pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_111(bound: &[V], args
     Ok(V::Undef)
 }
 
-/// TextFieldDebounced_StringRendererDebounced_lambda_112 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:99#TextFieldDebounced_StringRendererDebounced_lambda_112
-pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_112(bound: &[V], args: &[V]) -> R {
+/// TextFieldDebounced_StringRendererDebounced_lambda_143 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:99#TextFieldDebounced_StringRendererDebounced_lambda_143
+pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_143(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
@@ -8589,9 +8589,9 @@ pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_112(bound: &[V], args
     Ok(V::Undef)
 }
 
-/// TextFieldDebounced_StringRendererDebounced_lambda_113 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:105#TextFieldDebounced_StringRendererDebounced_lambda_113
-pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_113(bound: &[V], args: &[V]) -> R {
+/// TextFieldDebounced_StringRendererDebounced_lambda_144 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:105#TextFieldDebounced_StringRendererDebounced_lambda_144
+pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_144(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_setBounceVal = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -8620,9 +8620,9 @@ pub fn p_TextFieldDebounced_StringRendererDebounced_lambda_113(bound: &[V], args
     Ok(V::Undef)
 }
 
-/// TextFieldDebounced_NumberRendererDebounced_lambda_114 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:156#TextFieldDebounced_NumberRendererDebounced_lambda_114
-pub fn p_TextFieldDebounced_NumberRendererDebounced_lambda_114(bound: &[V], args: &[V]) -> R {
+/// TextFieldDebounced_NumberRendererDebounced_lambda_145 (packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:156#TextFieldDebounced_NumberRendererDebounced_lambda_145
+pub fn p_TextFieldDebounced_NumberRendererDebounced_lambda_145(bound: &[V], args: &[V]) -> R {
     let mut v_schemaType = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_inputPropsProps = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_steps = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -8726,15 +8726,15 @@ pub fn p_TextFieldIcon_useComputeIcon(bound: &[V], args: &[V]) -> R {
     v_icon = v_called_1.clone();
     v_called_2 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("iconEnd")])], false, false, "schema.getIn")?;
     v_iconEnd = v_called_2.clone();
-    v_port_3 = adapters::port("react.useMemo", &[proc_value(p_TextFieldIcon_useComputeIcon_lambda_240, vec![v_baseInputProps.clone(), v_icon.clone(), v_iconEnd.clone()], ""), arr(vec![v_icon.clone(), v_iconEnd.clone(), v_baseInputProps.clone()])], "React.useMemo")?;
+    v_port_3 = adapters::port("react.useMemo", &[proc_value(p_TextFieldIcon_useComputeIcon_lambda_271, vec![v_baseInputProps.clone(), v_icon.clone(), v_iconEnd.clone()], ""), arr(vec![v_icon.clone(), v_iconEnd.clone(), v_baseInputProps.clone()])], "React.useMemo")?;
     return Ok(v_port_3.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// TextFieldIcon_useComputeIcon_lambda_240 (packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldIcon/TextFieldIcon.tsx:11#TextFieldIcon_useComputeIcon_lambda_240
-pub fn p_TextFieldIcon_useComputeIcon_lambda_240(bound: &[V], args: &[V]) -> R {
+/// TextFieldIcon_useComputeIcon_lambda_271 (packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/Widgets/TextFieldIcon/TextFieldIcon.tsx:11#TextFieldIcon_useComputeIcon_lambda_271
+pub fn p_TextFieldIcon_useComputeIcon_lambda_271(bound: &[V], args: &[V]) -> R {
     let mut v_baseInputProps = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_icon = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_iconEnd = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -8994,7 +8994,7 @@ pub fn p_WidgetChipsRead_WidgetChipsReadBase(bound: &[V], args: &[V]) -> R {
                 v_t_19 = v_t_18.clone();
             }
             v_currentValue = v_t_19.clone();
-            v_port_20 = adapters::port("immutable.filter", &[v_oneOfVal.clone(), proc_value(p_WidgetChipsRead_WidgetChipsReadBase_lambda_115, vec![v_currentValue.clone()], "")], "")?;
+            v_port_20 = adapters::port("immutable.filter", &[v_oneOfVal.clone(), proc_value(p_WidgetChipsRead_WidgetChipsReadBase_lambda_146, vec![v_currentValue.clone()], "")], "")?;
             v_oneOfValues = v_port_20.clone();
             v_port_21 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
             v_port_22 = adapters::port("framework.element", &[declared_value(proc_value(p_TitleBoxRead_TitleBoxRead, vec![], "TitleBoxRead"), p_TitleBoxRead_TitleBoxRead as ProcFn), obj(vec![("hideTitle", v_hideTitle.clone()), ("hasInfo", v_hasInfo.clone()), ("InfoRenderer", v_InfoRenderer.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone()), ("storeKeys", v_storeKeys.clone()), ("schema", v_schema.clone())])], "")?;
@@ -9006,7 +9006,7 @@ pub fn p_WidgetChipsRead_WidgetChipsReadBase(bound: &[V], args: &[V]) -> R {
                 v_opt_25 = v_port_24.clone();
             }
             if truthy(&V::Bool(truthy(&v_opt_25))) {
-                v_port_26 = adapters::port("immutable.map", &[v_oneOfValues.clone(), proc_value(p_WidgetChipsRead_WidgetChipsReadBase_lambda_116, vec![v_readDense.clone(), v_schema.clone()], "")], "oneOfValues.map")?;
+                v_port_26 = adapters::port("immutable.map", &[v_oneOfValues.clone(), proc_value(p_WidgetChipsRead_WidgetChipsReadBase_lambda_147, vec![v_readDense.clone(), v_schema.clone()], "")], "oneOfValues.map")?;
                 v_port_27 = adapters::port("immutable.valueSeq", &[v_port_26.clone()], "")?;
                 v_t_30 = v_port_27.clone();
             } else {
@@ -9042,9 +9042,9 @@ pub fn p_WidgetChipsRead_WidgetChipsRead_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// WidgetChipsRead_WidgetChipsReadBase_lambda_115 (packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:34#WidgetChipsRead_WidgetChipsReadBase_lambda_115
-pub fn p_WidgetChipsRead_WidgetChipsReadBase_lambda_115(bound: &[V], args: &[V]) -> R {
+/// WidgetChipsRead_WidgetChipsReadBase_lambda_146 (packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:34#WidgetChipsRead_WidgetChipsReadBase_lambda_146
+pub fn p_WidgetChipsRead_WidgetChipsReadBase_lambda_146(bound: &[V], args: &[V]) -> R {
     let mut v_v = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_currentValue = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_opt_3: V = V::Undef;
@@ -9062,9 +9062,9 @@ pub fn p_WidgetChipsRead_WidgetChipsReadBase_lambda_115(bound: &[V], args: &[V])
     Ok(V::Undef)
 }
 
-/// WidgetChipsRead_WidgetChipsReadBase_lambda_116 (packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:48#WidgetChipsRead_WidgetChipsReadBase_lambda_116
-pub fn p_WidgetChipsRead_WidgetChipsReadBase_lambda_116(bound: &[V], args: &[V]) -> R {
+/// WidgetChipsRead_WidgetChipsReadBase_lambda_147 (packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:48#WidgetChipsRead_WidgetChipsReadBase_lambda_147
+pub fn p_WidgetChipsRead_WidgetChipsReadBase_lambda_147(bound: &[V], args: &[V]) -> R {
     let mut v_oneOfSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_readDense = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -9288,7 +9288,7 @@ pub fn p_WidgetOptionsRead_SingleOptionItem(bound: &[V], args: &[V]) -> R {
         if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
             v_opt_6 = V::Undef;
         } else {
-            v_port_5 = adapters::port("immutable.find", &[v_valueSchemas.clone(), proc_value(p_WidgetOptionsRead_SingleOptionItem_lambda_241, vec![v_value.clone()], "")], "valueSchemas?.find")?;
+            v_port_5 = adapters::port("immutable.find", &[v_valueSchemas.clone(), proc_value(p_WidgetOptionsRead_SingleOptionItem_lambda_272, vec![v_value.clone()], "")], "valueSchemas?.find")?;
             v_opt_6 = v_port_5.clone();
         }
         v_t_7 = v_opt_6.clone();
@@ -9346,7 +9346,7 @@ pub fn p_WidgetOptionsRead_MultiOptionsItemsBase(bound: &[V], args: &[V]) -> R {
     if truthy(&{ let t = V::Bool(strict_eq(&v_valueSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_valueSchemas) } }) {
         v_opt_6 = V::Undef;
     } else {
-        v_port_5 = adapters::port("immutable.filter", &[v_valueSchemas.clone(), proc_value(p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_335, vec![v_value.clone()], "")], "valueSchemas?.filter")?;
+        v_port_5 = adapters::port("immutable.filter", &[v_valueSchemas.clone(), proc_value(p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_350, vec![v_value.clone()], "")], "valueSchemas?.filter")?;
         v_opt_6 = v_port_5.clone();
     }
     v_activeValueSchemas = v_opt_6.clone();
@@ -9357,7 +9357,7 @@ pub fn p_WidgetOptionsRead_MultiOptionsItemsBase(bound: &[V], args: &[V]) -> R {
         v_opt_8 = v_port_7.clone();
     }
     if truthy(&V::Bool(truthy(&v_opt_8))) {
-        v_port_9 = adapters::port("immutable.map", &[v_activeValueSchemas.clone(), proc_value(p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_336, vec![v_dense.clone(), v_activeValueSchemas.clone()], "")], "activeValueSchemas.map")?;
+        v_port_9 = adapters::port("immutable.map", &[v_activeValueSchemas.clone(), proc_value(p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_351, vec![v_dense.clone(), v_activeValueSchemas.clone()], "")], "activeValueSchemas.map")?;
         v_port_10 = adapters::port("immutable.valueSeq", &[v_port_9.clone()], "")?;
         v_t_13 = v_port_10.clone();
     } else {
@@ -9370,9 +9370,9 @@ pub fn p_WidgetOptionsRead_MultiOptionsItemsBase(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// WidgetOptionsRead_SingleOptionItem_lambda_241 (packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:60#WidgetOptionsRead_SingleOptionItem_lambda_241
-pub fn p_WidgetOptionsRead_SingleOptionItem_lambda_241(bound: &[V], args: &[V]) -> R {
+/// WidgetOptionsRead_SingleOptionItem_lambda_272 (packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:60#WidgetOptionsRead_SingleOptionItem_lambda_272
+pub fn p_WidgetOptionsRead_SingleOptionItem_lambda_272(bound: &[V], args: &[V]) -> R {
     let mut v_s = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     return Ok(V::Bool(strict_eq(&member(&v_s, &crate::lit!("value"))?, &v_value)));
@@ -9380,9 +9380,9 @@ pub fn p_WidgetOptionsRead_SingleOptionItem_lambda_241(bound: &[V], args: &[V]) 
     Ok(V::Undef)
 }
 
-/// WidgetOptionsRead_MultiOptionsItemsBase_lambda_335 (packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:30#WidgetOptionsRead_MultiOptionsItemsBase_lambda_335
-pub fn p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_335(bound: &[V], args: &[V]) -> R {
+/// WidgetOptionsRead_MultiOptionsItemsBase_lambda_350 (packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:30#WidgetOptionsRead_MultiOptionsItemsBase_lambda_350
+pub fn p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_350(bound: &[V], args: &[V]) -> R {
     let mut v_v = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_r_1: V = V::Undef;
@@ -9392,9 +9392,9 @@ pub fn p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_335(bound: &[V], args: &
     Ok(V::Undef)
 }
 
-/// WidgetOptionsRead_MultiOptionsItemsBase_lambda_336 (packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:32#WidgetOptionsRead_MultiOptionsItemsBase_lambda_336
-pub fn p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_336(bound: &[V], args: &[V]) -> R {
+/// WidgetOptionsRead_MultiOptionsItemsBase_lambda_351 (packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:32#WidgetOptionsRead_MultiOptionsItemsBase_lambda_351
+pub fn p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_351(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_dense = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -9563,7 +9563,7 @@ pub fn p_WidgetTextFieldRead_StringRendererRead(bound: &[V], args: &[V]) -> R {
     v_port_19 = adapters::port("framework.element", &[declared_value(proc_value(p_TitleBoxRead_TitleBoxRead, vec![], "TitleBoxRead"), p_TitleBoxRead_TitleBoxRead as ProcFn), obj(vec![("hideTitle", v_hideTitle.clone()), ("hasInfo", v_hasInfo.clone()), ("InfoRenderer", v_InfoRenderer.clone()), ("valid", v_valid.clone()), ("errors", v_errors.clone()), ("storeKeys", v_storeKeys.clone()), ("schema", v_schema.clone())])], "")?;
     if truthy(&V::Bool(truthy(&v_multiline))) {
         if truthy(&V::Bool(strict_eq(&type_of(&v_value), &crate::lit!("string")))) {
-            v_called_20 = method_call(&v_lines, &crate::lit!("map"), &[proc_value(p_WidgetTextFieldRead_StringRendererRead_lambda_117, vec![v_lines.clone(), v_readDense.clone()], "")], false, false, "lines.map")?;
+            v_called_20 = method_call(&v_lines, &crate::lit!("map"), &[proc_value(p_WidgetTextFieldRead_StringRendererRead_lambda_148, vec![v_lines.clone(), v_readDense.clone()], "")], false, false, "lines.map")?;
             v_t_24 = v_called_20.clone();
         } else {
             v_port_21 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
@@ -9623,9 +9623,9 @@ pub fn p_WidgetTextFieldRead_NumberRendererRead(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// WidgetTextFieldRead_StringRendererRead_lambda_117 (packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:47#WidgetTextFieldRead_StringRendererRead_lambda_117
-pub fn p_WidgetTextFieldRead_StringRendererRead_lambda_117(bound: &[V], args: &[V]) -> R {
+/// WidgetTextFieldRead_StringRendererRead_lambda_148 (packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:47#WidgetTextFieldRead_StringRendererRead_lambda_148
+pub fn p_WidgetTextFieldRead_StringRendererRead_lambda_148(bound: &[V], args: &[V]) -> R {
     let mut v_line = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_lines = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -9635,71 +9635,6 @@ pub fn p_WidgetTextFieldRead_StringRendererRead_lambda_117(bound: &[V], args: &[
     v_port_1 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
     v_port_2 = adapters::port("framework.element", &[v_port_1.clone(), obj(vec![("key", v_i.clone()), ("gutterBottom", compare("lt", &v_i, &arith("sub", &member(&v_lines, &crate::lit!("length"))?, &n(1.0_f64))?)?), ("variant", (if truthy(&V::Bool(truthy(&v_readDense))) { crate::lit!("body2") } else { crate::lit!("body1") }))]), v_line.clone()], "")?;
     return Ok(v_port_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// GridItemPlugin (packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/GridItemPlugin/GridItemPlugin.tsx:54#GridItemPlugin
-pub fn p_GridItemPlugin_GridItemPlugin(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_schema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
-    let mut v_noGridProp: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
-    let mut v_isVirtual: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
-    let mut v_Next: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
-    let mut v_align: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
-    let mut v_style: V = V::Undef;
-    let mut v_t_9: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_noGrid: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_nestedNext: V = V::Undef;
-    let mut v_t_12: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
-    v_check_1 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_2 = member(&v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_2.clone();
-    v_part_3 = member(&v_props, &crate::lit!("noGrid"))?;
-    v_noGridProp = v_part_3.clone();
-    v_part_4 = member(&v_props, &crate::lit!("isVirtual"))?;
-    v_isVirtual = v_part_4.clone();
-    v_part_5 = member(&v_props, &crate::lit!("Next"))?;
-    v_Next = v_part_5.clone();
-    v_port_6 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("align")])], "schema.getIn")?;
-    v_align = v_port_6.clone();
-    v_port_7 = adapters::port("react.useMemo", &[proc_value(p_GridItemPlugin_GridItemPlugin_lambda_173, vec![v_align.clone()], ""), arr(vec![v_align.clone()])], "React.useMemo")?;
-    v_style = v_port_7.clone();
-    v_t_9 = (if truthy(&V::Bool(truthy(&v_noGridProp))) { v_noGridProp.clone() } else { v_isVirtual.clone() });
-    if truthy(&not(&V::Bool(truthy(&v_t_9)))) {
-        v_port_8 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("noGrid")])], "schema.getIn")?;
-        v_t_9 = v_port_8.clone();
-    }
-    v_noGrid = v_t_9.clone();
-    v_port_10 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone()]))?], "")?;
-    v_nestedNext = v_port_10.clone();
-    if truthy(&V::Bool(truthy(&v_noGrid))) {
-        v_t_12 = v_nestedNext.clone();
-    } else {
-        v_port_11 = adapters::port("framework.element", &[declared_value(proc_value(p_GridItemPlugin_SchemaGridItem, vec![], "SchemaGridItem"), p_GridItemPlugin_SchemaGridItem as ProcFn), obj(vec![("schema", v_schema.clone()), ("style", v_style.clone())]), v_nestedNext.clone()], "")?;
-        v_t_12 = v_port_11.clone();
-    }
-    return Ok(v_t_12.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// GridItemPlugin_GridItemPlugin_lambda_173 (packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx)
-/// @origin @ui-schema/ds-material@0.0.0/GridItemPlugin/GridItemPlugin.tsx:58#GridItemPlugin_GridItemPlugin_lambda_173
-pub fn p_GridItemPlugin_GridItemPlugin_lambda_173(bound: &[V], args: &[V]) -> R {
-    let mut v_align = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    return Ok(obj(vec![("textAlign", v_align.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -9795,6 +9730,71 @@ pub fn p_GridItemPlugin_SchemaGridItem(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
+/// GridItemPlugin (packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/GridItemPlugin/GridItemPlugin.tsx:54#GridItemPlugin
+pub fn p_GridItemPlugin_GridItemPlugin(bound: &[V], args: &[V]) -> R {
+    let mut v_props = arg(args, 0);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_schema: V = V::Undef;
+    let mut v_part_3: V = V::Undef;
+    let mut v_noGridProp: V = V::Undef;
+    let mut v_part_4: V = V::Undef;
+    let mut v_isVirtual: V = V::Undef;
+    let mut v_part_5: V = V::Undef;
+    let mut v_Next: V = V::Undef;
+    let mut v_port_6: V = V::Undef;
+    let mut v_align: V = V::Undef;
+    let mut v_port_7: V = V::Undef;
+    let mut v_style: V = V::Undef;
+    let mut v_t_9: V = V::Undef;
+    let mut v_port_8: V = V::Undef;
+    let mut v_noGrid: V = V::Undef;
+    let mut v_port_10: V = V::Undef;
+    let mut v_nestedNext: V = V::Undef;
+    let mut v_t_12: V = V::Undef;
+    let mut v_port_11: V = V::Undef;
+    v_check_1 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_2 = member(&v_props, &crate::lit!("schema"))?;
+    v_schema = v_part_2.clone();
+    v_part_3 = member(&v_props, &crate::lit!("noGrid"))?;
+    v_noGridProp = v_part_3.clone();
+    v_part_4 = member(&v_props, &crate::lit!("isVirtual"))?;
+    v_isVirtual = v_part_4.clone();
+    v_part_5 = member(&v_props, &crate::lit!("Next"))?;
+    v_Next = v_part_5.clone();
+    v_port_6 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("align")])], "schema.getIn")?;
+    v_align = v_port_6.clone();
+    v_port_7 = adapters::port("react.useMemo", &[proc_value(p_GridItemPlugin_GridItemPlugin_lambda_149, vec![v_align.clone()], ""), arr(vec![v_align.clone()])], "React.useMemo")?;
+    v_style = v_port_7.clone();
+    v_t_9 = (if truthy(&V::Bool(truthy(&v_noGridProp))) { v_noGridProp.clone() } else { v_isVirtual.clone() });
+    if truthy(&not(&V::Bool(truthy(&v_t_9)))) {
+        v_port_8 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("noGrid")])], "schema.getIn")?;
+        v_t_9 = v_port_8.clone();
+    }
+    v_noGrid = v_t_9.clone();
+    v_port_10 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone()]))?], "")?;
+    v_nestedNext = v_port_10.clone();
+    if truthy(&V::Bool(truthy(&v_noGrid))) {
+        v_t_12 = v_nestedNext.clone();
+    } else {
+        v_port_11 = adapters::port("framework.element", &[declared_value(proc_value(p_GridItemPlugin_SchemaGridItem, vec![], "SchemaGridItem"), p_GridItemPlugin_SchemaGridItem as ProcFn), obj(vec![("schema", v_schema.clone()), ("style", v_style.clone())]), v_nestedNext.clone()], "")?;
+        v_t_12 = v_port_11.clone();
+    }
+    return Ok(v_t_12.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// GridItemPlugin_GridItemPlugin_lambda_149 (packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx)
+/// @origin @ui-schema/ds-material@0.0.0/GridItemPlugin/GridItemPlugin.tsx:58#GridItemPlugin_GridItemPlugin_lambda_149
+pub fn p_GridItemPlugin_GridItemPlugin_lambda_149(bound: &[V], args: &[V]) -> R {
+    let mut v_align = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    return Ok(obj(vec![("textAlign", v_align.clone())]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
 /// GroupRenderer (packages/ds-material/src/GroupRenderer/GroupRenderer.tsx)
 /// @origin @ui-schema/ds-material@0.0.0/GroupRenderer/GroupRenderer.tsx:8#GroupRenderer
 pub fn p_GroupRenderer_GroupRenderer(bound: &[V], args: &[V]) -> R {
@@ -9860,94 +9860,94 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "TableContext_TableContext_value" => Some((p_TableContext_TableContext_value as ProcFn, &[])),
         "TableContext_withTable" => Some((p_TableContext_withTable as ProcFn, &["Component"])),
         "TableContext_useTable" => Some((p_TableContext_useTable as ProcFn, &[])),
-        "TableContext_withTable_lambda_56" => Some((p_TableContext_withTable_lambda_56 as ProcFn, &["p", "Component"])),
+        "TableContext_withTable_lambda_87" => Some((p_TableContext_withTable_lambda_87 as ProcFn, &["p", "Component"])),
         "TableFooter_TableFooterErrorsBase" => Some((p_TableFooter_TableFooterErrorsBase as ProcFn, &["arg_0"])),
         "TableFooter_TableFooterErrors_value" => Some((p_TableFooter_TableFooterErrors_value as ProcFn, &[])),
         "TableFooter_TableFooterBase" => Some((p_TableFooter_TableFooterBase as ProcFn, &["arg_0"])),
         "TableFooter_TableFooter_value" => Some((p_TableFooter_TableFooter_value as ProcFn, &[])),
-        "TableFooter_TableFooterBase_lambda_57" => Some((p_TableFooter_TableFooterBase_lambda_57 as ProcFn, &["rows", "setPage", "listSizeCurrent", "onChange", "storeKeys", "schema"])),
-        "TableFooter_TableFooterBase_lambda_58" => Some((p_TableFooter_TableFooterBase_lambda_58 as ProcFn, &["_e", "p", "setPage"])),
-        "TableFooter_TableFooterBase_lambda_59" => Some((p_TableFooter_TableFooterBase_lambda_59 as ProcFn, &["e", "setPage", "setRows"])),
-        "TableFooter_TableFooterBase_lambda_60" => Some((p_TableFooter_TableFooterBase_lambda_60 as ProcFn, &["arg_0", "t"])),
+        "TableFooter_TableFooterBase_lambda_88" => Some((p_TableFooter_TableFooterBase_lambda_88 as ProcFn, &["rows", "setPage", "listSizeCurrent", "onChange", "storeKeys", "schema"])),
+        "TableFooter_TableFooterBase_lambda_89" => Some((p_TableFooter_TableFooterBase_lambda_89 as ProcFn, &["_e", "p", "setPage"])),
+        "TableFooter_TableFooterBase_lambda_90" => Some((p_TableFooter_TableFooterBase_lambda_90 as ProcFn, &["e", "setPage", "setRows"])),
+        "TableFooter_TableFooterBase_lambda_91" => Some((p_TableFooter_TableFooterBase_lambda_91 as ProcFn, &["arg_0", "t"])),
         "TableHeader_TableHeader" => Some((p_TableHeader_TableHeader as ProcFn, &["arg_0"])),
-        "TableHeader_TableHeader_lambda_61" => Some((p_TableHeader_TableHeader_lambda_61 as ProcFn, &["key", "scope_8"])),
-        "TableHeader_TableHeader_lambda_62" => Some((p_TableHeader_TableHeader_lambda_62 as ProcFn, &["item", "j", "uid", "storeKeys", "schema"])),
-        "TableHeader_TableHeader_lambda_62_lambda_224" => Some((p_TableHeader_TableHeader_lambda_62_lambda_224 as ProcFn, &["key", "i", "item", "storeKeys", "j"])),
+        "TableHeader_TableHeader_lambda_92" => Some((p_TableHeader_TableHeader_lambda_92 as ProcFn, &["key", "scope_8"])),
+        "TableHeader_TableHeader_lambda_93" => Some((p_TableHeader_TableHeader_lambda_93 as ProcFn, &["item", "j", "uid", "storeKeys", "schema"])),
+        "TableHeader_TableHeader_lambda_93_lambda_255" => Some((p_TableHeader_TableHeader_lambda_93_lambda_255 as ProcFn, &["key", "i", "item", "storeKeys", "j"])),
         "TablePaginationActions_TablePaginationActions" => Some((p_TablePaginationActions_TablePaginationActions as ProcFn, &["props"])),
-        "TablePaginationActions_TablePaginationActions_lambda_63" => Some((p_TablePaginationActions_TablePaginationActions_lambda_63 as ProcFn, &["event", "onPageChange"])),
-        "TablePaginationActions_TablePaginationActions_lambda_64" => Some((p_TablePaginationActions_TablePaginationActions_lambda_64 as ProcFn, &["event", "onPageChange", "page"])),
-        "TablePaginationActions_TablePaginationActions_lambda_65" => Some((p_TablePaginationActions_TablePaginationActions_lambda_65 as ProcFn, &["event", "onPageChange", "page"])),
-        "TablePaginationActions_TablePaginationActions_lambda_66" => Some((p_TablePaginationActions_TablePaginationActions_lambda_66 as ProcFn, &["event", "onPageChange", "count_", "rowsPerPage"])),
+        "TablePaginationActions_TablePaginationActions_lambda_94" => Some((p_TablePaginationActions_TablePaginationActions_lambda_94 as ProcFn, &["event", "onPageChange"])),
+        "TablePaginationActions_TablePaginationActions_lambda_95" => Some((p_TablePaginationActions_TablePaginationActions_lambda_95 as ProcFn, &["event", "onPageChange", "page"])),
+        "TablePaginationActions_TablePaginationActions_lambda_96" => Some((p_TablePaginationActions_TablePaginationActions_lambda_96 as ProcFn, &["event", "onPageChange", "page"])),
+        "TablePaginationActions_TablePaginationActions_lambda_97" => Some((p_TablePaginationActions_TablePaginationActions_lambda_97 as ProcFn, &["event", "onPageChange", "count_", "rowsPerPage"])),
         "TableRenderer_TableRendererBase" => Some((p_TableRenderer_TableRendererBase as ProcFn, &["arg_0"])),
         "TableRenderer_TableRendererBaseMemo_value" => Some((p_TableRenderer_TableRendererBaseMemo_value as ProcFn, &[])),
         "TableRenderer_TableRendererExtractor" => Some((p_TableRenderer_TableRendererExtractor as ProcFn, &["arg_0"])),
         "TableRenderer_TableRendererMemo_value" => Some((p_TableRenderer_TableRendererMemo_value as ProcFn, &[])),
         "TableRenderer_TableRenderer_value" => Some((p_TableRenderer_TableRenderer_value as ProcFn, &[])),
-        "TableRenderer_TableRendererBase_lambda_67" => Some((p_TableRenderer_TableRendererBase_lambda_67 as ProcFn, &["schema", "resource"])),
-        "TableRenderer_TableRendererBase_lambda_68" => Some((p_TableRenderer_TableRendererBase_lambda_68 as ProcFn, &["p"])),
-        "TableRenderer_TableRendererBase_lambda_69" => Some((p_TableRenderer_TableRendererBase_lambda_69 as ProcFn, &["p"])),
-        "TableRenderer_TableRendererBase_lambda_70" => Some((p_TableRenderer_TableRendererBase_lambda_70 as ProcFn, &["p"])),
-        "TableRenderer_TableRendererBase_lambda_71" => Some((p_TableRenderer_TableRendererBase_lambda_71 as ProcFn, &["_val", "i", "currentRowsStartVisible", "currentRows", "TableRowRenderer", "storeKeys", "itemsSchema", "schema", "binding", "setPage", "rows", "required", "uid", "dense"])),
+        "TableRenderer_TableRendererBase_lambda_98" => Some((p_TableRenderer_TableRendererBase_lambda_98 as ProcFn, &["schema", "resource"])),
+        "TableRenderer_TableRendererBase_lambda_99" => Some((p_TableRenderer_TableRendererBase_lambda_99 as ProcFn, &["p"])),
+        "TableRenderer_TableRendererBase_lambda_100" => Some((p_TableRenderer_TableRendererBase_lambda_100 as ProcFn, &["p"])),
+        "TableRenderer_TableRendererBase_lambda_101" => Some((p_TableRenderer_TableRendererBase_lambda_101 as ProcFn, &["p"])),
+        "TableRenderer_TableRendererBase_lambda_102" => Some((p_TableRenderer_TableRendererBase_lambda_102 as ProcFn, &["_val", "i", "currentRowsStartVisible", "currentRows", "TableRowRenderer", "storeKeys", "itemsSchema", "schema", "binding", "setPage", "rows", "required", "uid", "dense"])),
         "TableRowActionDelete_TableRowActionDelete" => Some((p_TableRowActionDelete_TableRowActionDelete as ProcFn, &["arg_0"])),
-        "TableRowActionDelete_TableRowActionDelete_lambda_72" => Some((p_TableRowActionDelete_TableRowActionDelete_lambda_72 as ProcFn, &["onChange", "storeKeys", "index", "showRows", "setPage", "deleteOnEmpty"])),
-        "TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225" => Some((p_TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225 as ProcFn, &["arg_0", "showRows", "setPage"])),
-        "TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225_lambda_321" => Some((p_TableRowActionDelete_TableRowActionDelete_lambda_72_lambda_225_lambda_321 as ProcFn, &["p", "value", "showRows"])),
+        "TableRowActionDelete_TableRowActionDelete_lambda_103" => Some((p_TableRowActionDelete_TableRowActionDelete_lambda_103 as ProcFn, &["onChange", "storeKeys", "index", "showRows", "setPage", "deleteOnEmpty"])),
+        "TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256" => Some((p_TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256 as ProcFn, &["arg_0", "showRows", "setPage"])),
+        "TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256_lambda_336" => Some((p_TableRowActionDelete_TableRowActionDelete_lambda_103_lambda_256_lambda_336 as ProcFn, &["p", "value", "showRows"])),
         "TableRowRenderer_TableRowRenderer" => Some((p_TableRowRenderer_TableRowRenderer as ProcFn, &["arg_0"])),
         "TableRowRenderer_useStyles" => Some((p_TableRowRenderer_useStyles as ProcFn, &["theme", "arg_1"])),
-        "TableRowRenderer_TableRowRenderer_lambda_73" => Some((p_TableRowRenderer_TableRowRenderer_lambda_73 as ProcFn, &["key", "scope_13"])),
-        "TableRowRenderer_TableRowRenderer_lambda_74" => Some((p_TableRowRenderer_TableRowRenderer_lambda_74 as ProcFn, &["item", "j", "storeKeys", "schema", "styles", "GroupRenderer", "showValidity", "readOnly", "binding", "uid"])),
+        "TableRowRenderer_TableRowRenderer_lambda_104" => Some((p_TableRowRenderer_TableRowRenderer_lambda_104 as ProcFn, &["key", "scope_13"])),
+        "TableRowRenderer_TableRowRenderer_lambda_105" => Some((p_TableRowRenderer_TableRowRenderer_lambda_105 as ProcFn, &["item", "j", "storeKeys", "schema", "styles", "GroupRenderer", "showValidity", "readOnly", "binding", "uid"])),
         "TableRowRenderer_WidgetEngineMemo_value" => Some((p_TableRowRenderer_WidgetEngineMemo_value as ProcFn, &[])),
         "GenericListContent_GenericListContent" => Some((p_GenericListContent_GenericListContent as ProcFn, &["arg_0"])),
-        "GenericListContent_GenericListContent_lambda_75" => Some((p_GenericListContent_GenericListContent_lambda_75 as ProcFn, &["_val", "i", "ComponentItem", "listSize", "storeKeys", "schema", "onChange", "required", "deleteBtnSize", "notSortable", "notDeletable", "showValidity", "ComponentItemPos", "ComponentItemMore"])),
+        "GenericListContent_GenericListContent_lambda_106" => Some((p_GenericListContent_GenericListContent_lambda_106 as ProcFn, &["_val", "i", "ComponentItem", "listSize", "storeKeys", "schema", "onChange", "required", "deleteBtnSize", "notSortable", "notDeletable", "showValidity", "ComponentItemPos", "ComponentItemMore"])),
         "GenericListFooter_GenericListFooter" => Some((p_GenericListFooter_GenericListFooter as ProcFn, &["arg_0"])),
-        "GenericListFooter_GenericListFooter_lambda_76" => Some((p_GenericListFooter_GenericListFooter_lambda_76 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
+        "GenericListFooter_GenericListFooter_lambda_107" => Some((p_GenericListFooter_GenericListFooter_lambda_107 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
         "GenericListItem_GenericListItemBase" => Some((p_GenericListItem_GenericListItemBase as ProcFn, &["arg_0"])),
         "GenericListItem_GenericListItem_value" => Some((p_GenericListItem_GenericListItem_value as ProcFn, &[])),
-        "GenericListItem_GenericListItemBase_lambda_77" => Some((p_GenericListItem_GenericListItemBase_lambda_77 as ProcFn, &["item", "j", "showValidity", "ownKeys", "schema"])),
+        "GenericListItem_GenericListItemBase_lambda_108" => Some((p_GenericListItem_GenericListItemBase_lambda_108 as ProcFn, &["item", "j", "showValidity", "ownKeys", "schema"])),
         "GenericListItemMore_GenericListItemMore" => Some((p_GenericListItemMore_GenericListItemMore as ProcFn, &["arg_0"])),
-        "GenericListItemMore_GenericListItemMore_lambda_78" => Some((p_GenericListItemMore_GenericListItemMore_lambda_78 as ProcFn, &["onChange", "storeKeys", "index", "schema", "listRequired"])),
+        "GenericListItemMore_GenericListItemMore_lambda_109" => Some((p_GenericListItemMore_GenericListItemMore_lambda_109 as ProcFn, &["onChange", "storeKeys", "index", "schema", "listRequired"])),
         "GenericListItemPos_GenericListItemPos" => Some((p_GenericListItemPos_GenericListItemPos as ProcFn, &["arg_0"])),
-        "GenericListItemPos_GenericListItemPos_lambda_79" => Some((p_GenericListItemPos_GenericListItemPos_lambda_79 as ProcFn, &["onChange", "storeKeys", "index", "schema", "listRequired"])),
-        "GenericListItemPos_GenericListItemPos_lambda_80" => Some((p_GenericListItemPos_GenericListItemPos_lambda_80 as ProcFn, &["onChange", "storeKeys", "index", "schema", "listRequired"])),
+        "GenericListItemPos_GenericListItemPos_lambda_110" => Some((p_GenericListItemPos_GenericListItemPos_lambda_110 as ProcFn, &["onChange", "storeKeys", "index", "schema", "listRequired"])),
+        "GenericListItemPos_GenericListItemPos_lambda_111" => Some((p_GenericListItemPos_GenericListItemPos_lambda_111 as ProcFn, &["onChange", "storeKeys", "index", "schema", "listRequired"])),
         "ds_material_src_Binding_Components_Components_bindingComponents_value" => Some((p_ds_material_src_Binding_Components_Components_bindingComponents_value as ProcFn, &[])),
         "ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value" => Some((p_ds_material_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value as ProcFn, &[])),
         "ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value" => Some((p_ds_material_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value as ProcFn, &[])),
         "InfoRenderer_InfoRenderer" => Some((p_InfoRenderer_InfoRenderer as ProcFn, &["arg_0"])),
-        "InfoRenderer_InfoRenderer_lambda_81" => Some((p_InfoRenderer_InfoRenderer_lambda_81 as ProcFn, &["line", "i"])),
-        "InfoRenderer_InfoRenderer_lambda_82" => Some((p_InfoRenderer_InfoRenderer_lambda_82 as ProcFn, &["setOpen"])),
-        "InfoRenderer_InfoRenderer_lambda_83" => Some((p_InfoRenderer_InfoRenderer_lambda_83 as ProcFn, &["setOpen"])),
-        "InfoRenderer_InfoRenderer_lambda_84" => Some((p_InfoRenderer_InfoRenderer_lambda_84 as ProcFn, &["setOpen"])),
-        "InfoRenderer_InfoRenderer_lambda_85" => Some((p_InfoRenderer_InfoRenderer_lambda_85 as ProcFn, &["setOpen"])),
-        "InfoRenderer_InfoRenderer_lambda_83_lambda_226" => Some((p_InfoRenderer_InfoRenderer_lambda_83_lambda_226 as ProcFn, &["o"])),
+        "InfoRenderer_InfoRenderer_lambda_112" => Some((p_InfoRenderer_InfoRenderer_lambda_112 as ProcFn, &["line", "i"])),
+        "InfoRenderer_InfoRenderer_lambda_113" => Some((p_InfoRenderer_InfoRenderer_lambda_113 as ProcFn, &["setOpen"])),
+        "InfoRenderer_InfoRenderer_lambda_114" => Some((p_InfoRenderer_InfoRenderer_lambda_114 as ProcFn, &["setOpen"])),
+        "InfoRenderer_InfoRenderer_lambda_115" => Some((p_InfoRenderer_InfoRenderer_lambda_115 as ProcFn, &["setOpen"])),
+        "InfoRenderer_InfoRenderer_lambda_116" => Some((p_InfoRenderer_InfoRenderer_lambda_116 as ProcFn, &["setOpen"])),
+        "InfoRenderer_InfoRenderer_lambda_114_lambda_257" => Some((p_InfoRenderer_InfoRenderer_lambda_114_lambda_257 as ProcFn, &["o"])),
         "ListButton_ListButton" => Some((p_ListButton_ListButton as ProcFn, &["arg_0"])),
         "ds_material_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText" => Some((p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText as ProcFn, &["arg_0"])),
         "ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText" => Some((p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn, &["arg_0"])),
-        "ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_86" => Some((p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_86 as ProcFn, &["err", "i", "schema"])),
+        "ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_117" => Some((p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_117 as ProcFn, &["err", "i", "schema"])),
         "TitleBoxRead_TitleBoxRead" => Some((p_TitleBoxRead_TitleBoxRead as ProcFn, &["arg_0"])),
         "Tooltip_AccessTooltipIcon" => Some((p_Tooltip_AccessTooltipIcon as ProcFn, &["arg_0"])),
         "ErrorFallback_ErrorFallback" => Some((p_ErrorFallback_ErrorFallback as ProcFn, &["arg_0"])),
         "ds_material_src_Grid_Grid_SchemaGridItemLegacy" => Some((p_ds_material_src_Grid_Grid_SchemaGridItemLegacy as ProcFn, &["arg_0"])),
         "ds_material_src_Grid_Grid_SchemaGridHandler" => Some((p_ds_material_src_Grid_Grid_SchemaGridHandler as ProcFn, &["props"])),
-        "ds_material_src_Grid_Grid_SchemaGridHandler_lambda_87" => Some((p_ds_material_src_Grid_Grid_SchemaGridHandler_lambda_87 as ProcFn, &["align"])),
+        "ds_material_src_Grid_Grid_SchemaGridHandler_lambda_118" => Some((p_ds_material_src_Grid_Grid_SchemaGridHandler_lambda_118 as ProcFn, &["align"])),
         "convertStringToNumber_convertStringToNumber" => Some((p_convertStringToNumber_convertStringToNumber as ProcFn, &["value", "type"])),
         "forbidInvalidNumber_forbidInvalidNumber" => Some((p_forbidInvalidNumber_forbidInvalidNumber as ProcFn, &["e", "type"])),
         "forbidInvalidNumber_numberKeys_value" => Some((p_forbidInvalidNumber_numberKeys_value as ProcFn, &[])),
         "useOptionsFromSchema_getOptionsFromSchema" => Some((p_useOptionsFromSchema_getOptionsFromSchema as ProcFn, &["storeKeys", "schema"])),
         "useOptionsFromSchema_useOptionsFromSchema" => Some((p_useOptionsFromSchema_useOptionsFromSchema as ProcFn, &["storeKeys", "schema"])),
-        "useOptionsFromSchema_getOptionsFromSchema_lambda_88" => Some((p_useOptionsFromSchema_getOptionsFromSchema_lambda_88 as ProcFn, &["enumVal", "schema", "storeKeys", "ttEnum"])),
+        "useOptionsFromSchema_getOptionsFromSchema_lambda_119" => Some((p_useOptionsFromSchema_getOptionsFromSchema_lambda_119 as ProcFn, &["enumVal", "schema", "storeKeys", "ttEnum"])),
         "useOptionsFromSchema_flattenSchemaOptions" => Some((p_useOptionsFromSchema_flattenSchemaOptions as ProcFn, &["schema", "tt"])),
-        "useOptionsFromSchema_getOptionsFromSchema_lambda_89" => Some((p_useOptionsFromSchema_getOptionsFromSchema_lambda_89 as ProcFn, &["o"])),
-        "useOptionsFromSchema_getOptionsFromSchema_lambda_90" => Some((p_useOptionsFromSchema_getOptionsFromSchema_lambda_90 as ProcFn, &["group"])),
-        "useOptionsFromSchema_getOptionsFromSchema_lambda_91" => Some((p_useOptionsFromSchema_getOptionsFromSchema_lambda_91 as ProcFn, &["vs"])),
-        "useOptionsFromSchema_flattenSchemaOptions_lambda_227" => Some((p_useOptionsFromSchema_flattenSchemaOptions_lambda_227 as ProcFn, &["subSchema", "schema", "tt"])),
-        "useOptionsFromSchema_flattenSchemaOptions_lambda_228" => Some((p_useOptionsFromSchema_flattenSchemaOptions_lambda_228 as ProcFn, &["subSchema", "schema", "tt"])),
+        "useOptionsFromSchema_getOptionsFromSchema_lambda_120" => Some((p_useOptionsFromSchema_getOptionsFromSchema_lambda_120 as ProcFn, &["o"])),
+        "useOptionsFromSchema_getOptionsFromSchema_lambda_121" => Some((p_useOptionsFromSchema_getOptionsFromSchema_lambda_121 as ProcFn, &["group"])),
+        "useOptionsFromSchema_getOptionsFromSchema_lambda_122" => Some((p_useOptionsFromSchema_getOptionsFromSchema_lambda_122 as ProcFn, &["vs"])),
+        "useOptionsFromSchema_flattenSchemaOptions_lambda_258" => Some((p_useOptionsFromSchema_flattenSchemaOptions_lambda_258 as ProcFn, &["subSchema", "schema", "tt"])),
+        "useOptionsFromSchema_flattenSchemaOptions_lambda_259" => Some((p_useOptionsFromSchema_flattenSchemaOptions_lambda_259 as ProcFn, &["subSchema", "schema", "tt"])),
         "Accordions_AccordionStack_value" => Some((p_Accordions_AccordionStack_value as ProcFn, &[])),
         "Accordions_AccordionsRendererBase" => Some((p_Accordions_AccordionsRendererBase as ProcFn, &["arg_0"])),
         "Accordions_AccordionsRenderer_value" => Some((p_Accordions_AccordionsRenderer_value as ProcFn, &[])),
         "Accordions_AccordionStackBase" => Some((p_Accordions_AccordionStackBase as ProcFn, &["arg_0"])),
-        "Accordions_AccordionsRendererBase_lambda_92" => Some((p_Accordions_AccordionsRendererBase_lambda_92 as ProcFn, &["childSchema", "childKey", "props", "schema", "storeKeys", "open", "setOpen", "showValidity", "store"])),
-        "Accordions_AccordionStackBase_lambda_229" => Some((p_Accordions_AccordionStackBase_lambda_229 as ProcFn, &["setOpen", "ownKey"])),
-        "Accordions_AccordionStackBase_lambda_229_lambda_322" => Some((p_Accordions_AccordionStackBase_lambda_229_lambda_322 as ProcFn, &["k", "ownKey"])),
+        "Accordions_AccordionsRendererBase_lambda_123" => Some((p_Accordions_AccordionsRendererBase_lambda_123 as ProcFn, &["childSchema", "childKey", "props", "schema", "storeKeys", "open", "setOpen", "showValidity", "store"])),
+        "Accordions_AccordionStackBase_lambda_260" => Some((p_Accordions_AccordionStackBase_lambda_260 as ProcFn, &["setOpen", "ownKey"])),
+        "Accordions_AccordionStackBase_lambda_260_lambda_337" => Some((p_Accordions_AccordionStackBase_lambda_260_lambda_337 as ProcFn, &["k", "ownKey"])),
         "Card_CardRenderer" => Some((p_Card_CardRenderer as ProcFn, &["props"])),
         "FormGroup_FormGroupBase" => Some((p_FormGroup_FormGroupBase as ProcFn, &["props"])),
         "FormGroup_FormGroup_value" => Some((p_FormGroup_FormGroup_value as ProcFn, &[])),
@@ -9955,62 +9955,62 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "GenericList_GenericList" => Some((p_GenericList_GenericList as ProcFn, &["arg_0"])),
         "LabelBox_LabelBox" => Some((p_LabelBox_LabelBox as ProcFn, &["props"])),
         "NumberSlider_NumberSlider" => Some((p_NumberSlider_NumberSlider as ProcFn, &["arg_0"])),
-        "NumberSlider_NumberSlider_lambda_93" => Some((p_NumberSlider_NumberSlider_lambda_93 as ProcFn, &["scope_4"])),
+        "NumberSlider_NumberSlider_lambda_124" => Some((p_NumberSlider_NumberSlider_lambda_124 as ProcFn, &["scope_4"])),
         "NumberSlider_ValueNumberSliderRenderer_value" => Some((p_NumberSlider_ValueNumberSliderRenderer_value as ProcFn, &[])),
         "NumberSlider_NumberSliderRenderer" => Some((p_NumberSlider_NumberSliderRenderer as ProcFn, &["arg_0"])),
-        "NumberSlider_NumberSliderRenderer_lambda_230" => Some((p_NumberSlider_NumberSliderRenderer_lambda_230 as ProcFn, &["valueSingle", "marksLabel"])),
-        "NumberSlider_NumberSliderRenderer_lambda_231" => Some((p_NumberSlider_NumberSliderRenderer_lambda_231 as ProcFn, &["markValue", "marks", "valuetext"])),
+        "NumberSlider_NumberSliderRenderer_lambda_261" => Some((p_NumberSlider_NumberSliderRenderer_lambda_261 as ProcFn, &["valueSingle", "marksLabel"])),
+        "NumberSlider_NumberSliderRenderer_lambda_262" => Some((p_NumberSlider_NumberSliderRenderer_lambda_262 as ProcFn, &["markValue", "marks", "valuetext"])),
         "NumberSlider_ThumbComponent" => Some((p_NumberSlider_ThumbComponent as ProcFn, &["arg_0"])),
-        "NumberSlider_NumberSliderRenderer_lambda_232" => Some((p_NumberSlider_NumberSliderRenderer_lambda_232 as ProcFn, &["index", "onChange", "storeKeys", "schema", "required"])),
-        "NumberSlider_NumberSliderRenderer_lambda_233" => Some((p_NumberSlider_NumberSliderRenderer_lambda_233 as ProcFn, &["e", "newValue", "listMode", "schema", "onChange", "storeKeys", "required"])),
-        "NumberSlider_NumberSliderRenderer_lambda_234" => Some((p_NumberSlider_NumberSliderRenderer_lambda_234 as ProcFn, &["onChange", "storeKeys", "min", "defaultVal", "schema", "required"])),
-        "NumberSlider_ThumbComponent_lambda_323" => Some((p_NumberSlider_ThumbComponent_lambda_323 as ProcFn, &["setHover"])),
-        "NumberSlider_ThumbComponent_lambda_324" => Some((p_NumberSlider_ThumbComponent_lambda_324 as ProcFn, &["setHover"])),
-        "NumberSlider_ThumbComponent_lambda_325" => Some((p_NumberSlider_ThumbComponent_lambda_325 as ProcFn, &["setHover"])),
-        "NumberSlider_ThumbComponent_lambda_326" => Some((p_NumberSlider_ThumbComponent_lambda_326 as ProcFn, &["setHover"])),
-        "NumberSlider_ThumbComponent_lambda_327" => Some((p_NumberSlider_ThumbComponent_lambda_327 as ProcFn, &["onDelete", "p"])),
-        "NumberSlider_NumberSliderRenderer_lambda_232_lambda_328" => Some((p_NumberSlider_NumberSliderRenderer_lambda_232_lambda_328 as ProcFn, &["arg_0", "index"])),
-        "NumberSlider_NumberSliderRenderer_lambda_233_lambda_329" => Some((p_NumberSlider_NumberSliderRenderer_lambda_233_lambda_329 as ProcFn, &["listMode", "newValue"])),
-        "NumberSlider_NumberSliderRenderer_lambda_234_lambda_330" => Some((p_NumberSlider_NumberSliderRenderer_lambda_234_lambda_330 as ProcFn, &["arg_0", "min", "defaultVal"])),
+        "NumberSlider_NumberSliderRenderer_lambda_263" => Some((p_NumberSlider_NumberSliderRenderer_lambda_263 as ProcFn, &["index", "onChange", "storeKeys", "schema", "required"])),
+        "NumberSlider_NumberSliderRenderer_lambda_264" => Some((p_NumberSlider_NumberSliderRenderer_lambda_264 as ProcFn, &["e", "newValue", "listMode", "schema", "onChange", "storeKeys", "required"])),
+        "NumberSlider_NumberSliderRenderer_lambda_265" => Some((p_NumberSlider_NumberSliderRenderer_lambda_265 as ProcFn, &["onChange", "storeKeys", "min", "defaultVal", "schema", "required"])),
+        "NumberSlider_ThumbComponent_lambda_338" => Some((p_NumberSlider_ThumbComponent_lambda_338 as ProcFn, &["setHover"])),
+        "NumberSlider_ThumbComponent_lambda_339" => Some((p_NumberSlider_ThumbComponent_lambda_339 as ProcFn, &["setHover"])),
+        "NumberSlider_ThumbComponent_lambda_340" => Some((p_NumberSlider_ThumbComponent_lambda_340 as ProcFn, &["setHover"])),
+        "NumberSlider_ThumbComponent_lambda_341" => Some((p_NumberSlider_ThumbComponent_lambda_341 as ProcFn, &["setHover"])),
+        "NumberSlider_ThumbComponent_lambda_342" => Some((p_NumberSlider_ThumbComponent_lambda_342 as ProcFn, &["onDelete", "p"])),
+        "NumberSlider_NumberSliderRenderer_lambda_263_lambda_343" => Some((p_NumberSlider_NumberSliderRenderer_lambda_263_lambda_343 as ProcFn, &["arg_0", "index"])),
+        "NumberSlider_NumberSliderRenderer_lambda_264_lambda_344" => Some((p_NumberSlider_NumberSliderRenderer_lambda_264_lambda_344 as ProcFn, &["listMode", "newValue"])),
+        "NumberSlider_NumberSliderRenderer_lambda_265_lambda_345" => Some((p_NumberSlider_NumberSliderRenderer_lambda_265_lambda_345 as ProcFn, &["arg_0", "min", "defaultVal"])),
         "ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer" => Some((p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer as ProcFn, &["arg_0"])),
-        "ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94" => Some((p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
-        "ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94_lambda_235" => Some((p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_94_lambda_235 as ProcFn, &["arg_0"])),
+        "ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125" => Some((p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
+        "ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125_lambda_266" => Some((p_ds_material_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_125_lambda_266 as ProcFn, &["arg_0"])),
         "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck as ProcFn, &["arg_0"])),
         "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValues_value as ProcFn, &[])),
         "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase as ProcFn, &["arg_0"])),
-        "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331 as ProcFn, &["arg_0", "i", "value", "disabled", "storeKeys", "keysToName", "onChange", "parentSchema", "required"])),
+        "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346 as ProcFn, &["arg_0", "i", "value", "disabled", "storeKeys", "keysToName", "onChange", "parentSchema", "required"])),
         "ds_material_src_Widgets_OptionsCheck_OptionsCheck_checkActive" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_checkActive as ProcFn, &["list", "name"])),
         "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionCheck" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionCheck as ProcFn, &["arg_0"])),
-        "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365 as ProcFn, &["onChange", "storeKeys", "oneOfVal", "parentSchema", "required"])),
-        "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365_lambda_384" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_331_lambda_365_lambda_384 as ProcFn, &["arg_0", "oneOfVal"])),
+        "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380 as ProcFn, &["onChange", "storeKeys", "oneOfVal", "parentSchema", "required"])),
+        "ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380_lambda_399" => Some((p_ds_material_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValuesBase_lambda_346_lambda_380_lambda_399 as ProcFn, &["arg_0", "oneOfVal"])),
         "ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio" => Some((p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio as ProcFn, &["arg_0"])),
-        "ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95" => Some((p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95 as ProcFn, &["arg_0", "i", "schema", "value", "activeValue", "keysToName", "storeKeys", "onChange", "required"])),
-        "ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95_lambda_236" => Some((p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_95_lambda_236 as ProcFn, &["valueSchema", "onChange", "storeKeys", "required", "value"])),
+        "ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126" => Some((p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126 as ProcFn, &["arg_0", "i", "schema", "value", "activeValue", "keysToName", "storeKeys", "onChange", "required"])),
+        "ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126_lambda_267" => Some((p_ds_material_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_126_lambda_267 as ProcFn, &["valueSchema", "onChange", "storeKeys", "required", "value"])),
         "ds_material_src_Widgets_Select_Select_Select" => Some((p_ds_material_src_Widgets_Select_Select_Select as ProcFn, &["arg_0"])),
-        "ds_material_src_Widgets_Select_Select_Select_lambda_96" => Some((p_ds_material_src_Widgets_Select_Select_Select_lambda_96 as ProcFn, &["selected", "valueSchemas", "t"])),
-        "ds_material_src_Widgets_Select_Select_Select_lambda_97" => Some((p_ds_material_src_Widgets_Select_Select_Select_lambda_97 as ProcFn, &["e", "schema", "onChange", "storeKeys", "required"])),
-        "ds_material_src_Widgets_Select_Select_Select_lambda_98" => Some((p_ds_material_src_Widgets_Select_Select_Select_lambda_98 as ProcFn, &["arg_0", "i", "value", "denseOptions", "schema"])),
-        "ds_material_src_Widgets_Select_Select_Select_lambda_96_lambda_237" => Some((p_ds_material_src_Widgets_Select_Select_Select_lambda_96_lambda_237 as ProcFn, &["oof", "selected"])),
+        "ds_material_src_Widgets_Select_Select_Select_lambda_127" => Some((p_ds_material_src_Widgets_Select_Select_Select_lambda_127 as ProcFn, &["selected", "valueSchemas", "t"])),
+        "ds_material_src_Widgets_Select_Select_Select_lambda_128" => Some((p_ds_material_src_Widgets_Select_Select_Select_lambda_128 as ProcFn, &["e", "schema", "onChange", "storeKeys", "required"])),
+        "ds_material_src_Widgets_Select_Select_Select_lambda_129" => Some((p_ds_material_src_Widgets_Select_Select_Select_lambda_129 as ProcFn, &["arg_0", "i", "value", "denseOptions", "schema"])),
+        "ds_material_src_Widgets_Select_Select_Select_lambda_127_lambda_268" => Some((p_ds_material_src_Widgets_Select_Select_Select_lambda_127_lambda_268 as ProcFn, &["oof", "selected"])),
         "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase as ProcFn, &["arg_0"])),
         "ds_material_src_Widgets_Select_SelectMulti_SelectMulti_value" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMulti_value as ProcFn, &[])),
-        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99 as ProcFn, &["selected", "valueSchemas", "t"])),
-        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_100" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_100 as ProcFn, &["e", "schema", "onChange", "storeKeys", "required"])),
-        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_101" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_101 as ProcFn, &["arg_0", "i", "value", "denseOptions", "schema", "currentValue"])),
-        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238 as ProcFn, &["s", "valueSchemas", "t"])),
-        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238_lambda_332" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_99_lambda_238_lambda_332 as ProcFn, &["oof", "s"])),
+        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130 as ProcFn, &["selected", "valueSchemas", "t"])),
+        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131 as ProcFn, &["e", "schema", "onChange", "storeKeys", "required"])),
+        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_132" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_132 as ProcFn, &["arg_0", "i", "value", "denseOptions", "schema", "currentValue"])),
+        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269 as ProcFn, &["s", "valueSchemas", "t"])),
+        "ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269_lambda_347" => Some((p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_130_lambda_269_lambda_347 as ProcFn, &["oof", "s"])),
         "SelectChips_SelectChipsBase" => Some((p_SelectChips_SelectChipsBase as ProcFn, &["arg_0"])),
         "SelectChips_SelectChips_value" => Some((p_SelectChips_SelectChips_value as ProcFn, &[])),
-        "SelectChips_SelectChipsBase_lambda_102" => Some((p_SelectChips_SelectChipsBase_lambda_102 as ProcFn, &["arg_0", "schema", "currentValue", "onChange", "storeKeys", "required", "value"])),
-        "SelectChips_SelectChipsBase_lambda_102_lambda_239" => Some((p_SelectChips_SelectChipsBase_lambda_102_lambda_239 as ProcFn, &["schema", "itemSchema", "onChange", "storeKeys", "required", "value", "itemValue"])),
-        "SelectChips_SelectChipsBase_lambda_102_lambda_239_lambda_334" => Some((p_SelectChips_SelectChipsBase_lambda_102_lambda_239_lambda_334 as ProcFn, &["arg_0", "value", "itemValue"])),
+        "SelectChips_SelectChipsBase_lambda_133" => Some((p_SelectChips_SelectChipsBase_lambda_133 as ProcFn, &["arg_0", "schema", "currentValue", "onChange", "storeKeys", "required", "value"])),
+        "SelectChips_SelectChipsBase_lambda_133_lambda_270" => Some((p_SelectChips_SelectChipsBase_lambda_133_lambda_270 as ProcFn, &["schema", "itemSchema", "onChange", "storeKeys", "required", "value", "itemValue"])),
+        "SelectChips_SelectChipsBase_lambda_133_lambda_270_lambda_349" => Some((p_SelectChips_SelectChipsBase_lambda_133_lambda_270_lambda_349 as ProcFn, &["arg_0", "value", "itemValue"])),
         "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase as ProcFn, &["arg_0"])),
         "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItem_value as ProcFn, &[])),
         "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner as ProcFn, &["arg_0"])),
         "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListBase_value as ProcFn, &[])),
         "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListWrapper" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListWrapper as ProcFn, &["arg_0"])),
         "ds_material_src_Widgets_SimpleList_SimpleList_SimpleList_value" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleList_value as ProcFn, &[])),
-        "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_103" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_103 as ProcFn, &["onChange", "storeKeys", "index", "schema", "required"])),
-        "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_104" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_104 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
+        "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_134" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListItemBase_lambda_134 as ProcFn, &["onChange", "storeKeys", "index", "schema", "required"])),
+        "ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_135" => Some((p_ds_material_src_Widgets_SimpleList_SimpleList_SimpleListInner_lambda_135 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
         "Table_Table" => Some((p_Table_Table as ProcFn, &["props"])),
         "Table_TableRowRendererMemo_value" => Some((p_Table_TableRowRendererMemo_value as ProcFn, &[])),
         "Table_TableHeaderMemo_value" => Some((p_Table_TableHeaderMemo_value as ProcFn, &[])),
@@ -10020,47 +10020,47 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "ds_material_src_Widgets_TextField_TextField_StringRenderer" => Some((p_ds_material_src_Widgets_TextField_TextField_StringRenderer as ProcFn, &["arg_0"])),
         "ds_material_src_Widgets_TextField_TextField_TextRenderer" => Some((p_ds_material_src_Widgets_TextField_TextField_TextRenderer as ProcFn, &["arg_0"])),
         "ds_material_src_Widgets_TextField_TextField_NumberRenderer" => Some((p_ds_material_src_Widgets_TextField_TextField_NumberRenderer as ProcFn, &["props"])),
-        "ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_105" => Some((p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_105 as ProcFn, &["e", "schema"])),
-        "ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_106" => Some((p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_106 as ProcFn, &["e", "schema", "onChange", "storeKeys", "required"])),
-        "ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_107" => Some((p_ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_107 as ProcFn, &["schemaType", "inputPropsProps", "steps"])),
+        "ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_136" => Some((p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_136 as ProcFn, &["e", "schema"])),
+        "ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_137" => Some((p_ds_material_src_Widgets_TextField_TextField_StringRenderer_lambda_137 as ProcFn, &["e", "schema", "onChange", "storeKeys", "required"])),
+        "ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_138" => Some((p_ds_material_src_Widgets_TextField_TextField_NumberRenderer_lambda_138 as ProcFn, &["schemaType", "inputPropsProps", "steps"])),
         "TextFieldCell_StringRendererCell" => Some((p_TextFieldCell_StringRendererCell as ProcFn, &["arg_0"])),
         "TextFieldCell_TextRendererCell" => Some((p_TextFieldCell_TextRendererCell as ProcFn, &["arg_0"])),
         "TextFieldCell_NumberRendererCell" => Some((p_TextFieldCell_NumberRendererCell as ProcFn, &["props"])),
-        "TextFieldCell_StringRendererCell_lambda_108" => Some((p_TextFieldCell_StringRendererCell_lambda_108 as ProcFn, &["e", "schema"])),
-        "TextFieldCell_StringRendererCell_lambda_109" => Some((p_TextFieldCell_StringRendererCell_lambda_109 as ProcFn, &["e", "schema", "onChange", "storeKeys", "required"])),
+        "TextFieldCell_StringRendererCell_lambda_139" => Some((p_TextFieldCell_StringRendererCell_lambda_139 as ProcFn, &["e", "schema"])),
+        "TextFieldCell_StringRendererCell_lambda_140" => Some((p_TextFieldCell_StringRendererCell_lambda_140 as ProcFn, &["e", "schema", "onChange", "storeKeys", "required"])),
         "TextFieldDebounced_StringRendererDebounced" => Some((p_TextFieldDebounced_StringRendererDebounced as ProcFn, &["arg_0"])),
         "TextFieldDebounced_TextRendererDebounced" => Some((p_TextFieldDebounced_TextRendererDebounced as ProcFn, &["arg_0"])),
         "TextFieldDebounced_NumberRendererDebounced" => Some((p_TextFieldDebounced_NumberRendererDebounced as ProcFn, &["props"])),
-        "TextFieldDebounced_StringRendererDebounced_lambda_110" => Some((p_TextFieldDebounced_StringRendererDebounced_lambda_110 as ProcFn, &["newVal", "onChange", "storeKeys", "schema", "required"])),
-        "TextFieldDebounced_StringRendererDebounced_lambda_111" => Some((p_TextFieldDebounced_StringRendererDebounced_lambda_111 as ProcFn, &["bubbleBounce", "value"])),
-        "TextFieldDebounced_StringRendererDebounced_lambda_112" => Some((p_TextFieldDebounced_StringRendererDebounced_lambda_112 as ProcFn, &["e", "schema"])),
-        "TextFieldDebounced_StringRendererDebounced_lambda_113" => Some((p_TextFieldDebounced_StringRendererDebounced_lambda_113 as ProcFn, &["e", "schema", "setBounceVal"])),
-        "TextFieldDebounced_NumberRendererDebounced_lambda_114" => Some((p_TextFieldDebounced_NumberRendererDebounced_lambda_114 as ProcFn, &["schemaType", "inputPropsProps", "steps"])),
+        "TextFieldDebounced_StringRendererDebounced_lambda_141" => Some((p_TextFieldDebounced_StringRendererDebounced_lambda_141 as ProcFn, &["newVal", "onChange", "storeKeys", "schema", "required"])),
+        "TextFieldDebounced_StringRendererDebounced_lambda_142" => Some((p_TextFieldDebounced_StringRendererDebounced_lambda_142 as ProcFn, &["bubbleBounce", "value"])),
+        "TextFieldDebounced_StringRendererDebounced_lambda_143" => Some((p_TextFieldDebounced_StringRendererDebounced_lambda_143 as ProcFn, &["e", "schema"])),
+        "TextFieldDebounced_StringRendererDebounced_lambda_144" => Some((p_TextFieldDebounced_StringRendererDebounced_lambda_144 as ProcFn, &["e", "schema", "setBounceVal"])),
+        "TextFieldDebounced_NumberRendererDebounced_lambda_145" => Some((p_TextFieldDebounced_NumberRendererDebounced_lambda_145 as ProcFn, &["schemaType", "inputPropsProps", "steps"])),
         "TextFieldIcon_StringIconRenderer" => Some((p_TextFieldIcon_StringIconRenderer as ProcFn, &["arg_0"])),
         "TextFieldIcon_TextIconRenderer" => Some((p_TextFieldIcon_TextIconRenderer as ProcFn, &["arg_0"])),
         "TextFieldIcon_NumberIconRenderer" => Some((p_TextFieldIcon_NumberIconRenderer as ProcFn, &["arg_0"])),
         "TextFieldIcon_useComputeIcon" => Some((p_TextFieldIcon_useComputeIcon as ProcFn, &["schema", "baseInputProps"])),
-        "TextFieldIcon_useComputeIcon_lambda_240" => Some((p_TextFieldIcon_useComputeIcon_lambda_240 as ProcFn, &["baseInputProps", "icon", "iconEnd"])),
+        "TextFieldIcon_useComputeIcon_lambda_271" => Some((p_TextFieldIcon_useComputeIcon_lambda_271 as ProcFn, &["baseInputProps", "icon", "iconEnd"])),
         "WidgetBooleanRead_WidgetBooleanRead" => Some((p_WidgetBooleanRead_WidgetBooleanRead as ProcFn, &["arg_0"])),
         "WidgetChipsRead_WidgetChipsReadBase" => Some((p_WidgetChipsRead_WidgetChipsReadBase as ProcFn, &["arg_0"])),
         "WidgetChipsRead_WidgetChipsRead_value" => Some((p_WidgetChipsRead_WidgetChipsRead_value as ProcFn, &[])),
-        "WidgetChipsRead_WidgetChipsReadBase_lambda_115" => Some((p_WidgetChipsRead_WidgetChipsReadBase_lambda_115 as ProcFn, &["v", "currentValue"])),
-        "WidgetChipsRead_WidgetChipsReadBase_lambda_116" => Some((p_WidgetChipsRead_WidgetChipsReadBase_lambda_116 as ProcFn, &["oneOfSchema", "readDense", "schema"])),
+        "WidgetChipsRead_WidgetChipsReadBase_lambda_146" => Some((p_WidgetChipsRead_WidgetChipsReadBase_lambda_146 as ProcFn, &["v", "currentValue"])),
+        "WidgetChipsRead_WidgetChipsReadBase_lambda_147" => Some((p_WidgetChipsRead_WidgetChipsReadBase_lambda_147 as ProcFn, &["oneOfSchema", "readDense", "schema"])),
         "WidgetOptionsRead_WidgetOptionsRead" => Some((p_WidgetOptionsRead_WidgetOptionsRead as ProcFn, &["arg_0"])),
         "WidgetOptionsRead_MultiOptionsItems_value" => Some((p_WidgetOptionsRead_MultiOptionsItems_value as ProcFn, &[])),
         "WidgetOptionsRead_SingleOptionItem" => Some((p_WidgetOptionsRead_SingleOptionItem as ProcFn, &["arg_0"])),
         "WidgetOptionsRead_MultiOptionsItemsBase" => Some((p_WidgetOptionsRead_MultiOptionsItemsBase as ProcFn, &["arg_0"])),
-        "WidgetOptionsRead_SingleOptionItem_lambda_241" => Some((p_WidgetOptionsRead_SingleOptionItem_lambda_241 as ProcFn, &["s", "value"])),
-        "WidgetOptionsRead_MultiOptionsItemsBase_lambda_335" => Some((p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_335 as ProcFn, &["v", "value"])),
-        "WidgetOptionsRead_MultiOptionsItemsBase_lambda_336" => Some((p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_336 as ProcFn, &["arg_0", "i", "dense", "activeValueSchemas"])),
+        "WidgetOptionsRead_SingleOptionItem_lambda_272" => Some((p_WidgetOptionsRead_SingleOptionItem_lambda_272 as ProcFn, &["s", "value"])),
+        "WidgetOptionsRead_MultiOptionsItemsBase_lambda_350" => Some((p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_350 as ProcFn, &["v", "value"])),
+        "WidgetOptionsRead_MultiOptionsItemsBase_lambda_351" => Some((p_WidgetOptionsRead_MultiOptionsItemsBase_lambda_351 as ProcFn, &["arg_0", "i", "dense", "activeValueSchemas"])),
         "WidgetOptionsRead_checkActive" => Some((p_WidgetOptionsRead_checkActive as ProcFn, &["list", "name"])),
         "WidgetTextFieldRead_StringRendererRead" => Some((p_WidgetTextFieldRead_StringRendererRead as ProcFn, &["arg_0"])),
         "WidgetTextFieldRead_TextRendererRead" => Some((p_WidgetTextFieldRead_TextRendererRead as ProcFn, &["arg_0"])),
         "WidgetTextFieldRead_NumberRendererRead" => Some((p_WidgetTextFieldRead_NumberRendererRead as ProcFn, &["props"])),
-        "WidgetTextFieldRead_StringRendererRead_lambda_117" => Some((p_WidgetTextFieldRead_StringRendererRead_lambda_117 as ProcFn, &["line", "i", "lines", "readDense"])),
-        "GridItemPlugin_GridItemPlugin" => Some((p_GridItemPlugin_GridItemPlugin as ProcFn, &["props"])),
-        "GridItemPlugin_GridItemPlugin_lambda_173" => Some((p_GridItemPlugin_GridItemPlugin_lambda_173 as ProcFn, &["align"])),
+        "WidgetTextFieldRead_StringRendererRead_lambda_148" => Some((p_WidgetTextFieldRead_StringRendererRead_lambda_148 as ProcFn, &["line", "i", "lines", "readDense"])),
         "GridItemPlugin_SchemaGridItem" => Some((p_GridItemPlugin_SchemaGridItem as ProcFn, &["arg_0"])),
+        "GridItemPlugin_GridItemPlugin" => Some((p_GridItemPlugin_GridItemPlugin as ProcFn, &["props"])),
+        "GridItemPlugin_GridItemPlugin_lambda_149" => Some((p_GridItemPlugin_GridItemPlugin_lambda_149 as ProcFn, &["align"])),
         "GroupRenderer_GroupRenderer" => Some((p_GroupRenderer_GroupRenderer as ProcFn, &["arg_0"])),
         _ => None,
     }

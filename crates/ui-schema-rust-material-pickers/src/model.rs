@@ -82,11 +82,11 @@ pub fn p_WidgetDatePicker_WidgetDatePicker(bound: &[V], args: &[V]) -> R {
     v_dateFormat = (if truthy(&V::Bool(truthy(&v_port_15))) { v_port_15.clone() } else { crate::lit!("yyyy-MM-dd") });
     v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("formatData")])], "schema.getIn")?;
     v_dateFormatData = (if truthy(&V::Bool(truthy(&v_port_16))) { v_port_16.clone() } else { v_dateFormat.clone() });
-    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_WidgetDatePicker_WidgetDatePicker_lambda_130, vec![v_utils.clone(), v_value.clone(), v_dateFormatData.clone()], ""), arr(vec![v_value.clone(), v_utils.clone(), v_dateFormatData.clone()])], "React.useMemo")?;
+    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_WidgetDatePicker_WidgetDatePicker_lambda_162, vec![v_utils.clone(), v_value.clone(), v_dateFormatData.clone()], ""), arr(vec![v_value.clone(), v_utils.clone(), v_dateFormatData.clone()])], "React.useMemo")?;
     v_dateValue = v_port_17.clone();
     v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("views")])], "schema.getIn")?;
     v_viewsList = v_port_18.clone();
-    v_port_19 = adapters::port("react.useMemo", &[proc_value(p_WidgetDatePicker_WidgetDatePicker_lambda_131, vec![v_viewsList.clone()], ""), arr(vec![v_viewsList.clone()])], "React.useMemo")?;
+    v_port_19 = adapters::port("react.useMemo", &[proc_value(p_WidgetDatePicker_WidgetDatePicker_lambda_163, vec![v_viewsList.clone()], ""), arr(vec![v_viewsList.clone()])], "React.useMemo")?;
     v_views = v_port_19.clone();
     v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("openTo")])], "schema.getIn")?;
     v_openTo = v_port_20.clone();
@@ -98,16 +98,16 @@ pub fn p_WidgetDatePicker_WidgetDatePicker(bound: &[V], args: &[V]) -> R {
     }
     v_port_24 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
     v_port_25 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
-    v_prop_26 = proc_value(p_WidgetDatePicker_WidgetDatePicker_lambda_132, vec![v_utils.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone(), v_dateFormatData.clone()], "");
+    v_prop_26 = proc_value(p_WidgetDatePicker_WidgetDatePicker_lambda_164, vec![v_utils.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone(), v_dateFormatData.clone()], "");
     v_port_27 = adapters::port("framework.element", &[v_Picker.clone(), merge_maps(&arr(vec![obj(vec![("label", v_port_24.clone()), ("value", v_dateValue.clone()), ("inputFormat", v_dateFormat.clone()), ("orientation", v_orientation.clone()), ("openTo", v_openTo.clone()), ("views", v_views.clone()), ("readOnly", v_port_25.clone()), ("onChange", v_prop_26.clone()), ("slotProps", obj(vec![("textField", obj(vec![("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_dense))) { crate::lit!("small") } else { V::Undef }))]))]))]), (if truthy(&V::Bool(truthy(&v_pickerProps))) { v_pickerProps.clone() } else { obj(vec![]) })]))?], "")?;
     return Ok(v_port_27.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// WidgetDatePicker_WidgetDatePicker_lambda_130 (packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetDatePicker/WidgetDatePicker.tsx:27#WidgetDatePicker_WidgetDatePicker_lambda_130
-pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_130(bound: &[V], args: &[V]) -> R {
+/// WidgetDatePicker_WidgetDatePicker_lambda_162 (packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetDatePicker/WidgetDatePicker.tsx:27#WidgetDatePicker_WidgetDatePicker_lambda_162
+pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_162(bound: &[V], args: &[V]) -> R {
     let mut v_utils = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_dateFormatData = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -124,9 +124,9 @@ pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_130(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// WidgetDatePicker_WidgetDatePicker_lambda_131 (packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetDatePicker/WidgetDatePicker.tsx:35#WidgetDatePicker_WidgetDatePicker_lambda_131
-pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_131(bound: &[V], args: &[V]) -> R {
+/// WidgetDatePicker_WidgetDatePicker_lambda_163 (packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetDatePicker/WidgetDatePicker.tsx:35#WidgetDatePicker_WidgetDatePicker_lambda_163
+pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_163(bound: &[V], args: &[V]) -> R {
     let mut v_viewsList = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
@@ -143,9 +143,9 @@ pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_131(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// WidgetDatePicker_WidgetDatePicker_lambda_132 (packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetDatePicker/WidgetDatePicker.tsx:53#WidgetDatePicker_WidgetDatePicker_lambda_132
-pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_132(bound: &[V], args: &[V]) -> R {
+/// WidgetDatePicker_WidgetDatePicker_lambda_164 (packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetDatePicker/WidgetDatePicker.tsx:53#WidgetDatePicker_WidgetDatePicker_lambda_164
+pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_164(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_utils = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -248,11 +248,11 @@ pub fn p_WidgetDateTimePicker_WidgetDateTimePicker(bound: &[V], args: &[V]) -> R
     v_dateFormat = (if truthy(&V::Bool(truthy(&v_port_15))) { v_port_15.clone() } else { crate::lit!("yyyy-MM-dd HH:mm") });
     v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("formatData")])], "schema.getIn")?;
     v_dateFormatData = (if truthy(&V::Bool(truthy(&v_port_16))) { v_port_16.clone() } else { v_dateFormat.clone() });
-    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_133, vec![v_utils.clone(), v_value.clone(), v_dateFormatData.clone()], ""), arr(vec![v_value.clone(), v_utils.clone(), v_dateFormatData.clone()])], "React.useMemo")?;
+    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_165, vec![v_utils.clone(), v_value.clone(), v_dateFormatData.clone()], ""), arr(vec![v_value.clone(), v_utils.clone(), v_dateFormatData.clone()])], "React.useMemo")?;
     v_dateValue = v_port_17.clone();
     v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("views")])], "schema.getIn")?;
     v_viewsList = v_port_18.clone();
-    v_port_19 = adapters::port("react.useMemo", &[proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_134, vec![v_viewsList.clone()], ""), arr(vec![v_viewsList.clone()])], "React.useMemo")?;
+    v_port_19 = adapters::port("react.useMemo", &[proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_166, vec![v_viewsList.clone()], ""), arr(vec![v_viewsList.clone()])], "React.useMemo")?;
     v_views = v_port_19.clone();
     v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("openTo")])], "schema.getIn")?;
     v_openTo = v_port_20.clone();
@@ -264,16 +264,16 @@ pub fn p_WidgetDateTimePicker_WidgetDateTimePicker(bound: &[V], args: &[V]) -> R
     }
     v_port_24 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
     v_port_25 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
-    v_prop_26 = proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_135, vec![v_utils.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone(), v_dateFormatData.clone()], "");
+    v_prop_26 = proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_167, vec![v_utils.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone(), v_dateFormatData.clone()], "");
     v_port_27 = adapters::port("framework.element", &[v_Picker.clone(), merge_maps(&arr(vec![obj(vec![("label", v_port_24.clone()), ("value", v_dateValue.clone()), ("inputFormat", v_dateFormat.clone()), ("orientation", v_orientation.clone()), ("openTo", v_openTo.clone()), ("views", v_views.clone()), ("readOnly", v_port_25.clone()), ("onChange", v_prop_26.clone()), ("slotProps", obj(vec![("textField", obj(vec![("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_dense))) { crate::lit!("small") } else { V::Undef }))]))]))]), (if truthy(&V::Bool(truthy(&v_pickerProps))) { v_pickerProps.clone() } else { obj(vec![]) })]))?], "")?;
     return Ok(v_port_27.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// WidgetDateTimePicker_WidgetDateTimePicker_lambda_133 (packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetDateTimePicker/WidgetDateTimePicker.tsx:27#WidgetDateTimePicker_WidgetDateTimePicker_lambda_133
-pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_133(bound: &[V], args: &[V]) -> R {
+/// WidgetDateTimePicker_WidgetDateTimePicker_lambda_165 (packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetDateTimePicker/WidgetDateTimePicker.tsx:27#WidgetDateTimePicker_WidgetDateTimePicker_lambda_165
+pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_165(bound: &[V], args: &[V]) -> R {
     let mut v_utils = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_dateFormatData = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -290,9 +290,9 @@ pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_133(bound: &[V], args:
     Ok(V::Undef)
 }
 
-/// WidgetDateTimePicker_WidgetDateTimePicker_lambda_134 (packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetDateTimePicker/WidgetDateTimePicker.tsx:35#WidgetDateTimePicker_WidgetDateTimePicker_lambda_134
-pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_134(bound: &[V], args: &[V]) -> R {
+/// WidgetDateTimePicker_WidgetDateTimePicker_lambda_166 (packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetDateTimePicker/WidgetDateTimePicker.tsx:35#WidgetDateTimePicker_WidgetDateTimePicker_lambda_166
+pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_166(bound: &[V], args: &[V]) -> R {
     let mut v_viewsList = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
@@ -309,9 +309,9 @@ pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_134(bound: &[V], args:
     Ok(V::Undef)
 }
 
-/// WidgetDateTimePicker_WidgetDateTimePicker_lambda_135 (packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetDateTimePicker/WidgetDateTimePicker.tsx:53#WidgetDateTimePicker_WidgetDateTimePicker_lambda_135
-pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_135(bound: &[V], args: &[V]) -> R {
+/// WidgetDateTimePicker_WidgetDateTimePicker_lambda_167 (packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetDateTimePicker/WidgetDateTimePicker.tsx:53#WidgetDateTimePicker_WidgetDateTimePicker_lambda_167
+pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_167(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_utils = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -414,11 +414,11 @@ pub fn p_WidgetTimePicker_WidgetTimePicker(bound: &[V], args: &[V]) -> R {
     v_dateFormat = (if truthy(&V::Bool(truthy(&v_port_15))) { v_port_15.clone() } else { crate::lit!("HH:mm") });
     v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("formatData")])], "schema.getIn")?;
     v_dateFormatData = (if truthy(&V::Bool(truthy(&v_port_16))) { v_port_16.clone() } else { v_dateFormat.clone() });
-    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_WidgetTimePicker_WidgetTimePicker_lambda_136, vec![v_utils.clone(), v_value.clone(), v_dateFormatData.clone()], ""), arr(vec![v_value.clone(), v_utils.clone(), v_dateFormatData.clone()])], "React.useMemo")?;
+    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_WidgetTimePicker_WidgetTimePicker_lambda_168, vec![v_utils.clone(), v_value.clone(), v_dateFormatData.clone()], ""), arr(vec![v_value.clone(), v_utils.clone(), v_dateFormatData.clone()])], "React.useMemo")?;
     v_dateValue = v_port_17.clone();
     v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("views")])], "schema.getIn")?;
     v_viewsList = v_port_18.clone();
-    v_port_19 = adapters::port("react.useMemo", &[proc_value(p_WidgetTimePicker_WidgetTimePicker_lambda_137, vec![v_viewsList.clone()], ""), arr(vec![v_viewsList.clone()])], "React.useMemo")?;
+    v_port_19 = adapters::port("react.useMemo", &[proc_value(p_WidgetTimePicker_WidgetTimePicker_lambda_169, vec![v_viewsList.clone()], ""), arr(vec![v_viewsList.clone()])], "React.useMemo")?;
     v_views = v_port_19.clone();
     v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("date"), crate::lit!("openTo")])], "schema.getIn")?;
     v_openTo = v_port_20.clone();
@@ -430,16 +430,16 @@ pub fn p_WidgetTimePicker_WidgetTimePicker(bound: &[V], args: &[V]) -> R {
     }
     v_port_24 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
     v_port_25 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
-    v_prop_26 = proc_value(p_WidgetTimePicker_WidgetTimePicker_lambda_138, vec![v_utils.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone(), v_dateFormatData.clone()], "");
+    v_prop_26 = proc_value(p_WidgetTimePicker_WidgetTimePicker_lambda_170, vec![v_utils.clone(), v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone(), v_dateFormatData.clone()], "");
     v_port_27 = adapters::port("framework.element", &[v_Picker.clone(), merge_maps(&arr(vec![obj(vec![("label", v_port_24.clone()), ("value", v_dateValue.clone()), ("inputFormat", v_dateFormat.clone()), ("orientation", v_orientation.clone()), ("openTo", v_openTo.clone()), ("views", v_views.clone()), ("readOnly", v_port_25.clone()), ("onChange", v_prop_26.clone()), ("slotProps", obj(vec![("textField", obj(vec![("fullWidth", V::Bool(true)), ("size", (if truthy(&V::Bool(truthy(&v_dense))) { crate::lit!("small") } else { V::Undef }))]))]))]), (if truthy(&V::Bool(truthy(&v_pickerProps))) { v_pickerProps.clone() } else { obj(vec![]) })]))?], "")?;
     return Ok(v_port_27.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// WidgetTimePicker_WidgetTimePicker_lambda_136 (packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetTimePicker/WidgetTimePicker.tsx:28#WidgetTimePicker_WidgetTimePicker_lambda_136
-pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_136(bound: &[V], args: &[V]) -> R {
+/// WidgetTimePicker_WidgetTimePicker_lambda_168 (packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetTimePicker/WidgetTimePicker.tsx:28#WidgetTimePicker_WidgetTimePicker_lambda_168
+pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_168(bound: &[V], args: &[V]) -> R {
     let mut v_utils = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_dateFormatData = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -456,9 +456,9 @@ pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_136(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// WidgetTimePicker_WidgetTimePicker_lambda_137 (packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetTimePicker/WidgetTimePicker.tsx:36#WidgetTimePicker_WidgetTimePicker_lambda_137
-pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_137(bound: &[V], args: &[V]) -> R {
+/// WidgetTimePicker_WidgetTimePicker_lambda_169 (packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetTimePicker/WidgetTimePicker.tsx:36#WidgetTimePicker_WidgetTimePicker_lambda_169
+pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_169(bound: &[V], args: &[V]) -> R {
     let mut v_viewsList = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
@@ -475,9 +475,9 @@ pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_137(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// WidgetTimePicker_WidgetTimePicker_lambda_138 (packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx)
-/// @origin @ui-schema/material-pickers@0.0.0/WidgetTimePicker/WidgetTimePicker.tsx:54#WidgetTimePicker_WidgetTimePicker_lambda_138
-pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_138(bound: &[V], args: &[V]) -> R {
+/// WidgetTimePicker_WidgetTimePicker_lambda_170 (packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx)
+/// @origin @ui-schema/material-pickers@0.0.0/WidgetTimePicker/WidgetTimePicker.tsx:54#WidgetTimePicker_WidgetTimePicker_lambda_170
+pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_170(bound: &[V], args: &[V]) -> R {
     let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_utils = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_onChange = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -508,17 +508,17 @@ pub fn p_WidgetTimePicker_WidgetTimePicker_lambda_138(bound: &[V], args: &[V]) -
 pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
     match id {
         "WidgetDatePicker_WidgetDatePicker" => Some((p_WidgetDatePicker_WidgetDatePicker as ProcFn, &["arg_0"])),
-        "WidgetDatePicker_WidgetDatePicker_lambda_130" => Some((p_WidgetDatePicker_WidgetDatePicker_lambda_130 as ProcFn, &["utils", "value", "dateFormatData"])),
-        "WidgetDatePicker_WidgetDatePicker_lambda_131" => Some((p_WidgetDatePicker_WidgetDatePicker_lambda_131 as ProcFn, &["viewsList"])),
-        "WidgetDatePicker_WidgetDatePicker_lambda_132" => Some((p_WidgetDatePicker_WidgetDatePicker_lambda_132 as ProcFn, &["e", "utils", "onChange", "storeKeys", "schema", "required", "dateFormatData"])),
+        "WidgetDatePicker_WidgetDatePicker_lambda_162" => Some((p_WidgetDatePicker_WidgetDatePicker_lambda_162 as ProcFn, &["utils", "value", "dateFormatData"])),
+        "WidgetDatePicker_WidgetDatePicker_lambda_163" => Some((p_WidgetDatePicker_WidgetDatePicker_lambda_163 as ProcFn, &["viewsList"])),
+        "WidgetDatePicker_WidgetDatePicker_lambda_164" => Some((p_WidgetDatePicker_WidgetDatePicker_lambda_164 as ProcFn, &["e", "utils", "onChange", "storeKeys", "schema", "required", "dateFormatData"])),
         "WidgetDateTimePicker_WidgetDateTimePicker" => Some((p_WidgetDateTimePicker_WidgetDateTimePicker as ProcFn, &["arg_0"])),
-        "WidgetDateTimePicker_WidgetDateTimePicker_lambda_133" => Some((p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_133 as ProcFn, &["utils", "value", "dateFormatData"])),
-        "WidgetDateTimePicker_WidgetDateTimePicker_lambda_134" => Some((p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_134 as ProcFn, &["viewsList"])),
-        "WidgetDateTimePicker_WidgetDateTimePicker_lambda_135" => Some((p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_135 as ProcFn, &["e", "utils", "onChange", "storeKeys", "schema", "required", "dateFormatData"])),
+        "WidgetDateTimePicker_WidgetDateTimePicker_lambda_165" => Some((p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_165 as ProcFn, &["utils", "value", "dateFormatData"])),
+        "WidgetDateTimePicker_WidgetDateTimePicker_lambda_166" => Some((p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_166 as ProcFn, &["viewsList"])),
+        "WidgetDateTimePicker_WidgetDateTimePicker_lambda_167" => Some((p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_167 as ProcFn, &["e", "utils", "onChange", "storeKeys", "schema", "required", "dateFormatData"])),
         "WidgetTimePicker_WidgetTimePicker" => Some((p_WidgetTimePicker_WidgetTimePicker as ProcFn, &["arg_0"])),
-        "WidgetTimePicker_WidgetTimePicker_lambda_136" => Some((p_WidgetTimePicker_WidgetTimePicker_lambda_136 as ProcFn, &["utils", "value", "dateFormatData"])),
-        "WidgetTimePicker_WidgetTimePicker_lambda_137" => Some((p_WidgetTimePicker_WidgetTimePicker_lambda_137 as ProcFn, &["viewsList"])),
-        "WidgetTimePicker_WidgetTimePicker_lambda_138" => Some((p_WidgetTimePicker_WidgetTimePicker_lambda_138 as ProcFn, &["e", "utils", "onChange", "storeKeys", "schema", "required", "dateFormatData"])),
+        "WidgetTimePicker_WidgetTimePicker_lambda_168" => Some((p_WidgetTimePicker_WidgetTimePicker_lambda_168 as ProcFn, &["utils", "value", "dateFormatData"])),
+        "WidgetTimePicker_WidgetTimePicker_lambda_169" => Some((p_WidgetTimePicker_WidgetTimePicker_lambda_169 as ProcFn, &["viewsList"])),
+        "WidgetTimePicker_WidgetTimePicker_lambda_170" => Some((p_WidgetTimePicker_WidgetTimePicker_lambda_170 as ProcFn, &["e", "utils", "onChange", "storeKeys", "schema", "required", "dateFormatData"])),
         _ => None,
     }
 }

@@ -330,7 +330,7 @@ pub fn p_KitDndProvider_KitDndProvider(bound: &[V], args: &[V]) -> R {
     v_onMove = v_part_3.clone();
     v_part_4 = member(&v_arg_0, &crate::lit!("scope"))?;
     v_scope = v_part_4.clone();
-    v_port_5 = adapters::port("react.useMemo", &[proc_value(p_KitDndProvider_KitDndProvider_lambda_123, vec![v_onMove.clone(), v_scope.clone()], ""), arr(vec![v_onMove.clone(), v_scope.clone()])], "React.useMemo")?;
+    v_port_5 = adapters::port("react.useMemo", &[proc_value(p_KitDndProvider_KitDndProvider_lambda_155, vec![v_onMove.clone(), v_scope.clone()], ""), arr(vec![v_onMove.clone(), v_scope.clone()])], "React.useMemo")?;
     v_ctx = v_port_5.clone();
     v_value_6 = p_KitDndProvider_KitDndProviderContext_value(&[], &[])?;
     v_port_7 = adapters::port("framework.element", &[member(&v_value_6, &crate::lit!("Provider"))?, obj(vec![("value", v_ctx.clone())]), v_children.clone()], "")?;
@@ -339,9 +339,9 @@ pub fn p_KitDndProvider_KitDndProvider(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// KitDndProvider_KitDndProvider_lambda_123 (packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx)
-/// @origin @ui-schema/kit-dnd@0.0.0/KitDndProvider/KitDndProvider.tsx:23#KitDndProvider_KitDndProvider_lambda_123
-pub fn p_KitDndProvider_KitDndProvider_lambda_123(bound: &[V], args: &[V]) -> R {
+/// KitDndProvider_KitDndProvider_lambda_155 (packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx)
+/// @origin @ui-schema/kit-dnd@0.0.0/KitDndProvider/KitDndProvider.tsx:23#KitDndProvider_KitDndProvider_lambda_155
+pub fn p_KitDndProvider_KitDndProvider_lambda_155(bound: &[V], args: &[V]) -> R {
     let mut v_onMove = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_scope = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     return Ok(obj(vec![("onMove", v_onMove.clone()), ("scope", v_scope.clone())]));
@@ -450,7 +450,7 @@ pub fn p_useDraggable_useDraggable(bound: &[V], args: &[V]) -> R {
     v_onMove = v_part_16.clone();
     v_part_17 = member(&v_r_14, &crate::lit!("scope"))?;
     v_scope = v_part_17.clone();
-    v_port_18 = or_not_iterable(adapters::port("react-dnd.useDrop", &[proc_value(p_useDraggable_useDraggable_lambda_124, vec![v_localScope.clone(), v_scope.clone(), v_item.clone(), v_allowedTypes.clone(), v_onMove.clone(), v_refRoot.clone()], ""), arr(vec![v_item.clone(), v_localScope.clone(), v_scope.clone(), v_allowedTypes.clone(), v_refRoot.clone()])], "useDrop"))?;
+    v_port_18 = or_not_iterable(adapters::port("react-dnd.useDrop", &[proc_value(p_useDraggable_useDraggable_lambda_156, vec![v_localScope.clone(), v_scope.clone(), v_item.clone(), v_allowedTypes.clone(), v_onMove.clone(), v_refRoot.clone()], ""), arr(vec![v_item.clone(), v_localScope.clone(), v_scope.clone(), v_allowedTypes.clone(), v_refRoot.clone()])], "useDrop"))?;
     v_port_19 = adapters::port("js.iterator", &[v_port_18.clone()], "")?;
     v_done_20 = V::Bool(false);
     v_part_21 = V::Undef;
@@ -480,7 +480,7 @@ pub fn p_useDraggable_useDraggable(bound: &[V], args: &[V]) -> R {
     if truthy(&not(&v_done_20)) {
         v_port_28 = adapters::port("js.iteratorClose", &[v_port_19.clone()], "")?;
     }
-    v_port_29 = or_not_iterable(adapters::port("react-dnd.useDrag", &[proc_value(p_useDraggable_useDraggable_lambda_125, vec![v_localScope.clone(), v_scope.clone(), v_item.clone(), v_disableDrag.clone()], ""), arr(vec![v_item.clone(), v_localScope.clone(), v_scope.clone(), v_disableDrag.clone()])], "useDrag"))?;
+    v_port_29 = or_not_iterable(adapters::port("react-dnd.useDrag", &[proc_value(p_useDraggable_useDraggable_lambda_157, vec![v_localScope.clone(), v_scope.clone(), v_item.clone(), v_disableDrag.clone()], ""), arr(vec![v_item.clone(), v_localScope.clone(), v_scope.clone(), v_disableDrag.clone()])], "useDrag"))?;
     v_port_30 = adapters::port("js.iterator", &[v_port_29.clone()], "")?;
     v_done_31 = V::Bool(false);
     v_part_32 = V::Undef;
@@ -525,9 +525,9 @@ pub fn p_useDraggable_useDraggable(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// useDraggable_useDraggable_lambda_124 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:51#useDraggable_useDraggable_lambda_124
-pub fn p_useDraggable_useDraggable_lambda_124(bound: &[V], args: &[V]) -> R {
+/// useDraggable_useDraggable_lambda_156 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:51#useDraggable_useDraggable_lambda_156
+pub fn p_useDraggable_useDraggable_lambda_156(bound: &[V], args: &[V]) -> R {
     let mut v_localScope = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_scope = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -535,27 +535,27 @@ pub fn p_useDraggable_useDraggable_lambda_124(bound: &[V], args: &[V]) -> R {
     let mut v_onMove = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_refRoot = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 5) };
     let mut v_method_1: V = V::Undef;
-    v_method_1 = proc_value(p_useDraggable_useDraggable_lambda_124_lambda_249, vec![v_onMove.clone(), v_refRoot.clone(), v_item.clone()], "hover");
-    return Ok(obj(vec![("accept", (if truthy(&V::Bool(truthy(&v_localScope))) { v_localScope.clone() } else { (if truthy(&V::Bool(truthy(&v_scope))) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("options", obj(vec![])), ("collect", proc_value(p_useDraggable_useDraggable_lambda_124_lambda_247, vec![], "collect")), ("canDrop", proc_value(p_useDraggable_useDraggable_lambda_124_lambda_248, vec![v_item.clone(), v_allowedTypes.clone()], "canDrop")), ("hover", v_method_1.clone())]));
+    v_method_1 = proc_value(p_useDraggable_useDraggable_lambda_156_lambda_280, vec![v_onMove.clone(), v_refRoot.clone(), v_item.clone()], "hover");
+    return Ok(obj(vec![("accept", (if truthy(&V::Bool(truthy(&v_localScope))) { v_localScope.clone() } else { (if truthy(&V::Bool(truthy(&v_scope))) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("options", obj(vec![])), ("collect", proc_value(p_useDraggable_useDraggable_lambda_156_lambda_278, vec![], "collect")), ("canDrop", proc_value(p_useDraggable_useDraggable_lambda_156_lambda_279, vec![v_item.clone(), v_allowedTypes.clone()], "canDrop")), ("hover", v_method_1.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// useDraggable_useDraggable_lambda_125 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:83#useDraggable_useDraggable_lambda_125
-pub fn p_useDraggable_useDraggable_lambda_125(bound: &[V], args: &[V]) -> R {
+/// useDraggable_useDraggable_lambda_157 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:83#useDraggable_useDraggable_lambda_157
+pub fn p_useDraggable_useDraggable_lambda_157(bound: &[V], args: &[V]) -> R {
     let mut v_localScope = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_scope = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_disableDrag = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
-    return Ok(obj(vec![("type", (if truthy(&V::Bool(truthy(&v_localScope))) { v_localScope.clone() } else { (if truthy(&V::Bool(truthy(&v_scope))) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("item", merge_maps(&arr(vec![v_item.clone()]))?), ("collect", proc_value(p_useDraggable_useDraggable_lambda_125_lambda_250, vec![], "collect")), ("canDrag", proc_value(p_useDraggable_useDraggable_lambda_125_lambda_251, vec![v_disableDrag.clone()], "canDrag")), ("isDragging", proc_value(p_useDraggable_useDraggable_lambda_125_lambda_252, vec![v_item.clone()], "isDragging"))]));
+    return Ok(obj(vec![("type", (if truthy(&V::Bool(truthy(&v_localScope))) { v_localScope.clone() } else { (if truthy(&V::Bool(truthy(&v_scope))) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("item", merge_maps(&arr(vec![v_item.clone()]))?), ("collect", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_281, vec![], "collect")), ("canDrag", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_282, vec![v_disableDrag.clone()], "canDrag")), ("isDragging", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_283, vec![v_item.clone()], "isDragging"))]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// useDraggable_useDraggable_lambda_124_lambda_247 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:54#useDraggable_useDraggable_lambda_124_lambda_247
-pub fn p_useDraggable_useDraggable_lambda_124_lambda_247(bound: &[V], args: &[V]) -> R {
+/// useDraggable_useDraggable_lambda_156_lambda_278 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:54#useDraggable_useDraggable_lambda_156_lambda_278
+pub fn p_useDraggable_useDraggable_lambda_156_lambda_278(bound: &[V], args: &[V]) -> R {
     let mut v_monitor = arg(args, 0);
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
@@ -568,9 +568,9 @@ pub fn p_useDraggable_useDraggable_lambda_124_lambda_247(bound: &[V], args: &[V]
     Ok(V::Undef)
 }
 
-/// useDraggable_useDraggable_lambda_124_lambda_248 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:59#useDraggable_useDraggable_lambda_124_lambda_248
-pub fn p_useDraggable_useDraggable_lambda_124_lambda_248(bound: &[V], args: &[V]) -> R {
+/// useDraggable_useDraggable_lambda_156_lambda_279 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:59#useDraggable_useDraggable_lambda_156_lambda_279
+pub fn p_useDraggable_useDraggable_lambda_156_lambda_279(bound: &[V], args: &[V]) -> R {
     let mut v_fromItem = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_monitor = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -604,9 +604,9 @@ pub fn p_useDraggable_useDraggable_lambda_124_lambda_248(bound: &[V], args: &[V]
     Ok(V::Undef)
 }
 
-/// useDraggable_useDraggable_lambda_124_lambda_249 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:71#useDraggable_useDraggable_lambda_124_lambda_249
-pub fn p_useDraggable_useDraggable_lambda_124_lambda_249(bound: &[V], args: &[V]) -> R {
+/// useDraggable_useDraggable_lambda_156_lambda_280 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:71#useDraggable_useDraggable_lambda_156_lambda_280
+pub fn p_useDraggable_useDraggable_lambda_156_lambda_280(bound: &[V], args: &[V]) -> R {
     let mut v_fromItem = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_monitor = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_onMove = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -623,9 +623,9 @@ pub fn p_useDraggable_useDraggable_lambda_124_lambda_249(bound: &[V], args: &[V]
     Ok(V::Undef)
 }
 
-/// useDraggable_useDraggable_lambda_125_lambda_250 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:86#useDraggable_useDraggable_lambda_125_lambda_250
-pub fn p_useDraggable_useDraggable_lambda_125_lambda_250(bound: &[V], args: &[V]) -> R {
+/// useDraggable_useDraggable_lambda_157_lambda_281 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:86#useDraggable_useDraggable_lambda_157_lambda_281
+pub fn p_useDraggable_useDraggable_lambda_157_lambda_281(bound: &[V], args: &[V]) -> R {
     let mut v_monitor = arg(args, 0);
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
@@ -636,18 +636,18 @@ pub fn p_useDraggable_useDraggable_lambda_125_lambda_250(bound: &[V], args: &[V]
     Ok(V::Undef)
 }
 
-/// useDraggable_useDraggable_lambda_125_lambda_251 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:90#useDraggable_useDraggable_lambda_125_lambda_251
-pub fn p_useDraggable_useDraggable_lambda_125_lambda_251(bound: &[V], args: &[V]) -> R {
+/// useDraggable_useDraggable_lambda_157_lambda_282 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:90#useDraggable_useDraggable_lambda_157_lambda_282
+pub fn p_useDraggable_useDraggable_lambda_157_lambda_282(bound: &[V], args: &[V]) -> R {
     let mut v_disableDrag = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     return Ok(not(&V::Bool(truthy(&v_disableDrag))));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// useDraggable_useDraggable_lambda_125_lambda_252 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:93#useDraggable_useDraggable_lambda_125_lambda_252
-pub fn p_useDraggable_useDraggable_lambda_125_lambda_252(bound: &[V], args: &[V]) -> R {
+/// useDraggable_useDraggable_lambda_157_lambda_283 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:93#useDraggable_useDraggable_lambda_157_lambda_283
+pub fn p_useDraggable_useDraggable_lambda_157_lambda_283(bound: &[V], args: &[V]) -> R {
     let mut v_monitor = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_item = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_check_1: V = V::Undef;
@@ -728,28 +728,28 @@ pub fn p_useOnIntent_useOnIntent(bound: &[V], args: &[V]) -> R {
     v_edgeSize = v_part_3.clone();
     v_port_4 = adapters::port("react.useRef", &[V::Undef], "React.useRef")?;
     v_initialHoverClientOffset = v_port_4.clone();
-    v_port_5 = adapters::port("react.useCallback", &[proc_value(p_useOnIntent_useOnIntent_lambda_126, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone()], ""), arr(vec![v_cols.clone(), v_edgeSize.clone()])], "React.useCallback")?;
+    v_port_5 = adapters::port("react.useCallback", &[proc_value(p_useOnIntent_useOnIntent_lambda_158, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone()], ""), arr(vec![v_cols.clone(), v_edgeSize.clone()])], "React.useCallback")?;
     v_onIntent = v_port_5.clone();
     return Ok(obj(vec![("onIntent", v_onIntent.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// useOnIntent_useOnIntent_lambda_126 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:29#useOnIntent_useOnIntent_lambda_126
-pub fn p_useOnIntent_useOnIntent_lambda_126(bound: &[V], args: &[V]) -> R {
+/// useOnIntent_useOnIntent_lambda_158 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:29#useOnIntent_useOnIntent_lambda_158
+pub fn p_useOnIntent_useOnIntent_lambda_158(bound: &[V], args: &[V]) -> R {
     let mut v_cb = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_initialHoverClientOffset = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_cols = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_edgeSize = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
-    return Ok(proc_value(p_useOnIntent_useOnIntent_lambda_126_lambda_253, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone(), v_cb.clone()], ""));
+    return Ok(proc_value(p_useOnIntent_useOnIntent_lambda_158_lambda_284, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone(), v_cb.clone()], ""));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// useOnIntent_useOnIntent_lambda_126_lambda_253 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:30#useOnIntent_useOnIntent_lambda_126_lambda_253
-pub fn p_useOnIntent_useOnIntent_lambda_126_lambda_253(bound: &[V], args: &[V]) -> R {
+/// useOnIntent_useOnIntent_lambda_158_lambda_284 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:30#useOnIntent_useOnIntent_lambda_158_lambda_284
+pub fn p_useOnIntent_useOnIntent_lambda_158_lambda_284(bound: &[V], args: &[V]) -> R {
     let mut v_details = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_initialHoverClientOffset = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_cols = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -854,7 +854,7 @@ pub fn p_useOnIntent_useOnIntent_lambda_126_lambda_253(bound: &[V], args: &[V]) 
         v_intent = v_r_28.clone();
         v_r_29 = p_calcIntentDataKeys_calcIntentDataKeys(&[], &[obj(vec![("toIndex", v_toIndex.clone()), ("toDataKeys", v_toDataKeys.clone()), ("fromDataKeys", v_fromDataKeys.clone()), ("fromIndex", v_fromIndex.clone())])])?;
         v_intentKeys = v_r_29.clone();
-        v_done = proc_value(p_useOnIntent_useOnIntent_lambda_126_lambda_253_lambda_338, vec![v_initialHoverClientOffset.clone(), v_clientOffset.clone(), v_fromItem.clone(), v_toDataKeys.clone(), v_toIndex.clone()], "done");
+        v_done = proc_value(p_useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353, vec![v_initialHoverClientOffset.clone(), v_clientOffset.clone(), v_fromItem.clone(), v_toDataKeys.clone(), v_toIndex.clone()], "done");
         v_called_30 = call_text(&v_cb, &[v_details.clone(), v_intent.clone(), v_intentKeys.clone(), v_done.clone()], "cb")?;
         return Ok(V::Undef);
     }
@@ -862,9 +862,9 @@ pub fn p_useOnIntent_useOnIntent_lambda_126_lambda_253(bound: &[V], args: &[V]) 
     Ok(V::Undef)
 }
 
-/// useOnIntent_useOnIntent_lambda_126_lambda_253_lambda_338 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:82#useOnIntent_useOnIntent_lambda_126_lambda_253_lambda_338
-pub fn p_useOnIntent_useOnIntent_lambda_126_lambda_253_lambda_338(bound: &[V], args: &[V]) -> R {
+/// useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:82#useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353
+pub fn p_useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353(bound: &[V], args: &[V]) -> R {
     let mut v_keys = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_ix = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_initialHoverClientOffset = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -894,7 +894,7 @@ pub fn p_addNestKey_addNestKey(bound: &[V], args: &[V]) -> R {
     let mut v_t_3: V = V::Undef;
     if truthy(&V::Bool(truthy(&v_nestKey))) {
         v_port_1 = adapters::port("immutable.List", &[arr(vec![])], "List")?;
-        v_port_2 = adapters::port("immutable.reduce", &[v_keys.clone(), proc_value(p_addNestKey_addNestKey_lambda_127, vec![v_nestKey.clone()], ""), v_port_1.clone()], "keys.reduce")?;
+        v_port_2 = adapters::port("immutable.reduce", &[v_keys.clone(), proc_value(p_addNestKey_addNestKey_lambda_159, vec![v_nestKey.clone()], ""), v_port_1.clone()], "keys.reduce")?;
         v_t_3 = v_port_2.clone();
     } else {
         v_t_3 = v_keys.clone();
@@ -904,9 +904,9 @@ pub fn p_addNestKey_addNestKey(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// addNestKey_addNestKey_lambda_127 (packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/addNestKey/addNestKey.ts:6#addNestKey_addNestKey_lambda_127
-pub fn p_addNestKey_addNestKey_lambda_127(bound: &[V], args: &[V]) -> R {
+/// addNestKey_addNestKey_lambda_159 (packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/addNestKey/addNestKey.ts:6#addNestKey_addNestKey_lambda_159
+pub fn p_addNestKey_addNestKey_lambda_159(bound: &[V], args: &[V]) -> R {
     let mut v_nk = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_sk = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_nestKey = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -966,17 +966,17 @@ pub fn p_moveDraggedValue_moveDraggedValue(bound: &[V], args: &[V]) -> R {
     v_port_1 = adapters::port("immutable.push", &[v_fromKeys.clone(), v_fromIndex.clone()], "fromKeys.push")?;
     v_port_2 = adapters::port("immutable.getIn", &[v_store.clone(), v_port_1.clone()], "store.getIn")?;
     v_item = v_port_2.clone();
-    v_port_3 = adapters::port("immutable.updateIn", &[v_store.clone(), v_fromKeys.clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_128, vec![v_fromIndex.clone(), v_fromKeys.clone()], "")], "")?;
-    v_port_4 = adapters::port("immutable.updateIn", &[v_port_3.clone(), v_toKeys.clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_129, vec![v_toIndex.clone(), v_item.clone(), v_toKeys.clone()], "")], "")?;
+    v_port_3 = adapters::port("immutable.updateIn", &[v_store.clone(), v_fromKeys.clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_160, vec![v_fromIndex.clone(), v_fromKeys.clone()], "")], "")?;
+    v_port_4 = adapters::port("immutable.updateIn", &[v_port_3.clone(), v_toKeys.clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_161, vec![v_toIndex.clone(), v_item.clone(), v_toKeys.clone()], "")], "")?;
     v_store = v_port_4.clone();
     return Ok(v_store.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// moveDraggedValue_moveDraggedValue_lambda_128 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:26#moveDraggedValue_moveDraggedValue_lambda_128
-pub fn p_moveDraggedValue_moveDraggedValue_lambda_128(bound: &[V], args: &[V]) -> R {
+/// moveDraggedValue_moveDraggedValue_lambda_160 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:26#moveDraggedValue_moveDraggedValue_lambda_160
+pub fn p_moveDraggedValue_moveDraggedValue_lambda_160(bound: &[V], args: &[V]) -> R {
     let mut v_list = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_fromIndex = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_fromKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1002,9 +1002,9 @@ pub fn p_moveDraggedValue_moveDraggedValue_lambda_128(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// moveDraggedValue_moveDraggedValue_lambda_129 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:38#moveDraggedValue_moveDraggedValue_lambda_129
-pub fn p_moveDraggedValue_moveDraggedValue_lambda_129(bound: &[V], args: &[V]) -> R {
+/// moveDraggedValue_moveDraggedValue_lambda_161 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:38#moveDraggedValue_moveDraggedValue_lambda_161
+pub fn p_moveDraggedValue_moveDraggedValue_lambda_161(bound: &[V], args: &[V]) -> R {
     let mut v_list = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_toIndex = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -1041,26 +1041,26 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "KitDndProvider_KitDndProviderContext_value" => Some((p_KitDndProvider_KitDndProviderContext_value as ProcFn, &[])),
         "KitDndProvider_useKitDnd" => Some((p_KitDndProvider_useKitDnd as ProcFn, &[])),
         "KitDndProvider_KitDndProvider" => Some((p_KitDndProvider_KitDndProvider as ProcFn, &["arg_0"])),
-        "KitDndProvider_KitDndProvider_lambda_123" => Some((p_KitDndProvider_KitDndProvider_lambda_123 as ProcFn, &["onMove", "scope"])),
+        "KitDndProvider_KitDndProvider_lambda_155" => Some((p_KitDndProvider_KitDndProvider_lambda_155 as ProcFn, &["onMove", "scope"])),
         "useDraggable_useDraggable" => Some((p_useDraggable_useDraggable as ProcFn, &["arg_0"])),
-        "useDraggable_useDraggable_lambda_124" => Some((p_useDraggable_useDraggable_lambda_124 as ProcFn, &["localScope", "scope", "item", "allowedTypes", "onMove", "refRoot"])),
-        "useDraggable_useDraggable_lambda_125" => Some((p_useDraggable_useDraggable_lambda_125 as ProcFn, &["localScope", "scope", "item", "disableDrag"])),
-        "useDraggable_useDraggable_lambda_124_lambda_247" => Some((p_useDraggable_useDraggable_lambda_124_lambda_247 as ProcFn, &["monitor"])),
-        "useDraggable_useDraggable_lambda_124_lambda_248" => Some((p_useDraggable_useDraggable_lambda_124_lambda_248 as ProcFn, &["fromItem", "monitor", "item", "allowedTypes"])),
-        "useDraggable_useDraggable_lambda_124_lambda_249" => Some((p_useDraggable_useDraggable_lambda_124_lambda_249 as ProcFn, &["fromItem", "monitor", "onMove", "refRoot", "item"])),
-        "useDraggable_useDraggable_lambda_125_lambda_250" => Some((p_useDraggable_useDraggable_lambda_125_lambda_250 as ProcFn, &["monitor"])),
-        "useDraggable_useDraggable_lambda_125_lambda_251" => Some((p_useDraggable_useDraggable_lambda_125_lambda_251 as ProcFn, &["disableDrag"])),
-        "useDraggable_useDraggable_lambda_125_lambda_252" => Some((p_useDraggable_useDraggable_lambda_125_lambda_252 as ProcFn, &["monitor", "item"])),
+        "useDraggable_useDraggable_lambda_156" => Some((p_useDraggable_useDraggable_lambda_156 as ProcFn, &["localScope", "scope", "item", "allowedTypes", "onMove", "refRoot"])),
+        "useDraggable_useDraggable_lambda_157" => Some((p_useDraggable_useDraggable_lambda_157 as ProcFn, &["localScope", "scope", "item", "disableDrag"])),
+        "useDraggable_useDraggable_lambda_156_lambda_278" => Some((p_useDraggable_useDraggable_lambda_156_lambda_278 as ProcFn, &["monitor"])),
+        "useDraggable_useDraggable_lambda_156_lambda_279" => Some((p_useDraggable_useDraggable_lambda_156_lambda_279 as ProcFn, &["fromItem", "monitor", "item", "allowedTypes"])),
+        "useDraggable_useDraggable_lambda_156_lambda_280" => Some((p_useDraggable_useDraggable_lambda_156_lambda_280 as ProcFn, &["fromItem", "monitor", "onMove", "refRoot", "item"])),
+        "useDraggable_useDraggable_lambda_157_lambda_281" => Some((p_useDraggable_useDraggable_lambda_157_lambda_281 as ProcFn, &["monitor"])),
+        "useDraggable_useDraggable_lambda_157_lambda_282" => Some((p_useDraggable_useDraggable_lambda_157_lambda_282 as ProcFn, &["disableDrag"])),
+        "useDraggable_useDraggable_lambda_157_lambda_283" => Some((p_useDraggable_useDraggable_lambda_157_lambda_283 as ProcFn, &["monitor", "item"])),
         "useOnIntent_useOnIntent" => Some((p_useOnIntent_useOnIntent as ProcFn, &["arg_0"])),
-        "useOnIntent_useOnIntent_lambda_126" => Some((p_useOnIntent_useOnIntent_lambda_126 as ProcFn, &["cb", "initialHoverClientOffset", "cols", "edgeSize"])),
-        "useOnIntent_useOnIntent_lambda_126_lambda_253" => Some((p_useOnIntent_useOnIntent_lambda_126_lambda_253 as ProcFn, &["details", "initialHoverClientOffset", "cols", "edgeSize", "cb"])),
-        "useOnIntent_useOnIntent_lambda_126_lambda_253_lambda_338" => Some((p_useOnIntent_useOnIntent_lambda_126_lambda_253_lambda_338 as ProcFn, &["keys", "ix", "initialHoverClientOffset", "clientOffset", "fromItem", "toDataKeys", "toIndex"])),
+        "useOnIntent_useOnIntent_lambda_158" => Some((p_useOnIntent_useOnIntent_lambda_158 as ProcFn, &["cb", "initialHoverClientOffset", "cols", "edgeSize"])),
+        "useOnIntent_useOnIntent_lambda_158_lambda_284" => Some((p_useOnIntent_useOnIntent_lambda_158_lambda_284 as ProcFn, &["details", "initialHoverClientOffset", "cols", "edgeSize", "cb"])),
+        "useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353" => Some((p_useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353 as ProcFn, &["keys", "ix", "initialHoverClientOffset", "clientOffset", "fromItem", "toDataKeys", "toIndex"])),
         "addNestKey_addNestKey" => Some((p_addNestKey_addNestKey as ProcFn, &["nestKey", "keys"])),
-        "addNestKey_addNestKey_lambda_127" => Some((p_addNestKey_addNestKey_lambda_127 as ProcFn, &["nk", "sk", "nestKey"])),
+        "addNestKey_addNestKey_lambda_159" => Some((p_addNestKey_addNestKey_lambda_159 as ProcFn, &["nk", "sk", "nestKey"])),
         "checkIsOtherTarget_checkIsOtherTarget" => Some((p_checkIsOtherTarget_checkIsOtherTarget as ProcFn, &["arg_0"])),
         "moveDraggedValue_moveDraggedValue" => Some((p_moveDraggedValue_moveDraggedValue as ProcFn, &["store", "fromKeys", "fromIndex", "toKeys", "toIndex"])),
-        "moveDraggedValue_moveDraggedValue_lambda_128" => Some((p_moveDraggedValue_moveDraggedValue_lambda_128 as ProcFn, &["list", "fromIndex", "fromKeys"])),
-        "moveDraggedValue_moveDraggedValue_lambda_129" => Some((p_moveDraggedValue_moveDraggedValue_lambda_129 as ProcFn, &["list", "toIndex", "item", "toKeys"])),
+        "moveDraggedValue_moveDraggedValue_lambda_160" => Some((p_moveDraggedValue_moveDraggedValue_lambda_160 as ProcFn, &["list", "fromIndex", "fromKeys"])),
+        "moveDraggedValue_moveDraggedValue_lambda_161" => Some((p_moveDraggedValue_moveDraggedValue_lambda_161 as ProcFn, &["list", "toIndex", "item", "toKeys"])),
         _ => None,
     }
 }

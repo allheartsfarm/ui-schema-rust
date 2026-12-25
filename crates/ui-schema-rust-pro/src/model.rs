@@ -166,7 +166,7 @@ pub fn p_UIStorePro_useStorePro(bound: &[V], args: &[V]) -> R {
     v_historyChangeRater = v_port_10.clone();
     v_port_11 = adapters::port("react.useRef", &[arr(vec![])], "React.useRef")?;
     v_historyDebounce = v_port_11.clone();
-    v_port_12 = or_not_iterable(adapters::port("react.useState", &[proc_value(p_UIStorePro_useStorePro_lambda_118, vec![v_type.clone(), v_initialStore.clone()], "")], "React.useState"))?;
+    v_port_12 = or_not_iterable(adapters::port("react.useState", &[proc_value(p_UIStorePro_useStorePro_lambda_150, vec![v_type.clone(), v_initialStore.clone()], "")], "React.useState"))?;
     v_port_13 = adapters::port("js.iterator", &[v_port_12.clone()], "")?;
     v_done_14 = V::Bool(false);
     v_part_15 = V::Undef;
@@ -192,13 +192,13 @@ pub fn p_UIStorePro_useStorePro(bound: &[V], args: &[V]) -> R {
     if truthy(&not(&v_done_14)) {
         v_port_19 = adapters::port("js.iteratorClose", &[v_port_13.clone()], "")?;
     }
-    v_port_20 = adapters::port("react.useCallback", &[proc_value(p_UIStorePro_useStorePro_lambda_119, vec![v_setStore.clone(), v_storeUpdater.clone(), v_historyChangeRater.clone(), v_updateRate.clone(), v_historyDebounce.clone(), v_timer.clone(), v_debounceTime.clone()], ""), arr(vec![v_storeUpdater.clone(), v_updateRate.clone(), v_debounceTime.clone()])], "React.useCallback")?;
+    v_port_20 = adapters::port("react.useCallback", &[proc_value(p_UIStorePro_useStorePro_lambda_151, vec![v_setStore.clone(), v_storeUpdater.clone(), v_historyChangeRater.clone(), v_updateRate.clone(), v_historyDebounce.clone(), v_timer.clone(), v_debounceTime.clone()], ""), arr(vec![v_storeUpdater.clone(), v_updateRate.clone(), v_debounceTime.clone()])], "React.useCallback")?;
     v_onChange = v_port_20.clone();
-    v_port_21 = adapters::port("react.useCallback", &[proc_value(p_UIStorePro_useStorePro_lambda_120, vec![v_setStore.clone()], ""), arr(vec![v_setStore.clone()])], "React.useCallback")?;
+    v_port_21 = adapters::port("react.useCallback", &[proc_value(p_UIStorePro_useStorePro_lambda_152, vec![v_setStore.clone()], ""), arr(vec![v_setStore.clone()])], "React.useCallback")?;
     v_redoHistory = v_port_21.clone();
-    v_port_22 = adapters::port("react.useCallback", &[proc_value(p_UIStorePro_useStorePro_lambda_121, vec![v_setStore.clone()], ""), arr(vec![v_setStore.clone()])], "React.useCallback")?;
+    v_port_22 = adapters::port("react.useCallback", &[proc_value(p_UIStorePro_useStorePro_lambda_153, vec![v_setStore.clone()], ""), arr(vec![v_setStore.clone()])], "React.useCallback")?;
     v_undoHistory = v_port_22.clone();
-    v_port_23 = adapters::port("react.useCallback", &[proc_value(p_UIStorePro_useStorePro_lambda_122, vec![v_timer.clone(), v_historyDebounce.clone(), v_historyChangeRater.clone(), v_setStore.clone()], ""), arr(vec![v_timer.clone(), v_historyDebounce.clone(), v_historyChangeRater.clone(), v_setStore.clone()])], "React.useCallback")?;
+    v_port_23 = adapters::port("react.useCallback", &[proc_value(p_UIStorePro_useStorePro_lambda_154, vec![v_timer.clone(), v_historyDebounce.clone(), v_historyChangeRater.clone(), v_setStore.clone()], ""), arr(vec![v_timer.clone(), v_historyDebounce.clone(), v_historyChangeRater.clone(), v_setStore.clone()])], "React.useCallback")?;
     v_reset = v_port_23.clone();
     return Ok(obj(vec![("reset", v_reset.clone()), ("onChange", v_onChange.clone()), ("redoHistory", v_redoHistory.clone()), ("undoHistory", v_undoHistory.clone()), ("store", v_store.clone()), ("setStore", v_setStore.clone())]));
     #[allow(unreachable_code)]
@@ -233,9 +233,9 @@ pub fn p_UIStorePro_initialChangeRater_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_118 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:106#UIStorePro_useStorePro_lambda_118
-pub fn p_UIStorePro_useStorePro_lambda_118(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_150 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:106#UIStorePro_useStorePro_lambda_150
+pub fn p_UIStorePro_useStorePro_lambda_150(bound: &[V], args: &[V]) -> R {
     let mut v_type = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_initialStore = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_r_1: V = V::Undef;
@@ -245,9 +245,9 @@ pub fn p_UIStorePro_useStorePro_lambda_118(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_119 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:108#UIStorePro_useStorePro_lambda_119
-pub fn p_UIStorePro_useStorePro_lambda_119(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_151 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:108#UIStorePro_useStorePro_lambda_151
+pub fn p_UIStorePro_useStorePro_lambda_151(bound: &[V], args: &[V]) -> R {
     let mut v_actions = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_setStore = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_storeUpdater = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -265,47 +265,47 @@ pub fn p_UIStorePro_useStorePro_lambda_119(bound: &[V], args: &[V]) -> R {
     if truthy(&not(&V::Bool(strict_eq(&kind_of(&member(&v_scope_1, &crate::lit!("actions"))?), &crate::lit!("list"))))) {
         let _ = put(&v_scope_1, &crate::lit!("actions"), arr(vec![member(&v_scope_1, &crate::lit!("actions"))?])).map(|_| V::Null)?;
     }
-    v_port_2 = adapters::port("immutable.some", &[member(&v_scope_1, &crate::lit!("actions"))?, proc_value(p_UIStorePro_useStorePro_lambda_119_lambda_242, vec![], "")], "actions.some")?;
+    v_port_2 = adapters::port("immutable.some", &[member(&v_scope_1, &crate::lit!("actions"))?, proc_value(p_UIStorePro_useStorePro_lambda_151_lambda_273, vec![], "")], "actions.some")?;
     v_doValue = v_port_2.clone();
-    v_called_3 = call_text(&v_setStore, &[proc_value(p_UIStorePro_useStorePro_lambda_119_lambda_243, vec![v_storeUpdater.clone(), v_doValue.clone(), v_historyChangeRater.clone(), v_updateRate.clone(), v_historyDebounce.clone(), v_timer.clone(), v_setStore.clone(), v_debounceTime.clone(), v_scope_1.clone()], "")], "setStore")?;
-    return Ok(proc_value(p_UIStorePro_useStorePro_lambda_119_lambda_244, vec![v_timer.clone()], ""));
+    v_called_3 = call_text(&v_setStore, &[proc_value(p_UIStorePro_useStorePro_lambda_151_lambda_274, vec![v_storeUpdater.clone(), v_doValue.clone(), v_historyChangeRater.clone(), v_updateRate.clone(), v_historyDebounce.clone(), v_timer.clone(), v_setStore.clone(), v_debounceTime.clone(), v_scope_1.clone()], "")], "setStore")?;
+    return Ok(proc_value(p_UIStorePro_useStorePro_lambda_151_lambda_275, vec![v_timer.clone()], ""));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_120 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:169#UIStorePro_useStorePro_lambda_120
-pub fn p_UIStorePro_useStorePro_lambda_120(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_152 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:169#UIStorePro_useStorePro_lambda_152
+pub fn p_UIStorePro_useStorePro_lambda_152(bound: &[V], args: &[V]) -> R {
     let mut v_steps = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_setStore = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     if truthy(&is_undefined(&v_steps)) {
         v_steps = n(1.0_f64);
     }
-    v_called_1 = call_text(&v_setStore, &[proc_value(p_UIStorePro_useStorePro_lambda_120_lambda_245, vec![v_steps.clone()], "")], "setStore")?;
+    v_called_1 = call_text(&v_setStore, &[proc_value(p_UIStorePro_useStorePro_lambda_152_lambda_276, vec![v_steps.clone()], "")], "setStore")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_121 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:176#UIStorePro_useStorePro_lambda_121
-pub fn p_UIStorePro_useStorePro_lambda_121(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_153 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:176#UIStorePro_useStorePro_lambda_153
+pub fn p_UIStorePro_useStorePro_lambda_153(bound: &[V], args: &[V]) -> R {
     let mut v_steps = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_setStore = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     if truthy(&is_undefined(&v_steps)) {
         v_steps = n(1.0_f64);
     }
-    v_called_1 = call_text(&v_setStore, &[proc_value(p_UIStorePro_useStorePro_lambda_121_lambda_246, vec![v_steps.clone()], "")], "setStore")?;
+    v_called_1 = call_text(&v_setStore, &[proc_value(p_UIStorePro_useStorePro_lambda_153_lambda_277, vec![v_steps.clone()], "")], "setStore")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_122 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:183#UIStorePro_useStorePro_lambda_122
-pub fn p_UIStorePro_useStorePro_lambda_122(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_154 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:183#UIStorePro_useStorePro_lambda_154
+pub fn p_UIStorePro_useStorePro_lambda_154(bound: &[V], args: &[V]) -> R {
     let mut v_type = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_initialStore = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_timer = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
@@ -327,9 +327,9 @@ pub fn p_UIStorePro_useStorePro_lambda_122(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_119_lambda_242 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:112#UIStorePro_useStorePro_lambda_119_lambda_242
-pub fn p_UIStorePro_useStorePro_lambda_119_lambda_242(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_151_lambda_273 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:112#UIStorePro_useStorePro_lambda_151_lambda_273
+pub fn p_UIStorePro_useStorePro_lambda_151_lambda_273(bound: &[V], args: &[V]) -> R {
     let mut v_action = arg(args, 0);
     let mut v_r_1: V = V::Undef;
     v_r_1 = p_UIStoreActions_isAffectingValue(&[], &[v_action.clone()])?;
@@ -338,9 +338,9 @@ pub fn p_UIStorePro_useStorePro_lambda_119_lambda_242(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_119_lambda_243 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:114#UIStorePro_useStorePro_lambda_119_lambda_243
-pub fn p_UIStorePro_useStorePro_lambda_119_lambda_243(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_151_lambda_274 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:114#UIStorePro_useStorePro_lambda_151_lambda_274
+pub fn p_UIStorePro_useStorePro_lambda_151_lambda_274(bound: &[V], args: &[V]) -> R {
     let mut v_prevStore = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_storeUpdater = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_doValue = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -402,7 +402,7 @@ pub fn p_UIStorePro_useStorePro_lambda_119_lambda_243(bound: &[V], args: &[V]) -
             v_port_17 = adapters::port("immutable.push", &[member(&v_historyDebounce, &crate::lit!("current"))?, v_port_16.clone()], "historyDebounce.current.push")?;
         }
         v_port_18 = adapters::port("js.clearTimeout", &[member(&v_timer, &crate::lit!("current"))?], "clearTimeout")?;
-        v_port_19 = adapters::port("js.setTimeout", &[proc_value(p_UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337, vec![v_updateRate.clone(), v_historyChangeRater.clone(), v_historyDebounce.clone(), v_setStore.clone(), v_prevStore.clone(), v_scope_2.clone()], ""), v_debounceTime.clone()], "setTimeout")?;
+        v_port_19 = adapters::port("js.setTimeout", &[proc_value(p_UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352, vec![v_updateRate.clone(), v_historyChangeRater.clone(), v_historyDebounce.clone(), v_setStore.clone(), v_prevStore.clone(), v_scope_2.clone()], ""), v_debounceTime.clone()], "setTimeout")?;
         let _ = put(&v_timer, &crate::lit!("current"), v_port_19.clone()).map(|_| V::Null)?;
         return Ok(v_newStore.clone());
     }
@@ -410,9 +410,9 @@ pub fn p_UIStorePro_useStorePro_lambda_119_lambda_243(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_119_lambda_244 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:166#UIStorePro_useStorePro_lambda_119_lambda_244
-pub fn p_UIStorePro_useStorePro_lambda_119_lambda_244(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_151_lambda_275 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:166#UIStorePro_useStorePro_lambda_151_lambda_275
+pub fn p_UIStorePro_useStorePro_lambda_151_lambda_275(bound: &[V], args: &[V]) -> R {
     let mut v_timer = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_port_1: V = V::Undef;
     v_port_1 = adapters::port("js.clearTimeout", &[member(&v_timer, &crate::lit!("current"))?], "clearTimeout")?;
@@ -421,9 +421,9 @@ pub fn p_UIStorePro_useStorePro_lambda_119_lambda_244(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_120_lambda_245 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:170#UIStorePro_useStorePro_lambda_120_lambda_245
-pub fn p_UIStorePro_useStorePro_lambda_120_lambda_245(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_152_lambda_276 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:170#UIStorePro_useStorePro_lambda_152_lambda_276
+pub fn p_UIStorePro_useStorePro_lambda_152_lambda_276(bound: &[V], args: &[V]) -> R {
     let mut v_prevStore = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_steps = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_nextIndex: V = V::Undef;
@@ -435,9 +435,9 @@ pub fn p_UIStorePro_useStorePro_lambda_120_lambda_245(bound: &[V], args: &[V]) -
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_121_lambda_246 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:177#UIStorePro_useStorePro_lambda_121_lambda_246
-pub fn p_UIStorePro_useStorePro_lambda_121_lambda_246(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_153_lambda_277 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:177#UIStorePro_useStorePro_lambda_153_lambda_277
+pub fn p_UIStorePro_useStorePro_lambda_153_lambda_277(bound: &[V], args: &[V]) -> R {
     let mut v_prevStore = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_steps = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_nextIndex: V = V::Undef;
@@ -463,9 +463,9 @@ pub fn p_UIStorePro_doingValueSelector_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:140#UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337
-pub fn p_UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:140#UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352
+pub fn p_UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352(bound: &[V], args: &[V]) -> R {
     let mut v_updateRate = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_historyChangeRater = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_historyDebounce = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
@@ -482,16 +482,16 @@ pub fn p_UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337(bound: &[V], ar
     if truthy(&V::Bool(strict_eq(&member(&member(&v_historyDebounce, &crate::lit!("current"))?, &crate::lit!("length"))?, &n(0.0_f64)))) {
         return Ok(V::Undef);
     } else {
-        v_called_3 = call_text(&v_setStore, &[proc_value(p_UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337_lambda_366, vec![v_historyDebounce.clone(), v_historyChangeRater.clone()], "")], "setStore")?;
+        v_called_3 = call_text(&v_setStore, &[proc_value(p_UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352_lambda_381, vec![v_historyDebounce.clone(), v_historyChangeRater.clone()], "")], "setStore")?;
         return Ok(V::Undef);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337_lambda_366 (packages/pro/src/UIStorePro/UIStorePro.ts)
-/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:146#UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337_lambda_366
-pub fn p_UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337_lambda_366(bound: &[V], args: &[V]) -> R {
+/// UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352_lambda_381 (packages/pro/src/UIStorePro/UIStorePro.ts)
+/// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:146#UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352_lambda_381
+pub fn p_UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352_lambda_381(bound: &[V], args: &[V]) -> R {
     let mut v_prevStore = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_historyDebounce = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_historyChangeRater = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
@@ -536,19 +536,19 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "UIStorePro_useStorePro" => Some((p_UIStorePro_useStorePro as ProcFn, &["arg_0"])),
         "UIStorePro_defaultStoreOptions_value" => Some((p_UIStorePro_defaultStoreOptions_value as ProcFn, &[])),
         "UIStorePro_initialChangeRater_value" => Some((p_UIStorePro_initialChangeRater_value as ProcFn, &[])),
-        "UIStorePro_useStorePro_lambda_118" => Some((p_UIStorePro_useStorePro_lambda_118 as ProcFn, &["type", "initialStore"])),
-        "UIStorePro_useStorePro_lambda_119" => Some((p_UIStorePro_useStorePro_lambda_119 as ProcFn, &["actions", "setStore", "storeUpdater", "historyChangeRater", "updateRate", "historyDebounce", "timer", "debounceTime"])),
-        "UIStorePro_useStorePro_lambda_120" => Some((p_UIStorePro_useStorePro_lambda_120 as ProcFn, &["steps", "setStore"])),
-        "UIStorePro_useStorePro_lambda_121" => Some((p_UIStorePro_useStorePro_lambda_121 as ProcFn, &["steps", "setStore"])),
-        "UIStorePro_useStorePro_lambda_122" => Some((p_UIStorePro_useStorePro_lambda_122 as ProcFn, &["type", "initialStore", "timer", "historyDebounce", "historyChangeRater", "setStore"])),
-        "UIStorePro_useStorePro_lambda_119_lambda_242" => Some((p_UIStorePro_useStorePro_lambda_119_lambda_242 as ProcFn, &["action"])),
-        "UIStorePro_useStorePro_lambda_119_lambda_243" => Some((p_UIStorePro_useStorePro_lambda_119_lambda_243 as ProcFn, &["prevStore", "storeUpdater", "doValue", "historyChangeRater", "updateRate", "historyDebounce", "timer", "setStore", "debounceTime", "scope_1"])),
-        "UIStorePro_useStorePro_lambda_119_lambda_244" => Some((p_UIStorePro_useStorePro_lambda_119_lambda_244 as ProcFn, &["timer"])),
-        "UIStorePro_useStorePro_lambda_120_lambda_245" => Some((p_UIStorePro_useStorePro_lambda_120_lambda_245 as ProcFn, &["prevStore", "steps"])),
-        "UIStorePro_useStorePro_lambda_121_lambda_246" => Some((p_UIStorePro_useStorePro_lambda_121_lambda_246 as ProcFn, &["prevStore", "steps"])),
+        "UIStorePro_useStorePro_lambda_150" => Some((p_UIStorePro_useStorePro_lambda_150 as ProcFn, &["type", "initialStore"])),
+        "UIStorePro_useStorePro_lambda_151" => Some((p_UIStorePro_useStorePro_lambda_151 as ProcFn, &["actions", "setStore", "storeUpdater", "historyChangeRater", "updateRate", "historyDebounce", "timer", "debounceTime"])),
+        "UIStorePro_useStorePro_lambda_152" => Some((p_UIStorePro_useStorePro_lambda_152 as ProcFn, &["steps", "setStore"])),
+        "UIStorePro_useStorePro_lambda_153" => Some((p_UIStorePro_useStorePro_lambda_153 as ProcFn, &["steps", "setStore"])),
+        "UIStorePro_useStorePro_lambda_154" => Some((p_UIStorePro_useStorePro_lambda_154 as ProcFn, &["type", "initialStore", "timer", "historyDebounce", "historyChangeRater", "setStore"])),
+        "UIStorePro_useStorePro_lambda_151_lambda_273" => Some((p_UIStorePro_useStorePro_lambda_151_lambda_273 as ProcFn, &["action"])),
+        "UIStorePro_useStorePro_lambda_151_lambda_274" => Some((p_UIStorePro_useStorePro_lambda_151_lambda_274 as ProcFn, &["prevStore", "storeUpdater", "doValue", "historyChangeRater", "updateRate", "historyDebounce", "timer", "setStore", "debounceTime", "scope_1"])),
+        "UIStorePro_useStorePro_lambda_151_lambda_275" => Some((p_UIStorePro_useStorePro_lambda_151_lambda_275 as ProcFn, &["timer"])),
+        "UIStorePro_useStorePro_lambda_152_lambda_276" => Some((p_UIStorePro_useStorePro_lambda_152_lambda_276 as ProcFn, &["prevStore", "steps"])),
+        "UIStorePro_useStorePro_lambda_153_lambda_277" => Some((p_UIStorePro_useStorePro_lambda_153_lambda_277 as ProcFn, &["prevStore", "steps"])),
         "UIStorePro_doingValueSelector_value" => Some((p_UIStorePro_doingValueSelector_value as ProcFn, &[])),
-        "UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337" => Some((p_UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337 as ProcFn, &["updateRate", "historyChangeRater", "historyDebounce", "setStore", "prevStore", "scope_2"])),
-        "UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337_lambda_366" => Some((p_UIStorePro_useStorePro_lambda_119_lambda_243_lambda_337_lambda_366 as ProcFn, &["prevStore", "historyDebounce", "historyChangeRater"])),
+        "UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352" => Some((p_UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352 as ProcFn, &["updateRate", "historyChangeRater", "historyDebounce", "setStore", "prevStore", "scope_2"])),
+        "UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352_lambda_381" => Some((p_UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352_lambda_381 as ProcFn, &["prevStore", "historyDebounce", "historyChangeRater"])),
         _ => None,
     }
 }
