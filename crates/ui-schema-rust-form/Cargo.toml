@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-form"
-version = "0.1.7"
+version = "0.1.8"
 edition = "2021"
 description = "Unofficial: UI Schema forms (bemit) drawn with egui and Material 3, translated to Rust by a pipeline"
 license = "MIT"
@@ -14,18 +14,18 @@ categories = ["gui"]
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.1.7", features = ["material3"] }
-ui-schema-rust = { path = "../ui-schema-rust", version = "0.1.7" }
-ui-schema-rust-dictionary = { path = "../ui-schema-rust-dictionary", version = "0.1.7" }
-ui-schema-rust-ds-bootstrap = { path = "../ui-schema-rust-ds-bootstrap", version = "0.1.7" }
-ui-schema-rust-ds-material = { path = "../ui-schema-rust-ds-material", version = "0.1.7" }
-ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "0.1.7" }
-ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer", version = "0.1.7" }
-ui-schema-rust-json-schema = { path = "../ui-schema-rust-json-schema", version = "0.1.7" }
-ui-schema-rust-kit-dnd = { path = "../ui-schema-rust-kit-dnd", version = "0.1.7" }
-ui-schema-rust-material-dnd = { path = "../ui-schema-rust-material-dnd", version = "0.1.7" }
-ui-schema-rust-material-pickers = { path = "../ui-schema-rust-material-pickers", version = "0.1.7" }
-ui-schema-rust-pro = { path = "../ui-schema-rust-pro", version = "0.1.7" }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.1.8", features = ["material3"] }
+ui-schema-rust = { path = "../ui-schema-rust", version = "0.1.8" }
+ui-schema-rust-dictionary = { path = "../ui-schema-rust-dictionary", version = "0.1.8" }
+ui-schema-rust-ds-bootstrap = { path = "../ui-schema-rust-ds-bootstrap", version = "0.1.8" }
+ui-schema-rust-ds-material = { path = "../ui-schema-rust-ds-material", version = "0.1.8" }
+ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "0.1.8" }
+ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer", version = "0.1.8" }
+ui-schema-rust-json-schema = { path = "../ui-schema-rust-json-schema", version = "0.1.8" }
+ui-schema-rust-kit-dnd = { path = "../ui-schema-rust-kit-dnd", version = "0.1.8" }
+ui-schema-rust-material-dnd = { path = "../ui-schema-rust-material-dnd", version = "0.1.8" }
+ui-schema-rust-material-pickers = { path = "../ui-schema-rust-material-pickers", version = "0.1.8" }
+ui-schema-rust-pro = { path = "../ui-schema-rust-pro", version = "0.1.8" }
 egui = { version = "=0.37.0", default-features = false, features = ["default_fonts"] }
 
 [dev-dependencies]

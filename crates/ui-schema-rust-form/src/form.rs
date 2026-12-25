@@ -28,7 +28,7 @@ impl Form {
         if let Some(d) = data { screen.push(("data", d.0.clone())); }
         Form::from_screen(&Value(rt::obj(screen)))
     }
-    /// A form from a screen value `{schema, data?, showValidity?}` (the shape of the demo's screen files).
+    /// A form from a screen value `{schema, data?, showValidity?, look?}` (the shape of the demo's screen files); `look: "bootstrap"` draws it with ds-bootstrap's binding and Bootstrap's look, Material UI's otherwise.
     pub fn from_screen(screen: &Value) -> Result<Form> {
         let values = Rc::new(RefCell::new(Value::null()));
         let seen = values.clone();

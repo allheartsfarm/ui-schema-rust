@@ -143,7 +143,6 @@ let values = form.values();
 - Colour widgets: `material-color` is in the ui-schema-rust-color repository; `material-colorful` is not published yet.
 - Drag and drop does not reorder a list in Rust yet: a drag is drawn and dropped, but the stored order does not change (being fixed).
 - The form crate draws Material UI's look only: choosing Bootstrap's look (`ds-bootstrap`) from `ui-schema-rust-form` comes in the next version.
-- A standalone app (no JavaScript host) freezes on a screen that reads the clock or starts a timer, such as the date pickers: the runtime asks the missing host and waits (being fixed).
 - Date and time pickers (`material-pickers`) and drag and drop (`kit-dnd`, `material-dnd`) are drawn with plain egui parts: the pickers' calendar and clock popups, and drag previews, are simpler than Material UI's and react-dnd's HTML5 backend; dates use Luxon's en-US rules only.
 - `ds-bootstrap` is drawn with Bootstrap 5.3.7's look (values read from Bootstrap's own CSS); the font differs. `pro` has no tests of its own in the original.
 - Stepper and rich text: UI Schema's demo leaves them to custom widgets, so the demo screens show `missing-custom-Stepper` and `missing-custom-TextRich`, as the original's demo does without them.

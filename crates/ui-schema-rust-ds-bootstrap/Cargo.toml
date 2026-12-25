@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-ds-bootstrap"
-version = "0.1.7"
+version = "0.1.8"
 edition = "2021"
 description = "Unofficial: UI Schema's @ui-schema/ds-bootstrap (bemit), translated to Rust by a pipeline; drawn with Bootstrap 5.3.7's look (its own token values; the font differs)"
 license = "MIT"
@@ -14,6 +14,6 @@ categories = ["encoding"]
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.1.7" }
-ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "0.1.7" }
-ui-schema-rust = { path = "../ui-schema-rust", version = "0.1.7" }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.1.8" }
+ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "0.1.8" }
+ui-schema-rust = { path = "../ui-schema-rust", version = "0.1.8" }

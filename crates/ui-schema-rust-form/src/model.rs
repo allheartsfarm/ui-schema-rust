@@ -27,7 +27,7 @@ pub use ui_schema_rust_material_pickers::model::*;
 pub use ui_schema_rust_pro::model::*;
 
 /// Screen (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:96#Screen
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:109#Screen
 pub fn p_ao_screen_host_src_index_Screen(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = arg(args, 0);
     let mut v_check_1: V = V::Undef;
@@ -66,16 +66,23 @@ pub fn p_ao_screen_host_src_index_Screen(bound: &[V], args: &[V]) -> R {
     let mut v_port_26: V = V::Undef;
     let mut v_port_27: V = V::Undef;
     let mut v_port_28: V = V::Undef;
-    let mut v_t_31: V = V::Undef;
     let mut v_port_29: V = V::Undef;
-    let mut v_port_30: V = V::Undef;
-    let mut v_port_32: V = V::Undef;
+    let mut v_value_30: V = V::Undef;
+    let mut v_value_31: V = V::Undef;
+    let mut v_value_32: V = V::Undef;
     let mut v_port_33: V = V::Undef;
-    let mut v_form: V = V::Undef;
     let mut v_port_34: V = V::Undef;
     let mut v_port_35: V = V::Undef;
+    let mut v_t_38: V = V::Undef;
     let mut v_port_36: V = V::Undef;
-    let mut v_t_37: V = V::Undef;
+    let mut v_port_37: V = V::Undef;
+    let mut v_port_39: V = V::Undef;
+    let mut v_port_40: V = V::Undef;
+    let mut v_form: V = V::Undef;
+    let mut v_port_41: V = V::Undef;
+    let mut v_port_42: V = V::Undef;
+    let mut v_port_43: V = V::Undef;
+    let mut v_t_44: V = V::Undef;
     v_check_1 = destructure(&v_arg_0, &crate::lit!("screen"), &V::Null)?;
     v_part_2 = member(&v_arg_0, &crate::lit!("screen"))?;
     v_screen = v_part_2.clone();
@@ -135,37 +142,48 @@ pub fn p_ao_screen_host_src_index_Screen(bound: &[V], args: &[V]) -> R {
         }
         v_called_20 = call_text(&v_onValidity, &[v_t_22.clone()], "onValidity")?;
     }
-    v_value_23 = p_ao_screen_host_src_index_binding_value(&[], &[])?;
-    v_value_24 = p_ao_screen_host_src_index_t_value(&[], &[])?;
-    v_value_25 = p_ao_screen_host_src_index_validate_value(&[], &[])?;
-    if truthy(&V::Bool(truthy(&member(&v_screen, &crate::lit!("dnd"))?))) {
+    if truthy(&V::Bool(strict_eq(&member(&v_screen, &crate::lit!("look"))?, &crate::lit!("bootstrap")))) {
+        v_value_23 = p_ao_screen_host_src_index_bootstrapBinding_value(&[], &[])?;
+        v_value_24 = p_ao_screen_host_src_index_t_value(&[], &[])?;
+        v_value_25 = p_ao_screen_host_src_index_validate_value(&[], &[])?;
         v_port_26 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("isRoot", V::Bool(true)), ("schema", v_schema.clone())])], "")?;
-        v_port_27 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_GridContainer_GridContainer_GridContainer, vec![], "GridContainer"), p_ds_material_src_GridContainer_GridContainer_GridContainer as ProcFn), V::Null, v_port_26.clone()], "")?;
-        v_port_28 = adapters::port("framework.element", &[declared_value(proc_value(p_ao_screen_host_src_index_DndScreen, vec![], "DndScreen"), p_ao_screen_host_src_index_DndScreen as ProcFn), obj(vec![("onChange", v_onChange.clone())]), v_port_27.clone()], "")?;
-        v_t_31 = v_port_28.clone();
+        v_port_27 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer, vec![], "GridContainer"), p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer as ProcFn), V::Null, v_port_26.clone()], "")?;
+        v_port_28 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), obj(vec![("store", v_store.clone()), ("onChange", v_onChange.clone()), ("showValidity", not(&not(&V::Bool(truthy(&member(&v_screen, &crate::lit!("showValidity"))?)))))]), v_port_27.clone()], "")?;
+        v_port_29 = adapters::port("framework.element", &[declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), obj(vec![("binding", v_value_23.clone()), ("t", v_value_24.clone()), ("validate", v_value_25.clone())]), v_port_28.clone()], "")?;
+        return Ok(v_port_29.clone());
     } else {
-        v_port_29 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("isRoot", V::Bool(true)), ("schema", v_schema.clone())])], "")?;
-        v_port_30 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_GridContainer_GridContainer_GridContainer, vec![], "GridContainer"), p_ds_material_src_GridContainer_GridContainer_GridContainer as ProcFn), V::Null, v_port_29.clone()], "")?;
-        v_t_31 = v_port_30.clone();
+        v_value_30 = p_ao_screen_host_src_index_binding_value(&[], &[])?;
+        v_value_31 = p_ao_screen_host_src_index_t_value(&[], &[])?;
+        v_value_32 = p_ao_screen_host_src_index_validate_value(&[], &[])?;
+        if truthy(&V::Bool(truthy(&member(&v_screen, &crate::lit!("dnd"))?))) {
+            v_port_33 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("isRoot", V::Bool(true)), ("schema", v_schema.clone())])], "")?;
+            v_port_34 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_GridContainer_GridContainer_GridContainer, vec![], "GridContainer"), p_ds_material_src_GridContainer_GridContainer_GridContainer as ProcFn), V::Null, v_port_33.clone()], "")?;
+            v_port_35 = adapters::port("framework.element", &[declared_value(proc_value(p_ao_screen_host_src_index_DndScreen, vec![], "DndScreen"), p_ao_screen_host_src_index_DndScreen as ProcFn), obj(vec![("onChange", v_onChange.clone())]), v_port_34.clone()], "")?;
+            v_t_38 = v_port_35.clone();
+        } else {
+            v_port_36 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("isRoot", V::Bool(true)), ("schema", v_schema.clone())])], "")?;
+            v_port_37 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_GridContainer_GridContainer_GridContainer, vec![], "GridContainer"), p_ds_material_src_GridContainer_GridContainer_GridContainer as ProcFn), V::Null, v_port_36.clone()], "")?;
+            v_t_38 = v_port_37.clone();
+        }
+        v_port_39 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), obj(vec![("store", v_store.clone()), ("onChange", v_onChange.clone()), ("showValidity", not(&not(&V::Bool(truthy(&member(&v_screen, &crate::lit!("showValidity"))?)))))]), v_t_38.clone()], "")?;
+        v_port_40 = adapters::port("framework.element", &[declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), obj(vec![("binding", v_value_30.clone()), ("t", v_value_31.clone()), ("validate", v_value_32.clone())]), v_port_39.clone()], "")?;
+        v_form = v_port_40.clone();
+        if truthy(&V::Bool(truthy(&member(&v_screen, &crate::lit!("pickers"))?))) {
+            v_port_41 = adapters::port("@mui/x-date-pickers/LocalizationProvider.value.LocalizationProvider", &[], "")?;
+            v_port_42 = adapters::port("@mui/x-date-pickers/AdapterLuxon.value.AdapterLuxon", &[], "")?;
+            v_port_43 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("dateAdapter", v_port_42.clone())]), v_form.clone()], "")?;
+            v_t_44 = v_port_43.clone();
+        } else {
+            v_t_44 = v_form.clone();
+        }
+        return Ok(v_t_44.clone());
     }
-    v_port_32 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), obj(vec![("store", v_store.clone()), ("onChange", v_onChange.clone()), ("showValidity", not(&not(&V::Bool(truthy(&member(&v_screen, &crate::lit!("showValidity"))?)))))]), v_t_31.clone()], "")?;
-    v_port_33 = adapters::port("framework.element", &[declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), obj(vec![("binding", v_value_23.clone()), ("t", v_value_24.clone()), ("validate", v_value_25.clone())]), v_port_32.clone()], "")?;
-    v_form = v_port_33.clone();
-    if truthy(&V::Bool(truthy(&member(&v_screen, &crate::lit!("pickers"))?))) {
-        v_port_34 = adapters::port("@mui/x-date-pickers/LocalizationProvider.value.LocalizationProvider", &[], "")?;
-        v_port_35 = adapters::port("@mui/x-date-pickers/AdapterLuxon.value.AdapterLuxon", &[], "")?;
-        v_port_36 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("dateAdapter", v_port_35.clone())]), v_form.clone()], "")?;
-        v_t_37 = v_port_36.clone();
-    } else {
-        v_t_37 = v_form.clone();
-    }
-    return Ok(v_t_37.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
 /// __package_dictionary (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:126#__package_dictionary (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:144#__package_dictionary (made once)
 pub fn p_ao_screen_host_src_index___package_dictionary_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -203,7 +221,7 @@ pub fn p_ao_screen_host_src_index___package_dictionary_value(bound: &[V], args: 
 }
 
 /// __package_engine (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:182#__package_engine (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:200#__package_engine (made once)
 pub fn p_ao_screen_host_src_index___package_engine_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -439,7 +457,7 @@ pub fn p_ao_screen_host_src_index___package_engine_value(bound: &[V], args: &[V]
 }
 
 /// __package_ds_material (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:235#__package_ds_material (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:253#__package_ds_material (made once)
 pub fn p_ao_screen_host_src_index___package_ds_material_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -725,7 +743,7 @@ pub fn p_ao_screen_host_src_index___package_ds_material_value(bound: &[V], args:
 }
 
 /// __package_pro (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:237#__package_pro (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:255#__package_pro (made once)
 pub fn p_ao_screen_host_src_index___package_pro_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index___package_pro_value"))?) {
@@ -739,7 +757,7 @@ pub fn p_ao_screen_host_src_index___package_pro_value(bound: &[V], args: &[V]) -
 }
 
 /// __package_kit_dnd (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:248#__package_kit_dnd (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:266#__package_kit_dnd (made once)
 pub fn p_ao_screen_host_src_index___package_kit_dnd_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -757,7 +775,7 @@ pub fn p_ao_screen_host_src_index___package_kit_dnd_value(bound: &[V], args: &[V
 }
 
 /// __package_material_pickers (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:252#__package_material_pickers (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:270#__package_material_pickers (made once)
 pub fn p_ao_screen_host_src_index___package_material_pickers_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index___package_material_pickers_value"))?) {
@@ -771,7 +789,7 @@ pub fn p_ao_screen_host_src_index___package_material_pickers_value(bound: &[V], 
 }
 
 /// __package_material_dnd (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:266#__package_material_dnd (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:284#__package_material_dnd (made once)
 pub fn p_ao_screen_host_src_index___package_material_dnd_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -829,7 +847,7 @@ pub fn p_ao_screen_host_src_index___package_material_dnd_value(bound: &[V], args
 }
 
 /// __package_ds_bootstrap (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:283#__package_ds_bootstrap (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:301#__package_ds_bootstrap (made once)
 pub fn p_ao_screen_host_src_index___package_ds_bootstrap_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -905,7 +923,7 @@ pub fn p_ao_screen_host_src_index___package_ds_bootstrap_value(bound: &[V], args
 }
 
 /// ao_screen_host_src_index_Screen_lambda_1 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:97#ao_screen_host_src_index_Screen_lambda_1
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:110#ao_screen_host_src_index_Screen_lambda_1
 pub fn p_ao_screen_host_src_index_Screen_lambda_1(bound: &[V], args: &[V]) -> R {
     let mut v_screen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_t_1: V = V::Undef;
@@ -920,7 +938,7 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_1(bound: &[V], args: &[V]) -> R 
 }
 
 /// ao_screen_host_src_index_Screen_lambda_2 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:98#ao_screen_host_src_index_Screen_lambda_2
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:111#ao_screen_host_src_index_Screen_lambda_2
 pub fn p_ao_screen_host_src_index_Screen_lambda_2(bound: &[V], args: &[V]) -> R {
     let mut v_screen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_r_1: V = V::Undef;
@@ -931,7 +949,7 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_2(bound: &[V], args: &[V]) -> R 
 }
 
 /// ao_screen_host_src_index_Screen_lambda_3 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:99#ao_screen_host_src_index_Screen_lambda_3
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:112#ao_screen_host_src_index_Screen_lambda_3
 pub fn p_ao_screen_host_src_index_Screen_lambda_3(bound: &[V], args: &[V]) -> R {
     let mut v_actions = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_setStore = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
@@ -942,8 +960,78 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_3(bound: &[V], args: &[V]) -> R 
     Ok(V::Undef)
 }
 
+/// bootstrapBinding (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:75#bootstrapBinding (made once)
+pub fn p_ao_screen_host_src_index_bootstrapBinding_value(bound: &[V], args: &[V]) -> R {
+    let mut v_value_1: V = V::Undef;
+    let mut v_value_2: V = V::Undef;
+    let mut v_value_3: V = V::Undef;
+    let mut v_r_4: V = V::Undef;
+    let mut v_field_5: V = V::Undef;
+    let mut v_value_6: V = V::Undef;
+    let mut v_value_7: V = V::Undef;
+    let mut v_value_8: V = V::Undef;
+    let mut v_app = app_state();
+    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_bootstrapBinding_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_bootstrapBinding_value"))?);
+    } else {
+        v_value_1 = p_ds_bootstrap_src_Binding_Components_Components_bindingComponents_value(&[], &[])?;
+        v_value_2 = p_ValidatorPlugin_validatorPlugin_value(&[], &[])?;
+        v_value_3 = p_RequiredPlugin_requiredPlugin_value(&[], &[])?;
+        v_r_4 = p_SchemaPluginsAdapter_schemaPluginsAdapterBuilder(&[], &[arr(vec![v_value_2.clone(), v_value_3.clone()])])?;
+        v_field_5 = arr(vec![declared_value(proc_value(p_DefaultHandler_DefaultHandler, vec![], "DefaultHandler"), p_DefaultHandler_DefaultHandler as ProcFn), v_r_4.clone(), declared_value(proc_value(p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler, vec![], "SchemaGridHandler"), p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler as ProcFn), declared_value(proc_value(p_ValidityReporter_ValidityReporter, vec![], "ValidityReporter"), p_ValidityReporter_ValidityReporter as ProcFn)]);
+        v_value_6 = p_ds_bootstrap_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value(&[], &[])?;
+        v_value_7 = p_ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value(&[], &[])?;
+        v_value_8 = p_ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value(&[], &[])?;
+        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_bootstrapBinding_value"), merge_maps(&arr(vec![v_value_1.clone(), obj(vec![("widgetPlugins", v_field_5.clone()), ("widgets", merge_maps(&arr(vec![v_value_6.clone(), v_value_7.clone(), obj(vec![("array", member(&v_value_8, &crate::lit!("SimpleList"))?)])]))?), ("matchWidget", declared_value(proc_value(p_matchWidget_matchWidget, vec![], "matchWidget"), p_matchWidget_matchWidget as ProcFn))])]))?).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_bootstrapBinding_value"))?);
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// t (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:93#t (made once)
+pub fn p_ao_screen_host_src_index_t_value(bound: &[V], args: &[V]) -> R {
+    let mut v_value_1: V = V::Undef;
+    let mut v_r_2: V = V::Undef;
+    let mut v_app = app_state();
+    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?);
+    } else {
+        v_value_1 = p_ao_screen_host_src_index_dicEN_value(&[], &[])?;
+        v_r_2 = p_makeTranslator_makeTranslator(&[], &[v_value_1.clone(), crate::lit!("en")])?;
+        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"), v_r_2.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?);
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// validate (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:81#validate (made once)
+pub fn p_ao_screen_host_src_index_validate_value(bound: &[V], args: &[V]) -> R {
+    let mut v_value_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_value_3: V = V::Undef;
+    let mut v_r_4: V = V::Undef;
+    let mut v_app = app_state();
+    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?);
+    } else {
+        v_value_1 = p_StandardValidators_standardValidators_value(&[], &[])?;
+        v_port_2 = adapters::port("js.items", &[v_value_1.clone()], "standardValidators")?;
+        v_value_3 = p_RequiredValidatorLegacy_requiredValidatorLegacy_value(&[], &[])?;
+        v_r_4 = p_Validator_Validator(&[], &[concatenate(&[v_port_2.clone(), arr(vec![v_value_3.clone()])])])?;
+        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"), member(&v_r_4, &crate::lit!("validate"))?).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?);
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
 /// binding (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:62#binding (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:69#binding (made once)
 pub fn p_ao_screen_host_src_index_binding_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -978,48 +1066,8 @@ pub fn p_ao_screen_host_src_index_binding_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// t (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:80#t (made once)
-pub fn p_ao_screen_host_src_index_t_value(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
-    let mut v_app = app_state();
-    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?) {
-        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?);
-    } else {
-        v_value_1 = p_ao_screen_host_src_index_dicEN_value(&[], &[])?;
-        v_r_2 = p_makeTranslator_makeTranslator(&[], &[v_value_1.clone(), crate::lit!("en")])?;
-        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"), v_r_2.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_t_value"))?);
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// validate (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:68#validate (made once)
-pub fn p_ao_screen_host_src_index_validate_value(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_value_3: V = V::Undef;
-    let mut v_r_4: V = V::Undef;
-    let mut v_app = app_state();
-    if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?) {
-        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?);
-    } else {
-        v_value_1 = p_StandardValidators_standardValidators_value(&[], &[])?;
-        v_port_2 = adapters::port("js.items", &[v_value_1.clone()], "standardValidators")?;
-        v_value_3 = p_RequiredValidatorLegacy_requiredValidatorLegacy_value(&[], &[])?;
-        v_r_4 = p_Validator_Validator(&[], &[concatenate(&[v_port_2.clone(), arr(vec![v_value_3.clone()])])])?;
-        let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"), member(&v_r_4, &crate::lit!("validate"))?).map(|_| V::Null)?;
-        return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_validate_value"))?);
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
 /// DndScreen (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:90#DndScreen
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:103#DndScreen
 pub fn p_ao_screen_host_src_index_DndScreen(bound: &[V], args: &[V]) -> R {
     let mut v_arg_0 = arg(args, 0);
     let mut v_check_1: V = V::Undef;
@@ -1064,7 +1112,7 @@ pub fn p_ao_screen_host_src_index_DndScreen(bound: &[V], args: &[V]) -> R {
 }
 
 /// ao_screen_host_src_index_Screen_lambda_3_lambda_4 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:99#ao_screen_host_src_index_Screen_lambda_3_lambda_4
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:112#ao_screen_host_src_index_Screen_lambda_3_lambda_4
 pub fn p_ao_screen_host_src_index_Screen_lambda_3_lambda_4(bound: &[V], args: &[V]) -> R {
     let mut v_prev = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_actions = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
@@ -1079,72 +1127,8 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_3_lambda_4(bound: &[V], args: &[
     Ok(V::Undef)
 }
 
-/// CustomTable (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:57#CustomTable
-pub fn p_ao_screen_host_src_index_CustomTable(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_binding: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_props: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_cells: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("binding"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("binding"))?;
-    v_binding = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("binding")])], "")?;
-    v_props = v_port_3.clone();
-    v_port_4 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_src_index_CustomTable_lambda_204, vec![v_binding.clone()], ""), arr(vec![v_binding.clone()])], "React.useMemo")?;
-    v_cells = v_port_4.clone();
-    v_port_5 = adapters::port("framework.element", &[declared_value(proc_value(p_Table_Table, vec![], "Table"), p_Table_Table as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("binding", v_cells.clone())])]))?], "")?;
-    return Ok(v_port_5.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DatePicker (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:83#DatePicker
-pub fn p_ao_screen_host_src_index_DatePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_port_1 = adapters::port("@mui/x-date-pickers/DesktopDatePicker.value.DesktopDatePicker", &[], "")?;
-    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetDatePicker_WidgetDatePicker, vec![], "WidgetDatePicker"), p_WidgetDatePicker_WidgetDatePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
-    return Ok(v_port_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DateTimePicker (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:84#DateTimePicker
-pub fn p_ao_screen_host_src_index_DateTimePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_port_1 = adapters::port("@mui/x-date-pickers/DesktopDateTimePicker.value.DesktopDateTimePicker", &[], "")?;
-    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker, vec![], "WidgetDateTimePicker"), p_WidgetDateTimePicker_WidgetDateTimePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
-    return Ok(v_port_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// TimePicker (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:85#TimePicker
-pub fn p_ao_screen_host_src_index_TimePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_port_1 = adapters::port("@mui/x-date-pickers/DesktopTimePicker.value.DesktopTimePicker", &[], "")?;
-    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetTimePicker_WidgetTimePicker, vec![], "WidgetTimePicker"), p_WidgetTimePicker_WidgetTimePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
-    return Ok(v_port_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
 /// dicEN (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:71#dicEN (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:84#dicEN (made once)
 pub fn p_ao_screen_host_src_index_dicEN_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -1163,7 +1147,7 @@ pub fn p_ao_screen_host_src_index_dicEN_value(bound: &[V], args: &[V]) -> R {
         v_value_4 = p_en_dnd_dnd_value(&[], &[])?;
         v_value_5 = p_en_formats_formats_value(&[], &[])?;
         v_value_6 = p_en_pagination_pagination_value(&[], &[])?;
-        v_r_7 = p_createMap_createMap(&[], &[obj(vec![("error", v_value_1.clone()), ("labels", merge_maps(&arr(vec![v_value_2.clone(), v_value_3.clone(), v_value_4.clone()]))?), ("formats", merge_maps(&arr(vec![v_value_5.clone()]))?), ("pagination", merge_maps(&arr(vec![v_value_6.clone()]))?), ("icons", obj(vec![("AccountBox", proc_value(p_ao_screen_host_src_index_dicEN_value_lambda_206, vec![], "AccountBox"))])), ("widget", obj(vec![("stepper", obj(vec![("step-1", obj(vec![("email", obj(vec![("title", crate::lit!("Email"))])), ("date", obj(vec![("title", crate::lit!("Date"))]))]))]))])), ("titles", obj(vec![("simple-number", crate::lit!("Simple Number"))]))])])?;
+        v_r_7 = p_createMap_createMap(&[], &[obj(vec![("error", v_value_1.clone()), ("labels", merge_maps(&arr(vec![v_value_2.clone(), v_value_3.clone(), v_value_4.clone()]))?), ("formats", merge_maps(&arr(vec![v_value_5.clone()]))?), ("pagination", merge_maps(&arr(vec![v_value_6.clone()]))?), ("icons", obj(vec![("AccountBox", proc_value(p_ao_screen_host_src_index_dicEN_value_lambda_205, vec![], "AccountBox"))])), ("widget", obj(vec![("stepper", obj(vec![("step-1", obj(vec![("email", obj(vec![("title", crate::lit!("Email"))])), ("date", obj(vec![("title", crate::lit!("Date"))]))]))]))])), ("titles", obj(vec![("simple-number", crate::lit!("Simple Number"))]))])])?;
         let _ = put(&v_app, &crate::lit!("ao_screen_host_src_index_dicEN_value"), v_r_7.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ao_screen_host_src_index_dicEN_value"))?);
     }
@@ -1171,25 +1155,89 @@ pub fn p_ao_screen_host_src_index_dicEN_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// ao_screen_host_src_index_CustomTable_lambda_204 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:58#ao_screen_host_src_index_CustomTable_lambda_204
-pub fn p_ao_screen_host_src_index_CustomTable_lambda_204(bound: &[V], args: &[V]) -> R {
-    let mut v_binding = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_field_1: V = V::Undef;
-    v_field_1 = merge_maps(&arr(vec![(if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("widgets"))? }), obj(vec![("string", declared_value(proc_value(p_TextFieldCell_StringRendererCell, vec![], "StringRendererCell"), p_TextFieldCell_StringRendererCell as ProcFn)), ("number", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("integer", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("Text", declared_value(proc_value(p_TextFieldCell_TextRendererCell, vec![], "TextRendererCell"), p_TextFieldCell_TextRendererCell as ProcFn))])]))?;
-    return Ok(merge_maps(&arr(vec![v_binding.clone(), obj(vec![("widgets", v_field_1.clone())])]))?);
+/// CustomTable (packages/ao-screen-host/src/index.tsx)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:64#CustomTable
+pub fn p_ao_screen_host_src_index_CustomTable(bound: &[V], args: &[V]) -> R {
+    let mut v_arg_0 = arg(args, 0);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_binding: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_props: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_cells: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("binding"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("binding"))?;
+    v_binding = v_part_2.clone();
+    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("binding")])], "")?;
+    v_props = v_port_3.clone();
+    v_port_4 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_src_index_CustomTable_lambda_226, vec![v_binding.clone()], ""), arr(vec![v_binding.clone()])], "React.useMemo")?;
+    v_cells = v_port_4.clone();
+    v_port_5 = adapters::port("framework.element", &[declared_value(proc_value(p_Table_Table, vec![], "Table"), p_Table_Table as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("binding", v_cells.clone())])]))?], "")?;
+    return Ok(v_port_5.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// ao_screen_host_src_index_dicEN_value_lambda_206 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:76#ao_screen_host_src_index_dicEN_value_lambda_206
-pub fn p_ao_screen_host_src_index_dicEN_value_lambda_206(bound: &[V], args: &[V]) -> R {
+/// DatePicker (packages/ao-screen-host/src/index.tsx)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:96#DatePicker
+pub fn p_ao_screen_host_src_index_DatePicker(bound: &[V], args: &[V]) -> R {
+    let mut v_props = arg(args, 0);
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    v_port_1 = adapters::port("@mui/x-date-pickers/DesktopDatePicker.value.DesktopDatePicker", &[], "")?;
+    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetDatePicker_WidgetDatePicker, vec![], "WidgetDatePicker"), p_WidgetDatePicker_WidgetDatePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
+    return Ok(v_port_2.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DateTimePicker (packages/ao-screen-host/src/index.tsx)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:97#DateTimePicker
+pub fn p_ao_screen_host_src_index_DateTimePicker(bound: &[V], args: &[V]) -> R {
+    let mut v_props = arg(args, 0);
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    v_port_1 = adapters::port("@mui/x-date-pickers/DesktopDateTimePicker.value.DesktopDateTimePicker", &[], "")?;
+    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker, vec![], "WidgetDateTimePicker"), p_WidgetDateTimePicker_WidgetDateTimePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
+    return Ok(v_port_2.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// TimePicker (packages/ao-screen-host/src/index.tsx)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:98#TimePicker
+pub fn p_ao_screen_host_src_index_TimePicker(bound: &[V], args: &[V]) -> R {
+    let mut v_props = arg(args, 0);
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    v_port_1 = adapters::port("@mui/x-date-pickers/DesktopTimePicker.value.DesktopTimePicker", &[], "")?;
+    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetTimePicker_WidgetTimePicker, vec![], "WidgetTimePicker"), p_WidgetTimePicker_WidgetTimePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
+    return Ok(v_port_2.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// ao_screen_host_src_index_dicEN_value_lambda_205 (packages/ao-screen-host/src/index.tsx)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:89#ao_screen_host_src_index_dicEN_value_lambda_205
+pub fn p_ao_screen_host_src_index_dicEN_value_lambda_205(bound: &[V], args: &[V]) -> R {
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     v_port_1 = adapters::port("@mui/icons-material/AccountBox.value.AccountBox", &[], "")?;
     v_port_2 = adapters::port("framework.element", &[v_port_1.clone(), V::Null], "")?;
     return Ok(v_port_2.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// ao_screen_host_src_index_CustomTable_lambda_226 (packages/ao-screen-host/src/index.tsx)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:65#ao_screen_host_src_index_CustomTable_lambda_226
+pub fn p_ao_screen_host_src_index_CustomTable_lambda_226(bound: &[V], args: &[V]) -> R {
+    let mut v_binding = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_field_1: V = V::Undef;
+    v_field_1 = merge_maps(&arr(vec![(if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("widgets"))? }), obj(vec![("string", declared_value(proc_value(p_TextFieldCell_StringRendererCell, vec![], "StringRendererCell"), p_TextFieldCell_StringRendererCell as ProcFn)), ("number", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("integer", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("Text", declared_value(proc_value(p_TextFieldCell_TextRendererCell, vec![], "TextRendererCell"), p_TextFieldCell_TextRendererCell as ProcFn))])]))?;
+    return Ok(merge_maps(&arr(vec![v_binding.clone(), obj(vec![("widgets", v_field_1.clone())])]))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1209,18 +1257,19 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "ao_screen_host_src_index_Screen_lambda_1" => Some((p_ao_screen_host_src_index_Screen_lambda_1 as ProcFn, &["screen"])),
         "ao_screen_host_src_index_Screen_lambda_2" => Some((p_ao_screen_host_src_index_Screen_lambda_2 as ProcFn, &["screen"])),
         "ao_screen_host_src_index_Screen_lambda_3" => Some((p_ao_screen_host_src_index_Screen_lambda_3 as ProcFn, &["actions", "setStore"])),
-        "ao_screen_host_src_index_binding_value" => Some((p_ao_screen_host_src_index_binding_value as ProcFn, &[])),
+        "ao_screen_host_src_index_bootstrapBinding_value" => Some((p_ao_screen_host_src_index_bootstrapBinding_value as ProcFn, &[])),
         "ao_screen_host_src_index_t_value" => Some((p_ao_screen_host_src_index_t_value as ProcFn, &[])),
         "ao_screen_host_src_index_validate_value" => Some((p_ao_screen_host_src_index_validate_value as ProcFn, &[])),
+        "ao_screen_host_src_index_binding_value" => Some((p_ao_screen_host_src_index_binding_value as ProcFn, &[])),
         "ao_screen_host_src_index_DndScreen" => Some((p_ao_screen_host_src_index_DndScreen as ProcFn, &["arg_0"])),
         "ao_screen_host_src_index_Screen_lambda_3_lambda_4" => Some((p_ao_screen_host_src_index_Screen_lambda_3_lambda_4 as ProcFn, &["prev", "actions"])),
+        "ao_screen_host_src_index_dicEN_value" => Some((p_ao_screen_host_src_index_dicEN_value as ProcFn, &[])),
         "ao_screen_host_src_index_CustomTable" => Some((p_ao_screen_host_src_index_CustomTable as ProcFn, &["arg_0"])),
         "ao_screen_host_src_index_DatePicker" => Some((p_ao_screen_host_src_index_DatePicker as ProcFn, &["props"])),
         "ao_screen_host_src_index_DateTimePicker" => Some((p_ao_screen_host_src_index_DateTimePicker as ProcFn, &["props"])),
         "ao_screen_host_src_index_TimePicker" => Some((p_ao_screen_host_src_index_TimePicker as ProcFn, &["props"])),
-        "ao_screen_host_src_index_dicEN_value" => Some((p_ao_screen_host_src_index_dicEN_value as ProcFn, &[])),
-        "ao_screen_host_src_index_CustomTable_lambda_204" => Some((p_ao_screen_host_src_index_CustomTable_lambda_204 as ProcFn, &["binding"])),
-        "ao_screen_host_src_index_dicEN_value_lambda_206" => Some((p_ao_screen_host_src_index_dicEN_value_lambda_206 as ProcFn, &[])),
+        "ao_screen_host_src_index_dicEN_value_lambda_205" => Some((p_ao_screen_host_src_index_dicEN_value_lambda_205 as ProcFn, &[])),
+        "ao_screen_host_src_index_CustomTable_lambda_226" => Some((p_ao_screen_host_src_index_CustomTable_lambda_226 as ProcFn, &["binding"])),
         _ => None,
     }
 }

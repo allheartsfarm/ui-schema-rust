@@ -471,10 +471,78 @@ pub fn trace_end(_token: u32, _r: &R) {}
 /// a JavaScript global the host keeps (console.warn ...): called on the host as a callback with handle u32::MAX
 pub fn host_global(name: &str, args: &[V]) -> R { let mut a = vec![s(name)]; a.extend(args.iter().cloned()); host_call(u32::MAX, &a) }
 
+// a native build answers its host over stdin/stdout only under the runner (run_lines); an app on its own (an egui form,
+// a crate's tests) has no JavaScript host, so the globals only a host has are answered here: the clock is the system's,
+// timers wait in a queue egui.rs runs each frame (run_due_timers), and anything else a host would give is a TypeError
+// naming it (never a read of stdin that would hang the app)
+#[cfg(not(target_arch = "wasm32"))]
+thread_local! { static PIPED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+struct Timer { id: u32, due: f64, seq: u64, f: V, args: Vec<V>, every: Option<f64> }
+thread_local! { static TIMERS: RefCell<(Vec<Timer>, u32, u64)> = const { RefCell::new((Vec::new(), 0, 0)) }; }
+/// the clock in milliseconds: the system's natively, the host's in WebAssembly (which has no clock of its own)
+#[cfg(not(target_arch = "wasm32"))]
+pub fn clock_ms() -> f64 { std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64() * 1000.0).unwrap_or(0.0) }
+#[cfg(target_arch = "wasm32")]
+pub fn clock_ms() -> f64 { match host_global("Date.now", &[]) { Ok(V::Num(x)) => x, _ => 0.0 } }
+fn set_timer(args: &[V], every: bool) -> R {
+    let f = arg(args, 0);
+    if !matches!(f, V::Func(_)) { return Ok(n(0.0)); }
+    let wait = match arg(args, 1) { V::Num(x) if x.is_finite() && x > 0.0 => x, _ => 0.0 };
+    let rest = args.get(2..).map(|a| a.to_vec()).unwrap_or_default();
+    Ok(n(TIMERS.with(|t| { let mut t = t.borrow_mut(); t.1 += 1; t.2 += 1; let (id, seq) = (t.1, t.2); t.0.push(Timer { id, due: clock_ms() + wait, seq, f, args: rest, every: if every { Some(wait.max(1.0)) } else { None } }); id }) as f64))
+}
+fn clear_timer(args: &[V]) -> R { if let V::Num(id) = arg(args, 0) { TIMERS.with(|t| t.borrow_mut().0.retain(|x| x.id != id as u32)); } Ok(V::Undef) }
+/// the timers JavaScript set that are due now, run in the order they come due (time, then the order they were set),
+/// an interval set again; answers whether any ran and how many milliseconds until the next is due (None: none waiting)
+pub fn run_due_timers() -> Result<(bool, Option<f64>), V> {
+    let mut ran = false;
+    loop {
+        let now = clock_ms();
+        let next = TIMERS.with(|t| { let mut t = t.borrow_mut(); let i = t.0.iter().enumerate().filter(|(_, x)| x.due <= now).min_by(|a, b| a.1.due.partial_cmp(&b.1.due).unwrap().then(a.1.seq.cmp(&b.1.seq))).map(|(i, _)| i)?; let x = t.0.remove(i);
+            if let Some(every) = x.every { t.2 += 1; let seq = t.2; t.0.push(Timer { id: x.id, due: now + every, seq, f: x.f.clone(), args: x.args.clone(), every: x.every }); }
+            Some((x.f, x.args)) });
+        match next { Some((f, a)) => { ran = true; call(&f, &a)?; } None => break }
+    }
+    Ok((ran, TIMERS.with(|t| t.borrow().0.iter().map(|x| x.due).fold(None, |m: Option<f64>, d| Some(m.map_or(d, |m| m.min(d))))).map(|d| (d - clock_ms()).max(0.0))))
+}
+// Math.random without a host: xorshift64* seeded from the clock (not for secrets, as Math.random isn't)
+fn random() -> f64 {
+    thread_local! { static SEED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }; }
+    SEED.with(|c| {
+        let mut x = c.get();
+        if x == 0 { x = (clock_ms() * 1000.0) as u64 | 1; }
+        x ^= x >> 12; x ^= x << 25; x ^= x >> 27;
+        c.set(x);
+        (x.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 / (1u64 << 53) as f64
+    })
+}
+/// a host global answered without a host (see PIPED)
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+fn hostless(args: &[V]) -> R {
+    let name = match arg(args, 0) { V::Str(x) => x.to_string(), _ => String::new() };
+    let a = args.get(1..).unwrap_or(&[]);
+    let g = match arg(a, 0) { V::Str(x) => x.to_string(), _ => String::new() };
+    let timer = |g: &str| -> Option<V> { Some(match g {
+        "setTimeout" | "setImmediate" | "queueMicrotask" | "requestAnimationFrame" => native(|a| set_timer(a, false)),
+        "setInterval" => native(|a| set_timer(a, true)),
+        "clearTimeout" | "clearInterval" | "clearImmediate" | "cancelAnimationFrame" => native(clear_timer),
+        _ => return None,
+    }) };
+    match name.as_str() {
+        "Date.now" => Ok(n(clock_ms().floor())),
+        "Math.random" => Ok(n(random())),
+        "__global.get" | "__global.named" => match timer(&g) { Some(f) => Ok(f), None if name == "__global.get" => Ok(V::Undef), None => Err(error("ReferenceError", &format!("{g} is not defined"))) },
+        "__global.typeof" => Ok(s(if timer(&g).is_some() { "function" } else { "undefined" })),
+        "console.warn" | "console.log" | "console.error" | "console.info" | "console.debug" => { eprintln!("{}", a.iter().map(|x| to_str(x).unwrap_or_default()).collect::<Vec<_>>().join(" ")); Ok(V::Undef) }
+        "port" => Err(type_error(&format!("{g} has no Rust adapter, and this app runs without a JavaScript host to answer it"))),
+        _ => Err(type_error(&format!("{name} needs a JavaScript host, and this app runs without one"))),
+    }
+}
 /// natively, the runner's host answers callbacks over the same pipe: {"callback": n, "args": [...]} out, an answer in
 #[cfg(not(target_arch = "wasm32"))]
 pub fn host_call(h: u32, args: &[V]) -> R {
     use std::io::{BufRead, Write};
+    if !PIPED.with(|p| p.get()) { return if h == u32::MAX { hostless(args) } else { Err(type_error("a JavaScript host's function was called, and this app runs without one")) }; }
     let mut out = std::io::stdout().lock();
     let _ = writeln!(out, "{{\"callback\":{},\"args\":{}}}", h, args_json(args)); let _ = out.flush(); drop(out);
     let mut line = String::new();
@@ -485,6 +553,9 @@ pub fn host_call(h: u32, args: &[V]) -> R {
 #[cfg(not(target_arch = "wasm32"))]
 pub fn run_lines() {
     use std::io::{BufRead, Write};
+    // AO_HOSTLESS=1: driven over the pipe but answering the host's globals itself, as an app on its own does (a test
+    // of timers and the clock without a JavaScript host)
+    PIPED.with(|p| p.set(std::env::var("AO_HOSTLESS").map_or(true, |v| v != "1")));
     loop {
         let mut line = String::new();
         if std::io::stdin().lock().read_line(&mut line).unwrap_or(0) == 0 { break; }
@@ -560,4 +631,39 @@ fn live_target(target: &str, args: &[V]) -> Option<R> {
         "__method" => method_call(&o, &k, args.get(2..).unwrap_or(&[]), false, false, ""),
         _ => return None,
     })
+}
+
+// no JavaScript host: the clock is the system's, timers wait in Rust's queue and run in order when due, an interval runs
+// again, a cleared timer never runs, and a port with no adapter is a TypeError (never a read of stdin that hangs)
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod hostless_tests {
+    use super::*;
+    #[test]
+    fn clock_and_timers_without_a_host() {
+        let now = match host_global("Date.now", &[]) { Ok(V::Num(x)) => x, _ => panic!("Date.now gave no number") };
+        assert!((now - clock_ms()).abs() < 5_000.0);
+        let log = Rc::new(RefCell::new(Vec::<String>::new()));
+        let get = |g: &str| host_global("__global.get", &[s(g)]).unwrap_or(V::Undef);
+        let (set, clear, every) = (get("setTimeout"), get("clearTimeout"), get("setInterval"));
+        let note = |t: &'static str| { let l = log.clone(); native(move |_| { l.borrow_mut().push(t.into()); Ok(V::Undef) }) };
+        let ok = |r: R| r.unwrap_or_else(|_| panic!("a timer call failed"));
+        ok(call(&set, &[note("b"), n(20.0)]));
+        ok(call(&set, &[note("a"), n(0.0)]));
+        let gone = ok(call(&set, &[note("never"), n(0.0)]));
+        ok(call(&clear, &[gone]));
+        let tick = ok(call(&every, &[note("tick"), n(5.0)]));
+        assert!(run_due_timers().unwrap_or((false, None)).0);
+        assert_eq!(*log.borrow(), vec!["a".to_string()]);
+        std::thread::sleep(std::time::Duration::from_millis(30));
+        let (ran, next) = run_due_timers().unwrap_or((false, None));
+        assert!(ran && next.is_some());
+        assert_eq!(log.borrow().iter().filter(|x| *x == "b").count(), 1);
+        assert!(log.borrow().iter().any(|x| x == "tick"));
+        assert!(!log.borrow().iter().any(|x| x == "never"));
+        ok(call(&get("clearInterval"), &[tick]));
+        assert!(matches!(run_due_timers(), Ok((false, None))));
+        assert!(matches!(host_global("__global.typeof", &[s("setTimeout")]), Ok(V::Str(t)) if &*t == "function"));
+        assert!(matches!(host_global("Math.random", &[]), Ok(V::Num(x)) if (0.0..1.0).contains(&x)));
+        assert!(host_global("port", &[s("some-lib.fn")]).is_err());
+    }
 }

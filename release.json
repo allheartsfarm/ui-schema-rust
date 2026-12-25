@@ -320,7 +320,7 @@
   ],
   "cargoTest": {
     "lib": {
-      "passed": 4,
+      "passed": 5,
       "failed": 0,
       "ignored": 0
     },

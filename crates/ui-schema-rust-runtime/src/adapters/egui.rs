@@ -175,6 +175,10 @@ pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
     let nodes = render(root)?;
     COUNTERS.with(|c| c.borrow_mut().clear());
     TREE.with(|t| *t.borrow_mut() = nodes.clone());
+    // the timers JavaScript set that are due (bridge.rs runs them when no JavaScript host does), and a repaint when the
+    // next comes due
+    let (ran, next) = crate::bridge::run_due_timers()?;
+    if ran { ui.ctx().request_repaint(); } else if let Some(wait) = next { ui.ctx().request_repaint_after(std::time::Duration::from_millis(wait as u64)); }
     crate::adapters::dnd_egui::frame_start();
     draw_nodes(ui, &nodes)?;
     // what the pointer and keys did to drag and drop this frame (adapters/dnd_egui.rs); the next frame draws it

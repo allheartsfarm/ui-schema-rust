@@ -9,7 +9,7 @@ original test and its file and line).
 
 | Test target | Passed | Failed |
 | --- | --- | --- |
-| lib | 4 | 0 |
+| lib | 5 | 0 |
 | ui_schema | 334 | 0 |
 | a11y | 3 | 0 |
 | app_bars | 16 | 0 |
