@@ -930,7 +930,23 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_1(bound: &[V], args: &[V]) -> R 
     let mut v_r_2: V = V::Undef;
     let mut v_r_3: V = V::Undef;
     v_t_1 = member(&v_screen, &crate::lit!("data"))?;
-    v_r_2 = p_createMap_createOrdered(&[], &[(if truthy(&{ let t = V::Bool(strict_eq(&v_t_1, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_t_1) } }) { obj(vec![]) } else { v_t_1.clone() })])?;
+    v_r_2 = match v_t_1 {
+        V::Arr(_) | V::Obj(_) => p_createMap_createOrdered(&[], &[v_t_1.clone()])?,
+        V::Undef | V::Null => {
+            let schema = member(&v_screen, &crate::lit!("schema"))?;
+            let kind = member(&schema, &crate::lit!("type"))?;
+            match &kind {
+                V::Str(t) if &**t == "boolean" => {
+                    match member(&schema, &crate::lit!("default"))? {
+                        V::Bool(value) => V::Bool(value),
+                        _ => V::Bool(false),
+                    }
+                }
+                _ => p_createMap_createOrdered(&[], &[obj(vec![])])?,
+            }
+        }
+        _ => v_t_1.clone(),
+    };
     v_r_3 = p_UIStore_createStore(&[], &[v_r_2.clone()])?;
     return Ok(v_r_3.clone());
     #[allow(unreachable_code)]
