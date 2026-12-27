@@ -11,7 +11,7 @@ pub use ui_schema_rust::model::*;
 /// GridContainer (packages/ds-bootstrap/src/GridContainer/GridContainer.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/GridContainer/GridContainer.tsx:9#GridContainer
 pub fn p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_className: V = V::Undef;
@@ -19,10 +19,10 @@ pub fn p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer(bound: &[V],
     let mut v_children: V = V::Undef;
     let mut v_port_4: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("className"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("className"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("className"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("className"))?;
     v_className = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("children"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_3.clone();
     v_port_4 = adapters::port("clsx.clsx", &[crate::lit!("row"), crate::lit!("d-flex"), crate::lit!("flex-wrap"), crate::lit!("row-gap-2"), v_className.clone()], "clsx")?;
     v_port_5 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("className", v_port_4.clone())]), v_children.clone()], "")?;
@@ -48,7 +48,7 @@ pub fn p_ds_bootstrap_src_Binding_Components_Components_bindingComponents_value(
 /// MyFallbackComponent (packages/ds-bootstrap/src/Binding/Components/Components.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Binding/Components/Components.tsx:6#MyFallbackComponent
 pub fn p_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_type: V = V::Undef;
@@ -61,10 +61,10 @@ pub fn p_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent(boun
     let mut v_port_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
     let mut v_port_10: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("type"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("type"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("type"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("type"))?;
     v_type = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("widget"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("widget"))?;
     v_widget = v_part_3.clone();
     v_port_4 = adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("System Error in Widget!")], "")?;
     v_port_5 = adapters::port("framework.element", &[crate::lit!("p"), V::Null, v_port_4.clone()], "")?;
@@ -113,7 +113,7 @@ pub fn p_ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtende
 /// LocaleHelperText (packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:19#LocaleHelperText
 pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_text: V = V::Undef;
@@ -130,14 +130,14 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelp
     let mut v_t_10: V = V::Undef;
     let mut v_port_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("text"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("text"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("text"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("text"))?;
     v_text = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("context"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("context"))?;
     v_context = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("className"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("className"))?;
     v_className = v_part_5.clone();
     if truthy(&V::Bool(truthy(&v_context))) {
         v_port_6 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema.get")?;
@@ -158,7 +158,7 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelp
 /// ValidityHelperText (packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:28#ValidityHelperText
 pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_showValidity: V = V::Undef;
@@ -169,12 +169,12 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHe
     let mut v_port_5: V = V::Undef;
     let mut v_port_6: V = V::Undef;
     let mut v_t_7: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("showValidity"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("showValidity"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("showValidity"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("errors"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_4.clone();
     if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_showValidity))) { (if truthy(&{ let t = V::Bool(strict_eq(&v_errors, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_errors) } }) { V::Undef } else { member(&v_errors, &crate::lit!("size"))? }) } else { v_showValidity.clone() })))) {
         v_port_5 = adapters::port("immutable.map", &[v_errors.clone(), proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_191, vec![v_schema.clone()], "")], "errors.map")?;
@@ -210,17 +210,17 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHe
 /// IconPlus (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:45#IconPlus
 pub fn p_Icons_IconPlus(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_onClick: V = V::Undef;
     let mut v_part_3: V = V::Undef;
     let mut v_btnSize: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("onClick"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("onClick"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("onClick"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("onClick"))?;
     v_onClick = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("btnSize"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSize = v_part_3.clone();
     v_port_4 = adapters::port("framework.element", &[declared_value(proc_value(p_Icons_BaseIcon, vec![], "BaseIcon"), p_Icons_BaseIcon as ProcFn), obj(vec![("label", crate::lit!("labels.add")), ("iconName", crate::lit!("icons.Plus")), ("onClick", v_onClick.clone()), ("btnSize", v_btnSize.clone())])], "")?;
     return Ok(v_port_4.clone());
@@ -231,17 +231,17 @@ pub fn p_Icons_IconPlus(bound: &[V], args: &[V]) -> R {
 /// IconMinus (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:49#IconMinus
 pub fn p_Icons_IconMinus(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_onClick: V = V::Undef;
     let mut v_part_3: V = V::Undef;
     let mut v_btnSize: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("onClick"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("onClick"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("onClick"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("onClick"))?;
     v_onClick = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("btnSize"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSize = v_part_3.clone();
     v_port_4 = adapters::port("framework.element", &[declared_value(proc_value(p_Icons_BaseIcon, vec![], "BaseIcon"), p_Icons_BaseIcon as ProcFn), obj(vec![("label", crate::lit!("labels.remove")), ("iconName", crate::lit!("icons.Minus")), ("onClick", v_onClick.clone()), ("btnSize", v_btnSize.clone())])], "")?;
     return Ok(v_port_4.clone());
@@ -252,7 +252,7 @@ pub fn p_Icons_IconMinus(bound: &[V], args: &[V]) -> R {
 /// BaseIcon (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:13#BaseIcon
 pub fn p_Icons_BaseIcon(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_onClick: V = V::Undef;
@@ -271,14 +271,14 @@ pub fn p_Icons_BaseIcon(bound: &[V], args: &[V]) -> R {
     let mut v_called_10: V = V::Undef;
     let mut v_port_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("onClick"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("onClick"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("onClick"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("onClick"))?;
     v_onClick = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("label"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("label"))?;
     v_label = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("iconName"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("iconName"))?;
     v_iconName = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("btnSize"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("btnSize"))?;
     v_btnSize = v_part_5.clone();
     v_r_6 = p_UIMeta_useUIMeta(&[], &[])?;
     v_check_7 = destructure(&v_r_6, &crate::lit!("t"), &V::Null)?;
@@ -324,14 +324,14 @@ pub fn p_Icons_BaseIcon_lambda_291(bound: &[V], args: &[V]) -> R {
 /// Required (packages/ds-bootstrap/src/Component/Required/Required.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Required/Required.tsx:2#Required
 pub fn p_Required_Required(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_required: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("required"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("required"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_2.clone();
     if truthy(&V::Bool(truthy(&v_required))) {
         v_port_3 = adapters::port("framework.element", &[crate::lit!("span"), obj(vec![("className", crate::lit!("text-nowrap")), ("aria-hidden", crate::lit!("true"))]), crate::lit!(" *")], "")?;
@@ -347,7 +347,7 @@ pub fn p_Required_Required(bound: &[V], args: &[V]) -> R {
 /// getGridClasses (packages/ds-bootstrap/src/Grid/Grid.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Grid/Grid.tsx:7#getGridClasses
 pub fn p_ds_bootstrap_src_Grid_Grid_getGridClasses(bound: &[V], args: &[V]) -> R {
-    let mut v_schema = arg(args, 0);
+    let v_schema = args.get(0).unwrap_or(&V::Undef);
     let mut v_classNameArray: V = V::Undef;
     let mut v_port_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
@@ -374,8 +374,8 @@ pub fn p_ds_bootstrap_src_Grid_Grid_getGridClasses(bound: &[V], args: &[V]) -> R
     let mut v_port_23: V = V::Undef;
     let mut v_called_22: V = V::Undef;
     v_classNameArray = arr(vec![]);
-    if truthy(&V::Bool(truthy(&v_schema))) {
-        v_port_1 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view")])], "schema.getIn")?;
+    if truthy(&V::Bool(truthy(v_schema))) {
+        v_port_1 = adapters::port("immutable.getIn", &[(*v_schema).clone(), arr(vec![crate::lit!("view")])], "schema.getIn")?;
         v_t_2 = v_port_1.clone();
     } else {
         v_t_2 = V::Undef;
@@ -436,7 +436,7 @@ pub fn p_ds_bootstrap_src_Grid_Grid_getGridClasses(bound: &[V], args: &[V]) -> R
 /// SchemaGridHandler (packages/ds-bootstrap/src/Grid/Grid.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Grid/Grid.tsx:43#SchemaGridHandler
 pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
+    let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
@@ -451,14 +451,14 @@ pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound: &[V], args: &[V]) -
     let mut v_port_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
     let mut v_port_10: V = V::Undef;
-    v_check_1 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_2 = member(&v_props, &crate::lit!("schema"))?;
+    v_check_1 = destructure(v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_2 = member(v_props, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_props, &crate::lit!("noGrid"))?;
+    v_part_3 = member(v_props, &crate::lit!("noGrid"))?;
     v_noGrid = v_part_3.clone();
-    v_part_4 = member(&v_props, &crate::lit!("Next"))?;
+    v_part_4 = member(v_props, &crate::lit!("Next"))?;
     v_Next = v_part_4.clone();
-    v_part_5 = member(&v_props, &crate::lit!("isVirtual"))?;
+    v_part_5 = member(v_props, &crate::lit!("isVirtual"))?;
     v_isVirtual = v_part_5.clone();
     v_t_7 = (if truthy(&V::Bool(truthy(&v_noGrid))) { v_noGrid.clone() } else { v_isVirtual.clone() });
     if truthy(&not(&V::Bool(truthy(&v_t_7)))) {
@@ -466,10 +466,10 @@ pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound: &[V], args: &[V]) -
         v_t_7 = v_port_6.clone();
     }
     if truthy(&V::Bool(truthy(&v_t_7))) {
-        v_port_8 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone()]))?], "")?;
+        v_port_8 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![(*v_props).clone()]))?], "")?;
         return Ok(v_port_8.clone());
     } else {
-        v_port_9 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone()]))?], "")?;
+        v_port_9 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![(*v_props).clone()]))?], "")?;
         v_port_10 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_bootstrap_src_Grid_Grid_SchemaGridItem, vec![], "SchemaGridItem"), p_ds_bootstrap_src_Grid_Grid_SchemaGridItem as ProcFn), obj(vec![("schema", v_schema.clone())]), v_port_9.clone()], "")?;
         return Ok(v_port_10.clone());
     }
@@ -480,7 +480,7 @@ pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound: &[V], args: &[V]) -
 /// SchemaGridItem (packages/ds-bootstrap/src/Grid/Grid.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Grid/Grid.tsx:30#SchemaGridItem
 pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridItem(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_children: V = V::Undef;
@@ -488,10 +488,10 @@ pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridItem(bound: &[V], args: &[V]) -> R
     let mut v_schema: V = V::Undef;
     let mut v_r_4: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("children"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("children"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("children"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
     v_r_4 = p_ds_bootstrap_src_Grid_Grid_getGridClasses(&[], &[v_schema.clone()])?;
     v_port_5 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("className", string_join(&v_r_4, &crate::lit!(" "))?)]), v_children.clone()], "")?;
@@ -503,14 +503,14 @@ pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridItem(bound: &[V], args: &[V]) -> R
 /// GroupRenderer (packages/ds-bootstrap/src/Grid/Grid.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Grid/Grid.tsx:38#GroupRenderer
 pub fn p_ds_bootstrap_src_Grid_Grid_GroupRenderer(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_children: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("children"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("children"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("children"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_2.clone();
     v_port_3 = adapters::port("clsx.clsx", &[crate::lit!("row"), crate::lit!("d-flex"), crate::lit!("row-gap-2"), crate::lit!("flex-wrap")], "clsx")?;
     v_port_4 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("className", v_port_3.clone())]), v_children.clone()], "")?;
@@ -522,7 +522,7 @@ pub fn p_ds_bootstrap_src_Grid_Grid_GroupRenderer(bound: &[V], args: &[V]) -> R 
 /// BoolRenderer (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:11#BoolRenderer
 pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_showValidity: V = V::Undef;
@@ -556,22 +556,22 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bou
     let mut v_port_18: V = V::Undef;
     let mut v_port_19: V = V::Undef;
     let mut v_port_20: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("showValidity"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("showValidity"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("showValidity"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("errors"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_9.clone();
     v_port_10 = adapters::port("react.useId", &[], "React.useId")?;
     v_id = v_port_10.clone();
@@ -621,12 +621,12 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lam
 /// ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292 (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:39#ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292
 pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_192_lambda_292(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_storeValue: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
     v_storeValue = v_part_2.clone();
     return Ok(obj(vec![("value", not(&V::Bool(truthy(&v_storeValue))))]));
     #[allow(unreachable_code)]
@@ -636,7 +636,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lam
 /// OptionsCheck (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:75#OptionsCheck
 pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
@@ -667,22 +667,22 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound: 
     let mut v_port_16: V = V::Undef;
     let mut v_port_17: V = V::Undef;
     let mut v_port_18: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("showValidity"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("errors"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
     v_port_10 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("oneOf")])], "schema.getIn")?;
     v_oneOfVal = v_port_10.clone();
@@ -713,7 +713,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound: 
 /// OptionsCheckValue (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:35#OptionsCheckValue
 pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_oneOfValues: V = V::Undef;
@@ -738,26 +738,26 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bo
     let mut v_port_12: V = V::Undef;
     let mut v_port_13: V = V::Undef;
     let mut v_t_14: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("oneOfValues"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("oneOfValues"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("oneOfValues"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("oneOfValues"))?;
     v_oneOfValues = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("classLabel"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("classLabel"))?;
     v_classLabel = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("classFormControl"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("classFormControl"))?;
     v_classFormControl = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("classForm"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("classForm"))?;
     v_classForm = v_part_9.clone();
-    v_part_10 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_10 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_10.clone();
-    v_part_11 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_11 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_11.clone();
     if truthy(&V::Bool(truthy(&v_oneOfValues))) {
         v_port_12 = adapters::port("immutable.map", &[v_oneOfValues.clone(), proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_293, vec![v_value.clone(), v_classForm.clone(), v_classLabel.clone(), v_classFormControl.clone(), v_storeKeys.clone(), v_keysToName.clone(), v_onChange.clone(), v_schema.clone(), v_required.clone()], "")], "oneOfValues.map")?;
@@ -834,19 +834,19 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
 /// checkActive (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:32#checkActive
 pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_checkActive(bound: &[V], args: &[V]) -> R {
-    let mut v_list = arg(args, 0);
-    let mut v_name = arg(args, 1);
+    let v_list = args.get(0).unwrap_or(&V::Undef);
+    let v_name = args.get(1).unwrap_or(&V::Undef);
     let mut v_t_2: V = V::Undef;
     let mut v_port_1: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    v_t_2 = (if truthy(&V::Bool(truthy(&v_list))) { member(&v_list, &crate::lit!("contains"))? } else { v_list.clone() });
+    v_t_2 = (if truthy(&V::Bool(truthy(v_list))) { member(v_list, &crate::lit!("contains"))? } else { (*v_list).clone() });
     if truthy(&V::Bool(truthy(&v_t_2))) {
-        v_port_1 = adapters::port("immutable.contains", &[v_list.clone(), v_name.clone()], "list.contains")?;
+        v_port_1 = adapters::port("immutable.contains", &[(*v_list).clone(), (*v_name).clone()], "list.contains")?;
         v_t_2 = not(&is_undefined(&v_port_1));
     }
     if truthy(&V::Bool(truthy(&v_t_2))) {
-        v_port_3 = adapters::port("immutable.contains", &[v_list.clone(), v_name.clone()], "list.contains")?;
+        v_port_3 = adapters::port("immutable.contains", &[(*v_list).clone(), (*v_name).clone()], "list.contains")?;
         v_t_4 = v_port_3.clone();
     } else {
         v_t_4 = V::Bool(false);
@@ -859,7 +859,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_checkActive(bound: &
 /// CheckInput (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:11#CheckInput
 pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_checked: V = V::Undef;
@@ -885,24 +885,24 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput(bound: &[
     let mut v_port_13: V = V::Undef;
     let mut v_port_14: V = V::Undef;
     let mut v_port_15: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("checked"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("checked"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("checked"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("checked"))?;
     v_checked = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("label"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("label"))?;
     v_label = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("classForm"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("classForm"))?;
     v_classForm = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("classLabel"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("classLabel"))?;
     v_classLabel = v_part_9.clone();
-    v_part_10 = member(&v_arg_0, &crate::lit!("classFormControl"))?;
+    v_part_10 = member(v_arg_0, &crate::lit!("classFormControl"))?;
     v_classFormControl = v_part_10.clone();
     v_port_11 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_11.clone();
@@ -976,7 +976,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
 /// OptionsRadio (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:43#OptionsRadio
 pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
@@ -1009,22 +1009,22 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: 
     let mut v_t_18: V = V::Undef;
     let mut v_port_19: V = V::Undef;
     let mut v_port_20: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("showValidity"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("errors"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_9.clone();
     v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("enum")], "schema.get")?;
     v_enumVal = v_port_10.clone();
@@ -1101,7 +1101,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_
 /// RadioInput (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:10#RadioInput
 pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_classForm: V = V::Undef;
@@ -1132,28 +1132,28 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound: &[
     let mut v_port_16: V = V::Undef;
     let mut v_port_17: V = V::Undef;
     let mut v_port_18: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("classForm"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("classForm"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("classForm"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("classForm"))?;
     v_classForm = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("enumName"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("enumName"))?;
     v_enumName = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("classLabel"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("classLabel"))?;
     v_classLabel = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("classFormControl"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("classFormControl"))?;
     v_classFormControl = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_9.clone();
-    v_part_10 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_10 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_10.clone();
-    v_part_11 = member(&v_arg_0, &crate::lit!("label"))?;
+    v_part_11 = member(v_arg_0, &crate::lit!("label"))?;
     v_label = v_part_11.clone();
-    v_part_12 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_12 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_12.clone();
     v_port_13 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_13.clone();
@@ -1189,7 +1189,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_35
 /// Select (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:11#Select
 pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
@@ -1233,22 +1233,22 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) 
     let mut v_port_27: V = V::Undef;
     let mut v_port_28: V = V::Undef;
     let mut v_port_29: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("showValidity"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("errors"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
     v_port_10 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_10.clone();
@@ -1385,7 +1385,7 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value(bound: &[
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:13#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196
 pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
@@ -1436,22 +1436,22 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
     let mut v_port_34: V = V::Undef;
     let mut v_port_35: V = V::Undef;
     let mut v_port_36: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("showValidity"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("errors"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
     v_port_10 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_10.clone();
@@ -1602,8 +1602,8 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:50#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384
 pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_384(bound: &[V], args: &[V]) -> R {
-    let mut v_o = arg(args, 0);
-    return Ok(member(&v_o, &crate::lit!("selected"))?);
+    let v_o = args.get(0).unwrap_or(&V::Undef);
+    return Ok(member(v_o, &crate::lit!("selected"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1611,8 +1611,8 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:50#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385
 pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_196_lambda_295_lambda_360_lambda_385(bound: &[V], args: &[V]) -> R {
-    let mut v_o = arg(args, 0);
-    return Ok(member(&v_o, &crate::lit!("value"))?);
+    let v_o = args.get(0).unwrap_or(&V::Undef);
+    return Ok(member(v_o, &crate::lit!("value"))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1638,7 +1638,7 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value(bound: 
 /// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:13#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197
 pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
@@ -1670,20 +1670,20 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_port_21: V = V::Undef;
     let mut v_port_22: V = V::Undef;
     let mut v_port_23: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("showValidity"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("errors"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_8.clone();
     v_port_9 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
     v_btnSize = (if truthy(&V::Bool(truthy(&v_port_9))) { v_port_9.clone() } else { crate::lit!("small") });
@@ -1778,14 +1778,14 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
 /// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:67#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362
 pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_197_lambda_298_lambda_362(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_storeValue: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
     if truthy(&is_undefined(&v_part_2)) {
         v_port_3 = adapters::port("immutable.List", &[], "List")?;
         v_part_2 = v_port_3.clone();
@@ -1818,20 +1818,20 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
 /// convertStringToNumber (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:19#convertStringToNumber
 pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(bound: &[V], args: &[V]) -> R {
-    let mut v_value = arg(args, 0);
-    let mut v_type = arg(args, 1);
+    let v_value = args.get(0).unwrap_or(&V::Undef);
+    let v_type = args.get(1).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&v_type, &crate::lit!("number")))) {
-        v_port_1 = adapters::port("js.isNaN", &[arith("mul", &v_value, &n(1.0_f64))?], "isNaN")?;
+    if truthy(&V::Bool(strict_eq(v_type, &crate::lit!("number")))) {
+        v_port_1 = adapters::port("js.isNaN", &[arith("mul", v_value, &n(1.0_f64))?], "isNaN")?;
         if truthy(&V::Bool(truthy(&v_port_1))) {
             v_port_2 = adapters::port("js.console.error", &[crate::lit!("Invalid Type: input not a number in")], "console.error")?;
             return Ok(V::Undef);
         } else {
-            return Ok((if truthy(&V::Bool(strict_eq(&v_value, &crate::lit!("")))) { crate::lit!("") } else { arith("mul", &v_value, &n(1.0_f64))? }));
+            return Ok((if truthy(&V::Bool(strict_eq(v_value, &crate::lit!("")))) { crate::lit!("") } else { arith("mul", v_value, &n(1.0_f64))? }));
         }
     } else {
-        return Ok(v_value.clone());
+        return Ok((*v_value).clone());
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1840,7 +1840,7 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(boun
 /// StringRenderer (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:30#StringRenderer
 pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
@@ -1883,31 +1883,31 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
     let mut v_port_23: V = V::Undef;
     let mut v_port_24: V = V::Undef;
     let mut v_port_25: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("multiline"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("multiline"))?;
     if truthy(&is_undefined(&v_part_4)) {
         v_part_4 = V::Bool(false);
     }
     v_multiline = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("keysToName"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("keysToName"))?;
     v_keysToName = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("showValidity"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("showValidity"))?;
     v_showValidity = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_9.clone();
-    v_part_10 = member(&v_arg_0, &crate::lit!("errors"))?;
+    v_part_10 = member(v_arg_0, &crate::lit!("errors"))?;
     v_errors = v_part_10.clone();
-    v_part_11 = member(&v_arg_0, &crate::lit!("type"))?;
+    v_part_11 = member(v_arg_0, &crate::lit!("type"))?;
     v_type = v_part_11.clone();
-    v_part_12 = member(&v_arg_0, &crate::lit!("rows"))?;
+    v_part_12 = member(v_arg_0, &crate::lit!("rows"))?;
     v_rows = v_part_12.clone();
     v_called_13 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("format")], false, false, "schema.get")?;
     v_format = v_called_13.clone();
@@ -1947,17 +1947,17 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
 /// NumberRenderer (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:92#NumberRenderer
 pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("schema")])], "")?;
     v_props = v_port_3.clone();
     v_port_4 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("type", crate::lit!("number"))])]))?], "")?;
     return Ok(v_port_4.clone());
@@ -1968,7 +1968,7 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V]
 /// TextRenderer (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:82#TextRenderer
 pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
@@ -1976,10 +1976,10 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer(bound: &[V], 
     let mut v_props: V = V::Undef;
     let mut v_called_4: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("schema")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("schema")])], "")?;
     v_props = v_port_3.clone();
     v_called_4 = method_call(&v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("rows")])], false, false, "schema.getIn")?;
     v_port_5 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone()), ("rows", v_called_4.clone()), ("multiline", V::Bool(true))])]))?], "")?;

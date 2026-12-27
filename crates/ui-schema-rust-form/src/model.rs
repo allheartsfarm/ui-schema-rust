@@ -29,7 +29,7 @@ pub use ui_schema_rust_pro::model::*;
 /// Screen (packages/ao-screen-host/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:109#Screen
 pub fn p_ao_screen_host_src_index_Screen(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_screen: V = V::Undef;
@@ -83,12 +83,12 @@ pub fn p_ao_screen_host_src_index_Screen(bound: &[V], args: &[V]) -> R {
     let mut v_port_42: V = V::Undef;
     let mut v_port_43: V = V::Undef;
     let mut v_t_44: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("screen"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("screen"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("screen"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("screen"))?;
     v_screen = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("onStore"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("onStore"))?;
     v_onStore = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("onValidity"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("onValidity"))?;
     v_onValidity = v_part_4.clone();
     v_port_5 = or_not_iterable(adapters::port("react.useState", &[proc_value(p_ao_screen_host_src_index_Screen_lambda_1, vec![v_screen.clone()], "")], "React.useState"))?;
     v_port_6 = adapters::port("js.iterator", &[v_port_5.clone()], "")?;
@@ -1085,7 +1085,7 @@ pub fn p_ao_screen_host_src_index_binding_value(bound: &[V], args: &[V]) -> R {
 /// DndScreen (packages/ao-screen-host/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:103#DndScreen
 pub fn p_ao_screen_host_src_index_DndScreen(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_onChange: V = V::Undef;
@@ -1104,10 +1104,10 @@ pub fn p_ao_screen_host_src_index_DndScreen(bound: &[V], args: &[V]) -> R {
     let mut v_port_12: V = V::Undef;
     let mut v_port_13: V = V::Undef;
     let mut v_port_14: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("onChange"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("onChange"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("children"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_3.clone();
     v_r_4 = p_useOnIntent_useOnIntent(&[], &[obj(vec![("edgeSize", n(12.0_f64))])])?;
     v_check_5 = destructure(&v_r_4, &crate::lit!("onIntent"), &V::Null)?;
@@ -1174,7 +1174,7 @@ pub fn p_ao_screen_host_src_index_dicEN_value(bound: &[V], args: &[V]) -> R {
 /// CustomTable (packages/ao-screen-host/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:64#CustomTable
 pub fn p_ao_screen_host_src_index_CustomTable(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_binding: V = V::Undef;
@@ -1183,10 +1183,10 @@ pub fn p_ao_screen_host_src_index_CustomTable(bound: &[V], args: &[V]) -> R {
     let mut v_port_4: V = V::Undef;
     let mut v_cells: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("binding"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("binding"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("binding"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("binding")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("binding")])], "")?;
     v_props = v_port_3.clone();
     v_port_4 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_src_index_CustomTable_lambda_226, vec![v_binding.clone()], ""), arr(vec![v_binding.clone()])], "React.useMemo")?;
     v_cells = v_port_4.clone();
@@ -1199,11 +1199,11 @@ pub fn p_ao_screen_host_src_index_CustomTable(bound: &[V], args: &[V]) -> R {
 /// DatePicker (packages/ao-screen-host/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:96#DatePicker
 pub fn p_ao_screen_host_src_index_DatePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
+    let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     v_port_1 = adapters::port("@mui/x-date-pickers/DesktopDatePicker.value.DesktopDatePicker", &[], "")?;
-    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetDatePicker_WidgetDatePicker, vec![], "WidgetDatePicker"), p_WidgetDatePicker_WidgetDatePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
+    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetDatePicker_WidgetDatePicker, vec![], "WidgetDatePicker"), p_WidgetDatePicker_WidgetDatePicker as ProcFn), merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
     return Ok(v_port_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1212,11 +1212,11 @@ pub fn p_ao_screen_host_src_index_DatePicker(bound: &[V], args: &[V]) -> R {
 /// DateTimePicker (packages/ao-screen-host/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:97#DateTimePicker
 pub fn p_ao_screen_host_src_index_DateTimePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
+    let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     v_port_1 = adapters::port("@mui/x-date-pickers/DesktopDateTimePicker.value.DesktopDateTimePicker", &[], "")?;
-    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker, vec![], "WidgetDateTimePicker"), p_WidgetDateTimePicker_WidgetDateTimePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
+    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetDateTimePicker_WidgetDateTimePicker, vec![], "WidgetDateTimePicker"), p_WidgetDateTimePicker_WidgetDateTimePicker as ProcFn), merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
     return Ok(v_port_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -1225,11 +1225,11 @@ pub fn p_ao_screen_host_src_index_DateTimePicker(bound: &[V], args: &[V]) -> R {
 /// TimePicker (packages/ao-screen-host/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:98#TimePicker
 pub fn p_ao_screen_host_src_index_TimePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
+    let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     v_port_1 = adapters::port("@mui/x-date-pickers/DesktopTimePicker.value.DesktopTimePicker", &[], "")?;
-    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetTimePicker_WidgetTimePicker, vec![], "WidgetTimePicker"), p_WidgetTimePicker_WidgetTimePicker as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
+    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetTimePicker_WidgetTimePicker, vec![], "WidgetTimePicker"), p_WidgetTimePicker_WidgetTimePicker as ProcFn), merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("Picker", v_port_1.clone())])]))?], "")?;
     return Ok(v_port_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)

@@ -15,7 +15,7 @@ pub use ui_schema_rust::model::*;
 /// DndBlocksRendererBase (packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/DndBlocksRenderer/DndBlocksRenderer.tsx:27#DndBlocksRendererBase
 pub fn p_DndBlocksRenderer_DndBlocksRendererBase(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
@@ -52,20 +52,20 @@ pub fn p_DndBlocksRenderer_DndBlocksRendererBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_21: V = V::Undef;
     let mut v_port_22: V = V::Undef;
     let mut v_port_23: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("internalValue"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("internalValue"))?;
     v_internalValue = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("Item"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("Item"))?;
     v_Item = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("listSchema"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("listSchema"))?;
     v_listSchema = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_8.clone();
     v_r_9 = p_DragDropBlockProvider_useBlocks(&[], &[])?;
     v_check_10 = destructure(&v_r_9, &crate::lit!("blocks"), &V::Null)?;
@@ -192,8 +192,8 @@ pub fn p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285(bound: &[
 /// matchBlock (packages/material-dnd/src/DndBlocksRenderer/matchBlock.ts)
 /// @origin @ui-schema/material-dnd@0.0.0/DndBlocksRenderer/matchBlock.ts:4#matchBlock
 pub fn p_matchBlock_matchBlock(bound: &[V], args: &[V]) -> R {
-    let mut v_blocks = arg(args, 0);
-    let mut v_val = arg(args, 1);
+    let v_blocks = args.get(0).unwrap_or(&V::Undef);
+    let v_val = args.get(1).unwrap_or(&V::Undef);
     let mut v_block: V = V::Undef;
     let mut v_keys_1: V = V::Undef;
     let mut v_i_2: V = V::Undef;
@@ -211,29 +211,29 @@ pub fn p_matchBlock_matchBlock(bound: &[V], args: &[V]) -> R {
     let mut v_port_10: V = V::Undef;
     let mut v_port_12: V = V::Undef;
     v_block = V::Undef;
-    v_keys_1 = keys_in(&v_blocks)?;
+    v_keys_1 = keys_in(v_blocks)?;
     v_i_2 = n(1.0_f64);
     while truthy(&compare("le", &v_i_2, &count(&v_keys_1)?)?) {
         v_blockId = at(&v_keys_1, &v_i_2)?;
-        v_obj_3 = member(&v_blocks, &v_blockId)?;
+        v_obj_3 = member(v_blocks, &v_blockId)?;
         v_check_4 = destructure(&v_obj_3, &crate::lit!("idKey"), &crate::lit!("blocks[blockId]"))?;
         v_part_5 = member(&v_obj_3, &crate::lit!("idKey"))?;
         v_idKey = v_part_5.clone();
         v_part_6 = member(&v_obj_3, &crate::lit!("typeKey"))?;
         v_typeKey = v_part_6.clone();
-        v_port_7 = adapters::port("immutable.has", &[v_val.clone(), v_typeKey.clone()], "val.has")?;
+        v_port_7 = adapters::port("immutable.has", &[(*v_val).clone(), v_typeKey.clone()], "val.has")?;
         v_t_9 = v_port_7.clone();
         if truthy(&V::Bool(truthy(&v_t_9))) {
-            v_port_8 = adapters::port("immutable.has", &[v_val.clone(), v_idKey.clone()], "val.has")?;
+            v_port_8 = adapters::port("immutable.has", &[(*v_val).clone(), v_idKey.clone()], "val.has")?;
             v_t_9 = v_port_8.clone();
         }
         v_t_11 = v_t_9.clone();
         if truthy(&V::Bool(truthy(&v_t_11))) {
-            v_port_10 = adapters::port("immutable.get", &[v_val.clone(), v_typeKey.clone()], "val.get")?;
+            v_port_10 = adapters::port("immutable.get", &[(*v_val).clone(), v_typeKey.clone()], "val.get")?;
             v_t_11 = V::Bool(strict_eq(&v_port_10, &v_blockId));
         }
         if truthy(&V::Bool(truthy(&v_t_11))) {
-            v_block = member(&v_blocks, &v_blockId)?;
+            v_block = member(v_blocks, &v_blockId)?;
         } else {
             v_i_2 = add(&v_i_2, &n(1.0_f64))?;
             continue;
@@ -243,7 +243,7 @@ pub fn p_matchBlock_matchBlock(bound: &[V], args: &[V]) -> R {
     if truthy(&not(&V::Bool(truthy(&v_block)))) {
         return Ok(V::Undef);
     } else {
-        v_port_12 = adapters::port("immutable.get", &[v_val.clone(), member(&v_block, &crate::lit!("idKey"))?], "val.get")?;
+        v_port_12 = adapters::port("immutable.get", &[(*v_val).clone(), member(&v_block, &crate::lit!("idKey"))?], "val.get")?;
         return Ok(obj(vec![("block", v_block.clone()), ("id", v_port_12.clone())]));
     }
     #[allow(unreachable_code)]
@@ -253,7 +253,7 @@ pub fn p_matchBlock_matchBlock(bound: &[V], args: &[V]) -> R {
 /// DndListRendererBase (packages/material-dnd/src/DndListRenderer/DndListRenderer.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/DndListRenderer/DndListRenderer.tsx:42#DndListRendererBase
 pub fn p_DndListRenderer_DndListRendererBase(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_idKey: V = V::Undef;
@@ -282,28 +282,28 @@ pub fn p_DndListRenderer_DndListRendererBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_14: V = V::Undef;
     let mut v_opt_17: V = V::Undef;
     let mut v_port_16: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("idKey"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("idKey"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("idKey"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("idKey"))?;
     v_idKey = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("scoped"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("scoped"))?;
     v_scoped = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("internalValue"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("internalValue"))?;
     v_internalValue = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("Item"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("Item"))?;
     v_Item = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("parentSchema"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("parentSchema"))?;
     v_parentSchema = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_9.clone();
-    v_part_10 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_10 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_10.clone();
-    v_part_11 = member(&v_arg_0, &crate::lit!("itemsSchema"))?;
+    v_part_11 = member(v_arg_0, &crate::lit!("itemsSchema"))?;
     v_itemsSchema = v_part_11.clone();
-    v_part_12 = member(&v_arg_0, &crate::lit!("itemType"))?;
+    v_part_12 = member(v_arg_0, &crate::lit!("itemType"))?;
     v_itemType = v_part_12.clone();
     v_port_13 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
     if truthy(&not(&V::Bool(truthy(&v_port_13)))) {
@@ -431,7 +431,7 @@ pub fn p_DragDropBlockProvider_useBlocks(bound: &[V], args: &[V]) -> R {
 /// DragDropBlockProvider (packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockProvider/DragDropBlockProvider.tsx:30#DragDropBlockProvider
 pub fn p_DragDropBlockProvider_DragDropBlockProvider(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_blocks: V = V::Undef;
@@ -441,10 +441,10 @@ pub fn p_DragDropBlockProvider_DragDropBlockProvider(bound: &[V], args: &[V]) ->
     let mut v_ctx: V = V::Undef;
     let mut v_value_5: V = V::Undef;
     let mut v_port_6: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("blocks"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("blocks"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("blocks"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("blocks"))?;
     v_blocks = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("children"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("children"))?;
     v_children = v_part_3.clone();
     v_port_4 = adapters::port("react.useMemo", &[proc_value(p_DragDropBlockProvider_DragDropBlockProvider_lambda_173, vec![v_blocks.clone()], ""), arr(vec![v_blocks.clone()])], "React.useMemo")?;
     v_ctx = v_port_4.clone();
@@ -469,14 +469,14 @@ pub fn p_DragDropBlockProvider_DragDropBlockProvider_lambda_173(bound: &[V], arg
 /// DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286 (packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockProvider/DragDropBlockProvider.tsx:37#DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286
 pub fn p_DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286(bound: &[V], args: &[V]) -> R {
-    let mut v_allBlocks = arg(args, 0);
-    let mut v_block = arg(args, 1);
+    let v_allBlocks = args.get(0).unwrap_or(&V::Undef);
+    let v_block = args.get(1).unwrap_or(&V::Undef);
     let mut v_key_1: V = V::Undef;
     let mut v_map_2: V = V::Undef;
-    v_key_1 = property_key(&member(&v_block, &crate::lit!("type"))?)?;
+    v_key_1 = property_key(&member(v_block, &crate::lit!("type"))?)?;
     v_map_2 = obj(vec![]);
-    let _ = put(&v_map_2, &v_key_1, v_block.clone()).map(|_| V::Null)?;
-    return Ok(merge_maps(&arr(vec![v_allBlocks.clone(), v_map_2.clone()]))?);
+    let _ = put(&v_map_2, &v_key_1, (*v_block).clone()).map(|_| V::Null)?;
+    return Ok(merge_maps(&arr(vec![(*v_allBlocks).clone(), v_map_2.clone()]))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -484,7 +484,7 @@ pub fn p_DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286(bound
 /// DragDropBlockSelector (packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockSelector/DragDropBlockSelector.tsx:8#DragDropBlockSelector
 pub fn p_DragDropBlockSelector_DragDropBlockSelector(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_onSelect: V = V::Undef;
@@ -507,8 +507,8 @@ pub fn p_DragDropBlockSelector_DragDropBlockSelector(bound: &[V], args: &[V]) ->
     let mut v_port_17: V = V::Undef;
     let mut v_port_18: V = V::Undef;
     let mut v_port_19: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("onSelect"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("onSelect"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("onSelect"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("onSelect"))?;
     v_onSelect = v_part_2.clone();
     v_r_3 = p_DragDropBlockProvider_useBlocks(&[], &[])?;
     v_check_4 = destructure(&v_r_3, &crate::lit!("blocks"), &V::Null)?;
@@ -558,10 +558,10 @@ pub fn p_DragDropBlockSelector_DragDropBlockSelector_lambda_174(bound: &[V], arg
 /// handleMouseMoveInDraggable (packages/material-dnd/src/handleMouseMoveInDraggable/handleMouseMoveInDraggable.ts)
 /// @origin @ui-schema/material-dnd@0.0.0/handleMouseMoveInDraggable/handleMouseMoveInDraggable.ts:3#handleMouseMoveInDraggable
 pub fn p_handleMouseMoveInDraggable_handleMouseMoveInDraggable(bound: &[V], args: &[V]) -> R {
-    let mut v_noDragOnNodes = arg(args, 0);
-    let mut v_canDrag = arg(args, 1);
-    let mut v_setDisableDrag = arg(args, 2);
-    return Ok(proc_value(p_handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175, vec![v_noDragOnNodes.clone(), v_canDrag.clone(), v_setDisableDrag.clone()], ""));
+    let v_noDragOnNodes = args.get(0).unwrap_or(&V::Undef);
+    let v_canDrag = args.get(1).unwrap_or(&V::Undef);
+    let v_setDisableDrag = args.get(2).unwrap_or(&V::Undef);
+    return Ok(proc_value(p_handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175, vec![(*v_noDragOnNodes).clone(), (*v_canDrag).clone(), (*v_setDisableDrag).clone()], ""));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -601,11 +601,11 @@ pub fn p_handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175(bound:
 /// injectBlock (packages/material-dnd/src/injectBlock/injectBlock.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/injectBlock/injectBlock.tsx:13#injectBlock
 pub fn p_injectBlock_injectBlock(bound: &[V], args: &[V]) -> R {
-    let mut v_Component = arg(args, 0);
+    let v_Component = args.get(0).unwrap_or(&V::Undef);
     let mut v_InjectBlock: V = V::Undef;
     let mut v_r_1: V = V::Undef;
-    v_InjectBlock = proc_value(p_injectBlock_injectBlock_lambda_176, vec![v_Component.clone()], "InjectBlock");
-    v_r_1 = p_getDisplayName_getDisplayName(&[], &[v_Component.clone()])?;
+    v_InjectBlock = proc_value(p_injectBlock_injectBlock_lambda_176, vec![(*v_Component).clone()], "InjectBlock");
+    v_r_1 = p_getDisplayName_getDisplayName(&[], &[(*v_Component).clone()])?;
     let _ = put(&v_InjectBlock, &crate::lit!("displayName"), add(&add(&crate::lit!("InjectBlock("), &string_of(&v_r_1)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
     return Ok(v_InjectBlock.clone());
     #[allow(unreachable_code)]
@@ -703,16 +703,16 @@ pub fn p_injectBlock_injectBlock_lambda_176_lambda_287(bound: &[V], args: &[V]) 
 /// useOnDirectedMove (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
 /// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:8#useOnDirectedMove
 pub fn p_useOnDirectedMove_useOnDirectedMove(bound: &[V], args: &[V]) -> R {
-    let mut v_onIntent = arg(args, 0);
-    let mut v_onChange = arg(args, 1);
-    let mut v_debug = arg(args, 2);
+    let v_onIntent = args.get(0).unwrap_or(&V::Undef);
+    let v_onChange = args.get(1).unwrap_or(&V::Undef);
+    let v_debug = args.get(2).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_lastMergeTag: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     let mut v_onMove: V = V::Undef;
     v_port_1 = adapters::port("react.useRef", &[obj(vec![("time", n(0.0_f64)), ("timer", V::Undef), ("merge", V::Undef), ("id", V::Undef)])], "React.useRef")?;
     v_lastMergeTag = v_port_1.clone();
-    v_port_2 = adapters::port("react.useMemo", &[proc_value(p_useOnDirectedMove_useOnDirectedMove_lambda_177, vec![v_onIntent.clone(), v_lastMergeTag.clone(), v_debug.clone(), v_onChange.clone()], ""), arr(vec![v_onChange.clone(), v_onIntent.clone(), v_lastMergeTag.clone(), v_debug.clone()])], "React.useMemo")?;
+    v_port_2 = adapters::port("react.useMemo", &[proc_value(p_useOnDirectedMove_useOnDirectedMove_lambda_177, vec![(*v_onIntent).clone(), v_lastMergeTag.clone(), (*v_debug).clone(), (*v_onChange).clone()], ""), arr(vec![(*v_onChange).clone(), (*v_onIntent).clone(), v_lastMergeTag.clone(), (*v_debug).clone()])], "React.useMemo")?;
     v_onMove = v_port_2.clone();
     return Ok(obj(vec![("onMove", v_onMove.clone())]));
     #[allow(unreachable_code)]
@@ -1032,8 +1032,8 @@ pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288(bound: &[V], 
 /// useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354 (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
 /// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:108#useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354
 pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354(bound: &[V], args: &[V]) -> R {
-    let mut v_toIndexRelativeFirst = arg(args, 0);
-    return Ok((if truthy(&V::Bool(strict_eq(&type_of(&v_toIndexRelativeFirst), &crate::lit!("number")))) { arith("sub", &v_toIndexRelativeFirst, &n(1.0_f64))? } else { v_toIndexRelativeFirst.clone() }));
+    let v_toIndexRelativeFirst = args.get(0).unwrap_or(&V::Undef);
+    return Ok((if truthy(&V::Bool(strict_eq(&type_of(v_toIndexRelativeFirst), &crate::lit!("number")))) { arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))? } else { (*v_toIndexRelativeFirst).clone() }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1241,8 +1241,8 @@ pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_la
 /// useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400 (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
 /// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:183#useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400
 pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400(bound: &[V], args: &[V]) -> R {
-    let mut v_toIndexRelativeFirst = arg(args, 0);
-    return Ok(arith("sub", &v_toIndexRelativeFirst, &n(1.0_f64))?);
+    let v_toIndexRelativeFirst = args.get(0).unwrap_or(&V::Undef);
+    return Ok(arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1250,7 +1250,7 @@ pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_la
 /// DragDropAreaBase (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:21#DragDropAreaBase
 pub fn p_DragDropArea_DragDropAreaBase(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_binding: V = V::Undef;
@@ -1312,12 +1312,12 @@ pub fn p_DragDropArea_DragDropAreaBase(bound: &[V], args: &[V]) -> R {
     let mut v_t_46: V = V::Undef;
     let mut v_port_47: V = V::Undef;
     let mut v_port_48: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("binding"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("binding"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("binding"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("block"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("block"))?;
     v_block = v_part_3.clone();
-    v_port_4 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("binding"), crate::lit!("block")])], "")?;
+    v_port_4 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("binding"), crate::lit!("block")])], "")?;
     v_props = v_port_4.clone();
     v_port_5 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
     v_port_6 = adapters::port("js.iterator", &[v_port_5.clone()], "")?;
@@ -1482,8 +1482,8 @@ pub fn p_DragDropArea_DragDropAreaBase_lambda_180(bound: &[V], args: &[V]) -> R 
 /// DragDropArea_DragDropAreaBase_lambda_180_lambda_289 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:76#DragDropArea_DragDropAreaBase_lambda_180_lambda_289
 pub fn p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289(bound: &[V], args: &[V]) -> R {
-    let mut v_o = arg(args, 0);
-    return Ok(not(&V::Bool(truthy(&v_o))));
+    let v_o = args.get(0).unwrap_or(&V::Undef);
+    return Ok(not(&V::Bool(truthy(v_o))));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1491,7 +1491,7 @@ pub fn p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289(bound: &[V], args: 
 /// DropAreaBase (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:20#DropAreaBase
 pub fn p_DropArea_DropAreaBase(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_binding: V = V::Undef;
@@ -1548,10 +1548,10 @@ pub fn p_DropArea_DropAreaBase(bound: &[V], args: &[V]) -> R {
     let mut v_t_43: V = V::Undef;
     let mut v_port_44: V = V::Undef;
     let mut v_port_45: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("binding"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("binding"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("binding"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("binding"))?;
     v_binding = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("binding")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("binding")])], "")?;
     v_props = v_port_3.clone();
     v_port_4 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
     v_port_5 = adapters::port("js.iterator", &[v_port_4.clone()], "")?;
@@ -1707,8 +1707,8 @@ pub fn p_DropArea_DropAreaBase_lambda_183(bound: &[V], args: &[V]) -> R {
 /// DropArea_DropAreaBase_lambda_183_lambda_290 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:71#DropArea_DropAreaBase_lambda_183_lambda_290
 pub fn p_DropArea_DropAreaBase_lambda_183_lambda_290(bound: &[V], args: &[V]) -> R {
-    let mut v_o = arg(args, 0);
-    return Ok(not(&V::Bool(truthy(&v_o))));
+    let v_o = args.get(0).unwrap_or(&V::Undef);
+    return Ok(not(&V::Bool(truthy(v_o))));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1716,7 +1716,7 @@ pub fn p_DropArea_DropAreaBase_lambda_183_lambda_290(bound: &[V], args: &[V]) ->
 /// SortableListBase (packages/material-dnd/src/Widgets/SortableList/SortableList.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/Widgets/SortableList/SortableList.tsx:24#SortableListBase
 pub fn p_SortableList_SortableListBase(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_idKey: V = V::Undef;
@@ -1760,13 +1760,13 @@ pub fn p_SortableList_SortableListBase(bound: &[V], args: &[V]) -> R {
     let mut v_t_32: V = V::Undef;
     let mut v_port_33: V = V::Undef;
     let mut v_port_34: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("idKey"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("idKey"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("idKey"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("idKey"))?;
     if truthy(&is_undefined(&v_part_2)) {
         v_part_2 = crate::lit!("_bid");
     }
     v_idKey = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("idKey")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("idKey")])], "")?;
     v_props = v_port_3.clone();
     v_port_4 = adapters::port("react.useId", &[], "React.useId")?;
     v_uid = v_port_4.clone();
@@ -1860,7 +1860,7 @@ pub fn p_SortableList_SortableListBase_lambda_184(bound: &[V], args: &[V]) -> R 
 /// AreaRendererBase (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:16#AreaRendererBase
 pub fn p_AreaRenderer_AreaRendererBase(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_id: V = V::Undef;
@@ -1935,22 +1935,22 @@ pub fn p_AreaRenderer_AreaRendererBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_49: V = V::Undef;
     let mut v_port_50: V = V::Undef;
     let mut v_port_51: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("id"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("id"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("id"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("id"))?;
     v_id = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("index"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("index"))?;
     v_index = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("listSchema"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("listSchema"))?;
     v_listSchema = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("block"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("block"))?;
     v_block = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("noDragOnNodes"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("noDragOnNodes"))?;
     if truthy(&is_undefined(&v_part_9)) {
         v_part_9 = arr(vec![crate::lit!("INPUT")]);
     }
@@ -2100,7 +2100,7 @@ pub fn p_AreaRenderer_AreaRendererBase_lambda_187(bound: &[V], args: &[V]) -> R 
 /// SortableListItemBase (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:17#SortableListItemBase
 pub fn p_SortableListItem_SortableListItemBase(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_id: V = V::Undef;
@@ -2176,30 +2176,30 @@ pub fn p_SortableListItem_SortableListItemBase(bound: &[V], args: &[V]) -> R {
     let mut v_port_51: V = V::Undef;
     let mut v_port_52: V = V::Undef;
     let mut v_port_53: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("id"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("id"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("id"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("id"))?;
     v_id = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("index"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("index"))?;
     v_index = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("fullDrag"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("fullDrag"))?;
     v_fullDrag = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("itemType"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("itemType"))?;
     v_itemType = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("dataKeys"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("dataKeys"))?;
     v_dataKeys = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("scope"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("scope"))?;
     v_scope = v_part_9.clone();
-    v_part_10 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_10 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_10.clone();
-    v_part_11 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_11 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_11.clone();
-    v_part_12 = member(&v_arg_0, &crate::lit!("parentSchema"))?;
+    v_part_12 = member(v_arg_0, &crate::lit!("parentSchema"))?;
     v_parentSchema = v_part_12.clone();
-    v_part_13 = member(&v_arg_0, &crate::lit!("noDragOnNodes"))?;
+    v_part_13 = member(v_arg_0, &crate::lit!("noDragOnNodes"))?;
     if truthy(&is_undefined(&v_part_13)) {
         v_part_13 = arr(vec![crate::lit!("INPUT")]);
     }
