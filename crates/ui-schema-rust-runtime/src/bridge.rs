@@ -469,7 +469,7 @@ pub fn trace_begin(_pid: &str, _args: &[V]) -> Option<(u32, Vec<V>)> { None }
 pub fn trace_end(_token: u32, _r: &R) {}
 
 /// a JavaScript global the host keeps (console.warn ...): called on the host as a callback with handle u32::MAX
-pub fn host_global(name: &str, args: &[V]) -> R { let mut a = vec![s(name)]; a.extend(args.iter().cloned()); host_call(u32::MAX, &a) }
+pub fn host_global(name: &str, args: &[V]) -> R { crate::rt::unsteady(); let mut a = vec![s(name)]; a.extend(args.iter().cloned()); host_call(u32::MAX, &a) }
 
 // a native build answers its host over stdin/stdout only under the runner (run_lines); an app on its own (an egui form,
 // a crate's tests) has no JavaScript host, so the globals only a host has are answered here: the clock is the system's,

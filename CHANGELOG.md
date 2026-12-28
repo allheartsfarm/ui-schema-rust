@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.1
+
+A fix for answer reuse, which came in 0.3.0. No public signature changes.
+
+In 0.3.0, a recheck could give back an old answer in these cases:
+
+1. An app's own handler whose state had changed since the last check.
+2. An app handler's config changed in place.
+3. App handlers were skipped, so whatever they do as they run (such as adding errors to an output) didn't happen.
+4. Two callers got the same answer object, so a change one caller made to it showed up for the other.
+5. A translated handler that read a module-level variable, or added to a module-level list, after that changed.
+
+The runtime now reuses an answer only when that is safe: never past a function that was not translated (an app's own
+handler), never after reading the clock or random numbers, held values and module state compared by their contents,
+nothing kept after a call that changed module state, and a fresh answer object on every call. Upgrading from 0.3.0 needs
+no code changes. A chain of edits now takes about 1.5 times as long to recheck as in 0.3.0, which is about as fast as
+UI Schema in Node; the first check of a new schema takes the same time.
+
 ## 0.3.0
 
 A breaking version: the model now keeps the TypeScript checker's own types, so 18 more public functions take or return

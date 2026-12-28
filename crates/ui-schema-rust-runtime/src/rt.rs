@@ -434,7 +434,10 @@ pub fn member_lit(v: &V, k: &'static str) -> R {
 }
 /// property(v, k): v?.[k]
 #[inline]
-pub fn property(v: &V, k: &V) -> R { match v { V::Undef | V::Null => Ok(V::Undef), _ => read(v, k) } }
+pub fn property(v: &V, k: &V) -> R {
+    match v { V::Undef | V::Null => Ok(V::Undef),
+        V::Obj(o) if is_app(o) => { let x = read(v, k)?; module_read(k, &x); Ok(x) }
+        _ => read(v, k) } }
 /// a list's item counted from 1 (FEEL's [i]), undefined outside it
 pub fn at(v: &V, i: &V) -> R {
     let i = to_num(i)?;
@@ -745,6 +748,23 @@ pub fn to_numeric(v: &V) -> R { let p = prim(v)?; if crate::adapters::js::is_big
 thread_local! { static APP: V = V::Obj(Rc::new(RefCell::new(Obj::default()))); }
 /// the model's app map: the library's module state, one object for the whole library
 pub fn app_state() -> V { APP.with(|a| a.clone()) }
+fn is_app(o: &Rc<RefCell<Obj>>) -> bool { APP.with(|a| matches!(a, V::Obj(x) if Rc::ptr_eq(x, o))) }
+// module state a call not reused reads while it runs (while any such call is running): each value read, with what it
+// holds when first read (a list, record, Map or Set can change in place), as the call's answer depends on it
+thread_local! { static MODULE_READS: RefCell<(u32, Vec<(Rc<str>, V, u64)>)> = const { RefCell::new((0, Vec::new())) }; }
+fn module_read(k: &V, x: &V) {
+    let (active, known) = MODULE_READS.with(|m| { let m = m.borrow(); (m.0 > 0, matches!(k, V::Str(key) if m.1.iter().any(|(q, _, _)| q == key))) });
+    if !active || known { return; }
+    let V::Str(key) = k else { unsteady(); return };
+    let Some(sig) = held_of(std::slice::from_ref(x)) else { unsteady(); return };
+    MODULE_READS.with(|m| m.borrow_mut().1.push((key.clone(), x.clone(), sig)));
+}
+// the module state read is as it was: the same value, holding the same
+fn module_same(reads: &[(Rc<str>, V, u64)]) -> bool {
+    if reads.is_empty() { return true; }
+    let now: Vec<Option<V>> = APP.with(|a| if let V::Obj(a) = a { let a = a.borrow(); reads.iter().map(|(k, _, _)| a.get(k)).collect() } else { vec![] });
+    reads.iter().zip(now).all(|((_, x, sig), y)| y.is_some_and(|y| same_value(x, &y)) && held_of(std::slice::from_ref(x)) == Some(*sig))
+}
 
 // ---- objects, methods ---------------------------------------------------------------------------------------------
 /// a class method read as a value (obj.m): called later with the instance as `this`
@@ -757,6 +777,8 @@ pub fn put(o: &V, k: &V, x: V) -> Result<(), V> {
     match o {
         V::Obj(ob) => {
             let key = key_of(k)?;
+            // module state set: an effect a reused answer would skip
+            if is_app(ob) { unsteady(); }
             // an accessor (own or on the prototype chain) set through its setter
             if let Some(set) = setter_of(o, &key) { return call_with_this(&set, o, &[x], "", &key).map(|_| ()); }
             ob.borrow_mut().set(&key, x); Ok(())
@@ -1318,7 +1340,7 @@ pub fn sublist(xs: &V, start: &V, len: &V) -> R {
 #[cfg(target_arch = "wasm32")]
 pub fn time_now() -> R { crate::bridge::host_global("Date.now", &[]) }
 #[cfg(not(target_arch = "wasm32"))]
-pub fn time_now() -> R { Ok(n(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as f64).unwrap_or(0.0))) }
+pub fn time_now() -> R { unsteady(); Ok(n(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as f64).unwrap_or(0.0))) }
 /// format time(millis, layout): new Date(Number(millis)).toISOString(), with layout "rfc3339 nano" dropping the
 /// fraction's trailing zeros (and its dot when nothing is left) and "rfc3339" dropping the fraction
 pub fn format_time(ms: &V, layout: &V) -> R {
@@ -1650,8 +1672,11 @@ fn func_fp(f: &Rc<Func>, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>) -> bool {
     if let Func::Proc { f: run, bound, method, .. } = &**f {
         fp.push(Fp::P(*run as usize)); fp.push(Fp::B(*method)); fp.push(Fp::A(bound.len()));
         for b in bound { if let V::Func(g) = b { fp.push(Fp::P(Rc::as_ptr(g) as *const () as usize)); pins.push(Pin::F(Rc::downgrade(g))); } else if !identity(b, fp, pins) { return false; } }
-        return true;
+        // (and what it holds now: checked again before a kept answer is given back)
+        return held_of(bound).is_some();
     }
+    // an app's closure or a host callback: its state and its effects can't be seen, so no answer is reused past it
+    if matches!(&**f, Func::Native(_) | Func::Host(_)) { return false; }
     fp.push(Fp::P(Rc::as_ptr(f) as *const () as usize)); pins.push(Pin::F(Rc::downgrade(f))); true
 }
 fn fingerprint(v: &V, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>, depth: usize, skip: Option<&str>) -> bool {
@@ -1730,7 +1755,84 @@ fn shared_parts(v: &V, fp: &mut Vec<Fp>, depth: usize, held: bool, skip: Option<
 thread_local! { static KEPT: RefCell<std::collections::HashMap<Vec<Fp>, Reused, KeyHash>> = RefCell::new(Default::default()); }
 /// how many answers are kept now (at most 8,192; the store starts again when full)
 pub fn reused_kept() -> usize { KEPT.with(|m| m.borrow().len()) }
-struct Reused { pins: Vec<Pin>, answer: V, shape: Vec<Fp>, nums: Vec<(Rc<str>, f64)>, items: Vec<(Rc<str>, Vec<V>)> }
+struct Reused { pins: Vec<Pin>, answer: V, shape: Vec<Fp>, nums: Vec<(Rc<str>, f64)>, items: Vec<(Rc<str>, Vec<V>)>, held: u64, links: Vec<(Rc<str>, Rc<str>)>, module: Vec<(Rc<str>, V, u64)> }
+thread_local! { static UNSTEADY: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }; }
+/// a read of something outside the call's arguments that may answer differently next time (the clock, random
+/// numbers, any host global): a call that made one keeps no answer
+pub fn unsteady() { UNSTEADY.with(|c| c.set(c.get().wrapping_add(1))); }
+fn unsteady_count() -> u64 { UNSTEADY.with(|c| c.get()) }
+fn mix(h: u64, x: u64) -> u64 { (h ^ x).wrapping_mul(0x100000001b3).rotate_left(5) }
+fn text_hash(t: &str) -> u64 { t.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3)) }
+// what a function holds, as far as an answer can depend on it: lists, maps and sets by length and items, records by
+// their fields, translated functions by what they hold in turn, texts and numbers by value, Immutable values by
+// identity (they don't change). false (keep and give nothing) for a function whose code isn't translated (an app's
+// closure or a host callback: its own state and its effects can't be seen), a getter, or more than a bounded walk
+fn held_sig(v: &V, depth: usize, h: &mut u64, budget: &mut u32, seen: &mut Seen) -> bool {
+    if *budget == 0 || depth > 8 { return false; }
+    *budget -= 1;
+    // each container once (a closure holding itself, a record holding its parent, one record held twice): later
+    // meetings by identity alone
+    let at = match v { V::Arr(r) => Rc::as_ptr(r) as *const u8 as usize, V::Obj(r) => Rc::as_ptr(r) as *const u8 as usize,
+        V::Func(r) => Rc::as_ptr(r) as *const u8 as usize, V::Host(r) => Rc::as_ptr(r) as *const () as *const u8 as usize, _ => 0 };
+    if at != 0 && !seen.first(at) { *h = mix(*h, at as u64); return true; }
+    match v {
+        V::Undef => *h = mix(*h, 1), V::Null => *h = mix(*h, 2), V::Bool(b) => *h = mix(*h, 3 + *b as u64),
+        V::Num(x) => *h = mix(*h, x.to_bits()), V::Str(t) => *h = mix(*h, t.as_ptr() as u64 ^ ((t.len() as u64) << 48)),
+        V::Func(f) => match &**f {
+            Func::Proc { f: run, bound, .. } => { *h = mix(*h, *run as usize as u64); for b in bound { if !held_sig(b, depth + 1, h, budget, seen) { return false; } } }
+            Func::Builtin(name) => *h = mix(*h, text_hash(name)),
+            Func::Native(_) | Func::Host(_) => return false,
+        },
+        V::Arr(a) => { *h = mix(*h, Rc::as_ptr(a) as *const u8 as u64); let a = a.borrow(); *h = mix(*h, a.len() as u64); for x in a.iter() { if !held_sig(x, depth + 1, h, budget, seen) { return false; } } }
+        V::Obj(o) => {
+            *h = mix(*h, Rc::as_ptr(o) as *const u8 as u64);
+            let o = o.borrow();
+            if !o.getters.is_empty() { return false; }
+            *h = mix(*h, o.keys.len() as u64);
+            for (k, x) in o.keys.iter().zip(&o.vals) { *h = mix(*h, k.as_ptr() as u64 ^ ((k.len() as u64) << 48)); if !held_sig(x, depth + 1, h, budget, seen) { return false; } }
+        }
+        V::Host(r) => {
+            *h = mix(*h, Rc::as_ptr(r) as *const () as *const u8 as u64);
+            if crate::adapters::immutable::as_coll(v).is_some() { return true; }
+            let any = r.as_any();
+            // a variable a closure captured before it was set: what it holds now
+            if let Some(c) = any.downcast_ref::<LateCell>() { let x = c.0.borrow().clone(); return held_sig(&x, depth + 1, h, budget, seen); }
+            if let Some(m) = any.downcast_ref::<crate::adapters::js::MapV>() { let es = m.entries.borrow(); *h = mix(*h, es.len() as u64); for (k, x) in es.iter() { if !held_sig(k, depth + 1, h, budget, seen) || !held_sig(x, depth + 1, h, budget, seen) { return false; } } }
+            else if let Some(st) = any.downcast_ref::<crate::adapters::js::SetV>() { let xs = st.items.borrow(); *h = mix(*h, xs.len() as u64); for x in xs.iter() { if !held_sig(x, depth + 1, h, budget, seen) { return false; } } }
+            else if crate::adapters::js::big(v).is_none() && !crate::adapters::js::is_symbol(v) { return false; }
+        }
+    }
+    true
+}
+// addresses met on one walk (open addressing, slots stamped with the walk's number so nothing is cleared; the walk's
+// bound keeps it under half full)
+struct Seen { slots: Vec<(usize, u32)>, walk: u32 }
+impl Seen { fn first(&mut self, at: usize) -> bool { let mut i = (at >> 4).wrapping_mul(0x9E3779B1) & 2047; loop { let (a, w) = self.slots[i]; if w != self.walk { self.slots[i] = (at, self.walk); return true; } if a == at { return false; } i = (i + 1) & 2047; } } }
+thread_local! { static SEEN: RefCell<Seen> = RefCell::new(Seen { slots: vec![(0, 0); 2048], walk: 0 }); }
+fn held_of(bound: &[V]) -> Option<u64> {
+    let (mut h, mut budget) = (0u64, 1024u32);
+    SEEN.with(|sn| { let mut seen = sn.borrow_mut(); seen.walk = seen.walk.wrapping_add(1); if seen.walk == 0 { seen.slots.fill((0, 0)); seen.walk = 1; }
+        for x in bound { if !held_sig(x, 0, &mut h, &mut budget, &mut seen) { return None; } } Some(()) })?;
+    Some(h)
+}
+// a copy of a kept answer, so what a caller does to the answer it got (as JavaScript makes it fresh on each call)
+// reaches neither the kept one nor the next caller's: plain records and lists copied, anything else shared
+fn fresh(v: &V, depth: usize, budget: &mut u32) -> Option<V> {
+    if *budget == 0 || depth > 8 { return None; }
+    *budget -= 1;
+    Some(match v {
+        V::Arr(a) => { let a = a.borrow(); let mut xs = Vec::with_capacity(a.len()); for x in a.iter() { xs.push(fresh(x, depth + 1, budget)?); } arr(xs) }
+        V::Obj(o) => {
+            let ob = o.borrow();
+            if ob.class.is_some() || ob.proto.is_some() || ob.pobj.is_some() || ob.class_of.is_some() || ob.proto_of.is_some() || !ob.getters.is_empty() { return None; }
+            let mut c = Obj::default(); c.keys = ob.keys.clone(); c.vals = Vec::with_capacity(ob.vals.len());
+            for x in ob.vals.iter() { c.vals.push(fresh(x, depth + 1, budget)?); }
+            V::Obj(Rc::new(RefCell::new(c)))
+        }
+        x => x.clone(),
+    })
+}
+fn fresh_of(v: &V) -> Option<V> { let mut b = 4096u32; fresh(v, 0, &mut b) }
 // the report object's fields as they stand: numbers by value, lists by identity and length, anything else by identity
 fn report_state(out: &V) -> Option<Vec<(Rc<str>, V, usize)>> {
     let V::Obj(o) = out else { return None };
@@ -1739,6 +1841,22 @@ fn report_state(out: &V) -> Option<Vec<(Rc<str>, V, usize)>> {
 thread_local! { static REUSE_ON: std::cell::Cell<bool> = const { std::cell::Cell::new(true) }; }
 /// answers reused (the default) or every call run (checks compare the two)
 pub fn reuse_answers(on: bool) { REUSE_ON.with(|c| c.set(on)); }
+// what functions hold, by the identities of their bound values, while a reused call is running: what a function holds
+// can change only while code runs, which is inside a call not reused (each walks again as it ends and puts its walk
+// here) or outside every reused call (the cache is emptied when the outermost one ends)
+thread_local! { static HELD_NOW: RefCell<(u32, Vec<(u64, Option<u64>)>)> = const { RefCell::new((0, Vec::new())) }; }
+fn bound_key(bound: &[V]) -> u64 { bound.iter().fold(bound.len() as u64, |h, x| mix(h, match x { V::Arr(r) => Rc::as_ptr(r) as *const u8 as u64, V::Obj(r) => Rc::as_ptr(r) as *const u8 as u64,
+    V::Func(r) => Rc::as_ptr(r) as *const u8 as u64, V::Host(r) => Rc::as_ptr(r) as *const () as *const u8 as u64, V::Num(n) => n.to_bits(), V::Str(t) => t.as_ptr() as u64 ^ t.len() as u64, V::Bool(b) => 3 + *b as u64, V::Null => 2, V::Undef => 1 })) }
+fn held_cached(bound: &[V]) -> Option<u64> {
+    let key = bound_key(bound);
+    if let Some(h) = HELD_NOW.with(|c| { let c = c.borrow(); if c.0 > 1 { c.1.iter().find(|(k, _)| *k == key).map(|(_, h)| *h) } else { None } }) { return h; }
+    let h = held_of(bound);
+    held_put(key, h); h
+}
+fn held_put(key: u64, h: Option<u64>) { HELD_NOW.with(|c| { let mut c = c.borrow_mut(); if let Some(e) = c.1.iter_mut().find(|(k, _)| *k == key) { e.1 = h; } else if c.1.len() < 64 { c.1.push((key, h)); } }); }
+struct ReuseDepth;
+impl ReuseDepth { fn enter() -> ReuseDepth { HELD_NOW.with(|c| c.borrow_mut().0 += 1); ReuseDepth } }
+impl Drop for ReuseDepth { fn drop(&mut self) { HELD_NOW.with(|c| { let mut c = c.borrow_mut(); c.0 -= 1; if c.0 == 0 { c.1.clear(); } }); } }
 pub fn reuse_call(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'static str, f: ProcFn) -> R {
     if reads_tracked() || !REUSE_ON.with(|c| c.get()) { return f(bound, args); }
     // a place whose answers have not been reused for a long run of calls (every input new, as with a new schema each
@@ -1754,21 +1872,35 @@ pub fn reuse_call(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'s
     for x in bound { if !identity(x, &mut fp, &mut pins) { ok = false; break; } }
     if ok { for (i, a) in args.iter().enumerate() { if !fingerprint(a, &mut fp, &mut pins, 0, if i == out_arg { Some(out) } else { None }) { ok = false; break; } } }
     if !ok { fp_return(fp, pins); return f(bound, args); }
+    // what the function holds now (its handler lists, records, closures): none when it holds a function whose code isn't
+    // translated, as an app's closure may read state no argument shows and have effects a reused answer would skip
+    let _depth = ReuseDepth::enter();
+    let Some(held) = held_cached(bound) else { fp_return(fp, pins); return f(bound, args) };
     let report = match args.get(out_arg).map(|p| member_lit(p, out)).transpose() { Ok(r) => r.unwrap_or(V::Undef), Err(e) => { fp_return(fp, pins); return Err(e); } };
     // a kept answer whose own fields a caller has set since is not given again (its fields are compared by identity:
     // a list in it may be the report's own, which grows); the report's growth is replayed in place
     let hit = KEPT.with(|m| {
         let m = m.borrow();
         let Some(e) = m.get(&fp) else { return None };
-        if !e.pins.iter().all(Pin::alive) || !same_shape(&e.answer, &e.shape) { return None; }
+        if !e.pins.iter().all(Pin::alive) || !same_shape(&e.answer, &e.shape) || e.held != held { return None; }
+        // the module state it read, as it is now
+        if !module_same(&e.module) { return None; }
+        // (a call not reused that this one runs inside depends on that state too)
+        if !e.module.is_empty() { MODULE_READS.with(|m| { let mut m = m.borrow_mut(); if m.0 > 0 { for r in &e.module { if !m.1.iter().any(|(q, _, _)| *q == r.0) { m.1.push(r.clone()); } } } }); }
+        // the answer handed out is a fresh copy (JavaScript makes it anew each call); its fields that were the report's
+        // lists are this call's report lists, as the answer names them
+        let answer = fresh_of(&e.answer)?;
         match &report {
             V::Obj(o) => {
+                let items: Vec<(Rc<str>, Vec<V>)> = e.items.iter().map(|(k, xs)| xs.iter().map(fresh_of).collect::<Option<Vec<V>>>().map(|xs| (k.clone(), xs))).collect::<Option<_>>()?;
                 let mut o = o.borrow_mut();
                 for (k, d) in &e.nums { if let Some(i) = o.keys.iter().position(|x| x == k) { if let V::Num(n) = o.vals[i] { o.vals[i] = V::Num(n + d); } } }
-                for (k, xs) in &e.items { if let Some(i) = o.keys.iter().position(|x| x == k) { if let V::Arr(l) = &o.vals[i] { l.borrow_mut().extend(xs.iter().cloned()); } } }
-                Some(e.answer.clone())
+                for (k, xs) in items { if let Some(i) = o.keys.iter().position(|x| *x == k) { if let V::Arr(l) = &o.vals[i] { l.borrow_mut().extend(xs); } } }
+                if let V::Obj(a) = &answer { let mut a = a.borrow_mut();
+                    for (ak, rk) in &e.links { if let (Some(i), Some(j)) = (a.keys.iter().position(|x| x == ak), o.keys.iter().position(|x| x == rk)) { a.vals[i] = o.vals[j].clone(); } } }
+                Some(answer)
             }
-            V::Undef => Some(e.answer.clone()),
+            V::Undef => Some(answer),
             _ => None,
         }
     });
@@ -1783,7 +1915,14 @@ fn reuse_miss(fp: Vec<Fp>, pins: Vec<Pin>, bound: &[V], args: &[V], out_arg: usi
     macro_rules! give { ($e:expr) => {{ fp_return(fp, pins); return $e; }} }
     let seen_before = { let mut s = vec![]; for (i, a) in args.iter().enumerate() { if !shared_parts(a, &mut s, 0, false, if i == out_arg { Some(out) } else { None }) { give!(f(bound, args)) } } s };
     let before = if matches!(report, V::Undef) { Some(vec![]) } else { report_state(&report) };
-    let answer = match f(bound, args) { Ok(a) => a, Err(e) => give!(Err(e)) };
+    let steady = unsteady_count();
+    let from = MODULE_READS.with(|m| { let mut m = m.borrow_mut(); m.0 += 1; m.1.len() });
+    let ran = f(bound, args);
+    let module: Vec<(Rc<str>, V, u64)> = MODULE_READS.with(|m| { let mut m = m.borrow_mut(); m.0 -= 1; let r = m.1[from.min(m.1.len())..].to_vec(); if m.0 == 0 { m.1.clear(); } r });
+    let answer = match ran { Ok(a) => a, Err(e) => give!(Err(e)) };
+    if unsteady_count() != steady { give!(Ok(answer)) }
+    // module state the call read and changed (a list it pushed to): an effect a reused answer would skip
+    if !module_same(&module) { give!(Ok(answer)) }
     // with no report (a pure function's answers) only a plain answer (text, number, boolean) is kept: a value made
     // fresh each time stays fresh, as code may tell two of them apart
     if out_arg == usize::MAX && !matches!(answer, V::Undef | V::Null | V::Bool(_) | V::Num(_) | V::Str(_)) { give!(Ok(answer)) }
@@ -1801,12 +1940,148 @@ fn reuse_miss(fp: Vec<Fp>, pins: Vec<Pin>, bound: &[V], args: &[V], out_arg: usi
         }
     }
     // the call left what its caller can still see of its arguments as it was (apart from what it reported)
-    let Some(shape) = shallow(&answer) else { give!(Ok(answer)) };
+    if shallow(&answer).is_none() { give!(Ok(answer)) }
     let mut a2 = vec![];
     for (i, a) in args.iter().enumerate() { if !shared_parts(a, &mut a2, 0, false, if i == out_arg { Some(out) } else { None }) { give!(Ok(answer)) } }
     if a2 != seen_before { give!(Ok(answer)) }
 
-    KEPT.with(|m| { let mut m = m.borrow_mut(); if m.len() >= 8192 { m.clear(); } m.insert(fp, Reused { pins, answer: answer.clone(), shape, nums, items }); });
+    // (what the function holds now; the answer kept is a copy only this store sees, its report lists named by key)
+    let held = held_of(bound);
+    held_put(bound_key(bound), held);
+    let Some(held) = held else { give!(Ok(answer)) };
+    let links: Vec<(Rc<str>, Rc<str>)> = match &answer { V::Obj(a) => a.borrow().keys.iter().zip(&a.borrow().vals).filter_map(|(k, x)| {
+        let V::Arr(x) = x else { return None }; after.iter().find(|(_, r, _)| matches!(r, V::Arr(y) if Rc::ptr_eq(x, y))).map(|(rk, _, _)| (k.clone(), rk.clone())) }).collect(), _ => vec![] };
+    let Some(kept) = fresh_of(&answer) else { give!(Ok(answer)) };
+    let Some(items) = items.iter().map(|(k, xs)| xs.iter().map(fresh_of).collect::<Option<Vec<V>>>().map(|xs| (k.clone(), xs))).collect::<Option<Vec<_>>>() else { give!(Ok(answer)) };
+    let Some(shape) = shallow(&kept) else { give!(Ok(answer)) };
+    KEPT.with(|m| { let mut m = m.borrow_mut(); if m.len() >= 8192 { m.clear(); } m.insert(fp, Reused { pins, answer: kept, shape, nums, items, held, links, module }); });
     Ok(answer)
 }
 
+
+// reuse of a call's answer stays right when what the call can read changes in place (Dec 28 2026: published 0.3.0 gave
+// old answers for the first four): a held app closure's own state, its effects, a held record changed, an answer its
+// caller changed; also the clock, a captured variable set later, a held JS Map changed
+#[cfg(test)]
+mod reuse_in_place {
+    use super::*;
+    use std::cell::Cell;
+    thread_local! { static RUNS: Cell<u32> = const { Cell::new(0) }; }
+    // checks(value, params{output}) as a validator runs its handlers: each check answering true adds an error to the report
+    fn checks(bound: &[V], args: &[V]) -> R {
+        RUNS.with(|c| c.set(c.get() + 1));
+        let out = member_lit(&args[1], "output")?;
+        if let V::Arr(cs) = bound_arg(bound, 0) { for c in cs.borrow().iter().filter(|c| matches!(c, V::Func(_))) {
+            if truthy(&call(c, &[args[0].clone()])?) {
+                if let V::Arr(es) = member_lit(&out, "errors")? { es.borrow_mut().push(obj(vec![("error", s("bad"))])); }
+                let k = to_num(&member_lit(&out, "errCount")?)?; put(&out, &s("errCount"), n(k + 1.0))?;
+            } } }
+        Ok(obj(vec![("valid", V::Bool(to_num(&member_lit(&out, "errCount")?)? == 0.0)), ("errors", member_lit(&out, "errors")?)]))
+    }
+    fn site(i: usize) -> usize { 0x5e7e_0000 + i }
+    fn params() -> V { obj(vec![("output", obj(vec![("errors", arr(vec![])), ("errCount", n(0.0))]))]) }
+    fn run(i: usize, list: &V, value: &V) -> V { reuse_call(site(i), &[list.clone()], &[value.clone(), params()], 1, "output", checks).unwrap_or_else(|_| panic!("threw")) }
+    fn errs(a: &V) -> usize { if let Ok(V::Arr(es)) = member_lit(a, "errors") { es.borrow().len() } else { 99 } }
+    fn proc_of(f: ProcFn, bound: Vec<V>) -> V { proc_value(f, bound, "check") }
+    fn runs() -> u32 { RUNS.with(|c| c.get()) }
+    fn deny(bound: &[V], args: &[V]) -> R { Ok(V::Bool(strict_eq(&args[0], &member_lit(&bound_arg(bound, 0), "deny")?))) }
+    fn never(_: &[V], _: &[V]) -> R { Ok(V::Bool(false)) }
+    fn late_check(bound: &[V], args: &[V]) -> R { let held = match bound_arg(bound, 0) { V::Host(h) => h.as_any().downcast_ref::<LateCell>().map(|c| c.0.borrow().clone()).unwrap_or(V::Undef), x => x }; Ok(V::Bool(strict_eq(&args[0], &member_lit(&held, "deny")?))) }
+    fn clock_check(_: &[V], _: &[V]) -> R { let _ = time_now()?; Ok(V::Bool(false)) }
+
+    #[test]
+    fn unchanged_is_reused() {
+        let list = arr(vec![proc_of(never, vec![])]);
+        let r0 = runs(); run(0, &list, &s("x")); run(0, &list, &s("x"));
+        assert_eq!(runs() - r0, 1, "a call with nothing changed runs once");
+    }
+    #[test]
+    fn app_closure_state_and_effects() {
+        let strict = Rc::new(Cell::new(false)); let calls = Rc::new(Cell::new(0));
+        let (st, cl) = (strict.clone(), calls.clone());
+        let f = V::Func(Rc::new(Func::Native(Rc::new(move |_| { cl.set(cl.get() + 1); Ok(V::Bool(st.get())) }))));
+        let list = arr(vec![f]);
+        assert_eq!(errs(&run(1, &list, &s("x"))), 0);
+        strict.set(true);
+        assert_eq!(errs(&run(1, &list, &s("x"))), 1, "an app closure's own state changed");
+        run(1, &list, &s("x"));
+        assert_eq!(calls.get(), 3, "an app closure is called every time, as its effects can't be skipped");
+    }
+    #[test]
+    fn held_record_changed() {
+        let cfg = obj(vec![("deny", s("zz"))]);
+        let list = arr(vec![proc_of(deny, vec![cfg.clone()])]);
+        assert_eq!(errs(&run(2, &list, &s("xy"))), 0);
+        put(&cfg, &s("deny"), s("xy")).unwrap_or_else(|_| panic!("threw"));
+        assert_eq!(errs(&run(2, &list, &s("xy"))), 1, "a record a held function holds changed in place");
+        let more = arr(vec![]);
+        let list2 = arr(vec![proc_of(never, vec![]), more.clone()]);
+        let r0 = runs(); run(3, &list2, &s("q"));
+        if let V::Arr(m) = &more { m.borrow_mut().push(n(1.0)); }
+        run(3, &list2, &s("q"));
+        assert_eq!(runs() - r0, 2, "a held list changed in place");
+    }
+    #[test]
+    fn answer_changed_by_caller() {
+        let list = arr(vec![proc_of(deny, vec![obj(vec![("deny", s("b"))])])]);
+        let a1 = run(4, &list, &s("b"));
+        if let Ok(V::Arr(es)) = member_lit(&a1, "errors") { es.borrow_mut().push(s("mine")); }
+        if let Ok(V::Arr(es)) = member_lit(&a1, "errors") { if let Some(V::Obj(e)) = es.borrow().first() { e.borrow_mut().set("error", s("changed")); } }
+        let a2 = run(4, &list, &s("b"));
+        assert!(matches!(member_lit(&member_lit(&a2, "errors").unwrap_or_else(|_| panic!("threw")), "0"), Ok(V::Obj(e)) if matches!(e.borrow().get("error"), Some(V::Str(t)) if &*t == "bad")), "nor what it did to a record in it");
+        assert_eq!(errs(&a2), 1, "what a caller did to an answer it got reaches no later caller");
+        assert!(matches!(member_lit(&a2, "valid"), Ok(V::Bool(false))));
+        assert!(!same_value(&a1, &a2), "each call answers a fresh object");
+    }
+    #[test]
+    fn report_list_is_this_calls() {
+        let list = arr(vec![proc_of(deny, vec![obj(vec![("deny", s("b"))])])]);
+        run(5, &list, &s("b"));
+        let p = params(); let out = member_lit(&p, "output").unwrap_or_else(|_| panic!("threw"));
+        let a = reuse_call(site(5), &[list.clone()], &[s("b"), p.clone()], 1, "output", checks).unwrap_or_else(|_| panic!("threw"));
+        assert!(same_value(&member_lit(&a, "errors").unwrap_or_else(|_| panic!("threw")), &member_lit(&out, "errors").unwrap_or_else(|_| panic!("threw"))), "the answer's errors are this call's report list");
+        assert_eq!(errs(&a), 1);
+    }
+    #[test]
+    fn clock_read_keeps_nothing() {
+        let list = arr(vec![proc_of(clock_check, vec![])]);
+        let r0 = runs(); run(6, &list, &s("x")); run(6, &list, &s("x"));
+        assert_eq!(runs() - r0, 2, "a call that read the clock is run again");
+    }
+    #[test]
+    fn captured_variable_set_later() {
+        let cell = late_cell();
+        let list = arr(vec![proc_of(late_check, vec![V::Host(cell.clone())])]);
+        late_set(&cell, &obj(vec![("deny", s("zz"))]));
+        assert_eq!(errs(&run(7, &list, &s("xy"))), 0);
+        late_set(&cell, &obj(vec![("deny", s("xy"))]));
+        assert_eq!(errs(&run(7, &list, &s("xy"))), 1, "a variable a held closure captured was set again");
+    }
+    fn module_check(_: &[V], args: &[V]) -> R { Ok(V::Bool(strict_eq(&args[0], &property(&app_state(), &s("t_deny_value"))?))) }
+    fn module_push(_: &[V], _: &[V]) -> R { if let V::Arr(l) = property(&app_state(), &s("t_calls_value"))? { l.borrow_mut().push(n(1.0)); } Ok(V::Bool(false)) }
+    #[test]
+    fn module_variable_set_again() {
+        put(&app_state(), &s("t_deny_value"), s("zz")).unwrap_or_else(|_| panic!("threw"));
+        let list = arr(vec![proc_of(module_check, vec![])]);
+        run(9, &list, &s("xy")); assert_eq!(errs(&run(9, &list, &s("xy"))), 0);
+        put(&app_state(), &s("t_deny_value"), s("xy")).unwrap_or_else(|_| panic!("threw"));
+        assert_eq!(errs(&run(9, &list, &s("xy"))), 1, "a module variable another function set");
+    }
+    #[test]
+    fn module_list_pushed_by_the_call() {
+        let calls = arr(vec![]);
+        put(&app_state(), &s("t_calls_value"), calls.clone()).unwrap_or_else(|_| panic!("threw"));
+        let list = arr(vec![proc_of(module_push, vec![])]);
+        for _ in 0..3 { run(10, &list, &s("x")); }
+        assert!(matches!(&calls, V::Arr(l) if l.borrow().len() == 3), "a call that changed module state is run every time");
+    }
+    #[test]
+    fn held_js_map_changed() {
+        let m = crate::adapters::port("js.new.Map", &[], "").unwrap_or_else(|_| panic!("threw"));
+        let list = arr(vec![proc_of(never, vec![]), m.clone()]);
+        let r0 = runs(); run(8, &list, &s("x"));
+        method_call(&m, &s("set"), &[s("k"), n(1.0)], false, false, "m.set").unwrap_or_else(|_| panic!("threw"));
+        run(8, &list, &s("x"));
+        assert_eq!(runs() - r0, 2, "a held Map changed in place");
+    }
+}
