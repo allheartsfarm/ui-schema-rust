@@ -1,0 +1,19 @@
+# Typing benchmark for the 200-field form (not a workspace member, not published).
+# cargo run --release --manifest-path speed/typing/Cargo.toml -- speed/typing/perf.bigForm.json draw_type 3
+# AO_KEYS=20: time each extra keystroke; AO_TIME=1 / AO_COUNT=1 / AO_NAMES=1: render timings, reuse counts, components run
+[package]
+name = "typing-bench"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "typing-bench"
+path = "main.rs"
+
+[dependencies]
+egui = "=0.37.0"
+ui-schema-rust-form = { path = "../../crates/ui-schema-rust-form" }
+ui-schema-rust-json-schema = { path = "../../crates/ui-schema-rust-json-schema" }
+
+[workspace]

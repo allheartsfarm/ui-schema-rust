@@ -5,6 +5,7 @@
 //! registry their models join. Not used directly: depend on a translated crate instead.
 #![allow(clippy::all)]
 pub mod rt;
+pub mod reads;
 pub mod adapters;
 pub mod bridge;
 pub mod model;

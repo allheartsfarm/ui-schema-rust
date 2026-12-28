@@ -459,6 +459,22 @@ fn sorted<T: Clone>(xs: Vec<T>, key: impl Fn(&T) -> V, cmp: &V) -> Result<Vec<T>
 
 /// a method of an immutable value (the receiver comes first in the port's arguments)
 pub fn method(v: &V, name: &str, args: &[V], text: &str) -> R {
+    if !crate::reads::active() { return method_inner(v, name, args, text); }
+    let r = method_inner(v, name, args, text)?;
+    match name {
+        "get" => crate::reads::on_read(v, &args[..1.min(args.len())], &r),
+        "getIn" => { let path = values_of_input(&arg(args, 0)).unwrap_or_default(); crate::reads::on_read(v, &path, &r) }
+        "has" | "hasIn" => {
+            let path = if name == "has" { vec![arg(args, 0)] } else { values_of_input(&arg(args, 0)).unwrap_or_default() };
+            let got = get_in(v, &path, &V::Undef).unwrap_or(V::Undef);
+            crate::reads::on_read(v, &path, &got)
+        }
+        _ if is_record(v) && as_coll(v).map_or(false, |c| c.entries.borrow().iter().any(|(k, x)| matches!(k, V::Str(t) if &**t == name) && matches!(x, V::Func(_)))) => {}
+        _ => crate::reads::on_whole(v),
+    }
+    Ok(r)
+}
+fn method_inner(v: &V, name: &str, args: &[V], text: &str) -> R {
     let c = as_coll(v).unwrap();
     let a = |i| arg(args, i);
     let kind = c.kind;

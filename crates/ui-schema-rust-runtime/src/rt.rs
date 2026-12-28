@@ -280,6 +280,11 @@ const ARRAY_METHODS: &[&str] = &["map", "filter", "forEach", "reduce", "some", "
 const STRING_METHODS: &[&str] = &["charAt", "charCodeAt", "codePointAt", "concat", "endsWith", "includes", "indexOf", "lastIndexOf", "match", "matchAll", "padEnd", "padStart", "repeat", "replace", "replaceAll", "slice", "split", "startsWith", "substring", "toLowerCase", "toUpperCase", "trim", "trimEnd", "trimStart", "at", "toString"];
 /// v[k] where v is no null or undefined
 fn read(v: &V, k: &V) -> R {
+    let r = read_inner(v, k)?;
+    if crate::reads::active() { crate::reads::on_read(v, std::slice::from_ref(k), &r); }
+    Ok(r)
+}
+fn read_inner(v: &V, k: &V) -> R {
     match v {
         V::Arr(xs) => {
             let key = key_of(k)?; let xs = xs.borrow();
