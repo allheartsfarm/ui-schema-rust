@@ -16,9 +16,11 @@ thread_local! {
     // hook slots by the component's place in the tree; the place and slot being rendered now
     static SLOTS: RefCell<HashMap<String, Vec<V>>> = RefCell::new(HashMap::new());
     static AT: RefCell<Vec<(String, usize)>> = RefCell::new(vec![]);
-    static SEEN: RefCell<Vec<String>> = RefCell::new(vec![]);
+    static SEEN: RefCell<std::collections::HashSet<String>> = RefCell::new(Default::default());
     static CONTEXTS: RefCell<Vec<(u32, V)>> = RefCell::new(vec![]);
     static EFFECTS: RefCell<Vec<(String, usize, V)>> = RefCell::new(vec![]);
+    // A missing owner on a dirty tree means a full pass (external or multiple owners).
+    static OWNER: RefCell<Option<String>> = const { RefCell::new(None) };
     static DIRTY: Cell<bool> = Cell::new(false);
     // each component's update marks, as React keeps them on a fiber and its alternate (the two copies it renders into
     // in turn): [this copy, the other (none before its first update render)]. An update marks both; a render clears the
@@ -94,7 +96,7 @@ fn queue(cell: &V, path: &str, update: V) -> Result<(), V> {
     if let V::Arr(xs) = &q { xs.borrow_mut().push(update); }
     if rendering(path) { AGAIN.with(|a| a.set(true)); }
     else { LANES.with(|l| { if let Some(e) = l.borrow_mut().get_mut(path) { e.0 = true; if e.1.is_some() { e.1 = Some(true); } } }); }
-    DIRTY.with(|d| d.set(true));
+    mark_owner(path);
     Ok(())
 }
 fn rendering(path: &str) -> bool { AT.with(|t| t.borrow().last().map(|(p, _)| p == path).unwrap_or(false)) }
@@ -183,26 +185,6 @@ impl UndefV for V { fn is_undefined_v(&self) -> bool { matches!(self, V::Undef) 
 #[derive(Clone)]
 pub enum Node { Text(String), Tag { tag: String, props: Vec<(String, V)>, kids: Vec<Node> } }
 
-fn render_node(v: &V, path: &str, out: &mut Vec<Node>) -> Result<(), V> {
-    match v {
-        V::Undef | V::Null | V::Bool(_) => Ok(()),
-        V::Str(t) => { out.push(Node::Text(t.to_string())); Ok(()) }
-        V::Num(_) => { out.push(Node::Text(to_str(v)?)); Ok(()) }
-        V::Arr(xs) => {
-            let xs = xs.borrow().clone();
-            for (i, x) in xs.iter().enumerate() { let k = match field(x, "key") { V::Str(k) => format!("k{}", k), _ => format!("i{}", i) }; render_node(x, &format!("{}/{}", path, k), out)?; }
-            Ok(())
-        }
-        _ if tag_of(v).as_deref() == Some(ELEMENT) => {
-            let (ty, props) = (field(v, "type"), field(v, "props"));
-            let here = format!("{}:{}", path, type_name(&ty));
-            render_type(&ty, &props, &field(v, "ref"), &here, out)
-        }
-        // an iterable child (an Immutable List or Seq of elements): its items, as React renders any iterable
-        V::Host(_) => match crate::adapters::js::iterate(v)? { Some(xs) => render_node(&arr(xs), path, out), None => Err(error("Error", "Objects are not valid as a React child")) },
-        _ => Err(error("Error", "Objects are not valid as a React child")),
-    }
-}
 /// a host element as a ref sees it: one per place, kept across renders; append(child) keeps the child
 #[cfg(feature = "code-editor")]
 fn host_element(here: &str, tag: &str) -> V {
@@ -213,12 +195,155 @@ fn host_element(here: &str, tag: &str) -> V {
         obj(vec![("tagName", s(&tag.to_uppercase())), ("__children", V::Arr(kids)), ("append", native(move |a| { k2.borrow_mut().extend(a.iter().cloned()); Ok(V::Undef) }))])
     }).clone())
 }
+// A mounted leaf owns exactly one host node and no descendant hooks or refs.
+// Store locations with the egui snapshot so paths never outlive their tree.
+pub(crate) struct Leaf {
+    ty: V, props: V, rf: V, memo: Option<V>,
+    contexts: Vec<(u32, V)>,
+    parents: Vec<usize>,
+    index: usize,
+}
+pub(crate) type Leaves = HashMap<String, Leaf>;
+#[derive(Default)]
+struct Track {
+    enabled: bool,
+    parents: Vec<usize>,
+    boundaries: usize,
+    ambiguous: bool,
+    leaves: Leaves,
+    previous: Option<(Vec<Node>, Leaves)>,
+    keep_labels: bool,
+}
+
+impl Track {
+    fn seen(&mut self, path: &str) {
+        if !SEEN.with(|s| s.borrow_mut().insert(path.to_owned())) {
+            self.ambiguous = true;
+        }
+    }
+
+    fn output(&mut self, ty: &V, props: &V, rf: &V, path: &str, child: V, out: &mut Vec<Node>) -> Result<(), V> {
+        let (start, epoch) = (out.len(), self.boundaries);
+        render_node(&child, path, out, self)?;
+        if self.enabled && self.boundaries == epoch && out.len() == start + 1
+            && SLOTS.with(|m| m.borrow().contains_key(path)) {
+            self.leaves.insert(path.to_owned(), Leaf {
+                ty: ty.clone(), props: props.clone(), rf: rf.clone(), memo: None,
+                contexts: CONTEXTS.with(|c| c.borrow().clone()),
+                parents: self.parents.clone(), index: start,
+            });
+        }
+        Ok(())
+    }
+}
+
+fn render_node(v: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
+    match v {
+        V::Undef | V::Null | V::Bool(_) => Ok(()),
+        V::Str(t) => { out.push(Node::Text(t.to_string())); Ok(()) }
+        V::Num(_) => { out.push(Node::Text(to_str(v)?)); Ok(()) }
+        V::Arr(xs) => {
+            use std::fmt::Write;
+            // Keep the snapshot so callbacks may mutate the source array. Only the
+            // path prefix is shared between siblings, never their state or output.
+            let xs = xs.borrow().clone();
+            let mut child = String::with_capacity(path.len() + 16);
+            child.push_str(path);
+            for (i, x) in xs.iter().enumerate() {
+                child.truncate(path.len());
+                match field(x, "key") {
+                    V::Str(k) => { child.push_str("/k"); child.push_str(&k); }
+                    _ => write!(child, "/i{i}").expect("writing to String"),
+                }
+                render_node(x, &child, out, track)?;
+            }
+            Ok(())
+        }
+        _ if tag_of(v).as_deref() == Some(ELEMENT) => {
+            let (ty, props) = (field(v, "type"), field(v, "props"));
+            let here = match &ty {
+                V::Str(tag) => format!("{path}:{tag}"),
+                _ => format!("{}:{}", path, type_name(&ty)),
+            };
+            render_type(&ty, &props, &field(v, "ref"), &here, out, track)
+        }
+        // an iterable child (an Immutable List or Seq of elements): its items, as React renders any iterable
+        V::Host(_) => match crate::adapters::js::iterate(v)? { Some(xs) => render_node(&arr(xs), path, out, track), None => Err(error("Error", "Objects are not valid as a React child")) },
+        _ => Err(error("Error", "Objects are not valid as a React child")),
+    }
+}
 fn type_name(ty: &V) -> String { match ty { V::Str(t) => t.to_string(), V::Func(f) => match &**f { Func::Proc { name, .. } if !name.is_empty() => name.clone(), _ => format!("fn{:x}", Rc::as_ptr(f) as *const u8 as usize) }, _ => tag_of(ty).unwrap_or_else(|| "?".into()) } }
-fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>) -> Result<(), V> {
+// A shared reducer may rebuild the parent while only one memoized field's
+// selected props change. Compare every prop including callbacks and every
+// enclosing provider before reusing a single-node, ref-free result.
+fn equal_props(a: &V, b: &V) -> bool {
+    let (V::Obj(a), V::Obj(b)) = (a, b) else { return false };
+    let (a, b) = (a.borrow(), b.borrow());
+    a.keys.len() == b.keys.len() && a.keys.iter().zip(&a.vals)
+        .all(|(k, x)| b.get(k).is_some_and(|y| same_value(x, &y)))
+}
+
+fn render_memo(wrapper: &V, props: &V, rf: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
+    let ty = field(wrapper, "type");
+    if !track.enabled || !matches!(ty, V::Func(_)) || !matches!(rf, V::Null | V::Undef) {
+        return render_type(&ty, props, rf, path, out, track);
+    }
+    if let Some((nodes, previous)) = &mut track.previous {
+        if let Some(mut old) = previous.remove(path) {
+            let same_context = CONTEXTS.with(|c| {
+                let c = c.borrow();
+                c.len() == old.contexts.len() && c.iter().zip(&old.contexts)
+                    .all(|((i, x), (j, y))| i == j && same_value(x, y))
+            });
+            if same_context && old.memo.as_ref().is_some_and(|m| same_value(m, wrapper))
+                && same_value(&old.ty, &ty) && same_value(&old.rf, rf) {
+                let equal = match field(wrapper, "compare") {
+                    f @ V::Func(_) => truthy(&call(&f, &[old.props.clone(), props.clone()])?),
+                    V::Null | V::Undef => equal_props(&old.props, props),
+                    _ => false,
+                };
+                if equal {
+                    let mut level = nodes;
+                    for &i in &old.parents {
+                        let Some(Node::Tag { kids, .. }) = level.get_mut(i) else { return Err(type_error("Invalid memo parent")); };
+                        level = kids;
+                    }
+                    let node = level.get_mut(old.index).ok_or_else(|| type_error("Invalid memo field"))?;
+                    old.parents.clone_from(&track.parents);
+                    old.index = out.len();
+                    out.push(std::mem::replace(node, Node::Text(String::new())));
+                    track.seen(path);
+                    track.leaves.insert(path.to_owned(), old);
+                    return Ok(());
+                }
+            }
+        }
+    }
+    let (start, epoch) = (out.len(), track.boundaries);
+    render_type(&ty, props, rf, path, out, track)?;
+    if track.boundaries == epoch + 1 && out.len() == start + 1 {
+        track.leaves.insert(path.to_owned(), Leaf {
+            ty, props: props.clone(), rf: rf.clone(), memo: Some(wrapper.clone()),
+            contexts: CONTEXTS.with(|c| c.borrow().clone()),
+            parents: track.parents.clone(), index: start,
+        });
+    }
+    Ok(())
+}
+
+fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
+    // A nested component or ref has its own lifetime. Its parent cannot be
+    // replaced directly without reconciling that lifetime.
+    if !matches!(ty, V::Str(_)) { track.boundaries += 1; }
     match ty {
-        V::Str(t) if &**t == FRAGMENT => render_node(&field(props, "children"), here, out),
+        V::Str(t) if &**t == FRAGMENT => render_node(&field(props, "children"), here, out, track),
         V::Str(t) => {
-            let mut kids = vec![]; render_node(&field(props, "children"), here, &mut kids)?;
+            let mut kids = vec![];
+            if track.enabled { track.parents.push(out.len()); }
+            let result = render_node(&field(props, "children"), here, &mut kids, track);
+            if track.enabled { track.parents.pop(); }
+            result?;
+            if matches!(rf, V::Obj(_) | V::Func(_)) { track.boundaries += 1; track.seen(here); }
             #[allow(unused_mut)]
             let mut ps: Vec<(String, V)> = if let V::Obj(o) = props { let o = o.borrow(); o.keys.iter().zip(&o.vals).filter(|(k, _)| k.as_str() != "children").map(|(k, x)| (k.clone(), x.clone())).collect() } else { vec![] };
             // an object ref on a host element holds that element (with the code editor: what useCodeMirror appends
@@ -233,25 +358,25 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>) -> Re
             if !held && matches!(rf, V::Obj(_) | V::Func(_)) { attach_ref(rf, here, t, &ps)?; ps.push(("ref".into(), rf.clone())); ps.push(("$$aoPlace".into(), s(here))); }
             out.push(Node::Tag { tag: t.to_string(), props: ps, kids }); Ok(())
         }
-        V::Func(_) => component(here, out, || call(ty, &[props.clone()])),
+        V::Func(_) => component(ty, props, rf, track, here, out, || call(ty, &[props.clone()])),
         _ => match tag_of(ty).as_deref() {
-            Some("ao.memo") => render_type(&field(ty, "type"), props, rf, here, out),
-            Some("ao.forward_ref") => component(here, out, || call(&field(ty, "render"), &[props.clone(), rf.clone()])),
+            Some("ao.memo") => render_memo(ty, props, rf, here, out, track),
+            Some("ao.forward_ref") => component(ty, props, rf, track, here, out, || call(&field(ty, "render"), &[props.clone(), rf.clone()])),
             Some("ao.provider") => {
                 let id = context_id(&field(ty, "_context")).unwrap_or(u32::MAX);
                 CONTEXTS.with(|c| c.borrow_mut().push((id, field(props, "value"))));
-                let r = render_node(&field(props, "children"), here, out);
+                let r = render_node(&field(props, "children"), here, out, track);
                 CONTEXTS.with(|c| c.borrow_mut().pop());
                 r
             }
-            Some("ao.consumer") => { let v = use_context(&field(ty, "_context")); let r = call(&field(props, "children"), &[v])?; render_node(&r, here, out) }
+            Some("ao.consumer") => { let v = use_context(&field(ty, "_context")); let r = call(&field(props, "children"), &[v])?; render_node(&r, here, out, track) }
             _ if component_class(ty).is_some() => {
                 let c = component_class(ty).unwrap();
-                SEEN.with(|s| s.borrow_mut().push(here.to_string()));
+                track.seen(here);
                 AT.with(|t| t.borrow_mut().push((here.to_string(), 0)));
                 let r = render_class(&c, props);
                 AT.with(|t| t.borrow_mut().pop());
-                render_node(&r?, here, out)
+                render_node(&r?, here, out, track)
             }
             _ => Err(type_error(&format!("Element type is invalid: {} (under {})", if matches!(ty, V::Undef) { "undefined".to_string() } else { type_name(ty) }, here))),
         },
@@ -260,21 +385,21 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>) -> Re
 
 /// a function component at its place, then what it renders: rendered as React would in this pass (new, updated, or under
 /// a parent that rendered) it renders into its other copy, which stands after (LANES)
-fn component(here: &str, out: &mut Vec<Node>, f: impl Fn() -> R) -> Result<(), V> {
+fn component(ty: &V, props: &V, rf: &V, track: &mut Track, here: &str, out: &mut Vec<Node>, f: impl Fn() -> R) -> Result<(), V> {
+    track.seen(here);
     let parent = REAL.with(|r| r.borrow().last().copied().unwrap_or(false));
     let real = LANES.with(|l| {
         let mut l = l.borrow_mut();
         match l.get_mut(here) { None => { l.insert(here.to_string(), (false, None)); true } Some(e) => { let real = e.0 || parent; if real { *e = (false, Some(e.0)); } real } }
     });
     REAL.with(|r| r.borrow_mut().push(real));
-    let r = render_hooks(here, f).and_then(|r| render_node(&r, here, out));
+    let r = render_hooks(here, f).and_then(|r| track.output(ty, props, rf, here, r, out));
     REAL.with(|r| r.borrow_mut().pop());
     r
 }
 /// one function component's render at its place: its updates taken (it is rendering now), its hooks by call order, and
 /// rendered again at once while it queues updates on itself during its render (React's render-phase updates)
 fn render_hooks(here: &str, f: impl Fn() -> R) -> R {
-    SEEN.with(|s| s.borrow_mut().push(here.to_string()));
     for _ in 0..25 {
         AGAIN.with(|a| a.set(false));
         AT.with(|t| t.borrow_mut().push((here.to_string(), 0)));
@@ -340,13 +465,13 @@ fn render_class(c: &Rc<Class>, props: &V) -> R {
                 if let V::Obj(o) = &old { let o = o.borrow(); for (k, x) in o.keys.iter().zip(&o.vals) { next.set(k, x.clone()); } }
                 let p = p.borrow(); for (k, x) in p.keys.iter().zip(&p.vals) { next.set(k, x.clone()); }
                 put(&me, &s("state"), V::Obj(Rc::new(RefCell::new(next))))?;
-                DIRTY.with(|d| d.set(true));
+                invalidate();
             }
             if let f @ V::Func(_) = arg(args, 1) { call(&f, &[])?; }
             Ok(V::Undef)
         }))?;
         let me = inst.clone();
-        put(&inst, &s("forceUpdate"), native(move |_| { let _ = &me; DIRTY.with(|d| d.set(true)); Ok(V::Undef) }))?;
+        put(&inst, &s("forceUpdate"), native(move |_| { let _ = &me; invalidate(); Ok(V::Undef) }))?;
         inst
     } else { made };
     put(&inst, &s("props"), props.clone())?;
@@ -357,16 +482,99 @@ fn render_class(c: &Rc<Class>, props: &V) -> R {
 pub fn render(root: &V) -> Result<Vec<Node>, V> { render_with(root, true) }
 /// render once (effects: false, as a server render does: no effects, no updates), or to rest (effects: true)
 pub fn render_with(root: &V, effects: bool) -> Result<Vec<Node>, V> {
+    render_passes(root, effects, &mut Track::default(), None)
+}
+
+#[cfg(feature = "ui-egui")]
+pub(crate) fn render_mounted(root: &V, prior: Option<(Rc<Vec<Node>>, Leaves)>) -> Result<(Vec<Node>, Leaves, bool), V> {
+    let mut track = Track { enabled: true, ..Default::default() };
+    let patch = prior.and_then(|(nodes, mut leaves)| {
+        let path = OWNER.with(|p| p.take())?;
+        let nodes = Rc::try_unwrap(nodes).ok()?;
+        let Some(leaf) = leaves.remove(&path) else {
+            track.previous = Some((nodes, leaves));
+            return None;
+        };
+        track.leaves = leaves;
+        Some((nodes, path, leaf))
+    });
+    let nodes = render_passes(root, true, &mut track, patch)?;
+    if track.ambiguous { track.leaves.clear(); }
+    Ok((nodes, track.leaves, track.keep_labels))
+}
+
+// Reuse the mounted sibling nodes in place. Only leaf owners are eligible,
+// so no prior descendant slots, effects or handles need to be removed.
+fn update_leaf(mut nodes: Vec<Node>, path: String, leaf: Leaf, track: &mut Track) -> Result<Vec<Node>, V> {
+    let mut level = &mut nodes;
+    for &i in &leaf.parents {
+        let Some(Node::Tag { kids, .. }) = level.get_mut(i) else { return Err(type_error("Invalid mounted parent")); };
+        level = kids;
+    }
+    if leaf.index >= level.len() { return Err(type_error("Invalid mounted field")); }
+    let mut next = Vec::new();
+    let saved = CONTEXTS.with(|c| c.replace(leaf.contexts.clone()));
+    let mut local = Track::default();
+    let result = render_type(&leaf.ty, &leaf.props, &leaf.rf, &path, &mut next, &mut local);
+    CONTEXTS.with(|c| c.replace(saved));
+    result?;
+    if next.len() == 1 && local.boundaries == 1 {
+        // A childless input with an unchanged primitive ID cannot change the
+        // name or location of any indexed label, including ancestor text.
+        let input_id = |node: &Node| match node {
+            Node::Tag { tag, props, kids } if tag == "input" && kids.is_empty() =>
+                match props.iter().find(|(k, _)| k == "id").map(|(_, v)| v) {
+                    Some(V::Str(s)) => Some(Some(s.clone())),
+                    None => Some(None),
+                    _ => None,
+                },
+            _ => None,
+        };
+        let old_id = input_id(&level[leaf.index]);
+        track.keep_labels = old_id.is_some() && old_id == input_id(&next[0]);
+        level[leaf.index] = next.pop().unwrap();
+        track.leaves.insert(path, leaf);
+    } else {
+        // A shape change can shift sibling indices. Rebuild the index on the next pass.
+        level.splice(leaf.index..=leaf.index, next);
+        track.leaves.clear();
+    }
+    Ok(nodes)
+}
+
+fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(Vec<Node>, String, Leaf)>) -> Result<Vec<Node>, V> {
+    // Markup and standalone renders share hook slots with egui. Invalidate
+    // before running user code so a failed render cannot revive stale handlers.
+    #[cfg(feature = "ui-egui")]
+    super::egui::reset_tree();
     for _ in 0..50 {
         DIRTY.with(|d| d.set(false));
-        SEEN.with(|s| s.borrow_mut().clear());
-        let mut out = vec![];
-        render_node(root, "", &mut out)?;
+        OWNER.with(|p| p.take());
+        let partial = patch.is_some();
+        let result = if let Some((nodes, path, leaf)) = patch.take() {
+            update_leaf(nodes, path, leaf, track)
+        } else {
+            track.keep_labels = false;
+            track.leaves.clear();
+            SEEN.with(|s| s.borrow_mut().clear());
+            let mut out = vec![];
+            render_node(root, "", &mut out, track).map(|_| out)
+        };
+        track.previous = None;
+        let out = result.inspect_err(|_| EFFECTS.with(|q| q.borrow_mut().clear()))?;
         if !effects { EFFECTS.with(|e| e.borrow_mut().clear()); return Ok(out); }
-        // a component no longer in the tree: its effects clean up and its slots go
-        let seen: Vec<String> = SEEN.with(|s| s.borrow().clone());
-        let gone: Vec<String> = SLOTS.with(|m| m.borrow().keys().filter(|k| !seen.contains(k)).cloned().collect());
-        for p in gone { LANES.with(|l| l.borrow_mut().remove(&p)); if let Some(xs) = SLOTS.with(|m| m.borrow_mut().remove(&p)) { for x in xs { if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } } }
+        if !partial {
+            // a component no longer in the tree: its effects clean up and its slots go
+            // Reuse the hash table capacity. Release every borrow before callbacks.
+            let (stale, gone) = SEEN.with(|s| {
+                let seen = s.borrow();
+                let stale = HANDLES.with(|h| h.borrow().keys().filter(|k| !seen.contains(*k)).cloned().collect::<Vec<_>>());
+                let gone = SLOTS.with(|m| m.borrow().keys().filter(|k| !seen.contains(*k)).cloned().collect::<Vec<_>>());
+                (stale, gone)
+            });
+            for k in stale { if let Some((_,rf))=HANDLES.with(|h| h.borrow_mut().remove(&k)) { detach(&rf)?; } }
+            for p in gone { LANES.with(|l| l.borrow_mut().remove(&p)); if let Some(xs) = SLOTS.with(|m| m.borrow_mut().remove(&p)) { for x in xs { if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } } }
+        }
         let effects = post_order(EFFECTS.with(|e| std::mem::take(&mut *e.borrow_mut())));
         for (_, _, e) in &effects { let cell = field(e, "cell"); if let f @ V::Func(_) = field(&cell, "cleanup") { call(&f, &[])?; } }
         for (_, _, e) in &effects { let cell = field(e, "cell"); let r = call(&field(e, "run"), &[])?; put(&cell, &s("cleanup"), r)?; put(&cell, &s("ran"), V::Bool(true))?; }
@@ -452,10 +660,44 @@ pub fn markup(nodes: &[Node]) -> Result<String, V> {
 /// (one pass, as react-dom/server renders: effects don't run)
 /// unmount everything rendered: each effect's cleanup runs and every component's state is dropped
 pub fn unmount() -> Result<(), V> {
+    #[cfg(feature="ui-egui")]
+    { super::egui::reset_tree(); super::dnd_egui::reset(); }
     LANES.with(|l| l.borrow_mut().clear());
-    HANDLES.with(|h| h.borrow_mut().clear());
-    let all: Vec<Vec<V>> = SLOTS.with(|m| m.borrow_mut().drain().map(|(_, xs)| xs).collect());
-    for xs in all { for x in xs { if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } }
-    Ok(())
+    super::dnd::reset();
+    EFFECTS.with(|q| q.borrow_mut().clear());
+    let mut result = Ok(());
+    let all = SLOTS.with(|m| std::mem::take(&mut *m.borrow_mut()));
+    for (_,rf) in HANDLES.with(|h| std::mem::take(&mut *h.borrow_mut())).into_values() {
+        result = result.and(detach(&rf));
+    }
+    for x in all.into_values().flatten() {
+        if let f @ V::Func(_) = field(&x, "cleanup") {
+            result = result.and(call(&f, &[]).map(|_| ()));
+        }
+    }
+    result
 }
 pub fn render_markup(root: &V) -> R { let nodes = render_with(root, false)?; SLOTS.with(|m| m.borrow_mut().clear()); LANES.with(|l| l.borrow_mut().clear()); Ok(s(&markup(&nodes)?)) }
+
+/// Mark external changes that do not use a React setter.
+pub fn invalidate() {
+    OWNER.with(|p| p.take());
+    DIRTY.with(|d| d.set(true));
+}
+fn mark_owner(path: &str) {
+    let pending = DIRTY.with(|d| d.replace(true));
+    OWNER.with(|p| {
+        let mut owner = p.borrow_mut();
+        if !pending { *owner = Some(path.to_owned()); }
+        else if owner.as_deref() != Some(path) { *owner = None; }
+    });
+}
+pub fn dirty() -> bool { DIRTY.with(|d| d.get()) }
+fn detach(rf:&V)->Result<(),V> {
+    match rf {
+        V::Func(_) => { call(rf,&[V::Null])?; }
+        V::Obj(_) => { put(rf,&s("current"),V::Null)?; }
+        _ => {}
+    }
+    Ok(())
+}

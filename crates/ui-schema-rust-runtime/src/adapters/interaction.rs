@@ -51,6 +51,13 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
 
 
 
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
+}
+
 /// every class by its model id
 pub fn class(id: &str) -> Option<std::rc::Rc<Class>> {
     match id {

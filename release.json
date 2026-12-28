@@ -605,5 +605,75 @@
       "ignored": 0
     }
   },
-  "writerGaps": 0
+  "writerGaps": 0,
+  "version": "0.1.9",
+  "writerRevision": "d740a04b11d80bc41390b19c40f806a5432a3a7a",
+  "translation": [
+    {
+      "id": "dictionary",
+      "processes": 43,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "ds-bootstrap",
+      "processes": 116,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "ds-material",
+      "processes": 344,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "json-pointer",
+      "processes": 8,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "json-schema",
+      "processes": 143,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "kit-dnd",
+      "processes": 27,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "material-dnd",
+      "processes": 128,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "material-pickers",
+      "processes": 40,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "pro",
+      "processes": 34,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "react",
+      "processes": 272,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "ui-schema",
+      "processes": 80,
+      "reader": 0,
+      "writer": 0
+    }
+  ]
 }

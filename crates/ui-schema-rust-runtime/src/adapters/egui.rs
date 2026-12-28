@@ -8,7 +8,7 @@
 // ao-option); text in a type scale (ao-text); icons, tooltips, chips, alerts, sliders and collapsing parts.
 // accessibility(): the AccessKit tree egui builds for a frame, as [role, text] rows, to hold the drawing to the DOM's.
 use crate::adapters::design as material;
-use crate::adapters::react::{render, Node};
+use crate::adapters::react::{render_mounted, Leaves, Node};
 use crate::rt::*;
 use egui::{Color32, Response, RichText};
 
@@ -47,9 +47,28 @@ pub(crate) fn flag(props: &[(String, V)], k: &str) -> bool { prop(props, k).map(
 pub(crate) fn text(props: &[(String, V)], k: &str) -> String { match prop(props, k) { None | Some(V::Undef) | Some(V::Null) => String::new(), Some(v) => to_str(v).unwrap_or_default() } }
 // the text a person reads in these nodes (an icon's glyph is drawn, never read)
 // (a tooltip's text is shown only while hovered: not part of what it wraps)
-pub(crate) fn text_of(nodes: &[Node]) -> String { nodes.iter().map(|n| match n { Node::Text(t) => t.clone(), Node::Tag { tag, .. } if tag == "ao-icon" || tag == "ao-tip" => String::new(), Node::Tag { kids, .. } => text_of(kids) }).collect() }
-// the text a person sees in these nodes: text_of but what only a screen reader reads (visually hidden)
-pub(crate) fn visible_text_of(nodes: &[Node]) -> String { nodes.iter().map(|n| match n { Node::Text(t) => t.clone(), Node::Tag { tag, props, .. } if tag == "ao-icon" || tag == "ao-tip" || visually_hidden(props) => String::new(), Node::Tag { kids, .. } => visible_text_of(kids) }).collect() }
+fn collect_text(nodes: &[Node], visible_only: bool, out: &mut String) {
+    for node in nodes {
+        match node {
+            Node::Text(t) => out.push_str(t),
+            Node::Tag { tag, props, kids } => {
+                if tag != "ao-icon" && tag != "ao-tip" && !(visible_only && visually_hidden(props)) {
+                    collect_text(kids, visible_only, out);
+                }
+            }
+        }
+    }
+}
+pub(crate) fn text_of(nodes: &[Node]) -> String {
+    let mut out = String::new();
+    collect_text(nodes, false, &mut out);
+    out
+}
+pub(crate) fn visible_text_of(nodes: &[Node]) -> String {
+    let mut out = String::new();
+    collect_text(nodes, true, &mut out);
+    out
+}
 pub(crate) fn glyphs_of(nodes: &[Node]) -> String { nodes.iter().map(|n| match n { Node::Tag { tag, props, .. } if tag == "ao-icon" => text(props, "glyph"), Node::Tag { kids, .. } => glyphs_of(kids), _ => String::new() }).collect() }
 pub(crate) fn tag_is(n: &Node, t: &str) -> bool { matches!(n, Node::Tag { tag, .. } if tag == t) }
 pub(crate) fn find<'a>(nodes: &'a [Node], t: &str) -> Option<&'a Node> { for n in nodes { if tag_is(n, t) { return Some(n); } if let Node::Tag { kids, .. } = n { if let Some(f) = find(kids, t) { return Some(f); } } } None }
@@ -169,32 +188,125 @@ fn typography_line(variant: &str) -> (f32, f32) {
 }
 // ----------------------------------------------------------------------------------------------------------------------
 
-/// draw one frame of the element `root` into `ui`
+// One mounted tree per thread, matching react::SLOTS. Use an Rc so user
+// handlers can invalidate the snapshot without borrowing TREE during a draw.
+type HostTree = std::rc::Rc<Vec<Node>>;
+struct Mounted {
+    root: V,
+    version: u64,
+    nodes: HostTree,
+    leaves: Leaves,
+    labels: std::cell::OnceCell<LabelIndex>,
+}
+thread_local! {
+    static TREE: std::cell::RefCell<Option<Mounted>> = const { std::cell::RefCell::new(None) };
+}
+
+pub fn reset_tree() { TREE.with(|t| { t.take(); }); }
+
+fn host_tree(root: &V) -> Result<HostTree, V> {
+    let version = super::dnd::version();
+    let (new_root, changed) = TREE.with(|t| t.borrow().as_ref()
+        .map_or((true, true), |m| (!same_value(root, &m.root), m.version != version)));
+    let phase = super::interaction::p_renderPhase(&[], &[
+        V::Bool(new_root), V::Bool(super::react::dirty()), V::Bool(changed)
+    ])?;
+    match to_str(&phase)?.as_str() {
+        "render" => {
+            let mut labels = Default::default();
+            let prior = TREE.with(|t| t.take()).filter(|_| !new_root && !changed)
+                .map(|m| { labels = m.labels; (m.nodes, m.leaves) });
+            let (nodes, leaves, keep_labels) = render_mounted(root, prior)?;
+            if !keep_labels { labels = Default::default(); }
+            let nodes = HostTree::new(nodes);
+            TREE.with(|t| *t.borrow_mut() = Some(Mounted {
+                root: root.clone(), version, leaves, nodes: nodes.clone(), labels,
+            }));
+            Ok(nodes)
+        }
+        "reuse" => TREE.with(|t| t.borrow().as_ref().map(|m| m.nodes.clone()))
+            .ok_or_else(|| type_error("Cannot reuse an unmounted tree")),
+        _ => Err(type_error("Unknown BPMN render phase")),
+    }
+}
+
+/// Paint every egui frame. Use react::invalidate after external in-place changes.
 pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
     material::setup(ui.ctx());
-    let nodes = render(root)?;
+    let nodes = host_tree(root)?;
     COUNTERS.with(|c| c.borrow_mut().clear());
-    TREE.with(|t| *t.borrow_mut() = nodes.clone());
     // the timers JavaScript set that are due (bridge.rs runs them when no JavaScript host does), and a repaint when the
     // next comes due
     let (ran, next) = crate::bridge::run_due_timers()?;
-    if ran { ui.ctx().request_repaint(); } else if let Some(wait) = next { ui.ctx().request_repaint_after(std::time::Duration::from_millis(wait as u64)); }
-    crate::adapters::dnd_egui::frame_start();
-    draw_nodes(ui, &nodes)?;
-    // what the pointer and keys did to drag and drop this frame (adapters/dnd_egui.rs); the next frame draws it
-    if crate::adapters::dnd_egui::frame_end(ui)? { ui.ctx().request_repaint(); }
-    Ok(())
+    if ran { super::react::invalidate(); ui.ctx().request_repaint(); } else if let Some(wait) = next { ui.ctx().request_repaint_after(std::time::Duration::from_millis(wait as u64)); }
+    super::dnd_egui::frame_start();
+    let result = draw_nodes(ui, &nodes).and_then(|_| super::dnd_egui::frame_end(ui));
+    match result {
+        Ok(changed) => {
+            if changed || super::react::dirty() { ui.ctx().request_repaint(); }
+            Ok(())
+        }
+        Err(e) => { reset_tree(); Err(e) }
+    }
 }
-thread_local! { static TREE: std::cell::RefCell<Vec<Node>> = std::cell::RefCell::new(vec![]); }
-fn by_dom_id<'a>(nodes: &'a [Node], id: &str) -> Option<&'a Node> {
-    for nd in nodes { if let Node::Tag { props, kids, .. } = nd { if text(props, "id") == id { return Some(nd); } if let Some(f) = by_dom_id(kids, id) { return Some(f); } } }
-    None
+// Index once on the first ID reference. Paths belong to this immutable snapshot.
+// Only extract text for referenced IDs (a container can span the whole form).
+struct Label {
+    path: Vec<usize>,
+    name: std::cell::OnceCell<String>,
 }
-/// the name an element's aria-labelledby gives it (the text of the elements it names, in order, in this frame's tree),
-/// else its aria-label
+type LabelIndex = std::collections::HashMap<String, Label>;
+
+fn index_labels(nodes: &[Node], path: &mut Vec<usize>, index: &mut LabelIndex) {
+    for (i, node) in nodes.iter().enumerate() {
+        if let Node::Tag { props, kids, .. } = node {
+            path.push(i);
+            let id = text(props, "id");
+            if !id.is_empty() {
+                // The first match in document order wins, including nested duplicates.
+                index.entry(id).or_insert_with(|| Label { path: path.clone(), name: Default::default() });
+            }
+            index_labels(kids, path, index);
+            path.pop();
+        }
+    }
+}
+
+impl Label {
+    fn resolve(&self, nodes: &[Node]) -> &str {
+        self.name.get_or_init(|| {
+            let mut level = nodes;
+            let (&last, parents) = self.path.split_last().expect("indexed node");
+            for &i in parents {
+                let Node::Tag { kids, .. } = &level[i] else { unreachable!() };
+                level = kids;
+            }
+            text_of(std::slice::from_ref(&level[last]))
+        })
+    }
+}
+
+/// Resolve aria-labelledby in token order, falling back to aria-label.
 pub(crate) fn labelled_name(props: &[(String, V)]) -> String {
     let ids = text(props, "aria-labelledby");
-    let by = TREE.with(|t| ids.split_whitespace().filter_map(|id| by_dom_id(&t.borrow(), id).map(|nd| text_of(std::slice::from_ref(nd)))).collect::<Vec<_>>().join(" "));
+    if ids.trim().is_empty() { return text(props, "aria-label"); }
+    let by = TREE.with(|t| {
+        let tree = t.borrow();
+        let Some(m) = tree.as_ref() else { return String::new() };
+        let index = m.labels.get_or_init(|| {
+            let mut index = LabelIndex::new();
+            index_labels(&m.nodes, &mut Vec::new(), &mut index);
+            index
+        });
+        let mut name = String::new();
+        let mut first = true;
+        for label in ids.split_whitespace().filter_map(|id| index.get(id)) {
+            if !first { name.push(' '); }
+            first = false;
+            name.push_str(label.resolve(&m.nodes));
+        }
+        name
+    });
     if by.trim().is_empty() { text(props, "aria-label") } else { by }
 }
 /// a slider thumb to a screen reader: its name, number, the bounds it moves in and the value as text
@@ -221,7 +333,113 @@ pub(crate) fn slider_change(props: &[(String, V)], values: &[f64], many: bool, i
 }
 
 // draws each node; answers the first control drawn (a field's label, helper text and screen-reader state go to it)
+// Only rows with predictable layout and at most one focus target are eligible.
+// Hash the primitive props that affect geometry. Never cache handlers or values.
+fn row_key(nd: &Node) -> Option<egui::Id> {
+    let Node::Tag { tag, props, kids } = nd else { return None };
+    if !matches!(tag.as_str(), "input" | "span" | "ao-field" | "ao-label" | "ao-helper") { return None; }
+    let mut key = egui::Id::unique(tag);
+    for (name, value) in props {
+        match name.as_str() {
+            "className" | "class" | "ref" | "style" | "data-draw" | "component" => return None,
+            "type" | "value" | "placeholder" | "aria-label" | "required" | "disabled" | "readOnly" | "checked" => {
+                key = match value {
+                    V::Str(s) => key.with((name, 0, s.as_ref())),
+                    V::Num(n) => key.with((name, 1, n.to_bits())),
+                    V::Bool(b) => key.with((name, 2, b)),
+                    V::Null | V::Undef => key.with((name, 3)),
+                    _ => return None,
+                };
+            }
+            _ => {}
+        }
+    }
+    if tag == "ao-field" {
+        let mut inputs = 0;
+        for kid in kids {
+            if tag_is(kid, "input") { inputs += 1; }
+            else if !tag_is(kid, "ao-label") && !tag_is(kid, "ao-helper") { return None; }
+            key = key.with(row_key(kid)?);
+        }
+        if inputs != 1 { return None; }
+    } else {
+        for kid in kids {
+            let Node::Text(t) = kid else { return None };
+            key = key.with(t);
+        }
+    }
+    Some(key)
+}
+
+#[derive(Clone)]
+struct RowMeasure {
+    key: egui::Id,
+    size: egui::Vec2,
+    control: Option<egui::Id>,
+}
+#[derive(Clone, Default)]
+struct RowCache {
+    style: Option<std::sync::Arc<egui::Style>>,
+    metrics: [f32; 4],
+    rows: Vec<Option<RowMeasure>>,
+}
+
+#[cfg(test)]
+thread_local! { static SKIPPED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) }; }
+
+fn measured_rows(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, V> {
+    let id = ui.unique_id().with(("form-measures", ui.next_auto_id()));
+    let mut cache = ui.data_mut(|d| d.remove_temp::<RowCache>(id)).unwrap_or_default();
+    let metrics = [ui.available_width(), ui.ctx().pixels_per_point(),
+        ui.text_style_height(&egui::TextStyle::Body), ui.text_style_height(&egui::TextStyle::Small)];
+    if cache.metrics != metrics || cache.style.as_ref() != Some(ui.style()) {
+        cache.rows.clear();
+        cache.metrics = metrics;
+        cache.style = Some(ui.style().clone());
+    }
+    cache.rows.resize(nodes.len(), None);
+    let clip = ui.clip_rect().expand(32.0);
+    let focus = ui.memory(|m| m.focused());
+    let mut first = None;
+    for (i, nd) in nodes.iter().enumerate() {
+        let key = row_key(nd);
+        let pos = ui.next_widget_position();
+        if let Some(row) = &cache.rows[i] {
+            let rect = egui::Rect::from_min_size(pos, row.size);
+            let needed = row.control.is_some() && (first.is_none() || row.control == focus);
+            if key == Some(row.key) && !needed && (rect.bottom() < clip.top() || rect.top() > clip.bottom()) {
+                // push_id consumes one auto ID. Advance by the identical extent and ID
+                // so scrolling never reassigns the following field's edit buffer.
+                ui.advance_cursor_after_rect(rect);
+                #[cfg(test)]
+                SKIPPED.with(|s| s.set(s.get()+1));
+                continue;
+            }
+        }
+        let scope = ui.push_id(i, |ui| draw_node(ui, nd));
+        let r = scope.inner?;
+        let rect = scope.response.rect;
+        cache.rows[i] = key.filter(|_| rect.is_finite() && rect.min == pos).map(|key| RowMeasure {
+            key, size: rect.size(), control: r.as_ref().map(|r| r.id),
+        });
+        if first.is_none() { first = r; }
+    }
+    ui.data_mut(|d| d.insert_temp(id, cache));
+    Ok(first)
+}
+
+// draws each node; answers the first control drawn (a field's label, helper text and screen-reader state go to it)
 pub(crate) fn draw_nodes(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, V> {
+    // AccessKit, keyboard traversal, sizing and dragging require the complete list.
+    if nodes.len() >= 16 && TABLES.with(|t| t.borrow().is_empty()) && ui.layout().main_dir() == egui::Direction::TopDown
+        && ui.layout().cross_align() == egui::Align::Min && !ui.layout().main_wrap()
+        && !ui.is_sizing_pass() && !ui.ctx().has_accesskit_node(egui::accesskit_root_id())
+        && !ui.input(|i| i.key_pressed(egui::Key::Tab) || i.key_pressed(egui::Key::ArrowUp)
+            || i.key_pressed(egui::Key::ArrowDown) || i.key_pressed(egui::Key::ArrowLeft)
+            || i.key_pressed(egui::Key::ArrowRight))
+        && !super::dnd::is_dragging() && ui.ctx().dragged_id().is_none() {
+        return measured_rows(ui, nodes);
+    }
     let mut first = None;
     for (i, nd) in nodes.iter().enumerate() {
         let r = ui.push_id(i, |ui| draw_node(ui, nd)).inner?;
@@ -284,12 +502,13 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                 let (size, line) = if TABLES.with(|c| !c.borrow().is_empty()) { (14.0, 14.0 * 1.43) } else { (16.0, 24.0) };
                 let edit = edit.frame(egui::Frame::NONE).margin(egui::Margin { left: 0, right: 0, top: 4, bottom: 5 }).font(egui::FontId::proportional(size)).horizontal_align(align).vertical_align(egui::Align::Center).desired_width(f32::INFINITY).min_size(egui::vec2(0.0, (line + 9.0_f32).round()));
                 let edit = edit.interactive(!flag(props, "readOnly")).password(kind == "password").hint_text(text(props, "placeholder"));
-                let shown = text(props, "value");
                 let r = ui.add_enabled(!disabled, edit);
-                if kind == "number" { number_field(ui, r.id, props, &shown); }
+                if kind == "number" { number_field(ui, r.id, props, &text(props, "value")); }
                 // named by what its aria-labelledby points at, else its aria-label
-                let name = squash(&labelled_name(props));
-                if !name.is_empty() { ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.clone())); }
+                if ui.ctx().has_accesskit_node(egui::accesskit_root_id()) {
+                    let name = squash(&labelled_name(props));
+                    if !name.is_empty() { ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.clone())); }
+                }
                 if r.changed() { fire(props, "onChange", control_event(props, vec![("value", s(&t)), ("type", s(&kind))]))?; }
                 Ok(Some(r))
             }
@@ -1243,4 +1462,474 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
         }
     }
     Ok(arr(answers))
+}
+
+#[cfg(test)]
+mod redraw_tests {
+    use super::*;
+    use crate::adapters::react::{element, port, render, unmount};
+    use std::{cell::Cell, rc::Rc};
+
+    #[test]
+    fn stable_frames_skip_components_but_draw_the_controls() {
+        let calls = Rc::new(Cell::new(0));
+        let count = calls.clone();
+        let component = native(move |_| {
+            count.set(count.get() + 1);
+            let state = port("react.useState", &[s("start")]).unwrap()?;
+            let setter = property(&state, &s("1"))?;
+            let click = native(move |_| call(&setter, &[s("updated")]));
+            element(&[s("button"), obj(vec![("onClick", click)]), property(&state, &s("0"))?])
+        });
+        let root = element(&[component, V::Null]).ok().unwrap();
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        for _ in 0..5 {
+            let tree = frame(&ctx, &root, vec![]).ok().unwrap();
+            assert!(text_rows(&tree).iter().any(|row| row.2 == "start"));
+        }
+        assert_eq!(calls.get(), 1);
+        // The second click can only find its target if the first committed the
+        // new label. Setting the same value again must not rerun the component.
+        let steps = ["start", "updated"].map(|name| arr(vec![s("click"), s(name)]));
+        assert!(drive(&root, &steps).is_ok());
+        assert_eq!(calls.get(), 2);
+        assert!(host_tree(&root).is_ok());
+        assert_eq!(calls.get(), 3, "unmount must release the prior snapshot");
+        assert!(unmount().is_ok());
+    }
+
+    #[test]
+    fn external_changes_and_root_replacement_refresh_accessible_names() {
+        let label = |name| element(&[s("span"), obj(vec![("id", s("title"))]), s(name)]).ok().unwrap();
+        let props = [("aria-labelledby".to_owned(), s("title"))];
+        let root = label("old");
+        assert!(host_tree(&root).is_ok());
+        assert_eq!(labelled_name(&props), "old");
+        let data = property(&root, &s("props")).ok().unwrap();
+        assert!(put(&data, &s("children"), s("edited")).is_ok());
+        super::super::react::invalidate();
+        assert!(host_tree(&root).is_ok());
+        assert_eq!(labelled_name(&props), "edited");
+        assert!(host_tree(&label("new")).is_ok());
+        assert_eq!(labelled_name(&props), "new");
+        assert!(unmount().is_ok());
+        assert_eq!(labelled_name(&props), "");
+    }
+
+    #[test]
+    fn labels_are_lazy_and_preserve_document_and_reference_order() {
+        let span = |id, child| element(&[s("span"), obj(vec![("id", s(id))]), child]).ok().unwrap();
+        let tip = element(&[s("ao-tip"), V::Null, s("tooltip")]).ok().unwrap();
+        let root = arr(vec![
+            span("group", arr(vec![span("a", s("First")), tip])),
+            span("a", s("Later")), span("b", s("Second")), span("blank", s(" ")),
+        ]);
+        assert!(host_tree(&root).is_ok());
+        let name = |ids| labelled_name(&[("aria-labelledby".to_owned(), s(ids)), ("aria-label".to_owned(), s("Fallback"))]);
+        assert_eq!(name("  "), "Fallback");
+        TREE.with(|t| assert!(t.borrow().as_ref().unwrap().labels.get().is_none()));
+        assert_eq!(name("b missing a a"), "Second First First");
+        assert_eq!(name("group"), "First");
+        assert_eq!(name("missing blank"), "Fallback");
+        assert!(unmount().is_ok());
+    }
+
+    #[test]
+    fn typing_commits_before_the_next_field_event() {
+        let input = native(|_| {
+            let state = port("react.useState", &[s("old")]).unwrap()?;
+            let setter = property(&state, &s("1"))?;
+            let change = native(move |args| {
+                let target = property(&args[0], &s("target"))?;
+                call(&setter, &[property(&target, &s("value"))?])
+            });
+            element(&[s("input"), obj(vec![("onChange", change), ("value", property(&state, &s("0"))?)])])
+        });
+        let root = element(&[input, V::Null]).ok().unwrap();
+        let steps = [("old", "alpha"), ("alpha", "beta")].map(|(from, to)| arr(vec![s("type"), s(from), s(to)]));
+        if let Err(e) = drive(&root, &steps) { panic!("{}", to_str(&e).unwrap_or_default()); }
+    }
+
+    #[test]
+    fn a_separate_render_or_failure_cannot_restore_stale_handlers() {
+        let root = element(&[s("span"), V::Null, s("first")]).ok().unwrap();
+        let first = host_tree(&root).ok().unwrap();
+        assert!(render(&s("another renderer")).is_ok());
+        let second = host_tree(&root).ok().unwrap();
+        assert!(!Rc::ptr_eq(&first, &second));
+        let bad = element(&[native(|_| Err(s("bad"))), V::Null]).ok().unwrap();
+        assert!(host_tree(&bad).is_err());
+        assert!(TREE.with(|t| t.borrow().is_none()));
+        assert!(host_tree(&root).is_ok());
+        assert!(unmount().is_ok());
+    }
+
+    #[test]
+    fn keyed_reorder_keeps_state_and_removal_cleans_up_once() {
+        let removed = Rc::new(Cell::new(0));
+        let count = removed.clone();
+        let field = native(move |args| {
+            let init = property(&args[0], &s("initial"))?;
+            let state = port("react.useState", &[init]).unwrap()?;
+            let n = count.clone();
+            let mount = native(move |_| {
+                let n = n.clone();
+                Ok(native(move |_| { n.set(n.get() + 1); Ok(V::Undef) }))
+            });
+            port("react.useEffect", &[mount, arr(vec![])]).unwrap()?;
+            property(&state, &s("0"))
+        });
+        let item = |k, name| element(&[field.clone(), obj(vec![("key", s(k)), ("initial", s(name))])]).ok().unwrap();
+        let show = |items| text_of(&host_tree(&arr(items)).ok().unwrap());
+        assert_eq!(show(vec![item("a", "A"), item("b", "B")]), "AB");
+        assert_eq!(show(vec![item("b", "x"), item("a", "x")]), "BA");
+        assert_eq!(removed.get(), 0);
+        assert_eq!(show(vec![item("b", "x")]), "B");
+        assert_eq!(removed.get(), 1);
+        assert!(unmount().is_ok());
+        assert_eq!(removed.get(), 2);
+    }
+}
+
+#[cfg(test)]
+// Run with cargo test --release --lib label_benchmark -- --ignored --nocapture
+#[test]
+#[ignore = "manual timing of generated egui forms"]
+fn label_benchmark() {
+    use crate::adapters::react::{element, unmount};
+    for count in [30, 100, 500] {
+        let mut fields = vec![];
+        let mut refs = vec![];
+        for i in 0..count {
+            let id = s(&format!("label{i}"));
+            fields.push(element(&[s("span"), obj(vec![("id", id.clone())]), s("Name")]).ok().unwrap());
+            fields.push(element(&[s("input"), obj(vec![("aria-labelledby", id.clone())])]).ok().unwrap());
+            refs.push([("aria-labelledby".to_owned(), id)]);
+        }
+        let root = arr(fields);
+        let mut cold = vec![];
+        let mut warm = vec![];
+        for _ in 0..21 {
+            reset_tree();
+            let start = std::time::Instant::now();
+            let _tree = host_tree(&root).ok().unwrap();
+            for p in &refs { assert_eq!(labelled_name(p), "Name"); }
+            cold.push(start.elapsed().as_micros());
+            let start = std::time::Instant::now();
+            for p in &refs { assert_eq!(labelled_name(p), "Name"); }
+            warm.push(start.elapsed().as_micros());
+        }
+        cold.sort(); warm.sort();
+        eprintln!("fields {count} build+names {}us names {}us", cold[10], warm[10]);
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        // First input is controlled. Leave the other inputs mounted as siblings.
+        let controlled = native(|_| {
+            let state = super::react::port("react.useState", &[s("")]).unwrap()?;
+            let setter = property(&state, &s("1"))?;
+            let change = native(move |args| {
+                let target = property(&args[0], &s("target"))?;
+                call(&setter, &[property(&target, &s("value"))?])
+            });
+            element(&[s("input"), obj(vec![("aria-labelledby", s("label0")),
+                ("value", property(&state, &s("0"))?), ("onChange", change)])])
+        });
+        let V::Arr(items) = &root else { unreachable!() };
+        items.borrow_mut()[1] = element(&[controlled, V::Null]).ok().unwrap();
+        super::react::invalidate();
+        let tree = settle(&ctx, &root).ok().unwrap();
+        let id = tree.order.iter().copied().find(|id| tree.nodes[id].role() == Role::TextInput).unwrap();
+        assert!(frame(&ctx, &root, vec![action(id, ak::Action::Focus)]).is_ok());
+        let mut edits = vec![];
+        for i in 1..=21 {
+            let start = std::time::Instant::now();
+            assert!(frame(&ctx, &root, vec![egui::Event::Text("a".into())]).is_ok());
+            assert!(super::react::dirty());
+            let result = frame(&ctx, &root, vec![]).ok().unwrap();
+            edits.push(start.elapsed().as_micros());
+            assert_eq!(result.nodes[&id].value().unwrap(), "a".repeat(i));
+        }
+        edits.sort();
+        eprintln!("fields {count} character + redraw {}us", edits[10]);
+        assert!(unmount().is_ok());
+    }
+}
+
+#[cfg(test)]
+mod field_updates {
+    use super::*;
+    use crate::adapters::react::{element, port, unmount, invalidate};
+    use std::{cell::{Cell, RefCell}, rc::Rc};
+
+    // Each field has a separate hook slot. Measure the component-to-host pass
+    // without the immediate-mode draw, which still visits every visible widget.
+    fn fields(count: usize, samples: usize, check_calls: bool) {
+        let calls = Rc::new(Cell::new(0));
+        let edits = Rc::new(RefCell::new(Vec::new()));
+        let field = {
+            let (calls, edits) = (calls.clone(), edits.clone());
+            native(move |_| {
+                calls.set(calls.get() + 1);
+                let pair = port("react.useState", &[s("")]).unwrap()?;
+                if edits.borrow().len() < count {
+                    edits.borrow_mut().push(property(&pair, &s("1"))?);
+                }
+                element(&[s("input"), obj(vec![("value", property(&pair, &s("0"))?)])])
+            })
+        };
+        let children = (0..count).map(|i| element(&[field.clone(), obj(vec![("key", n(i as f64))])]).ok().unwrap()).collect();
+        let root = element(&[s("form"), V::Null, arr(children)]).ok().unwrap();
+        assert!(host_tree(&root).is_ok());
+        assert_eq!(calls.get(), count);
+        let mid = count / 2;
+        let mut times = Vec::new();
+        for i in 1..=samples {
+            let typed = "x".repeat(i);
+            let setter = edits.borrow()[mid].clone();
+            let start = std::time::Instant::now();
+            assert!(call(&setter, &[s(&typed)]).is_ok());
+            let tree = host_tree(&root).ok().unwrap();
+            times.push(start.elapsed().as_nanos());
+            let Node::Tag { kids, .. } = &tree[0] else { panic!() };
+            for (j, node) in kids.iter().enumerate() {
+                let Node::Tag { props, .. } = node else { panic!() };
+                assert_eq!(text(props, "value"), if j == mid { typed.as_str() } else { "" });
+            }
+        }
+        times.sort();
+        eprintln!("{count} fields, {} calls per edit, median {} ns", (calls.get()-count)/samples, times[samples/2]);
+        if check_calls { assert_eq!(calls.get(), count + samples); }
+        assert!(unmount().is_ok());
+    }
+
+    #[test]
+    fn typing_only_runs_the_edited_field() { fields(500, 3, true); }
+
+    #[test]
+    #[ignore = "manual component timing"]
+    fn field_pass_benchmark() {
+        for n in [30, 100, 500] { fields(n, 51, false); }
+    }
+    #[test]
+    fn reducer_restores_context_and_batched_changes_reconcile() {
+        let ctx = port("react.createContext", &[s("default")]).unwrap().ok().unwrap();
+        let provider = property(&ctx, &s("Provider")).ok().unwrap();
+        let setters = Rc::new(RefCell::new(Vec::new()));
+        let calls = Rc::new(Cell::new(0));
+        let cleanups = Rc::new(Cell::new(0));
+        let field = {
+            let (setters, calls, cleanups) = (setters.clone(), calls.clone(), cleanups.clone());
+            native(move |_| {
+                calls.set(calls.get() + 1);
+                let prefix = port("react.useContext", std::slice::from_ref(&ctx)).unwrap()?;
+                let state = port("react.useReducer", &[native(|a| Ok(a[1].clone())), s("0")]).unwrap()?;
+                if setters.borrow().len() < 2 { setters.borrow_mut().push(property(&state, &s("1"))?); }
+                let value = property(&state, &s("0"))?;
+                let done = cleanups.clone();
+                let effect = native(move |_| {
+                    let done = done.clone();
+                    Ok(native(move |_| { done.set(done.get()+1); Ok(V::Undef) }))
+                });
+                port("react.useEffect", &[effect, arr(vec![value.clone()])]).unwrap()?;
+                element(&[s("span"), V::Null, prefix, value])
+            })
+        };
+        let item = || element(&[field.clone(), V::Null]).ok().unwrap();
+        let root = element(&[provider, obj(vec![("value", s("P"))]), item(), item()]).ok().unwrap();
+        let show = || text_of(&host_tree(&root).ok().unwrap());
+        let edit = |i: usize, v| assert!(call(&setters.borrow()[i], &[s(v)]).is_ok());
+        assert_eq!(show(), "P0P0");
+        edit(0, "1"); edit(0, "2");
+        assert_eq!(show(), "P2P0");
+        assert_eq!((calls.get(), cleanups.get()), (3, 1));
+        edit(0, "3"); edit(1, "4");
+        assert_eq!(show(), "P3P4");
+        assert_eq!((calls.get(), cleanups.get()), (5, 3));
+        edit(1, "5"); invalidate();
+        assert_eq!(show(), "P3P5");
+        assert_eq!(calls.get(), 7);
+        assert!(unmount().is_ok());
+        assert_eq!(cleanups.get(), 6);
+    }
+
+    #[test]
+    fn changing_output_width_discards_old_indices() {
+        let setters = Rc::new(RefCell::new(Vec::new()));
+        let field = {
+            let setters = setters.clone();
+            native(move |_| {
+                let pair = port("react.useState", &[s("one")]).unwrap()?;
+                if setters.borrow().len() < 2 { setters.borrow_mut().push(property(&pair, &s("1"))?); }
+                let v = property(&pair, &s("0"))?;
+                Ok(if to_str(&v)? == "two" { arr(vec![s("a"), s("b")]) } else { v })
+            })
+        };
+        let item = || element(&[field.clone(), V::Null]).ok().unwrap();
+        let root = arr(vec![item(), item()]);
+        let show = || text_of(&host_tree(&root).ok().unwrap());
+        assert_eq!(show(), "oneone");
+        assert!(call(&setters.borrow()[0], &[s("two")]).is_ok());
+        assert_eq!(show(), "abone");
+        assert!(call(&setters.borrow()[1], &[s("end")]).is_ok());
+        assert_eq!(show(), "abend");
+        assert!(unmount().is_ok());
+    }
+}
+
+#[cfg(test)]
+#[test]
+#[ignore = "manual clipped viewport timing"]
+fn viewport_benchmark() {
+    use super::react::{element, unmount};
+    for count in [30, 100, 500] {
+        let field = native(|_| {
+            let state = super::react::port("react.useState", &[s("")]).unwrap()?;
+            let setter = property(&state, &s("1"))?;
+            let change = native(move |args| {
+                let target = property(&args[0], &s("target"))?;
+                call(&setter, &[property(&target, &s("value"))?])
+            });
+            element(&[s("input"), obj(vec![("onChange", change), ("value", property(&state, &s("0"))?)])])
+        });
+        let root = arr((0..count).map(|_| element(&[field.clone(), V::Null]).ok().unwrap()).collect());
+        let ctx = egui::Context::default();
+        let run = |events| {
+            let input = egui::RawInput { events, screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO, egui::vec2(480.0, 320.0))), ..Default::default() };
+            let mut output = ctx.run_ui(input, |ui| {
+                egui::ScrollArea::vertical().show(ui, |ui| { assert!(draw(ui, &root).is_ok()); });
+            });
+            output.textures_delta.clear();
+        };
+        run(vec![]);
+        run(vec![]);
+        let pos = egui::pos2(24.0, 8.0);
+        for pressed in [true, false] {
+            run(vec![egui::Event::PointerMoved(pos), egui::Event::PointerButton {
+                pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default()
+            }]);
+        }
+        let mut edits = Vec::new();
+        for i in 1..=31 {
+            let start = std::time::Instant::now();
+            run(vec![egui::Event::Text("x".into())]);
+            assert!(super::react::dirty());
+            run(vec![]);
+            edits.push(start.elapsed().as_micros());
+            let tree = host_tree(&root).ok().unwrap();
+            let Node::Tag { props, .. } = &tree[0] else { panic!() };
+            assert_eq!(text(props, "value"), "x".repeat(i));
+        }
+        edits.sort();
+        eprintln!("{count} fields viewport edit {} us", edits[15]);
+        assert!(unmount().is_ok());
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn scrolling_reuses_geometry_and_keeps_focus() {
+    use super::react::{element, unmount};
+    let root = arr((0..100).map(|_| element(&[s("input"), V::Null]).ok().unwrap()).collect());
+    let ctx = egui::Context::default();
+    let run = |width, offset| {
+        let mut height = 0.0;
+        let mut target = None;
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(
+            egui::Pos2::ZERO, egui::vec2(width, 300.0))), ..Default::default() };
+        let mut output = ctx.run_ui(input, |ui| {
+            SKIPPED.with(|s| s.set(0));
+            let area = egui::ScrollArea::vertical().vertical_scroll_offset(offset).show(ui, |ui| {
+                let id = ui.unique_id().with(("form-measures", ui.next_auto_id()));
+                assert!(draw(ui, &root).is_ok());
+                target = ui.data(|d| d.get_temp::<RowCache>(id)).and_then(|c| c.rows[50].as_ref()?.control);
+            });
+            height = area.content_size.y;
+        });
+        output.textures_delta.clear();
+        (height, target, SKIPPED.with(|s| s.get()))
+    };
+    run(480.0, 0.0);
+    let (height, id, _) = run(480.0, 0.0);
+    let id = id.unwrap();
+    let (scrolled, middle, skipped) = run(480.0, height * 0.5);
+    assert!(skipped > 65, "only {skipped} skipped");
+    assert_eq!(height, scrolled);
+    assert_eq!(middle, Some(id));
+    ctx.memory_mut(|m| m.request_focus(id));
+    let (_, _, focused_skips) = run(480.0, 0.0);
+    assert!(ctx.memory(|m| m.has_focus(id)));
+    assert!(focused_skips > 65);
+    assert_eq!(run(360.0, 0.0).2, 0);
+    ctx.enable_accesskit();
+    assert_eq!(run(360.0, 0.0).2, 0);
+    assert!(unmount().is_ok());
+}
+
+#[cfg(test)]
+#[test]
+fn shared_reducer_skips_unchanged_memo_fields_but_refreshes_context() {
+    use super::react::{element, port, unmount};
+    use std::{cell::{Cell, RefCell}, rc::Rc};
+    let calls = Rc::new(Cell::new(0));
+    let dispatch = Rc::new(RefCell::new(V::Null));
+    let ctx = port("react.createContext", &[s("default")]).unwrap().ok().unwrap();
+    let provider = property(&ctx, &s("Provider")).ok().unwrap();
+    let counter = calls.clone();
+    let field = native(move |args| {
+        counter.set(counter.get()+1);
+        let prefix = port("react.useContext", std::slice::from_ref(&ctx)).unwrap()?;
+        element(&[s("span"), V::Null, prefix, property(&args[0], &s("value"))?])
+    });
+    let memo = port("react.memo", &[field]).unwrap().ok().unwrap();
+    let save = dispatch.clone();
+    let form = native(move |_| {
+        let pair = port("react.useReducer", &[native(|a| Ok(a[1].clone())), s("a")]).unwrap()?;
+        save.replace(property(&pair, &s("1"))?);
+        let value = property(&pair, &s("0"))?;
+        let prefix = if same_value(&value, &s("c")) { "Q" } else { "P" };
+        let item = |v| element(&[memo.clone(), obj(vec![("value", v)])]);
+        element(&[provider.clone(), obj(vec![("value", s(prefix))]), item(value)?, item(s("fixed"))?])
+    });
+    let root = element(&[form, V::Null]).ok().unwrap();
+    let show = || text_of(&host_tree(&root).ok().unwrap());
+    assert_eq!(show(), "PaPfixed");
+    assert_eq!(calls.get(), 2);
+    assert!(call(&dispatch.borrow(), &[s("b")]).is_ok());
+    assert_eq!(show(), "PbPfixed");
+    assert_eq!(calls.get(), 3);
+    assert!(call(&dispatch.borrow(), &[s("c")]).is_ok());
+    assert_eq!(show(), "QcQfixed");
+    assert_eq!(calls.get(), 5);
+    assert!(unmount().is_ok());
+}
+
+#[cfg(test)]
+#[test]
+fn editing_an_input_keeps_the_label_index_until_its_id_changes() {
+    use super::react::{element, port, unmount};
+    use std::{cell::RefCell, rc::Rc};
+    let setter = Rc::new(RefCell::new(V::Null));
+    let save = setter.clone();
+    let field = native(move |_| {
+        let pair = port("react.useState", &[s("")]).unwrap()?;
+        save.replace(property(&pair, &s("1"))?);
+        let value = property(&pair, &s("0"))?;
+        let id = if same_value(&value, &s("rename")) { "title" } else { "input" };
+        element(&[s("input"), obj(vec![("id", s(id)), ("value", value)])])
+    });
+    let root = arr(vec![element(&[field, V::Null]).ok().unwrap(),
+        element(&[s("span"), obj(vec![("id", s("title"))]), s("Name")]).ok().unwrap()]);
+    let name = || labelled_name(&[("aria-labelledby".into(), s("title"))]);
+    let indexed = || TREE.with(|t| t.borrow().as_ref().unwrap().labels.get().is_some());
+    assert!(host_tree(&root).is_ok());
+    assert_eq!(name(), "Name");
+    assert!(call(&setter.borrow(), &[s("x")]).is_ok());
+    assert!(host_tree(&root).is_ok() && indexed());
+    assert_eq!(name(), "Name");
+    assert!(call(&setter.borrow(), &[s("rename")]).is_ok());
+    assert!(host_tree(&root).is_ok() && !indexed());
+    assert_eq!(name(), "");
+    assert!(unmount().is_ok());
 }
