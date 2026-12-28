@@ -1,47 +1,18 @@
 // immutable-js's collections (https://github.com/immutable-js/immutable-js, MIT) as Rust values, behind the same ports
 // the JavaScript adapter fills (convert/src/adapters/js-immutable.mjs): List, Map, OrderedMap, Set, OrderedSet, Seq,
 // Record. Written from immutable-js's documented behaviour, not translated from its source.
-// Every kind keeps its items in one sequence (maps: entries in the order immutable-js visits them); a change makes a new
-// value, except on a value made mutable (asMutable / inside withMutations), which changes in place and returns itself.
-// The sequence is the store: with the crate feature "imbl" it is imbl's persistent Vector (structural sharing; MPL-2.0,
-// chosen Dec 24 2026), without it a plain Vec, the reference the imbl build is held to. Everything immutable-js
-// does that imbl doesn't (insertion and swap-removal order, Records, Seqs, value equality, notSetValue, negative
-// indexes, lists growing past their end) is this file's shim over either store.
+// Every kind keeps its values in the generated façade's store (adapters/facade, from the library map: Immutable over
+// imbl, or Rust std in the own build): List and indexed Seqs a sequence of values, every other kind entries in the
+// order immutable-js visits them (a set's items as keys) with a key index. A change makes a new value, except on a value
+// made mutable (asMutable / inside withMutations), which changes in place and returns itself. What this file still adds
+// over the store (Records, Seqs, value equality, notSetValue, negative indexes, lists growing past their end) are
+// immutable-js behaviours the façade's concepts don't hold yet.
 use crate::rt::*;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-// ---- the store: imbl::Vector or Vec, one set of operations over both ------------------------------------------------
-#[cfg(feature = "imbl")]
-pub type Store<T> = imbl::Vector<T>;
-#[cfg(not(feature = "imbl"))]
-pub type Store<T> = Vec<T>;
-/// the Vec operations this file uses, which imbl::Vector spells differently or lacks
-pub trait StoreOps<T: Clone> {
-    fn push(&mut self, x: T);
-    fn pop(&mut self) -> Option<T>;
-    fn swap_remove(&mut self, i: usize) -> T;
-    fn reverse(&mut self);
-    fn splice_at(&mut self, at: usize, del: usize, with: Vec<T>);
-}
-#[cfg(feature = "imbl")]
-impl<T: Clone> StoreOps<T> for imbl::Vector<T> {
-    fn push(&mut self, x: T) { self.push_back(x); }
-    fn pop(&mut self) -> Option<T> { self.pop_back() }
-    fn swap_remove(&mut self, i: usize) -> T { let last = self.len() - 1; if i != last { self.swap(i, last); } self.pop_back().unwrap() }
-    fn reverse(&mut self) { *self = self.iter().rev().cloned().collect(); }
-    fn splice_at(&mut self, at: usize, del: usize, with: Vec<T>) { let mut tail = self.split_off(at); let rest = tail.split_off(del.min(tail.len())); self.extend(with); self.append(rest); }
-}
-#[cfg(not(feature = "imbl"))]
-impl<T: Clone> StoreOps<T> for Vec<T> {
-    fn push(&mut self, x: T) { Vec::push(self, x); }
-    fn pop(&mut self) -> Option<T> { Vec::pop(self) }
-    fn swap_remove(&mut self, i: usize) -> T { Vec::swap_remove(self, i) }
-    fn reverse(&mut self) { <[T]>::reverse(self); }
-    fn splice_at(&mut self, at: usize, del: usize, with: Vec<T>) { let end = (at + del).min(self.len()); self.splice(at..end, with); }
-}
-fn store<T: Clone>(xs: impl IntoIterator<Item = T>) -> Store<T> { xs.into_iter().collect() }
-fn to_vec<T: Clone>(xs: &Store<T>) -> Vec<T> { xs.iter().cloned().collect() }
+use crate::adapters::facade::{Store, facade_runtime::Store as S};
+
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Kind { List, Map, OrderedMap, Set, OrderedSet, IndexedSeq, KeyedSeq, SetSeq, Record }
@@ -54,20 +25,45 @@ impl Kind {
     pub fn seq(self) -> bool { matches!(self, Kind::IndexedSeq | Kind::KeyedSeq | Kind::SetSeq) }
 }
 
-/// one collection: indexed and set kinds keep values in `items`; keyed kinds keep [key, value] in `entries`
-pub struct Coll { pub kind: Kind, pub items: RefCell<Store<V>>, pub entries: RefCell<Store<(V, V)>>, pub mutable: Cell<bool>, pub name: String, pub rtype: Option<Rc<RecordType>>, pub idx: RefCell<Option<Rc<IdxMap>>> }
+/// one collection: its kind, its store (a sequence of values for indexed kinds, entries with a key index otherwise)
+pub struct Coll { pub kind: Kind, pub store: RefCell<Store>, pub mutable: Cell<bool>, pub name: String, pub rtype: Option<Rc<RecordType>> }
 impl Host for Coll { fn kind(&self) -> &'static str { self.kind.name() } fn as_any(&self) -> &dyn std::any::Any { self } }
+impl Coll {
+    /// [key, value] entries in order (keyed kinds; a set's items as both)
+    pub fn es(&self) -> Vec<(V, V)> { match &*self.store.borrow() { S::Ordered(o) => { let mut out = Vec::with_capacity(o.live); o.each(|k, x| { out.push((k.0.clone(), x.clone())); true }); out } S::Seq(xs) => xs.iter().cloned().enumerate().map(|(i, x)| (n(i as f64), x)).collect() } }
+    /// the values in order (a set's items)
+    pub fn xs(&self) -> Vec<V> { match &*self.store.borrow() { S::Seq(xs) => xs.iter().cloned().collect(), S::Ordered(o) => { let mut out = Vec::with_capacity(o.live); o.each(|k, x| { out.push(if self.kind.set_like() { k.0.clone() } else { x.clone() }); true }); out } } }
+    pub fn len(&self) -> usize { self.store.borrow().size() }
+}
+/// a store of this kind: values in order, or entries (a set's items as keys) made unique by is(), a later value for a
+/// key replacing the earlier one's value in its place
+fn store_of(kind: Kind, items: impl IntoIterator<Item = V>, entries: impl IntoIterator<Item = (V, V)>) -> Store {
+    semantics();
+    if kind.indexed() { S::seq(items.into_iter().collect()) }
+    else if kind.set_like() { S::ordered(items.into_iter().map(|x| (x.clone(), x)).collect()) }
+    else { S::ordered(entries.into_iter().collect()) }
+}
+/// Immutable's own values compare by value (is) as keys: the façade's language recipe asks this file for them
+fn semantics() {
+    thread_local! { static ONCE: Cell<bool> = const { Cell::new(false) }; }
+    if ONCE.with(|o| o.replace(true)) { return; }
+    crate::adapters::facade::lang_js_rt::value_semantics(crate::adapters::facade::lang_js_rt::ValueSemantics {
+        // every collection in one bucket, told apart by is() (a hash that agrees with value equality)
+        hash: |v| as_coll(v).map(|_| 0x1_0000_u64),
+        eq: |a, b| if is_imm(a) || is_imm(b) { Some(is(a, b)) } else { None },
+    });
+}
 
 pub fn coll(kind: Kind, items: impl IntoIterator<Item = V>, entries: impl IntoIterator<Item = (V, V)>) -> V {
-    let (items, entries, idx) = if kind.set_like() { let (xs, ix) = dedup(items); (xs, Store::new(), ix) } else if kind.keyed() { let (es, ix) = dedup_entries(entries); (Store::new(), es, ix) } else { (store(items), Store::new(), None) };
-    V::Host(Rc::new(Coll { kind, items: RefCell::new(items), entries: RefCell::new(entries), mutable: Cell::new(false), name: String::new(), rtype: None, idx: RefCell::new(idx) }))
+    V::Host(Rc::new(Coll { kind, store: RefCell::new(store_of(kind, items, entries)), mutable: Cell::new(false), name: String::new(), rtype: None }))
 }
 pub fn list(xs: Vec<V>) -> V { coll(Kind::List, xs, vec![]) }
 pub fn map(ordered: bool, entries: Vec<(V, V)>) -> V { coll(if ordered { Kind::OrderedMap } else { Kind::Map }, vec![], entries) }
 pub fn set(ordered: bool, items: Vec<V>) -> V { coll(if ordered { Kind::OrderedSet } else { Kind::Set }, items, vec![]) }
 pub fn record(name: &str, entries: impl IntoIterator<Item = (V, V)>) -> V { record_typed(None, name, entries) }
 /// a record of a type made here (Record({...}, name)): it keeps the type, whose defaults delete and clear go back to
-pub fn record_typed(rtype: Option<Rc<RecordType>>, name: &str, entries: impl IntoIterator<Item = (V, V)>) -> V { V::Host(Rc::new(Coll { kind: Kind::Record, items: RefCell::new(Store::new()), entries: RefCell::new(store(entries)), mutable: Cell::new(false), name: name.to_string(), rtype, idx: RefCell::new(None) })) }
+pub fn record_typed(rtype: Option<Rc<RecordType>>, name: &str, entries: impl IntoIterator<Item = (V, V)>) -> V { V::Host(Rc::new(Coll { kind: Kind::Record, store: RefCell::new(store_of(Kind::Record, None, entries)), mutable: Cell::new(false), name: name.to_string(), rtype })) }
+
 
 /// Record(defaults, name?): a record type (a factory, called with or without new). Its records have exactly the
 /// defaults' keys, in their order; a key the values given don't name keeps its default; unknown keys are left out.
@@ -109,70 +105,6 @@ pub fn new_record(rt: &Rc<RecordType>, values: &V) -> R {
     let entries: Vec<(V, V)> = rt.defaults.iter().map(|(k, d)| (k.clone(), given.iter().rev().find(|(g, _)| is(g, k)).map(|(_, x)| x.clone()).filter(|x| !matches!(x, V::Undef)).unwrap_or_else(|| d.clone()))).collect();
     Ok(record_typed(Some(rt.clone()), &rt.name, entries))
 }
-// ---- the key index: a hash that agrees with is(), so a lookup or a set reads one bucket instead of every key ---------
-// Numbers hash with -0 as 0 and every NaN alike, text by its content, arrays and objects by identity (what
-// SameValueZero compares); collections, functions and other host values share one bucket and are told apart by is().
-// The index only finds positions; the entries Store alone keeps the order immutable-js iterates in.
-#[cfg(feature = "imbl")]
-pub type IdxMap = imbl::HashMap<u64, Vec<usize>>;
-#[cfg(not(feature = "imbl"))]
-pub type IdxMap = std::collections::HashMap<u64, Vec<usize>>;
-/// below this many keys a straight scan is cheaper than hashing
-const IDX_MIN: usize = 9;
-pub fn key_hash(v: &V) -> u64 {
-    // FNV-1a over a tag and the value's bytes
-    let mut h: u64 = 0xcbf29ce484222325;
-    let mut eat = |bs: &[u8]| for b in bs { h ^= *b as u64; h = h.wrapping_mul(0x100000001b3); };
-    match v {
-        V::Undef => eat(&[0]), V::Null => eat(&[1]), V::Bool(b) => eat(&[2, *b as u8]),
-        V::Num(x) => { let x = if *x == 0.0 { 0.0 } else if x.is_nan() { f64::NAN } else { *x }; eat(&[3]); eat(&x.to_bits().to_le_bytes()); }
-        V::Str(t) => { eat(&[4]); eat(t.as_bytes()); }
-        V::Arr(a) => { eat(&[5]); eat(&(Rc::as_ptr(a) as *const u8 as usize).to_le_bytes()); }
-        V::Obj(o) => { eat(&[6]); eat(&(Rc::as_ptr(o) as *const u8 as usize).to_le_bytes()); }
-        _ => eat(&[7]),
-    }
-    h
-}
-fn idx_of<'a>(keys: impl Iterator<Item = &'a V>) -> IdxMap { let mut m = IdxMap::new(); for (i, k) in keys.enumerate() { m.entry(key_hash(k)).or_default().push(i); } m }
-/// the position of key k among a collection's keys (entries' keys, or a set's items), by its index when it is large
-fn pos_of(c: &Coll, k: &V) -> Option<usize> {
-    if c.kind.keyed() {
-        let es = c.entries.borrow();
-        if es.len() < IDX_MIN { return es.iter().position(|(k2, _)| is(k2, k)); }
-        let ix = idx_ready(c, || idx_of(es.iter().map(|(k, _)| k)));
-        ix.get(&key_hash(k)).and_then(|ps| ps.iter().copied().find(|&i| is(&es[i].0, k)))
-    } else {
-        let xs = c.items.borrow();
-        if xs.len() < IDX_MIN { return xs.iter().position(|x| is(x, k)); }
-        let ix = idx_ready(c, || idx_of(xs.iter()));
-        ix.get(&key_hash(k)).and_then(|ps| ps.iter().copied().find(|&i| is(&xs[i], k)))
-    }
-}
-fn idx_ready(c: &Coll, make: impl FnOnce() -> IdxMap) -> Rc<IdxMap> {
-    if let Some(ix) = c.idx.borrow().as_ref() { return ix.clone(); }
-    let ix = Rc::new(make()); *c.idx.borrow_mut() = Some(ix.clone()); ix
-}
-/// keys made unique by is(), first place kept (a later value for a key replaces the earlier one's value), with the index
-fn dedup(xs: impl IntoIterator<Item = V>) -> (Store<V>, Option<Rc<IdxMap>>) {
-    let mut out: Vec<V> = Vec::new(); let mut ix = IdxMap::new();
-    for x in xs { let h = key_hash(&x); let ps = ix.entry(h).or_default(); if !ps.iter().any(|&i| is(&out[i], &x)) { ps.push(out.len()); out.push(x); } }
-    let ix = if out.len() >= IDX_MIN { Some(Rc::new(ix)) } else { None };
-    (store(out), ix)
-}
-fn dedup_entries(es: impl IntoIterator<Item = (V, V)>) -> (Store<(V, V)>, Option<Rc<IdxMap>>) {
-    let mut out: Vec<(V, V)> = Vec::new(); let mut ix = IdxMap::new();
-    for (k, x) in es { let h = key_hash(&k); let ps = ix.entry(h).or_default(); match ps.iter().copied().find(|&i| is(&out[i].0, &k)) { Some(i) => out[i].1 = x, None => { ps.push(out.len()); out.push((k, x)); } } }
-    let ix = if out.len() >= IDX_MIN { Some(Rc::new(ix)) } else { None };
-    (store(out), ix)
-}
-/// a changed copy (or this value changed in place when mutable) whose entries are already unique, keeping index idx
-fn with_unique_entries(v: &V, es: Store<(V, V)>, idx: Option<Rc<IdxMap>>) -> V {
-    let c = as_coll(v).unwrap();
-    if c.mutable.get() { *c.entries.borrow_mut() = es; *c.idx.borrow_mut() = idx; return v.clone(); }
-    let (name, rtype) = if c.kind == Kind::Record { (c.name.clone(), c.rtype.clone()) } else { (String::new(), None) };
-    V::Host(Rc::new(Coll { kind: c.kind, items: RefCell::new(Store::new()), entries: RefCell::new(es), mutable: Cell::new(false), name, rtype, idx: RefCell::new(idx) }))
-}
-
 pub fn as_coll(v: &V) -> Option<&Coll> { if let V::Host(h) = v { h.as_any().downcast_ref::<Coll>() } else { None } }
 pub fn is_imm(v: &V) -> bool { as_coll(v).is_some() }
 pub fn kind_of(v: &V) -> Option<Kind> { as_coll(v).map(|c| c.kind) }
@@ -184,26 +116,27 @@ pub fn is_record(v: &V) -> bool { kind_of(v) == Some(Kind::Record) }
 pub fn is_seq(v: &V) -> bool { kind_of(v).map(|k| k.seq()).unwrap_or(false) }
 
 // the collection's [key, value] pairs in order (indexed: index as key; set: value as key)
-pub fn pairs(c: &Coll) -> Vec<(V, V)> {
-    if c.kind.keyed() { to_vec(&c.entries.borrow()) }
-    else if c.kind.set_like() { c.items.borrow().iter().map(|x| (x.clone(), x.clone())).collect() }
-    else { c.items.borrow().iter().enumerate().map(|(i, x)| (n(i as f64), x.clone())).collect() }
-}
-pub fn values(v: &V) -> Option<Vec<V>> { let c = as_coll(v)?; Some(if c.kind.keyed() { c.entries.borrow().iter().map(|(_, x)| x.clone()).collect() } else { to_vec(&c.items.borrow()) }) }
-pub fn size(v: &V) -> Option<usize> { let c = as_coll(v)?; Some(if c.kind.keyed() { c.entries.borrow().len() } else { c.items.borrow().len() }) }
+pub fn pairs(c: &Coll) -> Vec<(V, V)> { c.es() }
+pub fn values(v: &V) -> Option<Vec<V>> { let c = as_coll(v)?; Some(c.xs()) }
+pub fn size(v: &V) -> Option<usize> { let c = as_coll(v)?; Some(c.len()) }
 
 /// a new value of the same kind (or `kind`), or this one changed in place when it is mutable
 fn rebuild(v: &V, kind: Kind, items: impl IntoIterator<Item = V>, entries: impl IntoIterator<Item = (V, V)>) -> V {
     let c = as_coll(v).unwrap();
-    if c.mutable.get() && c.kind == kind {
-        if kind.set_like() { let (xs, ix) = dedup(items); *c.items.borrow_mut() = xs; *c.idx.borrow_mut() = ix; } else if kind.keyed() { let (es, ix) = dedup_entries(entries); *c.entries.borrow_mut() = es; *c.idx.borrow_mut() = ix; } else { *c.items.borrow_mut() = store(items); }
-        return v.clone();
-    }
+    if c.mutable.get() && c.kind == kind { *c.store.borrow_mut() = store_of(kind, items, entries); return v.clone(); }
     if kind == Kind::Record { return record_typed(c.rtype.clone(), &c.name, entries); }
     coll(kind, items, entries)
 }
+/// this value with its store changed (in place when it is mutable)
+fn with_store(v: &V, st: Store) -> V {
+    let c = as_coll(v).unwrap();
+    if c.mutable.get() { *c.store.borrow_mut() = st; return v.clone(); }
+    let (name, rtype) = if c.kind == Kind::Record { (c.name.clone(), c.rtype.clone()) } else { (String::new(), None) };
+    V::Host(Rc::new(Coll { kind: c.kind, store: RefCell::new(st), mutable: Cell::new(false), name, rtype }))
+}
 fn with_entries(v: &V, entries: impl IntoIterator<Item = (V, V)>) -> V { let k = as_coll(v).unwrap().kind; rebuild(v, k, None, entries) }
 fn with_items(v: &V, items: impl IntoIterator<Item = V>) -> V { let k = as_coll(v).unwrap().kind; rebuild(v, k, items, None) }
+
 
 /// Immutable.is: SameValueZero for plain values, value equality for collections (and valueOf/equals of others)
 pub fn is(a: &V, b: &V) -> bool {
@@ -230,56 +163,49 @@ fn index_of_key(len: usize, k: &V) -> Option<usize> { match wrap_index(len, k) {
 
 pub fn get(v: &V, k: &V, not_set: &V) -> Option<V> {
     let c = as_coll(v)?;
-    Some(if c.kind.indexed() { let xs = c.items.borrow(); index_of_key(xs.len(), k).map(|i| xs[i].clone()).unwrap_or_else(|| not_set.clone()) }
-        else if c.kind.set_like() { pos_of(c, k).map(|i| c.items.borrow()[i].clone()).unwrap_or_else(|| not_set.clone()) }
-        else { pos_of(c, k).map(|i| c.entries.borrow()[i].1.clone()).unwrap_or_else(|| not_set.clone()) })
+    let st = c.store.borrow();
+    Some(if c.kind.indexed() { index_of_key(st.size(), k).and_then(|i| st.get(&n(i as f64), false)).unwrap_or_else(|| not_set.clone()) }
+        else { st.get(k, false).unwrap_or_else(|| not_set.clone()) })
 }
 pub fn has(v: &V, k: &V) -> bool {
     let c = match as_coll(v) { Some(c) => c, None => return false };
-    if c.kind.indexed() { index_of_key(c.items.borrow().len(), k).is_some() } else { pos_of(c, k).is_some() }
+    let st = c.store.borrow();
+    if c.kind.indexed() { index_of_key(st.size(), k).is_some() } else { st.get(k, false).is_some() }
 }
 fn set_key(v: &V, k: &V, x: V) -> R {
     let c = as_coll(v).unwrap();
     if c.kind.indexed() {
-        let mut xs = c.items.borrow().clone();
-        let i = match wrap_index(xs.len(), k) { Some(i) if i >= 0.0 => i as usize, _ => return Err(error("RangeError", "Index out of bounds")) };
-        while xs.len() <= i { xs.push(V::Undef); }
-        xs[i] = x; return Ok(with_items(v, xs));
+        let len = c.len();
+        let i = match wrap_index(len, k) { Some(i) if i >= 0.0 => i, _ => return Err(error("RangeError", "Index out of bounds")) };
+        // past the end the list grows, its holes undefined (the store does this)
+        let st = c.store.borrow().put(n(i), x, false);
+        return Ok(with_store(v, st));
     }
-    let at = pos_of(c, k);
-    if c.kind == Kind::Record && at.is_none() { return Err(type_error(&format!("Cannot set unknown key \"{}\" on {}", to_str(k)?, c.name))); }
-    let mut es = c.entries.borrow().clone();
-    let idx = c.idx.borrow().clone();
-    // the key's place stays (the index is shared as it is); a new key goes last and joins the index
-    let idx = match at {
-        Some(i) => { es.get_mut(i).unwrap().1 = x; idx }
-        None => { es.push((k.clone(), x)); let len = es.len(); match idx { Some(ix) => { let mut m = (*ix).clone(); m.entry(key_hash(k)).or_default().push(len - 1); Some(Rc::new(m)) } None if len >= IDX_MIN => Some(Rc::new(idx_of(es.iter().map(|(k, _)| k)))), None => None } }
-    };
-    Ok(with_unique_entries(v, es, idx))
+    if c.kind == Kind::Record && !has(v, k) { return Err(type_error(&format!("Cannot set unknown key \"{}\" on {}", to_str(k)?, c.name))); }
+    // the key's place stays; a new key goes last
+    let st = c.store.borrow().put(k.clone(), x, false);
+    Ok(with_store(v, st))
 }
 fn remove_key(v: &V, k: &V) -> R {
     let c = as_coll(v).unwrap();
     // a record of a known type keeps the key, back at its default (Record#remove; deleteIn/removeIn end here too)
     if c.kind == Kind::Record { if let Some(rt) = c.rtype.clone() {
-        let es: Vec<(V, V)> = c.entries.borrow().iter().map(|(k2, x)| if is(k2, k) { (k2.clone(), rt.defaults.iter().find(|(d, _)| is(d, k)).map(|(_, x)| x.clone()).unwrap_or(V::Undef)) } else { (k2.clone(), x.clone()) }).collect();
-        return Ok(rebuild(v, c.kind, vec![], es));
+        if !has(v, k) { return Ok(v.clone()); }
+        let d = rt.defaults.iter().find(|(d, _)| is(d, k)).map(|(_, x)| x.clone()).unwrap_or(V::Undef);
+        let st = c.store.borrow().put(k.clone(), d, false);
+        return Ok(with_store(v, st));
     } }
-    if c.kind.indexed() { let mut xs = c.items.borrow().clone(); if let Some(i) = index_of_key(xs.len(), k) { xs.remove(i); } return Ok(with_items(v, xs)); }
+    if c.kind.indexed() { let len = c.len(); return Ok(match index_of_key(len, k) { Some(i) => { let st = c.store.borrow().remove(&n(i as f64), false); with_store(v, st) } None => with_store(v, c.store.borrow().clone()) }); }
     // an unordered Map or Set keeps its few entries in one array (immutable-js's ArrayMapNode): a removed entry's slot
     // takes the last entry, so the order after a removal is immutable-js's; ordered kinds keep their order
     let swap = matches!(c.kind, Kind::Map | Kind::Set);
-    if c.kind.set_like() {
-        let mut xs = c.items.borrow().clone();
-        if let Some(i) = pos_of(c, k) { if swap { xs.swap_remove(i); } else { xs.remove(i); } }
-        return Ok(with_items(v, xs));
-    }
-    let mut es = c.entries.borrow().clone();
-    if let Some(i) = pos_of(c, k) { if swap { es.swap_remove(i); } else { es.remove(i); } }
-    Ok(with_entries(v, es))
+    let st = if swap { c.store.borrow().remove_swap(k, false) } else { c.store.borrow().remove(k, false) };
+    Ok(with_store(v, st))
 }
 
+
 /// the items for...of visits: a list's values, a map's [key, value] pairs, a set's values
-pub fn items(v: &V) -> Option<Vec<V>> { let c = as_coll(v)?; Some(if c.kind.keyed() { c.entries.borrow().iter().map(|(k, x)| arr(vec![k.clone(), x.clone()])).collect() } else { to_vec(&c.items.borrow()) }) }
+pub fn items(v: &V) -> Option<Vec<V>> { let c = as_coll(v)?; Some(if c.kind.keyed() { c.es().iter().map(|(k, x)| arr(vec![k.clone(), x.clone()])).collect() } else { c.xs() }) }
 
 // ---- making values ------------------------------------------------------------------------------------------------
 /// List(value) / Set(value) / Seq(value) ...: from an array, a collection, an iterable text; empty for undefined or null
@@ -288,7 +214,7 @@ fn values_of_input(v: &V) -> Result<Vec<V>, V> {
         V::Undef | V::Null => vec![],
         V::Arr(xs) => xs.borrow().clone(),
         V::Str(t) => t.chars().map(|c| s(&c.to_string())).collect(),
-        _ => if let Some(c) = as_coll(v) { if c.kind.keyed() && !c.kind.seq() { c.entries.borrow().iter().map(|(_, x)| x.clone()).collect() } else { values(v).unwrap() } }
+        _ => if let Some(c) = as_coll(v) { if c.kind.keyed() && !c.kind.seq() { c.es().iter().map(|(_, x)| x.clone()).collect() } else { values(v).unwrap() } }
             else if let Some(xs) = crate::adapters::js::iterate(v)? { xs }
             else { return Err(type_error(&format!("Expected Array or collection object of values: {}", to_str(v).unwrap_or_default()))); },
     })
@@ -297,7 +223,7 @@ fn values_of_input(v: &V) -> Result<Vec<V>, V> {
 /// Seq) takes its [key, value] entries, as Immutable 5 does (List([1]).concat(Map({a: 1})) is [1, ["a", 1]],
 /// Set(Map({a: 1})) is {["a", 1]}); an indexed Seq takes only the values
 fn items_of_input(kind: Kind, o: &V) -> Result<Vec<V>, V> {
-    if !kind.seq() { if let Some(c) = as_coll(o) { if c.kind.keyed() { return Ok(c.entries.borrow().iter().map(|(k, x)| arr(vec![k.clone(), x.clone()])).collect()); } } }
+    if !kind.seq() { if let Some(c) = as_coll(o) { if c.kind.keyed() { return Ok(c.es().iter().map(|(k, x)| arr(vec![k.clone(), x.clone()])).collect()); } } }
     values_of_input(o)
 }
 fn entries_of_input(v: &V) -> Result<Vec<(V, V)>, V> {
@@ -311,7 +237,7 @@ fn entries_of_input(v: &V) -> Result<Vec<(V, V)>, V> {
         V::Undef | V::Null => vec![],
         V::Obj(o) => { let o = o.borrow(); o.keys.iter().zip(&o.vals).map(|(k, x)| (s(k), x.clone())).collect() }
         _ => if let Some(c) = as_coll(v) {
-                if c.kind.keyed() { to_vec(&c.entries.borrow()) } else { let mut out = vec![]; for e in c.items.borrow().iter() { out.push(entry(e)?); } out }
+                if c.kind.keyed() { c.es() } else { let mut out = vec![]; for e in c.xs().iter() { out.push(entry(e)?); } out }
             } else if let Some(xs) = crate::adapters::js::iterate(v)? { let mut out = vec![]; for e in xs { out.push(entry(&e)?); } out }
             else { return Err(type_error(&format!("Expected Array or collection object of [k, v] entries, or keyed object: {}", to_str(v)?))); },
     })
@@ -330,7 +256,7 @@ pub fn make_seq(args: &[V]) -> R {
     let v = arg(args, 0);
     if let Some(c) = as_coll(&v) {
         if c.kind.seq() { return Ok(v); }
-        return Ok(if c.kind.keyed() { coll(Kind::KeyedSeq, vec![], c.entries.borrow().clone()) } else if c.kind.set_like() { coll(Kind::SetSeq, c.items.borrow().clone(), vec![]) } else { coll(Kind::IndexedSeq, c.items.borrow().clone(), vec![]) });
+        return Ok(if c.kind.keyed() { coll(Kind::KeyedSeq, vec![], c.es()) } else if c.kind.set_like() { coll(Kind::SetSeq, c.xs(), vec![]) } else { coll(Kind::IndexedSeq, c.xs(), vec![]) });
     }
     // a JavaScript Map iterates its entries (a keyed Seq), a Set its keys (a set Seq), as immutable-js tells them apart
     if let V::Host(h) = &v {
@@ -362,13 +288,13 @@ pub fn to_js(v: &V) -> Result<V, V> {
             _ => Ok(v.clone()),
         },
     };
-    if c.kind.keyed() { let mut o = Obj::default(); for (k, x) in c.entries.borrow().iter() { o.set(&to_str(k)?, to_js(x)?); } return Ok(V::Obj(Rc::new(RefCell::new(o)))); }
-    let mut out = vec![]; for x in c.items.borrow().iter() { out.push(to_js(x)?); } Ok(arr(out))
+    if c.kind.keyed() { let mut o = Obj::default(); for (k, x) in c.es().iter() { o.set(&to_str(k)?, to_js(x)?); } return Ok(V::Obj(Rc::new(RefCell::new(o)))); }
+    let mut out = vec![]; for x in c.xs().iter() { out.push(to_js(x)?); } Ok(arr(out))
 }
 fn to_json_shallow(v: &V) -> Result<V, V> {
     let c = as_coll(v).unwrap();
-    if c.kind.keyed() { let mut o = Obj::default(); for (k, x) in c.entries.borrow().iter() { o.set(&to_str(k)?, x.clone()); } return Ok(V::Obj(Rc::new(RefCell::new(o)))); }
-    Ok(arr(to_vec(&c.items.borrow())))
+    if c.kind.keyed() { let mut o = Obj::default(); for (k, x) in c.es().iter() { o.set(&to_str(k)?, x.clone()); } return Ok(V::Obj(Rc::new(RefCell::new(o)))); }
+    Ok(arr(c.xs()))
 }
 
 fn quoted(v: &V) -> Result<String, V> { Ok(match v { V::Str(t) => crate::bridge::json_string(t), _ => to_str(v)? }) }
@@ -376,7 +302,7 @@ fn quoted(v: &V) -> Result<String, V> { Ok(match v { V::Str(t) => crate::bridge:
 pub fn text(v: &V) -> Option<Result<String, V>> {
     let c = as_coll(v)?;
     let name = match c.kind { Kind::Record => c.name.as_str(), Kind::IndexedSeq | Kind::SetSeq => "Seq", Kind::KeyedSeq => "Seq", k => k.name() };
-    let parts: Result<Vec<String>, V> = if c.kind.keyed() { c.entries.borrow().iter().map(|(k, x)| Ok(if c.kind == Kind::Record { format!("{}: {}", to_str(k)?, quoted(x)?) } else { format!("{}: {}", quoted(k)?, quoted(x)?) })).collect() } else { c.items.borrow().iter().map(quoted).collect() };
+    let parts: Result<Vec<String>, V> = if c.kind.keyed() { c.es().iter().map(|(k, x)| Ok(if c.kind == Kind::Record { format!("{}: {}", to_str(k)?, quoted(x)?) } else { format!("{}: {}", quoted(k)?, quoted(x)?) })).collect() } else { c.xs().iter().map(quoted).collect() };
     let (open, close) = if c.kind.indexed() { ("[", "]") } else { ("{", "}") };
     Some(parts.map(|p| if p.is_empty() { format!("{} {}{}", name, open, close) } else { format!("{} {} {} {}", name, open, p.join(", "), close) }))
 }
@@ -396,17 +322,17 @@ fn lacks(kind: Kind) -> &'static [&'static str] {
 pub fn has_member(v: &V, key: &str) -> Option<bool> {
     let c = as_coll(v)?;
     if key == "size" && c.kind != Kind::Record { return Some(true); }
-    if c.kind == Kind::Record && c.entries.borrow().iter().any(|(k, _)| matches!(k, V::Str(t) if &**t == key)) { return Some(true); }
+    if c.kind == Kind::Record && c.es().iter().any(|(k, _)| matches!(k, V::Str(t) if &**t == key)) { return Some(true); }
     if lacks(c.kind).contains(&key) { return Some(false); }
     if METHODS.contains(&key) { return Some(true); }
     None
 }
-const METHODS: &[&str] = &["get", "getIn", "has", "hasIn", "equals", "includes", "contains", "join", "toJS", "toJSON", "toArray", "toObject", "first", "last", "indexOf", "count", "isEmpty", "set", "setIn", "delete", "remove", "deleteIn", "removeIn", "deleteAll", "removeAll", "update", "updateIn", "merge", "mergeDeep", "mergeIn", "push", "pop", "shift", "unshift", "insert", "splice", "map", "filter", "filterNot", "slice", "concat", "keySeq", "valueSeq", "entrySeq", "toList", "toMap", "toOrderedMap", "toSet", "toOrderedSet", "toSeq", "toIndexedSeq", "toKeyedSeq", "sort", "sortBy", "reverse", "forEach", "some", "every", "find", "findIndex", "reduce", "keys", "values", "entries", "hashCode", "withMutations", "asMutable", "asImmutable", "wasAltered", "flatten", "flatMap", "groupBy", "clear", "union", "intersect", "subtract", "add", "isSubset", "isSuperset", "toString", "max", "min", "skip", "take", "rest", "butLast"];
+pub(crate) const METHODS: &[&str] = &["get", "getIn", "has", "hasIn", "equals", "includes", "contains", "join", "toJS", "toJSON", "toArray", "toObject", "first", "last", "indexOf", "count", "isEmpty", "set", "setIn", "delete", "remove", "deleteIn", "removeIn", "deleteAll", "removeAll", "update", "updateIn", "merge", "mergeDeep", "mergeIn", "push", "pop", "shift", "unshift", "insert", "splice", "map", "filter", "filterNot", "slice", "concat", "keySeq", "valueSeq", "entrySeq", "toList", "toMap", "toOrderedMap", "toSet", "toOrderedSet", "toSeq", "toIndexedSeq", "toKeyedSeq", "sort", "sortBy", "reverse", "forEach", "some", "every", "find", "findIndex", "reduce", "keys", "values", "entries", "hashCode", "withMutations", "asMutable", "asImmutable", "wasAltered", "flatten", "flatMap", "groupBy", "clear", "union", "intersect", "subtract", "add", "isSubset", "isSuperset", "toString", "max", "min", "skip", "take", "rest", "butLast"];
 /// value.<name>: size, a record's field, a method read as a value (bound to the value, as JavaScript reads it)
 pub fn member(v: &V, name: &str) -> Option<R> {
     let c = as_coll(v)?;
     if name == "size" { return Some(Ok(n(size(v).unwrap() as f64))); }
-    if c.kind == Kind::Record { if let Some((_, x)) = c.entries.borrow().iter().find(|(k, _)| matches!(k, V::Str(t) if &**t == name)) { return Some(Ok(x.clone())); } }
+    if c.kind == Kind::Record { if let Some((_, x)) = c.es().iter().find(|(k, _)| matches!(k, V::Str(t) if &**t == name)) { return Some(Ok(x.clone())); } }
     if !METHODS.contains(&name) { return Some(Ok(V::Undef)); }
     let recv = v.clone(); let nm = name.to_string();
     Some(Ok(native(move |args| method(&recv, &nm, args, &nm))))
@@ -436,23 +362,21 @@ fn update_in(v: &V, path: &[V], not_set: &V, f: &V) -> R {
 fn merge_into(v: &V, others: &[V], deep: bool) -> R {
     let c = as_coll(v).unwrap();
     if c.kind.indexed() {
-        if deep { let mut xs = c.items.borrow().clone(); for o in others { for (i, x) in values_of_input(o)?.into_iter().enumerate() { if i < xs.len() && is_imm(&xs[i]) && (is_imm(&x) || matches!(x, V::Obj(_) | V::Arr(_))) { xs[i] = merge_into(&xs[i], &[x], true)?; } else if i < xs.len() { xs[i] = x; } else { xs.push(x); } } } return Ok(with_items(v, xs)); }
-        let mut xs = c.items.borrow().clone(); for o in others { xs.extend(items_of_input(c.kind, o)?); } return Ok(with_items(v, xs));
+        if deep { let mut xs = c.xs(); for o in others { for (i, x) in values_of_input(o)?.into_iter().enumerate() { if i < xs.len() && is_imm(&xs[i]) && (is_imm(&x) || matches!(x, V::Obj(_) | V::Arr(_))) { xs[i] = merge_into(&xs[i], &[x], true)?; } else if i < xs.len() { xs[i] = x; } else { xs.push(x); } } } return Ok(with_items(v, xs)); }
+        let mut xs = c.xs(); for o in others { xs.extend(items_of_input(c.kind, o)?); } return Ok(with_items(v, xs));
     }
-    if c.kind.set_like() { let mut xs = c.items.borrow().clone(); for o in others { xs.extend(items_of_input(c.kind, o)?); } return Ok(with_items(v, xs)); }
-    let mut es = c.entries.borrow().clone();
-    let mut ix = idx_of(es.iter().map(|(k, _)| k));
+    if c.kind.set_like() { let mut xs = c.xs(); for o in others { xs.extend(items_of_input(c.kind, o)?); } return Ok(with_items(v, xs)); }
+    let mut st = c.store.borrow().clone();
     for o in others {
         for (k, x) in entries_of_input(o)? {
-            let h = key_hash(&k);
-            let at = ix.get(&h).and_then(|ps| ps.iter().copied().find(|&i| is(&es[i].0, &k)));
-            if at.is_none() { ix.entry(h).or_default().push(es.len()); }
-            if let Some(e) = at.and_then(|i| es.get_mut(i)) {
-                e.1 = if deep && is_imm(&e.1) && (is_imm(&x) || matches!(x, V::Obj(_) | V::Arr(_))) { merge_into(&e.1, &[x], true)? } else if deep && !is_imm(&e.1) { from_js(&x) } else { x };
-            } else { es.push((k, if deep { from_js(&x) } else { x })); }
+            let next = match st.get(&k, false) {
+                Some(cur) => if deep && is_imm(&cur) && (is_imm(&x) || matches!(x, V::Obj(_) | V::Arr(_))) { merge_into(&cur, &[x], true)? } else if deep && !is_imm(&cur) { from_js(&x) } else { x },
+                None => if deep { from_js(&x) } else { x },
+            };
+            st = st.put(k, next, false);
         }
     }
-    Ok(with_entries(v, es))
+    Ok(with_store(v, st))
 }
 fn default_compare(a: &V, b: &V) -> Result<std::cmp::Ordering, V> {
     use std::cmp::Ordering::*;
@@ -476,20 +400,36 @@ fn sorted<T: Clone>(xs: Vec<T>, key: impl Fn(&T) -> V, cmp: &V) -> Result<Vec<T>
 
 /// a method of an immutable value (the receiver comes first in the port's arguments)
 pub fn method(v: &V, name: &str, args: &[V], text: &str) -> R {
+    if !crate::adapters::reads::active() { return method_inner(v, name, args, text); }
+    let r = method_inner(v, name, args, text)?;
+    match name {
+        "get" => crate::adapters::reads::on_read(v, &args[..1.min(args.len())], &r),
+        "getIn" => { let path = values_of_input(&arg(args, 0)).unwrap_or_default(); crate::adapters::reads::on_read(v, &path, &r) }
+        "has" | "hasIn" => {
+            let path = if name == "has" { vec![arg(args, 0)] } else { values_of_input(&arg(args, 0)).unwrap_or_default() };
+            let got = get_in(v, &path, &V::Undef).unwrap_or(V::Undef);
+            crate::adapters::reads::on_read(v, &path, &got)
+        }
+        _ if is_record(v) && as_coll(v).map_or(false, |c| c.es().iter().any(|(k, x)| matches!(k, V::Str(t) if &**t == name) && matches!(x, V::Func(_)))) => {}
+        _ => crate::adapters::reads::on_whole(v),
+    }
+    Ok(r)
+}
+fn method_inner(v: &V, name: &str, args: &[V], text: &str) -> R {
     let c = as_coll(v).unwrap();
     let a = |i| arg(args, i);
     let kind = c.kind;
     let call3 = |f: &V, x: &V, k: &V| call(f, &[x.clone(), k.clone(), v.clone()]);
     if kind == Kind::Record {
         // a field holding a function (UIStore's getValues: function () { return this.values }): called with this = the record
-        let field = c.entries.borrow().iter().find(|(k, _)| matches!(k, V::Str(t) if &**t == name)).map(|(_, x)| x.clone());
+        let field = c.es().iter().find(|(k, _)| matches!(k, V::Str(t) if &**t == name)).map(|(_, x)| x.clone());
         if let Some(f @ V::Func(_)) = field { return crate::rt::call_this(&f, v, args); }
         if let Some(rt) = c.rtype.clone() {
             match name {
-                "delete" | "remove" => { let k = a(0); let es: Vec<(V, V)> = c.entries.borrow().iter().map(|(k2, x)| if is(k2, &k) { (k2.clone(), rt.defaults.iter().find(|(d, _)| is(d, &k)).map(|(_, x)| x.clone()).unwrap_or(V::Undef)) } else { (k2.clone(), x.clone()) }).collect(); return Ok(rebuild(v, kind, vec![], es)); }
+                "delete" | "remove" => { let k = a(0); let es: Vec<(V, V)> = c.es().iter().map(|(k2, x)| if is(k2, &k) { (k2.clone(), rt.defaults.iter().find(|(d, _)| is(d, &k)).map(|(_, x)| x.clone()).unwrap_or(V::Undef)) } else { (k2.clone(), x.clone()) }).collect(); return Ok(rebuild(v, kind, vec![], es)); }
                 "clear" => return Ok(rebuild(v, kind, vec![], rt.defaults.clone())),
                 // set(k, undefined) reads as the default afterwards
-                "set" if matches!(a(1), V::Undef) && rt.defaults.iter().any(|(d, _)| is(d, &a(0))) => { let k = a(0); let d = rt.defaults.iter().find(|(d, _)| is(d, &k)).map(|(_, x)| x.clone()).unwrap(); let es: Vec<(V, V)> = c.entries.borrow().iter().map(|(k2, x)| if is(k2, &k) { (k2.clone(), d.clone()) } else { (k2.clone(), x.clone()) }).collect(); return Ok(rebuild(v, kind, vec![], es)); }
+                "set" if matches!(a(1), V::Undef) && rt.defaults.iter().any(|(d, _)| is(d, &a(0))) => { let k = a(0); let d = rt.defaults.iter().find(|(d, _)| is(d, &k)).map(|(_, x)| x.clone()).unwrap(); let es: Vec<(V, V)> = c.es().iter().map(|(k2, x)| if is(k2, &k) { (k2.clone(), d.clone()) } else { (k2.clone(), x.clone()) }).collect(); return Ok(rebuild(v, kind, vec![], es)); }
                 _ => {}
             }
         }
@@ -512,7 +452,7 @@ pub fn method(v: &V, name: &str, args: &[V], text: &str) -> R {
         "isEmpty" => Ok(V::Bool(size(v) == Some(0))),
         "count" => if args.is_empty() { Ok(n(size(v).unwrap() as f64)) } else { let mut k = 0; for (key, x) in pairs(c) { if truthy(&call3(&a(0), &x, &key)?) { k += 1; } } Ok(n(k as f64)) },
         "set" => set_key(v, &a(0), a(1)),
-        "add" => { let mut xs = c.items.borrow().clone(); xs.push(a(0)); Ok(with_items(v, xs)) }
+        "add" => { let mut xs = c.xs(); xs.push(a(0)); Ok(with_items(v, xs)) }
         "delete" | "remove" => remove_key(v, &a(0)),
         "deleteAll" | "removeAll" => { let mut cur = v.clone(); for k in values_of_input(&a(0))? { cur = remove_key(&cur, &k)?; } Ok(cur) }
         "clear" => Ok(rebuild(v, kind, vec![], vec![])),
@@ -520,19 +460,19 @@ pub fn method(v: &V, name: &str, args: &[V], text: &str) -> R {
         "deleteIn" | "removeIn" => { let p = path_of(&a(0))?; if p.is_empty() { return Ok(v.clone()); } let last = p.last().unwrap().clone(); update_in(v, &p[..p.len() - 1], &V::Undef, &native(move |xs| { let t = arg(xs, 0); if is_imm(&t) { remove_key(&t, &last) } else { Ok(t) } })) }
         "update" => if args.len() == 1 { call(&a(0), &[v.clone()]) } else if args.len() == 2 { update_in(v, &[a(0)], &V::Undef, &a(1)) } else { update_in(v, &[a(0)], &a(1), &a(2)) },
         "updateIn" => if args.len() == 2 { update_in(v, &path_of(&a(0))?, &V::Undef, &a(1)) } else { update_in(v, &path_of(&a(0))?, &a(1), &a(2)) },
-        "merge" | "concat" | "union" => if kind.indexed() && name != "merge" { let mut xs = c.items.borrow().clone(); for o in args { if is_imm(o) || matches!(o, V::Arr(_)) { xs.extend(items_of_input(kind, o)?); } else { xs.push(o.clone()); } } Ok(with_items(v, xs)) } else { merge_into(v, args, false) },
+        "merge" | "concat" | "union" => if kind.indexed() && name != "merge" { let mut xs = c.xs(); for o in args { if is_imm(o) || matches!(o, V::Arr(_)) { xs.extend(items_of_input(kind, o)?); } else { xs.push(o.clone()); } } Ok(with_items(v, xs)) } else { merge_into(v, args, false) },
         "mergeDeep" => merge_into(v, args, true),
         "mergeIn" => { let p = path_of(&a(0))?; let rest: Vec<V> = args[1..].to_vec(); update_in(v, &p, &map(false, vec![]), &native(move |xs| { let t = arg(xs, 0); if is_imm(&t) { merge_into(&t, &rest, false) } else { Ok(t) } })) }
-        "push" => { let mut xs = c.items.borrow().clone(); xs.extend(args.iter().cloned()); Ok(with_items(v, xs)) }
-        "unshift" => { let mut xs: Vec<V> = args.to_vec(); xs.extend(c.items.borrow().iter().cloned()); Ok(with_items(v, xs)) }
-        "pop" => { let mut xs = c.items.borrow().clone(); xs.pop(); Ok(with_items(v, xs)) }
-        "shift" => { let mut xs = c.items.borrow().clone(); if !xs.is_empty() { xs.remove(0); } Ok(with_items(v, xs)) }
-        "insert" => { let mut xs = c.items.borrow().clone(); let i = (to_num(&a(0))?.max(0.0) as usize).min(xs.len()); xs.insert(i, a(1)); Ok(with_items(v, xs)) }
+        "push" => { let mut xs = c.xs(); xs.extend(args.iter().cloned()); Ok(with_items(v, xs)) }
+        "unshift" => { let mut xs: Vec<V> = args.to_vec(); xs.extend(c.xs().iter().cloned()); Ok(with_items(v, xs)) }
+        "pop" => { let mut xs = c.xs(); xs.pop(); Ok(with_items(v, xs)) }
+        "shift" => { let mut xs = c.xs(); if !xs.is_empty() { xs.remove(0); } Ok(with_items(v, xs)) }
+        "insert" => { let mut xs = c.xs(); let i = (to_num(&a(0))?.max(0.0) as usize).min(xs.len()); xs.insert(i, a(1)); Ok(with_items(v, xs)) }
         "splice" => {
-            let mut xs = c.items.borrow().clone(); let len = xs.len() as f64;
+            let mut xs = c.xs(); let len = xs.len() as f64;
             let st = to_num(&a(0))?; let st = if st < 0.0 { (len + st).max(0.0) } else { st.min(len) } as usize;
             let del = if args.len() < 2 { xs.len() - st } else { (to_num(&a(1))?.max(0.0) as usize).min(xs.len() - st) };
-            xs.splice_at(st, del, args.iter().skip(2).cloned().collect()); Ok(with_items(v, xs))
+            { let end = (st + del).min(xs.len()); xs.splice(st..end, args.iter().skip(2).cloned()); } Ok(with_items(v, xs))
         }
         "map" => if kind.keyed() { let mut out = vec![]; for (k, x) in pairs(c) { out.push((k.clone(), call3(&a(0), &x, &k)?)); } Ok(rebuild(v, if kind == Kind::Record { Kind::Map } else { kind }, vec![], out)) } else { let mut out = vec![]; for (k, x) in pairs(c) { out.push(call3(&a(0), &x, &k)?); } Ok(rebuild(v, kind, out, vec![])) },
         "filter" | "filterNot" => { let keep = name == "filter"; if kind.keyed() { let mut out = vec![]; for (k, x) in pairs(c) { if truthy(&call3(&a(0), &x, &k)?) == keep { out.push((k, x)); } } Ok(with_entries(v, out)) } else { let mut out = vec![]; for (k, x) in pairs(c) { if truthy(&call3(&a(0), &x, &k)?) == keep { out.push(x); } } Ok(with_items(v, out)) } }
@@ -545,8 +485,8 @@ pub fn method(v: &V, name: &str, args: &[V], text: &str) -> R {
             let ps = pairs(c); let mut it = ps.into_iter(); let mut acc = if args.len() >= 2 { a(1) } else { match it.next() { Some((_, x)) => x, None => return Err(type_error("Reduce of empty structure with no initial value")) } };
             for (k, x) in it { acc = call(&a(0), &[acc, x, k, v.clone()])?; } Ok(acc)
         }
-        "slice" => { let xs = values(v).unwrap(); let len = xs.len() as f64; let rel = |x: f64| -> usize { (if x < 0.0 { (len + x).max(0.0) } else { x.min(len) }) as usize }; let st = rel(match a(0) { V::Undef => 0.0, x => to_num(&x)? }); let en = rel(match a(1) { V::Undef => len, x => to_num(&x)? }); if kind.keyed() { let es: Vec<(V, V)> = c.entries.borrow().iter().skip(st).take(en.saturating_sub(st)).cloned().collect(); Ok(with_entries(v, es)) } else { Ok(with_items(v, if st < en { xs[st..en].to_vec() } else { vec![] })) } }
-        "reverse" => if kind.keyed() { let mut es = c.entries.borrow().clone(); es.reverse(); Ok(with_entries(v, es)) } else { let mut xs = c.items.borrow().clone(); xs.reverse(); Ok(with_items(v, xs)) },
+        "slice" => { let xs = values(v).unwrap(); let len = xs.len() as f64; let rel = |x: f64| -> usize { (if x < 0.0 { (len + x).max(0.0) } else { x.min(len) }) as usize }; let st = rel(match a(0) { V::Undef => 0.0, x => to_num(&x)? }); let en = rel(match a(1) { V::Undef => len, x => to_num(&x)? }); if kind.keyed() { let es: Vec<(V, V)> = c.es().iter().skip(st).take(en.saturating_sub(st)).cloned().collect(); Ok(with_entries(v, es)) } else { Ok(with_items(v, if st < en { xs[st..en].to_vec() } else { vec![] })) } }
+        "reverse" => if kind.keyed() { let mut es = c.es(); es.reverse(); Ok(with_entries(v, es)) } else { let mut xs = c.xs(); xs.reverse(); Ok(with_items(v, xs)) },
         "sort" | "sortBy" => {
             let (by, cmp) = if name == "sortBy" { (a(0), a(1)) } else { (V::Undef, a(0)) };
             let keyf = |x: &V, k: &V| -> V { if matches!(by, V::Undef) { x.clone() } else { call(&by, &[x.clone(), k.clone(), v.clone()]).unwrap_or(V::Undef) } };
@@ -565,10 +505,10 @@ pub fn method(v: &V, name: &str, args: &[V], text: &str) -> R {
         "toKeyedSeq" => Ok(coll(Kind::KeyedSeq, vec![], pairs(c))),
         "keys" | "values" | "entries" => Ok(crate::adapters::js::iterator_over(match name { "keys" => pairs(c).into_iter().map(|(k, _)| k).collect(), "values" => values(v).unwrap(), _ => pairs(c).into_iter().map(|(k, x)| arr(vec![k, x])).collect() })),
         "withMutations" => { let m = method(v, "asMutable", &[], text)?; call(&a(0), &[m.clone()])?; as_coll(&m).unwrap().mutable.set(false); Ok(m) }
-        "asMutable" => { if c.mutable.get() { return Ok(v.clone()); } let m = if kind == Kind::Record { record_typed(c.rtype.clone(), &c.name, c.entries.borrow().clone()) } else { coll(kind, c.items.borrow().clone(), c.entries.borrow().clone()) }; as_coll(&m).unwrap().mutable.set(true); Ok(m) }
+        "asMutable" => { if c.mutable.get() { return Ok(v.clone()); } let m = V::Host(Rc::new(Coll { kind, store: RefCell::new(c.store.borrow().clone()), mutable: Cell::new(true), name: c.name.clone(), rtype: c.rtype.clone() })); Ok(m) }
         "asImmutable" => { c.mutable.set(false); Ok(v.clone()) }
         // as immutable-js does it: each value of this set the others lack removed in turn (so removals reorder alike)
-        "intersect" | "subtract" => { let others: Vec<Vec<V>> = args.iter().map(values_of_input).collect::<Result<_, _>>()?; let mut cur = v.clone(); for x in c.items.borrow().clone() { let inall = others.iter().all(|o| o.iter().any(|y| is(&x, y))); let inany = others.iter().any(|o| o.iter().any(|y| is(&x, y))); if (name == "intersect" && !inall) || (name == "subtract" && inany) { cur = remove_key(&cur, &x)?; } } Ok(cur) }
+        "intersect" | "subtract" => { let others: Vec<Vec<V>> = args.iter().map(values_of_input).collect::<Result<_, _>>()?; let mut cur = v.clone(); for x in c.xs() { let inall = others.iter().all(|o| o.iter().any(|y| is(&x, y))); let inany = others.iter().any(|o| o.iter().any(|y| is(&x, y))); if (name == "intersect" && !inall) || (name == "subtract" && inany) { cur = remove_key(&cur, &x)?; } } Ok(cur) }
         "isSubset" => { let o = values_of_input(&a(0))?; Ok(V::Bool(values(v).unwrap().iter().all(|x| o.iter().any(|y| is(x, y))))) }
         "isSuperset" => { let o = values_of_input(&a(0))?; let mine = values(v).unwrap(); Ok(V::Bool(o.iter().all(|x| mine.iter().any(|y| is(x, y))))) }
         "flatten" => { let mut xs = vec![]; for x in values(v).unwrap() { if is_imm(&x) { xs.extend(values(&x).unwrap()); } else { xs.push(x); } } Ok(rebuild(v, if kind.keyed() { Kind::List } else { kind }, xs, vec![])) }

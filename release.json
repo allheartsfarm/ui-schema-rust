@@ -20,6 +20,21 @@
         "ours": 8,
         "of": 8
       },
+      "types": {
+        "ours": 6,
+        "of": 6,
+        "why": {},
+        "answers": {
+          "checked": 55,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 6,
+        "of": 6,
+        "extra": [],
+        "notCalled": 0
+      },
       "files": {
         "of": 6,
         "modules": 1
@@ -44,6 +59,30 @@
       "functions": {
         "ours": 96,
         "of": 96
+      },
+      "types": {
+        "ours": 26,
+        "of": 42,
+        "why": {
+          "a union of value | num": 1,
+          "a map with keys that are not text": 5,
+          "a union of struct | list | map | value": 2,
+          "a class: instances are Values (no Rust struct yet)": 2,
+          "the reader left no type for this position": 3,
+          "Object not read as a type yet": 1,
+          "a union of map | value": 1,
+          "declaration is not a plain function type": 1
+        },
+        "answers": {
+          "checked": 71,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 27,
+        "of": 27,
+        "extra": [],
+        "notCalled": 0
       },
       "files": {
         "of": 27,
@@ -70,6 +109,26 @@
         "ours": 132,
         "of": 132
       },
+      "types": {
+        "ours": 40,
+        "of": 55,
+        "why": {
+          "the reader left no type for this position": 3,
+          "a module-level value of any (no Rust type yet)": 1,
+          "Partial not read as a type yet": 1,
+          "a union of struct | list | map | value": 10
+        },
+        "answers": {
+          "checked": 155,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 23,
+        "of": 23,
+        "extra": [],
+        "notCalled": 22
+      },
       "files": {
         "of": 23,
         "modules": 1
@@ -94,6 +153,24 @@
       "functions": {
         "ours": 43,
         "of": 43
+      },
+      "types": {
+        "ours": 1,
+        "of": 13,
+        "why": {
+          "a module-level value of any (no Rust type yet)": 6,
+          "a module-level value (no Rust type yet)": 6
+        },
+        "answers": {
+          "checked": 0,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 13,
+        "of": 13,
+        "extra": [],
+        "notCalled": 30
       },
       "files": {
         "of": 13,
@@ -120,6 +197,41 @@
         "ours": 216,
         "of": 216
       },
+      "types": {
+        "ours": 59,
+        "of": 94,
+        "why": {
+          "intersection has no Rust form yet": 5,
+          "a map with keys that are not text": 4,
+          "RecordOf not read as a type yet": 1,
+          "a module-level value (no Rust type yet)": 3,
+          "a module-level value of P, WidgetPluginProps, ReactNode (no Rust type yet)": 2,
+          "MapOf not read as a type yet": 1,
+          "an inline object type": 2,
+          "a union of value | struct": 2,
+          "a module-level value of ObjectRendererProps, ReactNode (no Rust type yet)": 1,
+          "a module-level value of PPlugin, Omit, WidgetProps, Partial, Pick, unknown (no Rust type yet)": 1,
+          "the reader left no type for this position": 4,
+          "a class: instances are Values (no Rust struct yet)": 2,
+          "a module-level value of SchemaResourceProviderProps (no Rust type yet)": 1,
+          "a module-level value of C, any, SchemaRootContext (no Rust type yet)": 1,
+          "a module-level value of UIStoreActions, UIStoreType, UIStoreUpdaterData (no Rust type yet)": 1,
+          "a module-level value of UIApiContextType (no Rust type yet)": 1,
+          "a module-level value of UIStoreTypeFactory (no Rust type yet)": 1,
+          "a tuple": 1,
+          "SchemaRootContext['definitions'] not read as a type yet": 1
+        },
+        "answers": {
+          "checked": 0,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 54,
+        "of": 54,
+        "extra": [],
+        "notCalled": 25
+      },
       "files": {
         "of": 54,
         "modules": 1
@@ -144,6 +256,43 @@
       "functions": {
         "ours": 206,
         "of": 206
+      },
+      "types": {
+        "ours": 66,
+        "of": 88,
+        "why": {
+          "a module-level value of WidgetProps, BindingTypeGeneric, MuiBindingComponents (no Rust type yet)": 1,
+          "a module-level value of WidgetProps, Omit, any, MuiBindingComponents, AccordionStackBaseProps, Validity (no Rust type yet)": 1,
+          "a module-level value of A, B, WP, WidgetOverride, Next, Omit (no Rust type yet)": 1,
+          "KeyboardEvent not read as a type yet": 1,
+          "a module-level value of P, WidgetProps (no Rust type yet)": 1,
+          "a module-level value of ComponentItemMore, ComponentItemPos, ComponentItem, ComponentFooter, Omit, any (no Rust type yet)": 1,
+          "a module-level value of ComponentPos, ComponentMore, GenericListItemProps (no Rust type yet)": 1,
+          "a module-level value of Omit, WidgetProps, A (no Rust type yet)": 2,
+          "a module-level value of WidgetProps (no Rust type yet)": 1,
+          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, ListButtonOverwrites, A (no Rust type yet)": 1,
+          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, ListButtonOverwrites (no Rust type yet)": 1,
+          "a module-level value of Pick, WidgetProps, BindingTypeGeneric, IconButtonProps, WithOnChange (no Rust type yet)": 1,
+          "a module-level value of TableContextType (no Rust type yet)": 1,
+          "declaration is not a plain function type": 1,
+          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, TableRendererExtractorProps, A (no Rust type yet)": 1,
+          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, WithOnChange, TableRendererBaseProps (no Rust type yet)": 1,
+          "a module-level value of WidgetProps, Omit, any, MuiBindingComponents, TableRendererExtractorProps (no Rust type yet)": 1,
+          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, UIMetaReadContextType, A (no Rust type yet)": 1,
+          "a module-level value of InputProps, Omit, any, unknown (no Rust type yet)": 1,
+          "a module-level value of Omit, any, unknown, P (no Rust type yet)": 1,
+          "intersection has no Rust form yet": 1
+        },
+        "answers": {
+          "checked": 14,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 51,
+        "of": 51,
+        "extra": [],
+        "notCalled": 93
       },
       "files": {
         "of": 51,
@@ -170,6 +319,24 @@
         "ours": 20,
         "of": 20
       },
+      "types": {
+        "ours": 1,
+        "of": 4,
+        "why": {
+          "RecordOf not read as a type yet": 2,
+          "a class: instances are Values (no Rust struct yet)": 1
+        },
+        "answers": {
+          "checked": 0,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 1,
+        "of": 1,
+        "extra": [],
+        "notCalled": 4
+      },
       "files": {
         "of": 1,
         "modules": 1
@@ -194,6 +361,25 @@
       "functions": {
         "ours": 27,
         "of": 27
+      },
+      "types": {
+        "ours": 9,
+        "of": 12,
+        "why": {
+          "a module-level value of K, DndIntentTypeY, DndIntentTypeX (no Rust type yet)": 1,
+          "a module-level value of KitDndProviderContextType, HTMLElement, ItemSpec (no Rust type yet)": 1,
+          "the reader left no type for this position": 1
+        },
+        "answers": {
+          "checked": 10,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 10,
+        "of": 10,
+        "extra": [],
+        "notCalled": 0
       },
       "files": {
         "of": 10,
@@ -220,6 +406,21 @@
         "ours": 12,
         "of": 12
       },
+      "types": {
+        "ours": 3,
+        "of": 3,
+        "why": {},
+        "answers": {
+          "checked": 0,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 3,
+        "of": 3,
+        "extra": [],
+        "notCalled": 13
+      },
       "files": {
         "of": 3,
         "modules": 1
@@ -245,6 +446,31 @@
         "ours": 54,
         "of": 54
       },
+      "types": {
+        "ours": 12,
+        "of": 22,
+        "why": {
+          "a module-level value of C, HTMLElement, S, DragDropSpec, Omit, DraggableRendererProps (no Rust type yet)": 1,
+          "a module-level value of Omit, WidgetProps, any, DragDropBlockComponentsBinding, WithDndBlock (no Rust type yet)": 1,
+          "a module-level value of DragDropBlockContextType (no Rust type yet)": 1,
+          "declaration is not a plain function type": 1,
+          "a module-level value of WidgetProps, BindingTypeGeneric, DragDropBlockComponentsBinding (no Rust type yet)": 1,
+          "Omit not read as a type yet": 1,
+          "the reader left no type for this position": 2,
+          "a module-level value of WidgetProps, WithOnChange, SortableListProps (no Rust type yet)": 1,
+          "a module-level value of C, HTMLElement, S, DragDropSpec, DndListItemComponentProps, DraggableRendererProps (no Rust type yet)": 1
+        },
+        "answers": {
+          "checked": 0,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 13,
+        "of": 13,
+        "extra": [],
+        "notCalled": 31
+      },
       "files": {
         "of": 13,
         "modules": 1
@@ -269,6 +495,28 @@
       "functions": {
         "ours": 55,
         "of": 55
+      },
+      "types": {
+        "ours": 16,
+        "of": 23,
+        "why": {
+          "a module-level value of ErrorFallbackProps, A, B, WP, WidgetOverride, Next (no Rust type yet)": 1,
+          "the reader left no type for this position": 1,
+          "declaration is not a plain function type": 1,
+          "a module-level value of Omit, WidgetProps, A (no Rust type yet)": 2,
+          "a module-level value (no Rust type yet)": 1,
+          "a module-level value of Omit, A (no Rust type yet)": 1
+        },
+        "answers": {
+          "checked": 0,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 15,
+        "of": 15,
+        "extra": [],
+        "notCalled": 16
       },
       "files": {
         "of": 15,
@@ -296,8 +544,8 @@
   ],
   "built": true,
   "packageCheck": "matches package.json",
-  "exports": 103,
-  "typed": 44,
+  "exports": 371,
+  "typed": 239,
   "tests": [
     {
       "package": "@ui-schema/json-pointer",
@@ -480,7 +728,7 @@
   ],
   "cargoTest": {
     "lib": {
-      "passed": 18,
+      "passed": 20,
       "failed": 0,
       "ignored": 3
     },

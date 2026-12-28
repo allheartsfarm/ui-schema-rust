@@ -168,4 +168,19 @@ mod interactions {
         assert_eq!(play(demo, &[space, down, space]), expected);
         assert_eq!(play(demo, &[space, down, &["key", "First", "Escape"]]), original);
     }
+
+    /// An array item's validation error is read by its path, when the binding draws arrays (UI Schema's demo binding
+    /// lists them with GenericList; an add-on demo's binding may leave arrays out, so this test lives with the form).
+    #[test]
+    fn array_item_errors_are_read_by_path() {
+        let schema = Value::from_json(r#"{"type":"object","properties":{"tags":{"type":"array","items":{"type":"string","maxLength":2}}}}"#).unwrap();
+        let ctx = egui::Context::default();
+        let mut read = |data: &str| {
+            let mut form = Form::with(&schema, Some(&Value::from_json(data).unwrap()), true).unwrap();
+            for _ in 0..3 { let mut out = ctx.run_ui(egui::RawInput::default(), |ui| { form.show(ui).unwrap(); }); out.textures_delta.clear(); }
+            (form.is_valid(), form.errors().iter().map(|e| format!("{} {} {}", e.pointer(), e.error, e.context.to_json())).collect::<Vec<_>>())
+        };
+        assert_eq!(read(r#"{"tags":["abc","x"]}"#), (false, vec![r#"/tags/0 max-length {"max":2}"#.to_string()]));
+        assert_eq!(read(r#"{"tags":["x"]}"#), (true, vec![]));
+    }
 }

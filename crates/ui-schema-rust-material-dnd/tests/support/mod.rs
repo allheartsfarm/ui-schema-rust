@@ -117,7 +117,7 @@ pub fn op(name: &str, a: &[V]) -> R {
         "{...}" => { let mut all = vec![obj(vec![])]; all.extend(a.iter().cloned()); t::port("js.Object.assign", &all)? }
         "[...]" => { let mut out = Vec::new(); for p in a { out.extend(items(p)?); } arr(out) }
         // ({a, ...rest}): the object's other own properties
-        "rest" => { let named: Vec<String> = items(&x(1))?.iter().map(rt::to_str).collect::<Result<_, _>>()?; let mut o = t::Obj::default(); if let V::Obj(src) = &x(0) { let src = src.borrow(); for (k, v) in src.keys.iter().zip(&src.vals) { if !named.contains(k) { o.set(k, v.clone()); } } } V::Obj(std::rc::Rc::new(std::cell::RefCell::new(o))) }
+        "rest" => { let named: Vec<String> = items(&x(1))?.iter().map(rt::to_str).collect::<Result<_, _>>()?; let mut o = t::Obj::default(); if let V::Obj(src) = &x(0) { let src = src.borrow(); for (k, v) in src.keys.iter().zip(&src.vals) { if !named.iter().any(|n| n.as_str() == &**k) { o.set(k, v.clone()); } } } V::Obj(std::rc::Rc::new(std::cell::RefCell::new(o))) }
         other => return Err(rt::type_error(&format!("no operator {other} in the test programs' runtime"))),
     })
 }
@@ -338,8 +338,8 @@ pub fn encode(v: &V, out: &mut String, depth: usize) {
             let c = im::as_coll(v).unwrap();
             let kind = match c.kind { im::Kind::Record => "Record", im::Kind::OrderedMap => "OrderedMap", im::Kind::Map | im::Kind::KeyedSeq => "Map", im::Kind::List | im::Kind::IndexedSeq => "List", _ => "Set" };
             out.push_str("{\"$imm\":"); json_str(kind, out); out.push_str(",\"v\":[");
-            if c.kind.keyed() { for (i, (k, x)) in c.entries.borrow().iter().enumerate() { if i > 0 { out.push(','); } out.push('['); encode(k, out, depth + 1); out.push(','); encode(x, out, depth + 1); out.push(']'); } }
-            else { for (i, x) in c.items.borrow().iter().enumerate() { if i > 0 { out.push(','); } encode(x, out, depth + 1); } }
+            if c.kind.keyed() { for (i, (k, x)) in c.es().iter().enumerate() { if i > 0 { out.push(','); } out.push('['); encode(k, out, depth + 1); out.push(','); encode(x, out, depth + 1); out.push(']'); } }
+            else { for (i, x) in c.xs().iter().enumerate() { if i > 0 { out.push(','); } encode(x, out, depth + 1); } }
             out.push_str("]}");
         }
         // a React element or component object ($$typeof): its type's displayName, name, or the type as text

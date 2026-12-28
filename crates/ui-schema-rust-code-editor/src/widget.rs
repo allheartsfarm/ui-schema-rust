@@ -32,7 +32,7 @@ pub struct CodeEditor<'a> {
 
 impl<'a> CodeEditor<'a> {
     pub fn new(view: &'a mut EditorView, id_salt: impl egui::AsIdSalt) -> Self {
-        CodeEditor { view, id_salt: IdSalt::new(id_salt), font_size: 14.0, desired_rows: 1 }
+        CodeEditor { view, id_salt: IdSalt::new(id_salt), font_size: crate::tokens::token("inherited-font-size"), desired_rows: 1 }
     }
     pub fn font_size(mut self, size: f32) -> Self {
         self.font_size = size;
@@ -150,7 +150,7 @@ impl<'a> CodeEditor<'a> {
         let look = Self::look(view, ui.visuals().dark_mode);
         let editable = view.state.editable();
         let text_color = look.color.map(Rgba::to_color32).unwrap_or(ui.visuals().text_color());
-        let row_height = look.line_height.map(|l| l.points(font_size)).unwrap_or(font_size * 1.4);
+        let row_height = look.line_height.map(|l| l.points(font_size)).unwrap_or(font_size * crate::tokens::token("default-line-height"));
         let highlighters: Vec<_> = view.state.resolved().highlighters.iter().map(|h| (**h).clone()).collect();
         let language = view.state.resolved().languages.first().copied();
         // identifies the highlight styles while the state holds them (for the highlight cache)
@@ -433,6 +433,10 @@ fn layout_job(text: &str, wrap_width: f32, base: &TextFormat, lang: Option<Lang>
     }
     if at < text.len() {
         job.append(&text[at..], 0.0, plain);
+    } else if job.sections.is_empty() && !bold_only {
+        // an empty document still has its line at the line height (CodeMirror's empty .cm-line): epaint sizes an empty
+        // paragraph from its section, and with none it takes the font's own height, drawing line 1 high
+        job.append("", 0.0, plain);
     }
     if bold_only && !any_bold {
         job.sections.clear();

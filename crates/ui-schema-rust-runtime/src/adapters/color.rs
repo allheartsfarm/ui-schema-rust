@@ -24,7 +24,7 @@ fn made(key: &str, make: impl FnOnce() -> V) -> V {
 fn hook(name: &str, args: &[V]) -> R { react::port(name, args).unwrap_or_else(|| Err(type_error(name))) }
 fn get(v: &V, k: &str) -> V { property(v, &s(k)).unwrap_or(V::Undef) }
 fn el(tag: &str, props: Vec<(&str, V)>) -> R { react::element(&[s(tag), obj(props.into_iter().filter(|(_, v)| !matches!(v, V::Undef)).collect())]) }
-fn own_has(v: &V, k: &str) -> bool { match v { V::Obj(o) => o.borrow().keys.iter().any(|x| x == k), _ => false } }
+fn own_has(v: &V, k: &str) -> bool { match v { V::Obj(o) => o.borrow().keys.iter().any(|x| &**x == k), _ => false } }
 fn strs(v: &V) -> Vec<V> { match v { V::Arr(xs) => xs.borrow().clone(), _ => vec![] } }
 
 // ---- JavaScript's number rules the libraries lean on ----------------------------------------------------------------
@@ -609,7 +609,7 @@ fn from_hsva(m: Model, c: Hsva) -> V {
 // equalColorObjects: every key of the first is === in the second
 fn same_obj(a: &V, b: &V) -> bool {
     if strict_eq(a, b) { return true; }
-    let keys: Vec<String> = match a { V::Obj(o) => o.borrow().keys.clone(), _ => return false };
+    let keys: Vec<String> = match a { V::Obj(o) => o.borrow().keys.iter().map(|k| k.to_string()).collect(), _ => return false };
     keys.iter().all(|k| strict_eq(&get(a, k), &get(b, k)))
 }
 fn equal(m: Model, a: &V, b: &V) -> bool {

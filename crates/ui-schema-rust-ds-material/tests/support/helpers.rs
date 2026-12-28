@@ -17,7 +17,7 @@ pub fn p_MockSchemaProvider_MockWidgets_value(bound: &[V], args: &[V]) -> R {
     if truthy(&has_own(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockWidgets_value"))?) {
         return Ok(property(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockWidgets_value"))?);
     } else {
-        let _ = put(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockWidgets_value"), obj(vec![("ErrorFallback", export_value(p_MockSchemaProvider_MockWidgets_value_lambda_1, "ErrorFallback", "MockSchemaProvider_MockWidgets_value_lambda_1")), ("GroupRenderer", export_value(p_MockSchemaProvider_MockWidgets_value_lambda_2, "GroupRenderer", "MockSchemaProvider_MockWidgets_value_lambda_2")), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", declared_value(export_value(p_WidgetRenderer_WidgetRenderer, "WidgetRenderer", "WidgetRenderer_WidgetRenderer"), p_WidgetRenderer_WidgetRenderer as ProcFn)), ("widgets", obj(vec![]))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockWidgets_value"), obj_lit(vec![("ErrorFallback", export_value(p_MockSchemaProvider_MockWidgets_value_lambda_1, "ErrorFallback", "MockSchemaProvider_MockWidgets_value_lambda_1")), ("GroupRenderer", export_value(p_MockSchemaProvider_MockWidgets_value_lambda_2, "GroupRenderer", "MockSchemaProvider_MockWidgets_value_lambda_2")), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", declared_value(export_value(p_WidgetRenderer_WidgetRenderer, "WidgetRenderer", "WidgetRenderer_WidgetRenderer"), p_WidgetRenderer_WidgetRenderer as ProcFn)), ("widgets", obj(vec![]))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockWidgets_value"))?);
     }
     #[allow(unreachable_code)]
@@ -32,7 +32,7 @@ pub fn p_MockSchemaProvider_MockSchema_value(bound: &[V], args: &[V]) -> R {
     if truthy(&has_own(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockSchema_value"))?) {
         return Ok(property(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockSchema_value"))?);
     } else {
-        v_r_1 = p_createMap_createOrderedMap(&[], &[obj(vec![("type", ui_schema_rust_ds_material::lit!("object"))])])?;
+        v_r_1 = p_createMap_createOrderedMap(&[], &[obj_lit(vec![("type", ui_schema_rust_ds_material::lit!("object"))])])?;
         let _ = put(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockSchema_value"), v_r_1.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_MockSchema_value"))?);
     }
@@ -45,13 +45,9 @@ pub fn p_MockSchemaProvider_MockSchema_value(bound: &[V], args: &[V]) -> R {
 pub fn p_MockSchemaProvider_MockSchemaProvider(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_t: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_widgets: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_port_6: V = V::Undef;
     let mut v_done_7: V = V::Undef;
     let mut v_part_8: V = V::Undef;
@@ -61,52 +57,44 @@ pub fn p_MockSchemaProvider_MockSchemaProvider(bound: &[V], args: &[V]) -> R {
     let mut v_port_11: V = V::Undef;
     let mut v_setStore: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
     let mut v_onChange: V = V::Undef;
     let mut v_value_14: V = V::Undef;
     let mut v_port_15: V = V::Undef;
     let mut v_port_16: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &ui_schema_rust_ds_material::lit!("t"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &ui_schema_rust_ds_material::lit!("t"))?;
-    v_t = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &ui_schema_rust_ds_material::lit!("widgets"))?;
-    v_widgets = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &ui_schema_rust_ds_material::lit!("schema"))?;
-    v_schema = v_part_4.clone();
-    v_port_5 = or_not_iterable(adapters::port("react.useState", &[proc_value(p_MockSchemaProvider_MockSchemaProvider_lambda_3, vec![v_schema.clone()], "")], "React.useState"))?;
-    v_port_6 = adapters::port("js.iterator", &[v_port_5.clone()], "")?;
+    v_t = (member(v_arg_0, &ui_schema_rust_ds_material::lit!("t"))?);
+    v_widgets = (member(v_arg_0, &ui_schema_rust_ds_material::lit!("widgets"))?);
+    v_schema = (member(v_arg_0, &ui_schema_rust_ds_material::lit!("schema"))?);
+    v_port_6 = adapters::loop_port("iterator", &[(or_not_iterable(adapters::port("react.useState", &[proc_value(p_MockSchemaProvider_MockSchemaProvider_lambda_3, vec![v_schema.clone()], "")], "React.useState"))?)], "")?;
     v_done_7 = V::Bool(false);
     v_part_8 = V::Undef;
     if truthy(&not(&v_done_7)) {
-        v_port_9 = adapters::port("js.next", &[v_port_6.clone()], "")?;
-        if truthy(&member(&v_port_9, &ui_schema_rust_ds_material::lit!("done"))?) {
+        v_port_9 = adapters::loop_port("next", &[v_port_6.clone()], "")?;
+        if truthy(&member_lit(&v_port_9, "done")?) {
             v_done_7 = V::Bool(true);
         } else {
-            v_part_8 = member(&v_port_9, &ui_schema_rust_ds_material::lit!("value"))?;
+            v_part_8 = member_lit(&v_port_9, "value")?;
         }
     }
     v_store = v_part_8.clone();
     v_part_10 = V::Undef;
     if truthy(&not(&v_done_7)) {
-        v_port_11 = adapters::port("js.next", &[v_port_6.clone()], "")?;
-        if truthy(&member(&v_port_11, &ui_schema_rust_ds_material::lit!("done"))?) {
+        v_port_11 = adapters::loop_port("next", &[v_port_6.clone()], "")?;
+        if truthy(&member_lit(&v_port_11, "done")?) {
             v_done_7 = V::Bool(true);
         } else {
-            v_part_10 = member(&v_port_11, &ui_schema_rust_ds_material::lit!("value"))?;
+            v_part_10 = member_lit(&v_port_11, "value")?;
         }
     }
     v_setStore = v_part_10.clone();
     if truthy(&not(&v_done_7)) {
         v_port_12 = adapters::port("js.iteratorClose", &[v_port_6.clone()], "")?;
     }
-    v_port_13 = adapters::port("react.useCallback", &[proc_value(p_MockSchemaProvider_MockSchemaProvider_lambda_4, vec![v_setStore.clone()], ""), arr(vec![v_setStore.clone()])], "React.useCallback")?;
-    v_onChange = v_port_13.clone();
+    v_onChange = (adapters::port("react.useCallback", &[proc_value(p_MockSchemaProvider_MockSchemaProvider_lambda_4, vec![v_setStore.clone()], ""), arr(vec![v_setStore.clone()])], "React.useCallback")?);
     v_value_14 = p_MockSchemaProvider_validate_value(&[], &[])?;
-    v_port_15 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("isRoot", V::Bool(true)), ("schema", v_schema.clone())])], "")?;
-    v_port_16 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), obj(vec![("store", v_store.clone()), ("onChange", v_onChange.clone())]), v_port_15.clone()], "")?;
-    v_port_17 = adapters::port("framework.element", &[declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), obj(vec![("binding", v_widgets.clone()), ("t", (if truthy(&V::Bool(truthy(&v_t))) { v_t.clone() } else { declared_value(proc_value(p_TranslatorRelative_translatorRelative, vec![], "translatorRelative"), p_TranslatorRelative_translatorRelative as ProcFn) })), ("validate", v_value_14.clone())]), v_port_16.clone()], "")?;
-    return Ok(v_port_17.clone());
+    v_port_15 = adapters::element(declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), &[("isRoot", V::Bool(true)), ("schema", v_schema.clone())], &[], "")?;
+    v_port_16 = adapters::element(declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), &[("store", v_store.clone()), ("onChange", v_onChange.clone())], &[v_port_15.clone()], "")?;
+    return Ok((adapters::element(declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), &[("binding", v_widgets.clone()), ("t", (if (truthy(&v_t)) { v_t.clone() } else { declared_value(proc_value(p_TranslatorRelative_translatorRelative, vec![], "translatorRelative"), p_TranslatorRelative_translatorRelative as ProcFn) })), ("validate", v_value_14.clone())], &[v_port_16.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -116,24 +104,16 @@ pub fn p_MockSchemaProvider_MockSchemaProvider(bound: &[V], args: &[V]) -> R {
 pub fn p_MockSchemaProvider_MockSchemaMetaProvider(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_t: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_widgets: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_children: V = V::Undef;
     let mut v_value_5: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &ui_schema_rust_ds_material::lit!("t"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &ui_schema_rust_ds_material::lit!("t"))?;
-    v_t = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &ui_schema_rust_ds_material::lit!("widgets"))?;
-    v_widgets = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &ui_schema_rust_ds_material::lit!("children"))?;
-    v_children = v_part_4.clone();
+    v_t = (member(v_arg_0, &ui_schema_rust_ds_material::lit!("t"))?);
+    v_widgets = (member(v_arg_0, &ui_schema_rust_ds_material::lit!("widgets"))?);
+    v_children = (member(v_arg_0, &ui_schema_rust_ds_material::lit!("children"))?);
     v_value_5 = p_MockSchemaProvider_validate_value(&[], &[])?;
-    v_port_6 = adapters::port("framework.element", &[declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), obj(vec![("binding", v_widgets.clone()), ("t", (if truthy(&V::Bool(truthy(&v_t))) { v_t.clone() } else { declared_value(proc_value(p_TranslatorRelative_translatorRelative, vec![], "translatorRelative"), p_TranslatorRelative_translatorRelative as ProcFn) })), ("validate", v_value_5.clone())]), v_children.clone()], "")?;
-    return Ok(v_port_6.clone());
+    return Ok((adapters::element(declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), &[("binding", v_widgets.clone()), ("t", (if (truthy(&v_t)) { v_t.clone() } else { declared_value(proc_value(p_TranslatorRelative_translatorRelative, vec![], "translatorRelative"), p_TranslatorRelative_translatorRelative as ProcFn) })), ("validate", v_value_5.clone())], &[v_children.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -159,15 +139,11 @@ pub fn p_MockSchemaProvider_MockWidgets_value_lambda_2(bound: &[V], args: &[V]) 
 pub fn p_MockSchemaProvider_MockSchemaProvider_lambda_3(bound: &[V], args: &[V]) -> R {
     let mut v_schema = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_t_2: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
     v_t_2 = v_schema.clone();
-    if truthy(&V::Bool(truthy(&v_t_2))) {
-        v_called_1 = method_call(&v_schema, &ui_schema_rust_ds_material::lit!("get"), &[ui_schema_rust_ds_material::lit!("type")], false, false, "schema.get")?;
-        v_t_2 = v_called_1.clone();
+    if (truthy(&v_t_2)) {
+        v_t_2 = (method_call(&v_schema, &ui_schema_rust_ds_material::lit!("get"), &[ui_schema_rust_ds_material::lit!("type")], false, false, "schema.get")?);
     }
-    v_r_3 = p_UIStore_createEmptyStore(&[], &[v_t_2.clone()])?;
-    return Ok(v_r_3.clone());
+    return Ok((p_UIStore_createEmptyStore(&[], &[v_t_2.clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -175,14 +151,11 @@ pub fn p_MockSchemaProvider_MockSchemaProvider_lambda_3(bound: &[V], args: &[V])
 /// MockSchemaProvider_MockSchemaProvider_lambda_4 (packages/ao-test-helpers/src/ds-material/tests/MockSchemaProvider.tsx)
 /// @origin @ui-schema/ds-material@0.0.0/tests/MockSchemaProvider.mock.tsx:41#MockSchemaProvider_MockSchemaProvider_lambda_4
 pub fn p_MockSchemaProvider_MockSchemaProvider_lambda_4(bound: &[V], args: &[V]) -> R {
-    let mut v_actions = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_actions: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_setStore = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_fn_2: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    v_fn_2 = p_storeUpdater_storeUpdater_value(&[], &[])?;
-    v_called_3 = call_text(&v_fn_2, &[v_actions.clone()], "fn_2")?;
-    v_called_1 = call_text(&v_setStore, &[v_called_3.clone()], "setStore")?;
+    v_called_1 = call_text(&v_setStore, &[(call_text(&(p_storeUpdater_storeUpdater_value(&[], &[])?), &[v_actions.clone()], "fn_2")?)], "setStore")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -191,15 +164,13 @@ pub fn p_MockSchemaProvider_MockSchemaProvider_lambda_4(bound: &[V], args: &[V])
 /// validate (made once)
 /// @origin @ui-schema/ds-material@0.0.0/tests/MockSchemaProvider.mock.tsx:27#validate (made once)
 pub fn p_MockSchemaProvider_validate_value(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_validate_value"))?) {
         return Ok(property(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_validate_value"))?);
     } else {
-        v_value_1 = p_StandardValidators_standardValidators_value(&[], &[])?;
-        v_r_2 = p_Validator_Validator(&[], &[v_value_1.clone()])?;
-        let _ = put(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_validate_value"), member(&v_r_2, &ui_schema_rust_ds_material::lit!("validate"))?).map(|_| V::Null)?;
+        v_r_2 = p_Validator_Validator(&[], &[(p_StandardValidators_standardValidators_value(&[], &[])?)])?;
+        let _ = put(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_validate_value"), member_lit(&v_r_2, "validate")?).map(|_| V::Null)?;
         return Ok(property(&v_app, &ui_schema_rust_ds_material::lit!("MockSchemaProvider_validate_value"))?);
     }
     #[allow(unreachable_code)]

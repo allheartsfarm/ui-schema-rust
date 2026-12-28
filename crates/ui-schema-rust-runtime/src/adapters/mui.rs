@@ -12,7 +12,7 @@ use std::collections::HashMap;
 
 thread_local! {
     // one value per export for good: a component's identity places its state in the tree, so it never changes
-    static MADE: RefCell<HashMap<String, V>> = RefCell::new(HashMap::new());
+    static MADE: RefCell<crate::adapters::reads::FxMap<String, V>> = RefCell::new(Default::default());
     // the contexts Material UI's parts share: form control, radio group, accordion
     static CONTEXTS: RefCell<HashMap<&'static str, V>> = RefCell::new(HashMap::new());
 }
@@ -71,7 +71,7 @@ fn component(export: &str, kind: &str) -> V {
         // components, so the ref React hands them (second argument) goes on the element they draw
         if matches!(k.as_str(), "button" | "block") {
             let render = native(move |args| {
-                let el = render_kind(&k, &e, &arg(args, 0))?;
+                let el = forward_handlers(&arg(args, 0), render_kind(&k, &e, &arg(args, 0)))?;
                 let rf = match arg(args, 1) { r @ (V::Obj(_) | V::Func(_)) => r, _ => p(&arg(args, 0), "ref") };
                 if matches!(rf, V::Obj(_) | V::Func(_)) { put(&el, &s("ref"), rf)?; }
                 Ok(el)
@@ -80,12 +80,30 @@ fn component(export: &str, kind: &str) -> V {
         }
         native(move |args| {
             // a ref handed to the component goes on the element it draws (as MUI forwards refs to its root)
-            let (props, el) = (arg(args, 0), render_kind(&k, &e, &arg(args, 0))?);
+            let props = arg(args, 0);
+            let el = forward_handlers(&props, render_kind(&k, &e, &props))?;
             let rf = p(&props, "ref");
             if matches!(rf, V::Obj(_) | V::Func(_)) { if let V::Obj(o) = &el { if matches!(o.borrow().get("ref"), None | Some(V::Null) | Some(V::Undef)) { o.borrow_mut().set("ref", rf); } } }
             Ok(el)
         })
     })
+}
+// Material UI hands the props a component doesn't use to its root element (`...other`), handlers included: a handler
+// the answer above didn't place (onFocus, onBlur, onKeyDown, onMouseEnter, onContextMenu, a TextField's onClick ...)
+// goes on the root element it drew, where the shell raises it (adapters/events.rs: on the root itself, or bubbling up
+// from the input inside it). onChange and onInput stay where the answer put them (a control's own change, wrapped).
+fn forward_handlers(props: &V, drawn: R) -> R {
+    let root = drawn?;
+    let (V::Obj(given), V::Obj(rp)) = (props, &p(&root, "props")) else { return Ok(root) };
+    if !matches!(p(&root, "type"), V::Str(_)) { return Ok(root); }
+    let hand: Vec<(String, V)> = { let g = given.borrow(); g.keys.iter().zip(&g.vals).filter(|(k, v)| k.len() > 2 && k.starts_with("on") && k.as_bytes()[2].is_ascii_uppercase() && !matches!(&k[..], "onChange" | "onInput") && matches!(v, V::Func(_))).map(|(k, v)| (k.to_string(), v.clone())).collect() };
+    if hand.is_empty() { return Ok(root); }
+    // a disabled component takes no pointer events (Material UI's pointer-events: none)
+    let off = truthy(&p(props, "disabled"));
+    let hand: Vec<(String, V)> = hand.into_iter().filter(|(k, _)| !(off && (k.starts_with("onClick") || k.starts_with("onMouse") || k.starts_with("onPointer") || k.starts_with("onDoubleClick") || k.starts_with("onContextMenu")))).collect();
+    let mut rp = rp.borrow_mut();
+    for (k, v) in hand { if matches!(rp.get(&k), None | Some(V::Undef)) { rp.set(&k, v); } }
+    Ok(root)
 }
 fn context(name: &'static str) -> V {
     if let Some(v) = CONTEXTS.with(|c| c.borrow().get(name).cloned()) { return v; }
@@ -315,7 +333,7 @@ fn select(export: &str, props: &V, sel: &V, disabled: bool) -> R {
     child_list(&children(props), &mut kids);
     let user = p(props, "onChange");
     let change = native(move |args| { let ev = arg(args, 0); let v = target(&ev, "value")?; if let Some(set) = &set { call(set, &[v])?; } if let V::Func(_) = &user { call(&user, &[ev, V::Undef])?; } Ok(V::Undef) });
-    drawn(export, "ao-select", vec![("value", value), ("multiple", V::Bool(multiple)), ("disabled", V::Bool(disabled)), ("name", p(props, "name")), ("aria-label", p(props, "aria-label")), ("onChange", change)], kids)
+    drawn(export, "ao-select", vec![("value", value), ("multiple", V::Bool(multiple)), ("disabled", V::Bool(disabled)), ("name", p(props, "name")), ("variant", p(props, "variant")), ("size", p(props, "size")), ("aria-label", p(props, "aria-label")), ("onChange", change)], kids)
 }
 
 // Checkbox, Switch, Radio: onChange(event, checked); a Radio in a RadioGroup is checked by the group's value and
@@ -364,7 +382,9 @@ fn table_cell(export: &str, props: &V, kids: Vec<V>) -> R {
     let own = p(props, "component");
     let tag = match &own { V::Str(c) => c.to_string(), _ => (if head { "th" } else { "td" }).to_string() };
     let scope = if !given(&own) && head { s("col") } else { p(props, "scope") };
-    drawn(export, &tag, vec![("colSpan", p(props, "colSpan")), ("scope", scope), ("style", p(props, "style")), ("align", p(props, "align"))], kids)
+    // its own padding from sx (a design's dense cells: "0px 4px"), else Material UI's
+    let pad = p(&p(props, "sx"), "padding");
+    drawn(export, &tag, vec![("colSpan", p(props, "colSpan")), ("scope", scope), ("style", p(props, "style")), ("align", p(props, "align")), ("padding", pad)], kids)
 }
 // TablePagination: rows per page, "from–to of count", and the page buttons (its ActionsComponent when given)
 fn pagination(props: &V) -> R {
@@ -384,7 +404,7 @@ fn pagination(props: &V) -> R {
         let mut pick = vec![el("p", vec![("id", label_id.clone())], vec![first(&[p(props, "labelRowsPerPage"), s("Rows per page:")])])?];
         let opts: Vec<V> = options.iter().map(|o| { let (v, label) = match o { V::Obj(_) => (p(o, "value"), p(o, "label")), _ => (o.clone(), o.clone()) }; el("ao-option", vec![("value", v)], vec![label]) }).collect::<Result<_, _>>()?;
         let user = p(props, "onRowsPerPageChange");
-        pick.push(drawn("Select", "ao-select", vec![("value", n(per)), ("aria-labelledby", label_id), ("onChange", native(move |args| if let V::Func(_) = &user { call(&user, args) } else { Ok(V::Undef) }))], opts)?);
+        pick.push(drawn("Select", "ao-select", vec![("value", n(per)), ("variant", s("standard")), ("aria-labelledby", label_id), ("onChange", native(move |args| if let V::Func(_) = &user { call(&user, args) } else { Ok(V::Undef) }))], opts)?);
         // the label and its select 8px apart, the row's parts 16px apart with 8px at its sides (the Material 3 design's
         // table pages, adapters/design/material3)
         kids.push(el("ao-row", vec![("justify", s("start")), ("gap", n(8.0))], pick)?);

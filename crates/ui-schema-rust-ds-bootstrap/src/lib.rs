@@ -34,6 +34,8 @@ pub mod __translated {
     pub fn class_new(id: &str, args: &[crate::rt::V]) -> crate::rt::R { crate::register(); ui_schema_rust_runtime::support::__translated::class_new(id, args) }
 }
 
+mod ds_bootstrap;
+pub use ds_bootstrap::*;
 
 /// Joins this crate's model (after its dependencies') to the runtime's registry; the typed calls do it themselves.
 pub fn register() {

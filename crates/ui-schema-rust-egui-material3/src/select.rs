@@ -779,12 +779,15 @@ impl Widget for MaterialSelect<'_> {
                                     let is_highlighted = state.highlighted == Some(index);
                                     // ao patch (select-highlighted-option): with nothing chosen yet, the highlighted
                                     // option is the selected one, as a single-select list box's focused option is
+                                    // (Material Web); a look whose highlighted option has focus only (Material UI)
+                                    // turns this off for the frame with the context's "ao-select-highlight-selects"
+                                    let highlight_selects = ui.ctx().data(|d| d.get_temp::<bool>(egui::Id::new("ao-select-highlight-selects"))).unwrap_or(true);
                                     crate::a11y::toggle(
                                         &item,
                                         egui::Role::ListBoxOption,
                                         true,
                                         &option.text,
-                                        is_selected || (selected_now.is_none() && is_highlighted),
+                                        is_selected || (highlight_selects && selected_now.is_none() && is_highlighted),
                                     );
                                     let text_color = if is_selected {
                                         ui.painter().rect_filled(

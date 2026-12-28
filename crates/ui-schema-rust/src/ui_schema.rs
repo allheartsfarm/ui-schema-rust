@@ -8,6 +8,287 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextOrNumberOrBool {
+    Text(String),
+    Number(f64),
+    Bool(bool),
+}
+impl FromJs for TextOrNumberOrBool {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrNumberOrBool::Text(x)); }
+        if let Ok(x) = <f64>::from_js(v) { return Ok(TextOrNumberOrBool::Number(x)); }
+        if let Ok(x) = <bool>::from_js(v) { return Ok(TextOrNumberOrBool::Bool(x)); }
+        Err(support::Error::wrong_type("one of Text, Number, Bool", v))
+    }
+}
+impl IntoJs for TextOrNumberOrBool {
+    fn into_js(self) -> V { match self { TextOrNumberOrBool::Text(x) => x.into_js(), TextOrNumberOrBool::Number(x) => x.into_js(), TextOrNumberOrBool::Bool(x) => x.into_js() } }
+}
+
+/// TypeScript `BranchType` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BranchType {
+    pub type_: Option<String>,
+    pub value: Option<Value>,
+    pub ancestor: Option<Value>,
+    pub dialect: Option<String>,
+    pub location: Vec<Key>,
+    pub instance_location: Vec<Value>,
+    pub root: Value,
+    pub canonical: Option<Value>,
+    pub children: Option<support::Map<Value>>,
+    pub reference: Option<Value>,
+}
+impl FromJs for BranchType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(BranchType { type_: <Option<String>>::from_js(&support::field(v, "type"))?, value: <Option<Value>>::from_js(&support::field(v, "value"))?, ancestor: <Option<Value>>::from_js(&support::field(v, "ancestor"))?, dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, location: <Vec<Key>>::from_js(&support::field(v, "location"))?, instance_location: <Vec<Value>>::from_js(&support::field(v, "instanceLocation"))?, root: <Value>::from_js(&support::field(v, "root"))?, canonical: <Option<Value>>::from_js(&support::field(v, "canonical"))?, children: <Option<support::Map<Value>>>::from_js(&support::field(v, "children"))?, reference: <Option<Value>>::from_js(&support::field(v, "reference"))? })
+    }
+}
+impl IntoJs for BranchType {
+    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("value", self.value.into_js()), ("ancestor", self.ancestor.into_js()), ("dialect", self.dialect.into_js()), ("location", self.location.into_js()), ("instanceLocation", self.instance_location.into_js()), ("root", self.root.into_js()), ("canonical", self.canonical.into_js()), ("children", self.children.into_js()), ("reference", self.reference.into_js())]) }
+}
+impl BranchType {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `GetFieldsOptionsResource` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GetFieldsOptionsResource {
+    pub find_ref: Value,
+}
+impl FromJs for GetFieldsOptionsResource {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GetFieldsOptionsResource { find_ref: <Value>::from_js(&support::field(v, "findRef"))? })
+    }
+}
+impl IntoJs for GetFieldsOptionsResource {
+    fn into_js(self) -> V { support::object(false, vec![("findRef", self.find_ref.into_js())]) }
+}
+impl GetFieldsOptionsResource {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `GetFieldsOptions` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GetFieldsOptions {
+    pub resource: Option<GetFieldsOptionsResource>,
+}
+impl FromJs for GetFieldsOptions {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GetFieldsOptions { resource: <Option<GetFieldsOptionsResource>>::from_js(&support::field(v, "resource"))? })
+    }
+}
+impl IntoJs for GetFieldsOptions {
+    fn into_js(self) -> V { support::object(false, vec![("resource", self.resource.into_js())]) }
+}
+impl GetFieldsOptions {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `WidgetMatch` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WidgetMatch {
+    pub widget: Value,
+    pub scope: String,
+    pub id: String,
+}
+impl FromJs for WidgetMatch {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetMatch { widget: <Value>::from_js(&support::field(v, "Widget"))?, scope: <String>::from_js(&support::field(v, "scope"))?, id: <String>::from_js(&support::field(v, "id"))? })
+    }
+}
+impl IntoJs for WidgetMatch {
+    fn into_js(self) -> V { support::object(false, vec![("Widget", self.widget.into_js()), ("scope", self.scope.into_js()), ("id", self.id.into_js())]) }
+}
+impl WidgetMatch {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `ResolveSchemaOptionsResource` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ResolveSchemaOptionsResource {
+    pub find_ref: Value,
+}
+impl FromJs for ResolveSchemaOptionsResource {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResolveSchemaOptionsResource { find_ref: <Value>::from_js(&support::field(v, "findRef"))? })
+    }
+}
+impl IntoJs for ResolveSchemaOptionsResource {
+    fn into_js(self) -> V { support::object(false, vec![("findRef", self.find_ref.into_js())]) }
+}
+impl ResolveSchemaOptionsResource {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `ResolveSchemaOptions` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ResolveSchemaOptions {
+    pub resource: Option<ResolveSchemaOptionsResource>,
+}
+impl FromJs for ResolveSchemaOptions {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResolveSchemaOptions { resource: <Option<ResolveSchemaOptionsResource>>::from_js(&support::field(v, "resource"))? })
+    }
+}
+impl IntoJs for ResolveSchemaOptions {
+    fn into_js(self) -> V { support::object(false, vec![("resource", self.resource.into_js())]) }
+}
+impl ResolveSchemaOptions {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `SchemaBranchType` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SchemaBranchType {
+    pub type_: String,
+    pub value: Value,
+    pub canonical: Value,
+}
+impl FromJs for SchemaBranchType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SchemaBranchType { type_: <String>::from_js(&support::field(v, "type"))?, value: <Value>::from_js(&support::field(v, "value"))?, canonical: <Value>::from_js(&support::field(v, "canonical"))? })
+    }
+}
+impl IntoJs for SchemaBranchType {
+    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("value", self.value.into_js()), ("canonical", self.canonical.into_js())]) }
+}
+impl SchemaBranchType {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `SchemaResource` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SchemaResource {
+    pub branch: SchemaBranchType,
+    pub schemas: support::Map<SchemaBranchType>,
+    pub refs: support::Map<Vec<SchemaBranchType>>,
+    pub unresolved: Option<support::Map<Vec<SchemaBranchType>>>,
+    pub find_ref: Value,
+}
+impl FromJs for SchemaResource {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SchemaResource { branch: <SchemaBranchType>::from_js(&support::field(v, "branch"))?, schemas: <support::Map<SchemaBranchType>>::from_js(&support::field(v, "schemas"))?, refs: <support::Map<Vec<SchemaBranchType>>>::from_js(&support::field(v, "refs"))?, unresolved: <Option<support::Map<Vec<SchemaBranchType>>>>::from_js(&support::field(v, "unresolved"))?, find_ref: <Value>::from_js(&support::field(v, "findRef"))? })
+    }
+}
+impl IntoJs for SchemaResource {
+    fn into_js(self) -> V { support::object(false, vec![("branch", self.branch.into_js()), ("schemas", self.schemas.into_js()), ("refs", self.refs.into_js()), ("unresolved", self.unresolved.into_js()), ("findRef", self.find_ref.into_js())]) }
+}
+impl SchemaResource {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `ResourceFromSchemaContext` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ResourceFromSchemaContext {
+    pub dialect: Option<String>,
+    pub retrieval_uri: Option<String>,
+    pub resources: Option<support::Map<SchemaResource>>,
+}
+impl FromJs for ResourceFromSchemaContext {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResourceFromSchemaContext { dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, retrieval_uri: <Option<String>>::from_js(&support::field(v, "retrievalUri"))?, resources: <Option<support::Map<SchemaResource>>>::from_js(&support::field(v, "resources"))? })
+    }
+}
+impl IntoJs for ResourceFromSchemaContext {
+    fn into_js(self) -> V { support::object(false, vec![("dialect", self.dialect.into_js()), ("retrievalUri", self.retrieval_uri.into_js()), ("resources", self.resources.into_js())]) }
+}
+impl ResourceFromSchemaContext {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `SchemaPlugin` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SchemaPlugin {
+    pub handle: Value,
+    pub no_handle: Option<Value>,
+    pub should: Option<Value>,
+}
+impl FromJs for SchemaPlugin {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SchemaPlugin { handle: <Value>::from_js(&support::field(v, "handle"))?, no_handle: <Option<Value>>::from_js(&support::field(v, "noHandle"))?, should: <Option<Value>>::from_js(&support::field(v, "should"))? })
+    }
+}
+impl IntoJs for SchemaPlugin {
+    fn into_js(self) -> V { support::object(false, vec![("handle", self.handle.into_js()), ("noHandle", self.no_handle.into_js()), ("should", self.should.into_js())]) }
+}
+impl SchemaPlugin {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `InputProps` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct InputProps {
+    pub min_length: Option<f64>,
+    pub max_length: Option<f64>,
+    pub min: Option<Key>,
+    pub max: Option<Key>,
+    pub step: Option<Key>,
+    pub pattern: Option<String>,
+    pub type_: Option<String>,
+}
+impl FromJs for InputProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(InputProps { min_length: <Option<f64>>::from_js(&support::field(v, "minLength"))?, max_length: <Option<f64>>::from_js(&support::field(v, "maxLength"))?, min: <Option<Key>>::from_js(&support::field(v, "min"))?, max: <Option<Key>>::from_js(&support::field(v, "max"))?, step: <Option<Key>>::from_js(&support::field(v, "step"))?, pattern: <Option<String>>::from_js(&support::field(v, "pattern"))?, type_: <Option<String>>::from_js(&support::field(v, "type"))? })
+    }
+}
+impl IntoJs for InputProps {
+    fn into_js(self) -> V { support::object(false, vec![("minLength", self.min_length.into_js()), ("maxLength", self.max_length.into_js()), ("min", self.min.into_js()), ("max", self.max.into_js()), ("step", self.step.into_js()), ("pattern", self.pattern.into_js()), ("type", self.type_.into_js())]) }
+}
+impl InputProps {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextOrListOfText {
+    Text(String),
+    List(Vec<String>),
+}
+impl FromJs for TextOrListOfText {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrListOfText::Text(x)); }
+        if let Ok(x) = <Vec<String>>::from_js(v) { return Ok(TextOrListOfText::List(x)); }
+        Err(support::Error::wrong_type("one of Text, List", v))
+    }
+}
+impl IntoJs for TextOrListOfText {
+    fn into_js(self) -> V { match self { TextOrListOfText::Text(x) => x.into_js(), TextOrListOfText::List(x) => x.into_js() } }
+}
+
+/// TypeScript `WalkBranchContext` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WalkBranchContext {
+    pub dialect: Option<String>,
+    pub retrieval_uri: Option<String>,
+    pub resources: Option<Value>,
+}
+impl FromJs for WalkBranchContext {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WalkBranchContext { dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, retrieval_uri: <Option<String>>::from_js(&support::field(v, "retrievalUri"))?, resources: <Option<Value>>::from_js(&support::field(v, "resources"))? })
+    }
+}
+impl IntoJs for WalkBranchContext {
+    fn into_js(self) -> V { support::object(false, vec![("dialect", self.dialect.into_js()), ("retrievalUri", self.retrieval_uri.into_js()), ("resources", self.resources.into_js())]) }
+}
+impl WalkBranchContext {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// Original declaration: `export declare const beautifyKey: (name: string | number, tt?: tt) => string;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/beautify/beautify.ts#L62))
 pub fn beautify_key(name: impl Into<Key>, tt: Option<&Value>) -> Result<String> {
@@ -30,7 +311,7 @@ pub fn combine_schema(base_schema: &Value, sub_schema: &Value, hoist_keywords: O
 
 /// Original declaration: `export declare const createMap: (data?: object) => Map<any, any>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L76))
-pub fn create_map(data: Option<&Value>) -> Result<Value> {
+pub fn create_map(data: Option<Value>) -> Result<Value> {
     support::call(model::p_createMap_createMap, vec![data.into_js()])
 }
 
@@ -39,19 +320,19 @@ pub fn create_map(data: Option<&Value>) -> Result<Value> {
 ///
 /// Original declaration: `export declare const createMapStrict: <P extends object = object>(data: P) => NestedMap<P>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L51))
-pub fn create_map_strict(data: &Value) -> Result<Value> {
-    support::call(model::p_createMap_createMapStrict, vec![data.into_js()])
+pub fn create_map_strict<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<support::Map<Value>> {
+    support::call(model::p_createMap_createMapStrict, vec![data.into_js()]).and_then(|v| <support::Map<Value>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const createOrdered: <P extends object | any[]>(data: P) => P extends unknown[] ? List<any> : P extends object ? OrderedMap<any, any> : never;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L67))
-pub fn create_ordered(data: &Value) -> Result<Value> {
+pub fn create_ordered<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<Value> {
     support::call(model::p_createMap_createOrdered, vec![data.into_js()])
 }
 
 /// Original declaration: `export declare const createOrderedMap: (data?: object) => OrderedMap<any, any>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L73))
-pub fn create_ordered_map(data: Option<&Value>) -> Result<Value> {
+pub fn create_ordered_map(data: Option<Value>) -> Result<Value> {
     support::call(model::p_createMap_createOrderedMap, vec![data.into_js()])
 }
 
@@ -60,8 +341,8 @@ pub fn create_ordered_map(data: Option<&Value>) -> Result<Value> {
 ///
 /// Original declaration: `export declare const createOrderedMapStrict: <P extends object = object>(data: P) => NestedOrderedMap<P>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L45))
-pub fn create_ordered_map_strict(data: &Value) -> Result<Value> {
-    support::call(model::p_createMap_createOrderedMapStrict, vec![data.into_js()])
+pub fn create_ordered_map_strict<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<support::Map<Value>> {
+    support::call(model::p_createMap_createOrderedMapStrict, vec![data.into_js()]).and_then(|v| <support::Map<Value>>::from_js(&v.0))
 }
 
 /// Type inferring version
@@ -73,7 +354,7 @@ pub fn create_ordered_map_strict(data: &Value) -> Result<Value> {
 ///
 /// Original declaration: `export declare const createOrderedStrict: <P extends object | any[]>(data: P) => ValueOrImmutableOrdered<P>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L39))
-pub fn create_ordered_strict(data: &Value) -> Result<Value> {
+pub fn create_ordered_strict<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<Value> {
     support::call(model::p_createMap_createOrderedStrict, vec![data.into_js()])
 }
 
@@ -95,13 +376,13 @@ pub fn new_error_no_widget_matches(args: &[Value]) -> Result<Value> {
 ///
 /// Original declaration: `export declare function findBranch(schemaLocationPointer: string, branch: BranchType): BranchType | undefined;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaResource/SchemaResource.ts#L46))
-pub fn find_branch(schema_location_pointer: &str, branch: &Value) -> Result<Value> {
-    support::call(model::p_SchemaResource_findBranch, vec![schema_location_pointer.into_js(), branch.into_js()])
+pub fn find_branch(schema_location_pointer: &str, branch: &BranchType) -> Result<Option<BranchType>> {
+    support::call(model::p_SchemaResource_findBranch, vec![schema_location_pointer.into_js(), branch.clone().into_js()]).and_then(|v| <Option<BranchType>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare function fromJSOrdered<P>(js: P): P extends unknown[] ? List<any> : P extends object ? OrderedMap<any, any> : P;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L58))
-pub fn from_js_ordered(js: &Value) -> Result<Value> {
+pub fn from_js_ordered<P: FromJs + IntoJs + Clone + 'static>(js: P) -> Result<Value> {
     support::call(model::p_createMap_fromJSOrdered, vec![js.into_js()])
 }
 
@@ -110,7 +391,7 @@ pub fn from_js_ordered(js: &Value) -> Result<Value> {
 ///
 /// Original declaration: `export declare function fromJSOrderedStrict<P>(js: P): ValueOrImmutableOrdered<P>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L27))
-pub fn from_js_ordered_strict(js: &Value) -> Result<Value> {
+pub fn from_js_ordered_strict<P: FromJs + IntoJs + Clone + 'static>(js: P) -> Result<Value> {
     support::call(model::p_createMap_fromJSOrderedStrict, vec![js.into_js()])
 }
 
@@ -128,8 +409,8 @@ pub fn get_base_url(url: &str) -> Result<String> {
 ///
 /// Original declaration: `export declare function getFields(schema: SomeSchema, options?: { /** * Optional adapter to allow resolving references. * * Example on how it will be used: * '''js * const refSchemaBranch = resource?.findRef(schema.get('$ref')) * ''' */ resource?: { findRef: (canonicalRef: string) => { value: () => SomeSchema; } | undefined; }; }): { items: Map<any, any> | undefined; prefixItems: List<any> | undef`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/getFields/getFields.ts#L9))
-pub fn get_fields(schema: &Value, options: Option<&Value>) -> Result<Value> {
-    support::call(model::p_getFields_getFields, vec![schema.into_js(), options.into_js()])
+pub fn get_fields(schema: &support::Map<Value>, options: Option<GetFieldsOptions>) -> Result<Value> {
+    support::call(model::p_getFields_getFields, vec![schema.clone().into_js(), options.into_js()])
 }
 
 /// Original declaration: `export declare const getSchemaId: (schema: Map<unknown, unknown>) => string | undefined;`
@@ -140,7 +421,7 @@ pub fn get_schema_id(schema: &Value) -> Result<Option<String>> {
 
 /// Original declaration: `export declare const getSchemaTranslationRelative: (schema?: Map<unknown, unknown>, context?: TranslatorContext, locale?: string) => translation | undefined;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/TranslatorRelative/TranslatorRelative.ts#L4))
-pub fn get_schema_translation_relative(schema: Option<&Value>, context: Option<&Value>, locale: Option<&str>) -> Result<Value> {
+pub fn get_schema_translation_relative(schema: Option<&Value>, context: Option<support::Map<Value>>, locale: Option<&str>) -> Result<Value> {
     support::call(model::p_TranslatorRelative_getSchemaTranslationRelative, vec![schema.into_js(), context.into_js(), locale.into_js()])
 }
 
@@ -153,7 +434,7 @@ pub fn get_schema_translation_relative(schema: Option<&Value>, context: Option<&
 ///
 /// Original declaration: `export declare const getTranslatableEnum: (value: string | number | boolean | null) => string | number;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/getTranslatableEnum/getTranslatableEnum.ts#L9))
-pub fn get_translatable_enum(value: &Value) -> Result<Key> {
+pub fn get_translatable_enum(value: Option<TextOrNumberOrBool>) -> Result<Key> {
     support::call(model::p_getTranslatableEnum_getTranslatableEnum, vec![value.into_js()]).and_then(|v| <Key>::from_js(&v.0))
 }
 
@@ -201,8 +482,8 @@ pub fn is_some_schema(schema: &Value) -> Result<bool> {
 ///
 /// Original declaration: `export declare function keysToName(keys: List<unknown> | unknown[], rootName?: string): string;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/keysToName/keysToName.ts#L8))
-pub fn keys_to_name(keys: &Value, root_name: Option<&str>) -> Result<String> {
-    support::call(model::p_keysToName_keysToName, vec![keys.into_js(), root_name.into_js()]).and_then(|v| <String>::from_js(&v.0))
+pub fn keys_to_name(keys: &[Value], root_name: Option<&str>) -> Result<String> {
+    support::call(model::p_keysToName_keysToName, vec![support::list(keys.into_js()), root_name.into_js()]).and_then(|v| <String>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare function makeCanonical({ schema, ancestorCanonical, ancestorLocation, location, retrievalUri, }: { schema: any; ancestorCanonical: BranchType['canonical'] | undefined; ancestorLocation: LocationPath | undefined; location: LocationPath; /** * @todo should only the first one use it? what for external resources which don't include an $id? */ retrievalUri?: string; }): { canonical: stri`
@@ -221,30 +502,30 @@ pub fn make_canonical(options: &Value) -> Result<Value> {
 ///
 /// Original declaration: `export declare const makeTranslator: <TTranslation extends translation = translation>(dictionary: TranslatorDictionary<TTranslation>, locale?: string) => Translator<TTranslation>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Translator/makeTranslator.ts#L14))
-pub fn make_translator(dictionary: &Value, locale: Option<&str>) -> Result<Value> {
-    support::call(model::p_makeTranslator_makeTranslator, vec![dictionary.into_js(), locale.into_js()])
+pub fn make_translator(dictionary: &support::Map<Value>, locale: Option<&str>) -> Result<Value> {
+    support::call(model::p_makeTranslator_makeTranslator, vec![dictionary.clone().into_js(), locale.into_js()])
 }
 
 /// Original declaration: `export declare function matchWidget<TW extends {} = {}, W extends WidgetsBindingRoot<TW> = WidgetsBindingRoot<TW>>({ widgetName, schemaType, widgets, }: { widgetName: string | undefined; schemaType: SchemaTypesType; widgets?: W | undefined; }): WidgetMatch<TW> | null;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/matchWidget/matchWidget.ts#L12))
-pub fn match_widget(options: &Value) -> Result<Value> {
-    support::call(model::p_matchWidget_matchWidget, vec![options.into_js()])
+pub fn match_widget(options: &Value) -> Result<Option<WidgetMatch>> {
+    support::call(model::p_matchWidget_matchWidget, vec![options.into_js()]).and_then(|v| <Option<WidgetMatch>>::from_js(&v.0))
 }
 
 /// Merges schema `b` into `a`
 ///
 /// Original declaration: `export declare const mergeSchema: <TSchema extends Map<unknown, unknown>>(aSchema: TSchema, bSchema?: Map<unknown, unknown>) => TSchema;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/mergeSchema/mergeSchema.ts#L6))
-pub fn merge_schema(a_schema: &Value, b_schema: Option<&Value>) -> Result<Value> {
-    support::call(model::p_mergeSchema_mergeSchema, vec![a_schema.into_js(), b_schema.into_js()])
+pub fn merge_schema<TSchema: FromJs + IntoJs + Clone + 'static>(a_schema: TSchema, b_schema: Option<&Value>) -> Result<TSchema> {
+    support::call(model::p_mergeSchema_mergeSchema, vec![a_schema.into_js(), b_schema.into_js()]).and_then(|v| <TSchema>::from_js(&v.0))
 }
 
 /// Map and List compatible 'switch place of item' function
 ///
 /// Original declaration: `export declare const moveItem: (value: List<any>, oldI: number, newI: number) => List<any>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/moveItem/moveItem.ts#L6))
-pub fn move_item(value: &Value, old_i: f64, new_i: f64) -> Result<Value> {
-    support::call(model::p_moveItem_moveItem, vec![value.into_js(), old_i.into_js(), new_i.into_js()])
+pub fn move_item(value: &[Value], old_i: f64, new_i: f64) -> Result<Vec<Value>> {
+    support::call(model::p_moveItem_moveItem, vec![support::list(value.into_js()), old_i.into_js(), new_i.into_js()]).and_then(|v| <Vec<Value>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const resolveCanonicalId: ({ id, parent, retrievalUri, }: { id: string; parent?: { canonical?: string; }; retrievalUri?: string; }) => string;`
@@ -269,8 +550,8 @@ pub fn resolve_canonical_id(options: &Value) -> Result<String> {
 ///
 /// Original declaration: `export declare function resolveSchema(schema: SomeSchema, options?: { resource?: { findRef: (canonicalRef: string) => { value: () => SomeSchema; } | undefined; }; }): SomeSchema;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/getFields/getFields.ts#L252))
-pub fn resolve_schema(schema: &Value, options: Option<&Value>) -> Result<Value> {
-    support::call(model::p_getFields_resolveSchema, vec![schema.into_js(), options.into_js()])
+pub fn resolve_schema(schema: &support::Map<Value>, options: Option<ResolveSchemaOptions>) -> Result<support::Map<Value>> {
+    support::call(model::p_getFields_resolveSchema, vec![schema.clone().into_js(), options.into_js()]).and_then(|v| <support::Map<Value>>::from_js(&v.0))
 }
 
 /// Creates a `SchemaResource` object from a given schema, recursively walking its branches
@@ -291,13 +572,13 @@ pub fn resolve_schema(schema: &Value, options: Option<&Value>) -> Result<Value> 
 ///
 /// Original declaration: `export declare function resourceFromSchema(schema: any, context?: { dialect?: string; retrievalUri?: string; resources?: Record<string, SchemaResource>; }): SchemaResource;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaResource/SchemaResource.ts#L79))
-pub fn resource_from_schema(schema: &Value, context: Option<&Value>) -> Result<Value> {
-    support::call(model::p_SchemaResource_resourceFromSchema, vec![schema.into_js(), context.into_js()])
+pub fn resource_from_schema(schema: &Value, context: Option<ResourceFromSchemaContext>) -> Result<SchemaResource> {
+    support::call(model::p_SchemaResource_resourceFromSchema, vec![schema.into_js(), context.into_js()]).and_then(|v| <SchemaResource>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const SchemaPluginStack: <TProps extends SchemaPluginProps>(props: TProps, schemaPlugins: SchemaPlugin<TProps>[]) => TProps;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaPluginStack/SchemaPluginStack.ts#L3))
-pub fn schema_plugin_stack(props: &Value, schema_plugins: &Value) -> Result<Value> {
+pub fn schema_plugin_stack<TProps: FromJs + IntoJs + Clone + 'static>(props: TProps, schema_plugins: &[SchemaPlugin]) -> Result<Value> {
     support::call(model::p_SchemaPluginStack_SchemaPluginStack, vec![props.into_js(), schema_plugins.into_js()])
 }
 
@@ -309,8 +590,8 @@ pub fn schema_plugin_stack(props: &Value, schema_plugins: &Value) -> Result<Valu
 ///
 /// Original declaration: `export declare const schemaRulesToNative: (schema: SomeSchema) => InputProps;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaRulesToNative/schemaRulesToNative.ts#L20))
-pub fn schema_rules_to_native(schema: &Value) -> Result<Value> {
-    support::call(model::p_schemaRulesToNative_schemaRulesToNative, vec![schema.into_js()])
+pub fn schema_rules_to_native(schema: &support::Map<Value>) -> Result<InputProps> {
+    support::call(model::p_schemaRulesToNative_schemaRulesToNative, vec![schema.clone().into_js()]).and_then(|v| <InputProps>::from_js(&v.0))
 }
 
 /// Checks if a given schema type matches a single expected type.
@@ -323,7 +604,7 @@ pub fn schema_rules_to_native(schema: &Value) -> Result<Value> {
 ///
 /// Original declaration: `export declare const schemaTypeIs: (isType: SchemaTypesType, expectedType: string) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaTypeIs/schemaTypeIs.ts#L13))
-pub fn schema_type_is(is_type: &Value, expected_type: &str) -> Result<bool> {
+pub fn schema_type_is(is_type: Option<TextOrListOfText>, expected_type: &str) -> Result<bool> {
     support::call(model::p_schemaTypeIs_schemaTypeIs, vec![is_type.into_js(), expected_type.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -338,7 +619,7 @@ pub fn schema_type_is(is_type: &Value, expected_type: &str) -> Result<bool> {
 ///
 /// Original declaration: `export declare const schemaTypeIsAny: (isType: SchemaTypesType, expectedTypes: string[]) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaTypeIs/schemaTypeIs.ts#L36))
-pub fn schema_type_is_any(is_type: &Value, expected_types: &[&str]) -> Result<bool> {
+pub fn schema_type_is_any(is_type: Option<TextOrListOfText>, expected_types: &[&str]) -> Result<bool> {
     support::call(model::p_schemaTypeIs_schemaTypeIsAny, vec![is_type.into_js(), expected_types.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -356,7 +637,7 @@ pub fn schema_type_is_any(is_type: &Value, expected_types: &[&str]) -> Result<bo
 ///
 /// Original declaration: `export declare function schemaTypeIsDistinct(isType: SchemaTypesType, expectedType: string, ignoreTypes?: null | Set<string>): boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaTypeIsDistinct/schemaTypeIsDistinct.ts#L17))
-pub fn schema_type_is_distinct(is_type: &Value, expected_type: &str, ignore_types: Option<&Value>) -> Result<bool> {
+pub fn schema_type_is_distinct(is_type: Option<TextOrListOfText>, expected_type: &str, ignore_types: Option<support::Set<String>>) -> Result<bool> {
     support::call(model::p_schemaTypeIsDistinct_schemaTypeIsDistinct, vec![is_type.into_js(), expected_type.into_js(), ignore_types.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -368,7 +649,7 @@ pub fn schema_type_is_distinct(is_type: &Value, expected_type: &str, ignore_type
 ///
 /// Original declaration: `export declare const schemaTypeIsNumeric: (type: SchemaTypesType) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaTypeIs/schemaTypeIs.ts#L24))
-pub fn schema_type_is_numeric(type_: &Value) -> Result<bool> {
+pub fn schema_type_is_numeric(type_: Option<TextOrListOfText>) -> Result<bool> {
     support::call(model::p_schemaTypeIs_schemaTypeIsNumeric, vec![type_.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -418,8 +699,8 @@ pub fn schema_type_to_distinct(schema_type: &Value, no_input_types: Option<&[&st
 
 /// Original declaration: `export declare const sortScalarList: <L extends List<any> = List<any>>(list: L) => L;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/sortScalarList/sortScalarList.ts#L3))
-pub fn sort_scalar_list(list: &Value) -> Result<Value> {
-    support::call(model::p_sortScalarList_sortScalarList, vec![list.into_js()])
+pub fn sort_scalar_list<L: FromJs + IntoJs + Clone + 'static>(list: L) -> Result<L> {
+    support::call(model::p_sortScalarList_sortScalarList, vec![list.into_js()]).and_then(|v| <L>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const translatorRelative: Translator;`
@@ -455,6 +736,6 @@ pub fn new_validator_output(args: &[Value]) -> Result<Value> {
 ///
 /// Original declaration: `export declare function walkBranch(branch: any, context: { dialect?: string; retrievalUri?: string; resources?: any; }, { onSchema, onRef, }: { onSchema: (branch: SchemaBranchType) => void; onRef: (canonicalRef: string) => void; }): BranchType;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaResource/walkBranch.ts#L83))
-pub fn walk_branch(branch: &Value, context: &Value, options: &Value) -> Result<Value> {
-    support::call(model::p_walkBranch_walkBranch, vec![branch.into_js(), context.into_js(), options.into_js()])
+pub fn walk_branch(branch: &Value, context: &WalkBranchContext, options: &Value) -> Result<BranchType> {
+    support::call(model::p_walkBranch_walkBranch, vec![branch.into_js(), context.clone().into_js(), options.into_js()]).and_then(|v| <BranchType>::from_js(&v.0))
 }

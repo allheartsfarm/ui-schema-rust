@@ -21,7 +21,14 @@ fn text(props: &[(String, V)], k: &str) -> String { match prop(props, k) { None 
 fn num(props: &[(String, V)], k: &str) -> Option<i64> { match prop(props, k) { Some(V::Num(x)) => Some(*x as i64), _ => None } }
 fn text_of(nodes: &[Node]) -> String { nodes.iter().map(|n| match n { Node::Text(t) => t.clone(), Node::Tag { kids, .. } => text_of(kids) }).collect() }
 fn fire(props: &[(String, V)], name: &str, arg: V) -> Result<(), V> { if let Some(f @ V::Func(_)) = prop(props, name) { call(f, &[arg])?; } Ok(()) }
-const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// a date of the field's day (and time) written in its language by a Luxon format (AdapterLuxon's fullDate "DD",
+// fullTime "t", monthAndYear "LLLL yyyy")
+fn written(props: &[(String, V)], y: i64, m: i64, d: i64, h: i64, mi: i64, fmt: &str) -> String {
+    use crate::adapters::dates::{self, Dt, Parts};
+    let locale = match prop(props, "locale") { Some(V::Str(l)) => l.to_string(), _ => "en-US".into() };
+    let ts = dates::ts_of(&Parts { year: y, month: m, day: d, hour: h, minute: mi, second: 0, ms: 0 }, 0);
+    dates::format_dt(&Dt { locale, ..Dt::utc(ts) }, fmt)
+}
 
 // ---- dates ---------------------------------------------------------------------------------------------------------
 #[derive(Clone, Default)]
@@ -52,7 +59,7 @@ pub fn draw_date(ui: &mut egui::Ui, props: &[(String, V)], kids: &[Node]) -> Res
                     // a whole text at once (typed over a selection, pasted): given as it is; key by key: once it reads
                     // as a whole valid value, or is empty
                     let whole = ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Paste(_)) || matches!(e, egui::Event::Text(x) if x.chars().count() > 1)));
-                    let valid = t.is_empty() || crate::adapters::dates::parse(&t, &text(props, "read"), 0.0).is_valid();
+                    let valid = t.is_empty() || crate::adapters::dates::parse_in(&t, &text(props, "read"), 0.0, &text(props, "locale")).is_valid();
                     if whole || valid { commit = Some(obj(vec![("text", s(&t))])); st.buffer = None; } else { st.buffer = Some(t.clone()); }
                 }
                 if r.lost_focus() { st.buffer = None; }
@@ -81,10 +88,13 @@ pub fn draw_date(ui: &mut egui::Ui, props: &[(String, V)], kids: &[Node]) -> Res
         if enabled && !read_only {
             if variant == "static" { views(ui, &mut st, &mut commit); }
             else if st.open {
-                let at = control.as_ref().map(|r: &Response| r.rect.left_bottom()).unwrap_or(ui.cursor().min);
-                egui::Area::new(id.with("popup")).order(egui::Order::Foreground).fixed_pos(at).show(ui.ctx(), |ui| {
-                    egui::Frame::popup(ui.style()).show(ui, |ui| views(ui, &mut st, &mut commit));
-                });
+                // below the field, by the overlay rules every popup shares (adapters/overlay.rs): Escape or a press
+                // outside closes it, focus goes back to the field; a mobile picker's dialog is modal
+                use crate::adapters::overlay;
+                let anchor = control.as_ref().map(|r: &Response| r.rect).unwrap_or(egui::Rect::from_min_size(ui.cursor().min, egui::Vec2::ZERO));
+                let spec = overlay::Spec::below(anchor, variant == "mobile");
+                let (_, closed) = overlay::show(ui.ctx(), id.with("popup"), &spec, |ui| { egui::Frame::popup(ui.style()).show(ui, |ui| views(ui, &mut st, &mut commit)); });
+                if closed.is_some() { st.open = false; } else if !st.open { overlay::close(ui.ctx(), id.with("popup")); }
             }
         }
         if let Some(h) = prop(props, "helperText").filter(|h| !matches!(h, V::Undef | V::Null)) { ui.label(egui::RichText::new(to_str(h)?).small()); }
@@ -96,12 +106,12 @@ pub fn draw_date(ui: &mut egui::Ui, props: &[(String, V)], kids: &[Node]) -> Res
 }
 fn date_name(props: &[(String, V)]) -> String {
     let (y, m, d) = (num(props, "year").unwrap_or(0), num(props, "month").unwrap_or(1), num(props, "day").unwrap_or(1));
-    format!("{} {}, {}", &MONTHS[(m - 1).clamp(0, 11) as usize][..3], d, y)
+    written(props, y, m.clamp(1, 12), d, 0, 0, "DD")
 }
 fn time_name(props: &[(String, V)]) -> String {
     let (h, m) = (num(props, "hour").unwrap_or(0), num(props, "minute").unwrap_or(0));
     // Material UI names it with the adapter's fullTime (Luxon's "t": the locale's clock, 12-hour in en-US) whatever `ampm` says
-    format!("{}:{:02} {}", if h % 12 == 0 { 12 } else { h % 12 }, m, if h < 12 { "AM" } else { "PM" })
+    written(props, 2000, 1, 1, h, m, "t")
 }
 // a month's days as buttons, with the previous and next month; answers the picked day
 fn calendar(ui: &mut egui::Ui, props: &[(String, V)], st: &mut DateState) -> Option<V> {
@@ -111,7 +121,7 @@ fn calendar(ui: &mut egui::Ui, props: &[(String, V)], st: &mut DateState) -> Opt
     // Material UI's header: the month, the switch to the year view, then the month arrows
     let mut switch = false;
     ui.horizontal(|ui| {
-        ui.label(format!("{} {}", MONTHS[(m - 1) as usize], y));
+        ui.label(written(props, y, m, 1, 0, 0, "LLLL yyyy"));
         let view = ui.button(if st.years { "▴" } else { "▾" });
         let name = if st.years { "year view is open, switch to calendar view" } else { "calendar view is open, switch to year view" };
         ui.ctx().accesskit_node_builder(view.id, |n| n.set_label(name));

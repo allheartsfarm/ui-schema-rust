@@ -54,17 +54,19 @@ fn picker_kind(name: &str) -> Option<(&'static str, &'static str)> {
 fn context() -> V { made("$$context", || react::port("react.createContext", &[V::Null]).and_then(|r| r.ok()).unwrap_or(V::Null)) }
 
 // ---- the adapter's utils -------------------------------------------------------------------------------------------
-/// AdapterLuxon's utils over the Rust date engine (locale en-US)
-fn utils() -> V {
-    made("$$utils", || {
-        let u = obj(vec![("lib", s("luxon")), ("locale", s("en-US"))]);
+/// AdapterLuxon's utils over the Rust date engine, in a language (adapterLocale; en-US when none)
+fn utils(locale: &str) -> V {
+    let loc = locale.to_string();
+    made(&format!("$$utils {locale}"), move || {
+        let u = obj(vec![("lib", s("luxon")), ("locale", s(&loc))]);
         let add = |name: &str, f: fn(&[V]) -> R| { let _ = put(&u, &s(name), native(f)); };
-        add("parse", |a| { let t = to_str(&arg(a, 0)).unwrap_or_default(); if t.is_empty() { return Ok(V::Null); } Ok(dates::parse_value(&t, &to_str(&arg(a, 1)).unwrap_or_default())) });
-        add("formatByString", |a| Ok(s(&dates::format_dt(&date_of(&arg(a, 0))?, &to_str(&arg(a, 1)).unwrap_or_default()))));
+        let add_in = |name: &str, f: fn(&str, &[V]) -> R| { let l = loc.clone(); let _ = put(&u, &s(name), native(move |a| f(&l, a))); };
+        add_in("parse", |l, a| { let t = to_str(&arg(a, 0)).unwrap_or_default(); if t.is_empty() { return Ok(V::Null); } Ok(dates::parse_value_in(&t, &to_str(&arg(a, 1)).unwrap_or_default(), l)) });
+        add_in("formatByString", |l, a| Ok(s(&dates::format_dt(&Dt { locale: l.to_string(), ..date_of(&arg(a, 0))? }, &to_str(&arg(a, 1)).unwrap_or_default()))));
         add("isValid", |a| Ok(V::Bool(dates::of(&arg(a, 0)).map(|d| d.is_valid()).unwrap_or(false))));
         add("date", |a| Ok(match arg(a, 0) { V::Null => V::Null, V::Undef => dates::now_value(), V::Str(t) => dates::parse_value(&t, "yyyy-MM-dd'T'HH:mm:ss.SSSZZ"), v => v }));
-        add("getCurrentLocaleCode", |_| Ok(s("en-US")));
-        add("is12HourCycleInCurrentLocale", |_| Ok(V::Bool(true)));
+        add_in("getCurrentLocaleCode", |l, _| Ok(s(l)));
+        add_in("is12HourCycleInCurrentLocale", |l, _| Ok(V::Bool(dates::loc_of(l).hour12)));
         add("toJsDate", |a| Ok(n(date_of(&arg(a, 0))?.ts)));
         add("isEqual", |a| Ok(V::Bool(match (dates::of(&arg(a, 0)), dates::of(&arg(a, 1))) { (None, None) => matches!((arg(a, 0), arg(a, 1)), (V::Null, V::Null)), (Some(x), Some(y)) => x.ts == y.ts, _ => false })));
         let _ = put(&u, &s("formats"), obj(vec![("keyboardDate", s("D")), ("fullTime12h", s("hh:mm a")), ("fullTime24h", s("HH:mm")), ("year", s("yyyy")), ("month", s("LLLL")), ("dayOfMonth", s("d"))]));
@@ -80,20 +82,33 @@ fn localization_provider(props: &V) -> R {
     let adapter = p(props, "dateAdapter");
     let which = to_str(&property(&adapter, &s("$$aoDateAdapter"))?).unwrap_or_default();
     if which != "luxon" { return Err(type_error(&format!("the Rust date pickers answer AdapterLuxon only, not {}", if which.is_empty() { "this adapter".to_string() } else { which }))); }
-    let locale = p(props, "adapterLocale");
-    if !matches!(locale, V::Undef | V::Null) && !matches!(&locale, V::Str(t) if t.starts_with("en")) { return Err(type_error(&format!("the Rust date engine answers the locale en-US only, not {}", to_str(&locale)?))); }
-    let value = obj(vec![("utils", utils()), ("localeText", obj(vec![])), ("defaultDates", obj(vec![]))]);
+    // any language Luxon writes in (one the table doesn't hold falls back as Intl does)
+    let locale = match p(props, "adapterLocale") { V::Str(l) => l.to_string(), _ => "en-US".to_string() };
+    let value = obj(vec![("utils", utils(&locale)), ("localeText", obj(vec![])), ("defaultDates", obj(vec![]))]);
     let provider = property(&context(), &s("Provider"))?;
     react::element(&[provider, obj(vec![("value", value)]), p(props, "children")])
 }
 
 // ---- pickers -------------------------------------------------------------------------------------------------------
-/// the field's format, as Material UI's field writes the value for en-US (the `format` prop wins)
-pub fn field_format(kind: &str, ampm: bool, views: &[String], given: &str) -> String {
+/// the field's date part in a language: Luxon's "D" as the language expands it (AdapterLuxon's keyboardDate), each
+/// number section two digits wide as Material UI's field shows it (en-US: MM/dd/yyyy, de: dd.MM.yyyy)
+pub fn field_date(locale: &str) -> String {
+    let l = dates::loc_of(locale);
+    let d = l.expands.iter().find(|(k, _)| *k == "D").map(|(_, v)| *v).unwrap_or("M/d/yyyyy");
+    dates::split_format(d).iter().map(|t| if t.literal { if t.val.contains('\'') || t.val.chars().any(|c| c.is_ascii_alphabetic()) { format!("'{}'", t.val.replace('\'', "''")) } else { t.val.clone() } } else { match t.val.as_str() { "M" | "L" => "MM".into(), "d" => "dd".into(), "y" | "yyyyy" => "yyyy".into(), x => x.to_string() } }).collect()
+}
+/// the field's format, as Material UI's field writes the value in the language (the `format` prop wins)
+pub fn field_format(kind: &str, ampm: bool, views: &[String], given: &str, locale: &str) -> String {
     if !given.is_empty() { return given.to_string(); }
     let secs = views.iter().any(|v| v == "seconds");
     let time = match (ampm, secs) { (true, false) => "hh:mm a", (true, true) => "hh:mm:ss a", (false, false) => "HH:mm", (false, true) => "HH:mm:ss" };
-    match kind { "time" => time.to_string(), "date" => "MM/dd/yyyy".to_string(), _ => format!("MM/dd/yyyy {}", time) }
+    let date = field_date(locale);
+    match kind { "time" => time.to_string(), "date" => date, _ => format!("{} {}", date, time) }
+}
+// the language of the pickers' LocalizationProvider (its utils' locale), en-US outside one
+fn current_locale() -> String {
+    let ctx = react::port("react.useContext", &[context()]).and_then(|r| r.ok()).unwrap_or(V::Undef);
+    match property(&property(&ctx, &s("utils")).unwrap_or(V::Undef), &s("locale")) { Ok(V::Str(l)) => l.to_string(), _ => "en-US".into() }
 }
 /// Material UI's placeholder for a field format: each section's letters as it shows them (MM/DD/YYYY, hh:mm aa)
 pub fn placeholder(fmt: &str) -> String {
@@ -105,17 +120,20 @@ fn text_field_props(props: &V) -> V { property(&p(props, "slotProps"), &s("textF
 
 fn picker(kind: &str, variant: &str, props: &V) -> R {
     let value = p(props, "value");
-    let ampm = match p(props, "ampm") { V::Undef | V::Null => true, v => truthy(&v) };
+    let locale = current_locale();
+    // no ampm: the language's clock (Material UI asks utils.is12HourCycleInCurrentLocale)
+    let ampm = match p(props, "ampm") { V::Undef | V::Null => dates::loc_of(&locale).hour12, v => truthy(&v) };
     let given = to_str(&p(props, "format")).ok().filter(|_| !matches!(p(props, "format"), V::Undef | V::Null)).unwrap_or_default();
-    let fmt = field_format(kind, ampm, &views_of(&p(props, "views")), &given);
+    let fmt = field_format(kind, ampm, &views_of(&p(props, "views")), &given, &locale);
     let default_format = given.is_empty();
-    let shown = match dates::of(&value) { Some(d) if d.is_valid() => dates::format_dt(&d, &fmt), _ => String::new() };
+    let read = if default_format { fmt.replacen(&field_date(&locale), "D", 1) } else { fmt.clone() };
+    let shown = match dates::of(&value) { Some(d) if d.is_valid() => dates::format_dt(&Dt { locale: locale.clone(), ..d }, &fmt), _ => String::new() };
     let user = p(props, "onChange");
     let tf = text_field_props(props);
     // a change from the field or a choice: the new value to the picker's onChange, as Material UI calls it
-    let (k2, value2, user2, fmt2) = (kind.to_string(), value.clone(), user.clone(), fmt.clone());
+    let (k2, value2, user2, read2, loc2) = (kind.to_string(), value.clone(), user.clone(), read.clone(), locale.clone());
     let commit = native(move |a| {
-        let next = resolve(&k2, &value2, &fmt2, default_format, &arg(a, 0))?;
+        let next = resolve(&k2, &value2, &read2, &loc2, &arg(a, 0))?;
         if let Some(next) = next { if let V::Func(_) = &user2 { call(&user2, &[next, obj(vec![("validationError", V::Null)])])?; } }
         Ok(V::Undef)
     });
@@ -125,7 +143,7 @@ fn picker(kind: &str, variant: &str, props: &V) -> R {
     let parts = d.as_ref().map(|d| d.parts());
     let num = |f: fn(&Parts) -> i64| parts.as_ref().map(|x| n(f(x) as f64)).unwrap_or(V::Null);
     el("ao-date", vec![
-        ("kind", s(kind)), ("variant", s(variant)), ("text", s(&shown)), ("format", s(&fmt)), ("read", s(&read_format(&fmt, default_format))), ("placeholder", s(&placeholder(&fmt))), ("ampm", V::Bool(ampm)),
+        ("kind", s(kind)), ("variant", s(variant)), ("text", s(&shown)), ("format", s(&fmt)), ("read", s(&read)), ("placeholder", s(&placeholder(&fmt))), ("ampm", V::Bool(ampm)), ("locale", s(&locale)),
         ("year", num(|x| x.year)), ("month", num(|x| x.month)), ("day", num(|x| x.day)), ("hour", num(|x| x.hour)), ("minute", num(|x| x.minute)),
         ("disabled", p(props, "disabled")), ("readOnly", p(props, "readOnly")), ("error", p(&tf, "error")), ("helperText", p(&tf, "helperText")), ("required", p(&tf, "required")),
         ("onCommit", commit),
@@ -134,15 +152,15 @@ fn picker(kind: &str, variant: &str, props: &V) -> R {
 
 /// what a change makes the value: Some(new value) to give onChange, None for nothing to give.
 /// A change is {text} (the field's whole text), {day: [y, m, d]} (a picked day) or {time: [h, m]} (a picked time)
-/// the format typed text is read with: the default formats as Material UI's AdapterLuxon reads them, the date part
-/// with Luxon's "D" macro (M/d/yyyy in en-US, so 6/2/2026 is accepted though the field shows 06/02/2026)
-pub fn read_format(fmt: &str, default_format: bool) -> String { if default_format { fmt.replacen("MM/dd/yyyy", "D", 1) } else { fmt.to_string() } }
-fn resolve(kind: &str, value: &V, fmt: &str, default_format: bool, change: &V) -> Result<Option<V>, V> {
+/// the format typed text is read with (`read`): the default formats as Material UI's AdapterLuxon reads them, the date
+/// part with Luxon's "D" macro in the language (M/d/yyyy in en-US, so 6/2/2026 is accepted though the field shows
+/// 06/02/2026)
+fn resolve(kind: &str, value: &V, read: &str, locale: &str, change: &V) -> Result<Option<V>, V> {
     let now = dates::of(&dates::now_value()).unwrap_or_else(|| Dt::utc(0.0));
     let base = dates::of(value).filter(|d| d.is_valid());
     if let V::Str(t) = property(change, &s("text"))? {
         if t.is_empty() { return Ok(if base.is_some() { Some(V::Null) } else { None }); }
-        let parsed = dates::parse(&t, &read_format(fmt, default_format), now.ts);
+        let parsed = dates::parse_in(&t, read, now.ts, locale);
         if !parsed.is_valid() { return Ok(Some(V::Null)); }
         // a date field keeps the value's time (and a time field its day), as Material UI merges a typed section set
         let mut pp = parsed.parts();

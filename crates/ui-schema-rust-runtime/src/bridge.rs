@@ -89,8 +89,8 @@ fn refresh(old: &V, j: &J) -> bool {
         V::Arr(xs) => { let Some(J::Arr(items)) = j.field("a") else { return false }; let new: Vec<V> = items.iter().map(from_json).collect(); *xs.borrow_mut() = new; true }
         V::Obj(o) => { let Some(es) = j.field("o") else { return false }; let new: Vec<(String, V)> = pairs(es).into_iter().filter_map(|(k, x)| if let J::Str(k) = k { Some((k, from_json(&x))) } else { None }).collect(); let mut o = o.borrow_mut(); let msg = if o.class.is_some() { o.get("message") } else { None }; o.keys.clear(); o.vals.clear(); if let Some(m) = msg { o.set("message", m); } for (k, x) in new { o.set(&k, x); } true }
         V::Host(h) => {
-            if let (Some(m), Some(J::Arr(es))) = (h.as_any().downcast_ref::<crate::adapters::js::MapV>(), j.field("jm")) { let new: Vec<(V, V)> = pairs(&J::Arr(es.clone())).iter().map(|(k, x)| (from_json(k), from_json(x))).collect(); *m.entries.borrow_mut() = new; return true; }
-            if let (Some(m), Some(J::Arr(xs))) = (h.as_any().downcast_ref::<crate::adapters::js::SetV>(), j.field("js")) { let new: Vec<V> = xs.iter().map(from_json).collect(); *m.items.borrow_mut() = new; return true; }
+            if let (Some(m), Some(J::Arr(es))) = (h.as_any().downcast_ref::<crate::adapters::js::MapV>(), j.field("jm")) { let new: Vec<(V, V)> = pairs(&J::Arr(es.clone())).iter().map(|(k, x)| (from_json(k), from_json(x))).collect(); *m.entries.borrow_mut() = new; m.idx.clear(); return true; }
+            if let (Some(m), Some(J::Arr(xs))) = (h.as_any().downcast_ref::<crate::adapters::js::SetV>(), j.field("js")) { let new: Vec<V> = xs.iter().map(from_json).collect(); *m.items.borrow_mut() = new; m.idx.clear(); return true; }
             false
         }
         _ => false,
@@ -178,10 +178,10 @@ fn kept_from(j: &J, n: u32) -> V {
     match (&v, j.field("a"), j.field("o")) {
         (V::Arr(xs), Some(J::Arr(items)), _) => { let new: Vec<V> = items.iter().map(from_json).collect(); *xs.borrow_mut() = new; }
         (V::Host(h), _, _) if j.field("jm").is_some() || j.field("js").is_some() => {
-            if let (Some(m), Some(J::Arr(es))) = (h.as_any().downcast_ref::<crate::adapters::js::MapV>(), j.field("jm")) { let new: Vec<(V, V)> = pairs(&J::Arr(es.clone())).iter().map(|(k, x)| (from_json(k), from_json(x))).collect(); *m.entries.borrow_mut() = new; }
-            if let (Some(m), Some(J::Arr(xs))) = (h.as_any().downcast_ref::<crate::adapters::js::SetV>(), j.field("js")) { let new: Vec<V> = xs.iter().map(from_json).collect(); *m.items.borrow_mut() = new; }
+            if let (Some(m), Some(J::Arr(es))) = (h.as_any().downcast_ref::<crate::adapters::js::MapV>(), j.field("jm")) { let new: Vec<(V, V)> = pairs(&J::Arr(es.clone())).iter().map(|(k, x)| (from_json(k), from_json(x))).collect(); *m.entries.borrow_mut() = new; m.idx.clear(); }
+            if let (Some(m), Some(J::Arr(xs))) = (h.as_any().downcast_ref::<crate::adapters::js::SetV>(), j.field("js")) { let new: Vec<V> = xs.iter().map(from_json).collect(); *m.items.borrow_mut() = new; m.idx.clear(); }
         }
-        (V::Obj(o), _, Some(es)) => { let mut keys = vec![]; let mut vals = vec![]; for (k, x) in pairs(es) { if let J::Str(k) = k { keys.push(k); vals.push(from_json(&x)); } } let mut o = o.borrow_mut(); let msg = if o.class.is_some() { o.get("message") } else { None }; o.keys = keys; o.vals = vals; if let Some(m) = msg { if o.get("message").is_none() { o.set("message", m); } } }
+        (V::Obj(o), _, Some(es)) => { let mut keys = vec![]; let mut vals = vec![]; for (k, x) in pairs(es) { if let J::Str(k) = k { keys.push(key_text(&k)); vals.push(from_json(&x)); } } let mut o = o.borrow_mut(); let msg = if o.class.is_some() { o.get("message") } else { None }; o.keys = keys; o.vals = vals; if let Some(m) = msg { if o.get("message").is_none() { o.set("message", m); } } }
         _ => {}
     }
     if j.field("a").is_some() || j.field("o").is_some() { adopted_seen(n, &v); }
@@ -199,7 +199,7 @@ enum Seen { Keys(Vec<(String, V)>), Items(Vec<V>) }
 thread_local! { static ADOPTED: RefCell<Vec<(u32, V, Seen)>> = RefCell::new(Vec::new()); }
 fn seen_now(v: &V) -> Option<Seen> {
     match v {
-        V::Obj(o) => { let o = o.borrow(); Some(Seen::Keys(o.keys.iter().cloned().zip(o.vals.iter().cloned()).collect())) }
+        V::Obj(o) => { let o = o.borrow(); Some(Seen::Keys(o.keys.iter().map(|k| k.to_string()).zip(o.vals.iter().cloned()).collect())) }
         V::Arr(xs) => Some(Seen::Items(xs.borrow().clone())),
         _ => None,
     }
@@ -280,7 +280,7 @@ pub fn to_json(v: &V) -> J {
             let id = keep(v);
             if SEEN.with(|s| !s.borrow_mut().insert(id)) { return tag("rid", J::Num(id as f64)); }
             let o = ob.borrow();
-            let es = J::Arr(o.keys.iter().zip(&o.vals).filter(|(k, _)| !(o.class.is_some() && *k == "message")).map(|(k, x)| J::Arr(vec![J::Str(k.clone()), to_json(x)])).collect());
+            let es = J::Arr(o.keys.iter().zip(&o.vals).filter(|(k, _)| !(o.class.is_some() && &***k == "message")).map(|(k, x)| J::Arr(vec![J::Str(k.to_string()), to_json(x)])).collect());
             let mut out = match &o.class { Some(c) => vec![("e".into(), J::Str(c.clone())), ("m".into(), J::Str(o.get("message").map(|m| to_str(&m).unwrap_or_default()).unwrap_or_default())), ("o".into(), es)], None => vec![("o".into(), es)] };
             if let Some(c) = &o.proto { out.push(("c".into(), J::Str(c.id.to_string()))); }
             out.push(("rid".into(), J::Num(id as f64)));
@@ -314,7 +314,7 @@ pub fn to_json(v: &V) -> J {
                 // keeps one JavaScript value for it (x.value() === x.value()); immutable, so its contents never need syncing
                 let iid = if c.mutable.get() { None } else { Some(keep(v)) };
                 if let Some(id) = iid { if SEEN.with(|s| !s.borrow_mut().insert(id)) { return tag("iid", J::Num(id as f64)); } }
-                let body = if c.kind.keyed() { J::Arr(c.entries.borrow().iter().map(|(k, x)| J::Arr(vec![to_json(k), to_json(x)])).collect()) } else { J::Arr(c.items.borrow().iter().map(to_json).collect()) };
+                let body = if c.kind.keyed() { J::Arr(c.es().iter().map(|(k, x)| J::Arr(vec![to_json(k), to_json(x)])).collect()) } else { J::Arr(c.xs().iter().map(to_json).collect()) };
                 let mut es = vec![("i".into(), kind), ("v".into(), body)];
                 if c.kind == im::Kind::Record { es.push(("name".into(), J::Str(c.name.clone()))); }
                 if let Some(cls) = c.rtype.as_ref().and_then(|rt| rt.class) { es.push(("c".into(), J::Str(cls.to_string()))); }
@@ -366,7 +366,7 @@ pub fn call_json(target: &str, args: &str) -> String {
     let sync: Vec<J> = handed.iter().filter_map(|(v, h)| {
         let body = match v {
             V::Arr(xs) => tag("a", J::Arr(xs.borrow().iter().map(to_json).collect())),
-            V::Obj(o) => { let o = o.borrow(); tag("o", J::Arr(o.keys.iter().zip(&o.vals).map(|(k, x)| J::Arr(vec![J::Str(k.clone()), to_json(x)])).collect())) }
+            V::Obj(o) => { let o = o.borrow(); tag("o", J::Arr(o.keys.iter().zip(&o.vals).map(|(k, x)| J::Arr(vec![J::Str(k.to_string()), to_json(x)])).collect())) }
             V::Host(x) if x.as_any().is::<crate::adapters::js::MapV>() || x.as_any().is::<crate::adapters::js::SetV>() => { let j = { ORIGIN.with(|o| { let mut o = o.borrow_mut(); let a = addr(v).unwrap(); let t = o.last_mut().unwrap(); let k = t.1.remove(&a); (k, a) }) }; let body = to_json(v); ORIGIN.with(|o| { if let (Some(k), Some(t)) = (j.0, o.borrow_mut().last_mut()) { t.1.insert(j.1, k); } }); body }
             _ => return None,
         };
@@ -611,7 +611,7 @@ fn info(o: &V) -> V {
     if let V::Obj(r) = o {
         let ob = r.borrow();
         for (k, x) in ob.keys.iter().zip(&ob.vals) {
-            seen.push(k.clone());
+            seen.push(k.to_string());
             rows.push(if matches!(x, V::Func(_)) { member_row(k, "f", None) } else { member_row(k, "v", Some(x)) });
         }
         for (k, _, _) in &ob.getters { if !seen.contains(k) { seen.push(k.clone()); rows.push(member_row(k, "g", None)); } }

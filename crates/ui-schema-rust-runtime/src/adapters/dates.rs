@@ -4,19 +4,25 @@
 // toISO, isValid ...). Written from Luxon's documented tokens and rules (v3), held to the real Luxon on the same calls
 // (convert/test/rust-ui-dates.test.mjs): formats and parses answer the same text, the same instant and the same reason
 // when invalid, exactly.
-// What it covers: the Gregorian calendar, the locale en-US (Material UI's pickers' default), the zone UTC (the system
-// zone of a host on UTC; a parsed offset is kept as the instant, as Luxon does without setZone) and fixed offsets.
-// Another locale or a named zone answers an invalid date naming what isn't supported, never a wrong text.
+// What it covers: the Gregorian calendar; every language whose names, weeks and macro patterns the table read from Luxon
+// holds (adapters/date_locales.rs, written by rust-js/date-locales.mjs; a tag it doesn't hold falls back to its language,
+// else to en-US, as Intl does); the zone UTC (the system zone of a host on UTC; a parsed offset is kept as the instant,
+// as Luxon does without setZone) and fixed offsets. A named zone, or a macro the table couldn't prove for a language,
+// answers an invalid date or "Invalid DateTime", never a wrong text.
 use crate::rt::*;
 
 pub const LIBRARIES: &[&str] = &["luxon"];
 
-const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const WEEKDAYS: [&str; 7] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 /// a date: the instant (ms since 1970 UTC), its zone's offset in minutes and the zone's name, or why it is invalid
 #[derive(Clone, Debug, PartialEq)]
-pub struct Dt { pub ts: f64, pub offset: i32, pub zone: String, pub invalid: Option<(String, String)> }
+pub struct Dt { pub ts: f64, pub offset: i32, pub zone: String, pub invalid: Option<(String, String)>, pub locale: String }
+use crate::adapters::date_locales::{self as locales, Loc, LOCALES};
+/// a language tag's row in the table (its language's, else en-US's, as Intl falls back)
+pub fn loc_of(tag: &str) -> &'static Loc { &LOCALES[locales::find(tag).or_else(|| locales::find("en-US")).unwrap_or(0)] }
+// the language a parse reads names and macros in (set by parse_in for its call)
+thread_local! { static PARSING: std::cell::Cell<&'static Loc> = std::cell::Cell::new(loc_of("en-US")); }
+fn parsing() -> &'static Loc { PARSING.with(|c| c.get()) }
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Parts { pub year: i64, pub month: i64, pub day: i64, pub hour: i64, pub minute: i64, pub second: i64, pub ms: i64 }
@@ -62,10 +68,10 @@ impl Dt {
     pub fn ordinal(&self) -> i64 { let p = self.parts(); self.days() - days_from_civil(p.year, 1, 1) + 1 }
     /// ISO week number and week year (weeks start on Monday, the first holds a Thursday)
     pub fn iso_week(&self) -> (i64, i64) { week_of(self.parts().year, self.ordinal(), self.weekday(), 1, 4) }
-    /// en-US's local week (weeks start on Sunday, the first holds January 1st)
-    pub fn local_week(&self) -> (i64, i64) { week_of(self.parts().year, self.ordinal(), self.weekday(), 7, 1) }
-    pub fn utc(ts: f64) -> Dt { Dt { ts, offset: 0, zone: "UTC".into(), invalid: None } }
-    pub fn invalid(reason: &str, explanation: &str) -> Dt { Dt { ts: f64::NAN, offset: 0, zone: "UTC".into(), invalid: Some((reason.into(), explanation.into())) } }
+    /// the language's local week (en-US: weeks start on Sunday, the first holds January 1st)
+    pub fn local_week(&self) -> (i64, i64) { let (first, min) = loc_of(&self.locale).week; week_of(self.parts().year, self.ordinal(), self.weekday(), first, min) }
+    pub fn utc(ts: f64) -> Dt { Dt { ts, offset: 0, zone: "UTC".into(), invalid: None, locale: "en-US".into() } }
+    pub fn invalid(reason: &str, explanation: &str) -> Dt { Dt { ts: f64::NAN, offset: 0, zone: "UTC".into(), invalid: Some((reason.into(), explanation.into())), locale: "en-US".into() } }
     pub fn is_valid(&self) -> bool { self.invalid.is_none() }
 }
 // week number, week year: weeks start on `first` (1 Monday ... 7 Sunday); week 1 holds at least `min_days` of the year
@@ -119,7 +125,7 @@ fn offset_text(minutes: i32, kind: &str) -> String {
     }
 }
 fn zone_name(d: &Dt, long: bool) -> String {
-    if d.offset == 0 && (d.zone == "UTC" || d.zone == "system") { return if long { "Coordinated Universal Time".into() } else { "UTC".into() }; }
+    if d.offset == 0 && (d.zone == "UTC" || d.zone == "system") { return loc_of(&d.locale).utc[if long { 1 } else { 0 }].to_string(); }
     if long { format!("GMT{}", offset_text(d.offset, "short")) } else { format!("GMT{}", offset_text(d.offset, "narrow")) }
 }
 fn hour12(h: i64) -> i64 { if h % 12 == 0 { 12 } else { h % 12 } }
@@ -127,6 +133,8 @@ fn hour12(h: i64) -> i64 { if h % 12 == 0 { 12 } else { h % 12 } }
 fn token_text(d: &Dt, t: &str) -> Option<String> {
     let p = d.parts();
     let wd = d.weekday();
+    let l = loc_of(&d.locale);
+    let (mi, wi) = ((p.month - 1) as usize, (wd - 1) as usize);
     Some(match t {
         "S" => p.ms.to_string(), "u" | "SSS" => pad(p.ms, 3), "uu" => pad(p.ms / 10, 2), "uuu" => (p.ms / 100).to_string(),
         "s" => p.second.to_string(), "ss" => pad(p.second, 2), "m" => p.minute.to_string(), "mm" => pad(p.minute, 2),
@@ -134,73 +142,59 @@ fn token_text(d: &Dt, t: &str) -> Option<String> {
         "Z" => offset_text(d.offset, "narrow"), "ZZ" => offset_text(d.offset, "short"), "ZZZ" => offset_text(d.offset, "techie"),
         "ZZZZ" => zone_name(d, false), "ZZZZZ" => zone_name(d, true),
         "z" => if d.offset == 0 { "UTC".into() } else { format!("UTC{}", offset_text(d.offset, "narrow")) },
-        "a" => if p.hour < 12 { "AM".into() } else { "PM".into() },
+        "a" => l.meridiems[if p.hour < 12 { 0 } else { 1 }].to_string(),
         "d" => p.day.to_string(), "dd" => pad(p.day, 2),
-        "c" | "E" => wd.to_string(), "ccc" | "EEE" => WEEKDAYS[(wd - 1) as usize][..3].to_string(), "cccc" | "EEEE" => WEEKDAYS[(wd - 1) as usize].to_string(), "ccccc" | "EEEEE" => WEEKDAYS[(wd - 1) as usize][..1].to_string(),
-        "L" | "M" => p.month.to_string(), "LL" | "MM" => pad(p.month, 2), "LLL" | "MMM" => MONTHS[(p.month - 1) as usize][..3].to_string(), "LLLL" | "MMMM" => MONTHS[(p.month - 1) as usize].to_string(), "LLLLL" | "MMMMM" => MONTHS[(p.month - 1) as usize][..1].to_string(),
+        "c" | "E" => wd.to_string(),
+        "EEEE" => l.weekdays[0][wi].into(), "EEE" => l.weekdays[1][wi].into(), "EEEEE" => l.weekdays[2][wi].into(), "cccc" => l.weekdays[3][wi].into(), "ccc" => l.weekdays[4][wi].into(), "ccccc" => l.weekdays[5][wi].into(),
+        "L" | "M" => p.month.to_string(), "LL" | "MM" => pad(p.month, 2),
+        "MMMM" => l.months[0][mi].into(), "MMM" => l.months[1][mi].into(), "MMMMM" => l.months[2][mi].into(), "LLLL" => l.months[3][mi].into(), "LLL" => l.months[4][mi].into(), "LLLLL" => l.months[5][mi].into(),
         "y" => p.year.to_string(), "yy" => { let t = p.year.to_string(); let t = &t[t.len().saturating_sub(2)..]; pad(t.parse().unwrap_or(0), 2) } "yyyy" => pad(p.year, 4), "yyyyyy" => pad(p.year, 6),
-        "G" => if p.year > 0 { "AD".into() } else { "BC".into() }, "GG" => if p.year > 0 { "Anno Domini".into() } else { "Before Christ".into() }, "GGGGG" => if p.year > 0 { "A".into() } else { "B".into() },
+        "G" => l.eras[0][if p.year > 0 { 1 } else { 0 }].into(), "GG" => l.eras[1][if p.year > 0 { 1 } else { 0 }].into(), "GGGGG" => l.eras[2][if p.year > 0 { 1 } else { 0 }].into(),
         "kk" => { let t = d.iso_week().0.to_string(); pad(t[t.len().saturating_sub(2)..].parse().unwrap_or(0), 2) } "kkkk" => pad(d.iso_week().0, 4),
         "W" => d.iso_week().1.to_string(), "WW" => pad(d.iso_week().1, 2),
         "n" => d.local_week().1.to_string(), "nn" => pad(d.local_week().1, 2),
         "ii" => { let t = d.local_week().0.to_string(); pad(t[t.len().saturating_sub(2)..].parse().unwrap_or(0), 2) } "iiii" => pad(d.local_week().0, 4),
         "o" => d.ordinal().to_string(), "ooo" => pad(d.ordinal(), 3), "q" => ((p.month + 2) / 3).to_string(), "qq" => pad((p.month + 2) / 3, 2),
         "X" => ((d.ts / 1000.0).floor() as i64).to_string(), "x" => (d.ts as i64).to_string(),
-        _ => return macro_text(d, t),
-    })
-}
-// Luxon's macro tokens (localized presets), as en-US writes them
-fn macro_text(d: &Dt, t: &str) -> Option<String> {
-    let f = |x: &str| format_dt(d, x);
-    let date = |k: &str| match k { "D" => f("M/d/y"), "DD" => f("MMM d, y"), "DDD" => f("MMMM d, y"), _ => f("EEEE, MMMM d, y") };
-    let time = |sec: bool| if sec { f("h:mm:ss a") } else { f("h:mm a") };
-    Some(match t {
-        "D" | "DD" | "DDD" | "DDDD" => date(t),
-        "t" => time(false), "tt" => time(true), "ttt" => format!("{} {}", time(true), zone_name(d, false)), "tttt" => format!("{} {}", time(true), zone_name(d, true)),
-        "T" => f("HH:mm"), "TT" => f("HH:mm:ss"), "TTT" => format!("{} {}", f("HH:mm:ss"), zone_name(d, false)), "TTTT" => format!("{} {}", f("HH:mm:ss"), zone_name(d, true)),
-        "f" => format!("{}, {}", date("D"), time(false)), "ff" => format!("{}, {}", date("DD"), time(false)),
-        "fff" => format!("{} at {} {}", date("DDD"), time(false), zone_name(d, false)), "ffff" => format!("{} at {} {}", date("DDDD"), time(false), zone_name(d, true)),
-        "F" => format!("{}, {}", date("D"), time(true)), "FF" => format!("{}, {}", date("DD"), time(true)),
-        "FFF" => format!("{} at {} {}", date("DDD"), time(true), zone_name(d, false)), "FFFF" => format!("{} at {} {}", date("DDDD"), time(true), zone_name(d, true)),
         _ => return None,
     })
 }
+// Luxon's macro tokens (localized presets), as the language writes them: the table's pattern (proved against Luxon)
+const MACROS: &[&str] = &["D", "DD", "DDD", "DDDD", "t", "tt", "ttt", "tttt", "T", "TT", "TTT", "TTTT", "f", "ff", "fff", "ffff", "F", "FF", "FFF", "FFFF"];
+fn macro_pattern(d: &Dt, t: &str) -> Option<&'static str> { loc_of(&d.locale).formats.iter().find(|(k, _)| *k == t).map(|(_, v)| *v) }
 /// Luxon's toFormat: "Invalid DateTime" for an invalid date
 pub fn format_dt(d: &Dt, fmt: &str) -> String {
     if !d.is_valid() { return "Invalid DateTime".into(); }
-    split_format(fmt).iter().map(|t| if t.literal { t.val.clone() } else { token_text(d, &t.val).unwrap_or_else(|| t.val.clone()) }).collect()
+    let tokens = split_format(fmt);
+    // a macro the table has no proved pattern for in this language: no text rather than a wrong one
+    if tokens.iter().any(|t| !t.literal && MACROS.contains(&t.val.as_str()) && macro_pattern(d, &t.val).is_none()) { return "Invalid DateTime".into(); }
+    tokens.iter().map(|t| if t.literal { t.val.clone() } else if let Some(pt) = macro_pattern(d, &t.val).filter(|_| MACROS.contains(&t.val.as_str())) { format_dt(d, pt) } else { token_text(d, &t.val).unwrap_or_else(|| t.val.clone()) }).collect()
 }
 /// Luxon's toISO (extended, with milliseconds and the offset)
 pub fn iso(d: &Dt) -> Option<String> { if d.is_valid() { Some(format_dt(d, "yyyy-MM-dd'T'HH:mm:ss.SSSZZ")) } else { None } }
 
 // ---- parsing (Luxon's fromFormat) ------------------------------------------------------------------------------------
-// the macro tokens a parse expands to their parts, as en-US writes them (Luxon's expandFormat)
-fn expand_macro(t: &str) -> Option<&'static str> {
-    Some(match t {
-        "D" => "M/d/yyyyy", "DD" => "MMM d, yyyyy", "DDD" => "MMMM d, yyyyy", "DDDD" => "EEEE, MMMM d, yyyyy",
-        "t" => "h:m a", "tt" => "h:m:s a", "T" => "H:m", "TT" => "H:m:s",
-        "f" => "M/d/yyyyy, h:m a", "ff" => "MMM d, yyyyy, h:m a", "F" => "M/d/yyyyy, h:m:s a", "FF" => "MMM d, yyyyy, h:m:s a",
-        _ => return None,
-    })
-}
+// the macro tokens a parse expands to their parts, as the language writes them (Luxon's expandFormat, in the table)
+fn expand_macro(t: &str) -> Option<&'static str> { parsing().expands.iter().find(|(k, _)| *k == t).map(|(_, v)| *v) }
 enum Unit { Int(usize, usize, Option<fn(i64) -> i64>), Names(Vec<String>, i64), Offset(bool), Zone, Space, Literal(String), Frac(usize, usize) }
 fn untruncate(y: i64) -> i64 { if y > 99 { y } else if y > 60 { 1900 + y } else { 2000 + y } }
 fn unit_for(t: &Token) -> Unit {
     if t.literal { return Unit::Literal(t.val.clone()); }
     let names = |xs: Vec<String>, start| Unit::Names(xs, start);
-    let months = |n: usize| MONTHS.iter().map(|m| if n == 0 { m.to_string() } else { m[..n].to_string() }).collect::<Vec<_>>();
-    let days = |n: usize| WEEKDAYS.iter().map(|m| if n == 0 { m.to_string() } else { m[..n].to_string() }).collect::<Vec<_>>();
+    // the names the language reads (Luxon's Locale: MMM MMMM LLL LLLL EEE EEEE ccc cccc a G GG)
+    let l = parsing();
+    let list = |i: usize| l.parse[i].iter().map(|x| x.to_string()).collect::<Vec<_>>();
     match t.val.as_str() {
-        "G" => names(vec!["BC".into(), "AD".into()], 0), "GG" => names(vec!["Before Christ".into(), "Anno Domini".into()], 0),
+        "G" => names(list(9), 0), "GG" => names(list(10), 0),
         "y" => Unit::Int(1, 6, None), "yy" => Unit::Int(2, 4, Some(untruncate)), "yyyy" => Unit::Int(4, 4, None), "yyyyy" => Unit::Int(4, 6, None), "yyyyyy" => Unit::Int(6, 6, None),
         "M" | "L" | "d" | "H" | "h" | "m" | "s" | "q" | "W" => Unit::Int(1, 2, None),
         "MM" | "LL" | "dd" | "HH" | "hh" | "mm" | "ss" | "qq" | "WW" => Unit::Int(2, 2, None),
-        "MMM" | "LLL" => names(months(3), 1), "MMMM" | "LLLL" => names(months(0), 1),
+        "MMM" => names(list(0), 1), "MMMM" => names(list(1), 1), "LLL" => names(list(2), 1), "LLLL" => names(list(3), 1),
         "o" => Unit::Int(1, 3, None), "ooo" => Unit::Int(3, 3, None),
         "S" => Unit::Int(1, 3, None), "SSS" => Unit::Int(3, 3, None), "u" => Unit::Frac(1, 9), "uu" => Unit::Frac(1, 2), "uuu" => Unit::Int(1, 1, None),
-        "a" => names(vec!["AM".into(), "PM".into()], 0),
+        "a" => names(list(8), 0),
         "kkkk" => Unit::Int(4, 4, None), "kk" => Unit::Int(2, 4, Some(untruncate)),
-        "E" | "c" => Unit::Int(1, 1, None), "EEE" | "ccc" => names(days(3), 1), "EEEE" | "cccc" => names(days(0), 1),
+        "E" | "c" => Unit::Int(1, 1, None), "EEE" => names(list(4), 1), "EEEE" => names(list(5), 1), "ccc" => names(list(6), 1), "cccc" => names(list(7), 1),
         "Z" | "ZZ" => Unit::Offset(true), "ZZZ" => Unit::Offset(false), "z" => Unit::Zone,
         " " => Unit::Space,
         v => Unit::Literal(v.to_string()),
@@ -241,6 +235,14 @@ fn match_units(units: &[(char, Unit)], text: &[char], at: usize, out: &mut Vec<(
         Unit::Space => { if at < text.len() && text[at].is_whitespace() && !matches!(text[at], '\n' | '\r') { try_len(1, out) } else { false } }
         Unit::Literal(l) => { let lc: Vec<char> = l.chars().collect(); if text.len() >= at + lc.len() && text[at..at + lc.len()].iter().zip(&lc).all(|(a, b)| a.to_lowercase().eq(b.to_lowercase())) { try_len(lc.len(), out) } else { false } }
     }
+}
+/// Luxon's fromFormat in a language (the system zone UTC), `now` the clock's ms for the units the text doesn't give
+pub fn parse_in(text: &str, fmt: &str, now: f64, locale: &str) -> Dt {
+    let was = PARSING.with(|c| c.replace(loc_of(locale)));
+    let mut d = parse(text, fmt, now);
+    PARSING.with(|c| c.set(was));
+    if d.is_valid() { d.locale = locale.to_string(); }
+    d
 }
 /// Luxon's fromFormat (locale en-US, the system zone UTC), `now` the clock's ms for the units the text doesn't give
 pub fn parse(text: &str, fmt: &str, now: f64) -> Dt {
@@ -283,7 +285,7 @@ pub fn parse(text: &str, fmt: &str, now: f64) -> Dt {
     if get('o').is_some() || get('W').is_some() || get('k').is_some() { return Dt::invalid("unsupported", "week and ordinal dates are not parsed by the Rust date engine yet"); }
     // the units before the first given one come from now (in the zone), the ones after it start at their least
     let offset = zone.unwrap_or(0);
-    let now_p = Dt { ts: now, offset, zone: "UTC".into(), invalid: None }.parts();
+    let now_p = Dt { ts: now, offset, zone: "UTC".into(), invalid: None, locale: "en-US".into() }.parts();
     let given = [year, month, get('d'), hour, get('m'), get('s'), get('S')];
     let nows = [now_p.year, now_p.month, now_p.day, now_p.hour, now_p.minute, now_p.second, now_p.ms];
     let least = [0, 1, 1, 0, 0, 0, 0];
@@ -300,10 +302,10 @@ pub fn parse(text: &str, fmt: &str, now: f64) -> Dt {
     if !(0..=59).contains(&v[5]) { return bad(5); }
     if !(0..=999).contains(&v[6]) { return bad(6); }
     let p = Parts { year: v[0], month: v[1], day: v[2], hour: v[3], minute: v[4], second: v[5], ms: v[6] };
-    let d = Dt { ts: ts_of(&p, offset), offset: 0, zone: "UTC".into(), invalid: None };
+    let d = Dt { ts: ts_of(&p, offset), offset: 0, zone: "UTC".into(), invalid: None, locale: "en-US".into() };
     if let Some(w) = weekday {
-        let wz = Dt { ts: d.ts, offset, zone: "UTC".into(), invalid: None }.weekday();
-        if w != wz { return Dt::invalid("mismatched weekday", &format!("you can't specify both a weekday of {w} and a date of {}", iso(&Dt { ts: d.ts, offset, zone: "UTC".into(), invalid: None }).unwrap_or_default())); }
+        let wz = Dt { ts: d.ts, offset, zone: "UTC".into(), invalid: None, locale: "en-US".into() }.weekday();
+        if w != wz { return Dt::invalid("mismatched weekday", &format!("you can't specify both a weekday of {w} and a date of {}", iso(&Dt { ts: d.ts, offset, zone: "UTC".into(), invalid: None, locale: "en-US".into() }).unwrap_or_default())); }
     }
     d
 }
@@ -317,7 +319,8 @@ pub fn of(v: &V) -> Option<Dt> {
     let offset = num_of(&property(v, &s("$$aoDateOffset")).ok()?).unwrap_or(0.0) as i32;
     let reason = property(v, &s("invalidReason")).ok()?;
     let invalid = match reason { V::Str(r) => Some((r.to_string(), to_str(&property(v, &s("invalidExplanation")).ok()?).unwrap_or_default())), _ => None };
-    Some(Dt { ts, offset, zone: "UTC".into(), invalid })
+    let locale = property(v, &s("locale")).ok().and_then(|l| if let V::Str(l) = l { Some(l.to_string()) } else { None }).unwrap_or_else(|| "en-US".into());
+    Some(Dt { ts, offset, zone: "UTC".into(), invalid, locale })
 }
 /// a DateTime value: Luxon's members (isValid, year ... millisecond, weekday, invalidReason) and methods
 pub fn value(d: Dt) -> V {
@@ -328,7 +331,7 @@ pub fn value(d: Dt) -> V {
         ("$$aoDateTs", n(d.ts)), ("$$aoDateOffset", n(d.offset as f64)), ("isValid", V::Bool(valid)),
         ("invalidReason", d.invalid.as_ref().map(|(r, _)| s(r)).unwrap_or(V::Null)), ("invalidExplanation", d.invalid.as_ref().map(|(_, e)| s(e)).unwrap_or(V::Null)),
         ("year", num(p.year)), ("month", num(p.month)), ("day", num(p.day)), ("hour", num(p.hour)), ("minute", num(p.minute)), ("second", num(p.second)), ("millisecond", num(p.ms)),
-        ("weekday", if valid { n(d.weekday() as f64) } else { n(f64::NAN) }), ("zoneName", if valid { s("UTC") } else { V::Null }), ("locale", if valid { s("en-US") } else { V::Null }),
+        ("weekday", if valid { n(d.weekday() as f64) } else { n(f64::NAN) }), ("zoneName", if valid { s("UTC") } else { V::Null }), ("locale", if valid { s(&d.locale) } else { V::Null }),
     ]);
     let add = |name: &str, f: Box<dyn Fn(&Dt, &[V]) -> R>| { let d2 = d.clone(); let f = std::rc::Rc::new(f); let _ = put(&o, &s(name), native(move |a| f(&d2, a))); };
     add("toFormat", Box::new(|d, a| Ok(s(&format_dt(d, &to_str(&arg(a, 0))?)))));
@@ -340,7 +343,8 @@ pub fn value(d: Dt) -> V {
     add("toISODate", Box::new(|d, _| Ok(if d.is_valid() { s(&format_dt(d, "yyyy-MM-dd")) } else { V::Null })));
     add("toString", Box::new(|d, _| Ok(s(&iso(d).unwrap_or_else(|| "Invalid DateTime".into())))));
     add("toJSON", Box::new(|d, _| Ok(iso(d).map(|t| s(&t)).unwrap_or(V::Null))));
-    add("setLocale", Box::new(|d, _| Ok(value(d.clone()))));
+    add("setLocale", Box::new(|d, a| Ok(value(Dt { locale: to_str(&arg(a, 0)).unwrap_or_else(|_| d.locale.clone()), ..d.clone() }))));
+    add("resolvedLocaleOptions", Box::new(|d, _| Ok(obj(vec![("locale", s(&d.locale)), ("numberingSystem", s("latn")), ("outputCalendar", s("gregory"))]))));
     add("equals", Box::new(|d, a| Ok(V::Bool(of(&arg(a, 0)).map(|o| o.ts == d.ts && o.is_valid() && d.is_valid()).unwrap_or(false)))));
     o
 }
@@ -348,6 +352,10 @@ fn now() -> f64 { crate::adapters::js::port("Date.now", &[]).and_then(|r| r.ok()
 pub fn now_value() -> V { value(Dt::utc(now())) }
 /// parse by a format at the clock's now (AdapterLuxon's parse: "" is null)
 pub fn parse_value(text: &str, fmt: &str) -> V { value(parse(text, fmt, now())) }
+/// the same in a language
+pub fn parse_value_in(text: &str, fmt: &str, locale: &str) -> V { value(parse_in(text, fmt, now(), locale)) }
+// the locale an options object names (Luxon's opts.locale), en-US when none
+fn locale_opt(o: &V) -> String { match property(o, &s("locale")) { Ok(V::Str(l)) => l.to_string(), _ => "en-US".into() } }
 
 /// Luxon's ports (None: not luxon)
 pub fn port(id: &str, args: &[V]) -> Option<R> {
@@ -362,8 +370,8 @@ pub fn port(id: &str, args: &[V]) -> Option<R> {
         }));
     }
     Some(match name {
-        "DateTime.fromFormat" => Ok(parse_value(&to_str(&a(0)).unwrap_or_default(), &to_str(&a(1)).unwrap_or_default())),
-        "DateTime.fromMillis" => match a(0) { V::Num(x) => Ok(value(Dt::utc(x))), v => Err(type_error(&format!("fromMillis requires a numerical input, but received a {} with value {}", to_str(&type_of(&v)).unwrap_or_default(), to_str(&v).unwrap_or_default()))) },
+        "DateTime.fromFormat" => Ok(parse_value_in(&to_str(&a(0)).unwrap_or_default(), &to_str(&a(1)).unwrap_or_default(), &locale_opt(&a(2)))),
+        "DateTime.fromMillis" => match a(0) { V::Num(x) => Ok(value(Dt { locale: locale_opt(&a(1)), ..Dt::utc(x) })), v => Err(type_error(&format!("fromMillis requires a numerical input, but received a {} with value {}", to_str(&type_of(&v)).unwrap_or_default(), to_str(&v).unwrap_or_default()))) },
         "DateTime.fromSeconds" => match a(0) { V::Num(x) => Ok(value(Dt::utc(x * 1000.0))), _ => Err(type_error("fromSeconds requires a numerical input")) },
         "DateTime.now" | "DateTime.local" | "DateTime.utc" if args.is_empty() => Ok(now_value()),
         // a DateTime's member or method, receiver first

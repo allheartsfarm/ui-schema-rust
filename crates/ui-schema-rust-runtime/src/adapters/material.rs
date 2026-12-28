@@ -9,6 +9,7 @@
 // draw() answers None for a shape the widget can't take (a multiple select, a table cell holding a control ...): egui.rs
 // then draws it with plain egui. text_field() is the one place a labelled text field is drawn (the seam for an
 // AoTextField wrapper over MaterialInput).
+use crate::adapters::mui_facts as facts;
 use crate::adapters::egui::{all, announce_field, note_counter, announce_range, check_validity, holds_control, labelled_name, number_field, slider_change, slider_thumbs, visible_text_of, control_event, draw_check, draw_node, draw_nodes, event, find, fire, flag, prop, required_mark, same_option, tag_is, text, text_of};
 use crate::adapters::react::Node;
 use crate::rt::*;
@@ -212,6 +213,8 @@ fn button(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>,
     };
     let fg = if !enabled { eg::Color32::from_black_alpha(66) } else if kind == 2 { eg::Color32::WHITE } else { main };
     let face = shown.to_uppercase();
+    // (named by the text as shown, in capitals, where the look's facts say so)
+    let name = if facts::holds("Button", "name-in-capitals") && name == shown { face.clone() } else { name };
     let fid = weight_font(ui.ctx(), font, 500);
     let galley = ui.fonts_mut(|f| f.layout_no_wrap(face, fid, fg));
     let lead = kids.first().and_then(icon_of).and_then(|i| i.ok()).filter(|_| kids.len() > 1 || shown.is_empty());
@@ -573,7 +576,7 @@ fn input_widget(ui: &mut Ui, input: &Props, spec: &FieldSpec, label_node: Option
     ui.ctx().accesskit_node_builder(r.id, |n| n.set_bounds(accesskit::Rect { x0: (rect.min.x * ppp) as f64, y0: (rect.min.y * ppp) as f64, x1: (rect.max.x * ppp) as f64, y1: (rect.max.y * ppp) as f64 }));
     if text(input, "type") == "number" { number_field(ui, r.id, input, &before); }
     // the character counter is part of what the field says about itself ("3 / 5", after its supporting text)
-    if let Some(m) = spec.max_length { note_counter(ui, r.id, format!("{} / {}", before.encode_utf16().count(), m)); }
+    if let Some(m) = spec.max_length.filter(|_| !facts::holds("TextField", "no-character-counter")) { note_counter(ui, r.id, format!("{} / {}", before.encode_utf16().count(), m)); }
     if t != before { fire(input, "onChange", control_event(input, vec![("value", s(&t)), ("type", s(&text(input, "type")))]))?; }
     Ok(r)
 }
@@ -685,7 +688,9 @@ fn select(ui: &mut Ui, props: &Props, kids: &[Node], field: Option<(&Props, Stri
     let options: Vec<(V, String)> = opts.iter().filter_map(|o| if let Node::Tag { props, kids, .. } = o { Some((prop(props, "value").cloned().unwrap_or(V::Undef), text_of(kids), flag(props, "disabled"))) } else { None })
         .map(|(v, t, off)| if off { None } else { Some((v, t)) }).collect::<Option<Vec<_>>>()?;
     let value = prop(props, "value").cloned().unwrap_or(V::Undef);
-    let was = options.iter().position(|(v, _)| same_option(&value, v));
+    // the chosen option; with no value none is, when Material UI's fact says so (adapters/mui_facts.rs)
+    let none = matches!(&value, V::Undef | V::Null) || matches!(&value, V::Str(x) if x.is_empty());
+    let was = if none && facts::holds("MenuItem", "selected-by-value") { None } else { options.iter().position(|(v, _)| same_option(&value, v)) };
     // renderValue's text: MaterialSelect shows the chosen option's text, so only a select showing just that (UI Schema's
     // translated option label) is drawn by it
     if let Some(Node::Tag { kids: dk, .. }) = find(kids, "ao-display") {
@@ -707,6 +712,10 @@ fn select(ui: &mut Ui, props: &Props, kids: &[Node], field: Option<(&Props, Stri
             ui.memory_mut(|m| m.request_focus(fid));
             ui.input_mut(|i| i.events.push(eg::Event::Key { key: eg::Key::Enter, physical_key: None, pressed: true, repeat: false, modifiers: eg::Modifiers::NONE }));
         }
+        // (the option highlighted on open is given as selected only where the look's facts don't say otherwise:
+        // Material UI's highlight is focus only; read by our egui-material3 patch select-highlighted-option)
+        let selects = !facts::holds("MenuItem", "highlight-not-selected");
+        ui.ctx().data_mut(|d| d.insert_temp(Id::new("ao-select-highlight-selects"), selects));
         let mut w = m3::MaterialSelect::new(&mut picked);
         if let Some(x) = fp.and_then(field_width) { w = w.width(x.min(ui.available_width())); }
         // a select with no field around it (a table's rows-per-page): compact (32 high) and as wide as its longest
@@ -725,7 +734,10 @@ fn select(ui: &mut Ui, props: &Props, kids: &[Node], field: Option<(&Props, Stri
         // the open menu is the list box of the select's options, named by the select's label (its area's node)
         let menu = r.id.with("menu");
         if ui.ctx().has_accesskit_node(menu) {
-            let name = label.clone();
+            // Material UI's select menu is a modal popover: the page is hidden while it is open (adapters/overlay.rs)
+            crate::adapters::overlay::modal_open();
+            // (named by the label element where the look's facts say so: its text as shown, required mark included)
+            let name = if facts::holds("SelectInput", "listbox-named-by-label") { shown_label.clone() } else { label.clone() };
             ui.ctx().accesskit_node_builder(menu, |n| { n.set_role(accesskit::Role::ListBox); if !name.is_empty() { n.set_label(name); } });
         }
         let shown = was.and_then(|i| options.get(i)).map(|(_, t)| t.clone()).unwrap_or_default();
@@ -744,10 +756,20 @@ fn bare_select(ui: &mut Ui, props: &Props, options: &[(V, String)], was: Option<
     let shown = was.and_then(|i| options.get(i)).map(|(_, t)| t.clone()).unwrap_or_default();
     let color = if enabled { eg::Color32::from_black_alpha(222) } else { eg::Color32::from_black_alpha(97) };
     let g = ui.fonts_mut(|f| f.layout_no_wrap(shown.clone(), eg::FontId::proportional(14.0), color));
-    let (rect, r) = ui.allocate_exact_size(eg::vec2(g.size().x + 32.0, 24.0), if enabled { Sense::click() } else { Sense::hover() });
+    // Material UI's Select is outlined unless its variant says otherwise (TablePagination's is standard): 16px text,
+    // 14 left and 32 right (the arrow) inside a 1px border of rgba(0,0,0,.23) with 4px corners, as wide as the chosen
+    // value; 40 high when small (8.5 above and below a 23px line), 56 when medium. Standard: the text and arrow alone.
+    let outlined = { let v = variant(props); v.is_empty() || v == "outlined" };
+    let g = if outlined { ui.fonts_mut(|f| f.layout_no_wrap(shown.clone(), eg::FontId::proportional(16.0), if enabled { color } else { eg::Color32::from_black_alpha(97) })) } else { g };
+    let size = if outlined { eg::vec2(g.size().x.max(16.0) + 14.0 + 32.0, if text(props, "size") == "small" { 40.0 } else { 56.0 }) } else { eg::vec2(g.size().x + 32.0, 24.0) };
+    let (rect, r) = ui.allocate_exact_size(size, if enabled { Sense::click() } else { Sense::hover() });
     let p = ui.painter();
-    p.galley(eg::pos2(rect.left() + 8.0, rect.center().y - g.size().y / 2.0), g, color);
-    let arrow = Rect::from_center_size(eg::pos2(rect.right() - 12.0, rect.center().y), eg::vec2(24.0, 24.0));
+    if outlined {
+        let border = if !enabled { eg::Color32::from_black_alpha(66) } else if r.hovered() { eg::Color32::from_black_alpha(222) } else { eg::Color32::from_black_alpha(59) };
+        p.rect_stroke(rect.shrink(0.5), 4.0, eg::Stroke::new(1.0, border), eg::StrokeKind::Middle);
+    }
+    p.galley(eg::pos2(rect.left() + if outlined { 14.0 } else { 8.0 }, rect.center().y - g.size().y / 2.0), g, color);
+    let arrow = Rect::from_center_size(eg::pos2(rect.right() - if outlined { 19.0 } else { 12.0 }, rect.center().y), eg::vec2(24.0, 24.0));
     paint_mui_icon(p, arrow, "ArrowDropDown", "arrow_drop_down", eg::Color32::from_black_alpha(if enabled { 138 } else { 66 }));
     let mut picked = was;
     let menu = eg::Popup::menu(&r).show(|ui| {
@@ -756,7 +778,8 @@ fn bare_select(ui: &mut Ui, props: &Props, options: &[(V, String)], was: Option<
             if ui.add(eg::Button::selectable(picked == Some(i), eg::RichText::new(t).size(16.0)).min_size(eg::vec2(ui.available_width(), 36.0))).clicked() { picked = Some(i); ui.close(); }
         }
     });
-    if let Some(m) = &menu { ui.ctx().accesskit_node_builder(m.response.id, |n| n.set_role(accesskit::Role::ListBox)); }
+    // (a modal menu, as Material UI's select menu is: the page is hidden while it is open)
+    if let Some(m) = &menu { crate::adapters::overlay::modal_open(); ui.ctx().accesskit_node_builder(m.response.id, |n| n.set_role(accesskit::Role::ListBox)); }
     let by = squash_ws(&labelled_name(props));
     let open = menu.is_some();
     ui.ctx().accesskit_node_builder(r.id, |n| { n.set_role(accesskit::Role::ComboBox); if !by.trim().is_empty() { n.set_label(by.clone()); } n.set_value(shown.clone()); n.set_expanded(open); if !enabled { n.set_disabled(); } });
@@ -860,7 +883,11 @@ fn slider(ui: &mut Ui, props: &Props) -> Result<Option<Response>, V> {
     // the rail is not a control of its own: the thumbs are
     ui.ctx().accesskit_node_builder(rail_r.id, |nb| { nb.set_role(accesskit::Role::GenericContainer); nb.clear_label(); });
     for (i, r) in thumbs.iter().enumerate() {
-        let (thumb_name, bounds) = if values.len() == 2 && many { (format!("{} {}", if name.is_empty() { "Range" } else { name.as_str() }, if i == 0 { "start" } else { "end" }), if i == 0 { (min, values[1]) } else { (values[0], max) }) } else { (name.clone(), (min, max)) };
+        // a range's thumbs: named and bounded as Material UI's facts say (adapters/mui_facts.rs), else start/end
+        // within each other
+        let range = values.len() == 2 && many;
+        let thumb_name = if range && !facts::holds("Slider", "thumbs-share-label") { format!("{} {}", if name.is_empty() { "Range" } else { name.as_str() }, if i == 0 { "start" } else { "end" }) } else { name.clone() };
+        let bounds = if range && !facts::holds("Slider", "thumbs-whole-range") { if i == 0 { (min, values[1]) } else { (values[0], max) } } else { (min, max) };
         announce_range(ui, r.id, &thumb_name, values[i], bounds, &said[i]);
     }
     if let Some(i) = moved { slider_change(props, &values, many, i, next[i])?; }
@@ -995,6 +1022,8 @@ fn dialog(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>,
     let mut open = true;
     let mut out: Result<Option<Response>, V> = Ok(None);
     let id = ui.make_persistent_id("ao-m3-dialog");
+    // a dialog is modal: the page is hidden while it is open (adapters/overlay.rs)
+    crate::adapters::overlay::modal_open();
     m3::MaterialDialog::new(id, title.as_str(), &mut open).quick(true).content(|ui, _| {
         if !title.is_empty() { announce_text(ui, strip(ui, 1.0), "title", &title); }
         for (i, k) in rest.iter().enumerate() { if let Err(e) = ui.push_id(i, |ui| draw_node(ui, k)).inner { out = Err(e); } }

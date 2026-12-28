@@ -80,7 +80,14 @@ pub(crate) fn control_event(props: &[(String, V)], mut target: Vec<(&str, V)>) -
     target.push(("validity", obj(vec![("valid", V::Bool(true)), ("badInput", V::Bool(false))])));
     event(target)
 }
-pub(crate) fn fire(props: &[(String, V)], name: &str, ev: V) -> Result<(), V> { if let Some(f @ V::Func(_)) = prop(props, name) { call(f, &[ev])?; } Ok(()) }
+// raise an event on the part being drawn (adapters/events.rs): capture, target and bubble phases over the drawn path,
+// stopPropagation and preventDefault as the browser has them; answers whether a handler prevented the default
+pub(crate) fn fire(props: &[(String, V)], name: &str, ev: V) -> Result<(), V> { fire_prevented(props, name, ev).map(|_| ()) }
+pub(crate) fn fire_prevented(props: &[(String, V)], name: &str, ev: V) -> Result<bool, V> {
+    if name == "onClick" { crate::adapters::events::clicked(); }
+    if !crate::adapters::events::listening(name) && prop(props, name).is_none() && prop(props, &format!("{name}Capture")).is_none() { return Ok(false); }
+    crate::adapters::events::dispatch(props, name, ev)
+}
 // two values a select compares as Material UI does (String(a) === String(b) for primitives)
 pub(crate) fn same_option(a: &V, b: &V) -> bool { match (a, b) { (V::Obj(_) | V::Arr(_), _) | (_, V::Obj(_) | V::Arr(_)) => same_value(a, b), _ => to_str(a).ok() == to_str(b).ok() } }
 // text a screen reader alone reads (Material UI's visuallyHidden style): in the tree, never drawn
@@ -241,6 +248,7 @@ pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
     let nodes = host_tree(root)?;
     COUNTERS.with(|c| c.borrow_mut().clear());
     crate::adapters::dnd_egui::frame_start();
+    crate::adapters::events::frame_start();
     // what the pointer and keys did to drag and drop this frame (adapters/dnd_egui.rs); the next frame draws it
     let result = draw_nodes(ui, &nodes).and_then(|_| crate::adapters::dnd_egui::frame_end(ui));
     match result {
@@ -258,7 +266,7 @@ struct Label {
     path: Vec<usize>,
     name: std::cell::OnceCell<String>,
 }
-type LabelIndex = std::collections::HashMap<String, Label>;
+type LabelIndex = crate::adapters::reads::FxMap<String, Label>;
 
 fn index_labels(nodes: &[Node], path: &mut Vec<usize>, index: &mut LabelIndex) {
     for (i, node) in nodes.iter().enumerate() {
@@ -297,7 +305,7 @@ pub(crate) fn labelled_name(props: &[(String, V)]) -> String {
         let tree = t.borrow();
         let Some(m) = tree.as_ref() else { return String::new() };
         let index = m.labels.get_or_init(|| {
-            let mut index = LabelIndex::new();
+            let mut index = LabelIndex::default();
             index_labels(&m.nodes, &mut Vec::new(), &mut index);
             index
         });
@@ -429,6 +437,78 @@ fn measured_rows(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, 
     Ok(first)
 }
 
+// Rows off screen (egui's show_rows rule, for any stack of rows: a grid's rows, a list's items). A row is skipped, its
+// last size taken as is, when it lies outside the visible area, its layout key (tags, texts and plain props: what its
+// size depends on) is the one it had when last drawn, it doesn't hold the focused widget, and the caller has its
+// first control already. Off while a screen reader is on (AccessKit lists every row), in a sizing pass, while keys
+// move focus or something is dragged: then every row is drawn.
+struct SkipRows { id: egui::Id, cache: RowCache, clip: egui::Rect, focus: Option<egui::Rect> }
+impl SkipRows {
+    fn start(ui: &egui::Ui, name: &str, n: usize) -> Option<SkipRows> {
+        if ui.is_sizing_pass() || ui.ctx().has_accesskit_node(egui::accesskit_root_id()) || super::dnd::is_dragging()
+            || ui.ctx().dragged_id().is_some()
+            || ui.input(|i| i.key_pressed(egui::Key::Tab) || i.key_pressed(egui::Key::ArrowUp) || i.key_pressed(egui::Key::ArrowDown)) { return None; }
+        let id = ui.unique_id().with((name, ui.next_auto_id()));
+        let mut cache = ui.data_mut(|d| d.remove_temp::<RowCache>(id)).unwrap_or_default();
+        let metrics = [ui.available_width(), ui.ctx().pixels_per_point(),
+            ui.text_style_height(&egui::TextStyle::Body), ui.text_style_height(&egui::TextStyle::Small)];
+        if cache.metrics != metrics || cache.style.as_ref() != Some(ui.style()) {
+            cache.rows.clear(); cache.metrics = metrics; cache.style = Some(ui.style().clone());
+        }
+        cache.rows.resize(n, None);
+        let focus = ui.memory(|m| m.focused()).and_then(|f| ui.ctx().read_response(f)).map(|r| r.rect);
+        Some(SkipRows { id, cache, clip: ui.clip_rect().expand(32.0), focus })
+    }
+    fn skip(&mut self, ui: &mut egui::Ui, i: usize, key: egui::Id, have_first: bool) -> bool {
+        let Some(row) = &self.cache.rows[i] else { return false };
+        let rect = egui::Rect::from_min_size(ui.next_widget_position(), row.size);
+        let off = rect.bottom() < self.clip.top() || rect.top() > self.clip.bottom();
+        let holds_focus = self.focus.is_some_and(|f| f.intersects(rect));
+        if row.key != key || !off || holds_focus || (row.control.is_some() && !have_first) { return false; }
+        ui.advance_cursor_after_rect(rect);
+        #[cfg(test)]
+        SKIPPED.with(|s| s.set(s.get() + 1));
+        true
+    }
+    // `control`: the row gave the caller its first control (drawn again until the caller has one)
+    fn drew(&mut self, i: usize, key: egui::Id, pos: egui::Pos2, rect: egui::Rect, control: bool) {
+        self.cache.rows[i] = (rect.is_finite() && rect.min == pos).then(|| RowMeasure { key, size: rect.size(), control: control.then_some(key) });
+    }
+    fn finish(self, ui: &mut egui::Ui) { ui.data_mut(|d| d.insert_temp(self.id, self.cache)); }
+}
+// what a row's size depends on: tags, texts, plain props (strings, numbers, booleans, and objects of them, a style's),
+// and each cell's span; handlers and other functions don't change it. One level deep: layout props (a style) are
+// flat, and deeper objects (a schema, a store) cost a hash walk every frame without changing a size
+fn row_layout_key<'a>(cells: impl Iterator<Item = (&'a Node, f32)>) -> egui::Id {
+    fn val(h: &mut std::collections::hash_map::DefaultHasher, v: &V, depth: usize) {
+        use std::hash::Hash;
+        match v {
+            V::Str(x) => { 1u8.hash(h); x.as_ref().hash(h) }
+            V::Num(x) => { 2u8.hash(h); x.to_bits().hash(h) }
+            V::Bool(x) => { 3u8.hash(h); x.hash(h) }
+            V::Null | V::Undef => 4u8.hash(h),
+            V::Arr(a) if depth < 1 => { 5u8.hash(h); for x in a.borrow().iter() { val(h, x, depth + 1); } }
+            V::Obj(o) if depth < 1 => { 6u8.hash(h); let o = o.borrow(); for (k, x) in o.keys.iter().zip(&o.vals) { k.hash(h); val(h, x, depth + 1); } }
+            _ => 7u8.hash(h),
+        }
+    }
+    fn node(h: &mut std::collections::hash_map::DefaultHasher, nd: &Node) {
+        use std::hash::Hash;
+        match nd {
+            Node::Text(t) => { 0u8.hash(h); t.hash(h) }
+            Node::Tag { tag, props, kids } => {
+                1u8.hash(h); tag.hash(h);
+                for (k, v) in props { k.hash(h); val(h, v, 0); }
+                kids.len().hash(h); for k in kids { node(h, k); }
+            }
+        }
+    }
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    for (nd, sp) in cells { sp.to_bits().hash(&mut h); node(&mut h, nd); }
+    egui::Id::unique(h.finish())
+}
+
 // draws each node; answers the first control drawn (a field's label, helper text and screen-reader state go to it)
 pub(crate) fn draw_nodes(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, V> {
     // AccessKit, keyboard traversal, sizing and dragging require the complete list.
@@ -468,6 +548,71 @@ pub(crate) fn draw_gapped(ui: &mut egui::Ui, nodes: &[Node], gap: f32) -> Result
     Ok(first)
 }
 pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
+    let Node::Tag { tag, props, .. } = nd else { return draw_connected(ui, nd) };
+    // the part joins the drawn path its events travel (adapters/events.rs); keys reach its handlers before its widget
+    use crate::adapters::events as ev;
+    ev::enter(tag, props);
+    let at = ui.id();
+    let seq = ev::next_seq();
+    let drawn = (|| {
+        ev::keys_before(ui)?;
+        // a part listening for the pointer itself (enter, leave, move, press, right-click, a click with no widget of its
+        // own) is measured: drawn in a scope whose rectangle is the part's
+        let container_click = prop(props, "onClick").is_some() && !matches!(tag.as_str(), "button" | "input" | "textarea" | "select") && !text(props, "data-draw").starts_with("Material");
+        // a part a browser can focus with Tab though it is no control (tabIndex 0 or more on a div, a role="button" part):
+        // focusable in egui's Tab order too, focused by a click on it, so its focus, blur and key handlers hear it
+        let native = matches!(tag.as_str(), "button" | "input" | "textarea" | "select" | "a");
+        let tab_index = match prop(props, "tabIndex") { Some(V::Num(x)) => Some(*x), Some(V::Str(t)) => t.trim().parse::<f64>().ok(), _ => None };
+        let focusable = !native && tab_index.is_some_and(|t| t >= 0.0) && !text(props, "data-draw").starts_with("Material");
+        // a part whose style lets its content scroll (overflow auto or scroll, with a height to scroll within) is an egui
+        // scroll area that height; moving its content raises onScroll
+        if let Some((height, vertical, horizontal)) = scroll_box(props) {
+            let salt = ui.next_auto_id();
+            let out = egui::ScrollArea::new([horizontal, vertical]).id_salt(salt).max_height(height).auto_shrink([!horizontal, true]).show(ui, |ui| draw_connected(ui, nd));
+            let r = out.inner?;
+            let offset = out.state.clamped_offset();
+            if ev::scroll_moved(out.id, offset) { ev::scrolled(offset, out.content_size, out.inner_rect.size())?; }
+            ev::after(ui, at, props, r.as_ref(), Some(out.inner_rect), seq)?;
+            return Ok(r);
+        }
+        if ev::wants_rect(props) || container_click || focusable {
+            let inner = ui.scope(|ui| draw_connected(ui, nd));
+            let r = inner.inner?;
+            let mut own = None;
+            if focusable && r.is_none() {
+                let f = ui.interact(inner.response.rect, inner.response.id.with("tab"), egui::Sense::focusable_noninteractive());
+                if ui.input(|i| i.pointer.primary_clicked()) && f.contains_pointer() { f.request_focus(); }
+                if f.has_focus() { ui.painter().rect_stroke(f.rect.expand(1.0), 2.0, ui.visuals().selection.stroke, egui::StrokeKind::Outside); }
+                own = Some(f);
+            }
+            ev::after(ui, at, props, r.as_ref().or(own.as_ref()), Some(inner.response.rect), seq)?;
+            Ok(r)
+        } else {
+            let r = draw_connected(ui, nd)?;
+            if r.is_some() { ev::after(ui, at, props, r.as_ref(), None, seq)?; }
+            Ok(r)
+        }
+    })();
+    let left = ev::leave();
+    let drawn = drawn?;
+    left?;
+    Ok(drawn)
+}
+/// a style that scrolls: overflow (or overflowY / overflowX) auto or scroll, and a height or maxHeight in pixels to
+/// scroll within -> (height, scrolls vertically, scrolls horizontally)
+fn scroll_box(props: &[(String, V)]) -> Option<(f32, bool, bool)> {
+    let st = prop(props, "style")?;
+    let get = |k: &str| match property(st, &s(k)) { Ok(V::Str(t)) => Some(t.trim().to_string()), Ok(V::Num(x)) => Some(x.to_string()), _ => None };
+    let scrolls = |v: Option<String>| v.is_some_and(|v| v == "auto" || v == "scroll");
+    let all = get("overflow");
+    let (y, x) = (scrolls(get("overflowY").or(all.clone())), scrolls(get("overflowX").or(all)));
+    if !(x || y) { return None; }
+    let px = |v: Option<String>| v.and_then(|v| v.strip_suffix("px").unwrap_or(&v).trim().parse::<f32>().ok());
+    let h = px(get("maxHeight")).or(px(get("height")))?;
+    Some((h, y, x))
+}
+fn draw_connected(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
+    // (opacity, padding, then the part itself)
     // a style's opacity (react-dnd sources fade the item being dragged: opacity .4) dims everything drawn inside
     if let Node::Tag { props, .. } = nd {
         if let Some(o) = prop(props, "style").and_then(|st| property(st, &s("opacity")).ok()).and_then(|o| match o { V::Num(x) => Some(x), V::Str(x) => x.trim().parse().ok(), _ => None }) {
@@ -492,7 +637,11 @@ fn draw_node_inner(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> 
     draw_tag(ui, nd)
 }
 fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
-    let Node::Tag { tag, props, kids } = nd else { if let Node::Text(t) = nd { if !t.is_empty() { ui.label(t.as_str()); } } return Ok(None); };
+    let Node::Tag { tag, props, kids } = nd else {
+        // text under the pointer: the element holding it is the pointer events' target (adapters/events.rs)
+        if let Node::Text(t) = nd { if !t.is_empty() { let r = ui.label(t.as_str()); crate::adapters::events::pointer_over(&r); } }
+        return Ok(None);
+    };
     if visually_hidden(props) { return Ok(None); }
     // a part a design system's table gives an egui-material3 widget (data-draw, from adapters/mui.json): drawn by
     // adapters/material.rs, which answers None for a shape the widget can't take (then it is drawn here)
@@ -611,8 +760,15 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
             let mut first = None;
             GRID_DEPTH.with(|d| d.set(d.get() + 1));
             let drawn = ui.scope_builder(egui::UiBuilder::new().max_rect(area).layout(egui::Layout::top_down(egui::Align::Min)), |ui| ui.vertical(|ui| {
+                // rows off screen that are unchanged since they were last drawn take their last size and are not drawn
+                // (egui's show_rows rule; see skip_rows)
+                let mut skip = SkipRows::start(ui, "ao-grid-rows", rows.len());
                 for (ri, row) in rows.iter().enumerate() {
-                    ui.horizontal_top(|ui| {
+                    let key = skip.as_ref().map(|_| row_layout_key(row.iter().map(|(k, sp)| (*k, *sp))));
+                    if let (Some(sk), Some(key)) = (skip.as_mut(), key) { if sk.skip(ui, ri, key, first.is_some()) { continue; } }
+                    let pos = ui.next_widget_position();
+                    let had_first = first.is_some();
+                    let drawn_row = ui.push_id(("grid-row", ri), |ui| ui.horizontal_top(|ui| {
                         ui.spacing_mut().item_spacing.x = 0.0;
                         for (ci, (k, sp)) in row.iter().enumerate() {
                             let w = (full * sp / 12.0).floor();
@@ -624,8 +780,11 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                             first = first.take().or(r);
                         }
                         Ok::<(), V>(())
-                    }).inner?;
+                    }));
+                    drawn_row.inner.inner?;
+                    if let (Some(sk), Some(key)) = (skip.as_mut(), key) { sk.drew(ri, key, pos, drawn_row.response.rect, !had_first && first.is_some()); }
                 }
+                if let Some(sk) = skip { sk.finish(ui); }
                 Ok::<(), V>(())
             }).inner).inner;
             GRID_DEPTH.with(|d| d.set(d.get() - 1));
@@ -926,15 +1085,23 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                     // Material UI's row heights with the rule under them: 16 above and under (6 in a small table, size="small")
                     // and a 24 line for a header, 20 for a cell
                     let small = TABLES.with(|c| c.borrow().last().map(|t| t.small).unwrap_or(false));
-                    let h = match (t == "th", small) { (true, false) => 56.0, (false, false) => 52.0, (true, true) => 37.0, (false, true) => 33.0 };
+                    // a padding of its own (CSS's "V H" or "T R B L" in px, or one number) instead of 16 and 6 (the content
+                    // still sets the height: a 24 line for a header, 20 for a cell, with the padding above and under)
+                    let own: Option<(f32, f32)> = match prop(props, "padding") {
+                        Some(V::Num(x)) => Some((*x as f32, *x as f32)),
+                        Some(V::Str(x)) => { let v: Vec<f32> = x.split_whitespace().filter_map(|w| w.trim_end_matches("px").parse().ok()).collect(); match v.len() { 1 => Some((v[0], v[0])), 2 | 3 => Some((v[0], v[1])), 4 => Some((v[0], v[3])), _ => None } }
+                        _ => None,
+                    };
+                    let h = match (own, t == "th", small) { (Some((v, _)), th, _) => 2.0 * v + if th { 24.0 } else { 20.0 } + 1.0, (None, true, false) => 56.0, (None, false, false) => 52.0, (None, true, true) => 37.0, (None, false, true) => 33.0 };
+                    let (mv, mh) = own.map(|(v, hz)| (v.clamp(0.0, 127.0) as i8, hz.clamp(0.0, 127.0) as i8)).unwrap_or((6, 16));
                     let end = matches!(text(props, "align").as_str(), "right" | "end");
                     let out = ui.allocate_ui_with_layout(egui::vec2(w, h), egui::Layout::top_down(egui::Align::Min), |ui| {
                         ui.set_width(w);
-                        egui::Frame::NONE.inner_margin(egui::Margin::symmetric(16, 6)).show(ui, |ui| {
-                            ui.set_min_height(h - 12.0);
+                        egui::Frame::NONE.inner_margin(egui::Margin::symmetric(mh, mv)).show(ui, |ui| {
+                            ui.set_min_height(h - 2.0 * mv as f32);
                             // its content on one line (a cell of text is its joined text), so its width is what it asks for
                             let layout = if end { egui::Layout::right_to_left(egui::Align::Center) } else { egui::Layout::left_to_right(egui::Align::Center) };
-                            let body = ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), h - 12.0), layout, |ui| {
+                            let body = ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), h - 2.0 * mv as f32), layout, |ui| {
                                 ui.spacing_mut().item_spacing.x = 4.0;
                                 if !named.is_empty() {
                                     // a cell of text: its runs as the browser flows them (a <br> breaks the line, a visually
@@ -951,7 +1118,7 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                     });
                     let (used, r) = out.inner;
                     // a cell spanning several columns asks nothing of them (as CSS's layout spreads only single cells first)
-                    if span == 1 { TABLES.with(|c| if let Some(t) = c.borrow_mut().last_mut() { if let Some(x) = t.want.get_mut(col) { *x = x.max(used + 32.0); } }); }
+                    if span == 1 { TABLES.with(|c| if let Some(t) = c.borrow_mut().last_mut() { if let Some(x) = t.want.get_mut(col) { *x = x.max(used + 2.0 * mh as f32); } }); }
                     r
                 }
                 ("tr", false) => ui.horizontal(inner).inner,
@@ -1145,7 +1312,9 @@ fn frame_again(ctx: &egui::Context, root: &V, events: Vec<egui::Event>) -> Resul
     let screen = PICTURE.with(|p| p.borrow().as_ref().map(|p| egui::Rect::from_min_size(egui::Pos2::ZERO, p.size)));
     let input = egui::RawInput { events, screen_rect: screen, ..Default::default() };
     // the comparison page's body margin (16px, adapters/gates/material3/build.mjs), so the drawing sits where the page's does
-    let mut out = ctx.run_ui(input, |ui| { egui::Frame::NONE.inner_margin(16).show(ui, |ui| { if let Err(e) = draw(ui, root) { err = Some(e); } }); });
+    // (the page in a Ui of its own, hidden from assistive technology while a modal overlay is open: adapters/overlay.rs)
+    crate::adapters::overlay::begin_frame();
+    let mut out = ctx.run_ui(input, |ui| { egui::Frame::NONE.inner_margin(16).show(ui, |ui| { ui.scope(|ui| { crate::adapters::overlay::hide_page(ui); if let Err(e) = draw(ui, root) { err = Some(e); } }); }); });
     if let Some(e) = err { return Err(e); }
     let again = out.viewport_output.values().any(|v| v.repaint_delay.is_zero());
     PICTURE.with(|p| if let Some(p) = p.borrow_mut().as_mut() { p.keep(&out); });
@@ -1161,6 +1330,8 @@ fn tree_of(out: egui::FullOutput) -> Tree {
     tree.nodes = update.nodes.iter().cloned().collect();
     fn walk(id: NodeId, nodes: &Nodes, order: &mut Vec<NodeId>) {
         let Some(nd) = nodes.get(&id) else { return };
+        // a hidden node hides what it holds (aria-hidden), as a modal overlay hides the page
+        if nd.is_hidden() { return; }
         order.push(id);
         for c in nd.children() { walk(*c, nodes, order); }
     }
@@ -1421,7 +1592,8 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
         let pointer = matches!(kind.as_str(), "drag" | "over" | "glide" | "drop") && parts.len() >= 3;
         let by_role = (kind == "click" && parts.len() >= 3) || (kind == "type" && parts.len() >= 4) || (kind == "key" && parts.len() >= 4) || pointer;
         let nodes = &tree.nodes;
-        let id = if pointer { find_aria_nth(&tree, &part(1), &part(2), parts.get(3).map(|v| to_num(v).unwrap_or(0.0) as usize).unwrap_or(0))? } else if by_role { find_aria(&tree, &part(1), &part(2))? } else {
+        let no_target = matches!(kind.as_str(), "leave" | "blur" | "wait" | "tab" | "typenow");
+        let id = if no_target { NodeId(0) } else if pointer { find_aria_nth(&tree, &part(1), &part(2), parts.get(3).map(|v| to_num(v).unwrap_or(0.0) as usize).unwrap_or(0))? } else if by_role { find_aria(&tree, &part(1), &part(2))? } else {
             let rows = text_rows(&tree);
             let text = part(1);
             let is_input = |id: &NodeId| nodes.get(id).map_or(false, |nd| nd.role() == Role::TextInput);
@@ -1431,7 +1603,9 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
             let empty = || if kind == "type" && text.is_empty() { t_order_first(&tree, |nd| nd.role() == Role::TextInput && nd.value().map_or(true, |v| v.is_empty())) } else { None };
             // a part with no name of its own (a colour area, an unnamed toggle) is found by the id its widget gives it
             let by_author = || tree.order.iter().copied().find(|id| nodes[id].author_id() == Some(text.as_str()));
-            match field().or_else(|| rows.iter().find(|(_, _, t, _)| *t == text).map(|r| r.0)).or_else(empty).or_else(by_author) {
+            // a text shown in capitals by the look (Material UI's buttons) is still found by its words
+            let any_case = || rows.iter().find(|(_, _, t, _)| t.to_lowercase() == text.to_lowercase()).map(|r| r.0);
+            match field().or_else(|| rows.iter().find(|(_, _, t, _)| *t == text).map(|r| r.0)).or_else(any_case).or_else(empty).or_else(by_author) {
                 Some(id) => id,
                 None => return Err(s(&format!("no widget shows {text:?} (shown: {:?})", rows.iter().map(|r| r.2.as_str()).collect::<Vec<_>>()))),
             }
@@ -1507,6 +1681,64 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
                     frame(&ctx, root, vec![action(src, ak::Action::Focus)])?;
                 }
                 vec![pressed(k)]
+            }
+            // the pointer onto the element ("hover"), away from everything ("leave"), a secondary click on it
+            // ("rightclick"), a double click ("dblclick"); focus on it, or focus taken away ("blur")
+            "hover" => { let (c, _) = at()?; vec![egui::Event::PointerMoved(c)] }
+            // a pointer click on what shows the text (a part with no widget of its own hears it, as a DOM click on it)
+            "tap" => { let (c, _) = at()?; frame(&ctx, root, vec![egui::Event::PointerMoved(c), button(c, true)])?; vec![button(c, false)] }
+            "leave" => vec![egui::Event::PointerGone],
+            "rightclick" => { let (c, _) = at()?; frame(&ctx, root, vec![egui::Event::PointerMoved(c), egui::Event::PointerButton { pos: c, button: egui::PointerButton::Secondary, pressed: true, modifiers: egui::Modifiers::NONE }])?; vec![egui::Event::PointerButton { pos: c, button: egui::PointerButton::Secondary, pressed: false, modifiers: egui::Modifiers::NONE }] }
+            "dblclick" => { let (c, _) = at()?; frame(&ctx, root, vec![egui::Event::PointerMoved(c), button(c, true), button(c, false)])?; vec![button(c, true), button(c, false)] }
+            "focus" => vec![action(id, ak::Action::Focus)],
+            "blur" => { ctx.memory_mut(|m| if let Some(f) = m.focused() { m.surrender_focus(f); }); vec![] }
+            // ["tab"] / ["tab", "back"]: the Tab key (Shift+Tab), moving focus as the browser's Tab order does
+            "tab" => { let m = if part(1) == "back" { egui::Modifiers::SHIFT } else { egui::Modifiers::NONE }; vec![egui::Event::Key { key: egui::Key::Tab, physical_key: None, pressed: true, repeat: false, modifiers: m }, egui::Event::Key { key: egui::Key::Tab, physical_key: None, pressed: false, repeat: false, modifiers: m }] }
+            // ["typenow", text]: keys typed into whatever has focus now
+            "typenow" => {
+                let mut evs = vec![];
+                for c in part(1).chars() {
+                    let Some(k) = egui::Key::from_name(&c.to_ascii_uppercase().to_string()) else { continue };
+                    evs.push(egui::Event::Key { key: k, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE });
+                    evs.push(egui::Event::Text(c.to_string()));
+                    evs.push(egui::Event::Key { key: k, physical_key: None, pressed: false, repeat: false, modifiers: egui::Modifiers::NONE });
+                }
+                evs
+            }
+            // ["keys", part, text]: focus the element and press each character's key, as a person types it (keydown,
+            // the text, keyup: what keydown and keypress handlers hear and may prevent)
+            "keys" => {
+                frame(&ctx, root, vec![action(id, ak::Action::Focus)])?;
+                let mut evs = vec![];
+                for c in part(2).chars() {
+                    // a newline is Enter (a key with no text)
+                    if c == '\n' { for p in [true, false] { evs.push(egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed: p, repeat: false, modifiers: egui::Modifiers::NONE }); } continue; }
+                    let name = if c == ' ' { "Space".to_string() } else { c.to_ascii_uppercase().to_string() };
+                    let k = egui::Key::from_name(&name).or_else(|| egui::Key::from_name(match c { '-' => "Minus", '.' => "Period", ',' => "Comma", _ => "" }));
+                    let m = if c.is_ascii_uppercase() { egui::Modifiers::SHIFT } else { egui::Modifiers::NONE };
+                    if let Some(k) = k { evs.push(egui::Event::Key { key: k, physical_key: None, pressed: true, repeat: false, modifiers: m }); }
+                    evs.push(egui::Event::Text(c.to_string()));
+                    if let Some(k) = k { evs.push(egui::Event::Key { key: k, physical_key: None, pressed: false, repeat: false, modifiers: m }); }
+                }
+                evs
+            }
+            // ["paste", part, text]: focus the element and paste the text into it
+            "paste" => { frame(&ctx, root, vec![action(id, ak::Action::Focus)])?; vec![egui::Event::Paste(part(2).to_string())] }
+            // ["wheel", part, dy]: the pointer onto the element, then the wheel turned by dy pixels (positive: down, as the DOM's deltaY)
+            "wheel" => {
+                let (c, _) = at()?;
+                frame(&ctx, root, vec![egui::Event::PointerMoved(c)])?;
+                let dy = to_num(&parts.get(2).cloned().unwrap_or(V::Undef)).unwrap_or(0.0) as f32;
+                vec![egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Point, delta: egui::vec2(0.0, -dy), phase: egui::TouchPhase::Move, source: egui::MouseWheelSource::Unknown, modifiers: egui::Modifiers::NONE }]
+            }
+            // ["wait", ms]: time passes (timers JavaScript set come due and run)
+            "wait" => {
+                #[cfg(not(target_arch = "wasm32"))]
+                std::thread::sleep(std::time::Duration::from_millis(to_num(&parts.get(1).cloned().unwrap_or(V::Undef)).unwrap_or(0.0) as u64));
+                #[cfg(target_arch = "wasm32")]
+                return Err(s("a wait step needs a native run (WebAssembly's timers are the host's, which run after the drive)"));
+                #[allow(unreachable_code)]
+                vec![]
             }
             _ => return Err(s(&format!("unknown step {kind:?}"))),
         };
@@ -1935,6 +2167,50 @@ fn scrolling_reuses_geometry_and_keeps_focus() {
 
 #[cfg(test)]
 #[test]
+fn grid_rows_off_screen_are_skipped_until_they_change() {
+    use super::react::{element, unmount};
+    let item = |i: usize| element(&[s("ao-grid-item"), obj(vec![("size", n(6.0))]),
+        element(&[s("span"), V::Null, s(&format!("cell {i}"))]).ok().unwrap()]).ok().unwrap();
+    let grid = |last: &str| element(&[s("ao-grid"), obj(vec![("spacing", n(2.0))]), arr((0..200).map(|i| if i == 199 {
+        element(&[s("ao-grid-item"), obj(vec![("size", n(6.0))]), element(&[s("span"), V::Null, s(last)]).ok().unwrap()]).ok().unwrap()
+    } else { item(i) }).collect())]).ok().unwrap();
+    let ctx = egui::Context::default();
+    let run = |root: &V, offset: f32| {
+        let mut height = 0.0;
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(480.0, 300.0))), ..Default::default() };
+        let mut shown = vec![];
+        let mut output = ctx.run_ui(input, |ui| {
+            SKIPPED.with(|s| s.set(0));
+            height = egui::ScrollArea::vertical().vertical_scroll_offset(offset).show(ui, |ui| { assert!(draw(ui, root).is_ok()); }).content_size.y;
+        });
+        if let Some(u) = &output.platform_output.accesskit_update { shown = u.nodes.iter().filter_map(|(_, n)| n.value().map(|v| v.to_string())).collect(); }
+        output.textures_delta.clear();
+        (height, SKIPPED.with(|s| s.get()), shown)
+    };
+    let root = grid("cell 199");
+    // (a design's fonts arrive on the first frame and change every row's size on the second)
+    run(&root, 0.0);
+    run(&root, 0.0);
+    let (height, skipped, _) = run(&root, 0.0);
+    assert!(skipped > 80, "only {skipped} of 100 rows skipped");
+    // the same total height whether rows are drawn or skipped, and a row drawn again once scrolled to
+    let (scrolled, at_end, _) = run(&root, height - 300.0);
+    assert!(at_end > 80, "only {at_end} skipped at the end");
+    assert_eq!(height, scrolled);
+    // a row that changed off screen is drawn again (its size may have changed)
+    let changed = grid("cell 199 with a much longer text that wraps onto a second line in a half-width cell of the grid");
+    let (_, skipped_after_change, _) = run(&changed, 0.0);
+    assert_eq!(skipped_after_change, skipped - 1);
+    // with a screen reader on, every row is drawn (AccessKit lists them all)
+    ctx.enable_accesskit();
+    let (_, none, shown) = run(&changed, 0.0);
+    assert_eq!(none, 0);
+    assert!(shown.iter().any(|t| t.starts_with("cell 150")), "row 75 missing from the AccessKit tree");
+    assert!(unmount().is_ok());
+}
+
+#[cfg(test)]
+#[test]
 fn shared_reducer_skips_unchanged_memo_fields_but_refreshes_context() {
     use super::react::{element, port, unmount};
     use std::{cell::{Cell, RefCell}, rc::Rc};
@@ -1968,6 +2244,53 @@ fn shared_reducer_skips_unchanged_memo_fields_but_refreshes_context() {
     assert!(call(&dispatch.borrow(), &[s("c")]).is_ok());
     assert_eq!(show(), "QcQfixed");
     assert_eq!(calls.get(), 5);
+    assert!(unmount().is_ok());
+}
+
+#[cfg(test)]
+#[test]
+fn untouched_fields_under_an_error_boundary_do_not_render_again() {
+    // a form's fields are keyed list items under a class component (an error boundary wraps every widget): editing one
+    // field renders that field again, never its untouched siblings
+    use super::react::{element, port, unmount};
+    use std::{cell::{Cell, RefCell}, rc::Rc};
+    fn boundary_render(_: &[V], args: &[V]) -> R { property(&property(&args[0], &s("props"))?, &s("children")) }
+    let boundary = crate::rt::class_value(&Rc::new(crate::rt::Class {
+        id: "TestBoundary", name: "TestBoundary", extends: Some("react.Component"), parent: None, super_args: None, init: None,
+        methods: &[("render", boundary_render)], callable: false, no_super: false, statics: &[],
+    }));
+    let calls = Rc::new(RefCell::new(Vec::<String>::new()));
+    let dispatch = Rc::new(RefCell::new(V::Null));
+    let ctx = port("react.createContext", &[s("store")]).unwrap().ok().unwrap();
+    let provider = property(&ctx, &s("Provider")).ok().unwrap();
+    let seen = calls.clone();
+    let field_fn = native(move |args| {
+        let name = to_str(&property(&args[0], &s("name"))?)?;
+        seen.borrow_mut().push(name.clone());
+        // every field reads the store, as UI Schema's widgets do; it shows only its own value
+        let store = port("react.useContext", std::slice::from_ref(&ctx)).unwrap()?;
+        element(&[s("input"), obj(vec![("value", property(&store, &s(&name))?)])])
+    });
+    let save = dispatch.clone();
+    let form = native(move |_| {
+        let pair = port("react.useReducer", &[native(|a| Ok(a[1].clone())), s("")]).unwrap()?;
+        save.replace(property(&pair, &s("1"))?);
+        let typed = property(&pair, &s("0"))?;
+        let store = obj(vec![("f0", typed), ("f1", s("")), ("f2", s(""))]);
+        let items = (0..3).map(|i| element(&[field_fn.clone(), obj(vec![("key", s(&format!("f{i}"))), ("name", s(&format!("f{i}")))])]).ok().unwrap()).collect();
+        element(&[provider.clone(), obj(vec![("value", store)]), element(&[boundary.clone(), V::Null, arr(items)])?])
+    });
+    let root = element(&[form, V::Null]).ok().unwrap();
+    if let Err(e) = host_tree(&root) { panic!("{}", to_str(&e).unwrap_or_default()); }
+    assert_eq!(calls.borrow().len(), 3);
+    calls.borrow_mut().clear();
+    assert!(call(&dispatch.borrow(), &[s("x")]).is_ok());
+    let tree = host_tree(&root).ok().unwrap();
+    assert_eq!(*calls.borrow(), vec!["f0".to_string()], "only the edited field renders again");
+    let mut values = vec![];
+    fn walk(nodes: &[Node], out: &mut Vec<String>) { for nd in nodes { if let Node::Tag { tag, props, kids } = nd { if tag == "input" { out.push(text(props, "value")); } walk(kids, out); } } }
+    walk(&tree, &mut values);
+    assert_eq!(values, vec!["x", "", ""]);
     assert!(unmount().is_ok());
 }
 

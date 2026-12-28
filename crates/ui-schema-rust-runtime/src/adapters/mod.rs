@@ -1,7 +1,11 @@
 // The ports of a translated library, filled by our Rust adapters: "<library>.<name>" goes to that library's adapter.
 // A port no adapter fills answers a TypeError naming it (a gap at run time, never a silent undefined).
+// the generated façade (adapters/facade, rust-js/facade-files.mjs) Immutable's collections are kept in
+pub mod facade;
 pub mod immutable;
 pub mod js;
+// which values a rendered subtree read (rt::read and Immutable get/getIn/has), so a subtree whose reads still hold is reused
+pub mod reads;
 // styling and popups: Emotion, stylis, dom-helpers, Popper (styling.rs) over pure cores held to the originals' answers
 pub mod styling;
 pub mod css;
@@ -28,6 +32,9 @@ pub mod material;
 // the Material UI icons' own shapes (written from @mui/icons-material by rust-js/mui-icons.mjs)
 #[cfg(feature = "material3")]
 pub mod mui_icons;
+// Material UI's behaviour facts from the generated mapping (rust-js/mui-facts.mjs)
+#[cfg(feature = "material3")]
+pub mod mui_facts;
 #[cfg(feature = "ui-egui")]
 pub mod design {
     #[cfg(feature = "material3")]
@@ -65,8 +72,18 @@ pub mod imm_for_in;
 pub mod dnd;
 #[cfg(feature = "ui-egui")]
 pub mod dnd_egui;
+// React's events raised in the egui shell (capture, target, bubble; stopPropagation, preventDefault) from events.json
+#[cfg(feature = "ui-egui")]
+pub mod events;
+#[cfg(feature = "ui-egui")]
+pub mod events_table;
+// overlays' shared rules (placement, Escape and outside press, focus back, modal hides the page)
+#[cfg(feature = "ui-egui")]
+pub mod overlay;
 #[cfg(feature = "ui-native")]
 pub mod dates;
+#[cfg(feature = "ui-native")]
+pub mod date_locales;
 #[cfg(feature = "ui-native")]
 pub mod pickers;
 #[cfg(feature = "ui-native")]
@@ -76,6 +93,48 @@ pub mod widgets_egui;
 use crate::rt::*;
 use std::rc::Rc;
 
+/// a loop's own ports (for...of and spread: js.items, js.iterator, js.next), called straight by the written code
+/// instead of looked up by name among every port: the same answers and errors as port("js.<name>", ...)
+/// the items of [...x] spread straight into a call's arguments (the writer's spread-once rule): a list's own items, read
+/// where they are; anything else as for...of would visit it
+pub fn items_vec(args: &[V], text: &str) -> Result<Vec<V>, V> {
+    if let Some(V::Arr(xs)) = args.first() { return Ok(xs.borrow().clone()); }
+    Ok(crate::rt::spread(&loop_port("items", args, text)?))
+}
+/// <lib>.<method> for a method the library's adapter declares (the writer calls these straight): on the library's own
+/// value, its method; on anything else (a record's field of that name, a plain value), the port as before
+pub fn lib_method(id: &str, args: &[V], text: &str) -> R {
+    if let (Some(name), Some(recv)) = (id.strip_prefix("immutable."), args.first()) {
+        if !crate::rt::reads_tracked() && immutable::as_coll(recv).map_or(false, |c| c.kind != immutable::Kind::Record) { return immutable::method(recv, name, &args[1..], text); }
+    }
+    port(id, args, text)
+}
+/// for (x of v): a list walked where it is, by place, so items added during the loop are visited (as JavaScript's
+/// array iterator does); anything else asked for its next value each time round, through its own iterator
+pub struct ForOf { list: Option<(std::rc::Rc<std::cell::RefCell<Vec<V>>>, usize)>, it: V }
+impl ForOf {
+    pub fn next_value(&mut self) -> Result<Option<V>, V> {
+        if let Some((xs, i)) = &mut self.list { let x = xs.borrow().get(*i).cloned(); *i += 1; return Ok(x); }
+        let step = loop_port("next", &[self.it.clone()], "")?;
+        if crate::rt::truthy(&crate::rt::member_lit(&step, "done")?) { Ok(None) } else { Ok(Some(crate::rt::member_lit(&step, "value")?)) }
+    }
+}
+pub fn for_of(args: &[V], text: &str) -> Result<ForOf, V> {
+    if let Some(V::Arr(xs)) = args.first() { return Ok(ForOf { list: Some((xs.clone(), 0)), it: V::Undef }); }
+    Ok(ForOf { list: None, it: loop_port("iterator", args, text)? })
+}
+pub fn loop_port(name: &str, args: &[V], text: &str) -> R {
+    match js::port_globals(name, args) { Some(r) => not_iterable_named(name, r, text), None => port(&format!("js.{}", name), args, text) }
+}
+fn not_iterable_named(rest: &str, r: R, text: &str) -> R {
+    // iterating a value that can't be iterated (for...of, spread): the original names the source
+    // ("itemsToValidate is not iterable"), as run.mjs's hostCall does
+    if (rest == "items" || rest == "iterator") && !text.is_empty() {
+        if let Err(e) = &r { let m = crate::rt::to_str(&crate::rt::property(e, &s("message")).unwrap_or(V::Undef)).unwrap_or_default();
+            if m.ends_with(" is not iterable") || m.ends_with(" is not iterable (cannot read property Symbol(Symbol.iterator))") { return Err(type_error(&format!("{} is not iterable", text))); } }
+    }
+    r
+}
 pub fn port(id: &str, args: &[V], text: &str) -> R {
     if let Some(rest) = id.strip_prefix("js.") {
         if let Some(r) = js::port(rest, args) {
@@ -89,8 +148,8 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
         }
         // a member or method port of JavaScript's globals (url.origin, re.exec(t), map.get(k) ...): receiver first
         let recv = arg(args, 0);
-        if let Some(kind) = JS_MEMBERS.iter().find(|m| **m == rest) { return crate::rt::member(&recv, &s(kind)); }
-        if JS_METHODS.contains(&rest) { return method_call(&recv, &s(rest), &args[1.min(args.len())..], false, false, text); }
+        if let Some(kind) = JS_MEMBERS.iter().find(|m| **m == rest) { return crate::rt::member(&recv, &V::Str(crate::rt::key_text(kind))); }
+        if JS_METHODS.contains(&rest) { return method_call(&recv, &V::Str(crate::rt::key_text(rest)), &args[1.min(args.len())..], false, false, text); }
     }
     if let Some(name) = id.strip_prefix("immutable.") {
         // the library's function used as a value (xs.every(is), const { Map } = Immutable): calls its port
@@ -136,14 +195,18 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
         if im::is_imm(&recv) {
             // the items for...of visits (the reader's "<lib>.items" port), never a member of that name
             if name == "items" { return Ok(arr(im::items(&recv).unwrap_or_default())); }
-            if let Some(m) = im::member(&recv, name) { if !matches!(m, Ok(V::Func(_))) { return m; } }
+            // size, a record's field, or a name no method has: a member; a method is called straight (reading it as a
+            // member first would make a bound function only to drop it)
+            if name == "size" || !im::METHODS.contains(&name) || im::as_coll(&recv).map_or(false, |c| c.kind == im::Kind::Record) {
+                if let Some(m) = im::member(&recv, name) { if !matches!(m, Ok(V::Func(_))) { return m; } }
+            }
             return im::method(&recv, name, rest, text);
         }
         // a member or method port reached on a plain value (a library port the reader saw on an array, ...)
         return match name {
             "size" => crate::rt::member(&recv, &s("size")),
             "items" => match js::iterate(&recv)? { Some(xs) => Ok(arr(xs)), None => Err(type_error(&format!("{} is not iterable", if text.is_empty() { "value" } else { text }))) },
-            _ => method_call(&recv, &s(name), rest, false, false, text),
+            _ => method_call(&recv, &V::Str(crate::rt::key_text(name)), rest, false, false, text),
         };
     }
     // CodeMirror and @lezer/highlight (adapters/codemirror.rs)
@@ -203,4 +266,19 @@ pub fn host_text(h: &Rc<dyn Host>) -> Result<String, V> {
     let v = V::Host(h.clone());
     if let Some(t) = js::text_of(&v) { return Ok(t); }
     immutable::text(&v).unwrap_or(Ok("[object Object]".into()))
+}
+
+/// React's createElement with literal prop keys, written by the writer when the props are an object literal:
+/// in Rust's own React (ui-native) the element is made straight from the pairs; otherwise the props object is built
+/// and the element goes through the port as before
+pub fn element(ty: V, lit: &[(&'static str, V)], kids: &[V], text: &str) -> R {
+    #[cfg(feature = "ui-native")]
+    { let _ = text; return react::element_lit(ty, lit, kids); }
+    #[cfg(not(feature = "ui-native"))]
+    {
+        let props = obj(lit.iter().map(|(k, v)| (*k, v.clone())).collect());
+        let mut args = Vec::with_capacity(2 + kids.len());
+        args.push(ty); args.push(props); args.extend_from_slice(kids);
+        port("react.createElement", &args, text)
+    }
 }

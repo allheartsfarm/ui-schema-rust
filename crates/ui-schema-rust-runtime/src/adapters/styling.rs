@@ -83,7 +83,7 @@ fn val(v: &V, props: &V) -> Result<css::Val, V> {
                 return Ok(css::Val::Styles { name: to_str(&get(v, "name"))?, styles: st.to_string(), next, anim: matches!(get(v, "anim"), V::Num(x) if x == 1.0) });
             }
             let o = o.borrow();
-            css::Val::Obj(o.keys.iter().zip(&o.vals).map(|(k, x)| Ok((k.clone(), val(x, props)?))).collect::<Result<_, V>>()?)
+            css::Val::Obj(o.keys.iter().zip(&o.vals).map(|(k, x)| Ok((k.to_string(), val(x, props)?))).collect::<Result<_, V>>()?)
         }
         V::Host(_) => css::Val::Str(to_str(v)?),
     })
@@ -105,7 +105,7 @@ fn styles_value(name: &str, styles: &str, next: &[(String, String)], anim: bool)
     obj(kv)
 }
 fn registered_of(v: &V) -> Vec<(String, String)> {
-    if let V::Obj(o) = v { let o = o.borrow(); o.keys.iter().zip(&o.vals).filter_map(|(k, x)| to_str(x).ok().map(|t| (k.clone(), t))).collect() } else { vec![] }
+    if let V::Obj(o) = v { let o = o.borrow(); o.keys.iter().zip(&o.vals).filter_map(|(k, x)| to_str(x).ok().map(|t| (k.to_string(), t))).collect() } else { vec![] }
 }
 fn serialize_styles(args: &V, registered: &V, props: &V) -> R {
     let list: Vec<css::Val> = spread(args).iter().map(|a| val(a, props)).collect::<Result<_, _>>()?;

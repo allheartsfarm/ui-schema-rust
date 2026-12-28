@@ -42,7 +42,7 @@ One crate per original package, with the same dependencies as the original's `pa
 
 Each crate's exports are at its root. Each
 exported function keeps its original name in snake_case. Its parameter and return types come from the original's
-TypeScript declaration: 44 of 103 exports get plain Rust types (`&str`, `f64`, `bool`, `Key`, slices,
+TypeScript declaration: 239 of 362 exports get plain Rust types (`&str`, `f64`, `bool`, `Key`, slices,
 `Option`, closures); the rest take and give `Value`, the translated code's own value (JSON values,
 `undefined`, functions and Immutable.js-style collections, which UI Schema keeps schemas in). The docs of each export carry the
 original's JSDoc, its TypeScript declaration and a link to its source. `API.md` lists every export and its Rust form.
@@ -60,7 +60,7 @@ node convert/cli.mjs package release ui-schema-rust
 
 1. Each package's TypeScript is read into BPMN step models (one process per function; decisions, loops, calls and
    library calls as steps), and its unit tests into cases.
-2. A writer turns the step models into Rust (`src/model.rs`, 9990 lines). It keeps JavaScript's semantics
+2. A writer turns the step models into Rust (`src/model.rs`, 8342 lines). It keeps JavaScript's semantics
    (strict equality, UTF-16 string lengths, `undefined`), because the proof is that it answers exactly as the original.
    That makes `model.rs` read like translated JavaScript, not like hand-written Rust; the typed modules are the API.
 3. The typed API modules, the tests, this README, `API.md`, `PARITY.md`, the licence files and `Cargo.toml` are

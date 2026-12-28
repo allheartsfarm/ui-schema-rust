@@ -12,9 +12,7 @@ use ui_schema_rust_json_schema::model::*;
 /// newMockStateNested (packages/ao-test-helpers/src/json-schema/tests/mocks/ValidatorState.ts)
 /// @origin @ui-schema/json-schema@0.0.0/tests/mocks/ValidatorState.mock.ts:8#newMockStateNested
 pub fn p_ValidatorState_newMockStateNested(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    v_value_1 = p_ValidatorState_validate_value(&[], &[])?;
-    return Ok(obj(vec![("validate", v_value_1.clone())]));
+    return Ok(obj_lit(vec![("validate", (p_ValidatorState_validate_value(&[], &[])?))]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -26,7 +24,7 @@ pub fn p_ValidatorState_newMockState(bound: &[V], args: &[V]) -> R {
     let mut v_value_2: V = V::Undef;
     v_made_1 = class_new(class_ValidatorOutput_ValidatorOutput(), &[])?;
     v_value_2 = p_ValidatorState_validate_value(&[], &[])?;
-    return Ok(obj(vec![("output", v_made_1.clone()), ("validate", v_value_2.clone()), ("context", obj(vec![]))]));
+    return Ok(obj_lit(vec![("output", v_made_1.clone()), ("validate", v_value_2.clone()), ("context", obj(vec![]))]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -40,7 +38,7 @@ pub fn p_ValidatorState_validate_value(bound: &[V], args: &[V]) -> R {
         return Ok(property(&v_app, &ui_schema_rust_engine::lit!("ValidatorState_validate_value"))?);
     } else {
         v_value_1 = p_ValidatorState_validator_value(&[], &[])?;
-        let _ = put(&v_app, &ui_schema_rust_engine::lit!("ValidatorState_validate_value"), member(&v_value_1, &ui_schema_rust_engine::lit!("validate"))?).map(|_| V::Null)?;
+        let _ = put(&v_app, &ui_schema_rust_engine::lit!("ValidatorState_validate_value"), member_lit(&v_value_1, "validate")?).map(|_| V::Null)?;
         return Ok(property(&v_app, &ui_schema_rust_engine::lit!("ValidatorState_validate_value"))?);
     }
     #[allow(unreachable_code)]
@@ -50,14 +48,12 @@ pub fn p_ValidatorState_validate_value(bound: &[V], args: &[V]) -> R {
 /// validator (made once)
 /// @origin @ui-schema/json-schema@0.0.0/tests/mocks/ValidatorState.mock.ts:5#validator (made once)
 pub fn p_ValidatorState_validator_value(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &ui_schema_rust_engine::lit!("ValidatorState_validator_value"))?) {
         return Ok(property(&v_app, &ui_schema_rust_engine::lit!("ValidatorState_validator_value"))?);
     } else {
-        v_value_1 = p_StandardValidators_standardValidators_value(&[], &[])?;
-        v_r_2 = p_Validator_Validator(&[], &[v_value_1.clone()])?;
+        v_r_2 = p_Validator_Validator(&[], &[(p_StandardValidators_standardValidators_value(&[], &[])?)])?;
         let _ = put(&v_app, &ui_schema_rust_engine::lit!("ValidatorState_validator_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &ui_schema_rust_engine::lit!("ValidatorState_validator_value"))?);
     }

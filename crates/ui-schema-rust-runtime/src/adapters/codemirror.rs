@@ -33,7 +33,7 @@ fn facet(make: fn(&V) -> Result<Extension, V>) -> V { obj(vec![("of", native(mov
 fn pairs(v: &V) -> Result<Vec<(String, String)>, V> {
     let V::Obj(o) = v else { return Ok(vec![]) };
     let o = o.borrow();
-    o.keys.iter().zip(&o.vals).filter(|(k, _)| k.as_str() != HIDDEN).filter(|(_, x)| !matches!(x, V::Undef | V::Null)).map(|(k, x)| Ok((k.clone(), to_str(x)?))).collect()
+    o.keys.iter().zip(&o.vals).filter(|(k, _)| &***k != HIDDEN).filter(|(_, x)| !matches!(x, V::Undef | V::Null)).map(|(k, x)| Ok((k.to_string(), to_str(x)?))).collect()
 }
 fn int(v: &V) -> usize { match v { V::Num(x) if *x > 0.0 => *x as usize, _ => 0 } }
 
@@ -150,7 +150,7 @@ fn refresh(view: &Rc<RefCell<EditorView>>, me: &Weak<RefCell<Obj>>) {
 fn theme(spec: &V, opts: &V) -> R {
     fn rules(sel: &str, v: &V, out: &mut Vec<(String, Vec<(String, String)>)>) -> Result<(), V> {
         let V::Obj(o) = v else { return Ok(()) };
-        let (keys, vals) = { let o = o.borrow(); (o.keys.clone(), o.vals.clone()) };
+        let (keys, vals) = { let o = o.borrow(); (o.keys.iter().map(|k| k.to_string()).collect::<Vec<String>>(), o.vals.clone()) };
         let mut props = vec![];
         for (k, x) in keys.iter().zip(&vals) {
             match x {
@@ -163,7 +163,7 @@ fn theme(spec: &V, opts: &V) -> R {
         Ok(())
     }
     let mut out = vec![];
-    if let V::Obj(o) = spec { let (keys, vals) = { let o = o.borrow(); (o.keys.clone(), o.vals.clone()) }; for (k, x) in keys.iter().zip(&vals) { rules(k, x, &mut out)?; } }
+    if let V::Obj(o) = spec { let (keys, vals) = { let o = o.borrow(); (o.keys.iter().map(|k| k.to_string()).collect::<Vec<String>>(), o.vals.clone()) }; for (k, x) in keys.iter().zip(&vals) { rules(k, x, &mut out)?; } }
     // a rule written before its nested rules (CodeMirror keeps the spec's order: parents first)
     let t = code_editor::theme::Theme::new(&out, truthy(&field(opts, "dark"))).map_err(|m| error("Error", &m))?;
     Ok(ext_value(Extension::Theme(Rc::new(t))))

@@ -201,7 +201,7 @@ pub fn port_more(id: &str, args: &[V]) -> Option<R> {
             let entries: Vec<(String, V)> = match &src {
                 V::Undef | V::Null => return Some(Err(type_error(&format!("Cannot destructure '{}' as it is {}.", to_str(&src).unwrap_or_default(), if matches!(src, V::Null) { "null" } else { "undefined" })))),
                 h @ V::Host(_) if js_ref_of(h).is_some() => match ref_entries(h).unwrap() { Ok(es) => es, Err(e) => return Some(Err(e)) },
-                V::Obj(o) => { let keys: Vec<String> = o.borrow().keys.iter().cloned().collect(); let mut es = vec![]; for k in keys { match property(&src, &s(&k)) { Ok(v) => es.push((k, v)), Err(e) => return Some(Err(e)) } } es }
+                V::Obj(o) => { let keys: Vec<String> = o.borrow().keys.iter().map(|k| k.to_string()).collect(); let mut es = vec![]; for k in keys { match property(&src, &s(&k)) { Ok(v) => es.push((k, v)), Err(e) => return Some(Err(e)) } } es }
                 V::Arr(xs) => xs.borrow().iter().enumerate().map(|(i, v)| (i.to_string(), v.clone())).collect(),
                 _ => vec![],
             };
@@ -228,9 +228,21 @@ pub fn port_more(id: &str, args: &[V]) -> Option<R> {
 use std::cell::{Cell, RefCell};
 
 /// an iterator over items already worked out (for...of over a list, a Map's entries ...): next() answers {done, value}
-pub struct IterV { pub items: Vec<V>, pub pos: Cell<usize> }
+pub struct IterV { pub items: Vec<V>, pub pos: Cell<usize>, pub step: RefCell<Option<V>> }
 impl Host for IterV { fn kind(&self) -> &'static str { "Iterator" } fn as_any(&self) -> &dyn std::any::Any { self } }
-pub fn iterator_over(items: Vec<V>) -> V { V::Host(Rc::new(IterV { items, pos: Cell::new(0) })) }
+pub fn iterator_over(items: Vec<V>) -> V { V::Host(Rc::new(IterV { items, pos: Cell::new(0), step: RefCell::new(None) })) }
+/// the next step of a loop's own iterator (for...of): the loop only reads done and value from each answer before the
+/// next, and nothing else sees the iterator, so one answer object is reused (written in place) for every step
+fn loop_next(it: &IterV) -> V {
+    let i = it.pos.get();
+    let (done, value) = if i < it.items.len() { it.pos.set(i + 1); (false, it.items[i].clone()) } else { (true, V::Undef) };
+    let mut step = it.step.borrow_mut();
+    if let Some(V::Obj(o)) = &*step { { let mut ob = o.borrow_mut(); ob.vals[0] = V::Bool(done); ob.vals[1] = value; drop(ob); return V::Obj(o.clone()); } }
+    let mut o = Obj::default(); o.set("done", V::Bool(done)); o.set("value", value);
+    let v = V::Obj(Rc::new(RefCell::new(o)));
+    *step = Some(v.clone());
+    v
+}
 fn iter_next(it: &IterV) -> V {
     let i = it.pos.get();
     let mut o = Obj::default();
@@ -238,14 +250,50 @@ fn iter_next(it: &IterV) -> V {
     V::Obj(Rc::new(RefCell::new(o)))
 }
 /// JavaScript's Map: entries in insertion order, keys compared by SameValueZero
-pub struct MapV { pub entries: RefCell<Vec<(V, V)>> }
+pub struct MapV { pub entries: RefCell<Vec<(V, V)>>, pub idx: KeyIndex }
 impl Host for MapV { fn kind(&self) -> &'static str { "JsMap" } fn as_any(&self) -> &dyn std::any::Any { self } }
 /// JavaScript's WeakMap: keys are objects, found by identity (the key is held, which only delays its collection)
 pub struct WeakMapV { pub entries: RefCell<std::collections::HashMap<usize, (V, V)>> }
 impl Host for WeakMapV { fn kind(&self) -> &'static str { "JsWeakMap" } fn as_any(&self) -> &dyn std::any::Any { self } }
 fn object_addr(v: &V) -> Option<usize> { match v { V::Arr(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Obj(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Host(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Func(x) => Some(Rc::as_ptr(x) as *const u8 as usize), _ => None } }
 /// JavaScript's Set: values in insertion order, compared by SameValueZero
-pub struct SetV { pub items: RefCell<Vec<V>> }
+pub struct SetV { pub items: RefCell<Vec<V>>, pub idx: KeyIndex }
+/// Where each key of a Map or Set is, by a SameValueZero hash, so a lookup is one probe, not a scan. It covers the first
+/// `len` entries and adds the ones pushed since; anything that reorders or replaces entries calls clear().
+#[derive(Default)]
+pub struct KeyIndex { at: RefCell<std::collections::HashMap<u64, usize, crate::rt::KeyHash>>, len: std::cell::Cell<usize> }
+impl KeyIndex {
+    pub fn clear(&self) { self.at.borrow_mut().clear(); self.len.set(0); }
+    pub fn find<'a>(&self, n: usize, key: impl Fn(usize) -> &'a V, k: &V) -> Option<usize> {
+        if n <= 8 { return (0..n).position(|i| same_value_zero(key(i), k)); }
+        let mut at = self.at.borrow_mut();
+        if self.len.get() > n { at.clear(); self.len.set(0); }
+        for i in self.len.get()..n { at.entry(svz_hash(key(i))).or_insert(i); }
+        self.len.set(n);
+        match at.get(&svz_hash(k)) {
+            None => None,
+            Some(&i) if i < n && same_value_zero(key(i), k) => Some(i),
+            // two keys with one hash (rare): look through them all
+            Some(_) => (0..n).position(|i| same_value_zero(key(i), k)),
+        }
+    }
+}
+/// a hash that agrees with SameValueZero: texts and numbers by value (-0 as 0, every NaN alike), the rest by identity
+fn svz_hash(v: &V) -> u64 {
+    use std::hash::{BuildHasher, Hasher};
+    let mut h = crate::rt::KeyHash.build_hasher();
+    match v {
+        V::Undef => h.write_u8(0), V::Null => h.write_u8(1), V::Bool(b) => h.write_u8(2 + *b as u8),
+        V::Num(x) => { h.write_u8(4); h.write_u64(if x.is_nan() { 0x7ff8_0000_0000_0000 } else if *x == 0.0 { 0 } else { x.to_bits() }) }
+        V::Str(x) => { h.write_u8(5); h.write(x.as_bytes()) }
+        V::Arr(x) => h.write_usize(Rc::as_ptr(x) as *const u8 as usize), V::Obj(x) => h.write_usize(Rc::as_ptr(x) as *const u8 as usize),
+        V::Func(x) => if let Func::Host(p) = &**x { h.write_u8(6); h.write_u32(*p) } else { h.write_usize(Rc::as_ptr(x) as *const u8 as usize) },
+        // bigints are equal by value: all in one bucket, told apart by same_value_zero
+        V::Host(_) if is_bigint(v) => h.write_u8(7),
+        V::Host(x) => h.write_usize(Rc::as_ptr(x) as *const u8 as usize),
+    }
+    h.finish()
+}
 impl Host for SetV { fn kind(&self) -> &'static str { "JsSet" } fn as_any(&self) -> &dyn std::any::Any { self } }
 /// a parsed URL (the WHATWG URL standard's parts UI Schema reads)
 pub struct UrlV { pub protocol: String, pub host: String, pub hostname: String, pub port: String, pub pathname: String, pub search: String, pub hash: String, pub special: bool, pub opaque: bool }
@@ -436,7 +484,7 @@ pub fn member_of(v: &V, k: &str) -> Option<R> {
 pub fn method_of(v: &V, name: &str, args: &[V], text: &str) -> Option<R> {
     let a = |i| arg(args, i);
     let bad = || Some(Err(type_error(&format!("{} is not a function", if text.is_empty() { name } else { text }))));
-    if let Some(r) = js_ref_of(v) { let mut a = vec![s(name)]; a.extend(args.iter().cloned()); return Some(ref_op("__ref.call", r, &a)); }
+    if let Some(r) = js_ref_of(v) { let mut a = vec![s(name), s(text)]; a.extend(args.iter().cloned()); return Some(ref_op("__ref.callAs", r, &a)); }
     if let Some(m) = host_of::<WeakMapV>(v) {
         let key = object_addr(&a(0));
         return Some(Ok(match (name, key) {
@@ -450,13 +498,13 @@ pub fn method_of(v: &V, name: &str, args: &[V], text: &str) -> Option<R> {
         }));
     }
     if let Some(m) = host_of::<MapV>(v) {
-        let pos = |k: &V| m.entries.borrow().iter().position(|(x, _)| same_value_zero(x, k));
+        let pos = |k: &V| { let es = m.entries.borrow(); m.idx.find(es.len(), |i| &es[i].0, k) };
         return Some(Ok(match name {
             "get" => pos(&a(0)).map(|i| m.entries.borrow()[i].1.clone()).unwrap_or(V::Undef),
             "has" => V::Bool(pos(&a(0)).is_some()),
             "set" => { let k = match a(0) { V::Num(x) if x == 0.0 => n(0.0), k => k }; match pos(&k) { Some(i) => m.entries.borrow_mut()[i].1 = a(1), None => m.entries.borrow_mut().push((k, a(1))) } v.clone() }
-            "delete" => match pos(&a(0)) { Some(i) => { m.entries.borrow_mut().remove(i); V::Bool(true) } None => V::Bool(false) },
-            "clear" => { m.entries.borrow_mut().clear(); V::Undef }
+            "delete" => match pos(&a(0)) { Some(i) => { m.entries.borrow_mut().remove(i); m.idx.clear(); V::Bool(true) } None => V::Bool(false) },
+            "clear" => { m.entries.borrow_mut().clear(); m.idx.clear(); V::Undef }
             "forEach" => { let es = m.entries.borrow().clone(); for (k, x) in es { if let Err(e) = call(&a(0), &[x, k, v.clone()]) { return Some(Err(e)); } } V::Undef }
             "keys" => iterator_over(m.entries.borrow().iter().map(|(k, _)| k.clone()).collect()),
             "values" => iterator_over(m.entries.borrow().iter().map(|(_, x)| x.clone()).collect()),
@@ -465,12 +513,12 @@ pub fn method_of(v: &V, name: &str, args: &[V], text: &str) -> Option<R> {
         }));
     }
     if let Some(m) = host_of::<SetV>(v) {
-        let pos = |k: &V| m.items.borrow().iter().position(|x| same_value_zero(x, k));
+        let pos = |k: &V| { let xs = m.items.borrow(); m.idx.find(xs.len(), |i| &xs[i], k) };
         return Some(Ok(match name {
             "has" => V::Bool(pos(&a(0)).is_some()),
             "add" => { if pos(&a(0)).is_none() { m.items.borrow_mut().push(match a(0) { V::Num(x) if x == 0.0 => n(0.0), k => k }); } v.clone() }
-            "delete" => match pos(&a(0)) { Some(i) => { m.items.borrow_mut().remove(i); V::Bool(true) } None => V::Bool(false) },
-            "clear" => { m.items.borrow_mut().clear(); V::Undef }
+            "delete" => match pos(&a(0)) { Some(i) => { m.items.borrow_mut().remove(i); m.idx.clear(); V::Bool(true) } None => V::Bool(false) },
+            "clear" => { m.items.borrow_mut().clear(); m.idx.clear(); V::Undef }
             "forEach" => { let xs = m.items.borrow().clone(); for x in xs { if let Err(e) = call(&a(0), &[x.clone(), x, v.clone()]) { return Some(Err(e)); } } V::Undef }
             "values" | "keys" => iterator_over(m.items.borrow().clone()),
             "entries" => iterator_over(m.items.borrow().iter().map(|x| arr(vec![x.clone(), x.clone()])).collect()),
@@ -521,6 +569,7 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         "console.warn" | "console.log" | "console.error" | "console.info" | "console.debug" => crate::bridge::host_global(id, args),
         "items" => match iterate(&a(0)) { Ok(Some(xs)) => Ok(arr(xs)), Ok(None) => Err(not_iterable(&a(0), &a(1))), Err(e) => Err(e) },
         "iterator" => match iterate(&a(0)) { Ok(Some(xs)) => Ok(iterator_over(xs)), Ok(None) => Err(not_iterable(&a(0), &a(1))), Err(e) => Err(e) },
+        "next" if host_of::<IterV>(&a(0)).is_some() => Ok(loop_next(host_of::<IterV>(&a(0)).unwrap())),
         "next" => match method_call(&a(0), &s("next"), &[], false, false, "next") { Ok(r @ V::Obj(_)) => Ok(r), Ok(r) => Err(type_error(&format!("Iterator result {} is not an object", to_str(&r).unwrap_or_default()))), Err(e) => Err(e) },
         "iteratorClose" => Ok(V::Undef), // our iterators have no return()
         // a global the host owns (timers, message channels, the event loop): the host's own value, read when the code
@@ -540,14 +589,16 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         g if g.starts_with("global.") => crate::bridge::host_global("__global.get", &[s(&g[7..])]),
         // delete o[k] (js.deleteProperty; js.delete in older models): the key leaves, true (our objects are never frozen)
         "deleteProperty" | "delete" => match a(0) {
-            V::Obj(o) => { let k = match key_of(&a(1)) { Ok(k) => k, Err(e) => return Some(Err(e)) }; o.borrow_mut().remove(&k); Ok(V::Bool(true)) }
+            V::Obj(o) => { let k = match key_of(&a(1)) { Ok(k) => k.into_owned(), Err(e) => return Some(Err(e)) }; o.borrow_mut().remove(&k); Ok(V::Bool(true)) }
             V::Arr(xs) => { if let Ok(V::Num(i)) = to_num(&a(1)).map(n) { let i = i as usize; let mut xs = xs.borrow_mut(); if i < xs.len() { xs[i] = V::Undef; } } Ok(V::Bool(true)) }
             V::Undef | V::Null => Err(type_error("Cannot convert undefined or null to object")),
+            // m.delete(k) on a Map or Set (a method port, receiver first): the collection's own delete
+            V::Host(_) if id == "delete" => method_of(&a(0), "delete", &args[1.min(args.len())..], "delete").unwrap_or(Ok(V::Bool(true))),
             _ => Ok(V::Bool(true)),
         },
         "Number.isSafeInteger" => Ok(V::Bool(matches!(a(0), V::Num(x) if x.is_finite() && x.fract() == 0.0 && x.abs() <= 9007199254740991.0))),
         "Number.parseFloat" | "parseFloat" => to_str(&a(0)).map(|t| n(parse_float_prefix(&t))),
-        "new.Map" => { let m = V::Host(Rc::new(MapV { entries: RefCell::new(vec![]) })); match iterate(&a(0)) { Ok(Some(es)) => { for e in es { let (k, x) = (member(&e, &n(0.0)), member(&e, &n(1.0))); match (k, x) { (Ok(k), Ok(x)) => { let _ = method_of(&m, "set", &[k, x], ""); } (Err(e), _) | (_, Err(e)) => return Some(Err(e)) } } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
+        "new.Map" => { let m = V::Host(Rc::new(MapV { entries: RefCell::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(es)) => { for e in es { let (k, x) = (member(&e, &n(0.0)), member(&e, &n(1.0))); match (k, x) { (Ok(k), Ok(x)) => { let _ = method_of(&m, "set", &[k, x], ""); } (Err(e), _) | (_, Err(e)) => return Some(Err(e)) } } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
         // new Array(n): n empty places; new Array(a, b ...): those items
         "new.Array" | "Array" => match (args.len(), a(0)) {
             (1, V::Num(x)) => if x >= 0.0 && x.fract() == 0.0 && x <= 4294967295.0 { Ok(arr(vec![V::Undef; x as usize])) } else { Err(error("RangeError", "Invalid array length")) },
@@ -556,7 +607,7 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         // Object(x): an object as itself, a new empty object for null or undefined (a primitive stays as it is here)
         "Object" | "new.Object" => Ok(match a(0) { V::Undef | V::Null => obj(vec![]), x => x }),
         "new.WeakMap" => Ok(V::Host(Rc::new(WeakMapV { entries: RefCell::new(Default::default()) }))),
-        "new.Set" => { let m = V::Host(Rc::new(SetV { items: RefCell::new(vec![]) })); match iterate(&a(0)) { Ok(Some(xs)) => { for x in xs { let _ = method_of(&m, "add", &[x], ""); } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
+        "new.Set" => { let m = V::Host(Rc::new(SetV { items: RefCell::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(xs)) => { for x in xs { let _ = method_of(&m, "add", &[x], ""); } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
         "new.URL" => {
             let input = match to_str(&a(0)) { Ok(t) => t, Err(e) => return Some(Err(e)) };
             let base = match a(1) { V::Undef => None, b => match host_of::<UrlV>(&b) { Some(u) => Some(UrlV { protocol: u.protocol.clone(), host: u.host.clone(), hostname: u.hostname.clone(), port: u.port.clone(), pathname: u.pathname.clone(), search: u.search.clone(), hash: u.hash.clone(), special: u.special, opaque: u.opaque }), None => match to_str(&b).map(|t| parse_url(&t, None)) { Ok(Ok(u)) => Some(u), Ok(Err(e)) | Err(e) => return Some(Err(e)) } } };

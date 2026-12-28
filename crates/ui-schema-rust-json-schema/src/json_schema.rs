@@ -8,11 +8,168 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
+/// TypeScript `ValidatorHandler` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ValidatorHandler {
+    pub id: Option<String>,
+    pub types: Option<Vec<String>>,
+    pub validate: Value,
+}
+impl FromJs for ValidatorHandler {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidatorHandler { id: <Option<String>>::from_js(&support::field(v, "id"))?, types: <Option<Vec<String>>>::from_js(&support::field(v, "types"))?, validate: <Value>::from_js(&support::field(v, "validate"))? })
+    }
+}
+impl IntoJs for ValidatorHandler {
+    fn into_js(self) -> V { support::object(false, vec![("id", self.id.into_js()), ("types", self.types.into_js()), ("validate", self.validate.into_js())]) }
+}
+impl ValidatorHandler {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextOrListOfText {
+    Text(String),
+    List(Vec<String>),
+}
+impl FromJs for TextOrListOfText {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrListOfText::Text(x)); }
+        if let Ok(x) = <Vec<String>>::from_js(v) { return Ok(TextOrListOfText::List(x)); }
+        Err(support::Error::wrong_type("one of Text, List", v))
+    }
+}
+impl IntoJs for TextOrListOfText {
+    fn into_js(self) -> V { match self { TextOrListOfText::Text(x) => x.into_js(), TextOrListOfText::List(x) => x.into_js() } }
+}
+
+/// TypeScript `ValidateParams` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ValidateParams {
+    pub instance_location: Vec<Key>,
+    pub keyword_location: Vec<Key>,
+    pub instance_key: Option<Key>,
+    pub absolute_keyword_location: Option<Vec<Key>>,
+    pub canonical_uri: Option<String>,
+    pub parent_schema: Option<Value>,
+    pub fail_fast: Option<bool>,
+    pub recursive: Option<bool>,
+}
+impl FromJs for ValidateParams {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidateParams { instance_location: <Vec<Key>>::from_js(&support::field(v, "instanceLocation"))?, keyword_location: <Vec<Key>>::from_js(&support::field(v, "keywordLocation"))?, instance_key: <Option<Key>>::from_js(&support::field(v, "instanceKey"))?, absolute_keyword_location: <Option<Vec<Key>>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, canonical_uri: <Option<String>>::from_js(&support::field(v, "canonicalUri"))?, parent_schema: <Option<Value>>::from_js(&support::field(v, "parentSchema"))?, fail_fast: <Option<bool>>::from_js(&support::field(v, "failFast"))?, recursive: <Option<bool>>::from_js(&support::field(v, "recursive"))? })
+    }
+}
+impl IntoJs for ValidateParams {
+    fn into_js(self) -> V { support::object(false, vec![("instanceLocation", self.instance_location.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceKey", self.instance_key.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js()), ("canonicalUri", self.canonical_uri.into_js()), ("parentSchema", self.parent_schema.into_js()), ("failFast", self.fail_fast.into_js()), ("recursive", self.recursive.into_js())]) }
+}
+impl ValidateParams {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `SchemaPlugin` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SchemaPlugin {
+    pub handle: Value,
+    pub no_handle: Option<Value>,
+    pub should: Option<Value>,
+}
+impl FromJs for SchemaPlugin {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SchemaPlugin { handle: <Value>::from_js(&support::field(v, "handle"))?, no_handle: <Option<Value>>::from_js(&support::field(v, "noHandle"))?, should: <Option<Value>>::from_js(&support::field(v, "should"))? })
+    }
+}
+impl IntoJs for SchemaPlugin {
+    fn into_js(self) -> V { support::object(false, vec![("handle", self.handle.into_js()), ("noHandle", self.no_handle.into_js()), ("should", self.should.into_js())]) }
+}
+impl SchemaPlugin {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextOrNumberOrBool {
+    Text(String),
+    Number(f64),
+    Bool(bool),
+}
+impl FromJs for TextOrNumberOrBool {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrNumberOrBool::Text(x)); }
+        if let Ok(x) = <f64>::from_js(v) { return Ok(TextOrNumberOrBool::Number(x)); }
+        if let Ok(x) = <bool>::from_js(v) { return Ok(TextOrNumberOrBool::Bool(x)); }
+        Err(support::Error::wrong_type("one of Text, Number, Bool", v))
+    }
+}
+impl IntoJs for TextOrNumberOrBool {
+    fn into_js(self) -> V { match self { TextOrNumberOrBool::Text(x) => x.into_js(), TextOrNumberOrBool::Number(x) => x.into_js(), TextOrNumberOrBool::Bool(x) => x.into_js() } }
+}
+
+/// TypeScript `ValidateItemsAgainstSchemaResult` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ValidateItemsAgainstSchemaResult {
+    pub found: f64,
+}
+impl FromJs for ValidateItemsAgainstSchemaResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidateItemsAgainstSchemaResult { found: <f64>::from_js(&support::field(v, "found"))? })
+    }
+}
+impl IntoJs for ValidateItemsAgainstSchemaResult {
+    fn into_js(self) -> V { support::object(false, vec![("found", self.found.into_js())]) }
+}
+impl ValidateItemsAgainstSchemaResult {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `ValidateFnTypeAssert` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ValidateFnTypeAssert {
+    pub errors: Value,
+    pub annotations: Vec<Value>,
+}
+impl FromJs for ValidateFnTypeAssert {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidateFnTypeAssert { errors: <Value>::from_js(&support::field(v, "errors"))?, annotations: <Vec<Value>>::from_js(&support::field(v, "annotations"))? })
+    }
+}
+impl IntoJs for ValidateFnTypeAssert {
+    fn into_js(self) -> V { support::object(false, vec![("errors", self.errors.into_js()), ("annotations", self.annotations.into_js())]) }
+}
+impl ValidateFnTypeAssert {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `ValidatorResult` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ValidatorResult {
+    pub validate: Value,
+    pub validate_value: ValidateFnTypeAssert,
+}
+impl FromJs for ValidatorResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidatorResult { validate: <Value>::from_js(&support::field(v, "validate"))?, validate_value: <ValidateFnTypeAssert>::from_js(&support::field(v, "validateValue"))? })
+    }
+}
+impl IntoJs for ValidatorResult {
+    fn into_js(self) -> V { support::object(false, vec![("validate", self.validate.into_js()), ("validateValue", self.validate_value.into_js())]) }
+}
+impl ValidatorResult {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// Original declaration: `export declare const arrayContainsValidator: ValidatorHandler;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L283))
 /// The module-level value `arrayContainsValidator`.
-pub fn array_contains_validator() -> Result<Value> {
-    support::value_of(model::p_ArrayValidator_arrayContainsValidator_value)
+pub fn array_contains_validator() -> Result<ValidatorHandler> {
+    <ValidatorHandler>::from_js(&support::value_of(model::p_ArrayValidator_arrayContainsValidator_value)?.0)
 }
 
 /// Validator for `items` and `prefixItems`, only validates in `recursive` mode.
@@ -20,26 +177,26 @@ pub fn array_contains_validator() -> Result<Value> {
 /// Original declaration: `export declare const arrayItemsValidator: ValidatorHandler;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L263))
 /// The module-level value `arrayItemsValidator`.
-pub fn array_items_validator() -> Result<Value> {
-    support::value_of(model::p_ArrayValidator_arrayItemsValidator_value)
+pub fn array_items_validator() -> Result<ValidatorHandler> {
+    <ValidatorHandler>::from_js(&support::value_of(model::p_ArrayValidator_arrayItemsValidator_value)?.0)
 }
 
 /// Original declaration: `export declare const arrayUniqueValidator: ValidatorHandler;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L295))
 /// The module-level value `arrayUniqueValidator`.
-pub fn array_unique_validator() -> Result<Value> {
-    support::value_of(model::p_ArrayValidator_arrayUniqueValidator_value)
+pub fn array_unique_validator() -> Result<ValidatorHandler> {
+    <ValidatorHandler>::from_js(&support::value_of(model::p_ArrayValidator_arrayUniqueValidator_value)?.0)
 }
 
 /// Original declaration: `export declare const checkValueExists: (type: string | List<string> | string[], value: any) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/RequiredValidator/RequiredValidator.ts#L8))
-pub fn check_value_exists(type_: &Value, value: &Value) -> Result<bool> {
-    support::call(model::p_RequiredValidator_checkValueExists, vec![type_.into_js(), value.into_js()]).and_then(|v| <bool>::from_js(&v.0))
+pub fn check_value_exists(type_: &TextOrListOfText, value: &Value) -> Result<bool> {
+    support::call(model::p_RequiredValidator_checkValueExists, vec![type_.clone().into_js(), value.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare function createRegister(validators: ValidatorHandler[]): any;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validator/Validator.ts#L75))
-pub fn create_register(validators: &Value) -> Result<Value> {
+pub fn create_register(validators: &[ValidatorHandler]) -> Result<Value> {
     support::call(model::p_Validator_createRegister, vec![validators.into_js()])
 }
 
@@ -122,20 +279,20 @@ pub fn find_least_common_multiple(values: &[f64]) -> Result<f64> {
 
 /// Original declaration: `export declare function getValueType(value: unknown): JsonSchemaKeywordType | undefined;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validator/getValueType.ts#L10))
-pub fn get_value_type(value: &Value) -> Result<Value> {
-    support::call(model::p_getValueType_getValueType, vec![value.into_js()])
+pub fn get_value_type(value: &Value) -> Result<Option<String>> {
+    support::call(model::p_getValueType_getValueType, vec![value.into_js()]).and_then(|v| <Option<String>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const InheritKeywords: <TProps extends WidgetPayload>(keywords: (string | (string[]))[], should?: (props: Partial<TProps>) => boolean) => { handle: (props: Partial<TProps>) => { schema: TProps["schema"] | undefined; } | null; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/InheritKeywords/InheritKeywords.ts#L4))
-pub fn inherit_keywords(keywords: &Value, should: Option<&Value>) -> Result<Value> {
+pub fn inherit_keywords(keywords: &[TextOrListOfText], should: Option<&Value>) -> Result<Value> {
     support::call(model::p_InheritKeywords_InheritKeywords, vec![keywords.into_js(), should.cloned().into_js()])
 }
 
 /// Original declaration: `export declare function makeParams(): ValidatorParams;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validator/Validator.ts#L103))
-pub fn make_params() -> Result<Value> {
-    support::call(model::p_Validator_makeParams, vec![])
+pub fn make_params() -> Result<ValidateParams> {
+    support::call(model::p_Validator_makeParams, vec![]).and_then(|v| <ValidateParams>::from_js(&v.0))
 }
 
 /// @todo rewrite as a more reliable schema-reduction, only a first PoC scribble
@@ -187,15 +344,15 @@ pub fn new_mock_state_nested() -> Result<Value> {
 /// Original declaration: `export declare const objectValidator: ValidatorHandler;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts#L95))
 /// The module-level value `objectValidator`.
-pub fn object_validator() -> Result<Value> {
-    support::value_of(model::p_ObjectValidator_objectValidator_value)
+pub fn object_validator() -> Result<ValidatorHandler> {
+    <ValidatorHandler>::from_js(&support::value_of(model::p_ObjectValidator_objectValidator_value)?.0)
 }
 
 /// Original declaration: `export declare const oneOfValidator: ValidatorHandler;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts#L50))
 /// The module-level value `oneOfValidator`.
-pub fn one_of_validator() -> Result<Value> {
-    support::value_of(model::p_OneOfValidator_oneOfValidator_value)
+pub fn one_of_validator() -> Result<ValidatorHandler> {
+    <ValidatorHandler>::from_js(&support::value_of(model::p_OneOfValidator_oneOfValidator_value)?.0)
 }
 
 /// A plugin to inject the `required` prop.
@@ -206,8 +363,8 @@ pub fn one_of_validator() -> Result<Value> {
 /// Original declaration: `export declare const requiredPlugin: SchemaPlugin<Omit<WidgetPluginProps, 'Next'>>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/RequiredPlugin/RequiredPlugin.ts#L11))
 /// The module-level value `requiredPlugin`.
-pub fn required_plugin() -> Result<Value> {
-    support::value_of(model::p_RequiredPlugin_requiredPlugin_value)
+pub fn required_plugin() -> Result<SchemaPlugin> {
+    <SchemaPlugin>::from_js(&support::value_of(model::p_RequiredPlugin_requiredPlugin_value)?.0)
 }
 
 /// @deprecated
@@ -215,8 +372,8 @@ pub fn required_plugin() -> Result<Value> {
 /// Original declaration: `export declare const requiredValidator: SchemaPlugin<WidgetPluginProps>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/RequiredValidator/RequiredValidator.ts#L29))
 /// The module-level value `requiredValidator`.
-pub fn required_validator() -> Result<Value> {
-    support::value_of(model::p_RequiredValidator_requiredValidator_value)
+pub fn required_validator() -> Result<SchemaPlugin> {
+    <SchemaPlugin>::from_js(&support::value_of(model::p_RequiredValidator_requiredValidator_value)?.0)
 }
 
 /// `required` validator - compatibility/legacy "HTML-like required"
@@ -224,27 +381,27 @@ pub fn required_validator() -> Result<Value> {
 /// Original declaration: `export declare const requiredValidatorLegacy: ValidatorHandler;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/RequiredValidatorLegacy/RequiredValidatorLegacy.ts#L8))
 /// The module-level value `requiredValidatorLegacy`.
-pub fn required_validator_legacy() -> Result<Value> {
-    support::value_of(model::p_RequiredValidatorLegacy_requiredValidatorLegacy_value)
+pub fn required_validator_legacy() -> Result<ValidatorHandler> {
+    <ValidatorHandler>::from_js(&support::value_of(model::p_RequiredValidatorLegacy_requiredValidatorLegacy_value)?.0)
 }
 
 /// Original declaration: `export declare const SortPlugin: SchemaPlugin<{ schema: SomeSchema; } & SchemaPluginProps>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/SortPlugin/SortPlugin.ts#L5))
 /// The module-level value `SortPlugin`.
-pub fn sort_plugin() -> Result<Value> {
-    support::value_of(model::p_SortPlugin_SortPlugin_value)
+pub fn sort_plugin() -> Result<SchemaPlugin> {
+    <SchemaPlugin>::from_js(&support::value_of(model::p_SortPlugin_SortPlugin_value)?.0)
 }
 
 /// Original declaration: `export declare const standardValidators: ValidatorHandler[];`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/StandardValidators/StandardValidators.ts#L23))
 /// The module-level value `standardValidators`.
-pub fn standard_validators() -> Result<Value> {
-    support::value_of(model::p_StandardValidators_standardValidators_value)
+pub fn standard_validators() -> Result<Vec<ValidatorHandler>> {
+    <Vec<ValidatorHandler>>::from_js(&support::value_of(model::p_StandardValidators_standardValidators_value)?.0)
 }
 
 /// Original declaration: `export declare const validateConst: (_const?: object | string | number | boolean | null, value?: any) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ValueValidator/valueValidatorConst.ts#L6))
-pub fn validate_const(const_: Option<&Value>, value: Option<&Value>) -> Result<bool> {
+pub fn validate_const(const_: Option<Value>, value: Option<Value>) -> Result<bool> {
     support::call(model::p_valueValidatorConst_validateConst, vec![const_.into_js(), value.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -252,8 +409,8 @@ pub fn validate_const(const_: Option<&Value>, value: Option<&Value>) -> Result<b
 ///
 /// Original declaration: `export declare const validateContains: (schema: UISchemaMap, value: List<any> | any[], params: ValidatorParams & ValidatorState) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L220))
-pub fn validate_contains(schema: &Value, value: &Value, params: &Value) -> Result<()> {
-    support::call(model::p_ArrayValidator_validateContains, vec![schema.into_js(), value.into_js(), params.into_js()]).map(|_| ())
+pub fn validate_contains(schema: &support::Map<Value>, value: &[Value], params: &Value) -> Result<()> {
+    support::call(model::p_ArrayValidator_validateContains, vec![schema.clone().into_js(), support::list(value.into_js()), params.into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateEmail: (value: any) => boolean;`
@@ -264,8 +421,8 @@ pub fn validate_email(value: &Value) -> Result<bool> {
 
 /// Original declaration: `export declare const validateEnum: <T>(_enum?: List<T> | T[], value?: any) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ValueValidator/valueValidatorEnum.ts#L5))
-pub fn validate_enum(enum_: Option<&Value>, value: Option<&Value>) -> Result<bool> {
-    support::call(model::p_valueValidatorEnum_validateEnum, vec![enum_.into_js(), value.into_js()]).and_then(|v| <bool>::from_js(&v.0))
+pub fn validate_enum<T: FromJs + IntoJs + Clone + 'static>(enum_: Option<&[T]>, value: Option<Value>) -> Result<bool> {
+    support::call(model::p_valueValidatorEnum_validateEnum, vec![enum_.map(|x| support::list(x.into_js())).unwrap_or(V::Undef), value.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
 /// Validates array items against `items`, `prefixItems`, and `additionalItems` keywords.
@@ -273,8 +430,8 @@ pub fn validate_enum(enum_: Option<&Value>, value: Option<&Value>) -> Result<boo
 ///
 /// Original declaration: `export declare const validateItems: (schema: UISchemaMap, value: List<any> | any[], params: ValidatorParams & ValidatorState) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L159))
-pub fn validate_items(schema: &Value, value: &Value, params: &Value) -> Result<()> {
-    support::call(model::p_ArrayValidator_validateItems, vec![schema.into_js(), value.into_js(), params.into_js()]).map(|_| ())
+pub fn validate_items(schema: &support::Map<Value>, value: &[Value], params: &Value) -> Result<()> {
+    support::call(model::p_ArrayValidator_validateItems, vec![schema.clone().into_js(), support::list(value.into_js()), params.into_js()]).map(|_| ())
 }
 
 /// A helper to validate a list of items against a single schema.
@@ -283,32 +440,32 @@ pub fn validate_items(schema: &Value, value: &Value, params: &Value) -> Result<(
 ///
 /// Original declaration: `export declare const validateItemsAgainstSchema: (itemsToValidate: List<any> | any[], schemaToValidate: UISchemaMap, params: ValidatorParams & ValidatorState) => { found: number; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L86))
-pub fn validate_items_against_schema(items_to_validate: &Value, schema_to_validate: &Value, params: &Value) -> Result<Value> {
-    support::call(model::p_ArrayValidator_validateItemsAgainstSchema, vec![items_to_validate.into_js(), schema_to_validate.into_js(), params.into_js()])
+pub fn validate_items_against_schema(items_to_validate: &[Value], schema_to_validate: &support::Map<Value>, params: &Value) -> Result<ValidateItemsAgainstSchemaResult> {
+    support::call(model::p_ArrayValidator_validateItemsAgainstSchema, vec![support::list(items_to_validate.into_js()), schema_to_validate.clone().into_js(), params.into_js()]).and_then(|v| <ValidateItemsAgainstSchemaResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const validateMinMaxArray: (schema: UISchemaMap, value: any, output: ValidatorOutput) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorArray.ts#L6))
-pub fn validate_min_max_array(schema: &Value, value: &Value, output: &Value) -> Result<()> {
-    support::call(model::p_MinMaxValidatorArray_validateMinMaxArray, vec![schema.into_js(), value.into_js(), output.into_js()]).map(|_| ())
+pub fn validate_min_max_array(schema: &support::Map<Value>, value: &Value, output: &Value) -> Result<()> {
+    support::call(model::p_MinMaxValidatorArray_validateMinMaxArray, vec![schema.clone().into_js(), value.into_js(), output.into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateMinMaxNumber: (schema: UISchemaMap, value: any, output: ValidatorOutput) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorNumber.ts#L5))
-pub fn validate_min_max_number(schema: &Value, value: &Value, output: &Value) -> Result<()> {
-    support::call(model::p_MinMaxValidatorNumber_validateMinMaxNumber, vec![schema.into_js(), value.into_js(), output.into_js()]).map(|_| ())
+pub fn validate_min_max_number(schema: &support::Map<Value>, value: &Value, output: &Value) -> Result<()> {
+    support::call(model::p_MinMaxValidatorNumber_validateMinMaxNumber, vec![schema.clone().into_js(), value.into_js(), output.into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateMinMaxObject: (schema: UISchemaMap, value: any, output: ValidatorOutput) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorObject.ts#L6))
-pub fn validate_min_max_object(schema: &Value, value: &Value, output: &Value) -> Result<()> {
-    support::call(model::p_MinMaxValidatorObject_validateMinMaxObject, vec![schema.into_js(), value.into_js(), output.into_js()]).map(|_| ())
+pub fn validate_min_max_object(schema: &support::Map<Value>, value: &Value, output: &Value) -> Result<()> {
+    support::call(model::p_MinMaxValidatorObject_validateMinMaxObject, vec![schema.clone().into_js(), value.into_js(), output.into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateMinMaxString: (schema: UISchemaMap, value: any, output: ValidatorOutput) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorString.ts#L5))
-pub fn validate_min_max_string(schema: &Value, value: &Value, output: &Value) -> Result<()> {
-    support::call(model::p_MinMaxValidatorString_validateMinMaxString, vec![schema.into_js(), value.into_js(), output.into_js()]).map(|_| ())
+pub fn validate_min_max_string(schema: &support::Map<Value>, value: &Value, output: &Value) -> Result<()> {
+    support::call(model::p_MinMaxValidatorString_validateMinMaxString, vec![schema.clone().into_js(), value.into_js(), output.into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateMultipleOf: (multipleOf: number | undefined, value: any) => boolean;`
@@ -319,46 +476,46 @@ pub fn validate_multiple_of(multiple_of: Option<f64>, value: &Value) -> Result<b
 
 /// Original declaration: `export declare const validateObject: (schema: UISchemaMap, value: any, params: ValidatorParams & ValidatorState) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts#L8))
-pub fn validate_object(schema: &Value, value: &Value, params: &Value) -> Result<()> {
-    support::call(model::p_ObjectValidator_validateObject, vec![schema.into_js(), value.into_js(), params.into_js()]).map(|_| ())
+pub fn validate_object(schema: &support::Map<Value>, value: &Value, params: &Value) -> Result<()> {
+    support::call(model::p_ObjectValidator_validateObject, vec![schema.clone().into_js(), value.into_js(), params.into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateOneOf: (oneOfSchemas: List<UISchemaMap>, value: any, params: ValidatorParams & ValidatorState) => { errorCount: number; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts#L8))
-pub fn validate_one_of(one_of_schemas: &Value, value: &Value, params: &Value) -> Result<Value> {
-    support::call(model::p_OneOfValidator_validateOneOf, vec![one_of_schemas.into_js(), value.into_js(), params.into_js()])
+pub fn validate_one_of(one_of_schemas: &[support::Map<Value>], value: &Value, params: &Value) -> Result<Value> {
+    support::call(model::p_OneOfValidator_validateOneOf, vec![support::list(one_of_schemas.into_js()), value.into_js(), params.into_js()])
 }
 
 /// Original declaration: `export declare const validatePattern: (value?: any, pattern?: string) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/PatternValidator/PatternValidator.ts#L3))
-pub fn validate_pattern(value: Option<&Value>, pattern: Option<&str>) -> Result<bool> {
+pub fn validate_pattern(value: Option<Value>, pattern: Option<&str>) -> Result<bool> {
     support::call(model::p_PatternValidator_validatePattern, vec![value.into_js(), pattern.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const validateType: (value: unknown, type: SchemaTypesType) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts#L6))
-pub fn validate_type(value: &Value, type_: &Value) -> Result<bool> {
+pub fn validate_type(value: &Value, type_: Option<TextOrListOfText>) -> Result<bool> {
     support::call(model::p_TypeValidator_validateType, vec![value.into_js(), type_.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const validateTypes: (value: unknown, type: string | string[] | List<string>) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts#L45))
-pub fn validate_types(value: &Value, type_: &Value) -> Result<bool> {
-    support::call(model::p_TypeValidator_validateTypes, vec![value.into_js(), type_.into_js()]).and_then(|v| <bool>::from_js(&v.0))
+pub fn validate_types(value: &Value, type_: &TextOrListOfText) -> Result<bool> {
+    support::call(model::p_TypeValidator_validateTypes, vec![value.into_js(), type_.clone().into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
 /// Validates if all items in an array are unique.
 ///
 /// Original declaration: `export declare const validateUniqueItems: (schema: UISchemaMap, value: List<any> | any[], params?: ValidatorParams & ValidatorState) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L52))
-pub fn validate_unique_items(schema: &Value, value: &Value, params: Option<&Value>) -> Result<bool> {
-    support::call(model::p_ArrayValidator_validateUniqueItems, vec![schema.into_js(), value.into_js(), params.into_js()]).and_then(|v| <bool>::from_js(&v.0))
+pub fn validate_unique_items(schema: &support::Map<Value>, value: &[Value], params: Option<&Value>) -> Result<bool> {
+    support::call(model::p_ArrayValidator_validateUniqueItems, vec![schema.clone().into_js(), support::list(value.into_js()), params.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare function Validator(validators: ValidatorHandler[]): { validate: ValidateFn; validateValue: ValidateFnTypeAssert; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validator/Validator.ts#L124))
-pub fn validator(validators: &Value) -> Result<Value> {
-    support::call(model::p_Validator_Validator, vec![validators.into_js()])
+pub fn validator(validators: &[ValidatorHandler]) -> Result<ValidatorResult> {
+    support::call(model::p_Validator_Validator, vec![validators.into_js()]).and_then(|v| <ValidatorResult>::from_js(&v.0))
 }
 
 /// @todo make as setup function, to support custom `mergeSchemas`;
@@ -370,6 +527,6 @@ pub fn validator(validators: &Value) -> Result<Value> {
 /// Original declaration: `export declare const validatorPlugin: SchemaPlugin<Omit<WidgetPluginProps, 'Next'> & { resource?: SchemaResource; }>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts#L379))
 /// The module-level value `validatorPlugin`.
-pub fn validator_plugin() -> Result<Value> {
-    support::value_of(model::p_ValidatorPlugin_validatorPlugin_value)
+pub fn validator_plugin() -> Result<SchemaPlugin> {
+    <SchemaPlugin>::from_js(&support::value_of(model::p_ValidatorPlugin_validatorPlugin_value)?.0)
 }

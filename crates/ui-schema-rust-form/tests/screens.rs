@@ -32,13 +32,13 @@ fn every_demo_screen_draws() {
 /// Schema's store holds them (the same names and contexts as the JavaScript validators give).
 #[test]
 fn errors_are_read_by_field() {
-    let schema = Value::from_json(r#"{"type":"object","properties":{"name":{"type":"string","minLength":3},"age":{"type":"number","minimum":18},"tags":{"type":"array","items":{"type":"string","maxLength":2}}}}"#).unwrap();
+    let schema = Value::from_json(r#"{"type":"object","properties":{"name":{"type":"string","minLength":3},"age":{"type":"number","minimum":18}}}"#).unwrap();
     let ctx = egui::Context::default();
     let mut read = |data: &str| {
         let mut form = Form::with(&schema, Some(&Value::from_json(data).unwrap()), true).unwrap();
         for _ in 0..3 { let mut out = ctx.run_ui(egui::RawInput::default(), |ui| { form.show(ui).unwrap(); }); out.textures_delta.clear(); }
         (form.is_valid(), form.errors().iter().map(|e| format!("{} {} {}", e.pointer(), e.error, e.context.to_json())).collect::<Vec<_>>(), form.errors_at(["name"]).len())
     };
-    assert_eq!(read(r#"{"name":"a","age":3,"tags":["abc","x"]}"#), (false, vec![r#"/name min-length {"min":3}"#.to_string(), r#"/age min-length {"min":18}"#.to_string(), r#"/tags/0 max-length {"max":2}"#.to_string()], 1));
-    assert_eq!(read(r#"{"name":"abc","age":30,"tags":["x"]}"#), (true, vec![], 0));
+    assert_eq!(read(r#"{"name":"a","age":3}"#), (false, vec![r#"/name min-length {"min":3}"#.to_string(), r#"/age min-length {"min":18}"#.to_string()], 1));
+    assert_eq!(read(r#"{"name":"abc","age":30}"#), (true, vec![], 0));
 }

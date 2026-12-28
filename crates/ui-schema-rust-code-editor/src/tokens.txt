@@ -1,0 +1,8 @@
+# Numbers the editor takes from the page around it, where CodeMirror takes them from the browser's CSS: one
+# "name = value" per line, read by src/tokens.rs. Change a look here, not in the drawing code.
+#
+# font-size an editor inherits when its theme sets none (CodeMirror's .cm-editor inherits it): the browser's 16px,
+# which Material UI's CssBaseline keeps (body1, 1rem)
+inherited-font-size = 16
+# line-height when the theme sets none: CodeMirror's .cm-scroller line-height 1.4
+default-line-height = 1.4

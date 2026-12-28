@@ -11,34 +11,22 @@ pub use ui_schema_rust::model::*;
 pub fn p_UIMeta_UIMetaProvider(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_children: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_opt_4: V = V::Undef;
     let mut v_opt_5: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
     let mut v_Next: V = V::Undef;
     let mut v_port_7: V = V::Undef;
-    let mut v_r_8: V = V::Undef;
     let mut v_ctx: V = V::Undef;
-    let mut v_value_9: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("children"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("children"))?;
-    v_children = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("children")])], "")?;
-    v_props = v_port_3.clone();
-    v_opt_4 = member(&v_props, &crate::lit!("binding"))?;
-    v_opt_5 = member(&v_props, &crate::lit!("binding"))?;
-    v_r_6 = p_NextPlugin_useNext(&[], &[(if truthy(&{ let t = V::Bool(strict_eq(&v_opt_4, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_4) } }) { V::Undef } else { member(&v_opt_4, &crate::lit!("WidgetRenderer"))? }), (if truthy(&{ let t = V::Bool(strict_eq(&v_opt_5, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_5) } }) { V::Undef } else { member(&v_opt_5, &crate::lit!("widgetPlugins"))? })])?;
-    v_Next = v_r_6.clone();
-    v_port_7 = adapters::port("react.useMemo", &[proc_value(p_UIMeta_UIMetaProvider_lambda_5, vec![v_props.clone()], ""), arr(vec![member(&v_props, &crate::lit!("binding"))?])], "React.useMemo")?;
-    v_r_8 = p_useMemoObject_useMemoObject(&[], &[merge_maps(&arr(vec![v_props.clone(), obj(vec![("Next", v_Next.clone()), ("binding", v_port_7.clone())])]))?])?;
-    v_ctx = v_r_8.clone();
-    v_value_9 = p_UIMeta_UIMetaContextObj_value(&[], &[])?;
-    v_port_10 = adapters::port("framework.element", &[member(&v_value_9, &crate::lit!("Provider"))?, obj(vec![("value", v_ctx.clone())]), v_children.clone()], "")?;
-    return Ok(v_port_10.clone());
+    v_children = (member(v_arg_0, &crate::lit!("children"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("children")])], "")?);
+    v_opt_4 = member_lit(&v_props, "binding")?;
+    v_opt_5 = member_lit(&v_props, "binding")?;
+    v_Next = (p_NextPlugin_useNext(&[], &[(if ((strict_eq(&v_opt_4, &V::Null)) || matches!(v_opt_4, V::Undef)) { V::Undef } else { member_lit(&v_opt_4, "WidgetRenderer")? }), (if ((strict_eq(&v_opt_5, &V::Null)) || matches!(v_opt_5, V::Undef)) { V::Undef } else { member_lit(&v_opt_5, "widgetPlugins")? })])?);
+    v_port_7 = adapters::port("react.useMemo", &[proc_value(p_UIMeta_UIMetaProvider_lambda_5, vec![v_props.clone()], ""), arr(vec![member_lit(&v_props, "binding")?])], "React.useMemo")?;
+    v_ctx = (p_useMemoObject_useMemoObject(&[], &[merge_then(&[v_props.clone()], vec![("Next", v_Next.clone()), ("binding", v_port_7.clone())])?])?);
+    return Ok((adapters::element(member_lit(&(p_UIMeta_UIMetaContextObj_value(&[], &[])?), "Provider")?, &[("value", v_ctx.clone())], &[v_children.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -48,40 +36,26 @@ pub fn p_UIMeta_UIMetaProvider(bound: &[V], args: &[V]) -> R {
 pub fn p_UIStoreProvider_UIStoreProvider(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_children: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_showValidity: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_onChange: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_store: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     let mut v_props: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     let mut v_ctx: V = V::Undef;
     let mut v_value_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
     let mut v_port_10: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("children"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("children"))?;
-    v_children = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("showValidity"))?;
-    v_showValidity = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
-    v_onChange = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("store"))?;
-    v_store = v_part_5.clone();
-    v_port_6 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("children"), crate::lit!("showValidity"), crate::lit!("onChange"), crate::lit!("store")])], "")?;
-    v_props = v_port_6.clone();
-    v_port_7 = adapters::port("react.useMemo", &[proc_value(p_UIStoreProvider_UIStoreProvider_lambda_6, vec![v_showValidity.clone(), v_store.clone()], ""), arr(vec![v_showValidity.clone(), v_store.clone()])], "React.useMemo")?;
-    v_ctx = v_port_7.clone();
+    v_children = (member(v_arg_0, &crate::lit!("children"))?);
+    v_showValidity = (member(v_arg_0, &crate::lit!("showValidity"))?);
+    v_onChange = (member(v_arg_0, &crate::lit!("onChange"))?);
+    v_store = (member(v_arg_0, &crate::lit!("store"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("children"), crate::lit!("showValidity"), crate::lit!("onChange"), crate::lit!("store")])], "")?);
+    v_ctx = (adapters::port("react.useMemo", &[proc_value(p_UIStoreProvider_UIStoreProvider_lambda_6, vec![v_showValidity.clone(), v_store.clone()], ""), arr(vec![v_showValidity.clone(), v_store.clone()])], "React.useMemo")?);
     v_value_8 = p_UIStoreProvider_UIStoreContextObj_value(&[], &[])?;
-    v_port_9 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreActionsProvider_UIStoreActionsProvider, vec![], "UIStoreActionsProvider"), p_UIStoreActionsProvider_UIStoreActionsProvider as ProcFn), obj(vec![("onChange", v_onChange.clone())]), v_children.clone()], "")?;
-    v_port_10 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIConfigProvider, vec![], "UIConfigProvider"), p_UIStoreProvider_UIConfigProvider as ProcFn), merge_maps(&arr(vec![v_props.clone()]))?, v_port_9.clone()], "")?;
-    v_port_11 = adapters::port("framework.element", &[member(&v_value_8, &crate::lit!("Provider"))?, obj(vec![("value", v_ctx.clone())]), v_port_10.clone()], "")?;
-    return Ok(v_port_11.clone());
+    v_port_9 = adapters::element(declared_value(proc_value(p_UIStoreActionsProvider_UIStoreActionsProvider, vec![], "UIStoreActionsProvider"), p_UIStoreActionsProvider_UIStoreActionsProvider as ProcFn), &[("onChange", v_onChange.clone())], &[v_children.clone()], "")?;
+    v_port_10 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIConfigProvider, vec![], "UIConfigProvider"), p_UIStoreProvider_UIConfigProvider as ProcFn), merge_list(&[v_props.clone()])?, v_port_9.clone()], "")?;
+    return Ok((adapters::element(member_lit(&v_value_8, "Provider")?, &[("value", v_ctx.clone())], &[v_port_10.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -92,155 +66,113 @@ pub fn p_WidgetEngine_WidgetEngine(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_r_1: V = V::Undef;
     let mut v_check_2: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_binding: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_meta: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
     let mut v_config: V = V::Undef;
     let mut v_r_7: V = V::Undef;
     let mut v_check_8: V = V::Undef;
-    let mut v_part_9: V = V::Undef;
     let mut v_store: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
     let mut v_showValidity: V = V::Undef;
     let mut v_r_11: V = V::Undef;
     let mut v_check_12: V = V::Undef;
-    let mut v_part_13: V = V::Undef;
     let mut v_onChange: V = V::Undef;
     let mut v_check_14: V = V::Undef;
-    let mut v_part_15: V = V::Undef;
     let mut v_customBinding: V = V::Undef;
-    let mut v_part_16: V = V::Undef;
     let mut v_StackWrapper: V = V::Undef;
-    let mut v_part_17: V = V::Undef;
     let mut v_wrapperProps: V = V::Undef;
-    let mut v_part_18: V = V::Undef;
     let mut v_isRoot: V = V::Undef;
-    let mut v_port_19: V = V::Undef;
     let mut v_nestedProps: V = V::Undef;
     let mut v_schema: V = V::Undef;
     let mut v_parentSchema: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
-    let mut v_r_20: V = V::Undef;
-    let mut v_port_21: V = V::Undef;
     let mut v_t_23: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
     let mut v_opt_25: V = V::Undef;
-    let mut v_called_24: V = V::Undef;
     let mut v_values: V = V::Undef;
-    let mut v_r_26: V = V::Undef;
     let mut v_currentStoreKeys: V = V::Undef;
     let mut v_activeWidgets: V = V::Undef;
     let mut v_t_29: V = V::Undef;
     let mut v_opt_28: V = V::Undef;
-    let mut v_port_27: V = V::Undef;
     let mut v_isVirtual: V = V::Undef;
     let mut v_value_30: V = V::Undef;
     let mut v_t_31: V = V::Undef;
-    let mut v_port_32: V = V::Undef;
     let mut v_stack: V = V::Undef;
-    let mut v_port_33: V = V::Undef;
     let mut v_t_34: V = V::Undef;
     let mut v_wrappedStack: V = V::Undef;
     let mut v_port_35: V = V::Undef;
     let mut v_port_36: V = V::Undef;
-    let mut v_port_37: V = V::Undef;
     let mut v_t_38: V = V::Undef;
     let mut v_t_39: V = V::Undef;
     v_r_1 = p_UIMeta_useUIMeta(&[], &[])?;
     v_check_2 = destructure(&v_r_1, &crate::lit!("binding"), &V::Null)?;
-    v_part_3 = member(&v_r_1, &crate::lit!("binding"))?;
-    v_binding = v_part_3.clone();
-    v_part_4 = member(&v_r_1, &crate::lit!("Next"))?;
-    v_Next = v_part_4.clone();
-    v_port_5 = adapters::port("js.objectRest", &[v_r_1.clone(), arr(vec![crate::lit!("binding"), crate::lit!("Next")])], "")?;
-    v_meta = v_port_5.clone();
-    v_r_6 = p_UIStoreProvider_useUIConfig(&[], &[])?;
-    v_config = v_r_6.clone();
+    v_binding = (member_lit(&v_r_1, "binding")?);
+    v_Next = (member_lit(&v_r_1, "Next")?);
+    v_meta = (adapters::port("js.objectRest", &[v_r_1.clone(), arr(vec![crate::lit!("binding"), crate::lit!("Next")])], "")?);
+    v_config = (p_UIStoreProvider_useUIConfig(&[], &[])?);
     v_r_7 = p_UIStoreProvider_useUIStore(&[], &[])?;
     v_check_8 = destructure(&v_r_7, &crate::lit!("store"), &V::Null)?;
-    v_part_9 = member(&v_r_7, &crate::lit!("store"))?;
-    v_store = v_part_9.clone();
-    v_part_10 = member(&v_r_7, &crate::lit!("showValidity"))?;
-    v_showValidity = v_part_10.clone();
+    v_store = (member_lit(&v_r_7, "store")?);
+    v_showValidity = (member_lit(&v_r_7, "showValidity")?);
     v_r_11 = p_UIStoreActionsProvider_useUIStoreActions(&[], &[])?;
     v_check_12 = destructure(&v_r_11, &crate::lit!("onChange"), &V::Null)?;
-    v_part_13 = member(&v_r_11, &crate::lit!("onChange"))?;
-    v_onChange = v_part_13.clone();
+    v_onChange = (member_lit(&v_r_11, "onChange")?);
     v_check_14 = destructure(v_props, &crate::lit!("binding"), &crate::lit!("props"))?;
-    v_part_15 = member(v_props, &crate::lit!("binding"))?;
-    v_customBinding = v_part_15.clone();
-    v_part_16 = member(v_props, &crate::lit!("StackWrapper"))?;
-    v_StackWrapper = v_part_16.clone();
-    v_part_17 = member(v_props, &crate::lit!("wrapperProps"))?;
-    v_wrapperProps = v_part_17.clone();
-    v_part_18 = member(v_props, &crate::lit!("isRoot"))?;
-    v_isRoot = v_part_18.clone();
-    v_port_19 = adapters::port("js.objectRest", &[(*v_props).clone(), arr(vec![crate::lit!("binding"), crate::lit!("StackWrapper"), crate::lit!("wrapperProps"), crate::lit!("isRoot")])], "")?;
-    v_nestedProps = v_port_19.clone();
+    v_customBinding = (member(v_props, &crate::lit!("binding"))?);
+    v_StackWrapper = (member(v_props, &crate::lit!("StackWrapper"))?);
+    v_wrapperProps = (member(v_props, &crate::lit!("wrapperProps"))?);
+    v_isRoot = (member(v_props, &crate::lit!("isRoot"))?);
+    v_nestedProps = (adapters::port("js.objectRest", &[(*v_props).clone(), arr(vec![crate::lit!("binding"), crate::lit!("StackWrapper"), crate::lit!("wrapperProps"), crate::lit!("isRoot")])], "")?);
     v_schema = V::Undef;
     v_parentSchema = V::Undef;
     v_storeKeys = V::Undef;
-    v_r_20 = p_WidgetEngine_isRootProps(&[], &[(*v_props).clone()])?;
-    if truthy(&V::Bool(truthy(&v_r_20))) {
-        v_port_21 = adapters::port("immutable.List", &[arr(vec![])], "List")?;
-        v_storeKeys = v_port_21.clone();
+    if (truthy(&(p_WidgetEngine_isRootProps(&[], &[(*v_props).clone()])?))) {
+        v_storeKeys = (adapters::port("immutable.List", &[arr(vec![])], "List")?);
         v_schema = member(v_props, &crate::lit!("schema"))?;
         v_parentSchema = V::Undef;
     } else {
         v_t_23 = member(v_props, &crate::lit!("storeKeys"))?;
-        if truthy(&not(&V::Bool(truthy(&v_t_23)))) {
-            v_port_22 = adapters::port("immutable.List", &[arr(vec![])], "List")?;
-            v_t_23 = v_port_22.clone();
+        if !(truthy(&v_t_23)) {
+            v_t_23 = (adapters::port("immutable.List", &[arr(vec![])], "List")?);
         }
         v_storeKeys = v_t_23.clone();
         v_schema = member(v_props, &crate::lit!("schema"))?;
         v_parentSchema = member(v_props, &crate::lit!("parentSchema"))?;
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_store, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_store) } }) {
+    if ((strict_eq(&v_store, &V::Null)) || matches!(v_store, V::Undef)) {
         v_opt_25 = V::Undef;
     } else {
-        v_called_24 = method_call(&v_store, &crate::lit!("extractValues"), &[v_storeKeys.clone()], true, false, "store?.extractValues")?;
-        v_opt_25 = v_called_24.clone();
+        v_opt_25 = (method_call(&v_store, &crate::lit!("extractValues"), &[v_storeKeys.clone()], true, false, "store?.extractValues")?);
     }
     v_values = v_opt_25.clone();
-    v_r_26 = p_useImmutable_useImmutable(&[], &[v_storeKeys.clone()])?;
-    v_currentStoreKeys = v_r_26.clone();
-    v_activeWidgets = (if truthy(&V::Bool(truthy(&v_customBinding))) { v_customBinding.clone() } else { v_binding.clone() });
+    v_currentStoreKeys = (p_useImmutable_useImmutable(&[], &[v_storeKeys.clone()])?);
+    v_activeWidgets = (if (truthy(&v_customBinding)) { v_customBinding.clone() } else { v_binding.clone() });
     v_t_29 = member(v_props, &crate::lit!("isVirtual"))?;
-    if truthy(&not(&V::Bool(truthy(&v_t_29)))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+    if !(truthy(&v_t_29)) {
+        if ((strict_eq(&v_schema, &V::Null)) || matches!(v_schema, V::Undef)) {
             v_opt_28 = V::Undef;
         } else {
-            v_port_27 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("hidden")], "schema?.get")?;
-            v_opt_28 = v_port_27.clone();
+            v_opt_28 = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("hidden")], "schema?.get")?);
         }
         v_t_29 = v_opt_28.clone();
     }
     v_isVirtual = V::Bool(truthy(&v_t_29));
-    if truthy(&not(&V::Bool(truthy(&v_Next)))) {
+    if !(truthy(&v_Next)) {
         return Ok(V::Null);
     } else {
         v_value_30 = p_NextPlugin_NextPluginMemo_value(&[], &[])?;
         v_t_31 = member(v_props, &crate::lit!("showValidity"))?;
-        v_port_32 = adapters::port("framework.element", &[v_value_30.clone(), merge_maps(&arr(vec![v_meta.clone(), v_config.clone(), v_nestedProps.clone(), obj(vec![("Next", v_Next.clone()), ("showValidity", (if truthy(&V::Bool(truthy(&v_t_31))) { v_t_31.clone() } else { v_showValidity.clone() })), ("onChange", v_onChange.clone())]), (if truthy(&V::Bool(truthy(&v_values))) { v_values.clone() } else { obj(vec![]) }), obj(vec![("value", (if truthy(&{ let t = V::Bool(strict_eq(&v_values, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_values) } }) { V::Undef } else { member(&v_values, &crate::lit!("value"))? })), ("internalValue", (if truthy(&{ let t = V::Bool(strict_eq(&v_values, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_values) } }) { V::Undef } else { member(&v_values, &crate::lit!("internalValue"))? })), ("valid", V::Bool(true)), ("isVirtual", v_isVirtual.clone()), ("binding", v_activeWidgets.clone()), ("storeKeys", v_currentStoreKeys.clone()), ("parentSchema", v_parentSchema.clone()), ("schema", v_schema.clone())])]))?], "")?;
-        v_stack = v_port_32.clone();
-        if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_StackWrapper))) { not(&V::Bool(truthy(&v_isVirtual))) } else { v_StackWrapper.clone() })))) {
-            v_port_33 = adapters::port("framework.element", &[v_StackWrapper.clone(), merge_maps(&arr(vec![obj(vec![("schema", v_schema.clone()), ("storeKeys", v_currentStoreKeys.clone())]), (if truthy(&V::Bool(truthy(&v_wrapperProps))) { v_wrapperProps.clone() } else { obj(vec![]) })]))?, v_stack.clone()], "")?;
-            v_t_34 = v_port_33.clone();
+        v_stack = (adapters::port("framework.element", &[v_value_30.clone(), merge_then(&[v_meta.clone(), v_config.clone(), v_nestedProps.clone(), obj_lit(vec![("Next", v_Next.clone()), ("showValidity", (if (truthy(&v_t_31)) { v_t_31.clone() } else { v_showValidity.clone() })), ("onChange", v_onChange.clone())]), (if (truthy(&v_values)) { v_values.clone() } else { obj(vec![]) })], vec![("value", (if ((strict_eq(&v_values, &V::Null)) || matches!(v_values, V::Undef)) { V::Undef } else { member_lit(&v_values, "value")? })), ("internalValue", (if ((strict_eq(&v_values, &V::Null)) || matches!(v_values, V::Undef)) { V::Undef } else { member_lit(&v_values, "internalValue")? })), ("valid", V::Bool(true)), ("isVirtual", v_isVirtual.clone()), ("binding", v_activeWidgets.clone()), ("storeKeys", v_currentStoreKeys.clone()), ("parentSchema", v_parentSchema.clone()), ("schema", v_schema.clone())])?], "")?);
+        if (truthy(&(if (truthy(&v_StackWrapper)) { not(&V::Bool(truthy(&v_isVirtual))) } else { v_StackWrapper.clone() }))) {
+            v_t_34 = (adapters::port("framework.element", &[v_StackWrapper.clone(), merge_list(&[obj_lit(vec![("schema", v_schema.clone()), ("storeKeys", v_currentStoreKeys.clone())]), (if (truthy(&v_wrapperProps)) { v_wrapperProps.clone() } else { obj(vec![]) })])?, v_stack.clone()], "")?);
         } else {
             v_t_34 = v_stack.clone();
         }
         v_wrappedStack = v_t_34.clone();
-        if truthy(&V::Bool(truthy(&v_schema))) {
-            if truthy(&V::Bool(truthy(&(if truthy(&{ let t = V::Bool(strict_eq(&v_activeWidgets, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_activeWidgets) } }) { V::Undef } else { member(&v_activeWidgets, &crate::lit!("ErrorFallback"))? })))) {
-                v_port_35 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema.get")?;
-                v_port_36 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("widget")], "schema.get")?;
-                v_port_37 = adapters::port("framework.element", &[class_value_of(&crate::lit!("WidgetEngineErrorBoundary_WidgetEngineErrorBoundary")), obj(vec![("FallbackComponent", member(&v_activeWidgets, &crate::lit!("ErrorFallback"))?), ("type", v_port_35.clone()), ("widget", v_port_36.clone()), ("storeKeys", v_currentStoreKeys.clone())]), v_wrappedStack.clone()], "")?;
-                v_t_38 = v_port_37.clone();
+        if (truthy(&v_schema)) {
+            if (truthy(&(if ((strict_eq(&v_activeWidgets, &V::Null)) || matches!(v_activeWidgets, V::Undef)) { V::Undef } else { member_lit(&v_activeWidgets, "ErrorFallback")? }))) {
+                v_port_35 = adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema.get")?;
+                v_port_36 = adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("widget")], "schema.get")?;
+                v_t_38 = (adapters::element(class_value_of(&crate::lit!("WidgetEngineErrorBoundary_WidgetEngineErrorBoundary")), &[("FallbackComponent", member_lit(&v_activeWidgets, "ErrorFallback")?), ("type", v_port_35.clone()), ("widget", v_port_36.clone()), ("storeKeys", v_currentStoreKeys.clone())], &[v_wrappedStack.clone()], "")?);
             } else {
                 v_t_38 = v_wrappedStack.clone();
             }
@@ -260,12 +192,10 @@ pub fn p_applyWidgetEngine_applyWidgetEngine(bound: &[V], args: &[V]) -> R {
     let v_CustomWidget = args.get(0).unwrap_or(&V::Undef);
     let mut v_CustomStack: V = V::Undef;
     let mut v_r_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
     v_CustomStack = proc_value(p_applyWidgetEngine_applyWidgetEngine_lambda_37, vec![(*v_CustomWidget).clone()], "CustomStack");
     v_r_1 = p_getDisplayName_getDisplayName(&[], &[(*v_CustomWidget).clone()])?;
     let _ = put(&v_CustomStack, &crate::lit!("displayName"), add(&add(&crate::lit!("ApplyWidgetEngine("), &string_of(&v_r_1)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
-    v_r_2 = p_memo_memo(&[], &[v_CustomStack.clone()])?;
-    return Ok(v_r_2.clone());
+    return Ok((p_memo_memo(&[], &[v_CustomStack.clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -277,20 +207,16 @@ pub fn p_applyWidgetEngine_injectWidgetEngine(bound: &[V], args: &[V]) -> R {
     let v_CustomWidget = args.get(1).unwrap_or(&V::Undef);
     let mut v_CustomStack: V = V::Undef;
     let mut v_r_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_r_4: V = V::Undef;
     v_CustomStack = proc_value(p_applyWidgetEngine_injectWidgetEngine_lambda_38, vec![(*v_Wrapper).clone(), (*v_CustomWidget).clone()], "CustomStack");
     v_r_1 = p_getDisplayName_getDisplayName(&[], &[(*v_Wrapper).clone()])?;
-    if truthy(&V::Bool(truthy(v_CustomWidget))) {
-        v_r_2 = p_getDisplayName_getDisplayName(&[], &[(*v_CustomWidget).clone()])?;
-        v_t_3 = add(&add(&crate::lit!("("), &string_of(&v_r_2)?)?, &crate::lit!(")"))?;
+    if (truthy(v_CustomWidget)) {
+        v_t_3 = add(&add(&crate::lit!("("), &string_of(&(p_getDisplayName_getDisplayName(&[], &[(*v_CustomWidget).clone()])?))?)?, &crate::lit!(")"))?;
     } else {
         v_t_3 = crate::lit!("");
     }
     let _ = put(&v_CustomStack, &crate::lit!("displayName"), add(&add(&add(&crate::lit!("InjectWidgetEngine("), &string_of(&v_r_1)?)?, &string_of(&v_t_3)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
-    v_r_4 = p_memo_memo(&[], &[v_CustomStack.clone()])?;
-    return Ok(v_r_4.clone());
+    return Ok((p_memo_memo(&[], &[v_CustomStack.clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -298,14 +224,12 @@ pub fn p_applyWidgetEngine_injectWidgetEngine(bound: &[V], args: &[V]) -> R {
 /// ExtractStorePlugin (made once)
 /// @origin @ui-schema/react@0.0.0/ExtractStorePlugin/ExtractStorePlugin.tsx:6#ExtractStorePlugin (made once)
 pub fn p_ExtractStorePlugin_ExtractStorePlugin_value(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("ExtractStorePlugin_ExtractStorePlugin_value"))?) {
         return Ok(property(&v_app, &crate::lit!("ExtractStorePlugin_ExtractStorePlugin_value"))?);
     } else {
-        v_value_1 = p_NextPlugin_NextPluginMemo_value(&[], &[])?;
-        v_r_2 = p_extractValue_extractValue(&[], &[v_value_1.clone()])?;
+        v_r_2 = p_extractValue_extractValue(&[], &[(p_NextPlugin_NextPluginMemo_value(&[], &[])?)])?;
         let _ = put(&v_app, &crate::lit!("ExtractStorePlugin_ExtractStorePlugin_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ExtractStorePlugin_ExtractStorePlugin_value"))?);
     }
@@ -318,20 +242,12 @@ pub fn p_ExtractStorePlugin_ExtractStorePlugin_value(bound: &[V], args: &[V]) ->
 pub fn p_NoWidget_NoWidget(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_scope: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_widgetId: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("scope"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("scope"))?;
-    v_scope = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("widgetId"))?;
-    v_widgetId = v_part_3.clone();
-    v_port_4 = adapters::port("framework.fragment", &[], "")?;
-    v_port_5 = adapters::port("framework.element", &[v_port_4.clone(), V::Null, crate::lit!("missing-"), v_scope.clone(), (if truthy(&V::Bool(truthy(&v_widgetId))) { add(&crate::lit!("-"), &v_widgetId)? } else { crate::lit!("") })], "")?;
-    return Ok(v_port_5.clone());
+    v_scope = (member(v_arg_0, &crate::lit!("scope"))?);
+    v_widgetId = (member(v_arg_0, &crate::lit!("widgetId"))?);
+    return Ok((adapters::port("framework.element", &[(adapters::port("framework.fragment", &[], "")?), V::Null, crate::lit!("missing-"), v_scope.clone(), (if (truthy(&v_widgetId)) { add(&crate::lit!("-"), &v_widgetId)? } else { crate::lit!("") })], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -341,32 +257,18 @@ pub fn p_NoWidget_NoWidget(bound: &[V], args: &[V]) -> R {
 pub fn p_SchemaResourceProvider_SchemaResourceProviderBase(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_resource: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_resources: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_children: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     let mut v_context: V = V::Undef;
-    let mut v_value_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     v_check_1 = destructure(v_props, &crate::lit!("resource"), &crate::lit!("props"))?;
-    v_part_2 = member(v_props, &crate::lit!("resource"))?;
-    v_resource = v_part_2.clone();
-    v_part_3 = member(v_props, &crate::lit!("resources"))?;
-    v_resources = v_part_3.clone();
-    v_part_4 = member(v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_4.clone();
-    v_part_5 = member(v_props, &crate::lit!("children"))?;
-    v_children = v_part_5.clone();
-    v_port_6 = adapters::port("react.useMemo", &[proc_value(p_SchemaResourceProvider_SchemaResourceProviderBase_lambda_39, vec![v_resources.clone(), v_resource.clone(), v_schema.clone()], ""), arr(vec![v_resource.clone(), v_resources.clone(), v_schema.clone()])], "React.useMemo")?;
-    v_context = v_port_6.clone();
-    v_value_7 = p_SchemaResourceProvider_SchemaResourceContext_value(&[], &[])?;
-    v_port_8 = adapters::port("framework.element", &[member(&v_value_7, &crate::lit!("Provider"))?, obj(vec![("value", v_context.clone())]), v_children.clone()], "")?;
-    return Ok(v_port_8.clone());
+    v_resource = (member(v_props, &crate::lit!("resource"))?);
+    v_resources = (member(v_props, &crate::lit!("resources"))?);
+    v_schema = (member(v_props, &crate::lit!("schema"))?);
+    v_children = (member(v_props, &crate::lit!("children"))?);
+    v_context = (adapters::port("react.useMemo", &[proc_value(p_SchemaResourceProvider_SchemaResourceProviderBase_lambda_39, vec![v_resources.clone(), v_resource.clone(), v_schema.clone()], ""), arr(vec![v_resource.clone(), v_resources.clone(), v_schema.clone()])], "React.useMemo")?);
+    return Ok((adapters::element(member_lit(&(p_SchemaResourceProvider_SchemaResourceContext_value(&[], &[])?), "Provider")?, &[("value", v_context.clone())], &[v_children.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -390,11 +292,7 @@ pub fn p_SchemaResourceProvider_SchemaResourceProvider_value(bound: &[V], args: 
 /// useSchemaResource (packages/react/src/SchemaResourceProvider/SchemaResourceProvider.tsx)
 /// @origin @ui-schema/react@0.0.0/SchemaResourceProvider/SchemaResourceProvider.tsx:49#useSchemaResource
 pub fn p_SchemaResourceProvider_useSchemaResource(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_value_1 = p_SchemaResourceProvider_SchemaResourceContext_value(&[], &[])?;
-    v_port_2 = adapters::port("react.useContext", &[v_value_1.clone()], "React.useContext")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("react.useContext", &[(p_SchemaResourceProvider_SchemaResourceContext_value(&[], &[])?)], "React.useContext")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -409,102 +307,78 @@ pub fn p_buildScopeTree_buildScopeTree(bound: &[V], args: &[V]) -> R {
     let mut v_current: V = V::Undef;
     let mut v_path: V = V::Undef;
     let mut v_incomplete: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_key: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_t_5: V = V::Undef;
     let mut v_called_6: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     let mut v_t_9: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_called_10: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     let mut v_called_16: V = V::Undef;
     let mut v_port_17: V = V::Undef;
     let mut v_t_13: V = V::Undef;
-    let mut v_port_12: V = V::Undef;
-    let mut v_called_14: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
     v_current = v_root.clone();
     v_path = arr(vec![]);
     v_incomplete = V::Bool(false);
-    v_port_1 = adapters::port("js.iterator", &[(*v_storeKeys).clone()], "storeKeys")?;
-    while truthy(&V::Bool(true)) {
-        v_port_2 = adapters::port("js.next", &[v_port_1.clone()], "")?;
-        if truthy(&member(&v_port_2, &crate::lit!("done"))?) {
-        } else {
-            v_key = member(&v_port_2, &crate::lit!("value"))?;
-            if truthy(&not(&V::Bool(truthy(&v_current)))) {
-                v_called_3 = call_text(v_onMissWrapper, &[], "onMissWrapper")?;
-                v_current = v_called_3.clone();
-                if truthy(&V::Bool(truthy(&v_root))) {
-                    v_port_4 = adapters::port("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "root.setIn")?;
-                    v_t_5 = v_port_4.clone();
-                } else {
-                    v_t_5 = v_current.clone();
-                }
-                v_root = v_t_5.clone();
+    let mut ao_it_port_1 = adapters::for_of(&[(*v_storeKeys).clone()], "storeKeys")?;
+    while let Some(ao_x) = ao_it_port_1.next_value()? {
+        v_key = ao_x;
+        if !(truthy(&v_current)) {
+            v_current = (call_text(v_onMissWrapper, &[], "onMissWrapper")?);
+            if (truthy(&v_root)) {
+                v_t_5 = (adapters::lib_method("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "root.setIn")?);
+            } else {
+                v_t_5 = v_current.clone();
             }
-            v_called_6 = method_call(&v_path, &crate::lit!("push"), &[crate::lit!("children")], false, false, "path.push")?;
-            v_port_7 = adapters::port("immutable.get", &[v_current.clone(), crate::lit!("children")], "current.get")?;
-            v_current = v_port_7.clone();
-            if truthy(&V::Bool(strict_eq(&type_of(&v_key), &crate::lit!("number")))) {
-                v_t_9 = not(&V::Bool(truthy(&v_current)));
-                if truthy(&not(&v_t_9)) {
-                    v_port_8 = adapters::port("immutable.List.isList", &[v_current.clone()], "List.isList")?;
-                    v_t_9 = not(&V::Bool(truthy(&v_port_8)));
-                }
-                if truthy(&V::Bool(truthy(&v_t_9))) {
-                    if truthy(&not(&V::Bool(truthy(v_onMiss)))) {
-                        v_incomplete = V::Bool(true);
-                    } else {
-                        v_called_10 = call_text(v_onMiss, &[v_key.clone()], "onMiss")?;
-                        v_current = v_called_10.clone();
-                        v_port_11 = adapters::port("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "")?;
-                        v_root = v_port_11.clone();
-                        v_called_16 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
-                        v_port_17 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
-                        v_current = v_port_17.clone();
-                        continue;
-                    }
+            v_root = v_t_5.clone();
+        }
+        v_called_6 = method_call(&v_path, &crate::lit!("push"), &[crate::lit!("children")], false, false, "path.push")?;
+        v_current = (adapters::lib_method("immutable.get", &[v_current.clone(), crate::lit!("children")], "current.get")?);
+        if (type_is(&v_key, "number")) {
+            v_t_9 = not(&V::Bool(truthy(&v_current)));
+            if truthy(&not(&v_t_9)) {
+                v_t_9 = not(&V::Bool(truthy(&(adapters::port("immutable.List.isList", &[v_current.clone()], "List.isList")?))));
+            }
+            if (truthy(&v_t_9)) {
+                if !(truthy(v_onMiss)) {
+                    v_incomplete = V::Bool(true);
                 } else {
+                    v_current = (call_text(v_onMiss, &[v_key.clone()], "onMiss")?);
+                    v_root = (adapters::lib_method("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "")?);
                     v_called_16 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
-                    v_port_17 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
+                    v_port_17 = adapters::lib_method("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
                     v_current = v_port_17.clone();
                     continue;
                 }
             } else {
-                v_t_13 = not(&V::Bool(truthy(&v_current)));
-                if truthy(&not(&v_t_13)) {
-                    v_port_12 = adapters::port("immutable.Map.isMap", &[v_current.clone()], "Map.isMap")?;
-                    v_t_13 = not(&V::Bool(truthy(&v_port_12)));
-                }
-                if truthy(&V::Bool(truthy(&v_t_13))) {
-                    if truthy(&not(&V::Bool(truthy(v_onMiss)))) {
-                        v_incomplete = V::Bool(true);
-                    } else {
-                        v_called_14 = call_text(v_onMiss, &[v_key.clone()], "onMiss")?;
-                        v_current = v_called_14.clone();
-                        v_port_15 = adapters::port("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "")?;
-                        v_root = v_port_15.clone();
-                        v_called_16 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
-                        v_port_17 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
-                        v_current = v_port_17.clone();
-                        continue;
-                    }
+                v_called_16 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
+                v_port_17 = adapters::lib_method("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
+                v_current = v_port_17.clone();
+                continue;
+            }
+        } else {
+            v_t_13 = not(&V::Bool(truthy(&v_current)));
+            if truthy(&not(&v_t_13)) {
+                v_t_13 = not(&V::Bool(truthy(&(adapters::port("immutable.Map.isMap", &[v_current.clone()], "Map.isMap")?))));
+            }
+            if (truthy(&v_t_13)) {
+                if !(truthy(v_onMiss)) {
+                    v_incomplete = V::Bool(true);
                 } else {
+                    v_current = (call_text(v_onMiss, &[v_key.clone()], "onMiss")?);
+                    v_root = (adapters::lib_method("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "")?);
                     v_called_16 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
-                    v_port_17 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
+                    v_port_17 = adapters::lib_method("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
                     v_current = v_port_17.clone();
                     continue;
                 }
+            } else {
+                v_called_16 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
+                v_port_17 = adapters::lib_method("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
+                v_current = v_port_17.clone();
+                continue;
             }
         }
         break;
     }
-    return Ok(obj(vec![("root", v_root.clone()), ("incomplete", v_incomplete.clone())]));
+    return Ok(obj_lit(vec![("root", v_root.clone()), ("incomplete", v_incomplete.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -518,95 +392,77 @@ pub fn p_buildTree_buildTree(bound: &[V], args: &[V]) -> R {
     let mut v_current: V = V::Undef;
     let mut v_path: V = V::Undef;
     let mut v_incomplete: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_key: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_called_5: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     let mut v_t_7: V = V::Undef;
     let mut v_called_13: V = V::Undef;
     let mut v_port_14: V = V::Undef;
     let mut v_t_9: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_called_10: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     let mut v_t_12: V = V::Undef;
     v_current = v_root.clone();
     v_path = arr(vec![]);
     v_incomplete = V::Bool(false);
-    v_port_1 = adapters::port("js.iterator", &[(*v_storeKeys).clone()], "storeKeys")?;
-    while truthy(&V::Bool(true)) {
-        v_port_2 = adapters::port("js.next", &[v_port_1.clone()], "")?;
-        if truthy(&member(&v_port_2, &crate::lit!("done"))?) {
-        } else {
-            v_key = member(&v_port_2, &crate::lit!("value"))?;
-            if truthy(&V::Bool(strict_eq(&type_of(&v_key), &crate::lit!("number")))) {
-                v_t_4 = not(&V::Bool(truthy(&v_current)));
-                if truthy(&not(&v_t_4)) {
-                    v_port_3 = adapters::port("immutable.List.isList", &[v_current.clone()], "List.isList")?;
-                    v_t_4 = not(&V::Bool(truthy(&v_port_3)));
-                }
-                if truthy(&V::Bool(truthy(&v_t_4))) {
-                    if truthy(&not(&V::Bool(truthy(v_onMiss)))) {
-                        v_incomplete = V::Bool(true);
-                    } else {
-                        v_called_5 = call_text(v_onMiss, &[v_key.clone()], "onMiss")?;
-                        v_current = v_called_5.clone();
-                        if truthy(&V::Bool(truthy(&v_root))) {
-                            v_port_6 = adapters::port("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "root.setIn")?;
-                            v_t_7 = v_port_6.clone();
-                        } else {
-                            v_t_7 = v_current.clone();
-                        }
-                        v_root = v_t_7.clone();
-                        v_called_13 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
-                        v_port_14 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
-                        v_current = v_port_14.clone();
-                        continue;
-                    }
+    let mut ao_it_port_1 = adapters::for_of(&[(*v_storeKeys).clone()], "storeKeys")?;
+    while let Some(ao_x) = ao_it_port_1.next_value()? {
+        v_key = ao_x;
+        if (type_is(&v_key, "number")) {
+            v_t_4 = not(&V::Bool(truthy(&v_current)));
+            if truthy(&not(&v_t_4)) {
+                v_t_4 = not(&V::Bool(truthy(&(adapters::port("immutable.List.isList", &[v_current.clone()], "List.isList")?))));
+            }
+            if (truthy(&v_t_4)) {
+                if !(truthy(v_onMiss)) {
+                    v_incomplete = V::Bool(true);
                 } else {
+                    v_current = (call_text(v_onMiss, &[v_key.clone()], "onMiss")?);
+                    if (truthy(&v_root)) {
+                        v_t_7 = (adapters::lib_method("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "root.setIn")?);
+                    } else {
+                        v_t_7 = v_current.clone();
+                    }
+                    v_root = v_t_7.clone();
                     v_called_13 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
-                    v_port_14 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
+                    v_port_14 = adapters::lib_method("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
                     v_current = v_port_14.clone();
                     continue;
                 }
             } else {
-                v_t_9 = not(&V::Bool(truthy(&v_current)));
-                if truthy(&not(&v_t_9)) {
-                    v_port_8 = adapters::port("immutable.Map.isMap", &[v_current.clone()], "Map.isMap")?;
-                    v_t_9 = not(&V::Bool(truthy(&v_port_8)));
-                }
-                if truthy(&V::Bool(truthy(&v_t_9))) {
-                    if truthy(&not(&V::Bool(truthy(v_onMiss)))) {
-                        v_incomplete = V::Bool(true);
-                    } else {
-                        v_called_10 = call_text(v_onMiss, &[v_key.clone()], "onMiss")?;
-                        v_current = v_called_10.clone();
-                        if truthy(&V::Bool(truthy(&v_root))) {
-                            v_port_11 = adapters::port("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "root.setIn")?;
-                            v_t_12 = v_port_11.clone();
-                        } else {
-                            v_t_12 = v_current.clone();
-                        }
-                        v_root = v_t_12.clone();
-                        v_called_13 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
-                        v_port_14 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
-                        v_current = v_port_14.clone();
-                        continue;
-                    }
+                v_called_13 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
+                v_port_14 = adapters::lib_method("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
+                v_current = v_port_14.clone();
+                continue;
+            }
+        } else {
+            v_t_9 = not(&V::Bool(truthy(&v_current)));
+            if truthy(&not(&v_t_9)) {
+                v_t_9 = not(&V::Bool(truthy(&(adapters::port("immutable.Map.isMap", &[v_current.clone()], "Map.isMap")?))));
+            }
+            if (truthy(&v_t_9)) {
+                if !(truthy(v_onMiss)) {
+                    v_incomplete = V::Bool(true);
                 } else {
+                    v_current = (call_text(v_onMiss, &[v_key.clone()], "onMiss")?);
+                    if (truthy(&v_root)) {
+                        v_t_12 = (adapters::lib_method("immutable.setIn", &[v_root.clone(), v_path.clone(), v_current.clone()], "root.setIn")?);
+                    } else {
+                        v_t_12 = v_current.clone();
+                    }
+                    v_root = v_t_12.clone();
                     v_called_13 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
-                    v_port_14 = adapters::port("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
+                    v_port_14 = adapters::lib_method("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
                     v_current = v_port_14.clone();
                     continue;
                 }
+            } else {
+                v_called_13 = method_call(&v_path, &crate::lit!("push"), &[v_key.clone()], false, false, "path.push")?;
+                v_port_14 = adapters::lib_method("immutable.get", &[v_current.clone(), v_key.clone()], "current.get")?;
+                v_current = v_port_14.clone();
+                continue;
             }
         }
         break;
     }
-    return Ok(obj(vec![("root", v_root.clone()), ("incomplete", v_incomplete.clone())]));
+    return Ok(obj_lit(vec![("root", v_root.clone()), ("incomplete", v_incomplete.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -619,36 +475,24 @@ pub fn p_storeBuildScopeTree_storeBuildScopeTree(bound: &[V], args: &[V]) -> R {
     let mut v_store = arg(args, 2);
     let v_onMiss = args.get(3).unwrap_or(&V::Undef);
     let v_onMissWrapper = args.get(4).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_root: V = V::Undef;
-    let mut v_t_2: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
-    let mut v_r_4: V = V::Undef;
     let mut v_t_6: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
     let mut v_nextScopeRoot: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_store.clone(), (*v_scope).clone()], "store.get")?;
-    v_root = v_port_1.clone();
-    v_t_2 = not(&V::Bool(truthy(&v_root)));
-    if truthy(&{ let t = v_t_2.clone(); if truthy(&t) { V::Bool(truthy(v_onMissWrapper)) } else { t } }) {
-        v_called_3 = call_text(v_onMissWrapper, &[], "onMissWrapper")?;
-        v_root = v_called_3.clone();
+    v_root = (adapters::lib_method("immutable.get", &[v_store.clone(), (*v_scope).clone()], "store.get")?);
+    if (truthy(&(not(&V::Bool(truthy(&v_root))))) && (truthy(v_onMissWrapper))) {
+        v_root = (call_text(v_onMissWrapper, &[], "onMissWrapper")?);
     }
-    if truthy(&V::Bool(truthy(v_onMissWrapper))) {
-        v_r_4 = p_buildScopeTree_buildScopeTree(&[], &[(*v_storeKeys).clone(), v_root.clone(), (*v_onMiss).clone(), (*v_onMissWrapper).clone()])?;
-        v_t_6 = v_r_4.clone();
+    if (truthy(v_onMissWrapper)) {
+        v_t_6 = (p_buildScopeTree_buildScopeTree(&[], &[(*v_storeKeys).clone(), v_root.clone(), (*v_onMiss).clone(), (*v_onMissWrapper).clone()])?);
     } else {
-        v_r_5 = p_buildTree_buildTree(&[], &[(*v_storeKeys).clone(), v_root.clone(), (*v_onMiss).clone()])?;
-        v_t_6 = v_r_5.clone();
+        v_t_6 = (p_buildTree_buildTree(&[], &[(*v_storeKeys).clone(), v_root.clone(), (*v_onMiss).clone()])?);
     }
     v_nextScopeRoot = v_t_6.clone();
-    if truthy(&V::Bool(truthy(&member(&v_nextScopeRoot, &crate::lit!("incomplete"))?))) {
-        return Ok(obj(vec![("store", v_store.clone()), ("incomplete", V::Bool(true))]));
+    if (truthy(&member_lit(&v_nextScopeRoot, "incomplete")?)) {
+        return Ok(obj_lit(vec![("store", v_store.clone()), ("incomplete", V::Bool(true))]));
     } else {
-        v_port_7 = adapters::port("immutable.set", &[v_store.clone(), (*v_scope).clone(), member(&v_nextScopeRoot, &crate::lit!("root"))?], "store.set")?;
-        v_store = v_port_7.clone();
-        return Ok(obj(vec![("store", v_store.clone()), ("incomplete", V::Bool(false))]));
+        v_store = (adapters::lib_method("immutable.set", &[v_store.clone(), (*v_scope).clone(), member_lit(&v_nextScopeRoot, "root")?], "store.set")?);
+        return Ok(obj_lit(vec![("store", v_store.clone()), ("incomplete", V::Bool(false))]));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -661,34 +505,26 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals(bound: &[V], args: &[V]) ->
     let v_storeKeys = args.get(1).unwrap_or(&V::Undef);
     let v_newValue = args.get(2).unwrap_or(&V::Undef);
     let v_op = args.get(3).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
     let mut v_storeBuild: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
     let mut v_port_6: V = V::Undef;
-    let mut v_r_7: V = V::Undef;
-    v_r_1 = p_storeBuildScopeTree_storeBuildScopeTree(&[], &[(*v_storeKeys).clone(), crate::lit!("internals"), (*v_store).clone(), (if truthy(&(match v_op { V::Str(value) => V::Bool(value.as_ref() == "set"), _ => V::Bool(strict_eq(v_op, &crate::lit!("set"))) })) { proc_value(p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_40, vec![], "") } else { V::Undef }), proc_value(p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_41, vec![], "")])?;
-    v_storeBuild = v_r_1.clone();
-    if truthy(&V::Bool(truthy(&member(&v_storeBuild, &crate::lit!("incomplete"))?))) {
+    v_storeBuild = (p_storeBuildScopeTree_storeBuildScopeTree(&[], &[(*v_storeKeys).clone(), crate::lit!("internals"), (*v_store).clone(), (if truthy(&(match v_op { V::Str(value) => V::Bool(value.as_ref() == "set"), _ => V::Bool(strict_eq(v_op, &crate::lit!("set"))) })) { proc_value(p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_40, vec![], "") } else { V::Undef }), proc_value(p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_41, vec![], "")])?);
+    if (truthy(&member_lit(&v_storeBuild, "incomplete")?)) {
         return Ok((*v_store).clone());
     } else {
-        if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-            v_r_2 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-            v_t_5 = v_r_2.clone();
+        if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+            v_t_5 = (p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?);
         } else {
-            if truthy(&V::Bool(strict_eq(&kind_of(v_storeKeys), &crate::lit!("list")))) {
-                v_port_3 = adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?;
-                v_t_4 = v_port_3.clone();
+            if (kind_is(v_storeKeys, "list")) {
+                v_t_4 = (adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?);
             } else {
                 v_t_4 = (*v_storeKeys).clone();
             }
             v_t_5 = v_t_4.clone();
         }
-        v_port_6 = adapters::port("immutable.push", &[v_t_5.clone(), crate::lit!("self")], "")?;
-        v_r_7 = p_updateStoreScope_updateStoreScope(&[], &[member(&v_storeBuild, &crate::lit!("store"))?, crate::lit!("internals"), v_port_6.clone(), (*v_newValue).clone()])?;
-        return Ok(v_r_7.clone());
+        v_port_6 = adapters::lib_method("immutable.push", &[v_t_5.clone(), crate::lit!("self")], "")?;
+        return Ok((p_updateStoreScope_updateStoreScope(&[], &[member_lit(&v_storeBuild, "store")?, crate::lit!("internals"), v_port_6.clone(), (*v_newValue).clone()])?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -701,40 +537,30 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2(bound: &[V], args: &[V]) -
     let v_storeKeys = args.get(1).unwrap_or(&V::Undef);
     let v_op = args.get(2).unwrap_or(&V::Undef);
     let v_updater = args.get(3).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
     let mut v_storeBuild: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
     let mut v_t_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    v_r_1 = p_storeBuildScopeTree_storeBuildScopeTree(&[], &[(*v_storeKeys).clone(), crate::lit!("internals"), (*v_store).clone(), (if truthy(&(match v_op { V::Str(value) => V::Bool(value.as_ref() == "set"), _ => V::Bool(strict_eq(v_op, &crate::lit!("set"))) })) { proc_value(p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42, vec![], "") } else { V::Undef }), proc_value(p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43, vec![], "")])?;
-    v_storeBuild = v_r_1.clone();
-    if truthy(&V::Bool(truthy(&member(&v_storeBuild, &crate::lit!("incomplete"))?))) {
+    v_storeBuild = (p_storeBuildScopeTree_storeBuildScopeTree(&[], &[(*v_storeKeys).clone(), crate::lit!("internals"), (*v_store).clone(), (if truthy(&(match v_op { V::Str(value) => V::Bool(value.as_ref() == "set"), _ => V::Bool(strict_eq(v_op, &crate::lit!("set"))) })) { proc_value(p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42, vec![], "") } else { V::Undef }), proc_value(p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43, vec![], "")])?);
+    if (truthy(&member_lit(&v_storeBuild, "incomplete")?)) {
         return Ok((*v_store).clone());
     } else {
-        if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-            if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-                v_r_2 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-                v_t_5 = v_r_2.clone();
+        if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+            if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+                v_t_5 = (p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?);
             } else {
-                if truthy(&V::Bool(strict_eq(&kind_of(v_storeKeys), &crate::lit!("list")))) {
-                    v_port_3 = adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?;
-                    v_t_4 = v_port_3.clone();
+                if (kind_is(v_storeKeys, "list")) {
+                    v_t_4 = (adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?);
                 } else {
                     v_t_4 = (*v_storeKeys).clone();
                 }
                 v_t_5 = v_t_4.clone();
             }
-            v_r_6 = p_UIStore_prependKey(&[], &[v_t_5.clone(), crate::lit!("internals")])?;
-            v_t_7 = v_r_6.clone();
+            v_t_7 = (p_UIStore_prependKey(&[], &[v_t_5.clone(), crate::lit!("internals")])?);
         } else {
             v_t_7 = arr(vec![crate::lit!("internals")]);
         }
-        v_port_8 = adapters::port("immutable.updateIn", &[member(&v_storeBuild, &crate::lit!("store"))?, v_t_7.clone(), (*v_updater).clone()], "storeBuild.store.updateIn")?;
-        return Ok(v_port_8.clone());
+        return Ok((adapters::lib_method("immutable.updateIn", &[member_lit(&v_storeBuild, "store")?, v_t_7.clone(), (*v_updater).clone()], "storeBuild.store.updateIn")?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -747,144 +573,104 @@ pub fn p_scopeUpdaterValidity_scopeUpdaterValidity(bound: &[V], args: &[V]) -> R
     let v_storeKeys = args.get(1).unwrap_or(&V::Undef);
     let v_newValue = args.get(2).unwrap_or(&V::Undef);
     let v_op = args.get(3).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
     let mut v_port_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_r_9: V = V::Undef;
     let mut v_t_12: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
     let mut v_t_11: V = V::Undef;
-    let mut v_r_13: V = V::Undef;
     let mut v_port_14: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
     let mut v_port_16: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
     let mut v_t_24: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
-    let mut v_port_19: V = V::Undef;
     let mut v_t_23: V = V::Undef;
     let mut v_t_20: V = V::Undef;
     let mut v_t_21: V = V::Undef;
     let mut v_t_22: V = V::Undef;
     let mut v_valid: V = V::Undef;
-    let mut v_port_25: V = V::Undef;
-    let mut v_port_26: V = V::Undef;
     let mut v_t_28: V = V::Undef;
     let mut v_t_27: V = V::Undef;
     let mut v_errors: V = V::Undef;
-    let mut v_r_29: V = V::Undef;
     let mut v_t_32: V = V::Undef;
-    let mut v_port_30: V = V::Undef;
     let mut v_t_31: V = V::Undef;
     let mut v_port_33: V = V::Undef;
-    let mut v_r_34: V = V::Undef;
-    let mut v_r_35: V = V::Undef;
     let mut v_t_38: V = V::Undef;
-    let mut v_port_36: V = V::Undef;
     let mut v_t_37: V = V::Undef;
     let mut v_port_39: V = V::Undef;
-    let mut v_r_40: V = V::Undef;
-    v_r_1 = p_storeBuildScopeTree_storeBuildScopeTree(&[], &[(*v_storeKeys).clone(), crate::lit!("validity"), v_store.clone(), (if truthy(&{ let t = (match v_op { V::Str(value) => V::Bool(value.as_ref() == "set"), _ => V::Bool(strict_eq(v_op, &crate::lit!("set"))) }); if truthy(&t) { t } else { is_undefined(v_newValue) } }) { proc_value(p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_44, vec![], "") } else { V::Undef }), proc_value(p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_45, vec![], "")])?;
-    v_store = member(&v_r_1, &crate::lit!("store"))?;
-    if truthy(&{ let t = (match v_op { V::Str(value) => V::Bool(value.as_ref() == "delete"), _ => V::Bool(strict_eq(v_op, &crate::lit!("delete"))) }); if truthy(&t) { t } else { is_undefined(v_newValue) } }) {
-        if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-            v_r_2 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-            v_t_5 = v_r_2.clone();
+    v_store = member_lit(&(p_storeBuildScopeTree_storeBuildScopeTree(&[], &[(*v_storeKeys).clone(), crate::lit!("validity"), v_store.clone(), (if (truthy(&(match v_op { V::Str(value) => V::Bool(value.as_ref() == "set"), _ => V::Bool(strict_eq(v_op, &crate::lit!("set"))) })) || truthy(&is_undefined(v_newValue))) { proc_value(p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_44, vec![], "") } else { V::Undef }), proc_value(p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_45, vec![], "")])?), "store")?;
+    if (truthy(&(match v_op { V::Str(value) => V::Bool(value.as_ref() == "delete"), _ => V::Bool(strict_eq(v_op, &crate::lit!("delete"))) })) || truthy(&is_undefined(v_newValue))) {
+        if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+            v_t_5 = (p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?);
         } else {
-            if truthy(&V::Bool(strict_eq(&kind_of(v_storeKeys), &crate::lit!("list")))) {
-                v_port_3 = adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?;
-                v_t_4 = v_port_3.clone();
+            if (kind_is(v_storeKeys, "list")) {
+                v_t_4 = (adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?);
             } else {
                 v_t_4 = (*v_storeKeys).clone();
             }
             v_t_5 = v_t_4.clone();
         }
-        v_r_6 = p_UIStore_prependKey(&[], &[v_t_5.clone(), crate::lit!("validity")])?;
-        v_port_7 = adapters::port("immutable.push", &[v_r_6.clone(), crate::lit!("valid")], "")?;
-        v_port_8 = adapters::port("immutable.deleteIn", &[v_store.clone(), v_port_7.clone()], "store.deleteIn")?;
-        v_store = v_port_8.clone();
-        if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-            v_r_9 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-            v_t_12 = v_r_9.clone();
+        v_port_7 = adapters::lib_method("immutable.push", &[(p_UIStore_prependKey(&[], &[v_t_5.clone(), crate::lit!("validity")])?), crate::lit!("valid")], "")?;
+        v_store = (adapters::lib_method("immutable.deleteIn", &[v_store.clone(), v_port_7.clone()], "store.deleteIn")?);
+        if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+            v_t_12 = (p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?);
         } else {
-            if truthy(&V::Bool(strict_eq(&kind_of(v_storeKeys), &crate::lit!("list")))) {
-                v_port_10 = adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?;
-                v_t_11 = v_port_10.clone();
+            if (kind_is(v_storeKeys, "list")) {
+                v_t_11 = (adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?);
             } else {
                 v_t_11 = (*v_storeKeys).clone();
             }
             v_t_12 = v_t_11.clone();
         }
-        v_r_13 = p_UIStore_prependKey(&[], &[v_t_12.clone(), crate::lit!("validity")])?;
-        v_port_14 = adapters::port("immutable.push", &[v_r_13.clone(), crate::lit!("errors")], "")?;
-        v_port_15 = adapters::port("immutable.deleteIn", &[v_store.clone(), v_port_14.clone()], "store.deleteIn")?;
-        v_store = v_port_15.clone();
+        v_port_14 = adapters::lib_method("immutable.push", &[(p_UIStore_prependKey(&[], &[v_t_12.clone(), crate::lit!("validity")])?), crate::lit!("errors")], "")?;
+        v_store = (adapters::lib_method("immutable.deleteIn", &[v_store.clone(), v_port_14.clone()], "store.deleteIn")?);
     } else {
-        if truthy(&not(&V::Bool(truthy(&member(&v_store, &crate::lit!("validity"))?)))) {
+        if !(truthy(&member_lit(&v_store, "validity")?)) {
             v_port_16 = adapters::port("immutable.Map", &[], "Map")?;
-            v_port_17 = adapters::port("immutable.set", &[v_store.clone(), crate::lit!("validity"), v_port_16.clone()], "store.set")?;
-            v_store = v_port_17.clone();
+            v_store = (adapters::lib_method("immutable.set", &[v_store.clone(), crate::lit!("validity"), v_port_16.clone()], "store.set")?);
         }
-        if truthy(&V::Bool(strict_eq(&type_of(v_newValue), &crate::lit!("boolean")))) {
+        if (type_is(v_newValue, "boolean")) {
             v_t_24 = (*v_newValue).clone();
         } else {
-            v_port_18 = adapters::port("immutable.Map.isMap", &[(*v_newValue).clone()], "Map.isMap")?;
-            if truthy(&V::Bool(truthy(&v_port_18))) {
-                v_port_19 = adapters::port("immutable.get", &[(*v_newValue).clone(), crate::lit!("valid")], "newValue.get")?;
-                v_t_23 = v_port_19.clone();
+            if (truthy(&(adapters::port("immutable.Map.isMap", &[(*v_newValue).clone()], "Map.isMap")?))) {
+                v_t_23 = (adapters::lib_method("immutable.get", &[(*v_newValue).clone(), crate::lit!("valid")], "newValue.get")?);
             } else {
-                v_t_20 = V::Bool(strict_eq(&type_of(v_newValue), &crate::lit!("object")));
+                v_t_20 = V::Bool(type_is(v_newValue, "object"));
                 v_t_21 = (if truthy(&v_t_20) { (*v_newValue).clone() } else { v_t_20.clone() });
-                v_t_22 = (if truthy(&V::Bool(truthy(&v_t_21))) { V::Bool(strict_eq(&type_of(&member(v_newValue, &crate::lit!("valid"))?), &crate::lit!("boolean"))) } else { v_t_21.clone() });
-                v_t_23 = (if truthy(&V::Bool(truthy(&v_t_22))) { member(v_newValue, &crate::lit!("valid"))? } else { v_t_22.clone() });
+                v_t_22 = (if (truthy(&v_t_21)) { V::Bool(type_is(&member(v_newValue, &crate::lit!("valid"))?, "boolean")) } else { v_t_21.clone() });
+                v_t_23 = (if (truthy(&v_t_22)) { member(v_newValue, &crate::lit!("valid"))? } else { v_t_22.clone() });
             }
             v_t_24 = v_t_23.clone();
         }
         v_valid = v_t_24.clone();
-        v_port_25 = adapters::port("immutable.Map.isMap", &[(*v_newValue).clone()], "Map.isMap")?;
-        if truthy(&V::Bool(truthy(&v_port_25))) {
-            v_port_26 = adapters::port("immutable.get", &[(*v_newValue).clone(), crate::lit!("errors")], "newValue.get")?;
-            v_t_28 = v_port_26.clone();
+        if (truthy(&(adapters::port("immutable.Map.isMap", &[(*v_newValue).clone()], "Map.isMap")?))) {
+            v_t_28 = (adapters::lib_method("immutable.get", &[(*v_newValue).clone(), crate::lit!("errors")], "newValue.get")?);
         } else {
-            v_t_27 = V::Bool(strict_eq(&type_of(v_newValue), &crate::lit!("object")));
-            v_t_28 = (if truthy(&V::Bool(truthy(&(if truthy(&v_t_27) { (*v_newValue).clone() } else { v_t_27.clone() })))) { member(v_newValue, &crate::lit!("errors"))? } else { V::Undef });
+            v_t_27 = V::Bool(type_is(v_newValue, "object"));
+            v_t_28 = (if (truthy(&(if truthy(&v_t_27) { (*v_newValue).clone() } else { v_t_27.clone() }))) { member(v_newValue, &crate::lit!("errors"))? } else { V::Undef });
         }
         v_errors = v_t_28.clone();
-        if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-            v_r_29 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-            v_t_32 = v_r_29.clone();
+        if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+            v_t_32 = (p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?);
         } else {
-            if truthy(&V::Bool(strict_eq(&kind_of(v_storeKeys), &crate::lit!("list")))) {
-                v_port_30 = adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?;
-                v_t_31 = v_port_30.clone();
+            if (kind_is(v_storeKeys, "list")) {
+                v_t_31 = (adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?);
             } else {
                 v_t_31 = (*v_storeKeys).clone();
             }
             v_t_32 = v_t_31.clone();
         }
-        v_port_33 = adapters::port("immutable.push", &[v_t_32.clone(), crate::lit!("valid")], "")?;
-        v_r_34 = p_updateStoreScope_updateStoreScope(&[], &[v_store.clone(), crate::lit!("validity"), v_port_33.clone(), V::Bool(truthy(&v_valid))])?;
-        v_store = v_r_34.clone();
-        if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-            v_r_35 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-            v_t_38 = v_r_35.clone();
+        v_port_33 = adapters::lib_method("immutable.push", &[v_t_32.clone(), crate::lit!("valid")], "")?;
+        v_store = (p_updateStoreScope_updateStoreScope(&[], &[v_store.clone(), crate::lit!("validity"), v_port_33.clone(), V::Bool(truthy(&v_valid))])?);
+        if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+            v_t_38 = (p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?);
         } else {
-            if truthy(&V::Bool(strict_eq(&kind_of(v_storeKeys), &crate::lit!("list")))) {
-                v_port_36 = adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?;
-                v_t_37 = v_port_36.clone();
+            if (kind_is(v_storeKeys, "list")) {
+                v_t_37 = (adapters::port("immutable.List", &[(*v_storeKeys).clone()], "List")?);
             } else {
                 v_t_37 = (*v_storeKeys).clone();
             }
             v_t_38 = v_t_37.clone();
         }
-        v_port_39 = adapters::port("immutable.push", &[v_t_38.clone(), crate::lit!("errors")], "")?;
-        v_r_40 = p_updateStoreScope_updateStoreScope(&[], &[v_store.clone(), crate::lit!("validity"), v_port_39.clone(), (if truthy(&V::Bool(truthy(&v_errors))) { v_errors.clone() } else { V::Null })])?;
-        v_store = v_r_40.clone();
+        v_port_39 = adapters::lib_method("immutable.push", &[v_t_38.clone(), crate::lit!("errors")], "")?;
+        v_store = (p_updateStoreScope_updateStoreScope(&[], &[v_store.clone(), crate::lit!("validity"), v_port_39.clone(), (if (truthy(&v_errors)) { v_errors.clone() } else { V::Null })])?);
     }
     return Ok(v_store.clone());
     #[allow(unreachable_code)]
@@ -898,61 +684,41 @@ pub fn p_scopeUpdaterValues_scopeUpdaterValues(bound: &[V], args: &[V]) -> R {
     let v_storeKeys = args.get(1).unwrap_or(&V::Undef);
     let v_newValue = args.get(2).unwrap_or(&V::Undef);
     let v_op = args.get(3).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
     let mut v_storeBuild: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_r_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_parentStore: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_r_6: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     let mut v_t_10: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
     let mut v_r_11: V = V::Undef;
-    let mut v_port_12: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
-    let mut v_r_14: V = V::Undef;
-    v_r_1 = p_storeBuildScopeTree_storeBuildScopeTree(&[], &[(*v_storeKeys).clone(), crate::lit!("values"), v_store.clone(), (if truthy(&(match v_op { V::Str(value) => V::Bool(value.as_ref() == "set"), _ => V::Bool(strict_eq(v_op, &crate::lit!("set"))) })) { proc_value(p_scopeUpdaterValues_scopeUpdaterValues_lambda_46, vec![], "") } else { V::Undef }), V::Undef])?;
-    v_storeBuild = v_r_1.clone();
-    if (match v_op { V::Str(value) => value.as_ref() == "delete", _ => truthy(&V::Bool(strict_eq(v_op, &crate::lit!("delete")))) }) {
-        if truthy(&V::Bool(truthy(&member(&v_storeBuild, &crate::lit!("incomplete"))?))) {
+    v_storeBuild = (p_storeBuildScopeTree_storeBuildScopeTree(&[], &[(*v_storeKeys).clone(), crate::lit!("values"), v_store.clone(), (if truthy(&(match v_op { V::Str(value) => V::Bool(value.as_ref() == "set"), _ => V::Bool(strict_eq(v_op, &crate::lit!("set"))) })) { proc_value(p_scopeUpdaterValues_scopeUpdaterValues_lambda_46, vec![], "") } else { V::Undef }), V::Undef])?);
+    if (match v_op { V::Str(value) => value.as_ref() == "delete", _ => (strict_eq(v_op, &crate::lit!("delete"))) }) {
+        if (truthy(&member_lit(&v_storeBuild, "incomplete")?)) {
             return Ok(v_store.clone());
         } else {
-            v_store = member(&v_storeBuild, &crate::lit!("store"))?;
-            if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-                v_port_2 = adapters::port("immutable.slice", &[(*v_storeKeys).clone(), n(0.0_f64), n(-1.0_f64)], "storeKeys.slice")?;
-                v_r_3 = p_UIStore_prependKey(&[], &[v_port_2.clone(), crate::lit!("values")])?;
-                v_port_4 = adapters::port("immutable.getIn", &[v_store.clone(), v_r_3.clone()], "store.getIn")?;
-                v_parentStore = v_port_4.clone();
-                v_port_5 = adapters::port("immutable.List.isList", &[v_parentStore.clone()], "List.isList")?;
-                if truthy(&V::Bool(truthy(&v_port_5))) {
+            v_store = member_lit(&v_storeBuild, "store")?;
+            if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+                v_r_3 = p_UIStore_prependKey(&[], &[(adapters::lib_method("immutable.slice", &[(*v_storeKeys).clone(), n(0.0_f64), n(-1.0_f64)], "storeKeys.slice")?), crate::lit!("values")])?;
+                v_parentStore = (adapters::lib_method("immutable.getIn", &[v_store.clone(), v_r_3.clone()], "store.getIn")?);
+                if (truthy(&(adapters::port("immutable.List.isList", &[v_parentStore.clone()], "List.isList")?))) {
                     v_r_6 = p_UIStore_prependKey(&[], &[(*v_storeKeys).clone(), crate::lit!("values")])?;
-                    v_port_7 = adapters::port("immutable.setIn", &[v_store.clone(), v_r_6.clone(), V::Null], "store.setIn")?;
-                    v_store = v_port_7.clone();
+                    v_store = (adapters::lib_method("immutable.setIn", &[v_store.clone(), v_r_6.clone(), V::Null], "store.setIn")?);
                 } else {
-                    v_port_8 = adapters::port("immutable.Map.isMap", &[v_parentStore.clone()], "Map.isMap")?;
-                    v_t_10 = v_port_8.clone();
-                    if truthy(&not(&V::Bool(truthy(&v_t_10)))) {
-                        v_port_9 = adapters::port("immutable.Record.isRecord", &[v_parentStore.clone()], "Record.isRecord")?;
-                        v_t_10 = v_port_9.clone();
+                    v_t_10 = (adapters::port("immutable.Map.isMap", &[v_parentStore.clone()], "Map.isMap")?);
+                    if !(truthy(&v_t_10)) {
+                        v_t_10 = (adapters::port("immutable.Record.isRecord", &[v_parentStore.clone()], "Record.isRecord")?);
                     }
-                    if truthy(&V::Bool(truthy(&v_t_10))) {
+                    if (truthy(&v_t_10)) {
                         v_r_11 = p_UIStore_prependKey(&[], &[(*v_storeKeys).clone(), crate::lit!("values")])?;
-                        v_port_12 = adapters::port("immutable.deleteIn", &[v_store.clone(), v_r_11.clone()], "store.deleteIn")?;
-                        v_store = v_port_12.clone();
+                        v_store = (adapters::lib_method("immutable.deleteIn", &[v_store.clone(), v_r_11.clone()], "store.deleteIn")?);
                     }
                 }
             } else {
-                v_port_13 = adapters::port("immutable.deleteIn", &[v_store.clone(), arr(vec![crate::lit!("values")])], "store.deleteIn")?;
-                v_store = v_port_13.clone();
+                v_store = (adapters::lib_method("immutable.deleteIn", &[v_store.clone(), arr(vec![crate::lit!("values")])], "store.deleteIn")?);
             }
             return Ok(v_store.clone());
         }
     } else {
-        v_r_14 = p_updateStoreScope_updateStoreScope(&[], &[member(&v_storeBuild, &crate::lit!("store"))?, crate::lit!("values"), (*v_storeKeys).clone(), (*v_newValue).clone()])?;
-        return Ok(v_r_14.clone());
+        return Ok((p_updateStoreScope_updateStoreScope(&[], &[member_lit(&v_storeBuild, "store")?, crate::lit!("values"), (*v_storeKeys).clone(), (*v_newValue).clone()])?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -965,17 +731,13 @@ pub fn p_updateStoreScope_updateStoreScope(bound: &[V], args: &[V]) -> R {
     let v_scope = args.get(1).unwrap_or(&V::Undef);
     let v_storeKeys = args.get(2).unwrap_or(&V::Undef);
     let v_newValue = args.get(3).unwrap_or(&V::Undef);
-    let mut v_r_2: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-        v_r_2 = p_UIStore_prependKey(&[], &[(*v_storeKeys).clone(), (*v_scope).clone()])?;
-        v_t_3 = v_r_2.clone();
+    if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+        v_t_3 = (p_UIStore_prependKey(&[], &[(*v_storeKeys).clone(), (*v_scope).clone()])?);
     } else {
         v_t_3 = arr(vec![(*v_scope).clone()]);
     }
-    v_called_1 = method_call(v_store, &crate::lit!("setIn"), &[v_t_3.clone(), (*v_newValue).clone()], false, false, "store.setIn")?;
-    return Ok(v_called_1.clone());
+    return Ok((method_call(v_store, &crate::lit!("setIn"), &[v_t_3.clone(), (*v_newValue).clone()], false, false, "store.setIn")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -992,14 +754,12 @@ pub fn p_storeUpdater_createActionsReducer(bound: &[V], args: &[V]) -> R {
 /// storeUpdater (made once)
 /// @origin @ui-schema/react@0.0.0/storeUpdater/storeUpdater.ts:313#storeUpdater (made once)
 pub fn p_storeUpdater_storeUpdater_value(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("storeUpdater_storeUpdater_value"))?) {
         return Ok(property(&v_app, &crate::lit!("storeUpdater_storeUpdater_value"))?);
     } else {
-        v_value_1 = p_storeUpdater_storeActionHandlersMap_value(&[], &[])?;
-        v_r_2 = p_storeUpdater_createActionsReducer(&[], &[v_value_1.clone()])?;
+        v_r_2 = p_storeUpdater_createActionsReducer(&[], &[(p_storeUpdater_storeActionHandlersMap_value(&[], &[])?)])?;
         let _ = put(&v_app, &crate::lit!("storeUpdater_storeUpdater_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("storeUpdater_storeUpdater_value"))?);
     }
@@ -1012,59 +772,40 @@ pub fn p_storeUpdater_storeUpdater_value(bound: &[V], args: &[V]) -> R {
 pub fn p_Translate_Translate(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_customT: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_text: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_context: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_Fallback: V = V::Undef;
     let mut v_r_7: V = V::Undef;
     let mut v_check_8: V = V::Undef;
-    let mut v_part_9: V = V::Undef;
     let mut v_t: V = V::Undef;
-    let mut v_called_10: V = V::Undef;
     let mut v_t_12: V = V::Undef;
-    let mut v_called_11: V = V::Undef;
     let mut v_Translated: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
     let mut v_t_14: V = V::Undef;
     let mut v_t_15: V = V::Undef;
     let mut v_t_19: V = V::Undef;
     let mut v_t_18: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
     let mut v_t_17: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("t"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("t"))?;
-    v_customT = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("text"))?;
-    v_text = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("context"))?;
-    v_context = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("schema"))?;
-    v_schema = v_part_5.clone();
-    v_part_6 = member(v_arg_0, &crate::lit!("fallback"))?;
-    v_Fallback = v_part_6.clone();
+    v_customT = (member(v_arg_0, &crate::lit!("t"))?);
+    v_text = (member(v_arg_0, &crate::lit!("text"))?);
+    v_context = (member(v_arg_0, &crate::lit!("context"))?);
+    v_schema = (member(v_arg_0, &crate::lit!("schema"))?);
+    v_Fallback = (member(v_arg_0, &crate::lit!("fallback"))?);
     v_r_7 = p_UIMeta_useUIMeta(&[], &[])?;
     v_check_8 = destructure(&v_r_7, &crate::lit!("t"), &V::Null)?;
-    v_part_9 = member(&v_r_7, &crate::lit!("t"))?;
-    v_t = v_part_9.clone();
-    if truthy(&V::Bool(truthy(&v_customT))) {
-        v_called_10 = call_text(&v_customT, &[v_text.clone(), v_context.clone(), v_schema.clone()], "customT")?;
-        v_t_12 = v_called_10.clone();
+    v_t = (member_lit(&v_r_7, "t")?);
+    if (truthy(&v_customT)) {
+        v_t_12 = (call_text(&v_customT, &[v_text.clone(), v_context.clone(), v_schema.clone()], "customT")?);
     } else {
-        v_called_11 = call_text(&v_t, &[v_text.clone(), v_context.clone(), v_schema.clone()], "t")?;
-        v_t_12 = v_called_11.clone();
+        v_t_12 = (call_text(&v_t, &[v_text.clone(), v_context.clone(), v_schema.clone()], "t")?);
     }
     v_Translated = v_t_12.clone();
     if truthy(&{ let t = { let t = not(&V::Bool(truthy(&v_Translated))); if truthy(&t) { V::Bool(!strict_eq(&v_Translated, &n(0.0_f64))) } else { t } }; if truthy(&t) { V::Bool(!strict_eq(&v_Translated, &crate::lit!("0"))) } else { t } }) {
-        if truthy(&{ let t = not(&is_undefined(&v_Fallback)); if truthy(&t) { V::Bool(!strict_eq(&v_Fallback, &crate::lit!(""))) } else { t } }) {
-            if truthy(&V::Bool(strict_eq(&type_of(&v_Fallback), &crate::lit!("function")))) {
-                v_port_13 = adapters::port("framework.element", &[v_Fallback.clone(), V::Null], "")?;
-                v_t_14 = v_port_13.clone();
+        if (truthy(&not(&is_undefined(&v_Fallback))) && (!strict_eq(&v_Fallback, &crate::lit!("")))) {
+            if (type_is(&v_Fallback, "function")) {
+                v_t_14 = (adapters::port("framework.element", &[v_Fallback.clone(), V::Null], "")?);
             } else {
                 v_t_14 = v_Fallback.clone();
             }
@@ -1074,12 +815,11 @@ pub fn p_Translate_Translate(bound: &[V], args: &[V]) -> R {
         }
         v_t_19 = v_t_15.clone();
     } else {
-        if truthy(&{ let t = { let t = V::Bool(strict_eq(&type_of(&v_Translated), &crate::lit!("string"))); if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_Translated), &crate::lit!("number"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&type_of(&v_Translated), &crate::lit!("object"))) } }) {
+        if truthy(&{ let t = { let t = V::Bool(type_is(&v_Translated, "string")); if truthy(&t) { t } else { V::Bool(type_is(&v_Translated, "number")) } }; if truthy(&t) { t } else { V::Bool(type_is(&v_Translated, "object")) } }) {
             v_t_18 = v_Translated.clone();
         } else {
-            if truthy(&V::Bool(strict_eq(&type_of(&v_Translated), &crate::lit!("function")))) {
-                v_port_16 = adapters::port("framework.element", &[v_Translated.clone(), V::Null], "")?;
-                v_t_17 = v_port_16.clone();
+            if (type_is(&v_Translated, "function")) {
+                v_t_17 = (adapters::port("framework.element", &[v_Translated.clone(), V::Null], "")?);
             } else {
                 v_t_17 = v_text.clone();
             }
@@ -1097,58 +837,36 @@ pub fn p_Translate_Translate(bound: &[V], args: &[V]) -> R {
 pub fn p_TranslateTitle_TranslateTitle(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_ownKey: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     let mut v_t_10: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
     let mut v_t_17: V = V::Undef;
     let mut v_t_16: V = V::Undef;
     let mut v_port_14: V = V::Undef;
-    let mut v_r_15: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
-    v_schema = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_3.clone();
-    v_port_4 = adapters::port("immutable.last", &[v_storeKeys.clone()], "storeKeys.last")?;
-    v_ownKey = v_port_4.clone();
-    v_port_5 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("t")], "schema.get")?;
-    v_port_6 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("title")], "schema.get")?;
-    v_t_10 = v_port_6.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_10)))) {
-        v_port_7 = adapters::port("immutable.insert", &[v_storeKeys.clone(), n(0.0_f64), crate::lit!("widget")], "storeKeys.insert")?;
-        v_port_8 = adapters::port("immutable.push", &[v_port_7.clone(), crate::lit!("title")], "")?;
-        v_port_9 = adapters::port("immutable.join", &[v_port_8.clone(), crate::lit!(".")], "")?;
-        v_t_10 = v_port_9.clone();
+    v_schema = (member(v_arg_0, &crate::lit!("schema"))?);
+    v_storeKeys = (member(v_arg_0, &crate::lit!("storeKeys"))?);
+    v_ownKey = (adapters::lib_method("immutable.last", &[v_storeKeys.clone()], "storeKeys.last")?);
+    v_port_5 = adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("t")], "schema.get")?;
+    v_t_10 = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("title")], "schema.get")?);
+    if !(truthy(&v_t_10)) {
+        v_t_10 = (adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.push", &[(adapters::lib_method("immutable.insert", &[v_storeKeys.clone(), n(0.0_f64), crate::lit!("widget")], "storeKeys.insert")?), crate::lit!("title")], "")?), crate::lit!(".")], "")?);
     }
-    v_port_11 = adapters::port("immutable.List", &[arr(vec![crate::lit!("title")])], "List")?;
-    v_port_12 = adapters::port("immutable.Map", &[obj(vec![("relative", v_port_11.clone())])], "Map")?;
-    v_port_13 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("title")], "schema.get")?;
-    v_t_17 = v_port_13.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_17)))) {
-        if truthy(&is_undefined(&v_ownKey)) {
+    v_port_12 = adapters::port("immutable.Map", &[obj_lit(vec![("relative", (adapters::port("immutable.List", &[arr(vec![crate::lit!("title")])], "List")?))])], "Map")?;
+    v_t_17 = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("title")], "schema.get")?);
+    if !(truthy(&v_t_17)) {
+        if matches!(v_ownKey, V::Undef) {
             v_t_16 = V::Undef;
         } else {
-            v_port_14 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("tt")], "schema.get")?;
-            v_r_15 = p_beautify_beautifyKey(&[], &[v_ownKey.clone(), v_port_14.clone()])?;
-            v_t_16 = v_r_15.clone();
+            v_port_14 = adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("tt")], "schema.get")?;
+            v_t_16 = (p_beautify_beautifyKey(&[], &[v_ownKey.clone(), v_port_14.clone()])?);
         }
         v_t_17 = v_t_16.clone();
     }
-    v_port_18 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("schema", v_port_5.clone()), ("text", v_t_10.clone()), ("context", v_port_12.clone()), ("fallback", v_t_17.clone())])], "")?;
-    return Ok(v_port_18.clone());
+    return Ok((adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("schema", v_port_5.clone()), ("text", v_t_10.clone()), ("context", v_port_12.clone()), ("fallback", v_t_17.clone())], &[], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1156,9 +874,7 @@ pub fn p_TranslateTitle_TranslateTitle(bound: &[V], args: &[V]) -> R {
 /// useProgress (packages/react/src/UIApi/UIApi.tsx)
 /// @origin @ui-schema/react@0.0.0/UIApi/UIApi.tsx:32#useProgress
 pub fn p_UIApi_useProgress(bound: &[V], args: &[V]) -> R {
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("react.useState", &[V::Bool(false)], "React.useState")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("react.useState", &[V::Bool(false)], "React.useState")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1182,11 +898,7 @@ pub fn p_UIApi_UIApiContext_value(bound: &[V], args: &[V]) -> R {
 /// useUIApi (packages/react/src/UIApi/UIApi.tsx)
 /// @origin @ui-schema/react@0.0.0/UIApi/UIApi.tsx:62#useUIApi
 pub fn p_UIApi_useUIApi(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_value_1 = p_UIApi_UIApiContext_value(&[], &[])?;
-    v_port_2 = adapters::port("react.useContext", &[v_value_1.clone()], "React.useContext")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("react.useContext", &[(p_UIApi_UIApiContext_value(&[], &[])?)], "React.useContext")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1194,26 +906,20 @@ pub fn p_UIApi_useUIApi(bound: &[V], args: &[V]) -> R {
 /// schemaLocalCachePath (made once)
 /// @origin @ui-schema/react@0.0.0/UIApi/UIApi.tsx:67#schemaLocalCachePath (made once)
 pub fn p_UIApi_schemaLocalCachePath_value(bound: &[V], args: &[V]) -> R {
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("UIApi_schemaLocalCachePath_value"))?) {
         return Ok(property(&v_app, &crate::lit!("UIApi_schemaLocalCachePath_value"))?);
     } else {
-        v_port_1 = adapters::port("js.global.window", &[], "")?;
-        v_t_3 = is_undefined(&v_port_1);
+        v_t_3 = is_undefined(&(adapters::port("js.global.window", &[], "")?));
         if truthy(&not(&v_t_3)) {
-            v_port_2 = adapters::port("js.global.window", &[], "")?;
-            v_t_3 = is_undefined(&member(&v_port_2, &crate::lit!("location"))?);
+            v_t_3 = is_undefined(&member_lit(&(adapters::port("js.global.window", &[], "")?), "location")?);
         }
-        if truthy(&V::Bool(truthy(&v_t_3))) {
+        if (truthy(&v_t_3)) {
             v_t_5 = n(0.0_f64);
         } else {
-            v_port_4 = adapters::port("js.global.window", &[], "")?;
-            v_t_5 = member(&member(&v_port_4, &crate::lit!("location"))?, &crate::lit!("port"))?;
+            v_t_5 = member_lit(&member_lit(&(adapters::port("js.global.window", &[], "")?), "location")?, "port")?;
         }
         let _ = put(&v_app, &crate::lit!("UIApi_schemaLocalCachePath_value"), add(&crate::lit!("uischema-cache"), &v_t_5)?).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("UIApi_schemaLocalCachePath_value"))?);
@@ -1231,59 +937,51 @@ pub fn p_UIApi_isLoaded(bound: &[V], args: &[V]) -> R {
     let mut v_t_14: V = V::Undef;
     let mut v_t_3: V = V::Undef;
     let mut v_opt_2: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
     let mut v_t_13: V = V::Undef;
     let mut v_t_6: V = V::Undef;
     let mut v_opt_5: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_t_9: V = V::Undef;
     let mut v_opt_8: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     let mut v_t_12: V = V::Undef;
     let mut v_opt_11: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    if truthy(&not(&V::Bool(truthy(v_ref)))) {
+    if !(truthy(v_ref)) {
         v_t_14 = V::Bool(false);
     } else {
         v_t_3 = (*v_ref).clone();
-        if truthy(&V::Bool(truthy(&v_t_3))) {
-            if truthy(&{ let t = V::Bool(strict_eq(v_schemas, &V::Null)); if truthy(&t) { t } else { is_undefined(v_schemas) } }) {
+        if (truthy(&v_t_3)) {
+            if ((strict_eq(v_schemas, &V::Null)) || truthy(&is_undefined(v_schemas))) {
                 v_opt_2 = V::Undef;
             } else {
-                v_port_1 = adapters::port("immutable.get", &[(*v_schemas).clone(), (*v_ref).clone()], "schemas?.get")?;
-                v_opt_2 = v_port_1.clone();
+                v_opt_2 = (adapters::lib_method("immutable.get", &[(*v_schemas).clone(), (*v_ref).clone()], "schemas?.get")?);
             }
             v_t_3 = v_opt_2.clone();
         }
         v_t_13 = v_t_3.clone();
-        if truthy(&V::Bool(truthy(&v_t_13))) {
+        if (truthy(&v_t_13)) {
             v_t_6 = (*v_version).clone();
-            if truthy(&V::Bool(truthy(&v_t_6))) {
-                if truthy(&{ let t = V::Bool(strict_eq(v_schemas, &V::Null)); if truthy(&t) { t } else { is_undefined(v_schemas) } }) {
+            if (truthy(&v_t_6)) {
+                if ((strict_eq(v_schemas, &V::Null)) || truthy(&is_undefined(v_schemas))) {
                     v_opt_5 = V::Undef;
                 } else {
-                    v_port_4 = adapters::port("immutable.getIn", &[(*v_schemas).clone(), arr(vec![(*v_ref).clone(), crate::lit!("version")])], "schemas?.getIn")?;
-                    v_opt_5 = v_port_4.clone();
+                    v_opt_5 = (adapters::lib_method("immutable.getIn", &[(*v_schemas).clone(), arr(vec![(*v_ref).clone(), crate::lit!("version")])], "schemas?.getIn")?);
                 }
                 v_t_6 = V::Bool(strict_eq(&v_opt_5, v_version));
             }
             v_t_9 = v_t_6.clone();
-            if truthy(&not(&V::Bool(truthy(&v_t_9)))) {
-                if truthy(&{ let t = V::Bool(strict_eq(v_schemas, &V::Null)); if truthy(&t) { t } else { is_undefined(v_schemas) } }) {
+            if !(truthy(&v_t_9)) {
+                if ((strict_eq(v_schemas, &V::Null)) || truthy(&is_undefined(v_schemas))) {
                     v_opt_8 = V::Undef;
                 } else {
-                    v_port_7 = adapters::port("immutable.getIn", &[(*v_schemas).clone(), arr(vec![(*v_ref).clone(), crate::lit!("version")])], "schemas?.getIn")?;
-                    v_opt_8 = v_port_7.clone();
+                    v_opt_8 = (adapters::lib_method("immutable.getIn", &[(*v_schemas).clone(), arr(vec![(*v_ref).clone(), crate::lit!("version")])], "schemas?.getIn")?);
                 }
                 v_t_9 = V::Bool(strict_eq(&v_opt_8, &crate::lit!("*")));
             }
             v_t_12 = v_t_9.clone();
-            if truthy(&not(&V::Bool(truthy(&v_t_12)))) {
-                if truthy(&{ let t = V::Bool(strict_eq(v_schemas, &V::Null)); if truthy(&t) { t } else { is_undefined(v_schemas) } }) {
+            if !(truthy(&v_t_12)) {
+                if ((strict_eq(v_schemas, &V::Null)) || truthy(&is_undefined(v_schemas))) {
                     v_opt_11 = V::Undef;
                 } else {
-                    v_port_10 = adapters::port("immutable.getIn", &[(*v_schemas).clone(), arr(vec![(*v_ref).clone(), crate::lit!("version")])], "schemas?.getIn")?;
-                    v_opt_11 = v_port_10.clone();
+                    v_opt_11 = (adapters::lib_method("immutable.getIn", &[(*v_schemas).clone(), arr(vec![(*v_ref).clone(), crate::lit!("version")])], "schemas?.getIn")?);
                 }
                 v_t_12 = not(&V::Bool(truthy(&v_opt_11)));
             }
@@ -1301,13 +999,9 @@ pub fn p_UIApi_isLoaded(bound: &[V], args: &[V]) -> R {
 pub fn p_UIApi_UIApiProvider(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_loadSchema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_noCache: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_children: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_port_6: V = V::Undef;
     let mut v_done_7: V = V::Undef;
     let mut v_part_8: V = V::Undef;
@@ -1317,52 +1011,40 @@ pub fn p_UIApi_UIApiProvider(bound: &[V], args: &[V]) -> R {
     let mut v_port_11: V = V::Undef;
     let mut v_dispatch: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
     let mut v_loadSchemaFn: V = V::Undef;
-    let mut v_port_14: V = V::Undef;
     let mut v_contextValue: V = V::Undef;
-    let mut v_value_15: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("loadSchema"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("loadSchema"))?;
-    v_loadSchema = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("noCache"))?;
-    v_noCache = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("children"))?;
-    v_children = v_part_4.clone();
-    v_port_5 = or_not_iterable(adapters::port("react.useReducer", &[declared_value(proc_value(p_UIApi_reducer, vec![], "reducer"), p_UIApi_reducer as ProcFn), obj(vec![("noCache", v_noCache.clone())]), declared_value(proc_value(p_UIApi_initialState, vec![], "initialState"), p_UIApi_initialState as ProcFn)], "React.useReducer"))?;
-    v_port_6 = adapters::port("js.iterator", &[v_port_5.clone()], "")?;
+    v_loadSchema = (member(v_arg_0, &crate::lit!("loadSchema"))?);
+    v_noCache = (member(v_arg_0, &crate::lit!("noCache"))?);
+    v_children = (member(v_arg_0, &crate::lit!("children"))?);
+    v_port_6 = adapters::loop_port("iterator", &[(or_not_iterable(adapters::port("react.useReducer", &[declared_value(proc_value(p_UIApi_reducer, vec![], "reducer"), p_UIApi_reducer as ProcFn), obj_lit(vec![("noCache", v_noCache.clone())]), declared_value(proc_value(p_UIApi_initialState, vec![], "initialState"), p_UIApi_initialState as ProcFn)], "React.useReducer"))?)], "")?;
     v_done_7 = V::Bool(false);
     v_part_8 = V::Undef;
     if truthy(&not(&v_done_7)) {
-        v_port_9 = adapters::port("js.next", &[v_port_6.clone()], "")?;
-        if truthy(&member(&v_port_9, &crate::lit!("done"))?) {
+        v_port_9 = adapters::loop_port("next", &[v_port_6.clone()], "")?;
+        if truthy(&member_lit(&v_port_9, "done")?) {
             v_done_7 = V::Bool(true);
         } else {
-            v_part_8 = member(&v_port_9, &crate::lit!("value"))?;
+            v_part_8 = member_lit(&v_port_9, "value")?;
         }
     }
     v_state = v_part_8.clone();
     v_part_10 = V::Undef;
     if truthy(&not(&v_done_7)) {
-        v_port_11 = adapters::port("js.next", &[v_port_6.clone()], "")?;
-        if truthy(&member(&v_port_11, &crate::lit!("done"))?) {
+        v_port_11 = adapters::loop_port("next", &[v_port_6.clone()], "")?;
+        if truthy(&member_lit(&v_port_11, "done")?) {
             v_done_7 = V::Bool(true);
         } else {
-            v_part_10 = member(&v_port_11, &crate::lit!("value"))?;
+            v_part_10 = member_lit(&v_port_11, "value")?;
         }
     }
     v_dispatch = v_part_10.clone();
     if truthy(&not(&v_done_7)) {
         v_port_12 = adapters::port("js.iteratorClose", &[v_port_6.clone()], "")?;
     }
-    v_port_13 = adapters::port("react.useCallback", &[proc_value(p_UIApi_UIApiProvider_lambda_48, vec![v_loadSchema.clone(), v_dispatch.clone(), v_noCache.clone()], ""), arr(vec![v_loadSchema.clone(), v_noCache.clone()])], "React.useCallback")?;
-    v_loadSchemaFn = v_port_13.clone();
-    v_port_14 = adapters::port("react.useMemo", &[proc_value(p_UIApi_UIApiProvider_lambda_49, vec![v_state.clone(), v_loadSchemaFn.clone()], ""), arr(vec![v_state.clone(), v_loadSchemaFn.clone()])], "React.useMemo")?;
-    v_contextValue = v_port_14.clone();
-    v_value_15 = p_UIApi_UIApiContext_value(&[], &[])?;
-    v_port_16 = adapters::port("framework.element", &[member(&v_value_15, &crate::lit!("Provider"))?, obj(vec![("value", v_contextValue.clone())]), v_children.clone()], "")?;
-    return Ok(v_port_16.clone());
+    v_loadSchemaFn = (adapters::port("react.useCallback", &[proc_value(p_UIApi_UIApiProvider_lambda_48, vec![v_loadSchema.clone(), v_dispatch.clone(), v_noCache.clone()], ""), arr(vec![v_loadSchema.clone(), v_noCache.clone()])], "React.useCallback")?);
+    v_contextValue = (adapters::port("react.useMemo", &[proc_value(p_UIApi_UIApiProvider_lambda_49, vec![v_state.clone(), v_loadSchemaFn.clone()], ""), arr(vec![v_state.clone(), v_loadSchemaFn.clone()])], "React.useMemo")?);
+    return Ok((adapters::element(member_lit(&(p_UIApi_UIApiContext_value(&[], &[])?), "Provider")?, &[("value", v_contextValue.clone())], &[v_children.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1370,11 +1052,7 @@ pub fn p_UIApi_UIApiProvider(bound: &[V], args: &[V]) -> R {
 /// useUIMeta (packages/react/src/UIMeta/UIMeta.tsx)
 /// @origin @ui-schema/react@0.0.0/UIMeta/UIMeta.tsx:81#useUIMeta
 pub fn p_UIMeta_useUIMeta(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_value_1 = p_UIMeta_UIMetaContextObj_value(&[], &[])?;
-    v_port_2 = adapters::port("react.useContext", &[v_value_1.clone()], "React.useContext")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("react.useContext", &[(p_UIMeta_UIMetaContextObj_value(&[], &[])?)], "React.useContext")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1412,85 +1090,61 @@ pub fn p_extractValue_extractValue(bound: &[V], args: &[V]) -> R {
 pub fn p_getValues_getValues(bound: &[V], args: &[V]) -> R {
     let v_storeKeys = args.get(0).unwrap_or(&V::Undef);
     let v_store = args.get(1).unwrap_or(&V::Undef);
-    let mut v_called_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_t_8: V = V::Undef;
-    let mut v_called_6: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
-    let mut v_called_9: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
     let mut v_t_11: V = V::Undef;
     let mut v_t_13: V = V::Undef;
-    let mut v_called_12: V = V::Undef;
     let mut v_called_14: V = V::Undef;
     let mut v_opt_17: V = V::Undef;
     let mut v_r_15: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
     let mut v_opt_19: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
     let mut v_t_23: V = V::Undef;
     let mut v_called_20: V = V::Undef;
     let mut v_opt_22: V = V::Undef;
-    let mut v_port_21: V = V::Undef;
-    if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-        v_called_1 = method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?;
-        v_port_2 = adapters::port("immutable.Record.isRecord", &[v_called_1.clone()], "Record.isRecord")?;
-        v_t_5 = v_port_2.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_5)))) {
-            v_called_3 = method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?;
-            v_port_4 = adapters::port("immutable.Map.isMap", &[v_called_3.clone()], "Map.isMap")?;
-            v_t_5 = v_port_4.clone();
+    if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+        v_t_5 = (adapters::port("immutable.Record.isRecord", &[(method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?)], "Record.isRecord")?);
+        if !(truthy(&v_t_5)) {
+            v_t_5 = (adapters::port("immutable.Map.isMap", &[(method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?)], "Map.isMap")?);
         }
         v_t_8 = v_t_5.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_8)))) {
-            v_called_6 = method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?;
-            v_port_7 = adapters::port("immutable.List.isList", &[v_called_6.clone()], "List.isList")?;
-            v_t_8 = v_port_7.clone();
+        if !(truthy(&v_t_8)) {
+            v_t_8 = (adapters::port("immutable.List.isList", &[(method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?)], "List.isList")?);
         }
-        if truthy(&V::Bool(truthy(&v_t_8))) {
-            v_called_9 = method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?;
-            v_port_10 = adapters::port("immutable.getIn", &[v_called_9.clone(), (*v_storeKeys).clone()], "")?;
-            v_t_11 = v_port_10.clone();
+        if (truthy(&v_t_8)) {
+            v_t_11 = (adapters::lib_method("immutable.getIn", &[(method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?), (*v_storeKeys).clone()], "")?);
         } else {
             v_t_11 = V::Undef;
         }
         v_t_13 = v_t_11.clone();
     } else {
-        v_called_12 = method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?;
-        v_t_13 = v_called_12.clone();
+        v_t_13 = (method_call(v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?);
     }
-    if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
+    if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
         v_called_14 = method_call(v_store, &crate::lit!("getInternals"), &[], false, false, "store.getInternals")?;
-        if truthy(&{ let t = V::Bool(strict_eq(&v_called_14, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_called_14) } }) {
+        if ((strict_eq(&v_called_14, &V::Null)) || matches!(v_called_14, V::Undef)) {
             v_opt_17 = V::Undef;
         } else {
             v_r_15 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-            v_port_16 = adapters::port("immutable.getIn", &[v_called_14.clone(), v_r_15.clone()], "")?;
-            v_opt_17 = v_port_16.clone();
+            v_opt_17 = (adapters::lib_method("immutable.getIn", &[v_called_14.clone(), v_r_15.clone()], "")?);
         }
-        if truthy(&{ let t = V::Bool(strict_eq(&v_called_14, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_called_14) } }) {
+        if ((strict_eq(&v_called_14, &V::Null)) || matches!(v_called_14, V::Undef)) {
             v_opt_19 = V::Undef;
-        } else if truthy(&{ let t = V::Bool(strict_eq(&v_opt_17, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_17) } }) {
+        } else if ((strict_eq(&v_opt_17, &V::Null)) || matches!(v_opt_17, V::Undef)) {
             v_opt_19 = V::Undef;
         } else {
-            v_port_18 = adapters::port("immutable.get", &[v_opt_17.clone(), crate::lit!("self")], "")?;
-            v_opt_19 = v_port_18.clone();
+            v_opt_19 = (adapters::lib_method("immutable.get", &[v_opt_17.clone(), crate::lit!("self")], "")?);
         }
         v_t_23 = v_opt_19.clone();
     } else {
         v_called_20 = method_call(v_store, &crate::lit!("getInternals"), &[], false, false, "store.getInternals")?;
-        if truthy(&{ let t = V::Bool(strict_eq(&v_called_20, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_called_20) } }) {
+        if ((strict_eq(&v_called_20, &V::Null)) || matches!(v_called_20, V::Undef)) {
             v_opt_22 = V::Undef;
         } else {
-            v_port_21 = adapters::port("immutable.get", &[v_called_20.clone(), crate::lit!("self")], "")?;
-            v_opt_22 = v_port_21.clone();
+            v_opt_22 = (adapters::lib_method("immutable.get", &[v_called_20.clone(), crate::lit!("self")], "")?);
         }
         v_t_23 = v_opt_22.clone();
     }
-    return Ok(obj(vec![("value", v_t_13.clone()), ("internalValue", v_t_23.clone())]));
+    return Ok(obj_lit(vec![("value", v_t_13.clone()), ("internalValue", v_t_23.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1516,25 +1170,21 @@ pub fn p_getValidity_getValidity(bound: &[V], args: &[V]) -> R {
     let v_validity = args.get(1).unwrap_or(&V::Undef);
     let mut v_opt_3: V = V::Undef;
     let mut v_r_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_t_4: V = V::Undef;
     let mut v_validityTmp: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-        if truthy(&{ let t = V::Bool(strict_eq(v_validity, &V::Null)); if truthy(&t) { t } else { is_undefined(v_validity) } }) {
+    if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+        if ((strict_eq(v_validity, &V::Null)) || truthy(&is_undefined(v_validity))) {
             v_opt_3 = V::Undef;
         } else {
             v_r_1 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-            v_port_2 = adapters::port("immutable.getIn", &[(*v_validity).clone(), v_r_1.clone()], "validity?.getIn")?;
-            v_opt_3 = v_port_2.clone();
+            v_opt_3 = (adapters::lib_method("immutable.getIn", &[(*v_validity).clone(), v_r_1.clone()], "validity?.getIn")?);
         }
         v_t_4 = v_opt_3.clone();
     } else {
         v_t_4 = (*v_validity).clone();
     }
     v_validityTmp = v_t_4.clone();
-    v_port_5 = adapters::port("immutable.Map.isMap", &[v_validityTmp.clone()], "Map.isMap")?;
-    return Ok((if truthy(&V::Bool(truthy(&v_port_5))) { v_validityTmp.clone() } else { V::Undef }));
+    return Ok((if (truthy(&(adapters::port("immutable.Map.isMap", &[v_validityTmp.clone()], "Map.isMap")?))) { v_validityTmp.clone() } else { V::Undef }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1563,7 +1213,7 @@ pub fn p_UIStore_UIStore_value(bound: &[V], args: &[V]) -> R {
         return Ok(property(&v_app, &crate::lit!("UIStore_UIStore_value"))?);
     } else {
         v_port_1 = adapters::port("immutable.Map", &[], "Map")?;
-        v_port_2 = adapters::port("immutable.Record", &[obj(vec![("values", V::Undef), ("internals", V::Undef), ("validity", V::Undef), ("meta", v_port_1.clone()), ("valuesToJS", method_value(p_UIStore_UIStore_value_lambda_52, vec![], "valuesToJS")), ("getValues", method_value(p_UIStore_UIStore_value_lambda_53, vec![], "getValues")), ("getInternals", method_value(p_UIStore_UIStore_value_lambda_54, vec![], "getInternals")), ("getValidity", method_value(p_UIStore_UIStore_value_lambda_55, vec![], "getValidity")), ("extractValues", method_value(p_UIStore_UIStore_value_lambda_56, vec![], "extractValues")), ("extractValidity", method_value(p_UIStore_UIStore_value_lambda_57, vec![], "extractValidity"))])], "Record")?;
+        v_port_2 = adapters::port("immutable.Record", &[obj_lit(vec![("values", V::Undef), ("internals", V::Undef), ("validity", V::Undef), ("meta", v_port_1.clone()), ("valuesToJS", method_value(p_UIStore_UIStore_value_lambda_52, vec![], "valuesToJS")), ("getValues", method_value(p_UIStore_UIStore_value_lambda_53, vec![], "getValues")), ("getInternals", method_value(p_UIStore_UIStore_value_lambda_54, vec![], "getInternals")), ("getValidity", method_value(p_UIStore_UIStore_value_lambda_55, vec![], "getValidity")), ("extractValues", method_value(p_UIStore_UIStore_value_lambda_56, vec![], "extractValues")), ("extractValidity", method_value(p_UIStore_UIStore_value_lambda_57, vec![], "extractValidity"))])], "Record")?;
         let _ = put(&v_app, &crate::lit!("UIStore_UIStore_value"), v_port_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("UIStore_UIStore_value"))?);
     }
@@ -1577,11 +1227,9 @@ pub fn p_UIStore_createStore(bound: &[V], args: &[V]) -> R {
     let v_values = args.get(0).unwrap_or(&V::Undef);
     let mut v_class_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     v_class_1 = p_UIStore_UIStore_value(&[], &[])?;
     v_port_2 = adapters::port("immutable.Map", &[], "Map")?;
-    v_port_3 = adapters::port("js.construct", &[v_class_1.clone(), obj(vec![("values", (*v_values).clone()), ("internals", V::Undef), ("validity", V::Undef), ("meta", v_port_2.clone())])], "")?;
-    return Ok(v_port_3.clone());
+    return Ok((adapters::port("js.construct", &[v_class_1.clone(), obj_lit(vec![("values", (*v_values).clone()), ("internals", V::Undef), ("validity", V::Undef), ("meta", v_port_2.clone())])], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1590,31 +1238,26 @@ pub fn p_UIStore_createStore(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/UIStore/UIStore.ts:106#createEmptyStore
 pub fn p_UIStore_createEmptyStore(bound: &[V], args: &[V]) -> R {
     let mut v_type = arg(args, 0);
-    let mut v_port_1: V = V::Undef;
     let mut v_t_6: V = V::Undef;
     let mut v_t_5: V = V::Undef;
     let mut v_t_4: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_r_7: V = V::Undef;
-    if truthy(&is_undefined(&v_type)) {
+    if matches!(v_type, V::Undef) {
         v_type = crate::lit!("object");
     }
-    if truthy(&V::Bool(strict_eq(&v_type, &crate::lit!("array")))) {
-        v_port_1 = adapters::port("immutable.List", &[arr(vec![])], "List")?;
-        v_t_6 = v_port_1.clone();
+    if (strict_eq(&v_type, &crate::lit!("array"))) {
+        v_t_6 = (adapters::port("immutable.List", &[arr(vec![])], "List")?);
     } else {
-        if truthy(&V::Bool(strict_eq(&v_type, &crate::lit!("string")))) {
+        if (strict_eq(&v_type, &crate::lit!("string"))) {
             v_t_5 = crate::lit!("");
         } else {
-            if truthy(&{ let t = V::Bool(strict_eq(&v_type, &crate::lit!("number"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_type, &crate::lit!("integer"))) } }) {
+            if ((strict_eq(&v_type, &crate::lit!("number"))) || (strict_eq(&v_type, &crate::lit!("integer")))) {
                 v_t_4 = n(0.0_f64);
             } else {
-                if truthy(&V::Bool(strict_eq(&v_type, &crate::lit!("boolean")))) {
+                if (strict_eq(&v_type, &crate::lit!("boolean"))) {
                     v_t_3 = V::Bool(false);
                 } else {
-                    v_port_2 = adapters::port("immutable.Map", &[], "Map")?;
-                    v_t_3 = v_port_2.clone();
+                    v_t_3 = (adapters::port("immutable.Map", &[], "Map")?);
                 }
                 v_t_4 = v_t_3.clone();
             }
@@ -1622,8 +1265,7 @@ pub fn p_UIStore_createEmptyStore(bound: &[V], args: &[V]) -> R {
         }
         v_t_6 = v_t_5.clone();
     }
-    v_r_7 = p_UIStore_createStore(&[], &[v_t_6.clone()])?;
-    return Ok(v_r_7.clone());
+    return Ok((p_UIStore_createStore(&[], &[v_t_6.clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1635,13 +1277,11 @@ pub fn p_UIStore_prependKey(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(1).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&kind_of(v_storeKeys), &crate::lit!("list")))) {
-        v_port_1 = adapters::port("js.items", &[(*v_storeKeys).clone()], "storeKeys")?;
+    if (kind_is(v_storeKeys, "list")) {
+        v_port_1 = adapters::loop_port("items", &[(*v_storeKeys).clone()], "storeKeys")?;
         v_t_3 = concatenate(&[arr(vec![(*v_key).clone()]), v_port_1.clone()]);
     } else {
-        v_port_2 = adapters::port("immutable.splice", &[(*v_storeKeys).clone(), n(0.0_f64), n(0.0_f64), (*v_key).clone()], "storeKeys.splice")?;
-        v_t_3 = v_port_2.clone();
+        v_t_3 = (adapters::lib_method("immutable.splice", &[(*v_storeKeys).clone(), n(0.0_f64), n(0.0_f64), (*v_key).clone()], "storeKeys.splice")?);
     }
     return Ok(v_t_3.clone());
     #[allow(unreachable_code)]
@@ -1656,96 +1296,74 @@ pub fn p_UIStore_shouldDeleteOnEmpty(bound: &[V], args: &[V]) -> R {
     let v_type = args.get(2).unwrap_or(&V::Undef);
     let mut v_valueTypeOf: V = V::Undef;
     let mut v_t_2: V = V::Undef;
-    let mut v_r_1: V = V::Undef;
     let mut v_r_3: V = V::Undef;
     let mut v_t_5: V = V::Undef;
     let mut v_r_4: V = V::Undef;
     let mut v_t_7: V = V::Undef;
     let mut v_r_6: V = V::Undef;
-    let mut v_r_8: V = V::Undef;
-    let mut v_r_9: V = V::Undef;
     let mut v_t_11: V = V::Undef;
     let mut v_port_10: V = V::Undef;
     let mut v_port_12: V = V::Undef;
     let mut v_t_13: V = V::Undef;
-    let mut v_r_14: V = V::Undef;
     let mut v_t_18: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
     let mut v_t_17: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
-    let mut v_port_19: V = V::Undef;
     let mut v_t_21: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
     let mut v_t_25: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
-    let mut v_port_24: V = V::Undef;
     v_valueTypeOf = type_of(v_value);
     v_t_2 = not(&V::Bool(truthy(v_force)));
     if truthy(&v_t_2) {
-        v_r_1 = p_schemaTypeIs_schemaTypeIsNumeric(&[], &[(*v_type).clone()])?;
-        v_t_2 = not(&V::Bool(truthy(&v_r_1)));
+        v_t_2 = not(&V::Bool(truthy(&(p_schemaTypeIs_schemaTypeIsNumeric(&[], &[(*v_type).clone()])?))));
     }
-    if truthy(&V::Bool(truthy(&v_t_2))) {
+    if (truthy(&v_t_2)) {
         return Ok(V::Bool(false));
-    } else if truthy(&V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("undefined")))) {
+    } else if (strict_eq(&v_valueTypeOf, &crate::lit!("undefined"))) {
         return Ok(V::Bool(true));
     } else {
         v_r_3 = p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("string")])?;
-        v_t_5 = (if truthy(&V::Bool(truthy(&v_r_3))) { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("string"))) } else { v_r_3.clone() });
-        if truthy(&not(&V::Bool(truthy(&v_t_5)))) {
+        v_t_5 = (if (truthy(&v_r_3)) { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("string"))) } else { v_r_3.clone() });
+        if !(truthy(&v_t_5)) {
             v_r_4 = p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("number")])?;
-            v_t_5 = (if truthy(&V::Bool(truthy(&v_r_4))) { { let t = V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("number"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("string"))) } } } else { v_r_4.clone() });
+            v_t_5 = (if (truthy(&v_r_4)) { { let t = V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("number"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("string"))) } } } else { v_r_4.clone() });
         }
         v_t_7 = v_t_5.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_7)))) {
+        if !(truthy(&v_t_7)) {
             v_r_6 = p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("integer")])?;
-            v_t_7 = (if truthy(&V::Bool(truthy(&v_r_6))) { { let t = V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("number"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("string"))) } } } else { v_r_6.clone() });
+            v_t_7 = (if (truthy(&v_r_6)) { { let t = V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("number"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("string"))) } } } else { v_r_6.clone() });
         }
-        if truthy(&V::Bool(truthy(&v_t_7))) {
-            return Ok({ let t = V::Bool(strict_eq(v_value, &crate::lit!(""))); if truthy(&t) { t } else { { let t = V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("string"))); if truthy(&t) { V::Bool(strict_eq(&n(0.0_f64), &member(&trim(v_value)?, &crate::lit!("length"))?)) } else { t } } } });
+        if (truthy(&v_t_7)) {
+            return Ok({ let t = V::Bool(strict_eq(v_value, &crate::lit!(""))); if truthy(&t) { t } else { { let t = V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("string"))); if truthy(&t) { V::Bool(strict_eq(&n(0.0_f64), &member_lit(&trim(v_value)?, "length")?)) } else { t } } } });
         } else {
-            v_r_8 = p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("boolean")])?;
-            if truthy(&{ let t = V::Bool(truthy(&v_r_8)); if truthy(&t) { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("boolean"))) } else { t } }) {
+            if ((truthy(&(p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("boolean")])?))) && (strict_eq(&v_valueTypeOf, &crate::lit!("boolean")))) {
                 return Ok(not(&V::Bool(truthy(v_value))));
             } else {
-                v_r_9 = p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("array")])?;
-                v_t_11 = v_r_9.clone();
-                if truthy(&V::Bool(truthy(&v_t_11))) {
+                v_t_11 = (p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("array")])?);
+                if (truthy(&v_t_11)) {
                     v_port_10 = adapters::port("immutable.List.isList", &[(*v_value).clone()], "List.isList")?;
-                    v_t_11 = (if truthy(&V::Bool(truthy(&v_port_10))) { v_port_10.clone() } else { V::Bool(strict_eq(&kind_of(v_value), &crate::lit!("list"))) });
+                    v_t_11 = (if (truthy(&v_port_10)) { v_port_10.clone() } else { V::Bool(kind_is(v_value, "list")) });
                 }
-                if truthy(&V::Bool(truthy(&v_t_11))) {
+                if (truthy(&v_t_11)) {
                     v_port_12 = adapters::port("immutable.List.isList", &[(*v_value).clone()], "List.isList")?;
-                    v_t_13 = (if truthy(&V::Bool(truthy(&v_port_12))) { V::Bool(strict_eq(&member(v_value, &crate::lit!("size"))?, &n(0.0_f64))) } else { v_port_12.clone() });
-                    return Ok((if truthy(&V::Bool(truthy(&v_t_13))) { v_t_13.clone() } else { { let t = V::Bool(strict_eq(&kind_of(v_value), &crate::lit!("list"))); if truthy(&t) { V::Bool(strict_eq(&member(v_value, &crate::lit!("length"))?, &n(0.0_f64))) } else { t } } }));
+                    v_t_13 = (if (truthy(&v_port_12)) { V::Bool(strict_eq(&member(v_value, &crate::lit!("size"))?, &n(0.0_f64))) } else { v_port_12.clone() });
+                    return Ok((if (truthy(&v_t_13)) { v_t_13.clone() } else { { let t = V::Bool(kind_is(v_value, "list")); if truthy(&t) { V::Bool(strict_eq(&member(v_value, &crate::lit!("length"))?, &n(0.0_f64))) } else { t } } }));
                 } else {
-                    v_r_14 = p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("object")])?;
-                    v_t_18 = v_r_14.clone();
-                    if truthy(&V::Bool(truthy(&v_t_18))) {
-                        v_port_15 = adapters::port("immutable.Map.isMap", &[(*v_value).clone()], "Map.isMap")?;
-                        v_t_17 = v_port_15.clone();
-                        if truthy(&not(&V::Bool(truthy(&v_t_17)))) {
-                            v_port_16 = adapters::port("immutable.Record.isRecord", &[(*v_value).clone()], "Record.isRecord")?;
-                            v_t_17 = v_port_16.clone();
+                    v_t_18 = (p_schemaTypeIs_schemaTypeIs(&[], &[(*v_type).clone(), crate::lit!("object")])?);
+                    if (truthy(&v_t_18)) {
+                        v_t_17 = (adapters::port("immutable.Map.isMap", &[(*v_value).clone()], "Map.isMap")?);
+                        if !(truthy(&v_t_17)) {
+                            v_t_17 = (adapters::port("immutable.Record.isRecord", &[(*v_value).clone()], "Record.isRecord")?);
                         }
-                        v_t_18 = (if truthy(&V::Bool(truthy(&v_t_17))) { v_t_17.clone() } else { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("object"))) });
+                        v_t_18 = (if (truthy(&v_t_17)) { v_t_17.clone() } else { V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("object"))) });
                     }
-                    if truthy(&V::Bool(truthy(&v_t_18))) {
-                        v_port_19 = adapters::port("immutable.Map.isMap", &[(*v_value).clone()], "Map.isMap")?;
-                        v_t_21 = v_port_19.clone();
-                        if truthy(&not(&V::Bool(truthy(&v_t_21)))) {
-                            v_port_20 = adapters::port("immutable.Record.isRecord", &[(*v_value).clone()], "Record.isRecord")?;
-                            v_t_21 = v_port_20.clone();
+                    if (truthy(&v_t_18)) {
+                        v_t_21 = (adapters::port("immutable.Map.isMap", &[(*v_value).clone()], "Map.isMap")?);
+                        if !(truthy(&v_t_21)) {
+                            v_t_21 = (adapters::port("immutable.Record.isRecord", &[(*v_value).clone()], "Record.isRecord")?);
                         }
                         v_t_25 = v_t_21.clone();
-                        if truthy(&V::Bool(truthy(&v_t_25))) {
-                            v_port_22 = adapters::port("immutable.toSeq", &[(*v_value).clone()], "value.toSeq")?;
-                            v_port_23 = adapters::port("immutable.keySeq", &[v_port_22.clone()], "")?;
-                            v_port_24 = adapters::port("immutable.size", &[v_port_23.clone()], "")?;
-                            v_t_25 = V::Bool(strict_eq(&v_port_24, &n(0.0_f64)));
+                        if (truthy(&v_t_25)) {
+                            v_t_25 = V::Bool(strict_eq(&(adapters::port("immutable.size", &[(adapters::lib_method("immutable.keySeq", &[(adapters::lib_method("immutable.toSeq", &[(*v_value).clone()], "value.toSeq")?)], "")?)], "")?), &n(0.0_f64)));
                         }
-                        return Ok((if truthy(&V::Bool(truthy(&v_t_25))) { v_t_25.clone() } else { { let t = V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("object"))); if truthy(&t) { V::Bool(strict_eq(&length_of(&keys_of(v_value)?), &n(0.0_f64))) } else { t } } }));
+                        return Ok((if (truthy(&v_t_25)) { v_t_25.clone() } else { { let t = V::Bool(strict_eq(&v_valueTypeOf, &crate::lit!("object"))); if truthy(&t) { V::Bool(strict_eq(&length_of(&keys_of(v_value)?), &n(0.0_f64))) } else { t } } }));
                     } else {
                         return Ok(V::Bool(false));
                     }
@@ -1763,20 +1381,16 @@ pub fn p_UIStore_addNestKey(bound: &[V], args: &[V]) -> R {
     let v_storeKeysNestedKey = args.get(0).unwrap_or(&V::Undef);
     let v_storeKeys = args.get(1).unwrap_or(&V::Undef);
     let mut v_t_2: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
     let mut v_maxI: V = V::Undef;
     let mut v_port_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&kind_of(v_storeKeys), &crate::lit!("list")))) {
+    if (kind_is(v_storeKeys, "list")) {
         v_t_2 = length_of(v_storeKeys);
     } else {
-        v_port_1 = adapters::port("immutable.size", &[(*v_storeKeys).clone()], "")?;
-        v_t_2 = v_port_1.clone();
+        v_t_2 = (adapters::port("immutable.size", &[(*v_storeKeys).clone()], "")?);
     }
     v_maxI = (match (&v_t_2,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", &v_t_2, &n(1.0_f64))? });
     v_port_3 = adapters::port("immutable.List", &[arr(vec![(*v_storeKeysNestedKey).clone()])], "List")?;
-    v_port_4 = adapters::port("immutable.reduce", &[(*v_storeKeys).clone(), proc_value(p_UIStore_addNestKey_lambda_58, vec![v_maxI.clone(), (*v_storeKeysNestedKey).clone()], ""), v_port_3.clone()], "")?;
-    return Ok(v_port_4.clone());
+    return Ok((adapters::lib_method("immutable.reduce", &[(*v_storeKeys).clone(), proc_value(p_UIStore_addNestKey_lambda_58, vec![v_maxI.clone(), (*v_storeKeysNestedKey).clone()], ""), v_port_3.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1786,26 +1400,16 @@ pub fn p_UIStore_addNestKey(bound: &[V], args: &[V]) -> R {
 pub fn p_UIStoreProvider_UIConfigProvider(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_children: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_value_6: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("children"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("children"))?;
-    v_children = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("children")])], "")?;
-    v_props = v_port_3.clone();
-    v_port_4 = adapters::port("js.items", &[values_of(&v_props)?], "")?;
-    v_port_5 = adapters::port("react.useMemo", &[proc_value(p_UIStoreProvider_UIConfigProvider_lambda_59, vec![v_props.clone()], ""), v_port_4.clone()], "React.useMemo")?;
-    v_value = v_port_5.clone();
-    v_value_6 = p_UIStoreProvider_UIConfigContextObj_value(&[], &[])?;
-    v_port_7 = adapters::port("framework.element", &[member(&v_value_6, &crate::lit!("Provider"))?, obj(vec![("value", v_value.clone())]), v_children.clone()], "")?;
-    return Ok(v_port_7.clone());
+    v_children = (member(v_arg_0, &crate::lit!("children"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("children")])], "")?);
+    v_port_4 = adapters::loop_port("items", &[values_of(&v_props)?], "")?;
+    v_value = (adapters::port("react.useMemo", &[proc_value(p_UIStoreProvider_UIConfigProvider_lambda_59, vec![v_props.clone()], ""), v_port_4.clone()], "React.useMemo")?);
+    return Ok((adapters::element(member_lit(&(p_UIStoreProvider_UIConfigContextObj_value(&[], &[])?), "Provider")?, &[("value", v_value.clone())], &[v_children.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1813,11 +1417,7 @@ pub fn p_UIStoreProvider_UIConfigProvider(bound: &[V], args: &[V]) -> R {
 /// useUIStore (packages/react/src/UIStore/UIStoreProvider.tsx)
 /// @origin @ui-schema/react@0.0.0/UIStore/UIStoreProvider.tsx:48#useUIStore
 pub fn p_UIStoreProvider_useUIStore(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_value_1 = p_UIStoreProvider_UIStoreContextObj_value(&[], &[])?;
-    v_port_2 = adapters::port("react.useContext", &[v_value_1.clone()], "React.useContext")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("react.useContext", &[(p_UIStoreProvider_UIStoreContextObj_value(&[], &[])?)], "React.useContext")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1825,11 +1425,7 @@ pub fn p_UIStoreProvider_useUIStore(bound: &[V], args: &[V]) -> R {
 /// useUIConfig (packages/react/src/UIStore/UIStoreProvider.tsx)
 /// @origin @ui-schema/react@0.0.0/UIStore/UIStoreProvider.tsx:55#useUIConfig
 pub fn p_UIStoreProvider_useUIConfig(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_value_1 = p_UIStoreProvider_UIConfigContextObj_value(&[], &[])?;
-    v_port_2 = adapters::port("react.useContext", &[v_value_1.clone()], "React.useContext")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("react.useContext", &[(p_UIStoreProvider_UIConfigContextObj_value(&[], &[])?)], "React.useContext")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1838,12 +1434,8 @@ pub fn p_UIStoreProvider_useUIConfig(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/UIStoreActions/UIStoreActions.ts:85#isAffectingValue
 pub fn p_UIStoreActions_isAffectingValue(bound: &[V], args: &[V]) -> R {
     let v_action = args.get(0).unwrap_or(&V::Undef);
-    let mut v_t_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_t_1 = has_property(v_action, &crate::lit!("scopes"))?;
-    if truthy(&{ let t = v_t_1.clone(); if truthy(&t) { V::Bool(truthy(&member(v_action, &crate::lit!("scopes"))?)) } else { t } }) {
-        v_port_2 = adapters::port("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("value")], "action.scopes.includes")?;
-        return Ok(v_port_2.clone());
+    if (truthy(&(has_property(v_action, &crate::lit!("scopes"))?)) && (truthy(&member(v_action, &crate::lit!("scopes"))?))) {
+        return Ok((adapters::lib_method("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("value")], "action.scopes.includes")?));
     } else {
         return Ok(V::Bool(true));
     }
@@ -1856,24 +1448,14 @@ pub fn p_UIStoreActions_isAffectingValue(bound: &[V], args: &[V]) -> R {
 pub fn p_UIStoreActionsProvider_UIStoreActionsProvider(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_children: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_onChange: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_ctx: V = V::Undef;
-    let mut v_value_5: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("children"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("children"))?;
-    v_children = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("onChange"))?;
-    v_onChange = v_part_3.clone();
-    v_port_4 = adapters::port("react.useMemo", &[proc_value(p_UIStoreActionsProvider_UIStoreActionsProvider_lambda_60, vec![v_onChange.clone()], ""), arr(vec![v_onChange.clone()])], "React.useMemo")?;
-    v_ctx = v_port_4.clone();
-    v_value_5 = p_UIStoreActionsProvider_UIStoreActionsContextObj_value(&[], &[])?;
-    v_port_6 = adapters::port("framework.element", &[member(&v_value_5, &crate::lit!("Provider"))?, obj(vec![("value", v_ctx.clone())]), v_children.clone()], "")?;
-    return Ok(v_port_6.clone());
+    v_children = (member(v_arg_0, &crate::lit!("children"))?);
+    v_onChange = (member(v_arg_0, &crate::lit!("onChange"))?);
+    v_ctx = (adapters::port("react.useMemo", &[proc_value(p_UIStoreActionsProvider_UIStoreActionsProvider_lambda_60, vec![v_onChange.clone()], ""), arr(vec![v_onChange.clone()])], "React.useMemo")?);
+    return Ok((adapters::element(member_lit(&(p_UIStoreActionsProvider_UIStoreActionsContextObj_value(&[], &[])?), "Provider")?, &[("value", v_ctx.clone())], &[v_children.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1881,11 +1463,7 @@ pub fn p_UIStoreActionsProvider_UIStoreActionsProvider(bound: &[V], args: &[V]) 
 /// useUIStoreActions (packages/react/src/UIStoreActions/UIStoreActionsProvider.tsx)
 /// @origin @ui-schema/react@0.0.0/UIStoreActions/UIStoreActionsProvider.tsx:26#useUIStoreActions
 pub fn p_UIStoreActionsProvider_useUIStoreActions(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_value_1 = p_UIStoreActionsProvider_UIStoreActionsContextObj_value(&[], &[])?;
-    v_port_2 = adapters::port("react.useContext", &[v_value_1.clone()], "React.useContext")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("react.useContext", &[(p_UIStoreActionsProvider_UIStoreActionsContextObj_value(&[], &[])?)], "React.useContext")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1894,11 +1472,9 @@ pub fn p_UIStoreActionsProvider_useUIStoreActions(bound: &[V], args: &[V]) -> R 
 /// @origin @ui-schema/react@0.0.0/Utils/memo/memo.ts:8#memo
 pub fn p_memo_memo(bound: &[V], args: &[V]) -> R {
     let v_Component = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_Memoized: V = V::Undef;
     let mut v_r_2: V = V::Undef;
-    v_port_1 = adapters::port("react.memo", &[(*v_Component).clone(), declared_value(proc_value(p_isEqualObject_isEqualObject, vec![], "isEqualObject"), p_isEqualObject_isEqualObject as ProcFn)], "React.memo")?;
-    v_Memoized = v_port_1.clone();
+    v_Memoized = (adapters::port("react.memo", &[(*v_Component).clone(), declared_value(proc_value(p_isEqualObject_isEqualObject, vec![], "isEqualObject"), p_isEqualObject_isEqualObject as ProcFn)], "React.memo")?);
     v_r_2 = p_getDisplayName_getDisplayName(&[], &[(*v_Component).clone()])?;
     let _ = put(&v_Memoized, &crate::lit!("displayName"), add(&add(&crate::lit!("ImmutableMemo("), &string_of(&v_r_2)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
     return Ok(v_Memoized.clone());
@@ -1913,8 +1489,8 @@ pub fn p_getDisplayName_getDisplayName(bound: &[V], args: &[V]) -> R {
     let mut v_t_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
     v_t_1 = member(v_WrappedComponent, &crate::lit!("displayName"))?;
-    v_t_2 = (if truthy(&V::Bool(truthy(&v_t_1))) { v_t_1.clone() } else { member(v_WrappedComponent, &crate::lit!("name"))? });
-    return Ok((if truthy(&V::Bool(truthy(&v_t_2))) { v_t_2.clone() } else { crate::lit!("Anonymous") }));
+    v_t_2 = (if (truthy(&v_t_1)) { v_t_1.clone() } else { member(v_WrappedComponent, &crate::lit!("name"))? });
+    return Ok((if (truthy(&v_t_2)) { v_t_2.clone() } else { crate::lit!("Anonymous") }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1925,9 +1501,7 @@ pub fn p_useDebounceValue_useDebounceValue(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let v_debounceTime = args.get(1).unwrap_or(&V::Undef);
     let v_setter = args.get(2).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_timer: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_done_4: V = V::Undef;
     let mut v_part_5: V = V::Undef;
@@ -1937,49 +1511,41 @@ pub fn p_useDebounceValue_useDebounceValue(bound: &[V], args: &[V]) -> R {
     let mut v_port_8: V = V::Undef;
     let mut v_setBounceVal: V = V::Undef;
     let mut v_port_9: V = V::Undef;
-    let mut v_fn_10: V = V::Undef;
     let mut v_called_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
     let mut v_bubbleBounce: V = V::Undef;
-    let mut v_port_14: V = V::Undef;
     let mut v_changeBounceVal: V = V::Undef;
-    v_port_1 = adapters::port("react.useRef", &[V::Undef], "React.useRef")?;
-    v_timer = v_port_1.clone();
-    v_port_2 = or_not_iterable(adapters::port("react.useState", &[obj(vec![("changed", V::Bool(false)), ("value", V::Undef)])], "React.useState"))?;
-    v_port_3 = adapters::port("js.iterator", &[v_port_2.clone()], "")?;
+    v_timer = (adapters::port("react.useRef", &[V::Undef], "React.useRef")?);
+    v_port_3 = adapters::loop_port("iterator", &[(or_not_iterable(adapters::port("react.useState", &[obj_lit(vec![("changed", V::Bool(false)), ("value", V::Undef)])], "React.useState"))?)], "")?;
     v_done_4 = V::Bool(false);
     v_part_5 = V::Undef;
     if truthy(&not(&v_done_4)) {
-        v_port_6 = adapters::port("js.next", &[v_port_3.clone()], "")?;
-        if truthy(&member(&v_port_6, &crate::lit!("done"))?) {
+        v_port_6 = adapters::loop_port("next", &[v_port_3.clone()], "")?;
+        if truthy(&member_lit(&v_port_6, "done")?) {
             v_done_4 = V::Bool(true);
         } else {
-            v_part_5 = member(&v_port_6, &crate::lit!("value"))?;
+            v_part_5 = member_lit(&v_port_6, "value")?;
         }
     }
     v_bounceVal = v_part_5.clone();
     v_part_7 = V::Undef;
     if truthy(&not(&v_done_4)) {
-        v_port_8 = adapters::port("js.next", &[v_port_3.clone()], "")?;
-        if truthy(&member(&v_port_8, &crate::lit!("done"))?) {
+        v_port_8 = adapters::loop_port("next", &[v_port_3.clone()], "")?;
+        if truthy(&member_lit(&v_port_8, "done")?) {
             v_done_4 = V::Bool(true);
         } else {
-            v_part_7 = member(&v_port_8, &crate::lit!("value"))?;
+            v_part_7 = member_lit(&v_port_8, "value")?;
         }
     }
     v_setBounceVal = v_part_7.clone();
     if truthy(&not(&v_done_4)) {
         v_port_9 = adapters::port("js.iteratorClose", &[v_port_3.clone()], "")?;
     }
-    v_fn_10 = p_useDebounceValue_useIsomorphicLayoutEffect_value(&[], &[])?;
-    v_called_11 = call_text(&v_fn_10, &[proc_value(p_useDebounceValue_useDebounceValue_lambda_61, vec![v_setBounceVal.clone(), (*v_value).clone(), v_timer.clone()], ""), arr(vec![(*v_value).clone(), v_timer.clone()])], "fn_10")?;
+    v_called_11 = call_text(&(p_useDebounceValue_useIsomorphicLayoutEffect_value(&[], &[])?), &[proc_value(p_useDebounceValue_useDebounceValue_lambda_61, vec![v_setBounceVal.clone(), (*v_value).clone(), v_timer.clone()], ""), arr(vec![(*v_value).clone(), v_timer.clone()])], "fn_10")?;
     v_port_12 = adapters::port("react.useEffect", &[proc_value(p_useDebounceValue_useDebounceValue_lambda_62, vec![v_bounceVal.clone(), v_timer.clone(), (*v_setter).clone(), (*v_debounceTime).clone()], ""), arr(vec![v_bounceVal.clone(), v_setBounceVal.clone(), (*v_debounceTime).clone(), v_timer.clone(), (*v_setter).clone()])], "React.useEffect")?;
-    v_port_13 = adapters::port("react.useCallback", &[proc_value(p_useDebounceValue_useDebounceValue_lambda_63, vec![v_bounceVal.clone(), v_timer.clone(), (*v_setter).clone()], ""), arr(vec![(*v_setter).clone(), v_bounceVal.clone()])], "React.useCallback")?;
-    v_bubbleBounce = v_port_13.clone();
-    v_port_14 = adapters::port("react.useCallback", &[proc_value(p_useDebounceValue_useDebounceValue_lambda_64, vec![v_setBounceVal.clone()], ""), arr(vec![v_setBounceVal.clone()])], "React.useCallback")?;
-    v_changeBounceVal = v_port_14.clone();
-    return Ok(obj(vec![("bubbleBounce", v_bubbleBounce.clone()), ("bounceVal", v_bounceVal.clone()), ("setBounceVal", v_setBounceVal.clone()), ("changeBounceVal", v_changeBounceVal.clone())]));
+    v_bubbleBounce = (adapters::port("react.useCallback", &[proc_value(p_useDebounceValue_useDebounceValue_lambda_63, vec![v_bounceVal.clone(), v_timer.clone(), (*v_setter).clone()], ""), arr(vec![(*v_setter).clone(), v_bounceVal.clone()])], "React.useCallback")?);
+    v_changeBounceVal = (adapters::port("react.useCallback", &[proc_value(p_useDebounceValue_useDebounceValue_lambda_64, vec![v_setBounceVal.clone()], ""), arr(vec![v_setBounceVal.clone()])], "React.useCallback")?);
+    return Ok(obj_lit(vec![("bubbleBounce", v_bubbleBounce.clone()), ("bounceVal", v_bounceVal.clone()), ("setBounceVal", v_setBounceVal.clone()), ("changeBounceVal", v_changeBounceVal.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1988,16 +1554,12 @@ pub fn p_useDebounceValue_useDebounceValue(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/Utils/useImmutable/useImmutable.ts:9#useImmutable
 pub fn p_useImmutable_useImmutable(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_currentState: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
-    v_port_1 = adapters::port("react.useRef", &[(*v_value).clone()], "React.useRef")?;
-    v_currentState = v_port_1.clone();
-    v_r_2 = p_isEqual_isEqual(&[], &[member(&v_currentState, &crate::lit!("current"))?, (*v_value).clone()])?;
-    if truthy(&not(&V::Bool(truthy(&v_r_2)))) {
+    v_currentState = (adapters::port("react.useRef", &[(*v_value).clone()], "React.useRef")?);
+    if !(truthy(&(p_isEqual_isEqual(&[], &[member_lit(&v_currentState, "current")?, (*v_value).clone()])?))) {
         let _ = put(&v_currentState, &crate::lit!("current"), (*v_value).clone()).map(|_| V::Null)?;
     }
-    return Ok(member(&v_currentState, &crate::lit!("current"))?);
+    return Ok(member_lit(&v_currentState, "current")?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2006,16 +1568,12 @@ pub fn p_useImmutable_useImmutable(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/Utils/useMemoObject/useMemoObject.ts:10#useMemoObject
 pub fn p_useMemoObject_useMemoObject(bound: &[V], args: &[V]) -> R {
     let v_currentObject = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_obj: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
-    v_port_1 = adapters::port("react.useRef", &[(*v_currentObject).clone()], "React.useRef")?;
-    v_obj = v_port_1.clone();
-    v_r_2 = p_isEqualObjectContents_isEqualObjectContents(&[], &[member(&v_obj, &crate::lit!("current"))?, (*v_currentObject).clone(), declared_value(proc_value(p_isEqual_isEqual, vec![], "isEqual"), p_isEqual_isEqual as ProcFn)])?;
-    if truthy(&not(&V::Bool(truthy(&v_r_2)))) {
+    v_obj = (adapters::port("react.useRef", &[(*v_currentObject).clone()], "React.useRef")?);
+    if !(truthy(&(p_isEqualObjectContents_isEqualObjectContents(&[], &[member_lit(&v_obj, "current")?, (*v_currentObject).clone(), declared_value(proc_value(p_isEqual_isEqual, vec![], "isEqual"), p_isEqual_isEqual as ProcFn)])?))) {
         let _ = put(&v_obj, &crate::lit!("current"), (*v_currentObject).clone()).map(|_| V::Null)?;
     }
-    return Ok(member(&v_obj, &crate::lit!("current"))?);
+    return Ok(member_lit(&v_obj, "current")?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2025,28 +1583,24 @@ pub fn p_useMemoObject_useMemoObject(bound: &[V], args: &[V]) -> R {
 pub fn p_useMemoWithObject_useMemoWithObject(bound: &[V], args: &[V]) -> R {
     let v_factory = args.get(0).unwrap_or(&V::Undef);
     let v_dependencyObject = args.get(1).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_obj: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
     let mut v_obj_4: V = V::Undef;
     let mut v_obj_5: V = V::Undef;
     let mut v_called_6: V = V::Undef;
-    v_port_1 = adapters::port("react.useRef", &[obj(vec![("last", V::Undef), ("memoized", V::Undef)])], "React.useRef")?;
-    v_obj = v_port_1.clone();
-    v_t_3 = not(&V::Bool(truthy(&member(&member(&v_obj, &crate::lit!("current"))?, &crate::lit!("last"))?)));
+    v_obj = (adapters::port("react.useRef", &[obj_lit(vec![("last", V::Undef), ("memoized", V::Undef)])], "React.useRef")?);
+    v_t_3 = not(&V::Bool(truthy(&member_lit(&member_lit(&v_obj, "current")?, "last")?)));
     if truthy(&not(&v_t_3)) {
-        v_r_2 = p_isEqualObjectContents_isEqualObjectContents(&[], &[member(&member(&v_obj, &crate::lit!("current"))?, &crate::lit!("last"))?, (*v_dependencyObject).clone(), declared_value(proc_value(p_isEqual_isEqual, vec![], "isEqual"), p_isEqual_isEqual as ProcFn)])?;
-        v_t_3 = not(&V::Bool(truthy(&v_r_2)));
+        v_t_3 = not(&V::Bool(truthy(&(p_isEqualObjectContents_isEqualObjectContents(&[], &[member_lit(&member_lit(&v_obj, "current")?, "last")?, (*v_dependencyObject).clone(), declared_value(proc_value(p_isEqual_isEqual, vec![], "isEqual"), p_isEqual_isEqual as ProcFn)])?))));
     }
-    if truthy(&V::Bool(truthy(&v_t_3))) {
-        v_obj_4 = member(&v_obj, &crate::lit!("current"))?;
+    if (truthy(&v_t_3)) {
+        v_obj_4 = member_lit(&v_obj, "current")?;
         let _ = put(&v_obj_4, &crate::lit!("last"), (*v_dependencyObject).clone()).map(|_| V::Null)?;
-        v_obj_5 = member(&v_obj, &crate::lit!("current"))?;
+        v_obj_5 = member_lit(&v_obj, "current")?;
         v_called_6 = call_text(v_factory, &[], "factory")?;
         let _ = put(&v_obj_5, &crate::lit!("memoized"), v_called_6.clone()).map(|_| V::Null)?;
     }
-    return Ok(member(&member(&v_obj, &crate::lit!("current"))?, &crate::lit!("memoized"))?);
+    return Ok(member_lit(&member_lit(&v_obj, "current")?, "memoized")?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2055,7 +1609,6 @@ pub fn p_useMemoWithObject_useMemoWithObject(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/ValidityReporter/ValidityReporter.tsx:5#ValidityReporter
 pub fn p_ValidityReporter_ValidityReporter(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     let mut v_done_3: V = V::Undef;
     let mut v_part_4: V = V::Undef;
@@ -2066,45 +1619,36 @@ pub fn p_ValidityReporter_ValidityReporter(bound: &[V], args: &[V]) -> R {
     let mut v_setCustomError: V = V::Undef;
     let mut v_port_8: V = V::Undef;
     let mut v_check_9: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
     let mut v_onChange: V = V::Undef;
-    let mut v_part_11: V = V::Undef;
     let mut v_showValidity: V = V::Undef;
-    let mut v_part_12: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
-    let mut v_part_13: V = V::Undef;
     let mut v_valid: V = V::Undef;
-    let mut v_part_14: V = V::Undef;
     let mut v_errors: V = V::Undef;
-    let mut v_part_15: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_r_16: V = V::Undef;
     let mut v_errorsRef: V = V::Undef;
     let mut v_t_17: V = V::Undef;
     let mut v_realValid: V = V::Undef;
     let mut v_port_18: V = V::Undef;
     let mut v_port_19: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
-    v_port_1 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
-    v_port_2 = adapters::port("js.iterator", &[v_port_1.clone()], "")?;
+    v_port_2 = adapters::loop_port("iterator", &[(or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?)], "")?;
     v_done_3 = V::Bool(false);
     v_part_4 = V::Undef;
     if truthy(&not(&v_done_3)) {
-        v_port_5 = adapters::port("js.next", &[v_port_2.clone()], "")?;
-        if truthy(&member(&v_port_5, &crate::lit!("done"))?) {
+        v_port_5 = adapters::loop_port("next", &[v_port_2.clone()], "")?;
+        if truthy(&member_lit(&v_port_5, "done")?) {
             v_done_3 = V::Bool(true);
         } else {
-            v_part_4 = member(&v_port_5, &crate::lit!("value"))?;
+            v_part_4 = member_lit(&v_port_5, "value")?;
         }
     }
     v_customError = v_part_4.clone();
     v_part_6 = V::Undef;
     if truthy(&not(&v_done_3)) {
-        v_port_7 = adapters::port("js.next", &[v_port_2.clone()], "")?;
-        if truthy(&member(&v_port_7, &crate::lit!("done"))?) {
+        v_port_7 = adapters::loop_port("next", &[v_port_2.clone()], "")?;
+        if truthy(&member_lit(&v_port_7, "done")?) {
             v_done_3 = V::Bool(true);
         } else {
-            v_part_6 = member(&v_port_7, &crate::lit!("value"))?;
+            v_part_6 = member_lit(&v_port_7, "value")?;
         }
     }
     v_setCustomError = v_part_6.clone();
@@ -2112,26 +1656,18 @@ pub fn p_ValidityReporter_ValidityReporter(bound: &[V], args: &[V]) -> R {
         v_port_8 = adapters::port("js.iteratorClose", &[v_port_2.clone()], "")?;
     }
     v_check_9 = destructure(v_props, &crate::lit!("onChange"), &crate::lit!("props"))?;
-    v_part_10 = member(v_props, &crate::lit!("onChange"))?;
-    v_onChange = v_part_10.clone();
-    v_part_11 = member(v_props, &crate::lit!("showValidity"))?;
-    v_showValidity = v_part_11.clone();
-    v_part_12 = member(v_props, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_12.clone();
-    v_part_13 = member(v_props, &crate::lit!("valid"))?;
-    v_valid = v_part_13.clone();
-    v_part_14 = member(v_props, &crate::lit!("errors"))?;
-    v_errors = v_part_14.clone();
-    v_part_15 = member(v_props, &crate::lit!("Next"))?;
-    v_Next = v_part_15.clone();
-    v_r_16 = p_useImmutable_useImmutable(&[], &[v_errors.clone()])?;
-    v_errorsRef = v_r_16.clone();
+    v_onChange = (member(v_props, &crate::lit!("onChange"))?);
+    v_showValidity = (member(v_props, &crate::lit!("showValidity"))?);
+    v_storeKeys = (member(v_props, &crate::lit!("storeKeys"))?);
+    v_valid = (member(v_props, &crate::lit!("valid"))?);
+    v_errors = (member(v_props, &crate::lit!("errors"))?);
+    v_Next = (member(v_props, &crate::lit!("Next"))?);
+    v_errorsRef = (p_useImmutable_useImmutable(&[], &[v_errors.clone()])?);
     v_t_17 = not(&V::Bool(truthy(&v_customError)));
     v_realValid = (if truthy(&v_t_17) { v_valid.clone() } else { v_t_17.clone() });
     v_port_18 = adapters::port("react.useEffect", &[proc_value(p_ValidityReporter_ValidityReporter_lambda_65, vec![v_onChange.clone(), v_storeKeys.clone(), v_realValid.clone(), v_errorsRef.clone()], ""), arr(vec![v_realValid.clone(), v_errorsRef.clone(), v_onChange.clone(), v_storeKeys.clone()])], "React.useEffect")?;
     v_port_19 = adapters::port("react.useEffect", &[proc_value(p_ValidityReporter_ValidityReporter_lambda_66, vec![v_onChange.clone(), v_storeKeys.clone()], ""), arr(vec![v_onChange.clone(), v_storeKeys.clone()])], "React.useEffect")?;
-    v_port_20 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("valid", v_valid.clone()), ("showValidity", v_showValidity.clone()), ("setCustomError", v_setCustomError.clone())])]))?], "")?;
-    return Ok(v_port_20.clone());
+    return Ok((adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_then(&[(*v_props).clone()], vec![("valid", v_valid.clone()), ("showValidity", v_showValidity.clone()), ("setCustomError", v_setCustomError.clone())])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2141,9 +1677,7 @@ pub fn p_ValidityReporter_ValidityReporter(bound: &[V], args: &[V]) -> R {
 pub fn p_NextPlugin_useNext(bound: &[V], args: &[V]) -> R {
     let v_WidgetRenderer = args.get(0).unwrap_or(&V::Undef);
     let v_widgetPlugins = args.get(1).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("react.useMemo", &[proc_value(p_NextPlugin_useNext_lambda_67, vec![(*v_WidgetRenderer).clone(), (*v_widgetPlugins).clone()], ""), arr(vec![(*v_WidgetRenderer).clone(), (*v_widgetPlugins).clone()])], "React.useMemo")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("react.useMemo", &[proc_value(p_NextPlugin_useNext_lambda_67, vec![(*v_WidgetRenderer).clone(), (*v_widgetPlugins).clone()], ""), arr(vec![(*v_WidgetRenderer).clone(), (*v_widgetPlugins).clone()])], "React.useMemo")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2155,7 +1689,6 @@ pub fn p_NextPlugin_makeNext(bound: &[V], args: &[V]) -> R {
     let v_widgetPlugins = args.get(1).unwrap_or(&V::Undef);
     let mut v_scope_1: V = V::Undef;
     let mut v_First: V = V::Undef;
-    let mut v_field_2: V = V::Undef;
     let mut v_WidgetRendererNext: V = V::Undef;
     let mut v_i_3: V = V::Undef;
     let mut v_widgetPlugin: V = V::Undef;
@@ -2169,35 +1702,34 @@ pub fn p_NextPlugin_makeNext(bound: &[V], args: &[V]) -> R {
     let mut v_t_7: V = V::Undef;
     v_scope_1 = obj(vec![]);
     v_First = V::Undef;
-    v_field_2 = (if truthy(&V::Bool(truthy(&(if truthy(&{ let t = V::Bool(strict_eq(v_widgetPlugins, &V::Null)); if truthy(&t) { t } else { is_undefined(v_widgetPlugins) } }) { V::Undef } else { member(v_widgetPlugins, &crate::lit!("length"))? })))) { arith("sub", &member(v_widgetPlugins, &crate::lit!("length"))?, &n(1.0_f64))? } else { n(0.0_f64) });
-    v_WidgetRendererNext = obj(vec![("index", v_field_2.clone()), ("name", crate::lit!("$WidgetRenderer")), ("Component", (*v_WidgetRenderer).clone()), ("plugin", V::Null)]);
-    if truthy(&{ let t = V::Bool(truthy(v_widgetPlugins)); if truthy(&t) { compare("gt", &member(v_widgetPlugins, &crate::lit!("length"))?, &n(0.0_f64))? } else { t } }) {
+    v_WidgetRendererNext = obj_lit(vec![("index", ((if (truthy(&(if ((strict_eq(v_widgetPlugins, &V::Null)) || truthy(&is_undefined(v_widgetPlugins))) { V::Undef } else { member(v_widgetPlugins, &crate::lit!("length"))? }))) { arith("sub", &member(v_widgetPlugins, &crate::lit!("length"))?, &n(1.0_f64))? } else { n(0.0_f64) }))), ("name", crate::lit!("$WidgetRenderer")), ("Component", (*v_WidgetRenderer).clone()), ("plugin", V::Null)]);
+    if ((truthy(v_widgetPlugins)) && truthy(&compare("gt", &member(v_widgetPlugins, &crate::lit!("length"))?, &n(0.0_f64))?)) {
         v_i_3 = arith("sub", &member(v_widgetPlugins, &crate::lit!("length"))?, &n(1.0_f64))?;
-        while truthy(&V::Bool(true)) {
+        while (true) {
             if truthy(&not(&(match (&v_i_3,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) >= 0.0_f64)), _ => compare("ge", &v_i_3, &n(0.0_f64))? }))) {
             } else {
                 v_widgetPlugin = member(v_widgetPlugins, &v_i_3)?;
                 v_Next = v_widgetPlugin.clone();
                 v_t_5 = v_First.clone();
-                if truthy(&not(&V::Bool(truthy(&v_t_5)))) {
-                    v_t_4 = member(&v_WidgetRendererNext, &crate::lit!("Component"))?;
-                    v_t_5 = merge_maps(&arr(vec![v_WidgetRendererNext.clone(), obj(vec![("Component", (if truthy(&V::Bool(truthy(&v_t_4))) { v_t_4.clone() } else { proc_value(p_NextPlugin_makeNext_lambda_68, vec![v_i_3.clone()], "") }))])]))?;
+                if !(truthy(&v_t_5)) {
+                    v_t_4 = member_lit(&v_WidgetRendererNext, "Component")?;
+                    v_t_5 = merge_then(&[v_WidgetRendererNext.clone()], vec![("Component", (if (truthy(&v_t_4)) { v_t_4.clone() } else { proc_value(p_NextPlugin_makeNext_lambda_68, vec![v_i_3.clone()], "") }))])?;
                 }
                 v_NextNextComponent = v_t_5.clone();
                 v_r_6 = p_getDisplayName_getDisplayName(&[], &[v_Next.clone()])?;
-                v_name = (if truthy(&V::Bool(truthy(&v_r_6))) { v_r_6.clone() } else { add(&crate::lit!("Plugin"), &string_of(&v_i_3)?)? });
+                v_name = (if (truthy(&v_r_6)) { v_r_6.clone() } else { add(&crate::lit!("Plugin"), &string_of(&v_i_3)?)? });
                 v_Component = proc_value(p_NextPlugin_makeNext_lambda_69, vec![v_Next.clone(), v_NextNextComponent.clone()], "Component");
                 let _ = put(&v_Component, &crate::lit!("displayName"), add(&add(&crate::lit!("WidgetPlugin("), &string_of(&v_name)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
-                v_First = obj(vec![("Component", v_Component.clone()), ("plugin", v_widgetPlugin.clone()), ("name", v_name.clone()), ("index", v_i_3.clone())]);
+                v_First = obj_lit(vec![("Component", v_Component.clone()), ("plugin", v_widgetPlugin.clone()), ("name", v_name.clone()), ("index", v_i_3.clone())]);
                 v_i_3 = decrement(&to_numeric(&v_i_3)?)?;
                 continue;
             }
             break;
         }
     }
-    if truthy(&not(&V::Bool(truthy(&v_First)))) {
-        v_t_7 = member(&v_WidgetRendererNext, &crate::lit!("Component"))?;
-        v_First = merge_maps(&arr(vec![v_WidgetRendererNext.clone(), obj(vec![("Component", (if truthy(&V::Bool(truthy(&v_t_7))) { v_t_7.clone() } else { proc_value(p_NextPlugin_makeNext_lambda_70, vec![], "") }))])]))?;
+    if !(truthy(&v_First)) {
+        v_t_7 = member_lit(&v_WidgetRendererNext, "Component")?;
+        v_First = merge_then(&[v_WidgetRendererNext.clone()], vec![("Component", (if (truthy(&v_t_7)) { v_t_7.clone() } else { proc_value(p_NextPlugin_makeNext_lambda_70, vec![], "") }))])?;
     }
     return Ok(v_First.clone());
     #[allow(unreachable_code)]
@@ -2208,11 +1740,7 @@ pub fn p_NextPlugin_makeNext(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/WidgetEngine/NextPlugin.tsx:111#NextPlugin
 pub fn p_NextPlugin_NextPlugin(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
-    let mut v_Next: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    v_Next = member(v_props, &crate::lit!("Next"))?;
-    v_port_1 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![(*v_props).clone()]))?], "")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("framework.element", &[member_lit(&(member(v_props, &crate::lit!("Next"))?), "Component")?, merge_list(&[(*v_props).clone()])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2237,7 +1765,7 @@ pub fn p_NextPlugin_NextPluginMemo_value(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/WidgetEngine/WidgetEngineErrorBoundary.tsx:16#WidgetEngineErrorBoundary.getDerivedStateFromError
 pub fn p_WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_static_getDerivedStateFromError(bound: &[V], args: &[V]) -> R {
     let v_error_ = args.get(0).unwrap_or(&V::Undef);
-    return Ok(obj(vec![("error", (*v_error_).clone())]));
+    return Ok(obj_lit(vec![("error", (*v_error_).clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2259,14 +1787,10 @@ pub fn p_WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_componentDidCatch(b
 /// @origin @ui-schema/react@0.0.0/WidgetEngine/WidgetEngineErrorBoundary.tsx:24#WidgetEngineErrorBoundary.render
 pub fn p_WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_render(bound: &[V], args: &[V]) -> R {
     let v_this = args.get(0).unwrap_or(&V::Undef);
-    let mut v_FallbackComponent: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    if truthy(&V::Bool(truthy(&member(&member(v_this, &crate::lit!("state"))?, &crate::lit!("error"))?))) {
-        v_FallbackComponent = member(&member(v_this, &crate::lit!("props"))?, &crate::lit!("FallbackComponent"))?;
-        v_port_1 = adapters::port("framework.element", &[v_FallbackComponent.clone(), obj(vec![("error", member(&member(v_this, &crate::lit!("state"))?, &crate::lit!("error"))?), ("type", member(&member(v_this, &crate::lit!("props"))?, &crate::lit!("type"))?), ("widget", member(&member(v_this, &crate::lit!("props"))?, &crate::lit!("widget"))?), ("storeKeys", member(&member(v_this, &crate::lit!("props"))?, &crate::lit!("storeKeys"))?)])], "")?;
-        return Ok(v_port_1.clone());
+    if (truthy(&member_lit(&member(v_this, &crate::lit!("state"))?, "error")?)) {
+        return Ok((adapters::element((member_lit(&member(v_this, &crate::lit!("props"))?, "FallbackComponent")?), &[("error", member_lit(&member(v_this, &crate::lit!("state"))?, "error")?), ("type", member_lit(&member(v_this, &crate::lit!("props"))?, "type")?), ("widget", member_lit(&member(v_this, &crate::lit!("props"))?, "widget")?), ("storeKeys", member_lit(&member(v_this, &crate::lit!("props"))?, "storeKeys")?)], &[], "")?));
     } else {
-        return Ok(member(&member(v_this, &crate::lit!("props"))?, &crate::lit!("children"))?);
+        return Ok(member_lit(&member(v_this, &crate::lit!("props"))?, "children")?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2276,7 +1800,7 @@ pub fn p_WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_render(bound: &[V],
 /// @origin @ui-schema/react@0.0.0/WidgetEngine/WidgetEngineErrorBoundary.tsx:6#WidgetEngineErrorBoundary (a new one)
 pub fn p_WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_init(bound: &[V], args: &[V]) -> R {
     let v_this = args.get(0).unwrap_or(&V::Undef);
-    let _ = put(v_this, &crate::lit!("state"), obj(vec![("error", V::Null)])).map(|_| V::Null)?;
+    let _ = put(v_this, &crate::lit!("state"), obj_lit(vec![("error", V::Null)])).map(|_| V::Null)?;
     return Ok((*v_this).clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2287,99 +1811,61 @@ pub fn p_WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_init(bound: &[V], a
 pub fn p_WidgetRenderer_WidgetRenderer(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_internalValue: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_WidgetOverride: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_errors: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_onErrors: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_check_9: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_11: V = V::Undef;
     let mut v_binding: V = V::Undef;
-    let mut v_part_12: V = V::Undef;
     let mut v_isVirtual: V = V::Undef;
-    let mut v_r_13: V = V::Undef;
     let mut v_currentErrors: V = V::Undef;
     let mut v_port_14: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
     let mut v_schemaType: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
     let mut v_widgetName: V = V::Undef;
     let mut v_port_17: V = V::Undef;
     let mut v_check_18: V = V::Undef;
-    let mut v_part_19: V = V::Undef;
     let mut v_Widget: V = V::Undef;
-    let mut v_part_20: V = V::Undef;
     let mut v_error_: V = V::Undef;
     let mut v_t_27: V = V::Undef;
     let mut v_t_26: V = V::Undef;
-    let mut v_port_21: V = V::Undef;
     let mut v_t_25: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
     let mut v_t_24: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
     let mut v_noExtractValue: V = V::Undef;
     let mut v_NoWidget: V = V::Undef;
-    let mut v_port_28: V = V::Undef;
-    let mut v_port_29: V = V::Undef;
     let mut v_t_30: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
-    v_value = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("internalValue"))?;
-    v_internalValue = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("WidgetOverride"))?;
-    v_WidgetOverride = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("errors"))?;
-    v_errors = v_part_5.clone();
-    v_part_6 = member(v_arg_0, &crate::lit!("onErrors"))?;
-    v_onErrors = v_part_6.clone();
-    v_part_7 = member(v_arg_0, &crate::lit!("Next"))?;
-    v_Next = v_part_7.clone();
-    v_port_8 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("value"), crate::lit!("internalValue"), crate::lit!("WidgetOverride"), crate::lit!("errors"), crate::lit!("onErrors"), crate::lit!("Next")])], "")?;
-    v_props = v_port_8.clone();
+    v_value = (member(v_arg_0, &crate::lit!("value"))?);
+    v_internalValue = (member(v_arg_0, &crate::lit!("internalValue"))?);
+    v_WidgetOverride = (member(v_arg_0, &crate::lit!("WidgetOverride"))?);
+    v_errors = (member(v_arg_0, &crate::lit!("errors"))?);
+    v_onErrors = (member(v_arg_0, &crate::lit!("onErrors"))?);
+    v_Next = (member(v_arg_0, &crate::lit!("Next"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("value"), crate::lit!("internalValue"), crate::lit!("WidgetOverride"), crate::lit!("errors"), crate::lit!("onErrors"), crate::lit!("Next")])], "")?);
     v_check_9 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_10 = member(&v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_10.clone();
-    v_part_11 = member(&v_props, &crate::lit!("binding"))?;
-    v_binding = v_part_11.clone();
-    v_part_12 = member(&v_props, &crate::lit!("isVirtual"))?;
-    v_isVirtual = v_part_12.clone();
-    v_r_13 = p_useImmutable_useImmutable(&[], &[v_errors.clone()])?;
-    v_currentErrors = v_r_13.clone();
+    v_schema = (member_lit(&v_props, "schema")?);
+    v_binding = (member_lit(&v_props, "binding")?);
+    v_isVirtual = (member_lit(&v_props, "isVirtual")?);
+    v_currentErrors = (p_useImmutable_useImmutable(&[], &[v_errors.clone()])?);
     v_port_14 = adapters::port("react.useEffect", &[proc_value(p_WidgetRenderer_WidgetRenderer_lambda_71, vec![v_onErrors.clone(), v_currentErrors.clone()], ""), arr(vec![v_onErrors.clone(), v_currentErrors.clone()])], "React.useEffect")?;
-    v_port_15 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema.get")?;
-    v_schemaType = v_port_15.clone();
-    v_port_16 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("widget")], "schema.get")?;
-    v_widgetName = v_port_16.clone();
-    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_WidgetRenderer_WidgetRenderer_lambda_72, vec![v_isVirtual.clone(), v_binding.clone(), v_WidgetOverride.clone(), v_widgetName.clone(), v_schemaType.clone()], ""), arr(vec![v_WidgetOverride.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("VirtualRenderer"))? }), (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("matchWidget"))? }), (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("widgets"))? }), v_isVirtual.clone(), v_schemaType.clone(), v_widgetName.clone()])], "React.useMemo")?;
+    v_schemaType = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema.get")?);
+    v_widgetName = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("widget")], "schema.get")?);
+    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_WidgetRenderer_WidgetRenderer_lambda_72, vec![v_isVirtual.clone(), v_binding.clone(), v_WidgetOverride.clone(), v_widgetName.clone(), v_schemaType.clone()], ""), arr(vec![v_WidgetOverride.clone(), (if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "VirtualRenderer")? }), (if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "matchWidget")? }), (if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "widgets")? }), v_isVirtual.clone(), v_schemaType.clone(), v_widgetName.clone()])], "React.useMemo")?;
     v_check_18 = destructure(&v_port_17, &crate::lit!("Widget"), &V::Null)?;
-    v_part_19 = member(&v_port_17, &crate::lit!("Widget"))?;
-    v_Widget = v_part_19.clone();
-    v_part_20 = member(&v_port_17, &crate::lit!("error"))?;
-    v_error_ = v_part_20.clone();
+    v_Widget = (member_lit(&v_port_17, "Widget")?);
+    v_error_ = (member_lit(&v_port_17, "error")?);
     v_t_27 = { let t = V::Bool(false); if truthy(&t) { not(&V::Bool(truthy(&v_isVirtual))) } else { t } };
     if truthy(&v_t_27) {
         v_t_26 = { let t = V::Bool(strict_eq(&v_schemaType, &crate::lit!("array"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_schemaType, &crate::lit!("object"))) } };
         if truthy(&not(&v_t_26)) {
-            v_port_21 = adapters::port("immutable.List.isList", &[v_schemaType.clone()], "List.isList")?;
-            v_t_25 = v_port_21.clone();
-            if truthy(&V::Bool(truthy(&v_t_25))) {
-                v_port_22 = adapters::port("immutable.indexOf", &[v_schemaType.clone(), crate::lit!("array")], "schemaType.indexOf")?;
-                v_t_24 = V::Bool(!strict_eq(&v_port_22, &n(-1.0_f64)));
+            v_t_25 = (adapters::port("immutable.List.isList", &[v_schemaType.clone()], "List.isList")?);
+            if (truthy(&v_t_25)) {
+                v_t_24 = V::Bool(!strict_eq(&(adapters::lib_method("immutable.indexOf", &[v_schemaType.clone(), crate::lit!("array")], "schemaType.indexOf")?), &n(-1.0_f64)));
                 if truthy(&not(&v_t_24)) {
-                    v_port_23 = adapters::port("immutable.indexOf", &[v_schemaType.clone(), crate::lit!("object")], "schemaType.indexOf")?;
-                    v_t_24 = V::Bool(!strict_eq(&v_port_23, &n(-1.0_f64)));
+                    v_t_24 = V::Bool(!strict_eq(&(adapters::lib_method("immutable.indexOf", &[v_schemaType.clone(), crate::lit!("object")], "schemaType.indexOf")?), &n(-1.0_f64)));
                 }
                 v_t_25 = v_t_24.clone();
             }
@@ -2388,18 +1874,16 @@ pub fn p_WidgetRenderer_WidgetRenderer(bound: &[V], args: &[V]) -> R {
         v_t_27 = v_t_26.clone();
     }
     v_noExtractValue = v_t_27.clone();
-    if truthy(&V::Bool(truthy(&v_error_))) {
-        v_NoWidget = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("NoWidget"))? });
-        if truthy(&V::Bool(truthy(&v_NoWidget))) {
-            v_port_28 = adapters::port("framework.element", &[v_NoWidget.clone(), obj(vec![("storeKeys", member(&v_props, &crate::lit!("storeKeys"))?), ("scope", member(&v_error_, &crate::lit!("scope"))?), ("widgetId", member(&v_error_, &crate::lit!("widgetId"))?)])], "")?;
-            return Ok(v_port_28.clone());
+    if (truthy(&v_error_)) {
+        v_NoWidget = (if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "NoWidget")? });
+        if (truthy(&v_NoWidget)) {
+            return Ok((adapters::element(v_NoWidget.clone(), &[("storeKeys", member_lit(&v_props, "storeKeys")?), ("scope", member_lit(&v_error_, "scope")?), ("widgetId", member_lit(&v_error_, "widgetId")?)], &[], "")?));
         } else {
             return Ok(V::Null);
         }
     } else {
-        if truthy(&V::Bool(truthy(&v_Widget))) {
-            v_port_29 = adapters::port("framework.element", &[v_Widget.clone(), merge_maps(&arr(vec![v_props.clone(), obj(vec![("value", (if truthy(&V::Bool(truthy(&v_noExtractValue))) { V::Undef } else { v_value.clone() })), ("internalValue", (if truthy(&V::Bool(truthy(&v_noExtractValue))) { V::Undef } else { v_internalValue.clone() })), ("errors", v_currentErrors.clone())])]))?], "")?;
-            v_t_30 = v_port_29.clone();
+        if (truthy(&v_Widget)) {
+            v_t_30 = (adapters::port("framework.element", &[v_Widget.clone(), merge_then(&[v_props.clone()], vec![("value", (if (truthy(&v_noExtractValue)) { V::Undef } else { v_value.clone() })), ("internalValue", (if (truthy(&v_noExtractValue)) { V::Undef } else { v_internalValue.clone() })), ("errors", v_currentErrors.clone())])?], "")?);
         } else {
             v_t_30 = V::Null;
         }
@@ -2414,32 +1898,20 @@ pub fn p_WidgetRenderer_WidgetRenderer(bound: &[V], args: &[V]) -> R {
 pub fn p_CombiningHandler_CombiningHandler(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_check_4: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_baseSchema: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_r_7: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("Next"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("Next"))?;
-    v_Next = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("Next")])], "")?;
-    v_props = v_port_3.clone();
+    v_Next = (member(v_arg_0, &crate::lit!("Next"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("Next")])], "")?);
     v_check_4 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_5 = member(&v_props, &crate::lit!("schema"))?;
-    v_baseSchema = v_part_5.clone();
-    v_part_6 = member(&v_props, &crate::lit!("value"))?;
-    v_value = v_part_6.clone();
-    v_r_7 = p_useSchemaCombine_useSchemaCombine(&[], &[member(&v_props, &crate::lit!("validate"))?, v_baseSchema.clone(), v_value.clone()])?;
-    v_schema = v_r_7.clone();
-    v_port_8 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone())])]))?], "")?;
-    return Ok(v_port_8.clone());
+    v_baseSchema = (member_lit(&v_props, "schema")?);
+    v_value = (member_lit(&v_props, "value")?);
+    v_schema = (p_useSchemaCombine_useSchemaCombine(&[], &[member_lit(&v_props, "validate")?, v_baseSchema.clone(), v_value.clone()])?);
+    return Ok((adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_then(&[v_props.clone()], vec![("schema", v_schema.clone())])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2451,17 +1923,15 @@ pub fn p_useSchemaCombine_handleSchemaCombine(bound: &[V], args: &[V]) -> R {
     let v_schema = args.get(1).unwrap_or(&V::Undef);
     let v_value = args.get(2).unwrap_or(&V::Undef);
     let mut v_scope_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_allOf: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     v_scope_1 = obj(vec![]);
     let _ = put(&v_scope_1, &crate::lit!("schema"), (*v_schema).clone()).map(|_| V::Null)?;
-    v_port_2 = adapters::port("immutable.get", &[member(&v_scope_1, &crate::lit!("schema"))?, crate::lit!("allOf")], "schema.get")?;
-    v_allOf = v_port_2.clone();
-    if truthy(&V::Bool(truthy(&v_allOf))) {
-        v_port_3 = adapters::port("immutable.forEach", &[v_allOf.clone(), proc_value(p_useSchemaCombine_handleSchemaCombine_lambda_73, vec![(*v_value).clone(), (*v_validate).clone(), v_scope_1.clone()], "")], "allOf.forEach")?;
+    v_allOf = (adapters::lib_method("immutable.get", &[member_lit(&v_scope_1, "schema")?, crate::lit!("allOf")], "schema.get")?);
+    if (truthy(&v_allOf)) {
+        v_port_3 = adapters::lib_method("immutable.forEach", &[v_allOf.clone(), proc_value(p_useSchemaCombine_handleSchemaCombine_lambda_73, vec![(*v_value).clone(), (*v_validate).clone(), v_scope_1.clone()], "")], "allOf.forEach")?;
     }
-    return Ok(member(&v_scope_1, &crate::lit!("schema"))?);
+    return Ok(member_lit(&v_scope_1, "schema")?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2472,9 +1942,7 @@ pub fn p_useSchemaCombine_useSchemaCombine(bound: &[V], args: &[V]) -> R {
     let v_validate = args.get(0).unwrap_or(&V::Undef);
     let v_schema = args.get(1).unwrap_or(&V::Undef);
     let v_value = args.get(2).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("react.useMemo", &[proc_value(p_useSchemaCombine_useSchemaCombine_lambda_74, vec![(*v_validate).clone(), (*v_value).clone(), (*v_schema).clone()], ""), arr(vec![(*v_validate).clone(), (*v_schema).clone(), (*v_value).clone()])], "React.useMemo")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("react.useMemo", &[proc_value(p_useSchemaCombine_useSchemaCombine_lambda_74, vec![(*v_validate).clone(), (*v_value).clone(), (*v_schema).clone()], ""), arr(vec![(*v_validate).clone(), (*v_schema).clone(), (*v_value).clone()])], "React.useMemo")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2484,37 +1952,21 @@ pub fn p_useSchemaCombine_useSchemaCombine(bound: &[V], args: &[V]) -> R {
 pub fn p_ConditionalHandler_ConditionalHandler(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_validate: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_Next: V = V::Undef;
     let mut v_check_5: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_called_7: V = V::Undef;
-    let mut v_keyIf: V = V::Undef;
-    let mut v_r_8: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
     v_check_1 = destructure(v_props, &crate::lit!("value"), &crate::lit!("props"))?;
-    v_part_2 = member(v_props, &crate::lit!("value"))?;
-    v_value = v_part_2.clone();
-    v_part_3 = member(v_props, &crate::lit!("validate"))?;
-    v_validate = v_part_3.clone();
-    v_part_4 = member(v_props, &crate::lit!("Next"))?;
-    v_Next = v_part_4.clone();
+    v_value = (member(v_props, &crate::lit!("value"))?);
+    v_validate = (member(v_props, &crate::lit!("validate"))?);
+    v_Next = (member(v_props, &crate::lit!("Next"))?);
     v_check_5 = destructure(v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_6 = member(v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_6.clone();
-    v_called_7 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("if")], false, false, "schema.get")?;
-    v_keyIf = v_called_7.clone();
-    if truthy(&{ let t = V::Bool(truthy(&v_keyIf)); if truthy(&t) { V::Bool(truthy(&v_validate)) } else { t } }) {
-        v_r_8 = p_handleIfElseThen_handleIfElseThen(&[], &[v_schema.clone(), v_value.clone(), v_schema.clone(), obj(vec![("validate", v_validate.clone())])])?;
-        v_schema = v_r_8.clone();
+    v_schema = (member(v_props, &crate::lit!("schema"))?);
+    if ((truthy(&((method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("if")], false, false, "schema.get")?)))) && (truthy(&v_validate))) {
+        v_schema = (p_handleIfElseThen_handleIfElseThen(&[], &[v_schema.clone(), v_value.clone(), v_schema.clone(), obj_lit(vec![("validate", v_validate.clone())])])?);
     }
-    v_port_9 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("schema", v_schema.clone())])]))?], "")?;
-    return Ok(v_port_9.clone());
+    return Ok((adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_then(&[(*v_props).clone()], vec![("schema", v_schema.clone())])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2526,33 +1978,19 @@ pub fn p_handleIfElseThen_handleIfElseThen(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let mut v_distSchema = arg(args, 2);
     let v_state = args.get(3).unwrap_or(&V::Undef);
-    let mut v_called_1: V = V::Undef;
     let mut v_keyIf: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
     let mut v_keyThen: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
     let mut v_keyElse: V = V::Undef;
-    let mut v_called_4: V = V::Undef;
-    let mut v_result: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
-    v_called_1 = method_call(v_schema, &crate::lit!("get"), &[crate::lit!("if")], false, false, "schema.get")?;
-    v_keyIf = v_called_1.clone();
-    v_called_2 = method_call(v_schema, &crate::lit!("get"), &[crate::lit!("then")], false, false, "schema.get")?;
-    v_keyThen = v_called_2.clone();
-    v_called_3 = method_call(v_schema, &crate::lit!("get"), &[crate::lit!("else")], false, false, "schema.get")?;
-    v_keyElse = v_called_3.clone();
-    if truthy(&V::Bool(truthy(&v_keyIf))) {
-        v_called_4 = method_call(v_state, &crate::lit!("validate"), &[v_keyIf.clone(), (*v_value).clone(), obj(vec![("instanceLocation", arr(vec![])), ("keywordLocation", arr(vec![])), ("recursive", V::Bool(true)), ("resource", member(v_state, &crate::lit!("resource"))?)])], false, false, "state.validate")?;
-        v_result = v_called_4.clone();
-        if truthy(&V::Bool(truthy(&member(&v_result, &crate::lit!("valid"))?))) {
-            if truthy(&V::Bool(truthy(&v_keyThen))) {
-                v_r_5 = p_mergeSchema_mergeSchema(&[], &[v_distSchema.clone(), v_keyThen.clone()])?;
-                v_distSchema = v_r_5.clone();
+    v_keyIf = (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("if")], false, false, "schema.get")?);
+    v_keyThen = (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("then")], false, false, "schema.get")?);
+    v_keyElse = (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("else")], false, false, "schema.get")?);
+    if (truthy(&v_keyIf)) {
+        if (truthy(&member_lit(&((method_call(v_state, &crate::lit!("validate"), &[v_keyIf.clone(), (*v_value).clone(), obj_lit(vec![("instanceLocation", arr(vec![])), ("keywordLocation", arr(vec![])), ("recursive", V::Bool(true)), ("resource", member(v_state, &crate::lit!("resource"))?)])], false, false, "state.validate")?)), "valid")?)) {
+            if (truthy(&v_keyThen)) {
+                v_distSchema = (p_mergeSchema_mergeSchema(&[], &[v_distSchema.clone(), v_keyThen.clone()])?);
             }
-        } else if truthy(&V::Bool(truthy(&v_keyElse))) {
-            v_r_6 = p_mergeSchema_mergeSchema(&[], &[v_distSchema.clone(), v_keyElse.clone()])?;
-            v_distSchema = v_r_6.clone();
+        } else if (truthy(&v_keyElse)) {
+            v_distSchema = (p_mergeSchema_mergeSchema(&[], &[v_distSchema.clone(), v_keyElse.clone()])?);
         }
     }
     return Ok(v_distSchema.clone());
@@ -2565,95 +2003,69 @@ pub fn p_handleIfElseThen_handleIfElseThen(bound: &[V], args: &[V]) -> R {
 pub fn p_DefaultHandler_DefaultHandler(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_doNotDefault: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_readOnly: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_defaultVal: V = V::Undef;
     let mut v_check_6: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
     let mut v_onChange: V = V::Undef;
-    let mut v_part_8: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
     let mut v_check_9: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_part_11: V = V::Undef;
     let mut v_internalValue: V = V::Undef;
-    let mut v_port_12: V = V::Undef;
     let mut v_valRef: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
     let mut v_t_16: V = V::Undef;
     let mut v_opt_15: V = V::Undef;
-    let mut v_port_14: V = V::Undef;
     let mut v_t_17: V = V::Undef;
     let mut v_t_20: V = V::Undef;
     let mut v_opt_19: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
     let mut v_defaultHandled: V = V::Undef;
     let mut v_port_21: V = V::Undef;
     let mut v_nextValue: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
     v_check_1 = destructure(v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_2 = member(v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_2.clone();
-    v_part_3 = member(v_props, &crate::lit!("doNotDefault"))?;
-    v_doNotDefault = v_part_3.clone();
-    v_part_4 = member(v_props, &crate::lit!("readOnly"))?;
-    v_readOnly = v_part_4.clone();
+    v_schema = (member(v_props, &crate::lit!("schema"))?);
+    v_doNotDefault = (member(v_props, &crate::lit!("doNotDefault"))?);
+    v_readOnly = (member(v_props, &crate::lit!("readOnly"))?);
     v_Next = member(v_props, &crate::lit!("Next"))?;
-    v_port_5 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("default")], "schema.get")?;
-    v_defaultVal = v_port_5.clone();
+    v_defaultVal = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("default")], "schema.get")?);
     v_check_6 = destructure(v_props, &crate::lit!("onChange"), &crate::lit!("props"))?;
-    v_part_7 = member(v_props, &crate::lit!("onChange"))?;
-    v_onChange = v_part_7.clone();
-    v_part_8 = member(v_props, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_8.clone();
+    v_onChange = (member(v_props, &crate::lit!("onChange"))?);
+    v_storeKeys = (member(v_props, &crate::lit!("storeKeys"))?);
     v_check_9 = destructure(v_props, &crate::lit!("value"), &crate::lit!("props"))?;
-    v_part_10 = member(v_props, &crate::lit!("value"))?;
-    v_value = v_part_10.clone();
-    v_part_11 = member(v_props, &crate::lit!("internalValue"))?;
-    v_internalValue = v_part_11.clone();
-    v_port_12 = adapters::port("react.useRef", &[v_value.clone()], "React.useRef")?;
-    v_valRef = v_port_12.clone();
+    v_value = (member(v_props, &crate::lit!("value"))?);
+    v_internalValue = (member(v_props, &crate::lit!("internalValue"))?);
+    v_valRef = (adapters::port("react.useRef", &[v_value.clone()], "React.useRef")?);
     let _ = put(&v_valRef, &crate::lit!("current"), v_value.clone()).map(|_| V::Null)?;
-    v_port_13 = adapters::port("immutable.Map.isMap", &[v_internalValue.clone()], "Map.isMap")?;
-    v_t_16 = v_port_13.clone();
-    if truthy(&V::Bool(truthy(&v_t_16))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_internalValue, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_internalValue) } }) {
+    v_t_16 = (adapters::port("immutable.Map.isMap", &[v_internalValue.clone()], "Map.isMap")?);
+    if (truthy(&v_t_16)) {
+        if ((strict_eq(&v_internalValue, &V::Null)) || matches!(v_internalValue, V::Undef)) {
             v_opt_15 = V::Undef;
         } else {
-            v_port_14 = adapters::port("immutable.get", &[v_internalValue.clone(), crate::lit!("defaultHandled")], "internalValue?.get")?;
-            v_opt_15 = v_port_14.clone();
+            v_opt_15 = (adapters::lib_method("immutable.get", &[v_internalValue.clone(), crate::lit!("defaultHandled")], "internalValue?.get")?);
         }
         v_t_16 = v_opt_15.clone();
     }
-    v_t_17 = (if truthy(&V::Bool(truthy(&v_t_16))) { v_t_16.clone() } else { v_doNotDefault.clone() });
-    v_t_20 = (if truthy(&V::Bool(truthy(&v_t_17))) { v_t_17.clone() } else { v_readOnly.clone() });
-    if truthy(&not(&V::Bool(truthy(&v_t_20)))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+    v_t_17 = (if (truthy(&v_t_16)) { v_t_16.clone() } else { v_doNotDefault.clone() });
+    v_t_20 = (if (truthy(&v_t_17)) { v_t_17.clone() } else { v_readOnly.clone() });
+    if !(truthy(&v_t_20)) {
+        if ((strict_eq(&v_schema, &V::Null)) || matches!(v_schema, V::Undef)) {
             v_opt_19 = V::Undef;
         } else {
-            v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema?.get")?;
-            v_opt_19 = v_port_18.clone();
+            v_opt_19 = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema?.get")?);
         }
         v_t_20 = v_opt_19.clone();
     }
     v_defaultHandled = V::Bool(truthy(&v_t_20));
     v_port_21 = adapters::port("react.useEffect", &[proc_value(p_DefaultHandler_DefaultHandler_lambda_75, vec![v_defaultHandled.clone(), v_defaultVal.clone(), v_valRef.clone(), v_onChange.clone(), v_storeKeys.clone()], ""), arr(vec![v_onChange.clone(), v_storeKeys.clone(), v_defaultHandled.clone(), v_defaultVal.clone(), v_valRef.clone()])], "React.useEffect")?;
     v_nextValue = v_value.clone();
-    if truthy(&{ let t = is_undefined(&v_value); if truthy(&t) { not(&V::Bool(truthy(&v_defaultHandled))) } else { t } }) {
+    if (matches!(v_value, V::Undef) && !(truthy(&v_defaultHandled))) {
         v_nextValue = v_defaultVal.clone();
     }
-    if truthy(&not(&V::Bool(truthy(&v_Next)))) {
+    if !(truthy(&v_Next)) {
         return Ok(V::Null);
     } else {
-        v_port_22 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("value", v_nextValue.clone())])]))?], "")?;
-        return Ok(v_port_22.clone());
+        return Ok((adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_then(&[(*v_props).clone()], vec![("value", v_nextValue.clone())])?], "")?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -2664,38 +2076,24 @@ pub fn p_DefaultHandler_DefaultHandler(bound: &[V], args: &[V]) -> R {
 pub fn p_DependentHandler_DependentHandler(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_dependencies: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_dependentSchemas: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     let mut v_dependentRequired: V = V::Undef;
     let mut v_t_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     let mut v_t_10: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
     v_check_1 = destructure(v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_2 = member(v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_2.clone();
-    v_part_3 = member(v_props, &crate::lit!("Next"))?;
-    v_Next = v_part_3.clone();
-    v_port_4 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("dependencies")], "schema.get")?;
-    v_dependencies = v_port_4.clone();
-    v_port_5 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("dependentSchemas")], "schema.get")?;
-    v_dependentSchemas = v_port_5.clone();
-    v_port_6 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("dependentRequired")], "schema.get")?;
-    v_dependentRequired = v_port_6.clone();
-    v_t_7 = (if truthy(&V::Bool(truthy(&v_dependencies))) { v_dependencies.clone() } else { v_dependentSchemas.clone() });
-    if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_t_7))) { v_t_7.clone() } else { v_dependentRequired.clone() })))) {
-        v_port_8 = adapters::port("framework.element", &[declared_value(proc_value(p_DependentHandler_DependentRenderer, vec![], "DependentRenderer"), p_DependentHandler_DependentRenderer as ProcFn), merge_maps(&arr(vec![obj(vec![("dependencies", v_dependencies.clone()), ("dependentSchemas", v_dependentSchemas.clone()), ("dependentRequired", v_dependentRequired.clone())]), (*v_props).clone()]))?], "")?;
-        v_t_10 = v_port_8.clone();
+    v_schema = (member(v_props, &crate::lit!("schema"))?);
+    v_Next = (member(v_props, &crate::lit!("Next"))?);
+    v_dependencies = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("dependencies")], "schema.get")?);
+    v_dependentSchemas = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("dependentSchemas")], "schema.get")?);
+    v_dependentRequired = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("dependentRequired")], "schema.get")?);
+    v_t_7 = (if (truthy(&v_dependencies)) { v_dependencies.clone() } else { v_dependentSchemas.clone() });
+    if (truthy(&(if (truthy(&v_t_7)) { v_t_7.clone() } else { v_dependentRequired.clone() }))) {
+        v_t_10 = (adapters::port("framework.element", &[declared_value(proc_value(p_DependentHandler_DependentRenderer, vec![], "DependentRenderer"), p_DependentHandler_DependentRenderer as ProcFn), merge_list(&[obj_lit(vec![("dependencies", v_dependencies.clone()), ("dependentSchemas", v_dependentSchemas.clone()), ("dependentRequired", v_dependentRequired.clone())]), (*v_props).clone()])?], "")?);
     } else {
-        v_port_9 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![(*v_props).clone()]))?], "")?;
-        v_t_10 = v_port_9.clone();
+        v_t_10 = (adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_list(&[(*v_props).clone()])?], "")?);
     }
     return Ok(v_t_10.clone());
     #[allow(unreachable_code)]
@@ -2707,90 +2105,52 @@ pub fn p_DependentHandler_DependentHandler(bound: &[V], args: &[V]) -> R {
 pub fn p_InjectSplitSchemaPlugin_InjectSplitSchemaPlugin(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_Next: V = V::Undef;
     let mut v_r_5: V = V::Undef;
     let mut v_check_6: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
     let mut v_schemaStyle: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
     let mut v_t_10: V = V::Undef;
     let mut v_pointer: V = V::Undef;
     let mut v_opt_12: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     let mut v_schemaStyleLevel: V = V::Undef;
     let mut v_schemaStyleClean: V = V::Undef;
     let mut v_t_14: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
-    let mut v_port_19: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
-    let mut v_port_21: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
-    let mut v_port_24: V = V::Undef;
     let mut v_t_25: V = V::Undef;
-    let mut v_port_26: V = V::Undef;
     v_check_1 = destructure(v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_2 = member(v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_2.clone();
-    v_part_3 = member(v_props, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_3.clone();
-    v_part_4 = member(v_props, &crate::lit!("Next"))?;
-    v_Next = v_part_4.clone();
+    v_schema = (member(v_props, &crate::lit!("schema"))?);
+    v_storeKeys = (member(v_props, &crate::lit!("storeKeys"))?);
+    v_Next = (member(v_props, &crate::lit!("Next"))?);
     v_r_5 = p_SchemaRootProvider_useSchemaRoot(&[], &[])?;
     v_check_6 = destructure(&v_r_5, &crate::lit!("schemaStyle"), &V::Null)?;
-    v_part_7 = member(&v_r_5, &crate::lit!("schemaStyle"))?;
-    v_schemaStyle = v_part_7.clone();
-    if truthy(&compare("gt", &member(&v_storeKeys, &crate::lit!("size"))?, &n(0.0_f64))?) {
-        v_port_8 = adapters::port("immutable.map", &[v_storeKeys.clone(), proc_value(p_InjectSplitSchemaPlugin_InjectSplitSchemaPlugin_lambda_76, vec![], "")], "storeKeys.map")?;
-        v_port_9 = adapters::port("immutable.join", &[v_port_8.clone(), crate::lit!("/")], "")?;
-        v_t_10 = add(&crate::lit!("/"), &v_port_9)?;
+    v_schemaStyle = (member_lit(&v_r_5, "schemaStyle")?);
+    if truthy(&compare("gt", &member_lit(&v_storeKeys, "size")?, &n(0.0_f64))?) {
+        v_t_10 = add(&crate::lit!("/"), &(adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.map", &[v_storeKeys.clone(), proc_value(p_InjectSplitSchemaPlugin_InjectSplitSchemaPlugin_lambda_76, vec![], "")], "storeKeys.map")?), crate::lit!("/")], "")?))?;
     } else {
         v_t_10 = crate::lit!("");
     }
     v_pointer = v_t_10.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schemaStyle, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schemaStyle) } }) {
+    if ((strict_eq(&v_schemaStyle, &V::Null)) || matches!(v_schemaStyle, V::Undef)) {
         v_opt_12 = V::Undef;
     } else {
-        v_port_11 = adapters::port("immutable.get", &[v_schemaStyle.clone(), v_pointer.clone()], "schemaStyle?.get")?;
-        v_opt_12 = v_port_11.clone();
+        v_opt_12 = (adapters::lib_method("immutable.get", &[v_schemaStyle.clone(), v_pointer.clone()], "schemaStyle?.get")?);
     }
     v_schemaStyleLevel = v_opt_12.clone();
     v_schemaStyleClean = V::Undef;
     v_t_14 = v_schemaStyleLevel.clone();
-    if truthy(&V::Bool(truthy(&v_t_14))) {
-        v_port_13 = adapters::port("immutable.Map.isMap", &[v_schemaStyleLevel.clone()], "Map.isMap")?;
-        v_t_14 = v_port_13.clone();
+    if (truthy(&v_t_14)) {
+        v_t_14 = (adapters::port("immutable.Map.isMap", &[v_schemaStyleLevel.clone()], "Map.isMap")?);
     }
-    if truthy(&V::Bool(truthy(&v_t_14))) {
-        v_port_15 = adapters::port("immutable.delete", &[v_schemaStyleLevel.clone(), crate::lit!("properties")], "")?;
-        v_port_16 = adapters::port("immutable.delete", &[v_port_15.clone(), crate::lit!("items")], "")?;
-        v_port_17 = adapters::port("immutable.delete", &[v_port_16.clone(), crate::lit!("if")], "")?;
-        v_port_18 = adapters::port("immutable.delete", &[v_port_17.clone(), crate::lit!("else")], "")?;
-        v_port_19 = adapters::port("immutable.delete", &[v_port_18.clone(), crate::lit!("then")], "")?;
-        v_port_20 = adapters::port("immutable.delete", &[v_port_19.clone(), crate::lit!("not")], "")?;
-        v_port_21 = adapters::port("immutable.delete", &[v_port_20.clone(), crate::lit!("allOf")], "")?;
-        v_port_22 = adapters::port("immutable.delete", &[v_port_21.clone(), crate::lit!("anyOf")], "")?;
-        v_port_23 = adapters::port("immutable.delete", &[v_port_22.clone(), crate::lit!("required")], "")?;
-        v_schemaStyleClean = v_port_23.clone();
+    if (truthy(&v_t_14)) {
+        v_schemaStyleClean = (adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[v_schemaStyleLevel.clone(), crate::lit!("properties")], "")?), crate::lit!("items")], "")?), crate::lit!("if")], "")?), crate::lit!("else")], "")?), crate::lit!("then")], "")?), crate::lit!("not")], "")?), crate::lit!("allOf")], "")?), crate::lit!("anyOf")], "")?), crate::lit!("required")], "")?);
     }
-    if truthy(&V::Bool(truthy(&v_schemaStyleClean))) {
-        v_port_24 = adapters::port("immutable.mergeDeep", &[v_schema.clone(), v_schemaStyleClean.clone()], "schema.mergeDeep")?;
-        v_t_25 = v_port_24.clone();
+    if (truthy(&v_schemaStyleClean)) {
+        v_t_25 = (adapters::lib_method("immutable.mergeDeep", &[v_schema.clone(), v_schemaStyleClean.clone()], "schema.mergeDeep")?);
     } else {
         v_t_25 = v_schema.clone();
     }
-    v_port_26 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("schema", v_t_25.clone())])]))?], "")?;
-    return Ok(v_port_26.clone());
+    return Ok((adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_then(&[(*v_props).clone()], vec![("schema", v_t_25.clone())])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2800,78 +2160,52 @@ pub fn p_InjectSplitSchemaPlugin_InjectSplitSchemaPlugin(bound: &[V], args: &[V]
 pub fn p_ObjectRenderer_ObjectRendererBase(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_errors: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_internalValue: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
     let mut v_valid: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_check_9: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
     let mut v_isVirtual: V = V::Undef;
-    let mut v_part_11: V = V::Undef;
     let mut v_binding: V = V::Undef;
-    let mut v_called_12: V = V::Undef;
     let mut v_properties: V = V::Undef;
     let mut v_GroupRenderer: V = V::Undef;
     let mut v_opt_14: V = V::Undef;
-    let mut v_called_13: V = V::Undef;
     let mut v_opt_16: V = V::Undef;
-    let mut v_called_15: V = V::Undef;
     let mut v_propertyTree: V = V::Undef;
     let mut v_t_19: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
     let mut v_t_18: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
-    v_schema = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("errors"))?;
-    v_errors = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("value"))?;
-    v_value = v_part_5.clone();
-    v_part_6 = member(v_arg_0, &crate::lit!("internalValue"))?;
-    v_internalValue = v_part_6.clone();
-    v_part_7 = member(v_arg_0, &crate::lit!("valid"))?;
-    v_valid = v_part_7.clone();
-    v_port_8 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("schema"), crate::lit!("storeKeys"), crate::lit!("errors"), crate::lit!("value"), crate::lit!("internalValue"), crate::lit!("valid")])], "")?;
-    v_props = v_port_8.clone();
+    v_schema = (member(v_arg_0, &crate::lit!("schema"))?);
+    v_storeKeys = (member(v_arg_0, &crate::lit!("storeKeys"))?);
+    v_errors = (member(v_arg_0, &crate::lit!("errors"))?);
+    v_value = (member(v_arg_0, &crate::lit!("value"))?);
+    v_internalValue = (member(v_arg_0, &crate::lit!("internalValue"))?);
+    v_valid = (member(v_arg_0, &crate::lit!("valid"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("schema"), crate::lit!("storeKeys"), crate::lit!("errors"), crate::lit!("value"), crate::lit!("internalValue"), crate::lit!("valid")])], "")?);
     v_check_9 = destructure(&v_props, &crate::lit!("isVirtual"), &crate::lit!("props"))?;
-    v_part_10 = member(&v_props, &crate::lit!("isVirtual"))?;
-    v_isVirtual = v_part_10.clone();
-    v_part_11 = member(&v_props, &crate::lit!("binding"))?;
-    v_binding = v_part_11.clone();
-    v_called_12 = method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("properties")], false, false, "schema.get")?;
-    v_properties = v_called_12.clone();
-    v_GroupRenderer = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("GroupRenderer"))? });
-    if truthy(&{ let t = V::Bool(strict_eq(&v_properties, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties) } }) {
+    v_isVirtual = (member_lit(&v_props, "isVirtual")?);
+    v_binding = (member_lit(&v_props, "binding")?);
+    v_properties = (method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("properties")], false, false, "schema.get")?);
+    v_GroupRenderer = (if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "GroupRenderer")? });
+    if ((strict_eq(&v_properties, &V::Null)) || matches!(v_properties, V::Undef)) {
         v_opt_14 = V::Undef;
     } else {
-        v_called_13 = method_call(&v_properties, &crate::lit!("map"), &[proc_value(p_ObjectRenderer_ObjectRendererBase_lambda_77, vec![v_props.clone(), v_schema.clone(), v_storeKeys.clone()], "")], true, false, "properties?.map")?;
-        v_opt_14 = v_called_13.clone();
+        v_opt_14 = (method_call(&v_properties, &crate::lit!("map"), &[proc_value(p_ObjectRenderer_ObjectRendererBase_lambda_77, vec![v_props.clone(), v_schema.clone(), v_storeKeys.clone()], "")], true, false, "properties?.map")?);
     }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_properties, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_properties) } }) {
+    if ((strict_eq(&v_properties, &V::Null)) || matches!(v_properties, V::Undef)) {
         v_opt_16 = V::Undef;
     } else {
-        v_called_15 = method_call(&v_opt_14, &crate::lit!("valueSeq"), &[], false, false, "")?;
-        v_opt_16 = v_called_15.clone();
+        v_opt_16 = (method_call(&v_opt_14, &crate::lit!("valueSeq"), &[], false, false, "")?);
     }
-    v_propertyTree = (if truthy(&V::Bool(truthy(&v_opt_16))) { v_opt_16.clone() } else { V::Null });
-    if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_isVirtual))) { v_isVirtual.clone() } else { not(&V::Bool(truthy(&v_GroupRenderer))) })))) {
+    v_propertyTree = (if (truthy(&v_opt_16)) { v_opt_16.clone() } else { V::Null });
+    if (truthy(&(if (truthy(&v_isVirtual)) { v_isVirtual.clone() } else { not(&V::Bool(truthy(&v_GroupRenderer))) }))) {
         v_t_19 = v_propertyTree.clone();
     } else {
-        if truthy(&V::Bool(truthy(&v_properties))) {
-            v_port_17 = adapters::port("framework.element", &[v_GroupRenderer.clone(), obj(vec![("storeKeys", v_storeKeys.clone()), ("noGrid", member(&v_props, &crate::lit!("noGrid"))?), ("schema", v_schema.clone())]), v_propertyTree.clone()], "")?;
-            v_t_18 = v_port_17.clone();
+        if (truthy(&v_properties)) {
+            v_t_18 = (adapters::element(v_GroupRenderer.clone(), &[("storeKeys", v_storeKeys.clone()), ("noGrid", member_lit(&v_props, "noGrid")?), ("schema", v_schema.clone())], &[v_propertyTree.clone()], "")?);
         } else {
             v_t_18 = V::Null;
         }
@@ -2905,11 +2239,8 @@ pub fn p_parseRefs_parseRefs(bound: &[V], args: &[V]) -> R {
     let mut v_context = arg(args, 1);
     let mut v_recursive = arg(args, 2);
     let mut v_pending = arg(args, 3);
-    let mut v_port_1: V = V::Undef;
     let mut v_scope_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_ref: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_schemaVersion: V = V::Undef;
     let mut v_caught_5: V = V::Undef;
     let mut v_r_8: V = V::Undef;
@@ -2919,101 +2250,88 @@ pub fn p_parseRefs_parseRefs(bound: &[V], args: &[V]) -> R {
     let mut v_port_11: V = V::Undef;
     let mut v_t_12: V = V::Undef;
     let mut v_e: V = V::Undef;
-    let mut v_is_13: V = V::Undef;
     let mut v_t_14: V = V::Undef;
     let mut v_id: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
-    let mut v_r_16: V = V::Undef;
     let mut v_r_17: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
     let mut v_t_20: V = V::Undef;
-    let mut v_port_19: V = V::Undef;
     let mut v_res: V = V::Undef;
     let mut v_r_21: V = V::Undef;
     let mut v_r_22: V = V::Undef;
-    if truthy(&is_undefined(&v_recursive)) {
+    if matches!(v_recursive, V::Undef) {
         v_recursive = V::Bool(false);
     }
-    if truthy(&is_undefined(&v_pending)) {
-        v_port_1 = adapters::port("immutable.Map", &[], "Map")?;
-        v_pending = v_port_1.clone();
+    if matches!(v_pending, V::Undef) {
+        v_pending = (adapters::port("immutable.Map", &[], "Map")?);
     }
     v_scope_2 = obj(vec![]);
     let _ = put(&v_scope_2, &crate::lit!("schema"), (*v_schema).clone()).map(|_| V::Null)?;
-    v_port_3 = adapters::port("immutable.get", &[member(&v_scope_2, &crate::lit!("schema"))?, crate::lit!("$ref")], "schema.get")?;
-    v_ref = v_port_3.clone();
-    v_port_4 = adapters::port("immutable.get", &[member(&v_scope_2, &crate::lit!("schema"))?, crate::lit!("version")], "schema.get")?;
-    v_schemaVersion = v_port_4.clone();
-    if truthy(&V::Bool(truthy(&v_ref))) {
+    v_ref = (adapters::lib_method("immutable.get", &[member_lit(&v_scope_2, "schema")?, crate::lit!("$ref")], "schema.get")?);
+    v_schemaVersion = (adapters::lib_method("immutable.get", &[member_lit(&v_scope_2, "schema")?, crate::lit!("version")], "schema.get")?);
+    if (truthy(&v_ref)) {
         v_caught_5 = V::Null;
-        if truthy(&V::Bool(true)) {
+        if (true) {
             match p_resolveRef_resolveRef(&[], &[v_ref.clone(), v_context.clone(), v_schemaVersion.clone()]) { Ok(x) => { v_r_8 = x; } Err(e) => { v_caught_5 = e; } }
-            if truthy(&V::Bool(!strict_eq(&v_caught_5, &V::Null))) {
-            } else if truthy(&V::Bool(strict_eq(&kind_of(&v_r_8), &crate::lit!("error")))) {
+            if (!strict_eq(&v_caught_5, &V::Null)) {
+            } else if (kind_is(&v_r_8, "error")) {
                 v_caught_5 = v_r_8.clone();
             } else {
                 v_resolved = v_r_8.clone();
-                if truthy(&V::Bool(truthy(&v_resolved))) {
-                    match adapters::port("immutable.delete", &[member(&v_scope_2, &crate::lit!("schema"))?, crate::lit!("version")], "schema.delete") { Ok(x) => { v_port_9 = x; } Err(e) => { v_caught_5 = e; } }
-                    if truthy(&V::Bool(!strict_eq(&v_caught_5, &V::Null))) {
+                if (truthy(&v_resolved)) {
+                    match adapters::lib_method("immutable.delete", &[member_lit(&v_scope_2, "schema")?, crate::lit!("version")], "schema.delete") { Ok(x) => { v_port_9 = x; } Err(e) => { v_caught_5 = e; } }
+                    if (!strict_eq(&v_caught_5, &V::Null)) {
                     } else {
-                        match adapters::port("immutable.delete", &[v_port_9.clone(), crate::lit!("$ref")], "") { Ok(x) => { v_port_10 = x; } Err(e) => { v_caught_5 = e; } }
-                        if truthy(&V::Bool(!strict_eq(&v_caught_5, &V::Null))) {
+                        match adapters::lib_method("immutable.delete", &[v_port_9.clone(), crate::lit!("$ref")], "") { Ok(x) => { v_port_10 = x; } Err(e) => { v_caught_5 = e; } }
+                        if (!strict_eq(&v_caught_5, &V::Null)) {
                         } else {
-                            match adapters::port("immutable.mergeDeep", &[v_resolved.clone(), v_port_10.clone()], "resolved.mergeDeep") { Ok(x) => { v_port_11 = x; } Err(e) => { v_caught_5 = e; } }
-                            if truthy(&V::Bool(!strict_eq(&v_caught_5, &V::Null))) {
+                            match adapters::lib_method("immutable.mergeDeep", &[v_resolved.clone(), v_port_10.clone()], "resolved.mergeDeep") { Ok(x) => { v_port_11 = x; } Err(e) => { v_caught_5 = e; } }
+                            if (!strict_eq(&v_caught_5, &V::Null)) {
                             } else {
                                 v_t_12 = v_port_11.clone();
                                 match put(&v_scope_2, &crate::lit!("schema"), v_t_12.clone()).map(|_| V::Null) { Ok(x) => { let _ = x; } Err(e) => { v_caught_5 = e; } }
-                                if truthy(&V::Bool(!strict_eq(&v_caught_5, &V::Null))) {
+                                if (!strict_eq(&v_caught_5, &V::Null)) {
                                 }
                             }
                         }
                     }
                 } else {
-                    v_t_12 = member(&v_scope_2, &crate::lit!("schema"))?;
+                    v_t_12 = member_lit(&v_scope_2, "schema")?;
                     match put(&v_scope_2, &crate::lit!("schema"), v_t_12.clone()).map(|_| V::Null) { Ok(x) => { let _ = x; } Err(e) => { v_caught_5 = e; } }
-                    if truthy(&V::Bool(!strict_eq(&v_caught_5, &V::Null))) {
+                    if (!strict_eq(&v_caught_5, &V::Null)) {
                     }
                 }
             }
         }
-        if truthy(&V::Bool(!strict_eq(&v_caught_5, &V::Null))) {
-            v_e = (if truthy(&V::Bool(strict_eq(&kind_of(&v_caught_5), &crate::lit!("error")))) { get(&v_caught_5, "value")? } else { v_caught_5.clone() });
-            v_is_13 = Ok::<V, V>(V::Bool(is_instance(&v_e, "resolveRef_SchemaRefPending")))?;
-            if truthy(&v_is_13) {
-                v_t_14 = member(&v_context, &crate::lit!("id"))?;
-                v_id = (if truthy(&V::Bool(truthy(&v_t_14))) { v_t_14.clone() } else { crate::lit!("#") });
-                v_port_15 = adapters::port("immutable.updateIn", &[v_pending.clone(), arr(vec![v_id.clone(), v_ref.clone()]), proc_value(p_parseRefs_parseRefs_lambda_78, vec![v_scope_2.clone()], "")], "pending.updateIn")?;
-                v_pending = v_port_15.clone();
+        if (!strict_eq(&v_caught_5, &V::Null)) {
+            v_e = (if (kind_is(&v_caught_5, "error")) { get(&v_caught_5, "value")? } else { v_caught_5.clone() });
+            if truthy(&(Ok::<V, V>(V::Bool(is_instance(&v_e, "resolveRef_SchemaRefPending")))?)) {
+                v_t_14 = member_lit(&v_context, "id")?;
+                v_id = (if (truthy(&v_t_14)) { v_t_14.clone() } else { crate::lit!("#") });
+                v_pending = (adapters::lib_method("immutable.updateIn", &[v_pending.clone(), arr(vec![v_id.clone(), v_ref.clone()]), proc_value(p_parseRefs_parseRefs_lambda_78, vec![v_scope_2.clone()], "")], "pending.updateIn")?);
             } else {
                 return Err(v_e.clone());
             }
         }
     }
-    v_r_16 = p_SchemaRootProvider_isRootSchema(&[], &[member(&v_scope_2, &crate::lit!("schema"))?])?;
-    if truthy(&V::Bool(truthy(&v_r_16))) {
-        v_context = merge_maps(&arr(vec![v_context.clone()]))?;
-        v_r_17 = p_getSchema_getSchemaId(&[], &[member(&v_scope_2, &crate::lit!("schema"))?])?;
+    if (truthy(&(p_SchemaRootProvider_isRootSchema(&[], &[member_lit(&v_scope_2, "schema")?])?))) {
+        v_context = merge_list(&[v_context.clone()])?;
+        v_r_17 = p_getSchema_getSchemaId(&[], &[member_lit(&v_scope_2, "schema")?])?;
         let _ = put(&v_context, &crate::lit!("id"), v_r_17.clone()).map(|_| V::Null)?;
-        let _ = put(&v_context, &crate::lit!("root"), member(&v_scope_2, &crate::lit!("schema"))?).map(|_| V::Null)?;
-        v_port_18 = adapters::port("immutable.get", &[member(&v_scope_2, &crate::lit!("schema"))?, crate::lit!("definitions")], "schema.get")?;
-        v_t_20 = v_port_18.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_20)))) {
-            v_port_19 = adapters::port("immutable.get", &[member(&v_scope_2, &crate::lit!("schema"))?, crate::lit!("$defs")], "schema.get")?;
-            v_t_20 = v_port_19.clone();
+        let _ = put(&v_context, &crate::lit!("root"), member_lit(&v_scope_2, "schema")?).map(|_| V::Null)?;
+        v_t_20 = (adapters::lib_method("immutable.get", &[member_lit(&v_scope_2, "schema")?, crate::lit!("definitions")], "schema.get")?);
+        if !(truthy(&v_t_20)) {
+            v_t_20 = (adapters::lib_method("immutable.get", &[member_lit(&v_scope_2, "schema")?, crate::lit!("$defs")], "schema.get")?);
         }
         let _ = put(&v_context, &crate::lit!("defs"), v_t_20.clone()).map(|_| V::Null)?;
     }
-    v_res = obj(vec![("schema", member(&v_scope_2, &crate::lit!("schema"))?), ("pending", v_pending.clone())]);
-    v_r_21 = p_parseRefs_parseRefsInConditionalKeywords(&[], &[member(&v_res, &crate::lit!("schema"))?, v_context.clone(), v_recursive.clone(), member(&v_res, &crate::lit!("pending"))?])?;
-    if truthy(&V::Bool(strict_eq(&kind_of(&v_r_21), &crate::lit!("error")))) {
+    v_res = obj_lit(vec![("schema", member_lit(&v_scope_2, "schema")?), ("pending", v_pending.clone())]);
+    v_r_21 = p_parseRefs_parseRefsInConditionalKeywords(&[], &[member_lit(&v_res, "schema")?, v_context.clone(), v_recursive.clone(), member_lit(&v_res, "pending")?])?;
+    if (kind_is(&v_r_21, "error")) {
         return Ok(v_r_21.clone());
     } else {
         v_res = v_r_21.clone();
-        if truthy(&V::Bool(truthy(&v_recursive))) {
-            v_r_22 = p_parseRefs_parseRefsInRenderingKeywords(&[], &[member(&v_res, &crate::lit!("schema"))?, v_context.clone(), v_recursive.clone(), member(&v_res, &crate::lit!("pending"))?])?;
-            if truthy(&V::Bool(strict_eq(&kind_of(&v_r_22), &crate::lit!("error")))) {
+        if (truthy(&v_recursive)) {
+            v_r_22 = p_parseRefs_parseRefsInRenderingKeywords(&[], &[member_lit(&v_res, "schema")?, v_context.clone(), v_recursive.clone(), member_lit(&v_res, "pending")?])?;
+            if (kind_is(&v_r_22, "error")) {
                 return Ok(v_r_22.clone());
             } else {
                 v_res = v_r_22.clone();
@@ -3030,89 +2348,60 @@ pub fn p_parseRefs_parseRefs(bound: &[V], args: &[V]) -> R {
 pub fn p_ReferencingHandler_ReferencingHandler(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_rootContext: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_check_5: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_baseSchema: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
     let mut v_isVirtual: V = V::Undef;
     let mut v_r_8: V = V::Undef;
     let mut v_check_9: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
     let mut v_maybeRootSchema: V = V::Undef;
-    let mut v_part_11: V = V::Undef;
     let mut v_maybeDefinitions: V = V::Undef;
-    let mut v_port_12: V = V::Undef;
     let mut v_nestedRootProps: V = V::Undef;
     let mut v_r_13: V = V::Undef;
     let mut v_t_15: V = V::Undef;
-    let mut v_called_14: V = V::Undef;
     let mut v_t_17: V = V::Undef;
-    let mut v_called_16: V = V::Undef;
     let mut v_isRoot: V = V::Undef;
-    let mut v_called_18: V = V::Undef;
     let mut v_t_20: V = V::Undef;
-    let mut v_called_19: V = V::Undef;
     let mut v_t_21: V = V::Undef;
     let mut v_definitions: V = V::Undef;
     let mut v_r_22: V = V::Undef;
     let mut v_check_23: V = V::Undef;
-    let mut v_part_24: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_25: V = V::Undef;
     let mut v_refsPending: V = V::Undef;
     let mut v_t_27: V = V::Undef;
-    let mut v_port_26: V = V::Undef;
     let mut v_t_34: V = V::Undef;
     let mut v_value_28: V = V::Undef;
     let mut v_r_29: V = V::Undef;
     let mut v_port_30: V = V::Undef;
-    let mut v_port_31: V = V::Undef;
     let mut v_t_33: V = V::Undef;
-    let mut v_port_32: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("rootContext"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("rootContext"))?;
-    v_rootContext = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("Next"))?;
-    v_Next = v_part_3.clone();
-    v_port_4 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("rootContext"), crate::lit!("Next")])], "")?;
-    v_props = v_port_4.clone();
+    v_rootContext = (member(v_arg_0, &crate::lit!("rootContext"))?);
+    v_Next = (member(v_arg_0, &crate::lit!("Next"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("rootContext"), crate::lit!("Next")])], "")?);
     v_check_5 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_6 = member(&v_props, &crate::lit!("schema"))?;
-    v_baseSchema = v_part_6.clone();
-    v_part_7 = member(&v_props, &crate::lit!("isVirtual"))?;
-    v_isVirtual = v_part_7.clone();
+    v_baseSchema = (member_lit(&v_props, "schema")?);
+    v_isVirtual = (member_lit(&v_props, "isVirtual")?);
     v_r_8 = p_SchemaRootProvider_useSchemaRoot(&[], &[])?;
     v_check_9 = destructure(&v_r_8, &crate::lit!("schema"), &V::Null)?;
-    v_part_10 = member(&v_r_8, &crate::lit!("schema"))?;
-    v_maybeRootSchema = v_part_10.clone();
-    v_part_11 = member(&v_r_8, &crate::lit!("definitions"))?;
-    v_maybeDefinitions = v_part_11.clone();
-    v_port_12 = adapters::port("js.objectRest", &[v_r_8.clone(), arr(vec![crate::lit!("schema"), crate::lit!("definitions")])], "")?;
-    v_nestedRootProps = v_port_12.clone();
+    v_maybeRootSchema = (member_lit(&v_r_8, "schema")?);
+    v_maybeDefinitions = (member_lit(&v_r_8, "definitions")?);
+    v_nestedRootProps = (adapters::port("js.objectRest", &[v_r_8.clone(), arr(vec![crate::lit!("schema"), crate::lit!("definitions")])], "")?);
     v_r_13 = p_SchemaRootProvider_isRootSchema(&[], &[v_baseSchema.clone()])?;
-    v_t_15 = (if truthy(&V::Bool(truthy(&v_r_13))) { v_r_13.clone() } else { v_rootContext.clone() });
-    if truthy(&not(&V::Bool(truthy(&v_t_15)))) {
-        v_called_14 = method_call(&v_baseSchema, &crate::lit!("get"), &[crate::lit!("definitions")], false, false, "baseSchema.get")?;
-        v_t_15 = v_called_14.clone();
+    v_t_15 = (if (truthy(&v_r_13)) { v_r_13.clone() } else { v_rootContext.clone() });
+    if !(truthy(&v_t_15)) {
+        v_t_15 = (method_call(&v_baseSchema, &crate::lit!("get"), &[crate::lit!("definitions")], false, false, "baseSchema.get")?);
     }
     v_t_17 = v_t_15.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_17)))) {
-        v_called_16 = method_call(&v_baseSchema, &crate::lit!("get"), &[crate::lit!("$defs")], false, false, "baseSchema.get")?;
-        v_t_17 = v_called_16.clone();
+    if !(truthy(&v_t_17)) {
+        v_t_17 = (method_call(&v_baseSchema, &crate::lit!("get"), &[crate::lit!("$defs")], false, false, "baseSchema.get")?);
     }
     v_isRoot = V::Bool(truthy(&v_t_17));
-    if truthy(&V::Bool(truthy(&v_isRoot))) {
-        v_called_18 = method_call(&v_baseSchema, &crate::lit!("get"), &[crate::lit!("definitions")], false, false, "baseSchema.get")?;
-        v_t_20 = v_called_18.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_20)))) {
-            v_called_19 = method_call(&v_baseSchema, &crate::lit!("get"), &[crate::lit!("$defs")], false, false, "baseSchema.get")?;
-            v_t_20 = v_called_19.clone();
+    if (truthy(&v_isRoot)) {
+        v_t_20 = (method_call(&v_baseSchema, &crate::lit!("get"), &[crate::lit!("definitions")], false, false, "baseSchema.get")?);
+        if !(truthy(&v_t_20)) {
+            v_t_20 = (method_call(&v_baseSchema, &crate::lit!("get"), &[crate::lit!("$defs")], false, false, "baseSchema.get")?);
         }
         v_t_21 = v_t_20.clone();
     } else {
@@ -3121,28 +2410,23 @@ pub fn p_ReferencingHandler_ReferencingHandler(bound: &[V], args: &[V]) -> R {
     v_definitions = v_t_21.clone();
     v_r_22 = p_useSchemaRef_useSchemaRef(&[], &[v_maybeRootSchema.clone(), v_definitions.clone(), v_isRoot.clone(), v_baseSchema.clone()])?;
     v_check_23 = destructure(&v_r_22, &crate::lit!("schema"), &V::Null)?;
-    v_part_24 = member(&v_r_22, &crate::lit!("schema"))?;
-    v_schema = v_part_24.clone();
-    v_part_25 = member(&v_r_22, &crate::lit!("refsPending"))?;
-    v_refsPending = v_part_25.clone();
-    if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_refsPending))) { compare("gt", &member(&v_refsPending, &crate::lit!("size"))?, &n(0.0_f64))? } else { v_refsPending.clone() })))) {
-        if truthy(&V::Bool(truthy(&v_isVirtual))) {
+    v_schema = (member_lit(&v_r_22, "schema")?);
+    v_refsPending = (member_lit(&v_r_22, "refsPending")?);
+    if (truthy(&(if (truthy(&v_refsPending)) { compare("gt", &member_lit(&v_refsPending, "size")?, &n(0.0_f64))? } else { v_refsPending.clone() }))) {
+        if (truthy(&v_isVirtual)) {
             v_t_27 = V::Null;
         } else {
-            v_port_26 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.loading")), ("fallback", crate::lit!("Loading"))])], "")?;
-            v_t_27 = v_port_26.clone();
+            v_t_27 = (adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("text", crate::lit!("labels.loading")), ("fallback", crate::lit!("Loading"))], &[], "")?);
         }
         v_t_34 = v_t_27.clone();
     } else {
-        if truthy(&V::Bool(truthy(&v_isRoot))) {
+        if (truthy(&v_isRoot)) {
             v_value_28 = p_SchemaRootProvider_SchemaRootProvider_value(&[], &[])?;
             v_r_29 = p_getSchema_getSchemaId(&[], &[v_schema.clone()])?;
-            v_port_30 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone())])]))?], "")?;
-            v_port_31 = adapters::port("framework.element", &[v_value_28.clone(), merge_maps(&arr(vec![v_nestedRootProps.clone(), (if truthy(&V::Bool(truthy(&v_rootContext))) { v_rootContext.clone() } else { obj(vec![]) }), obj(vec![("id", v_r_29.clone()), ("schema", v_schema.clone()), ("definitions", v_definitions.clone())])]))?, v_port_30.clone()], "")?;
-            v_t_33 = v_port_31.clone();
+            v_port_30 = adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_then(&[v_props.clone()], vec![("schema", v_schema.clone())])?], "")?;
+            v_t_33 = (adapters::port("framework.element", &[v_value_28.clone(), merge_then(&[v_nestedRootProps.clone(), (if (truthy(&v_rootContext)) { v_rootContext.clone() } else { obj(vec![]) })], vec![("id", v_r_29.clone()), ("schema", v_schema.clone()), ("definitions", v_definitions.clone())])?, v_port_30.clone()], "")?);
         } else {
-            v_port_32 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", v_schema.clone())])]))?], "")?;
-            v_t_33 = v_port_32.clone();
+            v_t_33 = (adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_then(&[v_props.clone()], vec![("schema", v_schema.clone())])?], "")?);
         }
         v_t_34 = v_t_33.clone();
     }
@@ -3168,143 +2452,101 @@ pub fn p_resolveRef_resolveRef(bound: &[V], args: &[V]) -> R {
     let v_schemaVersion = args.get(2).unwrap_or(&V::Undef);
     let mut v_scope_1: V = V::Undef;
     let mut v_check_2: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_id: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_defs: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_rootSchema: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_getLoadedSchema: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_called_7: V = V::Undef;
     let mut v_t_9: V = V::Undef;
-    let mut v_called_8: V = V::Undef;
     let mut v_refId: V = V::Undef;
-    let mut v_setting_10: V = V::Undef;
     let mut v_port_11: V = V::Undef;
-    let mut v_called_12: V = V::Undef;
-    let mut v_r_13: V = V::Undef;
-    let mut v_setting_14: V = V::Undef;
     let mut v_port_15: V = V::Undef;
     let mut v_called_16: V = V::Undef;
-    let mut v_setting_17: V = V::Undef;
     let mut v_port_18: V = V::Undef;
-    let mut v_r_19: V = V::Undef;
     let mut v_targeted: V = V::Undef;
-    let mut v_setting_20: V = V::Undef;
     let mut v_opt_22: V = V::Undef;
-    let mut v_called_21: V = V::Undef;
     let mut v_port_23: V = V::Undef;
-    let mut v_called_24: V = V::Undef;
-    let mut v_setting_25: V = V::Undef;
     let mut v_port_26: V = V::Undef;
-    let mut v_called_28: V = V::Undef;
     let mut v_def_27: V = V::Undef;
-    let mut v_setting_29: V = V::Undef;
     let mut v_port_30: V = V::Undef;
-    let mut v_called_31: V = V::Undef;
     let mut v_loadedSchema: V = V::Undef;
-    let mut v_setting_32: V = V::Undef;
     let mut v_port_33: V = V::Undef;
-    let mut v_made_34: V = V::Undef;
     v_scope_1 = obj(vec![]);
     v_check_2 = destructure(v_context, &crate::lit!("id"), &crate::lit!("context"))?;
-    v_part_3 = member(v_context, &crate::lit!("id"))?;
-    v_id = v_part_3.clone();
-    v_part_4 = member(v_context, &crate::lit!("defs"))?;
-    v_defs = v_part_4.clone();
-    v_part_5 = member(v_context, &crate::lit!("root"))?;
-    v_rootSchema = v_part_5.clone();
-    v_part_6 = member(v_context, &crate::lit!("getLoadedSchema"))?;
-    v_getLoadedSchema = v_part_6.clone();
+    v_id = (member(v_context, &crate::lit!("id"))?);
+    v_defs = (member(v_context, &crate::lit!("defs"))?);
+    v_rootSchema = (member(v_context, &crate::lit!("root"))?);
+    v_getLoadedSchema = (member(v_context, &crate::lit!("getLoadedSchema"))?);
     v_schema = V::Undef;
-    v_called_7 = method_call(v_ref, &crate::lit!("indexOf"), &[crate::lit!("#/definitions/")], false, false, "ref.indexOf")?;
-    v_t_9 = V::Bool(strict_eq(&v_called_7, &n(0.0_f64)));
+    v_t_9 = V::Bool(strict_eq(&(method_call(v_ref, &crate::lit!("indexOf"), &[crate::lit!("#/definitions/")], false, false, "ref.indexOf")?), &n(0.0_f64)));
     if truthy(&not(&v_t_9)) {
-        v_called_8 = method_call(v_ref, &crate::lit!("indexOf"), &[crate::lit!("#/$defs/")], false, false, "ref.indexOf")?;
-        v_t_9 = V::Bool(strict_eq(&v_called_8, &n(0.0_f64)));
+        v_t_9 = V::Bool(strict_eq(&(method_call(v_ref, &crate::lit!("indexOf"), &[crate::lit!("#/$defs/")], false, false, "ref.indexOf")?), &n(0.0_f64)));
     }
-    if truthy(&V::Bool(truthy(&v_t_9))) {
+    if (truthy(&v_t_9)) {
         v_refId = regex_replace(&regex_replace(v_ref, &crate::lit!("^#\\/definitions\\/"), &crate::lit!(""))?, &crate::lit!("^#\\/\\$defs\\/"), &crate::lit!(""))?;
-        if truthy(&not(&V::Bool(truthy(&v_defs)))) {
-            v_setting_10 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-            if truthy(&V::Bool(strict_eq(&v_setting_10, &crate::lit!("development")))) {
+        if !(truthy(&v_defs)) {
+            if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                 v_port_11 = adapters::port("js.console.error", &[crate::lit!("definitions needed for $ref resolution"), (*v_ref).clone()], "console.error")?;
             }
         } else {
-            v_called_12 = method_call(&v_defs, &crate::lit!("get"), &[v_refId.clone()], false, false, "defs.get")?;
-            if truthy(&V::Bool(truthy(&v_called_12))) {
-                v_r_13 = p_resolvePointer_resolvePointer(&[], &[add(&crate::lit!("#/"), &v_refId)?, v_defs.clone()])?;
-                v_schema = v_r_13.clone();
+            if (truthy(&(method_call(&v_defs, &crate::lit!("get"), &[v_refId.clone()], false, false, "defs.get")?))) {
+                v_schema = (p_resolvePointer_resolvePointer(&[], &[add(&crate::lit!("#/"), &v_refId)?, v_defs.clone()])?);
             } else {
-                v_setting_14 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-                if truthy(&V::Bool(strict_eq(&v_setting_14, &crate::lit!("development")))) {
+                if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                     v_port_15 = adapters::port("js.console.error", &[crate::lit!("definition not found for $ref"), (*v_ref).clone(), v_refId.clone()], "console.error")?;
                 }
             }
         }
     } else {
         v_called_16 = method_call(v_ref, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "ref.indexOf")?;
-        if truthy(&{ let t = V::Bool(strict_eq(&v_called_16, &n(0.0_f64))); if truthy(&t) { t } else { V::Bool(strict_eq(v_ref, &crate::lit!("#"))) } }) {
-            if truthy(&not(&V::Bool(truthy(&v_rootSchema)))) {
-                v_setting_17 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-                if truthy(&V::Bool(strict_eq(&v_setting_17, &crate::lit!("development")))) {
+        if ((strict_eq(&v_called_16, &n(0.0_f64))) || (strict_eq(v_ref, &crate::lit!("#")))) {
+            if !(truthy(&v_rootSchema)) {
+                if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                     v_port_18 = adapters::port("js.console.error", &[crate::lit!("rootSchema needed for $ref resolution"), (*v_ref).clone()], "console.error")?;
                 }
             } else {
-                v_r_19 = p_resolvePointer_resolvePointer(&[], &[(*v_ref).clone(), v_rootSchema.clone()])?;
-                v_targeted = v_r_19.clone();
-                if truthy(&V::Bool(truthy(&v_targeted))) {
+                v_targeted = (p_resolvePointer_resolvePointer(&[], &[(*v_ref).clone(), v_rootSchema.clone()])?);
+                if (truthy(&v_targeted)) {
                     v_schema = v_targeted.clone();
                 } else {
-                    v_setting_20 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-                    if truthy(&V::Bool(strict_eq(&v_setting_20, &crate::lit!("development")))) {
-                        if truthy(&{ let t = V::Bool(strict_eq(&v_rootSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_rootSchema) } }) {
+                    if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
+                        if ((strict_eq(&v_rootSchema, &V::Null)) || matches!(v_rootSchema, V::Undef)) {
                             v_opt_22 = V::Undef;
                         } else {
-                            v_called_21 = method_call(&v_rootSchema, &crate::lit!("toJS"), &[], true, false, "rootSchema?.toJS")?;
-                            v_opt_22 = v_called_21.clone();
+                            v_opt_22 = (method_call(&v_rootSchema, &crate::lit!("toJS"), &[], true, false, "rootSchema?.toJS")?);
                         }
                         v_port_23 = adapters::port("js.console.error", &[crate::lit!("JSON Pointer target schema not found for $ref"), (*v_ref).clone(), v_opt_22.clone()], "console.error")?;
                     }
                 }
             }
         } else {
-            v_called_24 = method_call(v_ref, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "ref.indexOf")?;
-            if truthy(&V::Bool(strict_eq(&v_called_24, &n(0.0_f64)))) {
-                if truthy(&not(&V::Bool(truthy(&v_defs)))) {
-                    v_setting_25 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-                    if truthy(&V::Bool(strict_eq(&v_setting_25, &crate::lit!("development")))) {
+            if (strict_eq(&(method_call(v_ref, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "ref.indexOf")?), &n(0.0_f64))) {
+                if !(truthy(&v_defs)) {
+                    if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                         v_port_26 = adapters::port("js.console.error", &[crate::lit!("definitions needed for $ref resolution"), (*v_ref).clone()], "console.error")?;
                     }
                 } else {
-                    v_called_28 = method_call(&v_defs, &crate::lit!("find"), &[proc_value(p_resolveRef_resolveRef_lambda_79, vec![(*v_ref).clone()], "")], false, false, "defs.find")?;
-                    v_def_27 = v_called_28.clone();
-                    if truthy(&V::Bool(truthy(&v_def_27))) {
+                    v_def_27 = (method_call(&v_defs, &crate::lit!("find"), &[proc_value(p_resolveRef_resolveRef_lambda_79, vec![(*v_ref).clone()], "")], false, false, "defs.find")?);
+                    if (truthy(&v_def_27)) {
                         v_schema = v_def_27.clone();
                     } else {
-                        v_setting_29 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-                        if truthy(&V::Bool(strict_eq(&v_setting_29, &crate::lit!("development")))) {
+                        if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                             v_port_30 = adapters::port("js.console.error", &[crate::lit!("definition not found for $ref"), (*v_ref).clone()], "console.error")?;
                         }
                     }
                 }
             } else {
-                if truthy(&V::Bool(truthy(&v_getLoadedSchema))) {
-                    v_called_31 = call_text(&v_getLoadedSchema, &[(*v_ref).clone(), v_id.clone(), (*v_schemaVersion).clone()], "getLoadedSchema")?;
-                    v_loadedSchema = v_called_31.clone();
-                    if truthy(&V::Bool(truthy(&v_loadedSchema))) {
+                if (truthy(&v_getLoadedSchema)) {
+                    v_loadedSchema = (call_text(&v_getLoadedSchema, &[(*v_ref).clone(), v_id.clone(), (*v_schemaVersion).clone()], "getLoadedSchema")?);
+                    if (truthy(&v_loadedSchema)) {
                         return Ok(v_loadedSchema.clone());
                     }
                 } else {
-                    v_setting_32 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-                    if truthy(&V::Bool(strict_eq(&v_setting_32, &crate::lit!("development")))) {
+                    if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                         v_port_33 = adapters::port("js.console.error", &[crate::lit!("getLoadedSchema does not exist in resolveRef, maybe UIApiProvider missing?")], "console.error")?;
                     }
                 }
-                v_made_34 = class_new(class_resolveRef_SchemaRefPending(), &[(*v_ref).clone()])?;
-                return Err(v_made_34.clone());
+                return Err((class_new(class_resolveRef_SchemaRefPending(), &[(*v_ref).clone()])?));
             }
         }
     }
@@ -3317,35 +2559,25 @@ pub fn p_resolveRef_resolveRef(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/schemaRefUtils.ts:4#isRelUrl
 pub fn p_schemaRefUtils_isRelUrl(bound: &[V], args: &[V]) -> R {
     let v_schemaRef = args.get(0).unwrap_or(&V::Undef);
-    let mut v_called_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_called_4: V = V::Undef;
     let mut v_t_7: V = V::Undef;
-    let mut v_called_6: V = V::Undef;
     let mut v_t_9: V = V::Undef;
-    let mut v_called_8: V = V::Undef;
-    v_called_1 = method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("https://")], false, false, "schemaRef.indexOf")?;
-    v_t_3 = V::Bool(!strict_eq(&v_called_1, &n(0.0_f64)));
+    v_t_3 = V::Bool(!strict_eq(&(method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("https://")], false, false, "schemaRef.indexOf")?), &n(0.0_f64)));
     if truthy(&v_t_3) {
-        v_called_2 = method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("http://")], false, false, "schemaRef.indexOf")?;
-        v_t_3 = V::Bool(!strict_eq(&v_called_2, &n(0.0_f64)));
+        v_t_3 = V::Bool(!strict_eq(&(method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("http://")], false, false, "schemaRef.indexOf")?), &n(0.0_f64)));
     }
     v_t_5 = v_t_3.clone();
-    if truthy(&V::Bool(truthy(&v_t_5))) {
-        v_called_4 = method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("ftp://")], false, false, "schemaRef.indexOf")?;
-        v_t_5 = V::Bool(!strict_eq(&v_called_4, &n(0.0_f64)));
+    if (truthy(&v_t_5)) {
+        v_t_5 = V::Bool(!strict_eq(&(method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("ftp://")], false, false, "schemaRef.indexOf")?), &n(0.0_f64)));
     }
     v_t_7 = v_t_5.clone();
-    if truthy(&V::Bool(truthy(&v_t_7))) {
-        v_called_6 = method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("ftps://")], false, false, "schemaRef.indexOf")?;
-        v_t_7 = V::Bool(!strict_eq(&v_called_6, &n(0.0_f64)));
+    if (truthy(&v_t_7)) {
+        v_t_7 = V::Bool(!strict_eq(&(method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("ftps://")], false, false, "schemaRef.indexOf")?), &n(0.0_f64)));
     }
     v_t_9 = v_t_7.clone();
-    if truthy(&V::Bool(truthy(&v_t_9))) {
-        v_called_8 = method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "schemaRef.indexOf")?;
-        v_t_9 = V::Bool(!strict_eq(&v_called_8, &n(0.0_f64)));
+    if (truthy(&v_t_9)) {
+        v_t_9 = V::Bool(!strict_eq(&(method_call(v_schemaRef, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "schemaRef.indexOf")?), &n(0.0_f64)));
     }
     return Ok(v_t_9.clone());
     #[allow(unreachable_code)]
@@ -3356,41 +2588,21 @@ pub fn p_schemaRefUtils_isRelUrl(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/schemaRefUtils.ts:23#getFragmentFromUrl
 pub fn p_schemaRefUtils_getFragmentFromUrl(bound: &[V], args: &[V]) -> R {
     let v_url = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
     let mut v_revUrl: V = V::Undef;
-    let mut v_called_4: V = V::Undef;
-    let mut v_called_5: V = V::Undef;
     let mut v_t_9: V = V::Undef;
-    let mut v_called_6: V = V::Undef;
-    let mut v_called_7: V = V::Undef;
     let mut v_t_8: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
-    let mut v_revUrlFragment: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_called_11: V = V::Undef;
-    v_port_1 = adapters::port("js.items", &[(*v_url).clone()], "url")?;
-    v_called_2 = method_call(&v_port_1, &crate::lit!("reverse"), &[], false, false, "")?;
-    v_revUrl = string_join(&v_called_2, &crate::lit!(""))?;
-    v_called_4 = method_call(&v_revUrl, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "revUrl.indexOf")?;
-    if truthy(&V::Bool(!strict_eq(&v_called_4, &n(-1.0_f64)))) {
-        v_called_5 = method_call(&v_revUrl, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "revUrl.indexOf")?;
-        v_t_9 = v_called_5.clone();
+    v_revUrl = string_join(&(method_call(&(adapters::loop_port("items", &[(*v_url).clone()], "url")?), &crate::lit!("reverse"), &[], false, false, "")?), &crate::lit!(""))?;
+    if (!strict_eq(&(method_call(&v_revUrl, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "revUrl.indexOf")?), &n(-1.0_f64))) {
+        v_t_9 = (method_call(&v_revUrl, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "revUrl.indexOf")?);
     } else {
-        v_called_6 = method_call(&v_revUrl, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "revUrl.indexOf")?;
-        if truthy(&V::Bool(!strict_eq(&v_called_6, &n(-1.0_f64)))) {
-            v_called_7 = method_call(&v_revUrl, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "revUrl.indexOf")?;
-            v_t_8 = v_called_7.clone();
+        if (!strict_eq(&(method_call(&v_revUrl, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "revUrl.indexOf")?), &n(-1.0_f64))) {
+            v_t_8 = (method_call(&v_revUrl, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "revUrl.indexOf")?);
         } else {
             v_t_8 = n(0.0_f64);
         }
         v_t_9 = v_t_8.clone();
     }
-    v_called_3 = method_call(&v_revUrl, &crate::lit!("slice"), &[n(0.0_f64), v_t_9.clone()], false, false, "revUrl.slice")?;
-    v_revUrlFragment = v_called_3.clone();
-    v_port_10 = adapters::port("js.items", &[v_revUrlFragment.clone()], "revUrlFragment")?;
-    v_called_11 = method_call(&v_port_10, &crate::lit!("reverse"), &[], false, false, "")?;
-    return Ok(string_join(&v_called_11, &crate::lit!(""))?);
+    return Ok(string_join(&(method_call(&(adapters::loop_port("items", &[((method_call(&v_revUrl, &crate::lit!("slice"), &[n(0.0_f64), v_t_9.clone()], false, false, "revUrl.slice")?))], "revUrlFragment")?), &crate::lit!("reverse"), &[], false, false, "")?), &crate::lit!(""))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3399,22 +2611,8 @@ pub fn p_schemaRefUtils_getFragmentFromUrl(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/schemaRefUtils.ts:35#getCleanRefUrl
 pub fn p_schemaRefUtils_getCleanRefUrl(bound: &[V], args: &[V]) -> R {
     let mut v_schemaRef = arg(args, 0);
-    let mut v_port_1: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
-    let mut v_revId: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
-    let mut v_revIdNoFragment: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_called_5: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&type_of(&v_schemaRef), &crate::lit!("string")))) {
-        v_port_1 = adapters::port("js.items", &[v_schemaRef.clone()], "schemaRef")?;
-        v_called_2 = method_call(&v_port_1, &crate::lit!("reverse"), &[], false, false, "")?;
-        v_revId = string_join(&v_called_2, &crate::lit!(""))?;
-        v_r_3 = p_schemaRefUtils_removeFragmentFromRevUrl(&[], &[v_revId.clone()])?;
-        v_revIdNoFragment = v_r_3.clone();
-        v_port_4 = adapters::port("js.items", &[v_revIdNoFragment.clone()], "revIdNoFragment")?;
-        v_called_5 = method_call(&v_port_4, &crate::lit!("reverse"), &[], false, false, "")?;
-        v_schemaRef = string_join(&v_called_5, &crate::lit!(""))?;
+    if (type_is(&v_schemaRef, "string")) {
+        v_schemaRef = string_join(&(method_call(&(adapters::loop_port("items", &[((p_schemaRefUtils_removeFragmentFromRevUrl(&[], &[(string_join(&(method_call(&(adapters::loop_port("items", &[v_schemaRef.clone()], "schemaRef")?), &crate::lit!("reverse"), &[], false, false, "")?), &crate::lit!(""))?)])?))], "revIdNoFragment")?), &crate::lit!("reverse"), &[], false, false, "")?), &crate::lit!(""))?;
     }
     return Ok(v_schemaRef.clone());
     #[allow(unreachable_code)]
@@ -3427,34 +2625,14 @@ pub fn p_schemaRefUtils_makeUrlFromRef(bound: &[V], args: &[V]) -> R {
     let v_schemaRef = args.get(0).unwrap_or(&V::Undef);
     let v_id = args.get(1).unwrap_or(&V::Undef);
     let mut v_schemaUrl: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
-    let mut v_revId: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
     let mut v_revIdNoFragment: V = V::Undef;
-    let mut v_called_5: V = V::Undef;
-    let mut v_called_4: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
-    let mut v_called_7: V = V::Undef;
-    let mut v_uriBase: V = V::Undef;
-    let mut v_setting_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
     v_schemaUrl = (*v_schemaRef).clone();
-    if truthy(&V::Bool(truthy(v_id))) {
-        v_port_1 = adapters::port("js.items", &[(*v_id).clone()], "id")?;
-        v_called_2 = method_call(&v_port_1, &crate::lit!("reverse"), &[], false, false, "")?;
-        v_revId = string_join(&v_called_2, &crate::lit!(""))?;
-        v_r_3 = p_schemaRefUtils_removeFragmentFromRevUrl(&[], &[v_revId.clone()])?;
-        v_revIdNoFragment = v_r_3.clone();
-        v_called_5 = method_call(&v_revIdNoFragment, &crate::lit!("indexOf"), &[crate::lit!("/")], false, false, "revIdNoFragment.indexOf")?;
-        v_called_4 = or_not_iterable(method_call(&v_revIdNoFragment, &crate::lit!("slice"), &[v_called_5.clone()], false, false, "revIdNoFragment.slice"))?;
-        v_port_6 = adapters::port("js.items", &[v_called_4.clone()], "")?;
-        v_called_7 = method_call(&v_port_6, &crate::lit!("reverse"), &[], false, false, "")?;
-        v_uriBase = string_join(&v_called_7, &crate::lit!(""))?;
-        v_schemaUrl = add(&v_uriBase, v_schemaRef)?;
+    if (truthy(v_id)) {
+        v_revIdNoFragment = (p_schemaRefUtils_removeFragmentFromRevUrl(&[], &[(string_join(&(method_call(&(adapters::loop_port("items", &[(*v_id).clone()], "id")?), &crate::lit!("reverse"), &[], false, false, "")?), &crate::lit!(""))?)])?);
+        v_schemaUrl = add(&(string_join(&(method_call(&(adapters::loop_port("items", &[(or_not_iterable(method_call(&v_revIdNoFragment, &crate::lit!("slice"), &[(method_call(&v_revIdNoFragment, &crate::lit!("indexOf"), &[crate::lit!("/")], false, false, "revIdNoFragment.indexOf")?)], false, false, "revIdNoFragment.slice"))?)], "")?), &crate::lit!("reverse"), &[], false, false, "")?), &crate::lit!(""))?), v_schemaRef)?;
     } else {
-        v_setting_8 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-        if truthy(&V::Bool(strict_eq(&v_setting_8, &crate::lit!("development")))) {
+        if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
             v_port_9 = adapters::port("js.console.warn", &[crate::lit!("relative uri ref without root id"), (*v_schemaRef).clone()], "console.warn")?;
         }
     }
@@ -3468,37 +2646,23 @@ pub fn p_schemaRefUtils_makeUrlFromRef(bound: &[V], args: &[V]) -> R {
 pub fn p_useSchemaNetworkRef_useSchemaNetworkRef(bound: &[V], args: &[V]) -> R {
     let mut v_r_1: V = V::Undef;
     let mut v_check_2: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_loader: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_schemas: V = V::Undef;
     let mut v_r_5: V = V::Undef;
     let mut v_check_6: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
     let mut v_id: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     let mut v_loadSchema: V = V::Undef;
-    let mut v_r_9: V = V::Undef;
     let mut v_currentSchemas: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_getSchema: V = V::Undef;
     v_r_1 = p_UIApi_useUIApi(&[], &[])?;
     v_check_2 = destructure(&v_r_1, &crate::lit!("loadSchema"), &V::Null)?;
-    v_part_3 = member(&v_r_1, &crate::lit!("loadSchema"))?;
-    v_loader = v_part_3.clone();
-    v_part_4 = member(&v_r_1, &crate::lit!("schemas"))?;
-    v_schemas = v_part_4.clone();
+    v_loader = (member_lit(&v_r_1, "loadSchema")?);
+    v_schemas = (member_lit(&v_r_1, "schemas")?);
     v_r_5 = p_SchemaRootProvider_useSchemaRoot(&[], &[])?;
     v_check_6 = destructure(&v_r_5, &crate::lit!("id"), &V::Null)?;
-    v_part_7 = member(&v_r_5, &crate::lit!("id"))?;
-    v_id = v_part_7.clone();
-    v_port_8 = adapters::port("react.useCallback", &[proc_value(p_useSchemaNetworkRef_useSchemaNetworkRef_lambda_80, vec![v_id.clone(), v_loader.clone()], ""), arr(vec![v_id.clone(), v_loader.clone()])], "React.useCallback")?;
-    v_loadSchema = v_port_8.clone();
-    v_r_9 = p_useImmutable_useImmutable(&[], &[v_schemas.clone()])?;
-    v_currentSchemas = v_r_9.clone();
-    v_port_10 = adapters::port("react.useCallback", &[proc_value(p_useSchemaNetworkRef_useSchemaNetworkRef_lambda_81, vec![v_id.clone(), v_currentSchemas.clone()], ""), arr(vec![v_id.clone(), v_currentSchemas.clone()])], "React.useCallback")?;
-    v_getSchema = v_port_10.clone();
-    return Ok(obj(vec![("getSchema", v_getSchema.clone()), ("loadSchema", v_loadSchema.clone())]));
+    v_id = (member_lit(&v_r_5, "id")?);
+    v_loadSchema = (adapters::port("react.useCallback", &[proc_value(p_useSchemaNetworkRef_useSchemaNetworkRef_lambda_80, vec![v_id.clone(), v_loader.clone()], ""), arr(vec![v_id.clone(), v_loader.clone()])], "React.useCallback")?);
+    v_currentSchemas = (p_useImmutable_useImmutable(&[], &[v_schemas.clone()])?);
+    return Ok(obj_lit(vec![("getSchema", ((adapters::port("react.useCallback", &[proc_value(p_useSchemaNetworkRef_useSchemaNetworkRef_lambda_81, vec![v_id.clone(), v_currentSchemas.clone()], ""), arr(vec![v_id.clone(), v_currentSchemas.clone()])], "React.useCallback")?))), ("loadSchema", v_loadSchema.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3513,11 +2677,8 @@ pub fn p_useSchemaRef_useSchemaRef(bound: &[V], args: &[V]) -> R {
     let mut v_scope_1: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_check_3: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_getSchema: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_loadSchema: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     let mut v_parseRes: V = V::Undef;
     let mut v_refsPending: V = V::Undef;
     let mut v_port_7: V = V::Undef;
@@ -3525,18 +2686,15 @@ pub fn p_useSchemaRef_useSchemaRef(bound: &[V], args: &[V]) -> R {
     let _ = put(&v_scope_1, &crate::lit!("schema"), (*v_schema).clone()).map(|_| V::Null)?;
     v_r_2 = p_useSchemaNetworkRef_useSchemaNetworkRef(&[], &[])?;
     v_check_3 = destructure(&v_r_2, &crate::lit!("getSchema"), &V::Null)?;
-    v_part_4 = member(&v_r_2, &crate::lit!("getSchema"))?;
-    v_getSchema = v_part_4.clone();
-    v_part_5 = member(&v_r_2, &crate::lit!("loadSchema"))?;
-    v_loadSchema = v_part_5.clone();
-    v_port_6 = adapters::port("react.useMemo", &[proc_value(p_useSchemaRef_useSchemaRef_lambda_82, vec![(*v_definitions).clone(), (*v_isRoot).clone(), (*v_maybeRootSchema).clone(), v_getSchema.clone(), v_scope_1.clone()], ""), arr(vec![member(&v_scope_1, &crate::lit!("schema"))?, (*v_definitions).clone(), (*v_isRoot).clone(), (*v_maybeRootSchema).clone(), v_getSchema.clone()])], "React.useMemo")?;
-    v_parseRes = v_port_6.clone();
-    v_refsPending = member(&v_parseRes, &crate::lit!("pending"))?;
-    if truthy(&compare("le", &member(&v_refsPending, &crate::lit!("size"))?, &n(0.0_f64))?) {
-        let _ = put(&v_scope_1, &crate::lit!("schema"), member(&v_parseRes, &crate::lit!("schema"))?).map(|_| V::Null)?;
+    v_getSchema = (member_lit(&v_r_2, "getSchema")?);
+    v_loadSchema = (member_lit(&v_r_2, "loadSchema")?);
+    v_parseRes = (adapters::port("react.useMemo", &[proc_value(p_useSchemaRef_useSchemaRef_lambda_82, vec![(*v_definitions).clone(), (*v_isRoot).clone(), (*v_maybeRootSchema).clone(), v_getSchema.clone(), v_scope_1.clone()], ""), arr(vec![member_lit(&v_scope_1, "schema")?, (*v_definitions).clone(), (*v_isRoot).clone(), (*v_maybeRootSchema).clone(), v_getSchema.clone()])], "React.useMemo")?);
+    v_refsPending = member_lit(&v_parseRes, "pending")?;
+    if truthy(&compare("le", &member_lit(&v_refsPending, "size")?, &n(0.0_f64))?) {
+        let _ = put(&v_scope_1, &crate::lit!("schema"), member_lit(&v_parseRes, "schema")?).map(|_| V::Null)?;
     }
     v_port_7 = adapters::port("react.useEffect", &[proc_value(p_useSchemaRef_useSchemaRef_lambda_83, vec![v_refsPending.clone(), v_loadSchema.clone()], ""), arr(vec![v_refsPending.clone(), v_loadSchema.clone()])], "React.useEffect")?;
-    return Ok(obj(vec![("schema", member(&v_scope_1, &crate::lit!("schema"))?), ("refsPending", v_refsPending.clone())]));
+    return Ok(obj_lit(vec![("schema", member_lit(&v_scope_1, "schema")?), ("refsPending", v_refsPending.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3561,16 +2719,12 @@ pub fn p_SchemaLayer_SchemaLayer_value(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/SchemaRootProvider/SchemaRootProvider.tsx:21#isRootSchema
 pub fn p_SchemaRootProvider_isRootSchema(bound: &[V], args: &[V]) -> R {
     let v_schema = args.get(0).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
     let mut v_id: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_r_1 = p_getSchema_getSchemaId(&[], &[(*v_schema).clone()])?;
-    v_id = v_r_1.clone();
+    v_id = (p_getSchema_getSchemaId(&[], &[(*v_schema).clone()])?);
     v_t_3 = v_id.clone();
-    if truthy(&V::Bool(truthy(&v_t_3))) {
-        v_port_2 = adapters::port("immutable.indexOf", &[v_id.clone(), crate::lit!("#")], "id.indexOf")?;
-        v_t_3 = V::Bool(!strict_eq(&v_port_2, &n(0.0_f64)));
+    if (truthy(&v_t_3)) {
+        v_t_3 = V::Bool(!strict_eq(&(adapters::lib_method("immutable.indexOf", &[v_id.clone(), crate::lit!("#")], "id.indexOf")?), &n(0.0_f64)));
     }
     return Ok(V::Bool(truthy(&v_t_3)));
     #[allow(unreachable_code)]
@@ -3582,34 +2736,20 @@ pub fn p_SchemaRootProvider_isRootSchema(bound: &[V], args: &[V]) -> R {
 pub fn p_SchemaRootProvider_SchemaRootProviderBase(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_id: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_children: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_further: V = V::Undef;
     let mut v_port_6: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     let mut v_context: V = V::Undef;
-    let mut v_value_8: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
     v_check_1 = destructure(v_props, &crate::lit!("id"), &crate::lit!("props"))?;
-    v_part_2 = member(v_props, &crate::lit!("id"))?;
-    v_id = v_part_2.clone();
-    v_part_3 = member(v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_3.clone();
-    v_part_4 = member(v_props, &crate::lit!("children"))?;
-    v_children = v_part_4.clone();
-    v_port_5 = adapters::port("js.objectRest", &[(*v_props).clone(), arr(vec![crate::lit!("id"), crate::lit!("schema"), crate::lit!("children")])], "")?;
-    v_further = v_port_5.clone();
-    v_port_6 = adapters::port("js.items", &[values_of(&v_further)?], "")?;
-    v_port_7 = adapters::port("react.useMemo", &[proc_value(p_SchemaRootProvider_SchemaRootProviderBase_lambda_84, vec![v_id.clone(), v_schema.clone(), v_further.clone()], ""), concatenate(&[arr(vec![v_id.clone(), v_schema.clone()]), v_port_6.clone()])], "React.useMemo")?;
-    v_context = v_port_7.clone();
-    v_value_8 = p_SchemaRootProvider_SchemaRootContext_value(&[], &[])?;
-    v_port_9 = adapters::port("framework.element", &[member(&v_value_8, &crate::lit!("Provider"))?, obj(vec![("value", v_context.clone())]), v_children.clone()], "")?;
-    return Ok(v_port_9.clone());
+    v_id = (member(v_props, &crate::lit!("id"))?);
+    v_schema = (member(v_props, &crate::lit!("schema"))?);
+    v_children = (member(v_props, &crate::lit!("children"))?);
+    v_further = (adapters::port("js.objectRest", &[(*v_props).clone(), arr(vec![crate::lit!("id"), crate::lit!("schema"), crate::lit!("children")])], "")?);
+    v_port_6 = adapters::loop_port("items", &[values_of(&v_further)?], "")?;
+    v_context = (adapters::port("react.useMemo", &[proc_value(p_SchemaRootProvider_SchemaRootProviderBase_lambda_84, vec![v_id.clone(), v_schema.clone(), v_further.clone()], ""), concatenate(&[arr(vec![v_id.clone(), v_schema.clone()]), v_port_6.clone()])], "React.useMemo")?);
+    return Ok((adapters::element(member_lit(&(p_SchemaRootProvider_SchemaRootContext_value(&[], &[])?), "Provider")?, &[("value", v_context.clone())], &[v_children.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3633,11 +2773,7 @@ pub fn p_SchemaRootProvider_SchemaRootProvider_value(bound: &[V], args: &[V]) ->
 /// useSchemaRoot (packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx)
 /// @origin @ui-schema/react@0.0.0/SchemaRootProvider/SchemaRootProvider.tsx:55#useSchemaRoot
 pub fn p_SchemaRootProvider_useSchemaRoot(bound: &[V], args: &[V]) -> R {
-    let mut v_value_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_value_1 = p_SchemaRootProvider_SchemaRootContext_value(&[], &[])?;
-    v_port_2 = adapters::port("react.useContext", &[v_value_1.clone()], "React.useContext")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("react.useContext", &[(p_SchemaRootProvider_SchemaRootContext_value(&[], &[])?)], "React.useContext")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3647,46 +2783,28 @@ pub fn p_SchemaRootProvider_useSchemaRoot(bound: &[V], args: &[V]) -> R {
 pub fn p_VirtualWidgetRenderer_VirtualArrayRenderer(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_virtualWidgets: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_binding: V = V::Undef;
     let mut v_opt_8: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     let mut v_items: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     let mut v_t_12: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("storeKeys"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("value"))?;
-    v_value = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("schema"))?;
-    v_schema = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("virtualWidgets"))?;
-    v_virtualWidgets = v_part_5.clone();
-    v_part_6 = member(v_arg_0, &crate::lit!("binding"))?;
-    v_binding = v_part_6.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+    v_storeKeys = (member(v_arg_0, &crate::lit!("storeKeys"))?);
+    v_value = (member(v_arg_0, &crate::lit!("value"))?);
+    v_schema = (member(v_arg_0, &crate::lit!("schema"))?);
+    v_virtualWidgets = (member(v_arg_0, &crate::lit!("virtualWidgets"))?);
+    v_binding = (member(v_arg_0, &crate::lit!("binding"))?);
+    if ((strict_eq(&v_schema, &V::Null)) || matches!(v_schema, V::Undef)) {
         v_opt_8 = V::Undef;
     } else {
-        v_port_7 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema?.get")?;
-        v_opt_8 = v_port_7.clone();
+        v_opt_8 = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema?.get")?);
     }
     v_items = v_opt_8.clone();
-    v_port_9 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_9))) {
-        v_port_10 = adapters::port("immutable.map", &[v_value.clone(), proc_value(p_VirtualWidgetRenderer_VirtualArrayRenderer_lambda_85, vec![v_items.clone(), v_schema.clone(), v_storeKeys.clone(), v_virtualWidgets.clone(), v_binding.clone()], "")], "value.map")?;
-        v_port_11 = adapters::port("immutable.valueSeq", &[v_port_10.clone()], "")?;
-        v_t_12 = v_port_11.clone();
+    if (truthy(&(adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?))) {
+        v_t_12 = (adapters::lib_method("immutable.valueSeq", &[(adapters::lib_method("immutable.map", &[v_value.clone(), proc_value(p_VirtualWidgetRenderer_VirtualArrayRenderer_lambda_85, vec![v_items.clone(), v_schema.clone(), v_storeKeys.clone(), v_virtualWidgets.clone(), v_binding.clone()], "")], "value.map")?)], "")?);
     } else {
         v_t_12 = V::Null;
     }
@@ -3702,7 +2820,7 @@ pub fn p_VirtualWidgetRenderer_defaultVirtualWidgets_value(bound: &[V], args: &[
     if truthy(&has_own(&v_app, &crate::lit!("VirtualWidgetRenderer_defaultVirtualWidgets_value"))?) {
         return Ok(property(&v_app, &crate::lit!("VirtualWidgetRenderer_defaultVirtualWidgets_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("VirtualWidgetRenderer_defaultVirtualWidgets_value"), obj(vec![("default", V::Null), ("object", declared_value(proc_value(p_ObjectRenderer_ObjectRendererBase, vec![], "ObjectRendererBase"), p_ObjectRenderer_ObjectRendererBase as ProcFn)), ("array", declared_value(proc_value(p_VirtualWidgetRenderer_VirtualArrayRenderer, vec![], "VirtualArrayRenderer"), p_VirtualWidgetRenderer_VirtualArrayRenderer as ProcFn))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("VirtualWidgetRenderer_defaultVirtualWidgets_value"), obj_lit(vec![("default", V::Null), ("object", declared_value(proc_value(p_ObjectRenderer_ObjectRendererBase, vec![], "ObjectRendererBase"), p_ObjectRenderer_ObjectRendererBase as ProcFn)), ("array", declared_value(proc_value(p_VirtualWidgetRenderer_VirtualArrayRenderer, vec![], "VirtualArrayRenderer"), p_VirtualWidgetRenderer_VirtualArrayRenderer as ProcFn))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("VirtualWidgetRenderer_defaultVirtualWidgets_value"))?);
     }
     #[allow(unreachable_code)]
@@ -3714,84 +2832,60 @@ pub fn p_VirtualWidgetRenderer_defaultVirtualWidgets_value(bound: &[V], args: &[
 pub fn p_VirtualWidgetRenderer_VirtualWidgetRenderer(bound: &[V], args: &[V]) -> R {
     let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_virtualWidgetsProps: V = V::Undef;
     let mut v_opt_6: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_type: V = V::Undef;
     let mut v_t_8: V = V::Undef;
-    let mut v_value_7: V = V::Undef;
     let mut v_virtualWidgets: V = V::Undef;
     let mut v_Widget: V = V::Undef;
-    let mut v_r_9: V = V::Undef;
     let mut v_t_13: V = V::Undef;
-    let mut v_r_10: V = V::Undef;
     let mut v_t_12: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
-    let mut v_r_14: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
     let mut v_t_18: V = V::Undef;
     v_check_1 = destructure(v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_2 = member(v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_2.clone();
-    v_part_3 = member(v_props, &crate::lit!("value"))?;
-    v_value = v_part_3.clone();
-    v_part_4 = member(v_props, &crate::lit!("virtualWidgets"))?;
-    v_virtualWidgetsProps = v_part_4.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+    v_schema = (member(v_props, &crate::lit!("schema"))?);
+    v_value = (member(v_props, &crate::lit!("value"))?);
+    v_virtualWidgetsProps = (member(v_props, &crate::lit!("virtualWidgets"))?);
+    if ((strict_eq(&v_schema, &V::Null)) || matches!(v_schema, V::Undef)) {
         v_opt_6 = V::Undef;
     } else {
-        v_port_5 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema?.get")?;
-        v_opt_6 = v_port_5.clone();
+        v_opt_6 = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("type")], "schema?.get")?);
     }
     v_type = v_opt_6.clone();
     v_t_8 = v_virtualWidgetsProps.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_8)))) {
-        v_value_7 = p_VirtualWidgetRenderer_defaultVirtualWidgets_value(&[], &[])?;
-        v_t_8 = v_value_7.clone();
+    if !(truthy(&v_t_8)) {
+        v_t_8 = (p_VirtualWidgetRenderer_defaultVirtualWidgets_value(&[], &[])?);
     }
     v_virtualWidgets = v_t_8.clone();
-    v_Widget = member(&v_virtualWidgets, &crate::lit!("default"))?;
-    if truthy(&V::Bool(truthy(&v_type))) {
-        v_r_9 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("array")])?;
-        v_t_13 = v_r_9.clone();
-        if truthy(&V::Bool(truthy(&v_t_13))) {
-            v_r_10 = p_schemaTypeIsDistinct_schemaTypeIsDistinct(&[], &[v_type.clone(), crate::lit!("array"), V::Undef])?;
-            v_t_12 = v_r_10.clone();
-            if truthy(&not(&V::Bool(truthy(&v_t_12)))) {
-                v_port_11 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-                v_t_12 = v_port_11.clone();
+    v_Widget = member_lit(&v_virtualWidgets, "default")?;
+    if (truthy(&v_type)) {
+        v_t_13 = (p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("array")])?);
+        if (truthy(&v_t_13)) {
+            v_t_12 = (p_schemaTypeIsDistinct_schemaTypeIsDistinct(&[], &[v_type.clone(), crate::lit!("array"), V::Undef])?);
+            if !(truthy(&v_t_12)) {
+                v_t_12 = (adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?);
             }
             v_t_13 = v_t_12.clone();
         }
-        if truthy(&V::Bool(truthy(&v_t_13))) {
-            v_Widget = member(&v_virtualWidgets, &crate::lit!("array"))?;
+        if (truthy(&v_t_13)) {
+            v_Widget = member_lit(&v_virtualWidgets, "array")?;
         } else {
-            v_r_14 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("object")])?;
-            if truthy(&V::Bool(truthy(&v_r_14))) {
-                v_Widget = member(&v_virtualWidgets, &crate::lit!("object"))?;
+            if (truthy(&(p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("object")])?))) {
+                v_Widget = member_lit(&v_virtualWidgets, "object")?;
             }
         }
     } else {
-        v_port_15 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-        if truthy(&V::Bool(truthy(&v_port_15))) {
-            v_Widget = member(&v_virtualWidgets, &crate::lit!("array"))?;
+        if (truthy(&(adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?))) {
+            v_Widget = member_lit(&v_virtualWidgets, "array")?;
         } else {
-            v_port_16 = adapters::port("immutable.Map.isMap", &[v_value.clone()], "Map.isMap")?;
-            if truthy(&V::Bool(truthy(&v_port_16))) {
-                v_Widget = member(&v_virtualWidgets, &crate::lit!("object"))?;
+            if (truthy(&(adapters::port("immutable.Map.isMap", &[v_value.clone()], "Map.isMap")?))) {
+                v_Widget = member_lit(&v_virtualWidgets, "object")?;
             }
         }
     }
-    if truthy(&V::Bool(truthy(&v_Widget))) {
-        v_port_17 = adapters::port("framework.element", &[v_Widget.clone(), merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("value", v_value.clone())])]))?], "")?;
-        v_t_18 = v_port_17.clone();
+    if (truthy(&v_Widget)) {
+        v_t_18 = (adapters::port("framework.element", &[v_Widget.clone(), merge_then(&[(*v_props).clone()], vec![("value", v_value.clone())])?], "")?);
     } else {
         v_t_18 = V::Null;
     }
@@ -3814,12 +2908,10 @@ pub fn p_SchemaPluginsAdapter_schemaPluginsAdapterBuilder(bound: &[V], args: &[V
 pub fn p_isInvalid_isInvalid(bound: &[V], args: &[V]) -> R {
     let v_validity = args.get(0).unwrap_or(&V::Undef);
     let mut v_count_ = arg(args, 1);
-    let mut v_r_1: V = V::Undef;
-    if truthy(&is_undefined(&v_count_)) {
+    if matches!(v_count_, V::Undef) {
         v_count_ = V::Bool(false);
     }
-    v_r_1 = p_isInvalid_searchRecursive(&[], &[(*v_validity).clone(), v_count_.clone()])?;
-    return Ok(v_r_1.clone());
+    return Ok((p_isInvalid_searchRecursive(&[], &[(*v_validity).clone(), v_count_.clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3830,9 +2922,9 @@ pub fn p_UIMeta_UIMetaProvider_lambda_5(bound: &[V], args: &[V]) -> R {
     let mut v_props = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_opt_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
-    v_opt_1 = member(&v_props, &crate::lit!("binding"))?;
-    v_t_2 = (if truthy(&{ let t = V::Bool(strict_eq(&v_opt_1, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_1) } }) { V::Undef } else { member(&v_opt_1, &crate::lit!("matchWidget"))? });
-    return Ok(merge_maps(&arr(vec![member(&v_props, &crate::lit!("binding"))?, obj(vec![("matchWidget", (if truthy(&V::Bool(truthy(&v_t_2))) { v_t_2.clone() } else { declared_value(proc_value(p_matchWidget_matchWidget, vec![], "matchWidget"), p_matchWidget_matchWidget as ProcFn) }))])]))?);
+    v_opt_1 = member_lit(&v_props, "binding")?;
+    v_t_2 = (if ((strict_eq(&v_opt_1, &V::Null)) || matches!(v_opt_1, V::Undef)) { V::Undef } else { member_lit(&v_opt_1, "matchWidget")? });
+    return Ok(merge_then(&[member_lit(&v_props, "binding")?], vec![("matchWidget", (if (truthy(&v_t_2)) { v_t_2.clone() } else { declared_value(proc_value(p_matchWidget_matchWidget, vec![], "matchWidget"), p_matchWidget_matchWidget as ProcFn) }))])?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3846,8 +2938,8 @@ pub fn p_UIMeta_UIMetaContextObj_value(bound: &[V], args: &[V]) -> R {
     if truthy(&has_own(&v_app, &crate::lit!("UIMeta_UIMetaContextObj_value"))?) {
         return Ok(property(&v_app, &crate::lit!("UIMeta_UIMetaContextObj_value"))?);
     } else {
-        v_field_1 = obj(vec![("name", crate::lit!("WidgetOverrideRenderer")), ("index", n(-1.0_f64)), ("plugin", V::Null), ("Component", proc_value(p_UIMeta_UIMetaContextObj_value_lambda_201, vec![], "Component"))]);
-        v_port_2 = adapters::port("react.createContext", &[obj(vec![("t", proc_value(p_UIMeta_UIMetaContextObj_value_lambda_200, vec![], "t")), ("Next", v_field_1.clone())])], "React.createContext")?;
+        v_field_1 = obj_lit(vec![("name", crate::lit!("WidgetOverrideRenderer")), ("index", n(-1.0_f64)), ("plugin", V::Null), ("Component", proc_value(p_UIMeta_UIMetaContextObj_value_lambda_201, vec![], "Component"))]);
+        v_port_2 = adapters::port("react.createContext", &[obj_lit(vec![("t", proc_value(p_UIMeta_UIMetaContextObj_value_lambda_200, vec![], "t")), ("Next", v_field_1.clone())])], "React.createContext")?;
         let _ = put(&v_app, &crate::lit!("UIMeta_UIMetaContextObj_value"), v_port_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("UIMeta_UIMetaContextObj_value"))?);
     }
@@ -3860,7 +2952,7 @@ pub fn p_UIMeta_UIMetaContextObj_value(bound: &[V], args: &[V]) -> R {
 pub fn p_UIStoreProvider_UIStoreProvider_lambda_6(bound: &[V], args: &[V]) -> R {
     let mut v_showValidity = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_store = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    return Ok(obj(vec![("showValidity", v_showValidity.clone()), ("store", v_store.clone())]));
+    return Ok(obj_lit(vec![("showValidity", v_showValidity.clone()), ("store", v_store.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3893,11 +2985,10 @@ pub fn p_WidgetEngine_isRootProps(bound: &[V], args: &[V]) -> R {
 /// applyWidgetEngine_applyWidgetEngine_lambda_37 (packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx)
 /// @origin @ui-schema/react@0.0.0/applyWidgetEngine/applyWidgetEngine.tsx:34#applyWidgetEngine_applyWidgetEngine_lambda_37
 pub fn p_applyWidgetEngine_applyWidgetEngine_lambda_37(bound: &[V], args: &[V]) -> R {
-    let mut v_p = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_p: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_CustomWidget = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), merge_maps(&arr(vec![v_p.clone(), obj(vec![("WidgetOverride", v_CustomWidget.clone())])]))?], "")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), merge_then(&[v_p.clone()], vec![("WidgetOverride", v_CustomWidget.clone())])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3905,12 +2996,11 @@ pub fn p_applyWidgetEngine_applyWidgetEngine_lambda_37(bound: &[V], args: &[V]) 
 /// applyWidgetEngine_injectWidgetEngine_lambda_38 (packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx)
 /// @origin @ui-schema/react@0.0.0/applyWidgetEngine/applyWidgetEngine.tsx:51#applyWidgetEngine_injectWidgetEngine_lambda_38
 pub fn p_applyWidgetEngine_injectWidgetEngine_lambda_38(bound: &[V], args: &[V]) -> R {
-    let mut v_p = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_p: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_Wrapper = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_CustomWidget = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), merge_maps(&arr(vec![v_p.clone(), obj(vec![("StackWrapper", v_Wrapper.clone()), ("WidgetOverride", v_CustomWidget.clone())])]))?], "")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), merge_then(&[v_p.clone()], vec![("StackWrapper", v_Wrapper.clone()), ("WidgetOverride", v_CustomWidget.clone())])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3921,19 +3011,17 @@ pub fn p_SchemaResourceProvider_SchemaResourceProviderBase_lambda_39(bound: &[V]
     let mut v_resources = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_resource = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_port_1: V = V::Undef;
     let mut v_t_4: V = V::Undef;
     let mut v_r_2: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    if truthy(&{ let t = V::Bool(truthy(&v_resources)); if truthy(&t) { V::Bool(truthy(&v_resource)) } else { t } }) {
-        v_port_1 = adapters::port("js.new.Error", &[crate::lit!("Props resources and resource are mutually exclusive, provide schema + resources or use resources while building the resource.")], "")?;
-        return Err(v_port_1.clone());
+    if ((truthy(&v_resources)) && (truthy(&v_resource))) {
+        return Err((adapters::port("js.new.Error", &[crate::lit!("Props resources and resource are mutually exclusive, provide schema + resources or use resources while building the resource.")], "")?));
     } else {
         v_t_4 = v_resource.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_4)))) {
-            if truthy(&V::Bool(truthy(&v_schema))) {
-                v_r_2 = p_SchemaResource_resourceFromSchema(&[], &[v_schema.clone(), obj(vec![("resources", v_resources.clone())])])?;
-                if truthy(&V::Bool(strict_eq(&kind_of(&v_r_2), &crate::lit!("error")))) {
+        if !(truthy(&v_t_4)) {
+            if (truthy(&v_schema)) {
+                v_r_2 = p_SchemaResource_resourceFromSchema(&[], &[v_schema.clone(), obj_lit(vec![("resources", v_resources.clone())])])?;
+                if (kind_is(&v_r_2, "error")) {
                     return Ok(v_r_2.clone());
                 } else {
                     v_t_3 = v_r_2.clone();
@@ -3943,7 +3031,7 @@ pub fn p_SchemaResourceProvider_SchemaResourceProviderBase_lambda_39(bound: &[V]
             }
             v_t_4 = v_t_3.clone();
         }
-        return Ok(obj(vec![("resource", v_t_4.clone())]));
+        return Ok(obj_lit(vec![("resource", v_t_4.clone())]));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3957,7 +3045,7 @@ pub fn p_SchemaResourceProvider_SchemaResourceContext_value(bound: &[V], args: &
     if truthy(&has_own(&v_app, &crate::lit!("SchemaResourceProvider_SchemaResourceContext_value"))?) {
         return Ok(property(&v_app, &crate::lit!("SchemaResourceProvider_SchemaResourceContext_value"))?);
     } else {
-        v_port_1 = adapters::port("react.createContext", &[obj(vec![("resource", V::Undef)])], "React.createContext")?;
+        v_port_1 = adapters::port("react.createContext", &[obj_lit(vec![("resource", V::Undef)])], "React.createContext")?;
         let _ = put(&v_app, &crate::lit!("SchemaResourceProvider_SchemaResourceContext_value"), v_port_1.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("SchemaResourceProvider_SchemaResourceContext_value"))?);
     }
@@ -3969,15 +3057,11 @@ pub fn p_SchemaResourceProvider_SchemaResourceContext_value(bound: &[V], args: &
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterInternals.ts:15#scopeUpdaterInternals_scopeUpdaterInternals_lambda_40
 pub fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_40(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&type_of(v_key), &crate::lit!("number")))) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_t_3 = v_port_1.clone();
+    if (type_is(v_key, "number")) {
+        v_t_3 = (adapters::port("immutable.List", &[], "List")?);
     } else {
-        v_port_2 = adapters::port("immutable.Map", &[], "Map")?;
-        v_t_3 = v_port_2.clone();
+        v_t_3 = (adapters::port("immutable.Map", &[], "Map")?);
     }
     return Ok(v_t_3.clone());
     #[allow(unreachable_code)]
@@ -3987,11 +3071,7 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_40(bound: &[V], args
 /// scopeUpdaterInternals_scopeUpdaterInternals_lambda_41 (packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterInternals.ts:16#scopeUpdaterInternals_scopeUpdaterInternals_lambda_41
 pub fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_41(bound: &[V], args: &[V]) -> R {
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_port_1 = adapters::port("immutable.Map", &[], "Map")?;
-    v_port_2 = adapters::port("immutable.Map", &[obj(vec![("self", v_port_1.clone())])], "Map")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("immutable.Map", &[obj_lit(vec![("self", (adapters::port("immutable.Map", &[], "Map")?))])], "Map")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4000,15 +3080,11 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_41(bound: &[V], args
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterInternals.ts:40#scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42
 pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&type_of(v_key), &crate::lit!("number")))) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_t_3 = v_port_1.clone();
+    if (type_is(v_key, "number")) {
+        v_t_3 = (adapters::port("immutable.List", &[], "List")?);
     } else {
-        v_port_2 = adapters::port("immutable.Map", &[], "Map")?;
-        v_t_3 = v_port_2.clone();
+        v_t_3 = (adapters::port("immutable.Map", &[], "Map")?);
     }
     return Ok(v_t_3.clone());
     #[allow(unreachable_code)]
@@ -4018,11 +3094,7 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42(bound: &[V], arg
 /// scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43 (packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterInternals.ts:41#scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43
 pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43(bound: &[V], args: &[V]) -> R {
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_port_1 = adapters::port("immutable.Map", &[], "Map")?;
-    v_port_2 = adapters::port("immutable.Map", &[obj(vec![("self", v_port_1.clone())])], "Map")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("immutable.Map", &[obj_lit(vec![("self", (adapters::port("immutable.Map", &[], "Map")?))])], "Map")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4031,15 +3103,11 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43(bound: &[V], arg
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterValidity.ts:13#scopeUpdaterValidity_scopeUpdaterValidity_lambda_44
 pub fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_44(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&type_of(v_key), &crate::lit!("number")))) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_t_3 = v_port_1.clone();
+    if (type_is(v_key, "number")) {
+        v_t_3 = (adapters::port("immutable.List", &[], "List")?);
     } else {
-        v_port_2 = adapters::port("immutable.Map", &[], "Map")?;
-        v_t_3 = v_port_2.clone();
+        v_t_3 = (adapters::port("immutable.Map", &[], "Map")?);
     }
     return Ok(v_t_3.clone());
     #[allow(unreachable_code)]
@@ -4049,9 +3117,7 @@ pub fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_44(bound: &[V], args: 
 /// scopeUpdaterValidity_scopeUpdaterValidity_lambda_45 (packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterValidity.ts:14#scopeUpdaterValidity_scopeUpdaterValidity_lambda_45
 pub fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_45(bound: &[V], args: &[V]) -> R {
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.Map", &[obj(vec![])], "Map")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("immutable.Map", &[obj(vec![])], "Map")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4060,15 +3126,11 @@ pub fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_45(bound: &[V], args: 
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterValues.ts:17#scopeUpdaterValues_scopeUpdaterValues_lambda_46
 pub fn p_scopeUpdaterValues_scopeUpdaterValues_lambda_46(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&type_of(v_key), &crate::lit!("number")))) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_t_3 = v_port_1.clone();
+    if (type_is(v_key, "number")) {
+        v_t_3 = (adapters::port("immutable.List", &[], "List")?);
     } else {
-        v_port_2 = adapters::port("immutable.OrderedMap", &[], "OrderedMap")?;
-        v_t_3 = v_port_2.clone();
+        v_t_3 = (adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
     }
     return Ok(v_t_3.clone());
     #[allow(unreachable_code)]
@@ -4078,12 +3140,13 @@ pub fn p_scopeUpdaterValues_scopeUpdaterValues_lambda_46(bound: &[V], args: &[V]
 /// storeUpdater_createActionsReducer_lambda_47 (packages/react/src/storeUpdater/storeUpdater.ts)
 /// @origin @ui-schema/react@0.0.0/storeUpdater/storeUpdater.ts:276#storeUpdater_createActionsReducer_lambda_47
 pub fn p_storeUpdater_createActionsReducer_lambda_47(bound: &[V], args: &[V]) -> R {
-    let mut v_actions = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_actions: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_handlersMap = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_scope_1: V = V::Undef;
     v_scope_1 = obj(vec![]);
     let _ = put(&v_scope_1, &crate::lit!("actionsList"), V::Undef).map(|_| V::Null)?;
-    if truthy(&V::Bool(strict_eq(&kind_of(&v_actions), &crate::lit!("list")))) {
+    if (kind_is(&v_actions, "list")) {
         let _ = put(&v_scope_1, &crate::lit!("actionsList"), v_actions.clone()).map(|_| V::Null)?;
     } else {
         let _ = put(&v_scope_1, &crate::lit!("actionsList"), arr(vec![v_actions.clone()])).map(|_| V::Null)?;
@@ -4100,7 +3163,7 @@ pub fn p_storeUpdater_storeActionHandlersMap_value(bound: &[V], args: &[V]) -> R
     if truthy(&has_own(&v_app, &crate::lit!("storeUpdater_storeActionHandlersMap_value"))?) {
         return Ok(property(&v_app, &crate::lit!("storeUpdater_storeActionHandlersMap_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("storeUpdater_storeActionHandlersMap_value"), obj(vec![("list-item-add", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_228, vec![], "list-item-add")), ("list-item-delete", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_229, vec![], "list-item-delete")), ("list-item-move", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_230, vec![], "list-item-move")), ("set", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_231, vec![], "set")), ("update", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_232, vec![], "update")), ("delete", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_233, vec![], "delete"))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("storeUpdater_storeActionHandlersMap_value"), obj_lit(vec![("list-item-add", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_228, vec![], "list-item-add")), ("list-item-delete", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_229, vec![], "list-item-delete")), ("list-item-move", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_230, vec![], "list-item-move")), ("set", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_231, vec![], "set")), ("update", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_232, vec![], "update")), ("delete", proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_233, vec![], "delete"))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("storeUpdater_storeActionHandlersMap_value"))?);
     }
     #[allow(unreachable_code)]
@@ -4112,10 +3175,8 @@ pub fn p_storeUpdater_storeActionHandlersMap_value(bound: &[V], args: &[V]) -> R
 pub fn p_UIApi_reducer(bound: &[V], args: &[V]) -> R {
     let v_state = args.get(0).unwrap_or(&V::Undef);
     let v_action = args.get(1).unwrap_or(&V::Undef);
-    let mut v_called_1: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&member(v_action, &crate::lit!("type"))?, &crate::lit!("SCHEMA_LOADED")))) {
-        v_called_1 = call_text(&proc_value(p_UIApi_reducer_lambda_234, vec![(*v_state).clone(), (*v_action).clone()], ""), &[], "")?;
-        return Ok(v_called_1.clone());
+    if (strict_eq(&member(v_action, &crate::lit!("type"))?, &crate::lit!("SCHEMA_LOADED"))) {
+        return Ok((call_text(&proc_value(p_UIApi_reducer_lambda_234, vec![(*v_state).clone(), (*v_action).clone()], ""), &[], "")?));
     } else {
         return Ok((*v_state).clone());
     }
@@ -4132,79 +3193,65 @@ pub fn p_UIApi_initialState(bound: &[V], args: &[V]) -> R {
     let mut v_noCache: V = V::Undef;
     let mut v_cached: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_t_6: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_port_7: V = V::Undef;
     let mut v_opt_10: V = V::Undef;
     let mut v_value_9: V = V::Undef;
-    let mut v_called_8: V = V::Undef;
     let mut v_cachedRaw: V = V::Undef;
     let mut v_caught_11: V = V::Undef;
     let mut v_port_14: V = V::Undef;
     let mut v_e: V = V::Undef;
-    let mut v_setting_15: V = V::Undef;
     let mut v_port_16: V = V::Undef;
-    let mut v_r_17: V = V::Undef;
     let mut v_t_19: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("noCache"), &V::Null)?;
     v_part_2 = member(v_arg_0, &crate::lit!("noCache"))?;
-    if truthy(&is_undefined(&v_part_2)) {
+    if matches!(v_part_2, V::Undef) {
         v_part_2 = V::Bool(false);
     }
     v_noCache = v_part_2.clone();
     v_cached = V::Undef;
     v_t_4 = not(&V::Bool(truthy(&v_noCache)));
     if truthy(&v_t_4) {
-        v_port_3 = adapters::port("js.global.window", &[], "")?;
-        v_t_4 = not(&is_undefined(&v_port_3));
+        v_t_4 = not(&is_undefined(&(adapters::port("js.global.window", &[], "")?)));
     }
     v_t_6 = v_t_4.clone();
-    if truthy(&V::Bool(truthy(&v_t_6))) {
-        v_port_5 = adapters::port("js.global.window", &[], "")?;
-        v_t_6 = not(&is_undefined(&member(&v_port_5, &crate::lit!("localStorage"))?));
+    if (truthy(&v_t_6)) {
+        v_t_6 = not(&is_undefined(&member_lit(&(adapters::port("js.global.window", &[], "")?), "localStorage")?));
     }
-    if truthy(&V::Bool(truthy(&v_t_6))) {
+    if (truthy(&v_t_6)) {
         v_port_7 = adapters::port("js.global.window", &[], "")?;
-        if truthy(&{ let t = V::Bool(strict_eq(&v_port_7, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_7) } }) {
+        if ((strict_eq(&v_port_7, &V::Null)) || matches!(v_port_7, V::Undef)) {
             v_opt_10 = V::Undef;
-        } else if truthy(&{ let t = V::Bool(strict_eq(&member(&v_port_7, &crate::lit!("localStorage"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_port_7, &crate::lit!("localStorage"))?) } }) {
+        } else if ((strict_eq(&member_lit(&v_port_7, "localStorage")?, &V::Null)) || matches!(member_lit(&v_port_7, "localStorage")?, V::Undef)) {
             v_opt_10 = V::Undef;
         } else {
             v_value_9 = p_UIApi_schemaLocalCachePath_value(&[], &[])?;
-            v_called_8 = method_call(&member(&v_port_7, &crate::lit!("localStorage"))?, &crate::lit!("getItem"), &[v_value_9.clone()], true, false, "window?.localStorage?.getItem")?;
-            v_opt_10 = v_called_8.clone();
+            v_opt_10 = (method_call(&member_lit(&v_port_7, "localStorage")?, &crate::lit!("getItem"), &[v_value_9.clone()], true, false, "window?.localStorage?.getItem")?);
         }
         v_cachedRaw = v_opt_10.clone();
-        if truthy(&V::Bool(truthy(&v_cachedRaw))) {
+        if (truthy(&v_cachedRaw)) {
             v_caught_11 = V::Null;
-            if truthy(&V::Bool(true)) {
+            if (true) {
                 match adapters::port("js.JSON.parse", &[v_cachedRaw.clone()], "JSON.parse") { Ok(x) => { v_port_14 = x; } Err(e) => { v_caught_11 = e; } }
-                if truthy(&V::Bool(!strict_eq(&v_caught_11, &V::Null))) {
+                if (!strict_eq(&v_caught_11, &V::Null)) {
                 } else {
                     v_cached = v_port_14.clone();
                 }
             }
-            if truthy(&V::Bool(!strict_eq(&v_caught_11, &V::Null))) {
-                v_e = (if truthy(&V::Bool(strict_eq(&kind_of(&v_caught_11), &crate::lit!("error")))) { get(&v_caught_11, "value")? } else { v_caught_11.clone() });
-                v_setting_15 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-                if truthy(&V::Bool(strict_eq(&v_setting_15, &crate::lit!("development")))) {
+            if (!strict_eq(&v_caught_11, &V::Null)) {
+                v_e = (if (kind_is(&v_caught_11, "error")) { get(&v_caught_11, "value")? } else { v_caught_11.clone() });
+                if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                     v_port_16 = adapters::port("js.console.error", &[crate::lit!("invalid localStorage schema cache"), v_e.clone()], "console.error")?;
                 }
             }
         }
     }
-    if truthy(&V::Bool(truthy(&v_cached))) {
-        v_r_17 = p_createMap_createOrderedMap(&[], &[v_cached.clone()])?;
-        v_t_19 = v_r_17.clone();
+    if (truthy(&v_cached)) {
+        v_t_19 = (p_createMap_createOrderedMap(&[], &[v_cached.clone()])?);
     } else {
-        v_port_18 = adapters::port("immutable.Map", &[], "Map")?;
-        v_t_19 = v_port_18.clone();
+        v_t_19 = (adapters::port("immutable.Map", &[], "Map")?);
     }
-    v_port_20 = adapters::port("immutable.Map", &[obj(vec![("schemas", v_t_19.clone())])], "Map")?;
-    return Ok(v_port_20.clone());
+    return Ok((adapters::port("immutable.Map", &[obj_lit(vec![("schemas", v_t_19.clone())])], "Map")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4212,38 +3259,23 @@ pub fn p_UIApi_initialState(bound: &[V], args: &[V]) -> R {
 /// UIApi_UIApiProvider_lambda_48 (packages/react/src/UIApi/UIApi.tsx)
 /// @origin @ui-schema/react@0.0.0/UIApi/UIApi.tsx:145#UIApi_UIApiProvider_lambda_48
 pub fn p_UIApi_UIApiProvider_lambda_48(bound: &[V], args: &[V]) -> R {
-    let mut v_url = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_url: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_loadSchema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_dispatch = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_noCache = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
-    let mut v_value_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_value_2: V = V::Undef;
-    let mut v_value_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    let mut v_value_6: V = V::Undef;
     let mut v_obj_7: V = V::Undef;
-    let mut v_called_8: V = V::Undef;
-    let mut v_called_9: V = V::Undef;
-    let mut v_called_10: V = V::Undef;
-    v_value_1 = p_UIApi_schemasLoaded_value(&[], &[])?;
-    v_t_3 = V::Bool(strict_eq(&member(&member(&v_value_1, &crate::lit!("schemas"))?, &v_url)?, &crate::lit!("start")));
+    v_t_3 = V::Bool(strict_eq(&member(&member_lit(&(p_UIApi_schemasLoaded_value(&[], &[])?), "schemas")?, &v_url)?, &crate::lit!("start")));
     if truthy(&not(&v_t_3)) {
-        v_value_2 = p_UIApi_schemasLoaded_value(&[], &[])?;
-        v_t_3 = V::Bool(strict_eq(&member(&member(&v_value_2, &crate::lit!("schemas"))?, &v_url)?, &V::Bool(true)));
+        v_t_3 = V::Bool(strict_eq(&member(&member_lit(&(p_UIApi_schemasLoaded_value(&[], &[])?), "schemas")?, &v_url)?, &V::Bool(true)));
     }
-    if truthy(&V::Bool(truthy(&v_t_3))) {
-        v_value_4 = p_UIApi_schemasLoaded_value(&[], &[])?;
-        v_port_5 = adapters::port("js.Promise.resolve", &[member(&member(&v_value_4, &crate::lit!("schemas"))?, &v_url)?], "Promise.resolve")?;
-        return Ok(v_port_5.clone());
+    if (truthy(&v_t_3)) {
+        return Ok((adapters::port("js.Promise.resolve", &[member(&member_lit(&(p_UIApi_schemasLoaded_value(&[], &[])?), "schemas")?, &v_url)?], "Promise.resolve")?));
     } else {
-        v_value_6 = p_UIApi_schemasLoaded_value(&[], &[])?;
-        v_obj_7 = member(&v_value_6, &crate::lit!("schemas"))?;
+        v_obj_7 = member_lit(&(p_UIApi_schemasLoaded_value(&[], &[])?), "schemas")?;
         let _ = put(&v_obj_7, &v_url, crate::lit!("start")).map(|_| V::Null)?;
-        v_called_8 = call_text(&v_loadSchema, &[v_url.clone()], "loadSchema")?;
-        v_called_9 = method_call(&v_called_8, &crate::lit!("then"), &[proc_value(p_UIApi_UIApiProvider_lambda_48_lambda_235, vec![v_url.clone(), v_dispatch.clone(), v_noCache.clone()], "")], false, false, "")?;
-        v_called_10 = method_call(&v_called_9, &crate::lit!("catch"), &[proc_value(p_UIApi_UIApiProvider_lambda_48_lambda_236, vec![v_url.clone()], "")], false, false, "")?;
-        return Ok(v_called_10.clone());
+        return Ok((method_call(&(method_call(&(call_text(&v_loadSchema, &[v_url.clone()], "loadSchema")?), &crate::lit!("then"), &[proc_value(p_UIApi_UIApiProvider_lambda_48_lambda_235, vec![v_url.clone(), v_dispatch.clone(), v_noCache.clone()], "")], false, false, "")?), &crate::lit!("catch"), &[proc_value(p_UIApi_UIApiProvider_lambda_48_lambda_236, vec![v_url.clone()], "")], false, false, "")?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4254,9 +3286,7 @@ pub fn p_UIApi_UIApiProvider_lambda_48(bound: &[V], args: &[V]) -> R {
 pub fn p_UIApi_UIApiProvider_lambda_49(bound: &[V], args: &[V]) -> R {
     let mut v_state = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_loadSchemaFn = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[v_state.clone(), crate::lit!("schemas")], "state.get")?;
-    return Ok(obj(vec![("schemas", v_port_1.clone()), ("loadSchema", v_loadSchemaFn.clone())]));
+    return Ok(obj_lit(vec![("schemas", (adapters::lib_method("immutable.get", &[v_state.clone(), crate::lit!("schemas")], "state.get")?)), ("loadSchema", v_loadSchemaFn.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4264,41 +3294,32 @@ pub fn p_UIApi_UIApiProvider_lambda_49(bound: &[V], args: &[V]) -> R {
 /// extractValidity_extractValidity_lambda_50 (packages/react/src/UIStore/extractValidity.tsx)
 /// @origin @ui-schema/react@0.0.0/UIStore/extractValidity.tsx:13#extractValidity_extractValidity_lambda_50
 pub fn p_extractValidity_extractValidity_lambda_50(bound: &[V], args: &[V]) -> R {
-    let mut v_p = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_p: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_Component = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_r_1: V = V::Undef;
     let mut v_check_2: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_store: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_showValidity: V = V::Undef;
     let mut v_r_5: V = V::Undef;
     let mut v_check_6: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
     let mut v_onChange: V = V::Undef;
     let mut v_opt_9: V = V::Undef;
-    let mut v_called_8: V = V::Undef;
     let mut v_t_10: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     v_r_1 = p_UIStoreProvider_useUIStore(&[], &[])?;
     v_check_2 = destructure(&v_r_1, &crate::lit!("store"), &V::Null)?;
-    v_part_3 = member(&v_r_1, &crate::lit!("store"))?;
-    v_store = v_part_3.clone();
-    v_part_4 = member(&v_r_1, &crate::lit!("showValidity"))?;
-    v_showValidity = v_part_4.clone();
+    v_store = (member_lit(&v_r_1, "store")?);
+    v_showValidity = (member_lit(&v_r_1, "showValidity")?);
     v_r_5 = p_UIStoreActionsProvider_useUIStoreActions(&[], &[])?;
     v_check_6 = destructure(&v_r_5, &crate::lit!("onChange"), &V::Null)?;
-    v_part_7 = member(&v_r_5, &crate::lit!("onChange"))?;
-    v_onChange = v_part_7.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_store, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_store) } }) {
+    v_onChange = (member_lit(&v_r_5, "onChange")?);
+    if ((strict_eq(&v_store, &V::Null)) || matches!(v_store, V::Undef)) {
         v_opt_9 = V::Undef;
     } else {
-        v_called_8 = method_call(&v_store, &crate::lit!("extractValidity"), &[member(&v_p, &crate::lit!("storeKeys"))?], true, false, "store?.extractValidity")?;
-        v_opt_9 = v_called_8.clone();
+        v_opt_9 = (method_call(&v_store, &crate::lit!("extractValidity"), &[member_lit(&v_p, "storeKeys")?], true, false, "store?.extractValidity")?);
     }
-    v_t_10 = member(&v_p, &crate::lit!("showValidity"))?;
-    v_port_11 = adapters::port("framework.element", &[v_Component.clone(), merge_maps(&arr(vec![v_p.clone(), obj(vec![("validity", v_opt_9.clone()), ("onChange", v_onChange.clone()), ("showValidity", (if truthy(&V::Bool(truthy(&v_t_10))) { v_t_10.clone() } else { v_showValidity.clone() }))])]))?], "")?;
-    return Ok(v_port_11.clone());
+    v_t_10 = member_lit(&v_p, "showValidity")?;
+    return Ok((adapters::port("framework.element", &[v_Component.clone(), merge_then(&[v_p.clone()], vec![("validity", v_opt_9.clone()), ("onChange", v_onChange.clone()), ("showValidity", (if (truthy(&v_t_10)) { v_t_10.clone() } else { v_showValidity.clone() }))])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4306,43 +3327,34 @@ pub fn p_extractValidity_extractValidity_lambda_50(bound: &[V], args: &[V]) -> R
 /// extractValue_extractValue_lambda_51 (packages/react/src/UIStore/extractValue.tsx)
 /// @origin @ui-schema/react@0.0.0/UIStore/extractValue.tsx:10#extractValue_extractValue_lambda_51
 pub fn p_extractValue_extractValue_lambda_51(bound: &[V], args: &[V]) -> R {
-    let mut v_p = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_p: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_Component = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_r_1: V = V::Undef;
     let mut v_check_2: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_store: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_showValidity: V = V::Undef;
     let mut v_r_5: V = V::Undef;
     let mut v_check_6: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
     let mut v_onChange: V = V::Undef;
     let mut v_opt_9: V = V::Undef;
-    let mut v_called_8: V = V::Undef;
     let mut v_values: V = V::Undef;
     let mut v_t_10: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     v_r_1 = p_UIStoreProvider_useUIStore(&[], &[])?;
     v_check_2 = destructure(&v_r_1, &crate::lit!("store"), &V::Null)?;
-    v_part_3 = member(&v_r_1, &crate::lit!("store"))?;
-    v_store = v_part_3.clone();
-    v_part_4 = member(&v_r_1, &crate::lit!("showValidity"))?;
-    v_showValidity = v_part_4.clone();
+    v_store = (member_lit(&v_r_1, "store")?);
+    v_showValidity = (member_lit(&v_r_1, "showValidity")?);
     v_r_5 = p_UIStoreActionsProvider_useUIStoreActions(&[], &[])?;
     v_check_6 = destructure(&v_r_5, &crate::lit!("onChange"), &V::Null)?;
-    v_part_7 = member(&v_r_5, &crate::lit!("onChange"))?;
-    v_onChange = v_part_7.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_store, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_store) } }) {
+    v_onChange = (member_lit(&v_r_5, "onChange")?);
+    if ((strict_eq(&v_store, &V::Null)) || matches!(v_store, V::Undef)) {
         v_opt_9 = V::Undef;
     } else {
-        v_called_8 = method_call(&v_store, &crate::lit!("extractValues"), &[member(&v_p, &crate::lit!("storeKeys"))?], true, false, "store?.extractValues")?;
-        v_opt_9 = v_called_8.clone();
+        v_opt_9 = (method_call(&v_store, &crate::lit!("extractValues"), &[member_lit(&v_p, "storeKeys")?], true, false, "store?.extractValues")?);
     }
     v_values = v_opt_9.clone();
-    v_t_10 = member(&v_p, &crate::lit!("showValidity"))?;
-    v_port_11 = adapters::port("framework.element", &[v_Component.clone(), merge_maps(&arr(vec![v_p.clone(), obj(vec![("showValidity", (if truthy(&V::Bool(truthy(&v_t_10))) { v_t_10.clone() } else { v_showValidity.clone() })), ("onChange", v_onChange.clone())]), (if truthy(&V::Bool(truthy(&v_values))) { v_values.clone() } else { obj(vec![]) })]))?], "")?;
-    return Ok(v_port_11.clone());
+    v_t_10 = member_lit(&v_p, "showValidity")?;
+    return Ok((adapters::port("framework.element", &[v_Component.clone(), merge_list(&[v_p.clone(), obj_lit(vec![("showValidity", (if (truthy(&v_t_10)) { v_t_10.clone() } else { v_showValidity.clone() })), ("onChange", v_onChange.clone())]), (if (truthy(&v_values)) { v_values.clone() } else { obj(vec![]) })])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4352,27 +3364,19 @@ pub fn p_extractValue_extractValue_lambda_51(bound: &[V], args: &[V]) -> R {
 pub fn p_UIStore_UIStore_value_lambda_52(bound: &[V], args: &[V]) -> R {
     let v_this = args.get(0).unwrap_or(&V::Undef);
     let mut v_values: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     v_values = member(v_this, &crate::lit!("values"))?;
-    v_port_1 = adapters::port("immutable.Map.isMap", &[v_values.clone()], "Map.isMap")?;
-    v_t_3 = v_port_1.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_3)))) {
-        v_port_2 = adapters::port("immutable.List.isList", &[v_values.clone()], "List.isList")?;
-        v_t_3 = v_port_2.clone();
+    v_t_3 = (adapters::port("immutable.Map.isMap", &[v_values.clone()], "Map.isMap")?);
+    if !(truthy(&v_t_3)) {
+        v_t_3 = (adapters::port("immutable.List.isList", &[v_values.clone()], "List.isList")?);
     }
     v_t_5 = v_t_3.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_5)))) {
-        v_port_4 = adapters::port("immutable.Record.isRecord", &[v_values.clone()], "Record.isRecord")?;
-        v_t_5 = v_port_4.clone();
+    if !(truthy(&v_t_5)) {
+        v_t_5 = (adapters::port("immutable.Record.isRecord", &[v_values.clone()], "Record.isRecord")?);
     }
-    if truthy(&V::Bool(truthy(&v_t_5))) {
-        v_port_6 = adapters::port("immutable.toJS", &[v_values.clone()], "values.toJS")?;
-        return Ok(v_port_6.clone());
+    if (truthy(&v_t_5)) {
+        return Ok((adapters::lib_method("immutable.toJS", &[v_values.clone()], "values.toJS")?));
     } else {
         return Ok(v_values.clone());
     }
@@ -4412,9 +3416,7 @@ pub fn p_UIStore_UIStore_value_lambda_55(bound: &[V], args: &[V]) -> R {
 pub fn p_UIStore_UIStore_value_lambda_56(bound: &[V], args: &[V]) -> R {
     let v_this = args.get(0).unwrap_or(&V::Undef);
     let v_storeKeys = args.get(1).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
-    v_r_1 = p_getValues_getValues(&[], &[(*v_storeKeys).clone(), (*v_this).clone()])?;
-    return Ok(v_r_1.clone());
+    return Ok((p_getValues_getValues(&[], &[(*v_storeKeys).clone(), (*v_this).clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4425,10 +3427,8 @@ pub fn p_UIStore_UIStore_value_lambda_57(bound: &[V], args: &[V]) -> R {
     let v_this = args.get(0).unwrap_or(&V::Undef);
     let v_storeKeys = args.get(1).unwrap_or(&V::Undef);
     let mut v_called_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
     v_called_1 = method_call(v_this, &crate::lit!("getValidity"), &[], false, false, "this.getValidity")?;
-    v_r_2 = p_getValidity_getValidity(&[], &[(*v_storeKeys).clone(), v_called_1.clone()])?;
-    return Ok(v_r_2.clone());
+    return Ok((p_getValidity_getValidity(&[], &[(*v_storeKeys).clone(), v_called_1.clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4436,19 +3436,16 @@ pub fn p_UIStore_UIStore_value_lambda_57(bound: &[V], args: &[V]) -> R {
 /// UIStore_addNestKey_lambda_58 (packages/react/src/UIStore/UIStore.ts)
 /// @origin @ui-schema/react@0.0.0/UIStore/UIStore.ts:161#UIStore_addNestKey_lambda_58
 pub fn p_UIStore_addNestKey_lambda_58(bound: &[V], args: &[V]) -> R {
-    let mut v_nk = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_sk = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
-    let mut v_i = if bound.is_empty() { arg(args, 2) } else { arg(args, 2) };
+    let ao_undef = V::Undef;
+    let v_nk: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let v_sk: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
+    let v_i: &V = (if bound.is_empty() { args.get(2) } else { args.get(2) }).unwrap_or(&ao_undef);
     let mut v_maxI = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 0) };
     let mut v_storeKeysNestedKey = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 1) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&v_i, &v_maxI))) {
-        v_port_1 = adapters::port("immutable.push", &[v_nk.clone(), v_sk.clone()], "nk.push")?;
-        return Ok(v_port_1.clone());
+    if (strict_eq(&v_i, &v_maxI)) {
+        return Ok((adapters::lib_method("immutable.push", &[v_nk.clone(), v_sk.clone()], "nk.push")?));
     } else {
-        v_port_2 = adapters::port("immutable.push", &[v_nk.clone(), v_sk.clone(), v_storeKeysNestedKey.clone()], "nk.push")?;
-        return Ok(v_port_2.clone());
+        return Ok((adapters::lib_method("immutable.push", &[v_nk.clone(), v_sk.clone(), v_storeKeysNestedKey.clone()], "nk.push")?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4458,7 +3455,7 @@ pub fn p_UIStore_addNestKey_lambda_58(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/UIStore/UIStoreProvider.tsx:23#UIStoreProvider_UIConfigProvider_lambda_59
 pub fn p_UIStoreProvider_UIConfigProvider_lambda_59(bound: &[V], args: &[V]) -> R {
     let mut v_props = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    return Ok(merge_maps(&arr(vec![v_props.clone()]))?);
+    return Ok(merge_list(&[v_props.clone()])?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4483,7 +3480,7 @@ pub fn p_UIStoreProvider_UIConfigContextObj_value(bound: &[V], args: &[V]) -> R 
 /// @origin @ui-schema/react@0.0.0/UIStoreActions/UIStoreActionsProvider.tsx:19#UIStoreActionsProvider_UIStoreActionsProvider_lambda_60
 pub fn p_UIStoreActionsProvider_UIStoreActionsProvider_lambda_60(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    return Ok(obj(vec![("onChange", v_onChange.clone())]));
+    return Ok(obj_lit(vec![("onChange", v_onChange.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4507,28 +3504,20 @@ pub fn p_UIStoreActionsProvider_UIStoreActionsContextObj_value(bound: &[V], args
 /// useIsomorphicLayoutEffect (made once)
 /// @origin @ui-schema/react@0.0.0/Utils/useDebounceValue/useDebounceValue.ts:3#useIsomorphicLayoutEffect (made once)
 pub fn p_useDebounceValue_useIsomorphicLayoutEffect_value(bound: &[V], args: &[V]) -> R {
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_t_6: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("useDebounceValue_useIsomorphicLayoutEffect_value"))?) {
         return Ok(property(&v_app, &crate::lit!("useDebounceValue_useIsomorphicLayoutEffect_value"))?);
     } else {
-        v_port_1 = adapters::port("js.global.window", &[], "")?;
-        v_t_3 = not(&is_undefined(&v_port_1));
+        v_t_3 = not(&is_undefined(&(adapters::port("js.global.window", &[], "")?)));
         if truthy(&v_t_3) {
-            v_port_2 = adapters::port("js.global.window", &[], "")?;
-            v_t_3 = not(&is_undefined(&member(&v_port_2, &crate::lit!("document"))?));
+            v_t_3 = not(&is_undefined(&member_lit(&(adapters::port("js.global.window", &[], "")?), "document")?));
         }
-        if truthy(&V::Bool(truthy(&v_t_3))) {
-            v_port_4 = adapters::port("react.value.useLayoutEffect", &[], "")?;
-            v_t_6 = v_port_4.clone();
+        if (truthy(&v_t_3)) {
+            v_t_6 = (adapters::port("react.value.useLayoutEffect", &[], "")?);
         } else {
-            v_port_5 = adapters::port("react.value.useEffect", &[], "")?;
-            v_t_6 = v_port_5.clone();
+            v_t_6 = (adapters::port("react.value.useEffect", &[], "")?);
         }
         let _ = put(&v_app, &crate::lit!("useDebounceValue_useIsomorphicLayoutEffect_value"), v_t_6.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("useDebounceValue_useIsomorphicLayoutEffect_value"))?);
@@ -4544,7 +3533,7 @@ pub fn p_useDebounceValue_useDebounceValue_lambda_61(bound: &[V], args: &[V]) ->
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_timer = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setBounceVal, &[obj(vec![("changed", V::Bool(false)), ("value", v_value.clone())])], "setBounceVal")?;
+    v_called_1 = call_text(&v_setBounceVal, &[obj_lit(vec![("changed", V::Bool(false)), ("value", v_value.clone())])], "setBounceVal")?;
     return Ok(proc_value(p_useDebounceValue_useDebounceValue_lambda_61_lambda_237, vec![v_timer.clone()], ""));
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4558,7 +3547,7 @@ pub fn p_useDebounceValue_useDebounceValue_lambda_62(bound: &[V], args: &[V]) ->
     let mut v_setter = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_debounceTime = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_port_1: V = V::Undef;
-    if truthy(&{ let t = is_undefined(&member(&v_bounceVal, &crate::lit!("value"))?); if truthy(&t) { t } else { not(&V::Bool(truthy(&member(&v_bounceVal, &crate::lit!("changed"))?))) } }) {
+    if (matches!(member_lit(&v_bounceVal, "value")?, V::Undef) || !(truthy(&member_lit(&v_bounceVal, "changed")?))) {
         return Ok(V::Undef);
     } else {
         v_port_1 = adapters::port("js.setTimeout", &[proc_value(p_useDebounceValue_useDebounceValue_lambda_62_lambda_238, vec![v_setter.clone(), v_bounceVal.clone()], ""), v_debounceTime.clone()], "setTimeout")?;
@@ -4572,17 +3561,18 @@ pub fn p_useDebounceValue_useDebounceValue_lambda_62(bound: &[V], args: &[V]) ->
 /// useDebounceValue_useDebounceValue_lambda_63 (packages/react/src/Utils/useDebounceValue/useDebounceValue.ts)
 /// @origin @ui-schema/react@0.0.0/Utils/useDebounceValue/useDebounceValue.ts:43#useDebounceValue_useDebounceValue_lambda_63
 pub fn p_useDebounceValue_useDebounceValue_lambda_63(bound: &[V], args: &[V]) -> R {
-    let mut v_currentVal = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_currentVal: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_bounceVal = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_timer = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_setter = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
     let mut v_port_1: V = V::Undef;
     let mut v_called_2: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&member(&v_bounceVal, &crate::lit!("value"))?, &v_currentVal))) {
+    if (strict_eq(&member_lit(&v_bounceVal, "value")?, &v_currentVal)) {
         return Ok(V::Undef);
     } else {
-        v_port_1 = adapters::port("js.clearTimeout", &[member(&v_timer, &crate::lit!("current"))?], "clearTimeout")?;
-        v_called_2 = call_text(&v_setter, &[member(&v_bounceVal, &crate::lit!("value"))?], "setter")?;
+        v_port_1 = adapters::port("js.clearTimeout", &[member_lit(&v_timer, "current")?], "clearTimeout")?;
+        v_called_2 = call_text(&v_setter, &[member_lit(&v_bounceVal, "value")?], "setter")?;
         return Ok(V::Undef);
     }
     #[allow(unreachable_code)]
@@ -4592,10 +3582,11 @@ pub fn p_useDebounceValue_useDebounceValue_lambda_63(bound: &[V], args: &[V]) ->
 /// useDebounceValue_useDebounceValue_lambda_64 (packages/react/src/Utils/useDebounceValue/useDebounceValue.ts)
 /// @origin @ui-schema/react@0.0.0/Utils/useDebounceValue/useDebounceValue.ts:49#useDebounceValue_useDebounceValue_lambda_64
 pub fn p_useDebounceValue_useDebounceValue_lambda_64(bound: &[V], args: &[V]) -> R {
-    let mut v_nextVal = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_nextVal: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_setBounceVal = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setBounceVal, &[obj(vec![("changed", V::Bool(true)), ("value", v_nextVal.clone())])], "setBounceVal")?;
+    v_called_1 = call_text(&v_setBounceVal, &[obj_lit(vec![("changed", V::Bool(true)), ("value", v_nextVal.clone())])], "setBounceVal")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4609,7 +3600,7 @@ pub fn p_ValidityReporter_ValidityReporter_lambda_65(bound: &[V], args: &[V]) ->
     let mut v_realValid = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_errorsRef = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("type", crate::lit!("set")), ("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("valid")])), ("data", obj(vec![("valid", obj(vec![("valid", v_realValid.clone()), ("errors", v_errorsRef.clone())]))]))])], "onChange")?;
+    v_called_1 = call_text(&v_onChange, &[obj_lit(vec![("type", crate::lit!("set")), ("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("valid")])), ("data", obj_lit(vec![("valid", obj_lit(vec![("valid", v_realValid.clone()), ("errors", v_errorsRef.clone())]))]))])], "onChange")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -4630,9 +3621,7 @@ pub fn p_ValidityReporter_ValidityReporter_lambda_66(bound: &[V], args: &[V]) ->
 pub fn p_NextPlugin_useNext_lambda_67(bound: &[V], args: &[V]) -> R {
     let mut v_WidgetRenderer = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_widgetPlugins = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_r_1: V = V::Undef;
-    v_r_1 = p_NextPlugin_makeNext(&[], &[v_WidgetRenderer.clone(), v_widgetPlugins.clone()])?;
-    return Ok(v_r_1.clone());
+    return Ok((p_NextPlugin_makeNext(&[], &[v_WidgetRenderer.clone(), v_widgetPlugins.clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4641,9 +3630,7 @@ pub fn p_NextPlugin_useNext_lambda_67(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/WidgetEngine/NextPlugin.tsx:71#NextPlugin_makeNext_lambda_68
 pub fn p_NextPlugin_makeNext_lambda_68(bound: &[V], args: &[V]) -> R {
     let mut v_i = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("js.new.Error", &[add(&add(&crate::lit!("WidgetPlugin overflow, no plugin at "), &string_of(&add(&v_i, &n(1.0_f64))?)?)?, &crate::lit!("."))?], "")?;
-    return Err(v_port_1.clone());
+    return Err((adapters::port("js.new.Error", &[add(&add(&crate::lit!("WidgetPlugin overflow, no plugin at "), &string_of(&add(&v_i, &n(1.0_f64))?)?)?, &crate::lit!("."))?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4651,12 +3638,11 @@ pub fn p_NextPlugin_makeNext_lambda_68(bound: &[V], args: &[V]) -> R {
 /// NextPlugin_makeNext_lambda_69 (packages/react/src/WidgetEngine/NextPlugin.tsx)
 /// @origin @ui-schema/react@0.0.0/WidgetEngine/NextPlugin.tsx:76#NextPlugin_makeNext_lambda_69
 pub fn p_NextPlugin_makeNext_lambda_69(bound: &[V], args: &[V]) -> R {
-    let mut v_props = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_props: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_Next = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_NextNextComponent = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("framework.element", &[v_Next.clone(), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Next", v_NextNextComponent.clone())])]))?], "")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("framework.element", &[v_Next.clone(), merge_then(&[v_props.clone()], vec![("Next", v_NextNextComponent.clone())])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4664,9 +3650,7 @@ pub fn p_NextPlugin_makeNext_lambda_69(bound: &[V], args: &[V]) -> R {
 /// NextPlugin_makeNext_lambda_70 (packages/react/src/WidgetEngine/NextPlugin.tsx)
 /// @origin @ui-schema/react@0.0.0/WidgetEngine/NextPlugin.tsx:95#NextPlugin_makeNext_lambda_70
 pub fn p_NextPlugin_makeNext_lambda_70(bound: &[V], args: &[V]) -> R {
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("js.new.Error", &[crate::lit!("WidgetPlugin overflow, no plugins and no WidgetRenderer.")], "")?;
-    return Err(v_port_1.clone());
+    return Err((adapters::port("js.new.Error", &[crate::lit!("WidgetPlugin overflow, no plugins and no WidgetRenderer.")], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4677,11 +3661,9 @@ pub fn p_WidgetRenderer_WidgetRenderer_lambda_71(bound: &[V], args: &[V]) -> R {
     let mut v_onErrors = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_currentErrors = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_t_2: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
     v_t_2 = v_onErrors.clone();
-    if truthy(&V::Bool(truthy(&v_t_2))) {
-        v_called_1 = call_text(&v_onErrors, &[v_currentErrors.clone()], "onErrors")?;
-        v_t_2 = v_called_1.clone();
+    if (truthy(&v_t_2)) {
+        v_t_2 = (call_text(&v_onErrors, &[v_currentErrors.clone()], "onErrors")?);
     }
     return Ok(v_t_2.clone());
     #[allow(unreachable_code)]
@@ -4705,37 +3687,35 @@ pub fn p_WidgetRenderer_WidgetRenderer_lambda_72(bound: &[V], args: &[V]) -> R {
     let mut v_called_6: V = V::Undef;
     let mut v_t_7: V = V::Undef;
     let mut v_e: V = V::Undef;
-    let mut v_is_8: V = V::Undef;
     v_Widget = V::Null;
-    if truthy(&V::Bool(truthy(&v_isVirtual))) {
-        v_t_1 = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("VirtualRenderer"))? });
-        v_Widget = (if truthy(&V::Bool(truthy(&v_t_1))) { v_t_1.clone() } else { V::Null });
-    } else if truthy(&V::Bool(truthy(&v_WidgetOverride))) {
+    if (truthy(&v_isVirtual)) {
+        v_t_1 = (if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "VirtualRenderer")? });
+        v_Widget = (if (truthy(&v_t_1)) { v_t_1.clone() } else { V::Null });
+    } else if (truthy(&v_WidgetOverride)) {
         v_Widget = v_WidgetOverride.clone();
     } else {
-        v_t_2 = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("matchWidget"))? });
-        v_matchWidgetFn = (if truthy(&V::Bool(truthy(&v_t_2))) { v_t_2.clone() } else { declared_value(proc_value(p_matchWidget_matchWidget, vec![], "matchWidget"), p_matchWidget_matchWidget as ProcFn) });
-        v_widgets = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("widgets"))? });
+        v_t_2 = (if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "matchWidget")? });
+        v_matchWidgetFn = (if (truthy(&v_t_2)) { v_t_2.clone() } else { declared_value(proc_value(p_matchWidget_matchWidget, vec![], "matchWidget"), p_matchWidget_matchWidget as ProcFn) });
+        v_widgets = (if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "widgets")? });
         v_caught_3 = V::Null;
-        if truthy(&V::Bool(true)) {
-            match call_text(&v_matchWidgetFn, &[obj(vec![("widgetName", v_widgetName.clone()), ("schemaType", v_schemaType.clone()), ("widgets", v_widgets.clone())])], "matchWidgetFn") { Ok(x) => { v_called_6 = x; } Err(e) => { v_caught_3 = e; } }
-            if truthy(&V::Bool(!strict_eq(&v_caught_3, &V::Null))) {
+        if (true) {
+            match call_text(&v_matchWidgetFn, &[obj_lit(vec![("widgetName", v_widgetName.clone()), ("schemaType", v_schemaType.clone()), ("widgets", v_widgets.clone())])], "matchWidgetFn") { Ok(x) => { v_called_6 = x; } Err(e) => { v_caught_3 = e; } }
+            if (!strict_eq(&v_caught_3, &V::Null)) {
             } else {
-                v_t_7 = (if truthy(&{ let t = V::Bool(strict_eq(&v_called_6, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_called_6) } }) { V::Undef } else { member(&v_called_6, &crate::lit!("Widget"))? });
-                v_Widget = (if truthy(&V::Bool(truthy(&v_t_7))) { v_t_7.clone() } else { V::Null });
+                v_t_7 = (if ((strict_eq(&v_called_6, &V::Null)) || matches!(v_called_6, V::Undef)) { V::Undef } else { member_lit(&v_called_6, "Widget")? });
+                v_Widget = (if (truthy(&v_t_7)) { v_t_7.clone() } else { V::Null });
             }
         }
-        if truthy(&V::Bool(!strict_eq(&v_caught_3, &V::Null))) {
-            v_e = (if truthy(&V::Bool(strict_eq(&kind_of(&v_caught_3), &crate::lit!("error")))) { get(&v_caught_3, "value")? } else { v_caught_3.clone() });
-            v_is_8 = Ok::<V, V>(V::Bool(is_instance(&v_e, "ErrorNoWidgetMatches_ErrorNoWidgetMatches")))?;
-            if truthy(&v_is_8) {
-                return Ok(obj(vec![("Widget", V::Null), ("error", v_e.clone())]));
+        if (!strict_eq(&v_caught_3, &V::Null)) {
+            v_e = (if (kind_is(&v_caught_3, "error")) { get(&v_caught_3, "value")? } else { v_caught_3.clone() });
+            if truthy(&(Ok::<V, V>(V::Bool(is_instance(&v_e, "ErrorNoWidgetMatches_ErrorNoWidgetMatches")))?)) {
+                return Ok(obj_lit(vec![("Widget", V::Null), ("error", v_e.clone())]));
             } else {
                 return Err(v_e.clone());
             }
         }
     }
-    return Ok(obj(vec![("Widget", v_Widget.clone())]));
+    return Ok(obj_lit(vec![("Widget", v_Widget.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4743,33 +3723,26 @@ pub fn p_WidgetRenderer_WidgetRenderer_lambda_72(bound: &[V], args: &[V]) -> R {
 /// useSchemaCombine_handleSchemaCombine_lambda_73 (packages/react/src/CombiningHandler/useSchemaCombine.ts)
 /// @origin @ui-schema/react@0.0.0/CombiningHandler/useSchemaCombine.ts:19#useSchemaCombine_handleSchemaCombine_lambda_73
 pub fn p_useSchemaCombine_handleSchemaCombine_lambda_73(bound: &[V], args: &[V]) -> R {
-    let mut v_subSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_subSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_validate = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_scope_1 = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
     let mut v_left_5: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_port_4: V = V::Undef;
     let mut v_r_6: V = V::Undef;
     let mut v_r_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     let mut v_allOf1: V = V::Undef;
     let mut v_port_9: V = V::Undef;
-    v_left_5 = member(&v_scope_1, &crate::lit!("schema"))?;
-    v_port_1 = adapters::port("immutable.delete", &[v_subSchema.clone(), crate::lit!("if")], "subSchema.delete")?;
-    v_port_2 = adapters::port("immutable.delete", &[v_port_1.clone(), crate::lit!("else")], "")?;
-    v_port_3 = adapters::port("immutable.delete", &[v_port_2.clone(), crate::lit!("then")], "")?;
-    v_port_4 = adapters::port("immutable.delete", &[v_port_3.clone(), crate::lit!("allOf")], "")?;
+    v_left_5 = member_lit(&v_scope_1, "schema")?;
+    v_port_4 = adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[v_subSchema.clone(), crate::lit!("if")], "subSchema.delete")?), crate::lit!("else")], "")?), crate::lit!("then")], "")?), crate::lit!("allOf")], "")?;
     v_r_6 = p_mergeSchema_mergeSchema(&[], &[v_left_5.clone(), v_port_4.clone()])?;
     let _ = put(&v_scope_1, &crate::lit!("schema"), v_r_6.clone()).map(|_| V::Null)?;
-    v_r_7 = p_handleIfElseThen_handleIfElseThen(&[], &[v_subSchema.clone(), v_value.clone(), member(&v_scope_1, &crate::lit!("schema"))?, obj(vec![("validate", v_validate.clone())])])?;
+    v_r_7 = p_handleIfElseThen_handleIfElseThen(&[], &[v_subSchema.clone(), v_value.clone(), member_lit(&v_scope_1, "schema")?, obj_lit(vec![("validate", v_validate.clone())])])?;
     let _ = put(&v_scope_1, &crate::lit!("schema"), v_r_7.clone()).map(|_| V::Null)?;
-    v_port_8 = adapters::port("immutable.get", &[v_subSchema.clone(), crate::lit!("allOf")], "subSchema.get")?;
-    v_allOf1 = v_port_8.clone();
-    if truthy(&V::Bool(truthy(&v_allOf1))) {
-        v_port_9 = adapters::port("immutable.forEach", &[v_allOf1.clone(), proc_value(p_useSchemaCombine_handleSchemaCombine_lambda_73_lambda_242, vec![v_value.clone(), v_validate.clone(), v_scope_1.clone()], "")], "allOf1.forEach")?;
+    v_allOf1 = (adapters::lib_method("immutable.get", &[v_subSchema.clone(), crate::lit!("allOf")], "subSchema.get")?);
+    if (truthy(&v_allOf1)) {
+        v_port_9 = adapters::lib_method("immutable.forEach", &[v_allOf1.clone(), proc_value(p_useSchemaCombine_handleSchemaCombine_lambda_73_lambda_242, vec![v_value.clone(), v_validate.clone(), v_scope_1.clone()], "")], "allOf1.forEach")?;
     }
     return Ok(V::Undef);
     #[allow(unreachable_code)]
@@ -4783,24 +3756,18 @@ pub fn p_useSchemaCombine_useSchemaCombine_lambda_74(bound: &[V], args: &[V]) ->
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_t_4: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
     let mut v_t_6: V = V::Undef;
     v_t_4 = v_validate.clone();
-    if truthy(&V::Bool(truthy(&v_t_4))) {
-        v_port_1 = adapters::port("immutable.Map.isMap", &[v_value.clone()], "Map.isMap")?;
-        v_t_3 = v_port_1.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_3)))) {
-            v_port_2 = adapters::port("immutable.OrderedMap.isOrderedMap", &[v_value.clone()], "OrderedMap.isOrderedMap")?;
-            v_t_3 = v_port_2.clone();
+    if (truthy(&v_t_4)) {
+        v_t_3 = (adapters::port("immutable.Map.isMap", &[v_value.clone()], "Map.isMap")?);
+        if !(truthy(&v_t_3)) {
+            v_t_3 = (adapters::port("immutable.OrderedMap.isOrderedMap", &[v_value.clone()], "OrderedMap.isOrderedMap")?);
         }
         v_t_4 = v_t_3.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_4))) {
-        v_r_5 = p_useSchemaCombine_handleSchemaCombine(&[], &[v_validate.clone(), v_schema.clone(), v_value.clone()])?;
-        v_t_6 = v_r_5.clone();
+    if (truthy(&v_t_4)) {
+        v_t_6 = (p_useSchemaCombine_handleSchemaCombine(&[], &[v_validate.clone(), v_schema.clone(), v_value.clone()])?);
     } else {
         v_t_6 = v_schema.clone();
     }
@@ -4819,15 +3786,15 @@ pub fn p_DefaultHandler_DefaultHandler_lambda_75(bound: &[V], args: &[V]) -> R {
     let mut v_storeKeys = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_called_1: V = V::Undef;
     let mut v_called_2: V = V::Undef;
-    if truthy(&V::Bool(truthy(&v_defaultHandled))) {
+    if (truthy(&v_defaultHandled)) {
         return Ok(V::Undef);
-    } else if truthy(&is_undefined(&v_defaultVal)) {
+    } else if matches!(v_defaultVal, V::Undef) {
         return Ok(V::Undef);
     } else {
-        if truthy(&is_undefined(&member(&v_valRef, &crate::lit!("current"))?)) {
-            v_called_1 = call_text(&v_onChange, &[obj(vec![("type", crate::lit!("update")), ("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value"), crate::lit!("internal")])), ("updater", proc_value(p_DefaultHandler_DefaultHandler_lambda_75_lambda_244, vec![v_defaultVal.clone()], "updater"))])], "onChange")?;
+        if matches!(member_lit(&v_valRef, "current")?, V::Undef) {
+            v_called_1 = call_text(&v_onChange, &[obj_lit(vec![("type", crate::lit!("update")), ("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value"), crate::lit!("internal")])), ("updater", proc_value(p_DefaultHandler_DefaultHandler_lambda_75_lambda_244, vec![v_defaultVal.clone()], "updater"))])], "onChange")?;
         } else {
-            v_called_2 = call_text(&v_onChange, &[obj(vec![("type", crate::lit!("update")), ("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("internal")])), ("updater", proc_value(p_DefaultHandler_DefaultHandler_lambda_75_lambda_245, vec![], "updater"))])], "onChange")?;
+            v_called_2 = call_text(&v_onChange, &[obj_lit(vec![("type", crate::lit!("update")), ("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("internal")])), ("updater", proc_value(p_DefaultHandler_DefaultHandler_lambda_75_lambda_245, vec![], "updater"))])], "onChange")?;
         }
         return Ok(V::Undef);
     }
@@ -4840,87 +3807,63 @@ pub fn p_DefaultHandler_DefaultHandler_lambda_75(bound: &[V], args: &[V]) -> R {
 pub fn p_DependentHandler_DependentRenderer(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_dependencies: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_dependentSchemas: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_dependentRequired: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_scope_7: V = V::Undef;
     let mut v_check_8: V = V::Undef;
-    let mut v_part_9: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
     let mut v_storeKeys: V = V::Undef;
     let mut v_r_11: V = V::Undef;
     let mut v_check_12: V = V::Undef;
-    let mut v_part_13: V = V::Undef;
     let mut v_store: V = V::Undef;
     let mut v_opt_15: V = V::Undef;
-    let mut v_called_14: V = V::Undef;
     let mut v_opt_17: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
     let mut v_t_20: V = V::Undef;
     let mut v_opt_19: V = V::Undef;
-    let mut v_called_18: V = V::Undef;
     let mut v_currentValues: V = V::Undef;
     let mut v_port_21: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("dependencies"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("dependencies"))?;
-    v_dependencies = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("dependentSchemas"))?;
-    v_dependentSchemas = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("dependentRequired"))?;
-    v_dependentRequired = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("Next"))?;
-    v_Next = v_part_5.clone();
-    v_port_6 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("dependencies"), crate::lit!("dependentSchemas"), crate::lit!("dependentRequired"), crate::lit!("Next")])], "")?;
-    v_props = v_port_6.clone();
+    v_dependencies = (member(v_arg_0, &crate::lit!("dependencies"))?);
+    v_dependentSchemas = (member(v_arg_0, &crate::lit!("dependentSchemas"))?);
+    v_dependentRequired = (member(v_arg_0, &crate::lit!("dependentRequired"))?);
+    v_Next = (member(v_arg_0, &crate::lit!("Next"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("dependencies"), crate::lit!("dependentSchemas"), crate::lit!("dependentRequired"), crate::lit!("Next")])], "")?);
     v_scope_7 = obj(vec![]);
     v_check_8 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_9 = member(&v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_9.clone();
-    v_part_10 = member(&v_props, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_10.clone();
+    v_schema = (member_lit(&v_props, "schema")?);
+    v_storeKeys = (member_lit(&v_props, "storeKeys")?);
     v_r_11 = p_UIStoreProvider_useUIStore(&[], &[])?;
     v_check_12 = destructure(&v_r_11, &crate::lit!("store"), &V::Null)?;
-    v_part_13 = member(&v_r_11, &crate::lit!("store"))?;
-    v_store = v_part_13.clone();
-    if truthy(&V::Bool(truthy(&member(&v_storeKeys, &crate::lit!("size"))?))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_store, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_store) } }) {
+    v_store = (member_lit(&v_r_11, "store")?);
+    if (truthy(&member_lit(&v_storeKeys, "size")?)) {
+        if ((strict_eq(&v_store, &V::Null)) || matches!(v_store, V::Undef)) {
             v_opt_15 = V::Undef;
         } else {
-            v_called_14 = method_call(&v_store, &crate::lit!("getValues"), &[], true, false, "store?.getValues")?;
-            v_opt_15 = v_called_14.clone();
+            v_opt_15 = (method_call(&v_store, &crate::lit!("getValues"), &[], true, false, "store?.getValues")?);
         }
-        if truthy(&{ let t = V::Bool(strict_eq(&v_store, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_store) } }) {
+        if ((strict_eq(&v_store, &V::Null)) || matches!(v_store, V::Undef)) {
             v_opt_17 = V::Undef;
-        } else if truthy(&{ let t = V::Bool(strict_eq(&v_opt_15, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_15) } }) {
+        } else if ((strict_eq(&v_opt_15, &V::Null)) || matches!(v_opt_15, V::Undef)) {
             v_opt_17 = V::Undef;
         } else {
-            v_port_16 = adapters::port("immutable.getIn", &[v_opt_15.clone(), v_storeKeys.clone()], "")?;
-            v_opt_17 = v_port_16.clone();
+            v_opt_17 = (adapters::lib_method("immutable.getIn", &[v_opt_15.clone(), v_storeKeys.clone()], "")?);
         }
         v_t_20 = v_opt_17.clone();
     } else {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_store, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_store) } }) {
+        if ((strict_eq(&v_store, &V::Null)) || matches!(v_store, V::Undef)) {
             v_opt_19 = V::Undef;
         } else {
-            v_called_18 = method_call(&v_store, &crate::lit!("getValues"), &[], true, false, "store?.getValues")?;
-            v_opt_19 = v_called_18.clone();
+            v_opt_19 = (method_call(&v_store, &crate::lit!("getValues"), &[], true, false, "store?.getValues")?);
         }
         v_t_20 = v_opt_19.clone();
     }
     v_currentValues = v_t_20.clone();
     v_port_21 = adapters::port("react.useMemo", &[proc_value(p_DependentHandler_DependentRenderer_lambda_246, vec![v_schema.clone(), v_currentValues.clone(), v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_scope_7.clone()], ""), arr(vec![v_currentValues.clone(), v_schema.clone(), v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone()])], "React.useMemo")?;
     let _ = put(&v_scope_7, &crate::lit!("parsedSchema"), v_port_21.clone()).map(|_| V::Null)?;
-    v_port_22 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_props.clone(), obj(vec![("schema", member(&v_scope_7, &crate::lit!("parsedSchema"))?)])]))?], "")?;
-    return Ok(v_port_22.clone());
+    return Ok((adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_then(&[v_props.clone()], vec![("schema", member_lit(&v_scope_7, "parsedSchema")?)])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4929,11 +3872,7 @@ pub fn p_DependentHandler_DependentRenderer(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/InjectSplitSchemaPlugin/InjectSplitSchemaPlugin.tsx:22#InjectSplitSchemaPlugin_InjectSplitSchemaPlugin_lambda_76
 pub fn p_InjectSplitSchemaPlugin_InjectSplitSchemaPlugin_lambda_76(bound: &[V], args: &[V]) -> R {
     let v_k = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
-    v_port_1 = adapters::port("js.String", &[(*v_k).clone()], "String")?;
-    v_r_2 = p_escapePointer_escapePointer(&[], &[v_port_1.clone()])?;
-    return Ok(v_r_2.clone());
+    return Ok((p_escapePointer_escapePointer(&[], &[(adapters::port("js.String", &[(*v_k).clone()], "String")?)])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4941,16 +3880,15 @@ pub fn p_InjectSplitSchemaPlugin_InjectSplitSchemaPlugin_lambda_76(bound: &[V], 
 /// ObjectRenderer_ObjectRendererBase_lambda_77 (packages/react/src/ObjectRenderer/ObjectRenderer.tsx)
 /// @origin @ui-schema/react@0.0.0/ObjectRenderer/ObjectRenderer.tsx:25#ObjectRenderer_ObjectRendererBase_lambda_77
 pub fn p_ObjectRenderer_ObjectRendererBase_lambda_77(bound: &[V], args: &[V]) -> R {
-    let mut v_childSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_childKey = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
+    let ao_undef = V::Undef;
+    let v_childSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let v_childKey: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
     let mut v_props = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 1) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 2) };
     let mut v_called_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     v_called_1 = method_call(&v_storeKeys, &crate::lit!("push"), &[v_childKey.clone()], false, false, "storeKeys.push")?;
-    v_port_2 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), merge_maps(&arr(vec![obj(vec![("key", v_childKey.clone())]), v_props.clone(), obj(vec![("schema", v_childSchema.clone()), ("parentSchema", v_schema.clone()), ("storeKeys", v_called_1.clone())])]))?], "")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), merge_then(&[obj_lit(vec![("key", v_childKey.clone())]), v_props.clone()], vec![("schema", v_childSchema.clone()), ("parentSchema", v_schema.clone()), ("storeKeys", v_called_1.clone())])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4960,21 +3898,15 @@ pub fn p_ObjectRenderer_ObjectRendererBase_lambda_77(bound: &[V], args: &[V]) ->
 pub fn p_parseRefs_parseRefs_lambda_78(bound: &[V], args: &[V]) -> R {
     let mut v_refPref = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_scope_2 = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     let mut v_v: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    if truthy(&is_undefined(&v_refPref)) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_refPref = v_port_1.clone();
+    if matches!(v_refPref, V::Undef) {
+        v_refPref = (adapters::port("immutable.List", &[], "List")?);
     }
-    v_port_2 = adapters::port("immutable.get", &[member(&v_scope_2, &crate::lit!("schema"))?, crate::lit!("version")], "schema.get")?;
-    v_v = (if truthy(&V::Bool(truthy(&v_port_2))) { v_port_2.clone() } else { crate::lit!("*") });
-    v_port_3 = adapters::port("immutable.contains", &[v_refPref.clone(), v_v.clone()], "")?;
-    if truthy(&not(&V::Bool(truthy(&v_port_3)))) {
-        v_port_4 = adapters::port("immutable.push", &[v_refPref.clone(), v_v.clone()], "")?;
-        v_refPref = v_port_4.clone();
+    v_port_2 = adapters::lib_method("immutable.get", &[member_lit(&v_scope_2, "schema")?, crate::lit!("version")], "schema.get")?;
+    v_v = (if (truthy(&v_port_2)) { v_port_2.clone() } else { crate::lit!("*") });
+    if !(truthy(&(adapters::lib_method("immutable.contains", &[v_refPref.clone(), v_v.clone()], "")?))) {
+        v_refPref = (adapters::lib_method("immutable.push", &[v_refPref.clone(), v_v.clone()], "")?);
     }
     return Ok(v_refPref.clone());
     #[allow(unreachable_code)]
@@ -4988,125 +3920,105 @@ pub fn p_parseRefs_parseRefsInConditionalKeywords(bound: &[V], args: &[V]) -> R 
     let v_context = args.get(1).unwrap_or(&V::Undef);
     let mut v_recursive = arg(args, 2);
     let mut v_pending = arg(args, 3);
-    let mut v_port_1: V = V::Undef;
     let mut v_scope_2: V = V::Undef;
-    let mut v_value_3: V = V::Undef;
     let mut v_list_4: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     let mut v_acc_6: V = V::Undef;
     let mut v_i_5: V = V::Undef;
     let mut v_keyword: V = V::Undef;
     let mut v_ret_8: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
     let mut v_schemaCond: V = V::Undef;
     let mut v_t_11: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_value_12: V = V::Undef;
     let mut v_t_13: V = V::Undef;
     let mut v_r_14: V = V::Undef;
     let mut v_resCheckSchema: V = V::Undef;
     let mut v_obj_15: V = V::Undef;
     let mut v_port_16: V = V::Undef;
     let mut v_obj_17: V = V::Undef;
-    let mut v_value_18: V = V::Undef;
     let mut v_r_19: V = V::Undef;
-    let mut v_value_20: V = V::Undef;
     let mut v_r_21: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
     let mut v_items: V = V::Undef;
     let mut v_t_24: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
     let mut v_r_25: V = V::Undef;
     let mut v_itemsSchema: V = V::Undef;
     let mut v_obj_26: V = V::Undef;
     let mut v_port_27: V = V::Undef;
     let mut v_obj_28: V = V::Undef;
-    if truthy(&is_undefined(&v_recursive)) {
+    if matches!(v_recursive, V::Undef) {
         v_recursive = V::Bool(false);
     }
-    if truthy(&is_undefined(&v_pending)) {
-        v_port_1 = adapters::port("immutable.Map", &[], "Map")?;
-        v_pending = v_port_1.clone();
+    if matches!(v_pending, V::Undef) {
+        v_pending = (adapters::port("immutable.Map", &[], "Map")?);
     }
     v_scope_2 = obj(vec![]);
-    let _ = put(&v_scope_2, &crate::lit!("res"), obj(vec![("schema", (*v_schema).clone()), ("pending", v_pending.clone())])).map(|_| V::Null)?;
-    v_value_3 = p_parseRefs_checkSchema_value(&[], &[])?;
-    v_list_4 = keys_of(&v_value_3)?;
-    if truthy(&{ let t = not(&V::Bool(strict_eq(&kind_of(&v_list_4), &crate::lit!("list")))); if truthy(&t) { not(&V::Bool(strict_eq(&kind_of(&property(&v_list_4, &crate::lit!("forEach"))?), &crate::lit!("function")))) } else { t } }) {
-        v_port_7 = adapters::port("js.new.TypeError", &[crate::lit!("Object.keys(checkSchema).forEach is not a function")], "")?;
-        return Err(v_port_7.clone());
+    let _ = put(&v_scope_2, &crate::lit!("res"), obj_lit(vec![("schema", (*v_schema).clone()), ("pending", v_pending.clone())])).map(|_| V::Null)?;
+    v_list_4 = keys_of(&(p_parseRefs_checkSchema_value(&[], &[])?))?;
+    if (!(kind_is(&v_list_4, "list")) && !(kind_is(&property(&v_list_4, &crate::lit!("forEach"))?, "function"))) {
+        return Err((adapters::port("js.new.TypeError", &[crate::lit!("Object.keys(checkSchema).forEach is not a function")], "")?));
     } else {
         v_acc_6 = V::Null;
         v_i_5 = n(1.0_f64);
         while truthy(&compare("le", &v_i_5, &count(&coalesce(&v_list_4, &arr(vec![])))?)?) {
             v_keyword = at(&v_list_4, &v_i_5)?;
             v_ret_8 = V::Null;
-            if truthy(&V::Bool(true)) {
+            if (true) {
             } else {
                 v_i_5 = add(&v_i_5, &n(1.0_f64))?;
                 continue;
             }
-            v_port_9 = adapters::port("immutable.get", &[member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("schema"))?, v_keyword.clone()], "res.schema.get")?;
-            v_schemaCond = v_port_9.clone();
+            v_schemaCond = (adapters::lib_method("immutable.get", &[member_lit(&member_lit(&v_scope_2, "res")?, "schema")?, v_keyword.clone()], "res.schema.get")?);
             v_t_11 = v_schemaCond.clone();
-            if truthy(&V::Bool(truthy(&v_t_11))) {
-                v_port_10 = adapters::port("immutable.Map.isMap", &[v_schemaCond.clone()], "Map.isMap")?;
-                v_t_11 = v_port_10.clone();
+            if (truthy(&v_t_11)) {
+                v_t_11 = (adapters::port("immutable.Map.isMap", &[v_schemaCond.clone()], "Map.isMap")?);
             }
-            if truthy(&V::Bool(truthy(&v_t_11))) {
+            if (truthy(&v_t_11)) {
             } else {
                 v_i_5 = add(&v_i_5, &n(1.0_f64))?;
                 continue;
             }
-            v_value_12 = p_parseRefs_checkSchema_value(&[], &[])?;
-            v_t_13 = member(&v_value_12, &v_keyword)?;
-            v_r_14 = p_parseRefs_parseRefs(&[], &[v_schemaCond.clone(), (*v_context).clone(), (if truthy(&V::Bool(truthy(&v_t_13))) { v_t_13.clone() } else { v_recursive.clone() }), member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("pending"))?])?;
-            if truthy(&V::Bool(strict_eq(&kind_of(&v_r_14), &crate::lit!("error")))) {
+            v_t_13 = member(&(p_parseRefs_checkSchema_value(&[], &[])?), &v_keyword)?;
+            v_r_14 = p_parseRefs_parseRefs(&[], &[v_schemaCond.clone(), (*v_context).clone(), (if (truthy(&v_t_13)) { v_t_13.clone() } else { v_recursive.clone() }), member_lit(&member_lit(&v_scope_2, "res")?, "pending")?])?;
+            if (kind_is(&v_r_14, "error")) {
             } else {
                 v_resCheckSchema = v_r_14.clone();
-                v_obj_15 = member(&v_scope_2, &crate::lit!("res"))?;
-                v_port_16 = adapters::port("immutable.set", &[member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("schema"))?, v_keyword.clone(), member(&v_resCheckSchema, &crate::lit!("schema"))?], "res.schema.set")?;
+                v_obj_15 = member_lit(&v_scope_2, "res")?;
+                v_port_16 = adapters::lib_method("immutable.set", &[member_lit(&member_lit(&v_scope_2, "res")?, "schema")?, v_keyword.clone(), member_lit(&v_resCheckSchema, "schema")?], "res.schema.set")?;
                 let _ = put(&v_obj_15, &crate::lit!("schema"), v_port_16.clone()).map(|_| V::Null)?;
-                v_obj_17 = member(&v_scope_2, &crate::lit!("res"))?;
-                let _ = put(&v_obj_17, &crate::lit!("pending"), member(&v_resCheckSchema, &crate::lit!("pending"))?).map(|_| V::Null)?;
+                v_obj_17 = member_lit(&v_scope_2, "res")?;
+                let _ = put(&v_obj_17, &crate::lit!("pending"), member_lit(&v_resCheckSchema, "pending")?).map(|_| V::Null)?;
                 v_i_5 = add(&v_i_5, &n(1.0_f64))?;
                 continue;
             }
             return Ok(v_r_14.clone());
         }
-        v_value_18 = p_parseRefs_checkConditionalNestedMapSchema_value(&[], &[])?;
-        v_r_19 = p_parseRefs_handleResolve(&[], &[v_value_18.clone(), proc_value(p_parseRefs_parseRefsInConditionalKeywords_lambda_247, vec![], ""), member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("schema"))?, (*v_context).clone(), V::Bool(true), member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("pending"))?])?;
-        if truthy(&V::Bool(strict_eq(&kind_of(&v_r_19), &crate::lit!("error")))) {
+        v_r_19 = p_parseRefs_handleResolve(&[], &[(p_parseRefs_checkConditionalNestedMapSchema_value(&[], &[])?), proc_value(p_parseRefs_parseRefsInConditionalKeywords_lambda_247, vec![], ""), member_lit(&member_lit(&v_scope_2, "res")?, "schema")?, (*v_context).clone(), V::Bool(true), member_lit(&member_lit(&v_scope_2, "res")?, "pending")?])?;
+        if (kind_is(&v_r_19, "error")) {
             return Ok(v_r_19.clone());
         } else {
             let _ = put(&v_scope_2, &crate::lit!("res"), v_r_19.clone()).map(|_| V::Null)?;
-            v_value_20 = p_parseRefs_checkConditionalNestedArraySchema_value(&[], &[])?;
-            v_r_21 = p_parseRefs_handleResolve(&[], &[v_value_20.clone(), proc_value(p_parseRefs_parseRefsInConditionalKeywords_lambda_248, vec![], ""), member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("schema"))?, (*v_context).clone(), v_recursive.clone(), member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("pending"))?])?;
-            if truthy(&V::Bool(strict_eq(&kind_of(&v_r_21), &crate::lit!("error")))) {
+            v_r_21 = p_parseRefs_handleResolve(&[], &[(p_parseRefs_checkConditionalNestedArraySchema_value(&[], &[])?), proc_value(p_parseRefs_parseRefsInConditionalKeywords_lambda_248, vec![], ""), member_lit(&member_lit(&v_scope_2, "res")?, "schema")?, (*v_context).clone(), v_recursive.clone(), member_lit(&member_lit(&v_scope_2, "res")?, "pending")?])?;
+            if (kind_is(&v_r_21, "error")) {
                 return Ok(v_r_21.clone());
             } else {
                 let _ = put(&v_scope_2, &crate::lit!("res"), v_r_21.clone()).map(|_| V::Null)?;
-                v_port_22 = adapters::port("immutable.get", &[member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("schema"))?, crate::lit!("items")], "res.schema.get")?;
-                v_items = v_port_22.clone();
+                v_items = (adapters::lib_method("immutable.get", &[member_lit(&member_lit(&v_scope_2, "res")?, "schema")?, crate::lit!("items")], "res.schema.get")?);
                 v_t_24 = v_items.clone();
-                if truthy(&V::Bool(truthy(&v_t_24))) {
-                    v_port_23 = adapters::port("immutable.Map.isMap", &[v_items.clone()], "Map.isMap")?;
-                    v_t_24 = v_port_23.clone();
+                if (truthy(&v_t_24)) {
+                    v_t_24 = (adapters::port("immutable.Map.isMap", &[v_items.clone()], "Map.isMap")?);
                 }
-                if truthy(&V::Bool(truthy(&v_t_24))) {
-                    v_r_25 = p_parseRefs_parseRefs(&[], &[v_items.clone(), (*v_context).clone(), v_recursive.clone(), member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("pending"))?])?;
-                    if truthy(&V::Bool(strict_eq(&kind_of(&v_r_25), &crate::lit!("error")))) {
+                if (truthy(&v_t_24)) {
+                    v_r_25 = p_parseRefs_parseRefs(&[], &[v_items.clone(), (*v_context).clone(), v_recursive.clone(), member_lit(&member_lit(&v_scope_2, "res")?, "pending")?])?;
+                    if (kind_is(&v_r_25, "error")) {
                         return Ok(v_r_25.clone());
                     } else {
                         v_itemsSchema = v_r_25.clone();
-                        v_obj_26 = member(&v_scope_2, &crate::lit!("res"))?;
-                        v_port_27 = adapters::port("immutable.set", &[member(&member(&v_scope_2, &crate::lit!("res"))?, &crate::lit!("schema"))?, crate::lit!("items"), member(&v_itemsSchema, &crate::lit!("schema"))?], "res.schema.set")?;
+                        v_obj_26 = member_lit(&v_scope_2, "res")?;
+                        v_port_27 = adapters::lib_method("immutable.set", &[member_lit(&member_lit(&v_scope_2, "res")?, "schema")?, crate::lit!("items"), member_lit(&v_itemsSchema, "schema")?], "res.schema.set")?;
                         let _ = put(&v_obj_26, &crate::lit!("schema"), v_port_27.clone()).map(|_| V::Null)?;
-                        v_obj_28 = member(&v_scope_2, &crate::lit!("res"))?;
-                        let _ = put(&v_obj_28, &crate::lit!("pending"), member(&v_itemsSchema, &crate::lit!("pending"))?).map(|_| V::Null)?;
+                        v_obj_28 = member_lit(&v_scope_2, "res")?;
+                        let _ = put(&v_obj_28, &crate::lit!("pending"), member_lit(&v_itemsSchema, "pending")?).map(|_| V::Null)?;
                     }
                 }
-                return Ok(member(&v_scope_2, &crate::lit!("res"))?);
+                return Ok(member_lit(&v_scope_2, "res")?);
             }
         }
     }
@@ -5121,29 +4033,23 @@ pub fn p_parseRefs_parseRefsInRenderingKeywords(bound: &[V], args: &[V]) -> R {
     let v_context = args.get(1).unwrap_or(&V::Undef);
     let mut v_recursive = arg(args, 2);
     let mut v_pending = arg(args, 3);
-    let mut v_port_1: V = V::Undef;
     let mut v_res: V = V::Undef;
-    let mut v_value_2: V = V::Undef;
     let mut v_r_3: V = V::Undef;
-    let mut v_value_4: V = V::Undef;
     let mut v_r_5: V = V::Undef;
-    if truthy(&is_undefined(&v_recursive)) {
+    if matches!(v_recursive, V::Undef) {
         v_recursive = V::Bool(false);
     }
-    if truthy(&is_undefined(&v_pending)) {
-        v_port_1 = adapters::port("immutable.Map", &[], "Map")?;
-        v_pending = v_port_1.clone();
+    if matches!(v_pending, V::Undef) {
+        v_pending = (adapters::port("immutable.Map", &[], "Map")?);
     }
-    v_res = obj(vec![("schema", (*v_schema).clone()), ("pending", v_pending.clone())]);
-    v_value_2 = p_parseRefs_checkNestedMapSchema_value(&[], &[])?;
-    v_r_3 = p_parseRefs_handleResolve(&[], &[v_value_2.clone(), proc_value(p_parseRefs_parseRefsInRenderingKeywords_lambda_249, vec![], ""), member(&v_res, &crate::lit!("schema"))?, (*v_context).clone(), v_recursive.clone(), member(&v_res, &crate::lit!("pending"))?])?;
-    if truthy(&V::Bool(strict_eq(&kind_of(&v_r_3), &crate::lit!("error")))) {
+    v_res = obj_lit(vec![("schema", (*v_schema).clone()), ("pending", v_pending.clone())]);
+    v_r_3 = p_parseRefs_handleResolve(&[], &[(p_parseRefs_checkNestedMapSchema_value(&[], &[])?), proc_value(p_parseRefs_parseRefsInRenderingKeywords_lambda_249, vec![], ""), member_lit(&v_res, "schema")?, (*v_context).clone(), v_recursive.clone(), member_lit(&v_res, "pending")?])?;
+    if (kind_is(&v_r_3, "error")) {
         return Ok(v_r_3.clone());
     } else {
         v_res = v_r_3.clone();
-        v_value_4 = p_parseRefs_checkNestedArraySchema_value(&[], &[])?;
-        v_r_5 = p_parseRefs_handleResolve(&[], &[v_value_4.clone(), proc_value(p_parseRefs_parseRefsInRenderingKeywords_lambda_250, vec![], ""), member(&v_res, &crate::lit!("schema"))?, (*v_context).clone(), v_recursive.clone(), member(&v_res, &crate::lit!("pending"))?])?;
-        if truthy(&V::Bool(strict_eq(&kind_of(&v_r_5), &crate::lit!("error")))) {
+        v_r_5 = p_parseRefs_handleResolve(&[], &[(p_parseRefs_checkNestedArraySchema_value(&[], &[])?), proc_value(p_parseRefs_parseRefsInRenderingKeywords_lambda_250, vec![], ""), member_lit(&v_res, "schema")?, (*v_context).clone(), v_recursive.clone(), member_lit(&v_res, "pending")?])?;
+        if (kind_is(&v_r_5, "error")) {
             return Ok(v_r_5.clone());
         } else {
             v_res = v_r_5.clone();
@@ -5157,23 +4063,18 @@ pub fn p_parseRefs_parseRefsInRenderingKeywords(bound: &[V], args: &[V]) -> R {
 /// resolveRef_resolveRef_lambda_79 (packages/react/src/ReferencingHandler/resolveRef.ts)
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/resolveRef.ts:69#resolveRef_resolveRef_lambda_79
 pub fn p_resolveRef_resolveRef_lambda_79(bound: &[V], args: &[V]) -> R {
-    let mut v_def = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_def: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_ref = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_called_4: V = V::Undef;
-    v_called_1 = method_call(&v_def, &crate::lit!("get"), &[crate::lit!("id")], false, false, "def.get")?;
-    v_t_3 = V::Bool(strict_eq(&v_called_1, &v_ref));
+    v_t_3 = V::Bool(strict_eq(&(method_call(&v_def, &crate::lit!("get"), &[crate::lit!("id")], false, false, "def.get")?), &v_ref));
     if truthy(&not(&v_t_3)) {
-        v_called_2 = method_call(&v_def, &crate::lit!("get"), &[crate::lit!("$id")], false, false, "def.get")?;
-        v_t_3 = V::Bool(strict_eq(&v_called_2, &v_ref));
+        v_t_3 = V::Bool(strict_eq(&(method_call(&v_def, &crate::lit!("get"), &[crate::lit!("$id")], false, false, "def.get")?), &v_ref));
     }
     v_t_5 = v_t_3.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_5)))) {
-        v_called_4 = method_call(&v_def, &crate::lit!("get"), &[crate::lit!("$anchor")], false, false, "def.get")?;
-        v_t_5 = V::Bool(strict_eq(&v_called_4, &substring(&v_ref, &n(2.0_f64), &V::Undef)?));
+    if !(truthy(&v_t_5)) {
+        v_t_5 = V::Bool(strict_eq(&(method_call(&v_def, &crate::lit!("get"), &[crate::lit!("$anchor")], false, false, "def.get")?), &substring(&v_ref, &n(2.0_f64), &V::Undef)?));
     }
     return Ok(v_t_5.clone());
     #[allow(unreachable_code)]
@@ -5184,29 +4085,19 @@ pub fn p_resolveRef_resolveRef_lambda_79(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/schemaRefUtils.ts:15#removeFragmentFromRevUrl
 pub fn p_schemaRefUtils_removeFragmentFromRevUrl(bound: &[V], args: &[V]) -> R {
     let v_url = args.get(0).unwrap_or(&V::Undef);
-    let mut v_called_2: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
     let mut v_t_7: V = V::Undef;
-    let mut v_called_4: V = V::Undef;
-    let mut v_called_5: V = V::Undef;
     let mut v_t_6: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    v_called_2 = method_call(v_url, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "url.indexOf")?;
-    if truthy(&V::Bool(!strict_eq(&v_called_2, &n(-1.0_f64)))) {
-        v_called_3 = method_call(v_url, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "url.indexOf")?;
-        v_t_7 = add(&v_called_3, &n(2.0_f64))?;
+    if (!strict_eq(&(method_call(v_url, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "url.indexOf")?), &n(-1.0_f64))) {
+        v_t_7 = add(&(method_call(v_url, &crate::lit!("indexOf"), &[crate::lit!("#/")], false, false, "url.indexOf")?), &n(2.0_f64))?;
     } else {
-        v_called_4 = method_call(v_url, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "url.indexOf")?;
-        if truthy(&V::Bool(!strict_eq(&v_called_4, &n(-1.0_f64)))) {
-            v_called_5 = method_call(v_url, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "url.indexOf")?;
-            v_t_6 = add(&v_called_5, &n(1.0_f64))?;
+        if (!strict_eq(&(method_call(v_url, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "url.indexOf")?), &n(-1.0_f64))) {
+            v_t_6 = add(&(method_call(v_url, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "url.indexOf")?), &n(1.0_f64))?;
         } else {
             v_t_6 = n(0.0_f64);
         }
         v_t_7 = v_t_6.clone();
     }
-    v_called_1 = method_call(v_url, &crate::lit!("slice"), &[v_t_7.clone()], false, false, "url.slice")?;
-    return Ok(v_called_1.clone());
+    return Ok((method_call(v_url, &crate::lit!("slice"), &[v_t_7.clone()], false, false, "url.slice")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -5214,36 +4105,31 @@ pub fn p_schemaRefUtils_removeFragmentFromRevUrl(bound: &[V], args: &[V]) -> R {
 /// useSchemaNetworkRef_useSchemaNetworkRef_lambda_80 (packages/react/src/ReferencingHandler/useSchemaNetworkRef.ts)
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/useSchemaNetworkRef.ts:34#useSchemaNetworkRef_useSchemaNetworkRef_lambda_80
 pub fn p_useSchemaNetworkRef_useSchemaNetworkRef_lambda_80(bound: &[V], args: &[V]) -> R {
-    let mut v_ref = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_ref: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_rootId = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_versions = if bound.is_empty() { arg(args, 2) } else { arg(args, 2) };
     let mut v_id = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 0) };
     let mut v_loader = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 1) };
     let mut v_r_1: V = V::Undef;
     let mut v_check_2: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_cleanUrl: V = V::Undef;
-    let mut v_called_4: V = V::Undef;
     let mut v_called_5: V = V::Undef;
-    let mut v_setting_6: V = V::Undef;
     let mut v_port_7: V = V::Undef;
-    if truthy(&is_undefined(&v_rootId)) {
+    if matches!(v_rootId, V::Undef) {
         v_rootId = crate::lit!("#");
     }
-    if truthy(&is_undefined(&v_versions)) {
+    if matches!(v_versions, V::Undef) {
         v_versions = V::Undef;
     }
-    v_r_1 = p_useSchemaNetworkRef_getUrls(&[], &[v_ref.clone(), (if truthy(&V::Bool(strict_eq(&v_rootId, &crate::lit!("#")))) { v_id.clone() } else { v_rootId.clone() })])?;
+    v_r_1 = p_useSchemaNetworkRef_getUrls(&[], &[v_ref.clone(), (if (strict_eq(&v_rootId, &crate::lit!("#"))) { v_id.clone() } else { v_rootId.clone() })])?;
     v_check_2 = destructure(&v_r_1, &crate::lit!("cleanUrl"), &V::Null)?;
-    v_part_3 = member(&v_r_1, &crate::lit!("cleanUrl"))?;
-    v_cleanUrl = v_part_3.clone();
-    if truthy(&{ let t = V::Bool(truthy(&v_loader)); if truthy(&t) { V::Bool(truthy(&v_cleanUrl)) } else { t } }) {
-        v_called_4 = call_text(&v_loader, &[v_cleanUrl.clone(), v_versions.clone()], "loader")?;
-        v_called_5 = method_call(&v_called_4, &crate::lit!("then"), &[], false, false, "")?;
+    v_cleanUrl = (member_lit(&v_r_1, "cleanUrl")?);
+    if ((truthy(&v_loader)) && (truthy(&v_cleanUrl))) {
+        v_called_5 = method_call(&(call_text(&v_loader, &[v_cleanUrl.clone(), v_versions.clone()], "loader")?), &crate::lit!("then"), &[], false, false, "")?;
     }
-    if truthy(&not(&V::Bool(truthy(&v_loader)))) {
-        v_setting_6 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-        if truthy(&V::Bool(strict_eq(&v_setting_6, &crate::lit!("development")))) {
+    if !(truthy(&v_loader)) {
+        if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
             v_port_7 = adapters::port("js.console.error", &[crate::lit!("ReferencingNetworkLoader `loadSchema` not defined, maybe missing `UIApiProvider`")], "console.error")?;
         }
     }
@@ -5255,86 +4141,69 @@ pub fn p_useSchemaNetworkRef_useSchemaNetworkRef_lambda_80(bound: &[V], args: &[
 /// useSchemaNetworkRef_useSchemaNetworkRef_lambda_81 (packages/react/src/ReferencingHandler/useSchemaNetworkRef.ts)
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/useSchemaNetworkRef.ts:48#useSchemaNetworkRef_useSchemaNetworkRef_lambda_81
 pub fn p_useSchemaNetworkRef_useSchemaNetworkRef_lambda_81(bound: &[V], args: &[V]) -> R {
-    let mut v_ref = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_ref: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_rootId = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut v_version = if bound.is_empty() { arg(args, 2) } else { arg(args, 2) };
     let mut v_id = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 0) };
     let mut v_currentSchemas = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 1) };
     let mut v_r_1: V = V::Undef;
     let mut v_check_2: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_cleanUrl: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_schemaUrl: V = V::Undef;
     let mut v_schema: V = V::Undef;
     let mut v_t_5: V = V::Undef;
     let mut v_t_8: V = V::Undef;
     let mut v_opt_7: V = V::Undef;
-    let mut v_called_6: V = V::Undef;
     let mut v_opt_10: V = V::Undef;
-    let mut v_called_9: V = V::Undef;
     let mut v_tmpSchema: V = V::Undef;
-    let mut v_r_11: V = V::Undef;
     let mut v_fragment: V = V::Undef;
-    let mut v_r_12: V = V::Undef;
     let mut v_t_15: V = V::Undef;
-    let mut v_left_14: V = V::Undef;
-    let mut v_called_13: V = V::Undef;
-    let mut v_setting_16: V = V::Undef;
     let mut v_called_17: V = V::Undef;
     let mut v_port_18: V = V::Undef;
-    if truthy(&is_undefined(&v_rootId)) {
+    if matches!(v_rootId, V::Undef) {
         v_rootId = crate::lit!("#");
     }
-    if truthy(&is_undefined(&v_version)) {
+    if matches!(v_version, V::Undef) {
         v_version = V::Undef;
     }
-    v_r_1 = p_useSchemaNetworkRef_getUrls(&[], &[v_ref.clone(), (if truthy(&V::Bool(strict_eq(&v_rootId, &crate::lit!("#")))) { v_id.clone() } else { v_rootId.clone() })])?;
+    v_r_1 = p_useSchemaNetworkRef_getUrls(&[], &[v_ref.clone(), (if (strict_eq(&v_rootId, &crate::lit!("#"))) { v_id.clone() } else { v_rootId.clone() })])?;
     v_check_2 = destructure(&v_r_1, &crate::lit!("cleanUrl"), &V::Null)?;
-    v_part_3 = member(&v_r_1, &crate::lit!("cleanUrl"))?;
-    v_cleanUrl = v_part_3.clone();
-    v_part_4 = member(&v_r_1, &crate::lit!("schemaUrl"))?;
-    v_schemaUrl = v_part_4.clone();
+    v_cleanUrl = (member_lit(&v_r_1, "cleanUrl")?);
+    v_schemaUrl = (member_lit(&v_r_1, "schemaUrl")?);
     v_schema = V::Null;
-    v_t_5 = V::Bool(strict_eq(&type_of(&v_cleanUrl), &crate::lit!("string")));
+    v_t_5 = V::Bool(type_is(&v_cleanUrl, "string"));
     v_t_8 = (if truthy(&v_t_5) { v_schemaUrl.clone() } else { v_t_5.clone() });
-    if truthy(&V::Bool(truthy(&v_t_8))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_currentSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_currentSchemas) } }) {
+    if (truthy(&v_t_8)) {
+        if ((strict_eq(&v_currentSchemas, &V::Null)) || matches!(v_currentSchemas, V::Undef)) {
             v_opt_7 = V::Undef;
         } else {
-            v_called_6 = method_call(&v_currentSchemas, &crate::lit!("has"), &[v_cleanUrl.clone()], true, false, "currentSchemas?.has")?;
-            v_opt_7 = v_called_6.clone();
+            v_opt_7 = (method_call(&v_currentSchemas, &crate::lit!("has"), &[v_cleanUrl.clone()], true, false, "currentSchemas?.has")?);
         }
         v_t_8 = v_opt_7.clone();
     }
-    if truthy(&V::Bool(truthy(&v_t_8))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_currentSchemas, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_currentSchemas) } }) {
+    if (truthy(&v_t_8)) {
+        if ((strict_eq(&v_currentSchemas, &V::Null)) || matches!(v_currentSchemas, V::Undef)) {
             v_opt_10 = V::Undef;
         } else {
-            v_called_9 = method_call(&v_currentSchemas, &crate::lit!("get"), &[v_cleanUrl.clone()], true, false, "currentSchemas?.get")?;
-            v_opt_10 = v_called_9.clone();
+            v_opt_10 = (method_call(&v_currentSchemas, &crate::lit!("get"), &[v_cleanUrl.clone()], true, false, "currentSchemas?.get")?);
         }
         v_tmpSchema = v_opt_10.clone();
-        v_r_11 = p_schemaRefUtils_getFragmentFromUrl(&[], &[v_schemaUrl.clone()])?;
-        v_fragment = v_r_11.clone();
-        if truthy(&{ let t = V::Bool(truthy(&v_tmpSchema)); if truthy(&t) { V::Bool(truthy(&v_fragment)) } else { t } }) {
-            v_r_12 = p_resolvePointer_resolvePointer(&[], &[add(&crate::lit!("#/"), &v_fragment)?, v_tmpSchema.clone()])?;
-            v_tmpSchema = v_r_12.clone();
+        v_fragment = (p_schemaRefUtils_getFragmentFromUrl(&[], &[v_schemaUrl.clone()])?);
+        if ((truthy(&v_tmpSchema)) && (truthy(&v_fragment))) {
+            v_tmpSchema = (p_resolvePointer_resolvePointer(&[], &[add(&crate::lit!("#/"), &v_fragment)?, v_tmpSchema.clone()])?);
         }
-        if truthy(&not(&V::Bool(truthy(&v_tmpSchema)))) {
+        if !(truthy(&v_tmpSchema)) {
             return Ok(V::Null);
         } else {
             v_t_15 = is_undefined(&v_version);
             if truthy(&not(&v_t_15)) {
-                v_left_14 = v_version.clone();
-                v_called_13 = method_call(&v_tmpSchema, &crate::lit!("get"), &[crate::lit!("version")], false, false, "tmpSchema.get")?;
-                v_t_15 = V::Bool(strict_eq(&v_left_14, &v_called_13));
+                v_t_15 = V::Bool(strict_eq(&(v_version.clone()), &(method_call(&v_tmpSchema, &crate::lit!("get"), &[crate::lit!("version")], false, false, "tmpSchema.get")?)));
             }
-            if truthy(&{ let t = V::Bool(truthy(&v_t_15)); if truthy(&t) { t } else { V::Bool(strict_eq(&v_version, &crate::lit!("*"))) } }) {
+            if ((truthy(&v_t_15)) || (strict_eq(&v_version, &crate::lit!("*")))) {
                 v_schema = v_tmpSchema.clone();
             } else {
-                v_setting_16 = crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?;
-                if truthy(&V::Bool(strict_eq(&v_setting_16, &crate::lit!("development")))) {
+                if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                     v_called_17 = method_call(&v_tmpSchema, &crate::lit!("get"), &[crate::lit!("version")], false, false, "tmpSchema.get")?;
                     v_port_18 = adapters::port("js.console.log", &[crate::lit!("getSchema.not-found-version"), v_ref.clone(), v_rootId.clone(), v_version.clone(), v_called_17.clone()], "console.log")?;
                 }
@@ -5355,8 +4224,8 @@ pub fn p_useSchemaRef_useSchemaRef_lambda_82(bound: &[V], args: &[V]) -> R {
     let mut v_getSchema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     let mut v_scope_1 = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_r_1: V = V::Undef;
-    v_r_1 = p_parseRefs_parseRefs(&[], &[member(&v_scope_1, &crate::lit!("schema"))?, obj(vec![("defs", v_definitions.clone()), ("root", (if truthy(&V::Bool(truthy(&v_isRoot))) { member(&v_scope_1, &crate::lit!("schema"))? } else { v_maybeRootSchema.clone() })), ("getLoadedSchema", v_getSchema.clone())]), V::Undef, V::Undef])?;
-    if truthy(&V::Bool(strict_eq(&kind_of(&v_r_1), &crate::lit!("error")))) {
+    v_r_1 = p_parseRefs_parseRefs(&[], &[member_lit(&v_scope_1, "schema")?, obj_lit(vec![("defs", v_definitions.clone()), ("root", (if (truthy(&v_isRoot)) { member_lit(&v_scope_1, "schema")? } else { v_maybeRootSchema.clone() })), ("getLoadedSchema", v_getSchema.clone())]), V::Undef, V::Undef])?;
+    if (kind_is(&v_r_1, "error")) {
         return Ok(v_r_1.clone());
     } else {
         return Ok(v_r_1.clone());
@@ -5371,7 +4240,7 @@ pub fn p_useSchemaRef_useSchemaRef_lambda_83(bound: &[V], args: &[V]) -> R {
     let mut v_refsPending = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_loadSchema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
-    if truthy(&compare("gt", &member(&v_refsPending, &crate::lit!("size"))?, &n(0.0_f64))?) {
+    if truthy(&compare("gt", &member_lit(&v_refsPending, "size")?, &n(0.0_f64))?) {
         v_called_1 = method_call(&v_refsPending, &crate::lit!("forEach"), &[proc_value(p_useSchemaRef_useSchemaRef_lambda_83_lambda_252, vec![v_loadSchema.clone()], "")], false, false, "refsPending.forEach")?;
     }
     return Ok(V::Undef);
@@ -5384,24 +4253,16 @@ pub fn p_useSchemaRef_useSchemaRef_lambda_83(bound: &[V], args: &[V]) -> R {
 pub fn p_SchemaLayer_SchemaLayerGroupBase(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_schema: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
     let mut v_children: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
     let mut v_onSchema: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
     let mut v_currentSchema: V = V::Undef;
     let mut v_port_6: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("schema"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("schema"))?;
-    v_schema = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("children"))?;
-    v_children = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("onSchema"))?;
-    v_onSchema = v_part_4.clone();
-    v_r_5 = p_useImmutable_useImmutable(&[], &[v_schema.clone()])?;
-    v_currentSchema = v_r_5.clone();
+    v_schema = (member(v_arg_0, &crate::lit!("schema"))?);
+    v_children = (member(v_arg_0, &crate::lit!("children"))?);
+    v_onSchema = (member(v_arg_0, &crate::lit!("onSchema"))?);
+    v_currentSchema = (p_useImmutable_useImmutable(&[], &[v_schema.clone()])?);
     v_port_6 = adapters::port("react.useEffect", &[proc_value(p_SchemaLayer_SchemaLayerGroupBase_lambda_253, vec![v_onSchema.clone(), v_currentSchema.clone()], ""), arr(vec![v_onSchema.clone(), v_currentSchema.clone()])], "React.useEffect")?;
     return Ok(v_children.clone());
     #[allow(unreachable_code)]
@@ -5414,7 +4275,7 @@ pub fn p_SchemaRootProvider_SchemaRootProviderBase_lambda_84(bound: &[V], args: 
     let mut v_id = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_further = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    return Ok(merge_maps(&arr(vec![obj(vec![("id", v_id.clone()), ("schema", v_schema.clone())]), v_further.clone()]))?);
+    return Ok(merge_list(&[obj_lit(vec![("id", v_id.clone()), ("schema", v_schema.clone())]), v_further.clone()])?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -5427,7 +4288,7 @@ pub fn p_SchemaRootProvider_SchemaRootContext_value(bound: &[V], args: &[V]) -> 
     if truthy(&has_own(&v_app, &crate::lit!("SchemaRootProvider_SchemaRootContext_value"))?) {
         return Ok(property(&v_app, &crate::lit!("SchemaRootProvider_SchemaRootContext_value"))?);
     } else {
-        v_port_1 = adapters::port("react.createContext", &[obj(vec![("id", V::Undef), ("schema", V::Undef)])], "React.createContext")?;
+        v_port_1 = adapters::port("react.createContext", &[obj_lit(vec![("id", V::Undef), ("schema", V::Undef)])], "React.createContext")?;
         let _ = put(&v_app, &crate::lit!("SchemaRootProvider_SchemaRootContext_value"), v_port_1.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("SchemaRootProvider_SchemaRootContext_value"))?);
     }
@@ -5438,28 +4299,23 @@ pub fn p_SchemaRootProvider_SchemaRootContext_value(bound: &[V], args: &[V]) -> 
 /// VirtualWidgetRenderer_VirtualArrayRenderer_lambda_85 (packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx)
 /// @origin @ui-schema/react@0.0.0/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:25#VirtualWidgetRenderer_VirtualArrayRenderer_lambda_85
 pub fn p_VirtualWidgetRenderer_VirtualArrayRenderer_lambda_85(bound: &[V], args: &[V]) -> R {
-    let mut v__val = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
+    let ao_undef = V::Undef;
+    let v__val: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let v_i: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
     let mut v_items = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
     let mut v_schema = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 1) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 2) };
     let mut v_virtualWidgets = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 3) };
     let mut v_binding = if bound.is_empty() { arg(args, 6) } else { bound_arg(bound, 4) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_t_3: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    v_port_1 = adapters::port("immutable.List.isList", &[v_items.clone()], "List.isList")?;
-    if truthy(&V::Bool(truthy(&v_port_1))) {
-        v_port_2 = adapters::port("immutable.get", &[v_items.clone(), v_i.clone()], "items.get")?;
-        v_t_3 = v_port_2.clone();
+    if (truthy(&(adapters::port("immutable.List.isList", &[v_items.clone()], "List.isList")?))) {
+        v_t_3 = (adapters::lib_method("immutable.get", &[v_items.clone(), v_i.clone()], "items.get")?);
     } else {
         v_t_3 = v_items.clone();
     }
-    v_port_4 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_i.clone()], "storeKeys.push")?;
-    v_port_5 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("key", v_i.clone()), ("schema", v_t_3.clone()), ("parentSchema", v_schema.clone()), ("storeKeys", v_port_4.clone()), ("virtualWidgets", v_virtualWidgets.clone()), ("binding", v_binding.clone()), ("isVirtual", V::Bool(true))])], "")?;
-    return Ok(v_port_5.clone());
+    v_port_4 = adapters::lib_method("immutable.push", &[v_storeKeys.clone(), v_i.clone()], "storeKeys.push")?;
+    return Ok((adapters::element(declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), &[("key", v_i.clone()), ("schema", v_t_3.clone()), ("parentSchema", v_schema.clone()), ("storeKeys", v_port_4.clone()), ("virtualWidgets", v_virtualWidgets.clone()), ("binding", v_binding.clone()), ("isVirtual", V::Bool(true))], &[], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -5467,33 +4323,24 @@ pub fn p_VirtualWidgetRenderer_VirtualArrayRenderer_lambda_85(bound: &[V], args:
 /// SchemaPluginsAdapter_schemaPluginsAdapterBuilder_lambda_86 (packages/react/src/SchemaPluginsAdapter/SchemaPluginsAdapter.tsx)
 /// @origin @ui-schema/react@0.0.0/SchemaPluginsAdapter/SchemaPluginsAdapter.tsx:9#SchemaPluginsAdapter_schemaPluginsAdapterBuilder_lambda_86
 pub fn p_SchemaPluginsAdapter_schemaPluginsAdapterBuilder_lambda_86(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_arg_0: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_schemaPlugins = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_Next: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_props: V = V::Undef;
     let mut v_r_4: V = V::Undef;
     let mut v_check_5: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
     let mut v_resource: V = V::Undef;
-    let mut v_r_7: V = V::Undef;
     let mut v_changedProps: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     v_check_1 = destructure(&v_arg_0, &crate::lit!("Next"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("Next"))?;
-    v_Next = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("Next")])], "")?;
-    v_props = v_port_3.clone();
+    v_Next = (member_lit(&v_arg_0, "Next")?);
+    v_props = (adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("Next")])], "")?);
     v_r_4 = p_SchemaResourceProvider_useSchemaResource(&[], &[])?;
     v_check_5 = destructure(&v_r_4, &crate::lit!("resource"), &V::Null)?;
-    v_part_6 = member(&v_r_4, &crate::lit!("resource"))?;
-    v_resource = v_part_6.clone();
-    v_r_7 = p_useMemoWithObject_useMemoWithObject(&[], &[proc_value(p_SchemaPluginsAdapter_schemaPluginsAdapterBuilder_lambda_86_lambda_254, vec![v_schemaPlugins.clone(), v_resource.clone(), v_props.clone()], ""), merge_maps(&arr(vec![obj(vec![("resource", v_resource.clone())]), v_props.clone()]))?])?;
-    v_changedProps = v_r_7.clone();
-    v_port_8 = adapters::port("framework.element", &[member(&v_Next, &crate::lit!("Component"))?, merge_maps(&arr(vec![v_changedProps.clone()]))?], "")?;
-    return Ok(v_port_8.clone());
+    v_resource = (member_lit(&v_r_4, "resource")?);
+    v_changedProps = (p_useMemoWithObject_useMemoWithObject(&[], &[proc_value(p_SchemaPluginsAdapter_schemaPluginsAdapterBuilder_lambda_86_lambda_254, vec![v_schemaPlugins.clone(), v_resource.clone(), v_props.clone()], ""), merge_list(&[obj_lit(vec![("resource", v_resource.clone())]), v_props.clone()])?])?);
+    return Ok((adapters::port("framework.element", &[member_lit(&v_Next, "Component")?, merge_list(&[v_changedProps.clone()])?], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -5505,9 +4352,7 @@ pub fn p_isInvalid_searchRecursive(bound: &[V], args: &[V]) -> R {
     let v_count_ = args.get(1).unwrap_or(&V::Undef);
     let mut v_found: V = V::Undef;
     let mut v_further: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
     let mut v_value: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_children: V = V::Undef;
     let mut v_port_4: V = V::Undef;
@@ -5516,34 +4361,32 @@ pub fn p_isInvalid_searchRecursive(bound: &[V], args: &[V]) -> R {
     let mut v_port_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
     let mut v_called_7: V = V::Undef;
-    if truthy(&not(&V::Bool(truthy(v_immutable)))) {
+    if !(truthy(v_immutable)) {
         return Ok(n(0.0_f64));
     } else {
         v_found = n(0.0_f64);
         v_further = arr(vec![(*v_immutable).clone()]);
-        while truthy(&V::Bool(true)) {
-            if truthy(&not(&V::Bool(truthy(&length_of(&v_further))))) {
+        while (true) {
+            if !(truthy(&length_of(&v_further))) {
             } else {
-                v_called_1 = method_call(&v_further, &crate::lit!("pop"), &[], false, false, "further.pop")?;
-                v_value = v_called_1.clone();
-                if truthy(&not(&V::Bool(truthy(&v_value)))) {
+                v_value = (method_call(&v_further, &crate::lit!("pop"), &[], false, false, "further.pop")?);
+                if !(truthy(&v_value)) {
                     continue;
                 } else {
-                    v_port_2 = adapters::port("immutable.get", &[v_value.clone(), crate::lit!("valid")], "value.get")?;
-                    if truthy(&V::Bool(strict_eq(&v_port_2, &V::Bool(false)))) {
+                    if (strict_eq(&(adapters::lib_method("immutable.get", &[v_value.clone(), crate::lit!("valid")], "value.get")?), &V::Bool(false))) {
                         v_found = increment(&to_numeric(&v_found)?)?;
-                        if truthy(&not(&V::Bool(truthy(v_count_)))) {
+                        if !(truthy(v_count_)) {
                         } else {
-                            v_port_3 = adapters::port("immutable.get", &[v_value.clone(), crate::lit!("children")], "value.get")?;
+                            v_port_3 = adapters::lib_method("immutable.get", &[v_value.clone(), crate::lit!("children")], "value.get")?;
                             v_children = v_port_3.clone();
                             v_port_4 = adapters::port("immutable.Map.isMap", &[v_children.clone()], "Map.isMap")?;
                             v_t_6 = v_port_4.clone();
-                            if truthy(&not(&V::Bool(truthy(&v_t_6)))) {
+                            if !(truthy(&v_t_6)) {
                                 v_port_5 = adapters::port("immutable.List.isList", &[v_children.clone()], "List.isList")?;
                                 v_t_6 = v_port_5.clone();
                             }
-                            if truthy(&V::Bool(truthy(&v_t_6))) {
-                                v_port_8 = adapters::port("immutable.values", &[v_children.clone()], "children.values")?;
+                            if (truthy(&v_t_6)) {
+                                v_port_8 = adapters::lib_method("immutable.values", &[v_children.clone()], "children.values")?;
                                 v_port_9 = adapters::port("js.Array.from", &[v_port_8.clone()], "Array.from")?;
                                 v_called_7 = method_call(&v_further, &crate::lit!("concat"), &[v_port_9.clone()], false, false, "further.concat")?;
                                 v_further = v_called_7.clone();
@@ -5551,16 +4394,16 @@ pub fn p_isInvalid_searchRecursive(bound: &[V], args: &[V]) -> R {
                             continue;
                         }
                     } else {
-                        v_port_3 = adapters::port("immutable.get", &[v_value.clone(), crate::lit!("children")], "value.get")?;
+                        v_port_3 = adapters::lib_method("immutable.get", &[v_value.clone(), crate::lit!("children")], "value.get")?;
                         v_children = v_port_3.clone();
                         v_port_4 = adapters::port("immutable.Map.isMap", &[v_children.clone()], "Map.isMap")?;
                         v_t_6 = v_port_4.clone();
-                        if truthy(&not(&V::Bool(truthy(&v_t_6)))) {
+                        if !(truthy(&v_t_6)) {
                             v_port_5 = adapters::port("immutable.List.isList", &[v_children.clone()], "List.isList")?;
                             v_t_6 = v_port_5.clone();
                         }
-                        if truthy(&V::Bool(truthy(&v_t_6))) {
-                            v_port_8 = adapters::port("immutable.values", &[v_children.clone()], "children.values")?;
+                        if (truthy(&v_t_6)) {
+                            v_port_8 = adapters::lib_method("immutable.values", &[v_children.clone()], "children.values")?;
                             v_port_9 = adapters::port("js.Array.from", &[v_port_8.clone()], "Array.from")?;
                             v_called_7 = method_call(&v_further, &crate::lit!("concat"), &[v_port_9.clone()], false, false, "further.concat")?;
                             v_further = v_called_7.clone();
@@ -5591,20 +4434,14 @@ pub fn p_UIMeta_UIMetaContextObj_value_lambda_200(bound: &[V], args: &[V]) -> R 
 pub fn p_UIMeta_UIMetaContextObj_value_lambda_201(bound: &[V], args: &[V]) -> R {
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
     let mut v_WidgetOverride: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_props: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_t_5: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("WidgetOverride"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("WidgetOverride"))?;
-    v_WidgetOverride = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("WidgetOverride")])], "")?;
-    v_props = v_port_3.clone();
-    if truthy(&V::Bool(truthy(&v_WidgetOverride))) {
-        v_port_4 = adapters::port("framework.element", &[v_WidgetOverride.clone(), merge_maps(&arr(vec![v_props.clone()]))?], "")?;
-        v_t_5 = v_port_4.clone();
+    v_WidgetOverride = (member(v_arg_0, &crate::lit!("WidgetOverride"))?);
+    v_props = (adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("WidgetOverride")])], "")?);
+    if (truthy(&v_WidgetOverride)) {
+        v_t_5 = (adapters::port("framework.element", &[v_WidgetOverride.clone(), merge_list(&[v_props.clone()])?], "")?);
     } else {
         v_t_5 = V::Null;
     }
@@ -5616,7 +4453,8 @@ pub fn p_UIMeta_UIMetaContextObj_value_lambda_201(bound: &[V], args: &[V]) -> R 
 /// storeUpdater_createActionsReducer_lambda_47_lambda_227 (packages/react/src/storeUpdater/storeUpdater.ts)
 /// @origin @ui-schema/react@0.0.0/storeUpdater/storeUpdater.ts:285#storeUpdater_createActionsReducer_lambda_47_lambda_227
 pub fn p_storeUpdater_createActionsReducer_lambda_47_lambda_227(bound: &[V], args: &[V]) -> R {
-    let mut v_oldStore = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_oldStore: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_handlersMap = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_scope_1 = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_list_1: V = V::Undef;
@@ -5625,27 +4463,23 @@ pub fn p_storeUpdater_createActionsReducer_lambda_47_lambda_227(bound: &[V], arg
     let mut v_action: V = V::Undef;
     let mut v_ret_3: V = V::Undef;
     let mut v_actionHandler: V = V::Undef;
-    let mut v_called_4: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
     let mut v_called_5: V = V::Undef;
     let mut v_port_7: V = V::Undef;
-    v_list_1 = member(&v_scope_1, &crate::lit!("actionsList"))?;
+    v_list_1 = member_lit(&v_scope_1, "actionsList")?;
     v_nextStore = v_oldStore.clone();
     v_i_2 = n(1.0_f64);
     while truthy(&compare("le", &v_i_2, &count(&coalesce(&v_list_1, &arr(vec![])))?)?) {
         v_action = at(&v_list_1, &v_i_2)?;
         v_ret_3 = V::Null;
-        if truthy(&V::Bool(true)) {
-            v_actionHandler = member(&v_handlersMap, &member(&v_action, &crate::lit!("type"))?)?;
-            if truthy(&V::Bool(truthy(&v_actionHandler))) {
-                v_called_4 = call_text(&v_actionHandler, &[v_nextStore.clone(), v_action.clone()], "actionHandler")?;
-                v_nextStore = v_called_4.clone();
-                if truthy(&V::Bool(truthy(&member(&v_action, &crate::lit!("effect"))?))) {
-                    v_r_6 = p_storeUpdater_getScopedData(&[], &[v_nextStore.clone(), arr(vec![crate::lit!("value"), crate::lit!("internal"), crate::lit!("valid"), crate::lit!("meta")]), member(&v_action, &crate::lit!("storeKeys"))?])?;
-                    v_called_5 = method_call(&v_action, &crate::lit!("effect"), &[v_r_6.clone(), v_nextStore.clone()], false, false, "action.effect")?;
+        if (true) {
+            v_actionHandler = member(&v_handlersMap, &member_lit(&v_action, "type")?)?;
+            if (truthy(&v_actionHandler)) {
+                v_nextStore = (call_text(&v_actionHandler, &[v_nextStore.clone(), v_action.clone()], "actionHandler")?);
+                if (truthy(&member_lit(&v_action, "effect")?)) {
+                    v_called_5 = method_call(&v_action, &crate::lit!("effect"), &[(p_storeUpdater_getScopedData(&[], &[v_nextStore.clone(), arr(vec![crate::lit!("value"), crate::lit!("internal"), crate::lit!("valid"), crate::lit!("meta")]), member_lit(&v_action, "storeKeys")?])?), v_nextStore.clone()], false, false, "action.effect")?;
                 }
             } else {
-                v_port_7 = adapters::port("js.console.log", &[add(&crate::lit!("store updater for type not found: "), &(if truthy(&has_property(&v_action, &crate::lit!("type"))?) { member(&v_action, &crate::lit!("type"))? } else { crate::lit!("missing type") }))?, v_action.clone()], "console.log")?;
+                v_port_7 = adapters::port("js.console.log", &[add(&crate::lit!("store updater for type not found: "), &(if truthy(&has_property(&v_action, &crate::lit!("type"))?) { member_lit(&v_action, "type")? } else { crate::lit!("missing type") }))?, v_action.clone()], "console.log")?;
             }
             v_ret_3 = v_nextStore.clone();
         }
@@ -5662,108 +4496,78 @@ pub fn p_storeUpdater_createActionsReducer_lambda_47_lambda_227(bound: &[V], arg
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_228(bound: &[V], args: &[V]) -> R {
     let mut v_store = arg(args, 0);
     let v_action = args.get(1).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
     let mut v_data: V = V::Undef;
     let mut v_was_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_port_4: V = V::Undef;
     let mut v_schema: V = V::Undef;
     let mut v_opt_6: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_items: V = V::Undef;
     let mut v_opt_8: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     let mut v_type: V = V::Undef;
     let mut v_opt_10: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
     let mut v_itemDefault: V = V::Undef;
     let mut v_was_11: V = V::Undef;
-    let mut v_port_12: V = V::Undef;
     let mut v_t_26: V = V::Undef;
-    let mut v_r_13: V = V::Undef;
-    let mut v_port_14: V = V::Undef;
     let mut v_t_25: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
     let mut v_t_17: V = V::Undef;
-    let mut v_r_16: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
     let mut v_t_24: V = V::Undef;
-    let mut v_r_19: V = V::Undef;
     let mut v_t_23: V = V::Undef;
-    let mut v_r_20: V = V::Undef;
     let mut v_t_22: V = V::Undef;
-    let mut v_r_21: V = V::Undef;
     let mut v_port_27: V = V::Undef;
-    let mut v_r_28: V = V::Undef;
-    let mut v_r_29: V = V::Undef;
-    v_r_1 = p_storeUpdater_getScopedData(&[], &[v_store.clone(), arr(vec![crate::lit!("value")]), member(v_action, &crate::lit!("storeKeys"))?])?;
-    v_data = v_r_1.clone();
+    v_data = (p_storeUpdater_getScopedData(&[], &[v_store.clone(), arr(vec![crate::lit!("value")]), member(v_action, &crate::lit!("storeKeys"))?])?);
     if truthy(&has_property(v_action, &crate::lit!("itemValue"))?) {
-        v_was_2 = member(&v_data, &crate::lit!("value"))?;
-        if truthy(&not(&V::Bool(truthy(&v_was_2)))) {
-            v_port_3 = adapters::port("immutable.List", &[], "List")?;
-            v_was_2 = v_port_3.clone();
+        v_was_2 = member_lit(&v_data, "value")?;
+        if !(truthy(&v_was_2)) {
+            v_was_2 = (adapters::port("immutable.List", &[], "List")?);
             let _ = put(&v_data, &crate::lit!("value"), v_was_2.clone()).map(|_| V::Null)?;
         }
-        v_port_4 = adapters::port("immutable.push", &[member(&v_data, &crate::lit!("value"))?, member(v_action, &crate::lit!("itemValue"))?], "data.value.push")?;
+        v_port_4 = adapters::lib_method("immutable.push", &[member_lit(&v_data, "value")?, member(v_action, &crate::lit!("itemValue"))?], "data.value.push")?;
         let _ = put(&v_data, &crate::lit!("value"), v_port_4.clone()).map(|_| V::Null)?;
     } else {
         v_schema = member(v_action, &crate::lit!("schema"))?;
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+        if ((strict_eq(&v_schema, &V::Null)) || matches!(v_schema, V::Undef)) {
             v_opt_6 = V::Undef;
         } else {
-            v_port_5 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema?.get")?;
-            v_opt_6 = v_port_5.clone();
+            v_opt_6 = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema?.get")?);
         }
         v_items = v_opt_6.clone();
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+        if ((strict_eq(&v_schema, &V::Null)) || matches!(v_schema, V::Undef)) {
             v_opt_8 = V::Undef;
         } else {
-            v_port_7 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("type")])], "schema?.getIn")?;
-            v_opt_8 = v_port_7.clone();
+            v_opt_8 = (adapters::lib_method("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("type")])], "schema?.getIn")?);
         }
         v_type = v_opt_8.clone();
-        if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+        if ((strict_eq(&v_schema, &V::Null)) || matches!(v_schema, V::Undef)) {
             v_opt_10 = V::Undef;
         } else {
-            v_port_9 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("default")])], "schema?.getIn")?;
-            v_opt_10 = v_port_9.clone();
+            v_opt_10 = (adapters::lib_method("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("items"), crate::lit!("default")])], "schema?.getIn")?);
         }
         v_itemDefault = v_opt_10.clone();
-        v_was_11 = member(&v_data, &crate::lit!("value"))?;
-        if truthy(&not(&V::Bool(truthy(&v_was_11)))) {
-            v_port_12 = adapters::port("immutable.List", &[], "List")?;
-            v_was_11 = v_port_12.clone();
+        v_was_11 = member_lit(&v_data, "value")?;
+        if !(truthy(&v_was_11)) {
+            v_was_11 = (adapters::port("immutable.List", &[], "List")?);
             let _ = put(&v_data, &crate::lit!("value"), v_was_11.clone()).map(|_| V::Null)?;
         }
         if truthy(&not(&is_undefined(&v_itemDefault))) {
             v_t_26 = v_itemDefault.clone();
         } else {
-            v_r_13 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("object")])?;
-            if truthy(&V::Bool(truthy(&v_r_13))) {
-                v_port_14 = adapters::port("immutable.OrderedMap", &[], "OrderedMap")?;
-                v_t_25 = v_port_14.clone();
+            if (truthy(&(p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("object")])?))) {
+                v_t_25 = (adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
             } else {
-                v_port_15 = adapters::port("immutable.List.isList", &[v_items.clone()], "List.isList")?;
-                v_t_17 = v_port_15.clone();
-                if truthy(&not(&V::Bool(truthy(&v_t_17)))) {
-                    v_r_16 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("array")])?;
-                    v_t_17 = v_r_16.clone();
+                v_t_17 = (adapters::port("immutable.List.isList", &[v_items.clone()], "List.isList")?);
+                if !(truthy(&v_t_17)) {
+                    v_t_17 = (p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("array")])?);
                 }
-                if truthy(&V::Bool(truthy(&v_t_17))) {
-                    v_port_18 = adapters::port("immutable.List", &[], "List")?;
-                    v_t_24 = v_port_18.clone();
+                if (truthy(&v_t_17)) {
+                    v_t_24 = (adapters::port("immutable.List", &[], "List")?);
                 } else {
-                    v_r_19 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("string")])?;
-                    if truthy(&V::Bool(truthy(&v_r_19))) {
+                    if (truthy(&(p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("string")])?))) {
                         v_t_23 = crate::lit!("");
                     } else {
-                        v_r_20 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("number")])?;
-                        if truthy(&V::Bool(truthy(&v_r_20))) {
+                        if (truthy(&(p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("number")])?))) {
                             v_t_22 = crate::lit!("");
                         } else {
-                            v_r_21 = p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("boolean")])?;
-                            v_t_22 = (if truthy(&V::Bool(truthy(&v_r_21))) { V::Bool(false) } else { V::Null });
+                            v_t_22 = (if (truthy(&(p_schemaTypeIs_schemaTypeIs(&[], &[v_type.clone(), crate::lit!("boolean")])?))) { V::Bool(false) } else { V::Null });
                         }
                         v_t_23 = v_t_22.clone();
                     }
@@ -5773,13 +4577,11 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_228(bound: &[V], args:
             }
             v_t_26 = v_t_25.clone();
         }
-        v_port_27 = adapters::port("immutable.push", &[member(&v_data, &crate::lit!("value"))?, v_t_26.clone()], "data.value.push")?;
+        v_port_27 = adapters::lib_method("immutable.push", &[member_lit(&v_data, "value")?, v_t_26.clone()], "data.value.push")?;
         let _ = put(&v_data, &crate::lit!("value"), v_port_27.clone()).map(|_| V::Null)?;
     }
-    v_r_28 = p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, member(&v_data, &crate::lit!("value"))?, crate::lit!("set")])?;
-    v_store = v_r_28.clone();
-    v_r_29 = p_scopeUpdaterInternals_scopeUpdaterInternals2(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, crate::lit!("set"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324, vec![v_data.clone()], "")])?;
-    v_store = v_r_29.clone();
+    v_store = (p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, member_lit(&v_data, "value")?, crate::lit!("set")])?);
+    v_store = (p_scopeUpdaterInternals_scopeUpdaterInternals2(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, crate::lit!("set"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324, vec![v_data.clone()], "")])?);
     return Ok(v_store.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5790,35 +4592,23 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_228(bound: &[V], args:
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_229(bound: &[V], args: &[V]) -> R {
     let mut v_store = arg(args, 0);
     let v_action = args.get(1).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
     let mut v_data: V = V::Undef;
     let mut v_was_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_port_4: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
-    let mut v_r_7: V = V::Undef;
-    let mut v_r_8: V = V::Undef;
-    v_r_1 = p_storeUpdater_getScopedData(&[], &[v_store.clone(), arr(vec![crate::lit!("value")]), member(v_action, &crate::lit!("storeKeys"))?])?;
-    v_data = v_r_1.clone();
-    v_was_2 = member(&v_data, &crate::lit!("value"))?;
-    if truthy(&not(&V::Bool(truthy(&v_was_2)))) {
-        v_port_3 = adapters::port("immutable.List", &[], "List")?;
-        v_was_2 = v_port_3.clone();
+    v_data = (p_storeUpdater_getScopedData(&[], &[v_store.clone(), arr(vec![crate::lit!("value")]), member(v_action, &crate::lit!("storeKeys"))?])?);
+    v_was_2 = member_lit(&v_data, "value")?;
+    if !(truthy(&v_was_2)) {
+        v_was_2 = (adapters::port("immutable.List", &[], "List")?);
         let _ = put(&v_data, &crate::lit!("value"), v_was_2.clone()).map(|_| V::Null)?;
     }
-    v_port_4 = adapters::port("immutable.splice", &[member(&v_data, &crate::lit!("value"))?, member(v_action, &crate::lit!("index"))?, n(1.0_f64)], "data.value.splice")?;
+    v_port_4 = adapters::lib_method("immutable.splice", &[member_lit(&v_data, "value")?, member(v_action, &crate::lit!("index"))?, n(1.0_f64)], "data.value.splice")?;
     let _ = put(&v_data, &crate::lit!("value"), v_port_4.clone()).map(|_| V::Null)?;
-    v_r_5 = p_scopeUpdaterInternals_scopeUpdaterInternals2(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, crate::lit!("delete"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_229_lambda_325, vec![(*v_action).clone()], "")])?;
-    v_store = v_r_5.clone();
-    v_r_6 = p_storeUpdater_shouldDelete(&[], &[member(&v_data, &crate::lit!("value"))?, (*v_action).clone()])?;
-    if truthy(&V::Bool(truthy(&v_r_6))) {
-        v_r_7 = p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, member(&v_data, &crate::lit!("value"))?, crate::lit!("delete")])?;
-        v_store = v_r_7.clone();
+    v_store = (p_scopeUpdaterInternals_scopeUpdaterInternals2(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, crate::lit!("delete"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_229_lambda_325, vec![(*v_action).clone()], "")])?);
+    if (truthy(&(p_storeUpdater_shouldDelete(&[], &[member_lit(&v_data, "value")?, (*v_action).clone()])?))) {
+        v_store = (p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, member_lit(&v_data, "value")?, crate::lit!("delete")])?);
         return Ok(v_store.clone());
     } else {
-        v_r_8 = p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, member(&v_data, &crate::lit!("value"))?, crate::lit!("set")])?;
-        v_store = v_r_8.clone();
+        v_store = (p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, member_lit(&v_data, "value")?, crate::lit!("set")])?);
         return Ok(v_store.clone());
     }
     #[allow(unreachable_code)]
@@ -5830,27 +4620,19 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_229(bound: &[V], args:
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_230(bound: &[V], args: &[V]) -> R {
     let mut v_store = arg(args, 0);
     let v_action = args.get(1).unwrap_or(&V::Undef);
-    let mut v_r_1: V = V::Undef;
     let mut v_data: V = V::Undef;
     let mut v_was_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_r_4: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
-    v_r_1 = p_storeUpdater_getScopedData(&[], &[v_store.clone(), arr(vec![crate::lit!("value")]), member(v_action, &crate::lit!("storeKeys"))?])?;
-    v_data = v_r_1.clone();
-    v_was_2 = member(&v_data, &crate::lit!("value"))?;
-    if truthy(&not(&V::Bool(truthy(&v_was_2)))) {
-        v_port_3 = adapters::port("immutable.List", &[], "List")?;
-        v_was_2 = v_port_3.clone();
+    v_data = (p_storeUpdater_getScopedData(&[], &[v_store.clone(), arr(vec![crate::lit!("value")]), member(v_action, &crate::lit!("storeKeys"))?])?);
+    v_was_2 = member_lit(&v_data, "value")?;
+    if !(truthy(&v_was_2)) {
+        v_was_2 = (adapters::port("immutable.List", &[], "List")?);
         let _ = put(&v_data, &crate::lit!("value"), v_was_2.clone()).map(|_| V::Null)?;
     }
-    v_r_4 = p_moveItem_moveItem(&[], &[member(&v_data, &crate::lit!("value"))?, member(v_action, &crate::lit!("fromIndex"))?, member(v_action, &crate::lit!("toIndex"))?])?;
+    v_r_4 = p_moveItem_moveItem(&[], &[member_lit(&v_data, "value")?, member(v_action, &crate::lit!("fromIndex"))?, member(v_action, &crate::lit!("toIndex"))?])?;
     let _ = put(&v_data, &crate::lit!("value"), v_r_4.clone()).map(|_| V::Null)?;
-    v_r_5 = p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, member(&v_data, &crate::lit!("value"))?, crate::lit!("set")])?;
-    v_store = v_r_5.clone();
-    v_r_6 = p_scopeUpdaterInternals_scopeUpdaterInternals2(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, crate::lit!("set"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_230_lambda_326, vec![(*v_action).clone()], "")])?;
-    v_store = v_r_6.clone();
+    v_store = (p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, member_lit(&v_data, "value")?, crate::lit!("set")])?);
+    v_store = (p_scopeUpdaterInternals_scopeUpdaterInternals2(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, crate::lit!("set"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_230_lambda_326, vec![(*v_action).clone()], "")])?);
     return Ok(v_store.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5862,39 +4644,27 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_231(bound: &[V], args:
     let mut v_store = arg(args, 0);
     let v_action = args.get(1).unwrap_or(&V::Undef);
     let mut v_opt_2: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
     let mut v_opt_7: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
-    let mut v_r_8: V = V::Undef;
-    let mut v_r_9: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("scopes"))?) } }) {
+    if ((strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("scopes"))?, V::Undef)) {
         v_opt_2 = V::Undef;
     } else {
-        v_port_1 = adapters::port("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("value")], "action.scopes?.includes")?;
-        v_opt_2 = v_port_1.clone();
+        v_opt_2 = (adapters::lib_method("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("value")], "action.scopes?.includes")?);
     }
     v_t_4 = v_opt_2.clone();
-    if truthy(&V::Bool(truthy(&v_t_4))) {
-        v_r_3 = p_storeUpdater_shouldDelete(&[], &[member(&member(v_action, &crate::lit!("data"))?, &crate::lit!("value"))?, (*v_action).clone()])?;
-        v_t_4 = v_r_3.clone();
+    if (truthy(&v_t_4)) {
+        v_t_4 = (p_storeUpdater_shouldDelete(&[], &[member_lit(&member(v_action, &crate::lit!("data"))?, "value")?, (*v_action).clone()])?);
     }
-    if truthy(&V::Bool(truthy(&v_t_4))) {
-        v_r_5 = p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, V::Undef, crate::lit!("delete")])?;
-        v_store = v_r_5.clone();
-        if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("scopes"))?) } }) {
+    if (truthy(&v_t_4)) {
+        v_store = (p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, V::Undef, crate::lit!("delete")])?);
+        if ((strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("scopes"))?, V::Undef)) {
             v_opt_7 = V::Undef;
         } else {
-            v_port_6 = adapters::port("immutable.filter", &[member(v_action, &crate::lit!("scopes"))?, proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327, vec![], "")], "action.scopes?.filter")?;
-            v_opt_7 = v_port_6.clone();
+            v_opt_7 = (adapters::lib_method("immutable.filter", &[member(v_action, &crate::lit!("scopes"))?, proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327, vec![], "")], "action.scopes?.filter")?);
         }
-        v_r_8 = p_storeUpdater_updateScopedData(&[], &[v_store.clone(), v_opt_7.clone(), member(v_action, &crate::lit!("storeKeys"))?, member(v_action, &crate::lit!("data"))?, crate::lit!("set")])?;
-        return Ok(v_r_8.clone());
+        return Ok((p_storeUpdater_updateScopedData(&[], &[v_store.clone(), v_opt_7.clone(), member(v_action, &crate::lit!("storeKeys"))?, member(v_action, &crate::lit!("data"))?, crate::lit!("set")])?));
     } else {
-        v_r_9 = p_storeUpdater_updateScopedData(&[], &[v_store.clone(), member(v_action, &crate::lit!("scopes"))?, member(v_action, &crate::lit!("storeKeys"))?, member(v_action, &crate::lit!("data"))?, crate::lit!("set")])?;
-        return Ok(v_r_9.clone());
+        return Ok((p_storeUpdater_updateScopedData(&[], &[v_store.clone(), member(v_action, &crate::lit!("scopes"))?, member(v_action, &crate::lit!("storeKeys"))?, member(v_action, &crate::lit!("data"))?, crate::lit!("set")])?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5905,46 +4675,30 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_231(bound: &[V], args:
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_232(bound: &[V], args: &[V]) -> R {
     let mut v_store = arg(args, 0);
     let v_action = args.get(1).unwrap_or(&V::Undef);
-    let mut v_r_2: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
     let mut v_data: V = V::Undef;
     let mut v_opt_4: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_t_6: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
-    let mut v_r_7: V = V::Undef;
     let mut v_opt_9: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_r_10: V = V::Undef;
-    let mut v_r_11: V = V::Undef;
-    v_r_2 = p_storeUpdater_getScopedData(&[], &[v_store.clone(), member(v_action, &crate::lit!("scopes"))?, member(v_action, &crate::lit!("storeKeys"))?])?;
-    v_called_1 = method_call(v_action, &crate::lit!("updater"), &[v_r_2.clone()], false, false, "action.updater")?;
-    v_data = v_called_1.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("scopes"))?) } }) {
+    v_data = (method_call(v_action, &crate::lit!("updater"), &[(p_storeUpdater_getScopedData(&[], &[v_store.clone(), member(v_action, &crate::lit!("scopes"))?, member(v_action, &crate::lit!("storeKeys"))?])?)], false, false, "action.updater")?);
+    if ((strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("scopes"))?, V::Undef)) {
         v_opt_4 = V::Undef;
     } else {
-        v_port_3 = adapters::port("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("value")], "action.scopes?.includes")?;
-        v_opt_4 = v_port_3.clone();
+        v_opt_4 = (adapters::lib_method("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("value")], "action.scopes?.includes")?);
     }
     v_t_6 = v_opt_4.clone();
-    if truthy(&V::Bool(truthy(&v_t_6))) {
-        v_r_5 = p_storeUpdater_shouldDelete(&[], &[member(&v_data, &crate::lit!("value"))?, (*v_action).clone()])?;
-        v_t_6 = v_r_5.clone();
+    if (truthy(&v_t_6)) {
+        v_t_6 = (p_storeUpdater_shouldDelete(&[], &[member_lit(&v_data, "value")?, (*v_action).clone()])?);
     }
-    if truthy(&V::Bool(truthy(&v_t_6))) {
-        v_r_7 = p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, V::Undef, crate::lit!("delete")])?;
-        v_store = v_r_7.clone();
-        if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("scopes"))?) } }) {
+    if (truthy(&v_t_6)) {
+        v_store = (p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, V::Undef, crate::lit!("delete")])?);
+        if ((strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("scopes"))?, V::Undef)) {
             v_opt_9 = V::Undef;
         } else {
-            v_port_8 = adapters::port("immutable.filter", &[member(v_action, &crate::lit!("scopes"))?, proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328, vec![], "")], "action.scopes?.filter")?;
-            v_opt_9 = v_port_8.clone();
+            v_opt_9 = (adapters::lib_method("immutable.filter", &[member(v_action, &crate::lit!("scopes"))?, proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328, vec![], "")], "action.scopes?.filter")?);
         }
-        v_r_10 = p_storeUpdater_updateScopedData(&[], &[v_store.clone(), v_opt_9.clone(), member(v_action, &crate::lit!("storeKeys"))?, v_data.clone(), crate::lit!("set")])?;
-        return Ok(v_r_10.clone());
+        return Ok((p_storeUpdater_updateScopedData(&[], &[v_store.clone(), v_opt_9.clone(), member(v_action, &crate::lit!("storeKeys"))?, v_data.clone(), crate::lit!("set")])?));
     } else {
-        v_r_11 = p_storeUpdater_updateScopedData(&[], &[v_store.clone(), member(v_action, &crate::lit!("scopes"))?, member(v_action, &crate::lit!("storeKeys"))?, v_data.clone(), crate::lit!("set")])?;
-        return Ok(v_r_11.clone());
+        return Ok((p_storeUpdater_updateScopedData(&[], &[v_store.clone(), member(v_action, &crate::lit!("scopes"))?, member(v_action, &crate::lit!("storeKeys"))?, v_data.clone(), crate::lit!("set")])?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -5955,82 +4709,62 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_232(bound: &[V], args:
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_233(bound: &[V], args: &[V]) -> R {
     let mut v_store = arg(args, 0);
     let v_action = args.get(1).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
     let mut v_data: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_t_8: V = V::Undef;
     let mut v_opt_7: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
-    let mut v_r_9: V = V::Undef;
     let mut v_t_12: V = V::Undef;
     let mut v_opt_11: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
     let mut v_port_13: V = V::Undef;
-    let mut v_r_14: V = V::Undef;
     let mut v_t_17: V = V::Undef;
     let mut v_opt_16: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
-    let mut v_r_18: V = V::Undef;
-    if truthy(&not(&V::Bool(truthy(&member(&member(v_action, &crate::lit!("storeKeys"))?, &crate::lit!("size"))?)))) {
-        v_port_1 = adapters::port("js.new.Error", &[crate::lit!("Can not delete root value.")], "")?;
-        return Err(v_port_1.clone());
+    if !(truthy(&member_lit(&member(v_action, &crate::lit!("storeKeys"))?, "size")?)) {
+        return Err((adapters::port("js.new.Error", &[crate::lit!("Can not delete root value.")], "")?));
     } else {
-        v_port_2 = adapters::port("immutable.slice", &[member(v_action, &crate::lit!("storeKeys"))?, n(0.0_f64), n(-1.0_f64)], "action.storeKeys.slice")?;
-        v_r_3 = p_storeUpdater_getScopedData(&[], &[v_store.clone(), arr(vec![crate::lit!("value")]), v_port_2.clone()])?;
-        v_data = v_r_3.clone();
-        if truthy(&is_undefined(&member(&v_data, &crate::lit!("value"))?)) {
+        v_port_2 = adapters::lib_method("immutable.slice", &[member(v_action, &crate::lit!("storeKeys"))?, n(0.0_f64), n(-1.0_f64)], "action.storeKeys.slice")?;
+        v_data = (p_storeUpdater_getScopedData(&[], &[v_store.clone(), arr(vec![crate::lit!("value")]), v_port_2.clone()])?);
+        if matches!(member_lit(&v_data, "value")?, V::Undef) {
             return Ok(v_store.clone());
         } else {
-            v_port_4 = adapters::port("immutable.Map.isMap", &[member(&v_data, &crate::lit!("value"))?], "Map.isMap")?;
-            if truthy(&not(&V::Bool(truthy(&v_port_4)))) {
-                v_port_5 = adapters::port("js.new.Error", &[crate::lit!("Can only delete in object values.")], "")?;
-                return Err(v_port_5.clone());
+            if !(truthy(&(adapters::port("immutable.Map.isMap", &[member_lit(&v_data, "value")?], "Map.isMap")?))) {
+                return Err((adapters::port("js.new.Error", &[crate::lit!("Can only delete in object values.")], "")?));
             } else {
                 v_t_8 = not(&V::Bool(truthy(&member(v_action, &crate::lit!("scopes"))?)));
                 if truthy(&not(&v_t_8)) {
-                    if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("scopes"))?) } }) {
+                    if ((strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("scopes"))?, V::Undef)) {
                         v_opt_7 = V::Undef;
                     } else {
-                        v_port_6 = adapters::port("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("value")], "action.scopes?.includes")?;
-                        v_opt_7 = v_port_6.clone();
+                        v_opt_7 = (adapters::lib_method("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("value")], "action.scopes?.includes")?);
                     }
                     v_t_8 = v_opt_7.clone();
                 }
-                if truthy(&V::Bool(truthy(&v_t_8))) {
-                    v_r_9 = p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, V::Undef, crate::lit!("delete")])?;
-                    v_store = v_r_9.clone();
+                if (truthy(&v_t_8)) {
+                    v_store = (p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, V::Undef, crate::lit!("delete")])?);
                 }
                 v_t_12 = not(&V::Bool(truthy(&member(v_action, &crate::lit!("scopes"))?)));
                 if truthy(&not(&v_t_12)) {
-                    if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("scopes"))?) } }) {
+                    if ((strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("scopes"))?, V::Undef)) {
                         v_opt_11 = V::Undef;
                     } else {
-                        v_port_10 = adapters::port("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("internal")], "action.scopes?.includes")?;
-                        v_opt_11 = v_port_10.clone();
+                        v_opt_11 = (adapters::lib_method("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("internal")], "action.scopes?.includes")?);
                     }
                     v_t_12 = v_opt_11.clone();
                 }
-                if truthy(&V::Bool(truthy(&v_t_12))) {
+                if (truthy(&v_t_12)) {
                     v_port_13 = adapters::port("immutable.Map", &[], "Map")?;
-                    v_r_14 = p_scopeUpdaterInternals_scopeUpdaterInternals(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, v_port_13.clone(), crate::lit!("delete")])?;
-                    v_store = v_r_14.clone();
+                    v_store = (p_scopeUpdaterInternals_scopeUpdaterInternals(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, v_port_13.clone(), crate::lit!("delete")])?);
                 }
                 v_t_17 = not(&V::Bool(truthy(&member(v_action, &crate::lit!("scopes"))?)));
                 if truthy(&not(&v_t_17)) {
-                    if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("scopes"))?) } }) {
+                    if ((strict_eq(&member(v_action, &crate::lit!("scopes"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("scopes"))?, V::Undef)) {
                         v_opt_16 = V::Undef;
                     } else {
-                        v_port_15 = adapters::port("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("valid")], "action.scopes?.includes")?;
-                        v_opt_16 = v_port_15.clone();
+                        v_opt_16 = (adapters::lib_method("immutable.includes", &[member(v_action, &crate::lit!("scopes"))?, crate::lit!("valid")], "action.scopes?.includes")?);
                     }
                     v_t_17 = v_opt_16.clone();
                 }
-                if truthy(&V::Bool(truthy(&v_t_17))) {
-                    v_r_18 = p_scopeUpdaterValidity_scopeUpdaterValidity(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, V::Undef, crate::lit!("delete")])?;
-                    v_store = v_r_18.clone();
+                if (truthy(&v_t_17)) {
+                    v_store = (p_scopeUpdaterValidity_scopeUpdaterValidity(&[], &[v_store.clone(), member(v_action, &crate::lit!("storeKeys"))?, V::Undef, crate::lit!("delete")])?);
                 }
                 return Ok(v_store.clone());
             }
@@ -6046,48 +4780,36 @@ pub fn p_UIApi_reducer_lambda_234(bound: &[V], args: &[V]) -> R {
     let mut v_state = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_action = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_r_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_tmpState: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_schemas: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     let mut v_t_7: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
     let mut v_port_8: V = V::Undef;
     let mut v_opt_13: V = V::Undef;
     let mut v_value_10: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    let mut v_called_9: V = V::Undef;
-    v_r_1 = p_createMap_createOrderedMap(&[], &[member(&v_action, &crate::lit!("value"))?])?;
-    v_port_2 = adapters::port("immutable.setIn", &[v_state.clone(), arr(vec![crate::lit!("schemas"), member(&v_action, &crate::lit!("id"))?]), v_r_1.clone()], "state.setIn")?;
-    v_tmpState = v_port_2.clone();
-    if truthy(&not(&V::Bool(truthy(&member(&v_action, &crate::lit!("noCache"))?)))) {
-        v_port_3 = adapters::port("immutable.get", &[v_tmpState.clone(), crate::lit!("schemas")], "tmpState.get")?;
-        v_schemas = v_port_3.clone();
+    v_r_1 = p_createMap_createOrderedMap(&[], &[member_lit(&v_action, "value")?])?;
+    v_tmpState = (adapters::lib_method("immutable.setIn", &[v_state.clone(), arr(vec![crate::lit!("schemas"), member_lit(&v_action, "id")?]), v_r_1.clone()], "state.setIn")?);
+    if !(truthy(&member_lit(&v_action, "noCache")?)) {
+        v_schemas = (adapters::lib_method("immutable.get", &[v_tmpState.clone(), crate::lit!("schemas")], "tmpState.get")?);
         v_t_5 = v_schemas.clone();
-        if truthy(&V::Bool(truthy(&v_t_5))) {
-            v_port_4 = adapters::port("js.global.window", &[], "")?;
-            v_t_5 = not(&is_undefined(&v_port_4));
+        if (truthy(&v_t_5)) {
+            v_t_5 = not(&is_undefined(&(adapters::port("js.global.window", &[], "")?)));
         }
         v_t_7 = v_t_5.clone();
-        if truthy(&V::Bool(truthy(&v_t_7))) {
-            v_port_6 = adapters::port("js.global.window", &[], "")?;
-            v_t_7 = not(&is_undefined(&member(&v_port_6, &crate::lit!("localStorage"))?));
+        if (truthy(&v_t_7)) {
+            v_t_7 = not(&is_undefined(&member_lit(&(adapters::port("js.global.window", &[], "")?), "localStorage")?));
         }
-        if truthy(&V::Bool(truthy(&v_t_7))) {
+        if (truthy(&v_t_7)) {
             v_port_8 = adapters::port("js.global.window", &[], "")?;
-            if truthy(&{ let t = V::Bool(strict_eq(&v_port_8, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_port_8) } }) {
+            if ((strict_eq(&v_port_8, &V::Null)) || matches!(v_port_8, V::Undef)) {
                 v_opt_13 = V::Undef;
-            } else if truthy(&{ let t = V::Bool(strict_eq(&member(&v_port_8, &crate::lit!("localStorage"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_port_8, &crate::lit!("localStorage"))?) } }) {
+            } else if ((strict_eq(&member_lit(&v_port_8, "localStorage")?, &V::Null)) || matches!(member_lit(&v_port_8, "localStorage")?, V::Undef)) {
                 v_opt_13 = V::Undef;
             } else {
                 v_value_10 = p_UIApi_schemaLocalCachePath_value(&[], &[])?;
-                v_port_11 = adapters::port("immutable.toJS", &[v_schemas.clone()], "schemas.toJS")?;
-                v_port_12 = adapters::port("js.JSON.stringify", &[v_port_11.clone()], "JSON.stringify")?;
-                v_called_9 = method_call(&member(&v_port_8, &crate::lit!("localStorage"))?, &crate::lit!("setItem"), &[v_value_10.clone(), v_port_12.clone()], true, false, "window?.localStorage?.setItem")?;
-                v_opt_13 = v_called_9.clone();
+                v_port_12 = adapters::port("js.JSON.stringify", &[(adapters::lib_method("immutable.toJS", &[v_schemas.clone()], "schemas.toJS")?)], "JSON.stringify")?;
+                v_opt_13 = (method_call(&member_lit(&v_port_8, "localStorage")?, &crate::lit!("setItem"), &[v_value_10.clone(), v_port_12.clone()], true, false, "window?.localStorage?.setItem")?);
             }
         }
     }
@@ -6103,7 +4825,7 @@ pub fn p_UIApi_schemasLoaded_value(bound: &[V], args: &[V]) -> R {
     if truthy(&has_own(&v_app, &crate::lit!("UIApi_schemasLoaded_value"))?) {
         return Ok(property(&v_app, &crate::lit!("UIApi_schemasLoaded_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("UIApi_schemasLoaded_value"), obj(vec![("schemas", obj(vec![]))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("UIApi_schemasLoaded_value"), obj_lit(vec![("schemas", obj(vec![]))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("UIApi_schemasLoaded_value"))?);
     }
     #[allow(unreachable_code)]
@@ -6113,17 +4835,16 @@ pub fn p_UIApi_schemasLoaded_value(bound: &[V], args: &[V]) -> R {
 /// UIApi_UIApiProvider_lambda_48_lambda_235 (packages/react/src/UIApi/UIApi.tsx)
 /// @origin @ui-schema/react@0.0.0/UIApi/UIApi.tsx:150#UIApi_UIApiProvider_lambda_48_lambda_235
 pub fn p_UIApi_UIApiProvider_lambda_48_lambda_235(bound: &[V], args: &[V]) -> R {
-    let mut v_loadedSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_loadedSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_url = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_dispatch = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_noCache = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
-    let mut v_value_1: V = V::Undef;
     let mut v_obj_2: V = V::Undef;
     let mut v_called_3: V = V::Undef;
-    v_value_1 = p_UIApi_schemasLoaded_value(&[], &[])?;
-    v_obj_2 = member(&v_value_1, &crate::lit!("schemas"))?;
+    v_obj_2 = member_lit(&(p_UIApi_schemasLoaded_value(&[], &[])?), "schemas")?;
     let _ = put(&v_obj_2, &v_url, V::Bool(true)).map(|_| V::Null)?;
-    v_called_3 = call_text(&v_dispatch, &[obj(vec![("type", crate::lit!("SCHEMA_LOADED")), ("id", v_url.clone()), ("value", v_loadedSchema.clone()), ("noCache", v_noCache.clone())])], "dispatch")?;
+    v_called_3 = call_text(&v_dispatch, &[obj_lit(vec![("type", crate::lit!("SCHEMA_LOADED")), ("id", v_url.clone()), ("value", v_loadedSchema.clone()), ("noCache", v_noCache.clone())])], "dispatch")?;
     return Ok(V::Bool(true));
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6133,10 +4854,8 @@ pub fn p_UIApi_UIApiProvider_lambda_48_lambda_235(bound: &[V], args: &[V]) -> R 
 /// @origin @ui-schema/react@0.0.0/UIApi/UIApi.tsx:160#UIApi_UIApiProvider_lambda_48_lambda_236
 pub fn p_UIApi_UIApiProvider_lambda_48_lambda_236(bound: &[V], args: &[V]) -> R {
     let mut v_url = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_value_1: V = V::Undef;
     let mut v_obj_2: V = V::Undef;
-    v_value_1 = p_UIApi_schemasLoaded_value(&[], &[])?;
-    v_obj_2 = member(&v_value_1, &crate::lit!("schemas"))?;
+    v_obj_2 = member_lit(&(p_UIApi_schemasLoaded_value(&[], &[])?), "schemas")?;
     let _ = put(&v_obj_2, &v_url, crate::lit!("error")).map(|_| V::Null)?;
     return Ok(crate::lit!("error"));
     #[allow(unreachable_code)]
@@ -6147,9 +4866,7 @@ pub fn p_UIApi_UIApiProvider_lambda_48_lambda_236(bound: &[V], args: &[V]) -> R 
 /// @origin @ui-schema/react@0.0.0/Utils/useDebounceValue/useDebounceValue.ts:29#useDebounceValue_useDebounceValue_lambda_61_lambda_237
 pub fn p_useDebounceValue_useDebounceValue_lambda_61_lambda_237(bound: &[V], args: &[V]) -> R {
     let mut v_timer = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("js.clearTimeout", &[member(&v_timer, &crate::lit!("current"))?], "clearTimeout")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("js.clearTimeout", &[member_lit(&v_timer, "current")?], "clearTimeout")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6160,7 +4877,7 @@ pub fn p_useDebounceValue_useDebounceValue_lambda_62_lambda_238(bound: &[V], arg
     let mut v_setter = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_bounceVal = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setter, &[member(&v_bounceVal, &crate::lit!("value"))?], "setter")?;
+    v_called_1 = call_text(&v_setter, &[member_lit(&v_bounceVal, "value")?], "setter")?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6170,9 +4887,7 @@ pub fn p_useDebounceValue_useDebounceValue_lambda_62_lambda_238(bound: &[V], arg
 /// @origin @ui-schema/react@0.0.0/Utils/useDebounceValue/useDebounceValue.ts:37#useDebounceValue_useDebounceValue_lambda_62_lambda_239
 pub fn p_useDebounceValue_useDebounceValue_lambda_62_lambda_239(bound: &[V], args: &[V]) -> R {
     let mut v_timer = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("js.clearTimeout", &[member(&v_timer, &crate::lit!("current"))?], "clearTimeout")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("js.clearTimeout", &[member_lit(&v_timer, "current")?], "clearTimeout")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6182,9 +4897,7 @@ pub fn p_useDebounceValue_useDebounceValue_lambda_62_lambda_239(bound: &[V], arg
 pub fn p_ValidityReporter_ValidityReporter_lambda_66_lambda_241(bound: &[V], args: &[V]) -> R {
     let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("type", crate::lit!("set")), ("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("valid")])), ("data", obj(vec![("valid", V::Undef)]))])], "onChange")?;
-    return Ok(v_called_1.clone());
+    return Ok((call_text(&v_onChange, &[obj_lit(vec![("type", crate::lit!("set")), ("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("valid")])), ("data", obj_lit(vec![("valid", V::Undef)]))])], "onChange")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6192,23 +4905,20 @@ pub fn p_ValidityReporter_ValidityReporter_lambda_66_lambda_241(bound: &[V], arg
 /// useSchemaCombine_handleSchemaCombine_lambda_73_lambda_242 (packages/react/src/CombiningHandler/useSchemaCombine.ts)
 /// @origin @ui-schema/react@0.0.0/CombiningHandler/useSchemaCombine.ts:27#useSchemaCombine_handleSchemaCombine_lambda_73_lambda_242
 pub fn p_useSchemaCombine_handleSchemaCombine_lambda_73_lambda_242(bound: &[V], args: &[V]) -> R {
-    let mut v_subSchema1 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_subSchema1: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_value = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_validate = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_scope_1 = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
     let mut v_left_4: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
     let mut v_r_5: V = V::Undef;
     let mut v_r_6: V = V::Undef;
-    v_left_4 = member(&v_scope_1, &crate::lit!("schema"))?;
-    v_port_1 = adapters::port("immutable.delete", &[v_subSchema1.clone(), crate::lit!("if")], "subSchema1.delete")?;
-    v_port_2 = adapters::port("immutable.delete", &[v_port_1.clone(), crate::lit!("else")], "")?;
-    v_port_3 = adapters::port("immutable.delete", &[v_port_2.clone(), crate::lit!("then")], "")?;
+    v_left_4 = member_lit(&v_scope_1, "schema")?;
+    v_port_3 = adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[(adapters::lib_method("immutable.delete", &[v_subSchema1.clone(), crate::lit!("if")], "subSchema1.delete")?), crate::lit!("else")], "")?), crate::lit!("then")], "")?;
     v_r_5 = p_mergeSchema_mergeSchema(&[], &[v_left_4.clone(), v_port_3.clone()])?;
     let _ = put(&v_scope_1, &crate::lit!("schema"), v_r_5.clone()).map(|_| V::Null)?;
-    v_r_6 = p_handleIfElseThen_handleIfElseThen(&[], &[v_subSchema1.clone(), v_value.clone(), member(&v_scope_1, &crate::lit!("schema"))?, obj(vec![("validate", v_validate.clone())])])?;
+    v_r_6 = p_handleIfElseThen_handleIfElseThen(&[], &[v_subSchema1.clone(), v_value.clone(), member_lit(&v_scope_1, "schema")?, obj_lit(vec![("validate", v_validate.clone())])])?;
     let _ = put(&v_scope_1, &crate::lit!("schema"), v_r_6.clone()).map(|_| V::Null)?;
     return Ok(V::Undef);
     #[allow(unreachable_code)]
@@ -6218,22 +4928,19 @@ pub fn p_useSchemaCombine_handleSchemaCombine_lambda_73_lambda_242(bound: &[V], 
 /// DefaultHandler_DefaultHandler_lambda_75_lambda_244 (packages/react/src/DefaultHandler/DefaultHandler.tsx)
 /// @origin @ui-schema/react@0.0.0/DefaultHandler/DefaultHandler.tsx:31#DefaultHandler_DefaultHandler_lambda_75_lambda_244
 pub fn p_DefaultHandler_DefaultHandler_lambda_75_lambda_244(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_arg_0: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_defaultVal = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_internal: V = V::Undef;
     let mut v_port_4: V = V::Undef;
     v_check_1 = destructure(&v_arg_0, &crate::lit!("internal"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("internal"))?;
-    if truthy(&is_undefined(&v_part_2)) {
-        v_port_3 = adapters::port("immutable.Map", &[], "Map")?;
-        v_part_2 = v_port_3.clone();
+    v_part_2 = member_lit(&v_arg_0, "internal")?;
+    if matches!(v_part_2, V::Undef) {
+        v_part_2 = (adapters::port("immutable.Map", &[], "Map")?);
     }
-    v_internal = v_part_2.clone();
-    v_port_4 = adapters::port("immutable.set", &[v_internal.clone(), crate::lit!("defaultHandled"), V::Bool(true)], "internal.set")?;
-    return Ok(obj(vec![("value", v_defaultVal.clone()), ("internal", v_port_4.clone())]));
+    v_port_4 = adapters::lib_method("immutable.set", &[(v_part_2.clone()), crate::lit!("defaultHandled"), V::Bool(true)], "internal.set")?;
+    return Ok(obj_lit(vec![("value", v_defaultVal.clone()), ("internal", v_port_4.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6244,18 +4951,12 @@ pub fn p_DefaultHandler_DefaultHandler_lambda_75_lambda_245(bound: &[V], args: &
     let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_internal: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
     v_check_1 = destructure(v_arg_0, &crate::lit!("internal"), &V::Null)?;
     v_part_2 = member(v_arg_0, &crate::lit!("internal"))?;
-    if truthy(&is_undefined(&v_part_2)) {
-        v_port_3 = adapters::port("immutable.Map", &[], "Map")?;
-        v_part_2 = v_port_3.clone();
+    if matches!(v_part_2, V::Undef) {
+        v_part_2 = (adapters::port("immutable.Map", &[], "Map")?);
     }
-    v_internal = v_part_2.clone();
-    v_port_4 = adapters::port("immutable.set", &[v_internal.clone(), crate::lit!("defaultHandled"), V::Bool(true)], "internal.set")?;
-    return Ok(obj(vec![("internal", v_port_4.clone())]));
+    return Ok(obj_lit(vec![("internal", (adapters::lib_method("immutable.set", &[(v_part_2.clone()), crate::lit!("defaultHandled"), V::Bool(true)], "internal.set")?))]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6270,16 +4971,14 @@ pub fn p_DependentHandler_DependentRenderer_lambda_246(bound: &[V], args: &[V]) 
     let mut v_dependentRequired = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
     let mut v_scope_7 = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 5) };
     let mut v_scope_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_port_4: V = V::Undef;
     v_scope_2 = obj(vec![]);
     let _ = put(&v_scope_2, &crate::lit!("parsedSchema"), v_schema.clone()).map(|_| V::Null)?;
-    if truthy(&not(&V::Bool(truthy(&v_currentValues)))) {
-        return Ok(member(&v_scope_2, &crate::lit!("parsedSchema"))?);
+    if !(truthy(&v_currentValues)) {
+        return Ok(member_lit(&v_scope_2, "parsedSchema")?);
     } else {
-        v_port_3 = adapters::port("immutable.keySeq", &[v_currentValues.clone()], "currentValues.keySeq")?;
-        v_port_4 = adapters::port("immutable.forEach", &[v_port_3.clone(), proc_value(p_DependentHandler_DependentRenderer_lambda_246_lambda_331, vec![v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_currentValues.clone(), v_scope_2.clone()], "")], "")?;
-        return Ok(member(&v_scope_2, &crate::lit!("parsedSchema"))?);
+        v_port_4 = adapters::lib_method("immutable.forEach", &[(adapters::lib_method("immutable.keySeq", &[v_currentValues.clone()], "currentValues.keySeq")?), proc_value(p_DependentHandler_DependentRenderer_lambda_246_lambda_331, vec![v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_currentValues.clone(), v_scope_2.clone()], "")], "")?;
+        return Ok(member_lit(&v_scope_2, "parsedSchema")?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6292,7 +4991,7 @@ pub fn p_parseRefs_checkSchema_value(bound: &[V], args: &[V]) -> R {
     if truthy(&has_own(&v_app, &crate::lit!("parseRefs_checkSchema_value"))?) {
         return Ok(property(&v_app, &crate::lit!("parseRefs_checkSchema_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("parseRefs_checkSchema_value"), obj(vec![("if", V::Bool(true)), ("else", V::Bool(false)), ("then", V::Bool(false)), ("not", V::Bool(false)), ("propertyNames", V::Bool(true)), ("contains", V::Bool(true))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("parseRefs_checkSchema_value"), obj_lit(vec![("if", V::Bool(true)), ("else", V::Bool(false)), ("then", V::Bool(false)), ("not", V::Bool(false)), ("propertyNames", V::Bool(true)), ("contains", V::Bool(true))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("parseRefs_checkSchema_value"))?);
     }
     #[allow(unreachable_code)]
@@ -6310,47 +5009,41 @@ pub fn p_parseRefs_handleResolve(bound: &[V], args: &[V]) -> R {
     let v_pending = args.get(5).unwrap_or(&V::Undef);
     let mut v_scope_1: V = V::Undef;
     let mut v_list_2: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_acc_4: V = V::Undef;
     let mut v_i_3: V = V::Undef;
     let mut v_keyword: V = V::Undef;
     let mut v_ret_6: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
     let mut v_schemaMap: V = V::Undef;
     let mut v_t_9: V = V::Undef;
-    let mut v_called_8: V = V::Undef;
     let mut v_port_10: V = V::Undef;
     let mut v_port_11: V = V::Undef;
     v_scope_1 = obj(vec![]);
     let _ = put(&v_scope_1, &crate::lit!("schema"), (*v_schema).clone()).map(|_| V::Null)?;
     let _ = put(&v_scope_1, &crate::lit!("pending"), (*v_pending).clone()).map(|_| V::Null)?;
     v_list_2 = keys_of(v_keywords)?;
-    if truthy(&{ let t = not(&V::Bool(strict_eq(&kind_of(&v_list_2), &crate::lit!("list")))); if truthy(&t) { not(&V::Bool(strict_eq(&kind_of(&property(&v_list_2, &crate::lit!("forEach"))?), &crate::lit!("function")))) } else { t } }) {
-        v_port_5 = adapters::port("js.new.TypeError", &[crate::lit!("Object.keys(keywords).forEach is not a function")], "")?;
-        return Err(v_port_5.clone());
+    if (!(kind_is(&v_list_2, "list")) && !(kind_is(&property(&v_list_2, &crate::lit!("forEach"))?, "function"))) {
+        return Err((adapters::port("js.new.TypeError", &[crate::lit!("Object.keys(keywords).forEach is not a function")], "")?));
     } else {
         v_acc_4 = V::Null;
         v_i_3 = n(1.0_f64);
         while truthy(&compare("le", &v_i_3, &count(&coalesce(&v_list_2, &arr(vec![])))?)?) {
             v_keyword = at(&v_list_2, &v_i_3)?;
             v_ret_6 = V::Null;
-            if truthy(&V::Bool(true)) {
-                v_port_7 = adapters::port("immutable.get", &[member(&v_scope_1, &crate::lit!("schema"))?, v_keyword.clone()], "schema.get")?;
-                v_schemaMap = v_port_7.clone();
+            if (true) {
+                v_schemaMap = (adapters::lib_method("immutable.get", &[member_lit(&v_scope_1, "schema")?, v_keyword.clone()], "schema.get")?);
                 v_t_9 = v_schemaMap.clone();
-                if truthy(&V::Bool(truthy(&v_t_9))) {
-                    v_called_8 = call_text(v_condition, &[v_schemaMap.clone()], "condition")?;
-                    v_t_9 = v_called_8.clone();
+                if (truthy(&v_t_9)) {
+                    v_t_9 = (call_text(v_condition, &[v_schemaMap.clone()], "condition")?);
                 }
-                if truthy(&V::Bool(truthy(&v_t_9))) {
-                    v_port_10 = adapters::port("immutable.map", &[v_schemaMap.clone(), proc_value(p_parseRefs_handleResolve_lambda_332, vec![(*v_context).clone(), (*v_keywords).clone(), v_keyword.clone(), (*v_recursive).clone(), v_scope_1.clone()], "")], "schemaMap.map")?;
-                    v_port_11 = adapters::port("immutable.set", &[member(&v_scope_1, &crate::lit!("schema"))?, v_keyword.clone(), v_port_10.clone()], "schema.set")?;
+                if (truthy(&v_t_9)) {
+                    v_port_10 = adapters::lib_method("immutable.map", &[v_schemaMap.clone(), proc_value(p_parseRefs_handleResolve_lambda_332, vec![(*v_context).clone(), (*v_keywords).clone(), v_keyword.clone(), (*v_recursive).clone(), v_scope_1.clone()], "")], "schemaMap.map")?;
+                    v_port_11 = adapters::lib_method("immutable.set", &[member_lit(&v_scope_1, "schema")?, v_keyword.clone(), v_port_10.clone()], "schema.set")?;
                     let _ = put(&v_scope_1, &crate::lit!("schema"), v_port_11.clone()).map(|_| V::Null)?;
                 }
             }
             v_i_3 = add(&v_i_3, &n(1.0_f64))?;
         }
-        return Ok(obj(vec![("schema", member(&v_scope_1, &crate::lit!("schema"))?), ("pending", member(&v_scope_1, &crate::lit!("pending"))?)]));
+        return Ok(obj_lit(vec![("schema", member_lit(&v_scope_1, "schema")?), ("pending", member_lit(&v_scope_1, "pending")?)]));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6363,7 +5056,7 @@ pub fn p_parseRefs_checkConditionalNestedMapSchema_value(bound: &[V], args: &[V]
     if truthy(&has_own(&v_app, &crate::lit!("parseRefs_checkConditionalNestedMapSchema_value"))?) {
         return Ok(property(&v_app, &crate::lit!("parseRefs_checkConditionalNestedMapSchema_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("parseRefs_checkConditionalNestedMapSchema_value"), obj(vec![("patternProperties", V::Bool(true)), ("dependencies", V::Bool(false)), ("dependentSchemas", V::Bool(false))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("parseRefs_checkConditionalNestedMapSchema_value"), obj_lit(vec![("patternProperties", V::Bool(true)), ("dependencies", V::Bool(false)), ("dependentSchemas", V::Bool(false))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("parseRefs_checkConditionalNestedMapSchema_value"))?);
     }
     #[allow(unreachable_code)]
@@ -6374,9 +5067,7 @@ pub fn p_parseRefs_checkConditionalNestedMapSchema_value(bound: &[V], args: &[V]
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/parseRefs.ts:134#parseRefs_parseRefsInConditionalKeywords_lambda_247
 pub fn p_parseRefs_parseRefsInConditionalKeywords_lambda_247(bound: &[V], args: &[V]) -> R {
     let v_schemaMap = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.Map.isMap", &[(*v_schemaMap).clone()], "Map.isMap")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("immutable.Map.isMap", &[(*v_schemaMap).clone()], "Map.isMap")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6388,7 +5079,7 @@ pub fn p_parseRefs_checkConditionalNestedArraySchema_value(bound: &[V], args: &[
     if truthy(&has_own(&v_app, &crate::lit!("parseRefs_checkConditionalNestedArraySchema_value"))?) {
         return Ok(property(&v_app, &crate::lit!("parseRefs_checkConditionalNestedArraySchema_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("parseRefs_checkConditionalNestedArraySchema_value"), obj(vec![("allOf", V::Bool(false)), ("oneOf", V::Bool(false)), ("anyOf", V::Bool(false)), ("items", V::Bool(false))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("parseRefs_checkConditionalNestedArraySchema_value"), obj_lit(vec![("allOf", V::Bool(false)), ("oneOf", V::Bool(false)), ("anyOf", V::Bool(false)), ("items", V::Bool(false))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("parseRefs_checkConditionalNestedArraySchema_value"))?);
     }
     #[allow(unreachable_code)]
@@ -6399,9 +5090,7 @@ pub fn p_parseRefs_checkConditionalNestedArraySchema_value(bound: &[V], args: &[
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/parseRefs.ts:139#parseRefs_parseRefsInConditionalKeywords_lambda_248
 pub fn p_parseRefs_parseRefsInConditionalKeywords_lambda_248(bound: &[V], args: &[V]) -> R {
     let v_schemaList = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.List.isList", &[(*v_schemaList).clone()], "List.isList")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("immutable.List.isList", &[(*v_schemaList).clone()], "List.isList")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6413,7 +5102,7 @@ pub fn p_parseRefs_checkNestedMapSchema_value(bound: &[V], args: &[V]) -> R {
     if truthy(&has_own(&v_app, &crate::lit!("parseRefs_checkNestedMapSchema_value"))?) {
         return Ok(property(&v_app, &crate::lit!("parseRefs_checkNestedMapSchema_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("parseRefs_checkNestedMapSchema_value"), obj(vec![("properties", V::Bool(false))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("parseRefs_checkNestedMapSchema_value"), obj_lit(vec![("properties", V::Bool(false))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("parseRefs_checkNestedMapSchema_value"))?);
     }
     #[allow(unreachable_code)]
@@ -6424,9 +5113,7 @@ pub fn p_parseRefs_checkNestedMapSchema_value(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/parseRefs.ts:67#parseRefs_parseRefsInRenderingKeywords_lambda_249
 pub fn p_parseRefs_parseRefsInRenderingKeywords_lambda_249(bound: &[V], args: &[V]) -> R {
     let v_schemaMap = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.Map.isMap", &[(*v_schemaMap).clone()], "Map.isMap")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("immutable.Map.isMap", &[(*v_schemaMap).clone()], "Map.isMap")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6449,9 +5136,7 @@ pub fn p_parseRefs_checkNestedArraySchema_value(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/parseRefs.ts:72#parseRefs_parseRefsInRenderingKeywords_lambda_250
 pub fn p_parseRefs_parseRefsInRenderingKeywords_lambda_250(bound: &[V], args: &[V]) -> R {
     let v_schemaList = args.get(0).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.List.isList", &[(*v_schemaList).clone()], "List.isList")?;
-    return Ok(v_port_1.clone());
+    return Ok((adapters::port("immutable.List.isList", &[(*v_schemaList).clone()], "List.isList")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6462,19 +5147,11 @@ pub fn p_useSchemaNetworkRef_getUrls(bound: &[V], args: &[V]) -> R {
     let v_schemaRef = args.get(0).unwrap_or(&V::Undef);
     let v_id = args.get(1).unwrap_or(&V::Undef);
     let mut v_schemaUrl: V = V::Undef;
-    let mut v_r_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
-    let mut v_cleanUrl: V = V::Undef;
     v_schemaUrl = (*v_schemaRef).clone();
-    v_r_1 = p_schemaRefUtils_isRelUrl(&[], &[(*v_schemaRef).clone()])?;
-    if truthy(&V::Bool(truthy(&v_r_1))) {
-        v_r_2 = p_schemaRefUtils_makeUrlFromRef(&[], &[(*v_schemaRef).clone(), (*v_id).clone()])?;
-        v_schemaUrl = v_r_2.clone();
+    if (truthy(&(p_schemaRefUtils_isRelUrl(&[], &[(*v_schemaRef).clone()])?))) {
+        v_schemaUrl = (p_schemaRefUtils_makeUrlFromRef(&[], &[(*v_schemaRef).clone(), (*v_id).clone()])?);
     }
-    v_r_3 = p_schemaRefUtils_getCleanRefUrl(&[], &[v_schemaUrl.clone()])?;
-    v_cleanUrl = v_r_3.clone();
-    return Ok(obj(vec![("cleanUrl", v_cleanUrl.clone()), ("schemaUrl", v_schemaUrl.clone())]));
+    return Ok(obj_lit(vec![("cleanUrl", ((p_schemaRefUtils_getCleanRefUrl(&[], &[v_schemaUrl.clone()])?))), ("schemaUrl", v_schemaUrl.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6482,8 +5159,9 @@ pub fn p_useSchemaNetworkRef_getUrls(bound: &[V], args: &[V]) -> R {
 /// useSchemaRef_useSchemaRef_lambda_83_lambda_252 (packages/react/src/ReferencingHandler/useSchemaRef.ts)
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/useSchemaRef.ts:37#useSchemaRef_useSchemaRef_lambda_83_lambda_252
 pub fn p_useSchemaRef_useSchemaRef_lambda_83_lambda_252(bound: &[V], args: &[V]) -> R {
-    let mut v_refs = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_rootId = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
+    let ao_undef = V::Undef;
+    let v_refs: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let v_rootId: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
     let mut v_loadSchema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
     let mut v_called_1: V = V::Undef;
     v_called_1 = method_call(&v_refs, &crate::lit!("forEach"), &[proc_value(p_useSchemaRef_useSchemaRef_lambda_83_lambda_252_lambda_333, vec![v_loadSchema.clone(), v_rootId.clone()], "")], false, false, "refs.forEach")?;
@@ -6498,7 +5176,7 @@ pub fn p_SchemaLayer_SchemaLayerGroupBase_lambda_253(bound: &[V], args: &[V]) ->
     let mut v_onSchema = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_currentSchema = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_called_1: V = V::Undef;
-    if truthy(&V::Bool(truthy(&v_onSchema))) {
+    if (truthy(&v_onSchema)) {
         v_called_1 = call_text(&v_onSchema, &[v_currentSchema.clone()], "onSchema")?;
     }
     return Ok(V::Undef);
@@ -6514,9 +5192,9 @@ pub fn p_SchemaPluginsAdapter_schemaPluginsAdapterBuilder_lambda_86_lambda_254(b
     let mut v_props = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_r_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
-    if truthy(&V::Bool(truthy(&(if truthy(&{ let t = V::Bool(strict_eq(&v_schemaPlugins, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schemaPlugins) } }) { V::Undef } else { member(&v_schemaPlugins, &crate::lit!("length"))? })))) {
-        v_r_1 = p_SchemaPluginStack_SchemaPluginStack(&[], &[merge_maps(&arr(vec![obj(vec![("resource", v_resource.clone())]), v_props.clone()]))?, v_schemaPlugins.clone()])?;
-        if truthy(&V::Bool(strict_eq(&kind_of(&v_r_1), &crate::lit!("error")))) {
+    if (truthy(&(if ((strict_eq(&v_schemaPlugins, &V::Null)) || matches!(v_schemaPlugins, V::Undef)) { V::Undef } else { member_lit(&v_schemaPlugins, "length")? }))) {
+        v_r_1 = p_SchemaPluginStack_SchemaPluginStack(&[], &[merge_list(&[obj_lit(vec![("resource", v_resource.clone())]), v_props.clone()])?, v_schemaPlugins.clone()])?;
+        if (kind_is(&v_r_1, "error")) {
             return Ok(v_r_1.clone());
         } else {
             v_t_2 = v_r_1.clone();
@@ -6536,35 +5214,24 @@ pub fn p_storeUpdater_getScopedData(bound: &[V], args: &[V]) -> R {
     let v_scopes = args.get(1).unwrap_or(&V::Undef);
     let v_storeKeys = args.get(2).unwrap_or(&V::Undef);
     let mut v_data: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
     let mut v_opt_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    let mut v_called_5: V = V::Undef;
     let mut v_opt_8: V = V::Undef;
     let mut v_r_6: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
-    let mut v_r_9: V = V::Undef;
     let mut v_t_12: V = V::Undef;
     let mut v_opt_11: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_called_13: V = V::Undef;
     let mut v_called_14: V = V::Undef;
-    let mut v_r_15: V = V::Undef;
     let mut v_validity: V = V::Undef;
     let mut v_t_18: V = V::Undef;
     let mut v_r_16: V = V::Undef;
     let mut v_r_17: V = V::Undef;
-    let mut v_called_19: V = V::Undef;
     v_data = obj(vec![]);
-    v_called_1 = method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("value")], false, false, "scopes.includes")?;
-    if truthy(&V::Bool(truthy(&v_called_1))) {
-        if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-            if truthy(&{ let t = V::Bool(strict_eq(&member(v_store, &crate::lit!("values"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_store, &crate::lit!("values"))?) } }) {
+    if (truthy(&(method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("value")], false, false, "scopes.includes")?))) {
+        if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+            if ((strict_eq(&member(v_store, &crate::lit!("values"))?, &V::Null)) || matches!(member(v_store, &crate::lit!("values"))?, V::Undef)) {
                 v_opt_3 = V::Undef;
             } else {
-                v_port_2 = adapters::port("immutable.getIn", &[member(v_store, &crate::lit!("values"))?, (*v_storeKeys).clone()], "store.values?.getIn")?;
-                v_opt_3 = v_port_2.clone();
+                v_opt_3 = (adapters::lib_method("immutable.getIn", &[member(v_store, &crate::lit!("values"))?, (*v_storeKeys).clone()], "store.values?.getIn")?);
             }
             v_t_4 = v_opt_3.clone();
         } else {
@@ -6572,45 +5239,38 @@ pub fn p_storeUpdater_getScopedData(bound: &[V], args: &[V]) -> R {
         }
         let _ = put(&v_data, &crate::lit!("value"), v_t_4.clone()).map(|_| V::Null)?;
     }
-    v_called_5 = method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("internal")], false, false, "scopes.includes")?;
-    if truthy(&V::Bool(truthy(&v_called_5))) {
-        if truthy(&V::Bool(truthy(&member(v_storeKeys, &crate::lit!("size"))?))) {
-            if truthy(&{ let t = V::Bool(strict_eq(&member(v_store, &crate::lit!("internals"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_store, &crate::lit!("internals"))?) } }) {
+    if (truthy(&(method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("internal")], false, false, "scopes.includes")?))) {
+        if (truthy(&member(v_storeKeys, &crate::lit!("size"))?)) {
+            if ((strict_eq(&member(v_store, &crate::lit!("internals"))?, &V::Null)) || matches!(member(v_store, &crate::lit!("internals"))?, V::Undef)) {
                 v_opt_8 = V::Undef;
             } else {
                 v_r_6 = p_UIStore_addNestKey(&[], &[crate::lit!("children"), (*v_storeKeys).clone()])?;
-                v_port_7 = adapters::port("immutable.getIn", &[member(v_store, &crate::lit!("internals"))?, v_r_6.clone()], "store.internals?.getIn")?;
-                v_opt_8 = v_port_7.clone();
+                v_opt_8 = (adapters::lib_method("immutable.getIn", &[member(v_store, &crate::lit!("internals"))?, v_r_6.clone()], "store.internals?.getIn")?);
             }
-            v_r_9 = p_storeUpdater_getSelf(&[], &[v_opt_8.clone(), crate::lit!("self")])?;
-            v_t_12 = v_r_9.clone();
+            v_t_12 = (p_storeUpdater_getSelf(&[], &[v_opt_8.clone(), crate::lit!("self")])?);
         } else {
-            if truthy(&{ let t = V::Bool(strict_eq(&member(v_store, &crate::lit!("internals"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_store, &crate::lit!("internals"))?) } }) {
+            if ((strict_eq(&member(v_store, &crate::lit!("internals"))?, &V::Null)) || matches!(member(v_store, &crate::lit!("internals"))?, V::Undef)) {
                 v_opt_11 = V::Undef;
             } else {
-                v_port_10 = adapters::port("immutable.get", &[member(v_store, &crate::lit!("internals"))?, crate::lit!("self")], "store.internals?.get")?;
-                v_opt_11 = v_port_10.clone();
+                v_opt_11 = (adapters::lib_method("immutable.get", &[member(v_store, &crate::lit!("internals"))?, crate::lit!("self")], "store.internals?.get")?);
             }
             v_t_12 = v_opt_11.clone();
         }
         let _ = put(&v_data, &crate::lit!("internal"), v_t_12.clone()).map(|_| V::Null)?;
     }
-    v_called_13 = method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("valid")], false, false, "scopes.includes")?;
-    if truthy(&V::Bool(truthy(&v_called_13))) {
+    if (truthy(&(method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("valid")], false, false, "scopes.includes")?))) {
         v_called_14 = method_call(v_store, &crate::lit!("getValidity"), &[], false, false, "store.getValidity")?;
-        v_r_15 = p_getValidity_getValidity(&[], &[(*v_storeKeys).clone(), v_called_14.clone()])?;
-        v_validity = v_r_15.clone();
-        if truthy(&{ let t = is_undefined(&v_validity); if truthy(&t) { t } else { V::Bool(strict_eq(&v_validity, &V::Null)) } }) {
+        v_validity = (p_getValidity_getValidity(&[], &[(*v_storeKeys).clone(), v_called_14.clone()])?);
+        if (matches!(v_validity, V::Undef) || (strict_eq(&v_validity, &V::Null))) {
             v_t_18 = V::Undef;
         } else {
             v_r_16 = p_storeUpdater_getSelf(&[], &[v_validity.clone(), crate::lit!("valid")])?;
             v_r_17 = p_storeUpdater_getSelf(&[], &[v_validity.clone(), crate::lit!("errors")])?;
-            v_t_18 = obj(vec![("valid", V::Bool(truthy(&v_r_16))), ("errors", v_r_17.clone())]);
+            v_t_18 = obj_lit(vec![("valid", V::Bool(truthy(&v_r_16))), ("errors", v_r_17.clone())]);
         }
         let _ = put(&v_data, &crate::lit!("valid"), v_t_18.clone()).map(|_| V::Null)?;
     }
-    v_called_19 = method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("meta")], false, false, "scopes.includes")?;
-    if truthy(&V::Bool(truthy(&v_called_19))) {
+    if (truthy(&(method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("meta")], false, false, "scopes.includes")?))) {
         let _ = put(&v_data, &crate::lit!("meta"), member(v_store, &crate::lit!("meta"))?).map(|_| V::Null)?;
     }
     return Ok(v_data.clone());
@@ -6621,18 +5281,15 @@ pub fn p_storeUpdater_getScopedData(bound: &[V], args: &[V]) -> R {
 /// storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324 (packages/react/src/storeUpdater/storeUpdater.ts)
 /// @origin @ui-schema/react@0.0.0/storeUpdater/storeUpdater.ts:120#storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324(bound: &[V], args: &[V]) -> R {
-    let mut v_internal = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_internal: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_data = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_t_2: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     v_t_2 = v_internal.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_2)))) {
-        v_port_1 = adapters::port("immutable.Map", &[], "Map")?;
-        v_t_2 = v_port_1.clone();
+    if !(truthy(&v_t_2)) {
+        v_t_2 = (adapters::port("immutable.Map", &[], "Map")?);
     }
-    v_port_3 = adapters::port("immutable.update", &[v_t_2.clone(), crate::lit!("children"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324_lambda_372, vec![v_data.clone()], "")], "")?;
-    return Ok(v_port_3.clone());
+    return Ok((adapters::lib_method("immutable.update", &[v_t_2.clone(), crate::lit!("children"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324_lambda_372, vec![v_data.clone()], "")], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6643,12 +5300,10 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_229_lambda_325(bound: 
     let mut v_internal = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_action = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_opt_2: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_internal, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_internal) } }) {
+    if ((strict_eq(&v_internal, &V::Null)) || matches!(v_internal, V::Undef)) {
         v_opt_2 = V::Undef;
     } else {
-        v_port_1 = adapters::port("immutable.update", &[v_internal.clone(), crate::lit!("children"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_229_lambda_325_lambda_373, vec![v_action.clone()], "")], "internal?.update")?;
-        v_opt_2 = v_port_1.clone();
+        v_opt_2 = (adapters::lib_method("immutable.update", &[v_internal.clone(), crate::lit!("children"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_229_lambda_325_lambda_373, vec![v_action.clone()], "")], "internal?.update")?);
     }
     return Ok(v_opt_2.clone());
     #[allow(unreachable_code)]
@@ -6661,28 +5316,22 @@ pub fn p_storeUpdater_shouldDelete(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let v_action = args.get(1).unwrap_or(&V::Undef);
     let mut v_opt_2: V = V::Undef;
-    let mut v_port_1: V = V::Undef;
     let mut v_opt_4: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_r_5: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(v_action, &V::Null)); if truthy(&t) { t } else { is_undefined(v_action) } }) {
+    if ((strict_eq(v_action, &V::Null)) || truthy(&is_undefined(v_action))) {
         v_opt_2 = V::Undef;
-    } else if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("schema"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("schema"))?) } }) {
+    } else if ((strict_eq(&member(v_action, &crate::lit!("schema"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("schema"))?, V::Undef)) {
         v_opt_2 = V::Undef;
     } else {
-        v_port_1 = adapters::port("immutable.get", &[member(v_action, &crate::lit!("schema"))?, crate::lit!("deleteOnEmpty")], "action?.schema?.get")?;
-        v_opt_2 = v_port_1.clone();
+        v_opt_2 = (adapters::lib_method("immutable.get", &[member(v_action, &crate::lit!("schema"))?, crate::lit!("deleteOnEmpty")], "action?.schema?.get")?);
     }
-    if truthy(&{ let t = V::Bool(strict_eq(v_action, &V::Null)); if truthy(&t) { t } else { is_undefined(v_action) } }) {
+    if ((strict_eq(v_action, &V::Null)) || truthy(&is_undefined(v_action))) {
         v_opt_4 = V::Undef;
-    } else if truthy(&{ let t = V::Bool(strict_eq(&member(v_action, &crate::lit!("schema"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(v_action, &crate::lit!("schema"))?) } }) {
+    } else if ((strict_eq(&member(v_action, &crate::lit!("schema"))?, &V::Null)) || matches!(member(v_action, &crate::lit!("schema"))?, V::Undef)) {
         v_opt_4 = V::Undef;
     } else {
-        v_port_3 = adapters::port("immutable.get", &[member(v_action, &crate::lit!("schema"))?, crate::lit!("type")], "action?.schema?.get")?;
-        v_opt_4 = v_port_3.clone();
+        v_opt_4 = (adapters::lib_method("immutable.get", &[member(v_action, &crate::lit!("schema"))?, crate::lit!("type")], "action?.schema?.get")?);
     }
-    v_r_5 = p_UIStore_shouldDeleteOnEmpty(&[], &[(*v_value).clone(), (if truthy(&V::Bool(truthy(&v_opt_2))) { v_opt_2.clone() } else { (if truthy(&{ let t = V::Bool(strict_eq(v_action, &V::Null)); if truthy(&t) { t } else { is_undefined(v_action) } }) { V::Undef } else { member(v_action, &crate::lit!("required"))? }) }), v_opt_4.clone()])?;
-    return Ok(v_r_5.clone());
+    return Ok((p_UIStore_shouldDeleteOnEmpty(&[], &[(*v_value).clone(), (if (truthy(&v_opt_2)) { v_opt_2.clone() } else { (if ((strict_eq(v_action, &V::Null)) || truthy(&is_undefined(v_action))) { V::Undef } else { member(v_action, &crate::lit!("required"))? }) }), v_opt_4.clone()])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6692,21 +5341,15 @@ pub fn p_storeUpdater_shouldDelete(bound: &[V], args: &[V]) -> R {
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_230_lambda_326(bound: &[V], args: &[V]) -> R {
     let mut v_value = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_action = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
     let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    if truthy(&is_undefined(&v_value)) {
-        v_port_1 = adapters::port("immutable.Map", &[], "Map")?;
-        v_value = v_port_1.clone();
+    if matches!(v_value, V::Undef) {
+        v_value = (adapters::port("immutable.Map", &[], "Map")?);
     }
     v_t_3 = v_value.clone();
-    if truthy(&not(&V::Bool(truthy(&v_t_3)))) {
-        v_port_2 = adapters::port("immutable.Map", &[], "Map")?;
-        v_t_3 = v_port_2.clone();
+    if !(truthy(&v_t_3)) {
+        v_t_3 = (adapters::port("immutable.Map", &[], "Map")?);
     }
-    v_port_4 = adapters::port("immutable.update", &[v_t_3.clone(), crate::lit!("children"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_230_lambda_326_lambda_374, vec![v_action.clone()], "")], "")?;
-    return Ok(v_port_4.clone());
+    return Ok((adapters::lib_method("immutable.update", &[v_t_3.clone(), crate::lit!("children"), proc_value(p_storeUpdater_storeActionHandlersMap_value_lambda_230_lambda_326_lambda_374, vec![v_action.clone()], "")], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6719,33 +5362,17 @@ pub fn p_storeUpdater_updateScopedData(bound: &[V], args: &[V]) -> R {
     let v_storeKeys = args.get(2).unwrap_or(&V::Undef);
     let v_data = args.get(3).unwrap_or(&V::Undef);
     let v_op = args.get(4).unwrap_or(&V::Undef);
-    let mut v_called_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
-    let mut v_r_4: V = V::Undef;
-    let mut v_called_5: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
-    let mut v_called_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    v_called_1 = method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("value")], false, false, "scopes.includes")?;
-    if truthy(&V::Bool(truthy(&v_called_1))) {
-        v_r_2 = p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), (*v_storeKeys).clone(), member(v_data, &crate::lit!("value"))?, (*v_op).clone()])?;
-        v_store = v_r_2.clone();
+    if (truthy(&(method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("value")], false, false, "scopes.includes")?))) {
+        v_store = (p_scopeUpdaterValues_scopeUpdaterValues(&[], &[v_store.clone(), (*v_storeKeys).clone(), member(v_data, &crate::lit!("value"))?, (*v_op).clone()])?);
     }
-    v_called_3 = method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("internal")], false, false, "scopes.includes")?;
-    if truthy(&V::Bool(truthy(&v_called_3))) {
-        v_r_4 = p_scopeUpdaterInternals_scopeUpdaterInternals(&[], &[v_store.clone(), (*v_storeKeys).clone(), member(v_data, &crate::lit!("internal"))?, (*v_op).clone()])?;
-        v_store = v_r_4.clone();
+    if (truthy(&(method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("internal")], false, false, "scopes.includes")?))) {
+        v_store = (p_scopeUpdaterInternals_scopeUpdaterInternals(&[], &[v_store.clone(), (*v_storeKeys).clone(), member(v_data, &crate::lit!("internal"))?, (*v_op).clone()])?);
     }
-    v_called_5 = method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("valid")], false, false, "scopes.includes")?;
-    if truthy(&V::Bool(truthy(&v_called_5))) {
-        v_r_6 = p_scopeUpdaterValidity_scopeUpdaterValidity(&[], &[v_store.clone(), (*v_storeKeys).clone(), member(v_data, &crate::lit!("valid"))?, (*v_op).clone()])?;
-        v_store = v_r_6.clone();
+    if (truthy(&(method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("valid")], false, false, "scopes.includes")?))) {
+        v_store = (p_scopeUpdaterValidity_scopeUpdaterValidity(&[], &[v_store.clone(), (*v_storeKeys).clone(), member(v_data, &crate::lit!("valid"))?, (*v_op).clone()])?);
     }
-    v_called_7 = method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("meta")], false, false, "scopes.includes")?;
-    if truthy(&V::Bool(truthy(&v_called_7))) {
-        v_port_8 = adapters::port("immutable.set", &[v_store.clone(), crate::lit!("meta"), member(v_data, &crate::lit!("meta"))?], "store.set")?;
-        v_store = v_port_8.clone();
+    if (truthy(&(method_call(v_scopes, &crate::lit!("includes"), &[crate::lit!("meta")], false, false, "scopes.includes")?))) {
+        v_store = (adapters::lib_method("immutable.set", &[v_store.clone(), crate::lit!("meta"), member(v_data, &crate::lit!("meta"))?], "store.set")?);
     }
     return Ok(v_store.clone());
     #[allow(unreachable_code)]
@@ -6773,101 +5400,78 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328(bound: 
 /// DependentHandler_DependentRenderer_lambda_246_lambda_331 (packages/react/src/DependentHandler/DependentHandler.tsx)
 /// @origin @ui-schema/react@0.0.0/DependentHandler/DependentHandler.tsx:21#DependentHandler_DependentRenderer_lambda_246_lambda_331
 pub fn p_DependentHandler_DependentRenderer_lambda_246_lambda_331(bound: &[V], args: &[V]) -> R {
-    let mut v_key = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_key: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_dependencies = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_dependentSchemas = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_dependentRequired = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
     let mut v_currentValues = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 3) };
     let mut v_scope_2 = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 4) };
-    let mut v_port_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
     let mut v_key_dependencies: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
     let mut v_key_dependentSchemas: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
     let mut v_t_6: V = V::Undef;
     let mut v_key_dependentRequired: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
     let mut v_t_10: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
     let mut v_r_12: V = V::Undef;
     let mut v_r_13: V = V::Undef;
-    let mut v_port_14: V = V::Undef;
     let mut v_t_16: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
     let mut v_t_19: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
     let mut v_currentRequired: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
     let mut v_port_21: V = V::Undef;
     let mut v_port_22: V = V::Undef;
     let mut v_port_23: V = V::Undef;
     let mut v_port_24: V = V::Undef;
-    if truthy(&V::Bool(truthy(&v_dependencies))) {
-        v_port_1 = adapters::port("immutable.get", &[v_dependencies.clone(), v_key.clone()], "dependencies.get")?;
-        v_t_2 = v_port_1.clone();
+    if (truthy(&v_dependencies)) {
+        v_t_2 = (adapters::lib_method("immutable.get", &[v_dependencies.clone(), v_key.clone()], "dependencies.get")?);
     } else {
         v_t_2 = V::Undef;
     }
     v_key_dependencies = v_t_2.clone();
-    if truthy(&V::Bool(truthy(&v_dependentSchemas))) {
-        v_port_3 = adapters::port("immutable.get", &[v_dependentSchemas.clone(), v_key.clone()], "dependentSchemas.get")?;
-        v_t_4 = v_port_3.clone();
+    if (truthy(&v_dependentSchemas)) {
+        v_t_4 = (adapters::lib_method("immutable.get", &[v_dependentSchemas.clone(), v_key.clone()], "dependentSchemas.get")?);
     } else {
         v_t_4 = V::Undef;
     }
     v_key_dependentSchemas = v_t_4.clone();
-    if truthy(&V::Bool(truthy(&v_dependentRequired))) {
-        v_port_5 = adapters::port("immutable.get", &[v_dependentRequired.clone(), v_key.clone()], "dependentRequired.get")?;
-        v_t_6 = v_port_5.clone();
+    if (truthy(&v_dependentRequired)) {
+        v_t_6 = (adapters::lib_method("immutable.get", &[v_dependentRequired.clone(), v_key.clone()], "dependentRequired.get")?);
     } else {
         v_t_6 = V::Undef;
     }
     v_key_dependentRequired = v_t_6.clone();
-    v_port_7 = adapters::port("immutable.get", &[v_currentValues.clone(), v_key.clone()], "currentValues.get")?;
-    if truthy(&not(&is_undefined(&v_port_7))) {
-        v_port_8 = adapters::port("immutable.Map.isMap", &[v_key_dependencies.clone()], "Map.isMap")?;
-        v_t_10 = v_port_8.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_10)))) {
-            v_port_9 = adapters::port("immutable.Map.isMap", &[v_key_dependentSchemas.clone()], "Map.isMap")?;
-            v_t_10 = v_port_9.clone();
+    if truthy(&not(&is_undefined(&(adapters::lib_method("immutable.get", &[v_currentValues.clone(), v_key.clone()], "currentValues.get")?)))) {
+        v_t_10 = (adapters::port("immutable.Map.isMap", &[v_key_dependencies.clone()], "Map.isMap")?);
+        if !(truthy(&v_t_10)) {
+            v_t_10 = (adapters::port("immutable.Map.isMap", &[v_key_dependentSchemas.clone()], "Map.isMap")?);
         }
-        if truthy(&V::Bool(truthy(&v_t_10))) {
-            v_port_11 = adapters::port("immutable.Map.isMap", &[v_key_dependencies.clone()], "Map.isMap")?;
-            if truthy(&V::Bool(truthy(&v_port_11))) {
-                v_r_12 = p_mergeSchema_mergeSchema(&[], &[member(&v_scope_2, &crate::lit!("parsedSchema"))?, v_key_dependencies.clone()])?;
+        if (truthy(&v_t_10)) {
+            if (truthy(&(adapters::port("immutable.Map.isMap", &[v_key_dependencies.clone()], "Map.isMap")?))) {
+                v_r_12 = p_mergeSchema_mergeSchema(&[], &[member_lit(&v_scope_2, "parsedSchema")?, v_key_dependencies.clone()])?;
                 let _ = put(&v_scope_2, &crate::lit!("parsedSchema"), v_r_12.clone()).map(|_| V::Null)?;
             } else {
-                v_r_13 = p_mergeSchema_mergeSchema(&[], &[member(&v_scope_2, &crate::lit!("parsedSchema"))?, v_key_dependentSchemas.clone()])?;
+                v_r_13 = p_mergeSchema_mergeSchema(&[], &[member_lit(&v_scope_2, "parsedSchema")?, v_key_dependentSchemas.clone()])?;
                 let _ = put(&v_scope_2, &crate::lit!("parsedSchema"), v_r_13.clone()).map(|_| V::Null)?;
             }
         }
-        v_port_14 = adapters::port("immutable.List.isList", &[v_key_dependencies.clone()], "List.isList")?;
-        v_t_16 = v_port_14.clone();
-        if truthy(&not(&V::Bool(truthy(&v_t_16)))) {
-            v_port_15 = adapters::port("immutable.List.isList", &[v_key_dependentRequired.clone()], "List.isList")?;
-            v_t_16 = v_port_15.clone();
+        v_t_16 = (adapters::port("immutable.List.isList", &[v_key_dependencies.clone()], "List.isList")?);
+        if !(truthy(&v_t_16)) {
+            v_t_16 = (adapters::port("immutable.List.isList", &[v_key_dependentRequired.clone()], "List.isList")?);
         }
-        if truthy(&V::Bool(truthy(&v_t_16))) {
-            v_port_17 = adapters::port("immutable.get", &[member(&v_scope_2, &crate::lit!("parsedSchema"))?, crate::lit!("required")], "parsedSchema.get")?;
-            v_t_19 = v_port_17.clone();
-            if truthy(&not(&V::Bool(truthy(&v_t_19)))) {
-                v_port_18 = adapters::port("immutable.List", &[], "List")?;
-                v_t_19 = v_port_18.clone();
+        if (truthy(&v_t_16)) {
+            v_t_19 = (adapters::lib_method("immutable.get", &[member_lit(&v_scope_2, "parsedSchema")?, crate::lit!("required")], "parsedSchema.get")?);
+            if !(truthy(&v_t_19)) {
+                v_t_19 = (adapters::port("immutable.List", &[], "List")?);
             }
             v_currentRequired = v_t_19.clone();
-            v_port_20 = adapters::port("immutable.List.isList", &[v_key_dependencies.clone()], "List.isList")?;
-            if truthy(&V::Bool(truthy(&v_port_20))) {
-                v_port_21 = adapters::port("immutable.concat", &[v_currentRequired.clone(), v_key_dependencies.clone()], "currentRequired.concat")?;
-                v_port_22 = adapters::port("immutable.set", &[member(&v_scope_2, &crate::lit!("parsedSchema"))?, crate::lit!("required"), v_port_21.clone()], "parsedSchema.set")?;
+            if (truthy(&(adapters::port("immutable.List.isList", &[v_key_dependencies.clone()], "List.isList")?))) {
+                v_port_21 = adapters::lib_method("immutable.concat", &[v_currentRequired.clone(), v_key_dependencies.clone()], "currentRequired.concat")?;
+                v_port_22 = adapters::lib_method("immutable.set", &[member_lit(&v_scope_2, "parsedSchema")?, crate::lit!("required"), v_port_21.clone()], "parsedSchema.set")?;
                 let _ = put(&v_scope_2, &crate::lit!("parsedSchema"), v_port_22.clone()).map(|_| V::Null)?;
             } else {
-                v_port_23 = adapters::port("immutable.concat", &[v_currentRequired.clone(), v_key_dependentRequired.clone()], "currentRequired.concat")?;
-                v_port_24 = adapters::port("immutable.set", &[member(&v_scope_2, &crate::lit!("parsedSchema"))?, crate::lit!("required"), v_port_23.clone()], "parsedSchema.set")?;
+                v_port_23 = adapters::lib_method("immutable.concat", &[v_currentRequired.clone(), v_key_dependentRequired.clone()], "currentRequired.concat")?;
+                v_port_24 = adapters::lib_method("immutable.set", &[member_lit(&v_scope_2, "parsedSchema")?, crate::lit!("required"), v_port_23.clone()], "parsedSchema.set")?;
                 let _ = put(&v_scope_2, &crate::lit!("parsedSchema"), v_port_24.clone()).map(|_| V::Null)?;
             }
         }
@@ -6880,7 +5484,8 @@ pub fn p_DependentHandler_DependentRenderer_lambda_246_lambda_331(bound: &[V], a
 /// parseRefs_handleResolve_lambda_332 (packages/react/src/ReferencingHandler/parseRefs.ts)
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/parseRefs.ts:38#parseRefs_handleResolve_lambda_332
 pub fn p_parseRefs_handleResolve_lambda_332(bound: &[V], args: &[V]) -> R {
-    let mut v_subSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let ao_undef = V::Undef;
+    let v_subSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_context = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut v_keywords = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
     let mut v_keyword = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
@@ -6890,13 +5495,13 @@ pub fn p_parseRefs_handleResolve_lambda_332(bound: &[V], args: &[V]) -> R {
     let mut v_r_2: V = V::Undef;
     let mut v_res: V = V::Undef;
     v_t_1 = member(&v_keywords, &v_keyword)?;
-    v_r_2 = p_parseRefs_parseRefs(&[], &[v_subSchema.clone(), v_context.clone(), (if truthy(&V::Bool(truthy(&v_t_1))) { v_t_1.clone() } else { v_recursive.clone() }), member(&v_scope_1, &crate::lit!("pending"))?])?;
-    if truthy(&V::Bool(strict_eq(&kind_of(&v_r_2), &crate::lit!("error")))) {
+    v_r_2 = p_parseRefs_parseRefs(&[], &[v_subSchema.clone(), v_context.clone(), (if (truthy(&v_t_1)) { v_t_1.clone() } else { v_recursive.clone() }), member_lit(&v_scope_1, "pending")?])?;
+    if (kind_is(&v_r_2, "error")) {
         return Ok(v_r_2.clone());
     } else {
         v_res = v_r_2.clone();
-        let _ = put(&v_scope_1, &crate::lit!("pending"), member(&v_res, &crate::lit!("pending"))?).map(|_| V::Null)?;
-        return Ok(member(&v_res, &crate::lit!("schema"))?);
+        let _ = put(&v_scope_1, &crate::lit!("pending"), member_lit(&v_res, "pending")?).map(|_| V::Null)?;
+        return Ok(member_lit(&v_res, "schema")?);
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6905,18 +5510,17 @@ pub fn p_parseRefs_handleResolve_lambda_332(bound: &[V], args: &[V]) -> R {
 /// useSchemaRef_useSchemaRef_lambda_83_lambda_252_lambda_333 (packages/react/src/ReferencingHandler/useSchemaRef.ts)
 /// @origin @ui-schema/react@0.0.0/ReferencingHandler/useSchemaRef.ts:38#useSchemaRef_useSchemaRef_lambda_83_lambda_252_lambda_333
 pub fn p_useSchemaRef_useSchemaRef_lambda_83_lambda_252_lambda_333(bound: &[V], args: &[V]) -> R {
+    let ao_undef = V::Undef;
     let mut v_versions = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_refId = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
+    let v_refId: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
     let mut v_loadSchema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
     let mut v_rootId = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 1) };
     let mut v_opt_3: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
     let mut v_called_1: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_versions, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_versions) } }) {
+    if ((strict_eq(&v_versions, &V::Null)) || matches!(v_versions, V::Undef)) {
         v_opt_3 = V::Undef;
     } else {
-        v_called_2 = method_call(&v_versions, &crate::lit!("toArray"), &[], true, false, "versions?.toArray")?;
-        v_opt_3 = v_called_2.clone();
+        v_opt_3 = (method_call(&v_versions, &crate::lit!("toArray"), &[], true, false, "versions?.toArray")?);
     }
     v_called_1 = call_text(&v_loadSchema, &[v_refId.clone(), v_rootId.clone(), v_opt_3.clone()], "loadSchema")?;
     return Ok(V::Undef);
@@ -6929,15 +5533,11 @@ pub fn p_useSchemaRef_useSchemaRef_lambda_83_lambda_252_lambda_333(bound: &[V], 
 pub fn p_storeUpdater_getSelf(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let mut v_selfKey = arg(args, 1);
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    if truthy(&is_undefined(&v_selfKey)) {
+    if matches!(v_selfKey, V::Undef) {
         v_selfKey = crate::lit!("self");
     }
-    v_port_1 = adapters::port("immutable.Map.isMap", &[(*v_value).clone()], "Map.isMap")?;
-    if truthy(&V::Bool(truthy(&v_port_1))) {
-        v_port_2 = adapters::port("immutable.get", &[(*v_value).clone(), v_selfKey.clone()], "value.get")?;
-        return Ok(v_port_2.clone());
+    if (truthy(&(adapters::port("immutable.Map.isMap", &[(*v_value).clone()], "Map.isMap")?))) {
+        return Ok((adapters::lib_method("immutable.get", &[(*v_value).clone(), v_selfKey.clone()], "value.get")?));
     } else {
         return Ok(V::Undef);
     }
@@ -6950,18 +5550,12 @@ pub fn p_storeUpdater_getSelf(bound: &[V], args: &[V]) -> R {
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324_lambda_372(bound: &[V], args: &[V]) -> R {
     let mut v_internalInternals = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_data = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    if truthy(&is_undefined(&v_internalInternals)) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_internalInternals = v_port_1.clone();
+    if matches!(v_internalInternals, V::Undef) {
+        v_internalInternals = (adapters::port("immutable.List", &[], "List")?);
     }
-    v_port_2 = adapters::port("immutable.Map", &[obj(vec![("defaultHandled", V::Bool(true))])], "Map")?;
-    v_port_3 = adapters::port("immutable.Map", &[obj(vec![("self", v_port_2.clone())])], "Map")?;
-    v_port_4 = adapters::port("immutable.set", &[v_internalInternals.clone(), arith("sub", &member(&member(&v_data, &crate::lit!("value"))?, &crate::lit!("size"))?, &n(1.0_f64))?, v_port_3.clone()], "internalInternals.set")?;
-    return Ok(v_port_4.clone());
+    v_port_3 = adapters::port("immutable.Map", &[obj_lit(vec![("self", (adapters::port("immutable.Map", &[obj_lit(vec![("defaultHandled", V::Bool(true))])], "Map")?))])], "Map")?;
+    return Ok((adapters::lib_method("immutable.set", &[v_internalInternals.clone(), arith("sub", &member_lit(&member_lit(&v_data, "value")?, "size")?, &n(1.0_f64))?, v_port_3.clone()], "internalInternals.set")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6971,14 +5565,10 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_228_lambda_324_lambda_
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_229_lambda_325_lambda_373(bound: &[V], args: &[V]) -> R {
     let mut v_internalInternals = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_action = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    if truthy(&is_undefined(&v_internalInternals)) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_internalInternals = v_port_1.clone();
+    if matches!(v_internalInternals, V::Undef) {
+        v_internalInternals = (adapters::port("immutable.List", &[], "List")?);
     }
-    v_port_2 = adapters::port("immutable.splice", &[v_internalInternals.clone(), member(&v_action, &crate::lit!("index"))?, n(1.0_f64)], "internalInternals.splice")?;
-    return Ok(v_port_2.clone());
+    return Ok((adapters::lib_method("immutable.splice", &[v_internalInternals.clone(), member_lit(&v_action, "index")?, n(1.0_f64)], "internalInternals.splice")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6988,30 +5578,22 @@ pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_229_lambda_325_lambda_
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_230_lambda_326_lambda_374(bound: &[V], args: &[V]) -> R {
     let mut v_internalInternals = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_action = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
     let mut v_t_5: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
     let mut v_t_4: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
-    if truthy(&is_undefined(&v_internalInternals)) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_internalInternals = v_port_1.clone();
+    if matches!(v_internalInternals, V::Undef) {
+        v_internalInternals = (adapters::port("immutable.List", &[], "List")?);
     }
-    if truthy(&compare("lt", &arith("sub", &member(&v_internalInternals, &crate::lit!("size"))?, &n(1.0_f64))?, &member(&v_action, &crate::lit!("toIndex"))?)?) {
-        v_port_2 = adapters::port("immutable.set", &[v_internalInternals.clone(), member(&v_action, &crate::lit!("toIndex"))?, V::Undef], "internalInternals.set")?;
-        v_t_5 = v_port_2.clone();
+    if truthy(&compare("lt", &arith("sub", &member_lit(&v_internalInternals, "size")?, &n(1.0_f64))?, &member_lit(&v_action, "toIndex")?)?) {
+        v_t_5 = (adapters::lib_method("immutable.set", &[v_internalInternals.clone(), member_lit(&v_action, "toIndex")?, V::Undef], "internalInternals.set")?);
     } else {
-        if truthy(&compare("lt", &arith("sub", &member(&v_internalInternals, &crate::lit!("size"))?, &n(1.0_f64))?, &member(&v_action, &crate::lit!("fromIndex"))?)?) {
-            v_port_3 = adapters::port("immutable.set", &[v_internalInternals.clone(), member(&v_action, &crate::lit!("fromIndex"))?, V::Undef], "internalInternals.set")?;
-            v_t_4 = v_port_3.clone();
+        if truthy(&compare("lt", &arith("sub", &member_lit(&v_internalInternals, "size")?, &n(1.0_f64))?, &member_lit(&v_action, "fromIndex")?)?) {
+            v_t_4 = (adapters::lib_method("immutable.set", &[v_internalInternals.clone(), member_lit(&v_action, "fromIndex")?, V::Undef], "internalInternals.set")?);
         } else {
             v_t_4 = v_internalInternals.clone();
         }
         v_t_5 = v_t_4.clone();
     }
-    v_r_6 = p_moveItem_moveItem(&[], &[v_t_5.clone(), member(&v_action, &crate::lit!("fromIndex"))?, member(&v_action, &crate::lit!("toIndex"))?])?;
-    return Ok(v_r_6.clone());
+    return Ok((p_moveItem_moveItem(&[], &[v_t_5.clone(), member_lit(&v_action, "fromIndex")?, member_lit(&v_action, "toIndex")?])?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }

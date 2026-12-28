@@ -304,3 +304,69 @@ pub mod __translated {
         }
     }
 }
+
+// ---- named types and keyed collections in the typed API ---------------------------------------------------------------
+/// One field of a value as a struct reads it: an Immutable Record or Map through `get`, anything else as a member.
+#[doc(hidden)]
+pub fn field(v: &V, name: &str) -> V {
+    if let Some(x) = im::get(v, &rt::s(name), &V::Undef) { return x; }
+    rt::member(v, &rt::s(name)).unwrap_or(V::Undef)
+}
+/// A struct as the library's value: an Immutable Map when the original's type was an Immutable one, else an object.
+#[doc(hidden)]
+pub fn object(immutable: bool, fields: Vec<(&str, V)>) -> V {
+    if immutable { im::map(true, fields.into_iter().map(|(k, v)| (rt::s(k), v)).collect()) } else { rt::obj(fields) }
+}
+
+/// A map with text keys, as the original's type names it (an Immutable Map or OrderedMap, a JavaScript Map, or an
+/// object used as a record): the library's value kept as it is, read with typed values.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Map<T> { value: Value, _of: std::marker::PhantomData<T> }
+impl<T: FromJs> Map<T> {
+    /// The value at `key`, or None when the map has none.
+    pub fn get(&self, key: &str) -> Result<Option<T>> { let v = field(&self.value.0, key); if matches!(v, V::Undef) { Ok(None) } else { T::from_js(&v).map(Some) } }
+    /// Every key and its value, in the map's own order.
+    pub fn entries(&self) -> Result<Vec<(String, T)>> {
+        let pairs: Vec<V> = if let Some(xs) = im::items(&self.value.0) { xs } else { match rt::keys_of(&self.value.0) { Ok(V::Arr(ks)) => ks.borrow().iter().map(|k| rt::arr(vec![k.clone(), field(&self.value.0, &rt::to_str(k).unwrap_or_default())])).collect(), _ => vec![] } };
+        pairs.iter().map(|p| Ok((rt::to_str(&rt::member(p, &rt::n(0.0)).map_err(Error::from_v)?).map_err(Error::from_v)?, T::from_js(&rt::member(p, &rt::n(1.0)).map_err(Error::from_v)?)?))).collect()
+    }
+    /// How many entries the map has.
+    pub fn len(&self) -> usize { self.value.len() }
+    /// Whether the map is empty.
+    pub fn is_empty(&self) -> bool { self.len() == 0 }
+    /// The library's own value.
+    pub fn value(&self) -> &Value { &self.value }
+}
+impl<T: IntoJs> Map<T> {
+    /// An Immutable map (`ordered`: an OrderedMap) of these entries.
+    pub fn from_entries<K: AsRef<str>>(ordered: bool, entries: impl IntoIterator<Item = (K, T)>) -> Map<T> { Map { value: Value(im::map(ordered, entries.into_iter().map(|(k, v)| (rt::s(k.as_ref()), v.into_js())).collect())), _of: std::marker::PhantomData } }
+}
+impl<T> FromJs for Map<T> { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("a map", v)); } Ok(Map { value: Value(v.clone()), _of: std::marker::PhantomData }) } }
+impl<T> IntoJs for Map<T> { fn into_js(self) -> V { self.value.0 } }
+
+/// A set, as the original's type names it (an Immutable Set or OrderedSet, or a JavaScript Set), read with typed values.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Set<T> { value: Value, _of: std::marker::PhantomData<T> }
+impl<T: FromJs> Set<T> {
+    /// Every member, in the set's own order.
+    pub fn values(&self) -> Result<Vec<T>> { Vec::<T>::from_js(&self.value.0) }
+    /// How many members the set has.
+    pub fn len(&self) -> usize { self.value.len() }
+    /// Whether the set is empty.
+    pub fn is_empty(&self) -> bool { self.len() == 0 }
+    /// The library's own value.
+    pub fn value(&self) -> &Value { &self.value }
+}
+impl<T> FromJs for Set<T> { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("a set", v)); } Ok(Set { value: Value(v.clone()), _of: std::marker::PhantomData }) } }
+impl<T> IntoJs for Set<T> { fn into_js(self) -> V { self.value.0 } }
+
+/// A component of the original (a React component, drawn by the engine), typed by its props: the engine's own value,
+/// which an app hands to the engine to draw with props of type `P`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Component<P> { value: Value, _props: std::marker::PhantomData<P> }
+impl<P> Component<P> {
+    /// The engine's own value for the component.
+    pub fn value(&self) -> &Value { &self.value }
+}
+impl<P> FromJs for Component<P> { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("a component", v)); } Ok(Component { value: Value(v.clone()), _props: std::marker::PhantomData }) } }
+impl<P> IntoJs for Component<P> { fn into_js(self) -> V { self.value.0 } }
