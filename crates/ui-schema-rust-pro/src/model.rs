@@ -448,7 +448,7 @@ pub fn p_UIStorePro_useStorePro_lambda_151_lambda_274_lambda_352_lambda_381(boun
     v_activeIndex = member_lit(&v_prevStore, "activeIndex")?;
     v_list = member_lit(&v_prevStore, "list")?;
     if truthy(&compare("lt", &v_activeIndex, &arith("sub", &member_lit(&v_list, "size")?, &n(1.0_f64))?)?) {
-        v_list = (adapters::lib_method("immutable.splice", &[v_list.clone(), add(&v_activeIndex, &n(1.0_f64))?, arith("sub", &member_lit(&v_list, "size")?, &v_activeIndex)?], "list.splice")?);
+        v_list = (adapters::lib_method("immutable.splice", &[v_list.clone(), (match (&v_activeIndex,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) + 1.0_f64)), _ => add(&v_activeIndex, &n(1.0_f64))? }), arith("sub", &member_lit(&v_list, "size")?, &v_activeIndex)?], "list.splice")?);
     }
     v_port_2 = adapters::loop_port("items", &[member_lit(&v_historyDebounce, "current")?], "historyDebounce.current")?;
     v_list = (adapters::lib_method("immutable.push", &spread(&concatenate(&[arr(vec![v_list.clone()]), v_port_2.clone()])), "list.push")?);

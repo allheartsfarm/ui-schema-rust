@@ -2277,7 +2277,7 @@ pub fn p_parseRefs_parseRefs(bound: &[V], args: &[V]) -> R {
             } else {
                 v_resolved = v_r_8.clone();
                 if (truthy(&v_resolved)) {
-                    match adapters::lib_method("immutable.delete", &[member_lit(&v_scope_2, "schema")?, crate::lit!("version")], "schema.delete") { Ok(x) => { v_port_9 = x; } Err(e) => { v_caught_5 = e; } }
+                    match (|| -> R { adapters::lib_method("immutable.delete", &[member_lit(&v_scope_2, "schema")?, crate::lit!("version")], "schema.delete") })() { Ok(x) => { v_port_9 = x; } Err(e) => { v_caught_5 = e; } }
                     if (!strict_eq(&v_caught_5, &V::Null)) {
                     } else {
                         match adapters::lib_method("immutable.delete", &[v_port_9.clone(), crate::lit!("$ref")], "") { Ok(x) => { v_port_10 = x; } Err(e) => { v_caught_5 = e; } }
@@ -2919,6 +2919,9 @@ pub fn p_isInvalid_isInvalid(bound: &[V], args: &[V]) -> R {
 /// UIMeta_UIMetaProvider_lambda_5 (packages/react/src/UIMeta/UIMeta.tsx)
 /// @origin @ui-schema/react@0.0.0/UIMeta/UIMeta.tsx:65#UIMeta_UIMetaProvider_lambda_5
 pub fn p_UIMeta_UIMetaProvider_lambda_5(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_UIMeta_UIMetaProvider_lambda_5_run)
+}
+fn p_UIMeta_UIMetaProvider_lambda_5_run(bound: &[V], args: &[V]) -> R {
     let mut v_props = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_opt_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
@@ -3056,6 +3059,9 @@ pub fn p_SchemaResourceProvider_SchemaResourceContext_value(bound: &[V], args: &
 /// scopeUpdaterInternals_scopeUpdaterInternals_lambda_40 (packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterInternals.ts:15#scopeUpdaterInternals_scopeUpdaterInternals_lambda_40
 pub fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_40(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_40_run)
+}
+fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_40_run(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(0).unwrap_or(&V::Undef);
     let mut v_t_3: V = V::Undef;
     if (type_is(v_key, "number")) {
@@ -3071,6 +3077,9 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_40(bound: &[V], args
 /// scopeUpdaterInternals_scopeUpdaterInternals_lambda_41 (packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterInternals.ts:16#scopeUpdaterInternals_scopeUpdaterInternals_lambda_41
 pub fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_41(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_41_run)
+}
+fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_41_run(bound: &[V], args: &[V]) -> R {
     return Ok((adapters::port("immutable.Map", &[obj_lit(vec![("self", (adapters::port("immutable.Map", &[], "Map")?))])], "Map")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3079,6 +3088,9 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals_lambda_41(bound: &[V], args
 /// scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42 (packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterInternals.ts:40#scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42
 pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42_run)
+}
+fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42_run(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(0).unwrap_or(&V::Undef);
     let mut v_t_3: V = V::Undef;
     if (type_is(v_key, "number")) {
@@ -3094,6 +3106,9 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_42(bound: &[V], arg
 /// scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43 (packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterInternals.ts:41#scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43
 pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43_run)
+}
+fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43_run(bound: &[V], args: &[V]) -> R {
     return Ok((adapters::port("immutable.Map", &[obj_lit(vec![("self", (adapters::port("immutable.Map", &[], "Map")?))])], "Map")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3102,6 +3117,9 @@ pub fn p_scopeUpdaterInternals_scopeUpdaterInternals2_lambda_43(bound: &[V], arg
 /// scopeUpdaterValidity_scopeUpdaterValidity_lambda_44 (packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterValidity.ts:13#scopeUpdaterValidity_scopeUpdaterValidity_lambda_44
 pub fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_44(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_44_run)
+}
+fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_44_run(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(0).unwrap_or(&V::Undef);
     let mut v_t_3: V = V::Undef;
     if (type_is(v_key, "number")) {
@@ -3117,6 +3135,9 @@ pub fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_44(bound: &[V], args: 
 /// scopeUpdaterValidity_scopeUpdaterValidity_lambda_45 (packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterValidity.ts:14#scopeUpdaterValidity_scopeUpdaterValidity_lambda_45
 pub fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_45(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_45_run)
+}
+fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_45_run(bound: &[V], args: &[V]) -> R {
     return Ok((adapters::port("immutable.Map", &[obj(vec![])], "Map")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3125,6 +3146,9 @@ pub fn p_scopeUpdaterValidity_scopeUpdaterValidity_lambda_45(bound: &[V], args: 
 /// scopeUpdaterValues_scopeUpdaterValues_lambda_46 (packages/react/src/storeScopeUpdater/scopeUpdaterValues.ts)
 /// @origin @ui-schema/react@0.0.0/storeScopeUpdater/scopeUpdaterValues.ts:17#scopeUpdaterValues_scopeUpdaterValues_lambda_46
 pub fn p_scopeUpdaterValues_scopeUpdaterValues_lambda_46(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_scopeUpdaterValues_scopeUpdaterValues_lambda_46_run)
+}
+fn p_scopeUpdaterValues_scopeUpdaterValues_lambda_46_run(bound: &[V], args: &[V]) -> R {
     let v_key = args.get(0).unwrap_or(&V::Undef);
     let mut v_t_3: V = V::Undef;
     if (type_is(v_key, "number")) {
@@ -5379,20 +5403,44 @@ pub fn p_storeUpdater_updateScopedData(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
+#[derive(Clone,Copy,PartialEq)] enum T_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327_0 { K0, K1, K2, K3 }
+#[inline]
+fn native_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327(a0: T_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327_0) -> bool {
+    (a0 != T_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327_0::K2)
+}
 /// storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327 (packages/react/src/storeUpdater/storeUpdater.ts)
 /// @origin @ui-schema/react@0.0.0/storeUpdater/storeUpdater.ts:191#storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327(bound: &[V], args: &[V]) -> R {
+    if bound.is_empty() {
+        if let Some(out) = (|| -> Option<bool> {
+        let V::Str(s) = args.get(0)? else { return None };
+        let a0 = match s.as_ref() { "meta" => T_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327_0::K0, "valid" => T_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327_0::K1, "value" => T_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327_0::K2, "internal" => T_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327_0::K3, _ => return None };
+        Some(native_p_storeUpdater_storeActionHandlersMap_value_lambda_231_lambda_327(a0))
+        })() { return Ok(V::Bool(out)); }
+    }
     let v_s = args.get(0).unwrap_or(&V::Undef);
-    return Ok(V::Bool(!strict_eq(v_s, &crate::lit!("value"))));
+    return Ok((match v_s { V::Str(value) => V::Bool(value.as_ref() != "value"), _ => V::Bool(!strict_eq(v_s, &crate::lit!("value"))) }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
+#[derive(Clone,Copy,PartialEq)] enum T_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328_0 { K0, K1, K2, K3 }
+#[inline]
+fn native_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328(a0: T_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328_0) -> bool {
+    (a0 != T_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328_0::K2)
+}
 /// storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328 (packages/react/src/storeUpdater/storeUpdater.ts)
 /// @origin @ui-schema/react@0.0.0/storeUpdater/storeUpdater.ts:218#storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328
 pub fn p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328(bound: &[V], args: &[V]) -> R {
+    if bound.is_empty() {
+        if let Some(out) = (|| -> Option<bool> {
+        let V::Str(s) = args.get(0)? else { return None };
+        let a0 = match s.as_ref() { "meta" => T_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328_0::K0, "valid" => T_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328_0::K1, "value" => T_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328_0::K2, "internal" => T_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328_0::K3, _ => return None };
+        Some(native_p_storeUpdater_storeActionHandlersMap_value_lambda_232_lambda_328(a0))
+        })() { return Ok(V::Bool(out)); }
+    }
     let v_s = args.get(0).unwrap_or(&V::Undef);
-    return Ok(V::Bool(!strict_eq(v_s, &crate::lit!("value"))));
+    return Ok((match v_s { V::Str(value) => V::Bool(value.as_ref() != "value"), _ => V::Bool(!strict_eq(v_s, &crate::lit!("value"))) }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }

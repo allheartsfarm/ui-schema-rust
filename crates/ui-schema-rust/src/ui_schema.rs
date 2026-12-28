@@ -90,6 +90,135 @@ impl GetFieldsOptions {
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
+/// TypeScript `SomeSchema` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SomeSchema {
+    pub size: f64,
+    pub set: Value,
+    pub merge: Value,
+    pub concat: Value,
+    pub merge_with: Value,
+    pub merge_deep: Value,
+    pub map: Value,
+    pub map_keys: Value,
+    pub map_entries: Value,
+    pub flat_map: Value,
+    pub filter: Value,
+    pub partition: Value,
+    pub flip: Value,
+    pub delete: Value,
+    pub remove: Value,
+    pub delete_all: Value,
+    pub remove_all: Value,
+    pub clear: Value,
+    pub update: Value,
+    pub merge_deep_with: Value,
+    pub set_in: Value,
+    pub delete_in: Value,
+    pub remove_in: Value,
+    pub update_in: Value,
+    pub merge_in: Value,
+    pub merge_deep_in: Value,
+    pub with_mutations: Value,
+    pub as_mutable: Value,
+    pub was_altered: Value,
+    pub as_immutable: Value,
+    pub sort: Value,
+    pub sort_by: Value,
+    pub to_js: Value,
+    pub to_json: Value,
+    pub to_array: Value,
+    pub to_seq: Value,
+    pub ___iterator_162: Value,
+    pub equals: Value,
+    pub hash_code: Value,
+    pub get: Value,
+    pub has: Value,
+    pub includes: Value,
+    pub contains: Value,
+    pub first: Value,
+    pub last: Value,
+    pub get_in: Value,
+    pub has_in: Value,
+    pub to_object: Value,
+    pub to_map: Value,
+    pub to_ordered_map: Value,
+    pub to_set: Value,
+    pub to_ordered_set: Value,
+    pub to_list: Value,
+    pub to_stack: Value,
+    pub to_keyed_seq: Value,
+    pub to_indexed_seq: Value,
+    pub to_set_seq: Value,
+    pub keys: Value,
+    pub values: Value,
+    pub entries: Value,
+    pub key_seq: Value,
+    pub value_seq: Value,
+    pub entry_seq: Value,
+    pub filter_not: Value,
+}
+impl FromJs for SomeSchema {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SomeSchema { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge_with: <Value>::from_js(&support::field(v, "mergeWith"))?, merge_deep: <Value>::from_js(&support::field(v, "mergeDeep"))?, map: <Value>::from_js(&support::field(v, "map"))?, map_keys: <Value>::from_js(&support::field(v, "mapKeys"))?, map_entries: <Value>::from_js(&support::field(v, "mapEntries"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, flip: <Value>::from_js(&support::field(v, "flip"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, delete_all: <Value>::from_js(&support::field(v, "deleteAll"))?, remove_all: <Value>::from_js(&support::field(v, "removeAll"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, update: <Value>::from_js(&support::field(v, "update"))?, merge_deep_with: <Value>::from_js(&support::field(v, "mergeDeepWith"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, sort: <Value>::from_js(&support::field(v, "sort"))?, sort_by: <Value>::from_js(&support::field(v, "sortBy"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, ___iterator_162: <Value>::from_js(&support::field(v, "__@iterator@162"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, get: <Value>::from_js(&support::field(v, "get"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, to_set_seq: <Value>::from_js(&support::field(v, "toSetSeq"))?, keys: <Value>::from_js(&support::field(v, "keys"))?, values: <Value>::from_js(&support::field(v, "values"))?, entries: <Value>::from_js(&support::field(v, "entries"))?, key_seq: <Value>::from_js(&support::field(v, "keySeq"))?, value_seq: <Value>::from_js(&support::field(v, "valueSeq"))?, entry_seq: <Value>::from_js(&support::field(v, "entrySeq"))?, filter_not: <Value>::from_js(&support::field(v, "filterNot"))? })
+    }
+}
+impl IntoJs for SomeSchema {
+    fn into_js(self) -> V { support::object(false, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("merge", self.merge.into_js()), ("concat", self.concat.into_js()), ("mergeWith", self.merge_with.into_js()), ("mergeDeep", self.merge_deep.into_js()), ("map", self.map.into_js()), ("mapKeys", self.map_keys.into_js()), ("mapEntries", self.map_entries.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("flip", self.flip.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("deleteAll", self.delete_all.into_js()), ("removeAll", self.remove_all.into_js()), ("clear", self.clear.into_js()), ("update", self.update.into_js()), ("mergeDeepWith", self.merge_deep_with.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("sort", self.sort.into_js()), ("sortBy", self.sort_by.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("toSeq", self.to_seq.into_js()), ("__@iterator@162", self.___iterator_162.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("get", self.get.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js()), ("toSetSeq", self.to_set_seq.into_js()), ("keys", self.keys.into_js()), ("values", self.values.into_js()), ("entries", self.entries.into_js()), ("keySeq", self.key_seq.into_js()), ("valueSeq", self.value_seq.into_js()), ("entrySeq", self.entry_seq.into_js()), ("filterNot", self.filter_not.into_js())]) }
+}
+impl SomeSchema {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `GetFieldsResult` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GetFieldsResult {
+    pub items: Value,
+    pub prefix_items: Value,
+    pub additional_items: bool,
+    pub properties: Value,
+    pub pattern_properties: Value,
+    pub additional_properties: bool,
+    pub additional_properties_schema: Value,
+    pub property_names: Value,
+    pub get_static_schema: Value,
+    pub get_static_children: Value,
+}
+impl FromJs for GetFieldsResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GetFieldsResult { items: <Value>::from_js(&support::field(v, "items"))?, prefix_items: <Value>::from_js(&support::field(v, "prefixItems"))?, additional_items: <bool>::from_js(&support::field(v, "additionalItems"))?, properties: <Value>::from_js(&support::field(v, "properties"))?, pattern_properties: <Value>::from_js(&support::field(v, "patternProperties"))?, additional_properties: <bool>::from_js(&support::field(v, "additionalProperties"))?, additional_properties_schema: <Value>::from_js(&support::field(v, "additionalPropertiesSchema"))?, property_names: <Value>::from_js(&support::field(v, "propertyNames"))?, get_static_schema: <Value>::from_js(&support::field(v, "getStaticSchema"))?, get_static_children: <Value>::from_js(&support::field(v, "getStaticChildren"))? })
+    }
+}
+impl IntoJs for GetFieldsResult {
+    fn into_js(self) -> V { support::object(false, vec![("items", self.items.into_js()), ("prefixItems", self.prefix_items.into_js()), ("additionalItems", self.additional_items.into_js()), ("properties", self.properties.into_js()), ("patternProperties", self.pattern_properties.into_js()), ("additionalProperties", self.additional_properties.into_js()), ("additionalPropertiesSchema", self.additional_properties_schema.into_js()), ("propertyNames", self.property_names.into_js()), ("getStaticSchema", self.get_static_schema.into_js()), ("getStaticChildren", self.get_static_children.into_js())]) }
+}
+impl GetFieldsResult {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `MakeCanonicalResult` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MakeCanonicalResult {
+    pub canonical: String,
+    pub canonical_location: String,
+    pub anchor: Option<String>,
+    pub is_root: Option<bool>,
+}
+impl FromJs for MakeCanonicalResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MakeCanonicalResult { canonical: <String>::from_js(&support::field(v, "canonical"))?, canonical_location: <String>::from_js(&support::field(v, "canonicalLocation"))?, anchor: <Option<String>>::from_js(&support::field(v, "anchor"))?, is_root: <Option<bool>>::from_js(&support::field(v, "isRoot"))? })
+    }
+}
+impl IntoJs for MakeCanonicalResult {
+    fn into_js(self) -> V { support::object(false, vec![("canonical", self.canonical.into_js()), ("canonicalLocation", self.canonical_location.into_js()), ("anchor", self.anchor.into_js()), ("isRoot", self.is_root.into_js())]) }
+}
+impl MakeCanonicalResult {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// TypeScript `WidgetMatch` in the original.
 #[derive(Debug, Clone, PartialEq)]
 pub struct WidgetMatch {
@@ -228,6 +357,108 @@ impl SchemaPlugin {
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
+/// TypeScript `StoreKeys` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StoreKeys {
+    pub size: f64,
+    pub set: Value,
+    pub delete: Value,
+    pub remove: Value,
+    pub insert: Value,
+    pub clear: Value,
+    pub push: Value,
+    pub pop: Value,
+    pub unshift: Value,
+    pub shift: Value,
+    pub update: Value,
+    pub set_size: Value,
+    pub set_in: Value,
+    pub delete_in: Value,
+    pub remove_in: Value,
+    pub update_in: Value,
+    pub merge_in: Value,
+    pub merge_deep_in: Value,
+    pub with_mutations: Value,
+    pub as_mutable: Value,
+    pub was_altered: Value,
+    pub as_immutable: Value,
+    pub concat: Value,
+    pub merge: Value,
+    pub map: Value,
+    pub flat_map: Value,
+    pub filter: Value,
+    pub partition: Value,
+    pub zip: Value,
+    pub zip_all: Value,
+    pub zip_with: Value,
+    pub shuffle: Value,
+    pub to_js: Value,
+    pub to_json: Value,
+    pub to_array: Value,
+    pub get: Value,
+    pub to_seq: Value,
+    pub from_entry_seq: Value,
+    pub interpose: Value,
+    pub interleave: Value,
+    pub splice: Value,
+    pub index_of: Value,
+    pub last_index_of: Value,
+    pub find_index: Value,
+    pub find_last_index: Value,
+    pub ___iterator_162: Value,
+    pub equals: Value,
+    pub hash_code: Value,
+    pub has: Value,
+    pub includes: Value,
+    pub contains: Value,
+    pub first: Value,
+    pub last: Value,
+    pub get_in: Value,
+    pub has_in: Value,
+    pub to_object: Value,
+    pub to_map: Value,
+    pub to_ordered_map: Value,
+    pub to_set: Value,
+    pub to_ordered_set: Value,
+    pub to_list: Value,
+    pub to_stack: Value,
+    pub to_keyed_seq: Value,
+    pub to_indexed_seq: Value,
+}
+impl FromJs for StoreKeys {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(StoreKeys { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, insert: <Value>::from_js(&support::field(v, "insert"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, push: <Value>::from_js(&support::field(v, "push"))?, pop: <Value>::from_js(&support::field(v, "pop"))?, unshift: <Value>::from_js(&support::field(v, "unshift"))?, shift: <Value>::from_js(&support::field(v, "shift"))?, update: <Value>::from_js(&support::field(v, "update"))?, set_size: <Value>::from_js(&support::field(v, "setSize"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, map: <Value>::from_js(&support::field(v, "map"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, zip: <Value>::from_js(&support::field(v, "zip"))?, zip_all: <Value>::from_js(&support::field(v, "zipAll"))?, zip_with: <Value>::from_js(&support::field(v, "zipWith"))?, shuffle: <Value>::from_js(&support::field(v, "shuffle"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, get: <Value>::from_js(&support::field(v, "get"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, from_entry_seq: <Value>::from_js(&support::field(v, "fromEntrySeq"))?, interpose: <Value>::from_js(&support::field(v, "interpose"))?, interleave: <Value>::from_js(&support::field(v, "interleave"))?, splice: <Value>::from_js(&support::field(v, "splice"))?, index_of: <Value>::from_js(&support::field(v, "indexOf"))?, last_index_of: <Value>::from_js(&support::field(v, "lastIndexOf"))?, find_index: <Value>::from_js(&support::field(v, "findIndex"))?, find_last_index: <Value>::from_js(&support::field(v, "findLastIndex"))?, ___iterator_162: <Value>::from_js(&support::field(v, "__@iterator@162"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))? })
+    }
+}
+impl IntoJs for StoreKeys {
+    fn into_js(self) -> V { support::object(false, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("insert", self.insert.into_js()), ("clear", self.clear.into_js()), ("push", self.push.into_js()), ("pop", self.pop.into_js()), ("unshift", self.unshift.into_js()), ("shift", self.shift.into_js()), ("update", self.update.into_js()), ("setSize", self.set_size.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("concat", self.concat.into_js()), ("merge", self.merge.into_js()), ("map", self.map.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("zip", self.zip.into_js()), ("zipAll", self.zip_all.into_js()), ("zipWith", self.zip_with.into_js()), ("shuffle", self.shuffle.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("get", self.get.into_js()), ("toSeq", self.to_seq.into_js()), ("fromEntrySeq", self.from_entry_seq.into_js()), ("interpose", self.interpose.into_js()), ("interleave", self.interleave.into_js()), ("splice", self.splice.into_js()), ("indexOf", self.index_of.into_js()), ("lastIndexOf", self.last_index_of.into_js()), ("findIndex", self.find_index.into_js()), ("findLastIndex", self.find_last_index.into_js()), ("__@iterator@162", self.___iterator_162.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js())]) }
+}
+impl StoreKeys {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `SchemaPluginProps` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SchemaPluginProps {
+    pub store_keys: StoreKeys,
+    pub schema: Value,
+    pub parent_schema: Option<Value>,
+    pub errors: Option<Value>,
+}
+impl FromJs for SchemaPluginProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SchemaPluginProps { store_keys: <StoreKeys>::from_js(&support::field(v, "storeKeys"))?, schema: <Value>::from_js(&support::field(v, "schema"))?, parent_schema: <Option<Value>>::from_js(&support::field(v, "parentSchema"))?, errors: <Option<Value>>::from_js(&support::field(v, "errors"))? })
+    }
+}
+impl IntoJs for SchemaPluginProps {
+    fn into_js(self) -> V { support::object(false, vec![("storeKeys", self.store_keys.into_js()), ("schema", self.schema.into_js()), ("parentSchema", self.parent_schema.into_js()), ("errors", self.errors.into_js())]) }
+}
+impl SchemaPluginProps {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// TypeScript `InputProps` in the original.
 #[derive(Debug, Clone, PartialEq)]
 pub struct InputProps {
@@ -267,6 +498,87 @@ impl FromJs for TextOrListOfText {
 }
 impl IntoJs for TextOrListOfText {
     fn into_js(self) -> V { match self { TextOrListOfText::Text(x) => x.into_js(), TextOrListOfText::List(x) => x.into_js() } }
+}
+
+/// TypeScript `TranslatorContext` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct TranslatorContext {
+    pub size: f64,
+    pub set: Value,
+    pub delete: Value,
+    pub remove: Value,
+    pub delete_all: Value,
+    pub remove_all: Value,
+    pub clear: Value,
+    pub update: Value,
+    pub merge: Value,
+    pub concat: Value,
+    pub merge_with: Value,
+    pub merge_deep: Value,
+    pub merge_deep_with: Value,
+    pub set_in: Value,
+    pub delete_in: Value,
+    pub remove_in: Value,
+    pub update_in: Value,
+    pub merge_in: Value,
+    pub merge_deep_in: Value,
+    pub with_mutations: Value,
+    pub as_mutable: Value,
+    pub was_altered: Value,
+    pub as_immutable: Value,
+    pub map: Value,
+    pub map_keys: Value,
+    pub map_entries: Value,
+    pub flat_map: Value,
+    pub filter: Value,
+    pub partition: Value,
+    pub flip: Value,
+    pub sort: Value,
+    pub sort_by: Value,
+    pub to_js: Value,
+    pub to_json: Value,
+    pub to_array: Value,
+    pub to_seq: Value,
+    pub ___iterator_162: Value,
+    pub equals: Value,
+    pub hash_code: Value,
+    pub get: Value,
+    pub has: Value,
+    pub includes: Value,
+    pub contains: Value,
+    pub first: Value,
+    pub last: Value,
+    pub get_in: Value,
+    pub has_in: Value,
+    pub to_object: Value,
+    pub to_map: Value,
+    pub to_ordered_map: Value,
+    pub to_set: Value,
+    pub to_ordered_set: Value,
+    pub to_list: Value,
+    pub to_stack: Value,
+    pub to_keyed_seq: Value,
+    pub to_indexed_seq: Value,
+    pub to_set_seq: Value,
+    pub keys: Value,
+    pub values: Value,
+    pub entries: Value,
+    pub key_seq: Value,
+    pub value_seq: Value,
+    pub entry_seq: Value,
+    pub filter_not: Value,
+}
+impl FromJs for TranslatorContext {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(TranslatorContext { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, delete_all: <Value>::from_js(&support::field(v, "deleteAll"))?, remove_all: <Value>::from_js(&support::field(v, "removeAll"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, update: <Value>::from_js(&support::field(v, "update"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge_with: <Value>::from_js(&support::field(v, "mergeWith"))?, merge_deep: <Value>::from_js(&support::field(v, "mergeDeep"))?, merge_deep_with: <Value>::from_js(&support::field(v, "mergeDeepWith"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, map: <Value>::from_js(&support::field(v, "map"))?, map_keys: <Value>::from_js(&support::field(v, "mapKeys"))?, map_entries: <Value>::from_js(&support::field(v, "mapEntries"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, flip: <Value>::from_js(&support::field(v, "flip"))?, sort: <Value>::from_js(&support::field(v, "sort"))?, sort_by: <Value>::from_js(&support::field(v, "sortBy"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, ___iterator_162: <Value>::from_js(&support::field(v, "__@iterator@162"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, get: <Value>::from_js(&support::field(v, "get"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, to_set_seq: <Value>::from_js(&support::field(v, "toSetSeq"))?, keys: <Value>::from_js(&support::field(v, "keys"))?, values: <Value>::from_js(&support::field(v, "values"))?, entries: <Value>::from_js(&support::field(v, "entries"))?, key_seq: <Value>::from_js(&support::field(v, "keySeq"))?, value_seq: <Value>::from_js(&support::field(v, "valueSeq"))?, entry_seq: <Value>::from_js(&support::field(v, "entrySeq"))?, filter_not: <Value>::from_js(&support::field(v, "filterNot"))? })
+    }
+}
+impl IntoJs for TranslatorContext {
+    fn into_js(self) -> V { support::object(false, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("deleteAll", self.delete_all.into_js()), ("removeAll", self.remove_all.into_js()), ("clear", self.clear.into_js()), ("update", self.update.into_js()), ("merge", self.merge.into_js()), ("concat", self.concat.into_js()), ("mergeWith", self.merge_with.into_js()), ("mergeDeep", self.merge_deep.into_js()), ("mergeDeepWith", self.merge_deep_with.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("map", self.map.into_js()), ("mapKeys", self.map_keys.into_js()), ("mapEntries", self.map_entries.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("flip", self.flip.into_js()), ("sort", self.sort.into_js()), ("sortBy", self.sort_by.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("toSeq", self.to_seq.into_js()), ("__@iterator@162", self.___iterator_162.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("get", self.get.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js()), ("toSetSeq", self.to_set_seq.into_js()), ("keys", self.keys.into_js()), ("values", self.values.into_js()), ("entries", self.entries.into_js()), ("keySeq", self.key_seq.into_js()), ("valueSeq", self.value_seq.into_js()), ("entrySeq", self.entry_seq.into_js()), ("filterNot", self.filter_not.into_js())]) }
+}
+impl TranslatorContext {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
 /// TypeScript `WalkBranchContext` in the original.
@@ -311,7 +623,7 @@ pub fn combine_schema(base_schema: &Value, sub_schema: &Value, hoist_keywords: O
 
 /// Original declaration: `export declare const createMap: (data?: object) => Map<any, any>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L76))
-pub fn create_map(data: Option<Value>) -> Result<Value> {
+pub fn create_map(data: Option<&Value>) -> Result<Value> {
     support::call(model::p_createMap_createMap, vec![data.into_js()])
 }
 
@@ -332,7 +644,7 @@ pub fn create_ordered<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<V
 
 /// Original declaration: `export declare const createOrderedMap: (data?: object) => OrderedMap<any, any>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L73))
-pub fn create_ordered_map(data: Option<Value>) -> Result<Value> {
+pub fn create_ordered_map(data: Option<&Value>) -> Result<Value> {
     support::call(model::p_createMap_createOrderedMap, vec![data.into_js()])
 }
 
@@ -409,8 +721,8 @@ pub fn get_base_url(url: &str) -> Result<String> {
 ///
 /// Original declaration: `export declare function getFields(schema: SomeSchema, options?: { /** * Optional adapter to allow resolving references. * * Example on how it will be used: * '''js * const refSchemaBranch = resource?.findRef(schema.get('$ref')) * ''' */ resource?: { findRef: (canonicalRef: string) => { value: () => SomeSchema; } | undefined; }; }): { items: Map<any, any> | undefined; prefixItems: List<any> | undef`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/getFields/getFields.ts#L9))
-pub fn get_fields(schema: &support::Map<Value>, options: Option<GetFieldsOptions>) -> Result<Value> {
-    support::call(model::p_getFields_getFields, vec![schema.clone().into_js(), options.into_js()])
+pub fn get_fields(schema: &support::Map<Value>, options: Option<GetFieldsOptions>) -> Result<GetFieldsResult> {
+    support::call(model::p_getFields_getFields, vec![schema.clone().into_js(), options.into_js()]).and_then(|v| <GetFieldsResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const getSchemaId: (schema: Map<unknown, unknown>) => string | undefined;`
@@ -488,8 +800,8 @@ pub fn keys_to_name(keys: &[Value], root_name: Option<&str>) -> Result<String> {
 
 /// Original declaration: `export declare function makeCanonical({ schema, ancestorCanonical, ancestorLocation, location, retrievalUri, }: { schema: any; ancestorCanonical: BranchType['canonical'] | undefined; ancestorLocation: LocationPath | undefined; location: LocationPath; /** * @todo should only the first one use it? what for external resources which don't include an $id? */ retrievalUri?: string; }): { canonical: stri`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaResource/Canonical.ts#L131))
-pub fn make_canonical(options: &Value) -> Result<Value> {
-    support::call(model::p_Canonical_makeCanonical, vec![options.into_js()])
+pub fn make_canonical(options: &Value) -> Result<MakeCanonicalResult> {
+    support::call(model::p_Canonical_makeCanonical, vec![options.into_js()]).and_then(|v| <MakeCanonicalResult>::from_js(&v.0))
 }
 
 /// Dictionary Factory
@@ -578,8 +890,8 @@ pub fn resource_from_schema(schema: &Value, context: Option<ResourceFromSchemaCo
 
 /// Original declaration: `export declare const SchemaPluginStack: <TProps extends SchemaPluginProps>(props: TProps, schemaPlugins: SchemaPlugin<TProps>[]) => TProps;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaPluginStack/SchemaPluginStack.ts#L3))
-pub fn schema_plugin_stack<TProps: FromJs + IntoJs + Clone + 'static>(props: TProps, schema_plugins: &[SchemaPlugin]) -> Result<Value> {
-    support::call(model::p_SchemaPluginStack_SchemaPluginStack, vec![props.into_js(), schema_plugins.into_js()])
+pub fn schema_plugin_stack<TProps: FromJs + IntoJs + Clone + 'static>(props: TProps, schema_plugins: &[SchemaPlugin]) -> Result<SchemaPluginProps> {
+    support::call(model::p_SchemaPluginStack_SchemaPluginStack, vec![props.into_js(), schema_plugins.into_js()]).and_then(|v| <SchemaPluginProps>::from_js(&v.0))
 }
 
 /// Converts JSON Schema rules into native HTML input attributes.
@@ -705,8 +1017,8 @@ pub fn sort_scalar_list<L: FromJs + IntoJs + Clone + 'static>(list: L) -> Result
 
 /// Original declaration: `export declare const translatorRelative: Translator;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/TranslatorRelative/TranslatorRelative.ts#L20))
-pub fn translator_relative(args: &[Value]) -> Result<Value> {
-    support::call(model::p_TranslatorRelative_translatorRelative, args.iter().map(|a| a.0.clone()).collect())
+pub fn translator_relative(text: &str, context: Option<TranslatorContext>, schema: Option<&Value>) -> Result<Value> {
+    support::call(model::p_TranslatorRelative_translatorRelative, vec![text.into_js(), context.into_js(), schema.into_js()])
 }
 
 /// @todo only keep typing in `/system` and move state-class into `/json-schema`?

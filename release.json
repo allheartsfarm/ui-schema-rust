@@ -29,6 +29,10 @@
           "mismatch": []
         }
       },
+      "modelTypes": {
+        "ours": 19,
+        "of": 25
+      },
       "moduleImports": {
         "ours": 6,
         "of": 6,
@@ -61,22 +65,26 @@
         "of": 96
       },
       "types": {
-        "ours": 26,
+        "ours": 28,
         "of": 42,
         "why": {
           "a union of value | num": 1,
-          "a map with keys that are not text": 5,
+          "a map with keys that are not text": 4,
+          " not read as a type yet": 2,
           "a union of struct | list | map | value": 2,
           "a class: instances are Values (no Rust struct yet)": 2,
-          "the reader left no type for this position": 3,
           "Object not read as a type yet": 1,
           "a union of map | value": 1,
-          "declaration is not a plain function type": 1
+          "the reader left no type for this position": 1
         },
         "answers": {
           "checked": 71,
           "mismatch": []
         }
+      },
+      "modelTypes": {
+        "ours": 300,
+        "of": 400
       },
       "moduleImports": {
         "ours": 27,
@@ -110,10 +118,10 @@
         "of": 132
       },
       "types": {
-        "ours": 40,
+        "ours": 42,
         "of": 55,
         "why": {
-          "the reader left no type for this position": 3,
+          "the reader left no type for this position": 1,
           "a module-level value of any (no Rust type yet)": 1,
           "Partial not read as a type yet": 1,
           "a union of struct | list | map | value": 10
@@ -122,6 +130,10 @@
           "checked": 155,
           "mismatch": []
         }
+      },
+      "modelTypes": {
+        "ours": 367,
+        "of": 504
       },
       "moduleImports": {
         "ours": 23,
@@ -166,6 +178,10 @@
           "mismatch": []
         }
       },
+      "modelTypes": {
+        "ours": 26,
+        "of": 76
+      },
       "moduleImports": {
         "ours": 13,
         "of": 13,
@@ -201,7 +217,7 @@
         "ours": 59,
         "of": 94,
         "why": {
-          "intersection has no Rust form yet": 5,
+          "intersection has no Rust form yet": 8,
           "a map with keys that are not text": 4,
           "RecordOf not read as a type yet": 1,
           "a module-level value (no Rust type yet)": 3,
@@ -211,13 +227,13 @@
           "a union of value | struct": 2,
           "a module-level value of ObjectRendererProps, ReactNode (no Rust type yet)": 1,
           "a module-level value of PPlugin, Omit, WidgetProps, Partial, Pick, unknown (no Rust type yet)": 1,
-          "the reader left no type for this position": 4,
           "a class: instances are Values (no Rust struct yet)": 2,
           "a module-level value of SchemaResourceProviderProps (no Rust type yet)": 1,
           "a module-level value of C, any, SchemaRootContext (no Rust type yet)": 1,
           "a module-level value of UIStoreActions, UIStoreType, UIStoreUpdaterData (no Rust type yet)": 1,
           "a module-level value of UIApiContextType (no Rust type yet)": 1,
           "a module-level value of UIStoreTypeFactory (no Rust type yet)": 1,
+          "the reader left no type for this position": 1,
           "a tuple": 1,
           "SchemaRootContext['definitions'] not read as a type yet": 1
         },
@@ -225,6 +241,10 @@
           "checked": 0,
           "mismatch": []
         }
+      },
+      "modelTypes": {
+        "ours": 646,
+        "of": 851
       },
       "moduleImports": {
         "ours": 54,
@@ -258,7 +278,7 @@
         "of": 206
       },
       "types": {
-        "ours": 66,
+        "ours": 67,
         "of": 88,
         "why": {
           "a module-level value of WidgetProps, BindingTypeGeneric, MuiBindingComponents (no Rust type yet)": 1,
@@ -274,7 +294,6 @@
           "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, ListButtonOverwrites (no Rust type yet)": 1,
           "a module-level value of Pick, WidgetProps, BindingTypeGeneric, IconButtonProps, WithOnChange (no Rust type yet)": 1,
           "a module-level value of TableContextType (no Rust type yet)": 1,
-          "declaration is not a plain function type": 1,
           "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, TableRendererExtractorProps, A (no Rust type yet)": 1,
           "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, WithOnChange, TableRendererBaseProps (no Rust type yet)": 1,
           "a module-level value of WidgetProps, Omit, any, MuiBindingComponents, TableRendererExtractorProps (no Rust type yet)": 1,
@@ -287,6 +306,10 @@
           "checked": 14,
           "mismatch": []
         }
+      },
+      "modelTypes": {
+        "ours": 1042,
+        "of": 1302
       },
       "moduleImports": {
         "ours": 51,
@@ -330,6 +353,10 @@
           "checked": 0,
           "mismatch": []
         }
+      },
+      "modelTypes": {
+        "ours": 61,
+        "of": 91
       },
       "moduleImports": {
         "ours": 1,
@@ -375,6 +402,10 @@
           "mismatch": []
         }
       },
+      "modelTypes": {
+        "ours": 138,
+        "of": 165
+      },
       "moduleImports": {
         "ours": 10,
         "of": 10,
@@ -415,6 +446,10 @@
           "mismatch": []
         }
       },
+      "modelTypes": {
+        "ours": 48,
+        "of": 84
+      },
       "moduleImports": {
         "ours": 3,
         "of": 3,
@@ -447,16 +482,14 @@
         "of": 54
       },
       "types": {
-        "ours": 12,
+        "ours": 15,
         "of": 22,
         "why": {
           "a module-level value of C, HTMLElement, S, DragDropSpec, Omit, DraggableRendererProps (no Rust type yet)": 1,
           "a module-level value of Omit, WidgetProps, any, DragDropBlockComponentsBinding, WithDndBlock (no Rust type yet)": 1,
           "a module-level value of DragDropBlockContextType (no Rust type yet)": 1,
-          "declaration is not a plain function type": 1,
           "a module-level value of WidgetProps, BindingTypeGeneric, DragDropBlockComponentsBinding (no Rust type yet)": 1,
           "Omit not read as a type yet": 1,
-          "the reader left no type for this position": 2,
           "a module-level value of WidgetProps, WithOnChange, SortableListProps (no Rust type yet)": 1,
           "a module-level value of C, HTMLElement, S, DragDropSpec, DndListItemComponentProps, DraggableRendererProps (no Rust type yet)": 1
         },
@@ -464,6 +497,10 @@
           "checked": 0,
           "mismatch": []
         }
+      },
+      "modelTypes": {
+        "ours": 224,
+        "of": 316
       },
       "moduleImports": {
         "ours": 13,
@@ -497,12 +534,11 @@
         "of": 55
       },
       "types": {
-        "ours": 16,
+        "ours": 17,
         "of": 23,
         "why": {
           "a module-level value of ErrorFallbackProps, A, B, WP, WidgetOverride, Next (no Rust type yet)": 1,
           "the reader left no type for this position": 1,
-          "declaration is not a plain function type": 1,
           "a module-level value of Omit, WidgetProps, A (no Rust type yet)": 2,
           "a module-level value (no Rust type yet)": 1,
           "a module-level value of Omit, A (no Rust type yet)": 1
@@ -511,6 +547,10 @@
           "checked": 0,
           "mismatch": []
         }
+      },
+      "modelTypes": {
+        "ours": 204,
+        "of": 288
       },
       "moduleImports": {
         "ours": 15,
@@ -545,7 +585,7 @@
   "built": true,
   "packageCheck": "matches package.json",
   "exports": 371,
-  "typed": 239,
+  "typed": 248,
   "tests": [
     {
       "package": "@ui-schema/json-pointer",

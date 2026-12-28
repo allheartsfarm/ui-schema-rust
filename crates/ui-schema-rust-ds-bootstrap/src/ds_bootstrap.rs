@@ -25,6 +25,24 @@ impl WidgetPropsBoolean {
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
+/// TypeScript `GroupRendererProps` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GroupRendererProps {
+    pub children: Option<Value>,
+}
+impl FromJs for GroupRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GroupRendererProps { children: <Option<Value>>::from_js(&support::field(v, "children"))? })
+    }
+}
+impl IntoJs for GroupRendererProps {
+    fn into_js(self) -> V { support::object(false, vec![("children", self.children.into_js())]) }
+}
+impl GroupRendererProps {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// TypeScript `IconMinusProps` in the original.
 #[derive(Debug, Clone, PartialEq)]
 pub struct IconMinusProps {
@@ -206,8 +224,8 @@ pub fn grid_container(props: &Value) -> Result<Value> {
 }
 
 /// Original declaration: `declare const GroupRenderer: ({ children }: React.PropsWithChildren) => import("react/jsx-runtime").JSX.Element;`
-pub fn group_renderer(args: &[Value]) -> Result<Value> {
-    support::call(model::p_ds_bootstrap_src_Grid_Grid_GroupRenderer, args.iter().map(|a| a.0.clone()).collect())
+pub fn group_renderer(props: &GroupRendererProps) -> Result<Value> {
+    support::call(model::p_ds_bootstrap_src_Grid_Grid_GroupRenderer, vec![props.clone().into_js()])
 }
 
 /// Original declaration: `declare const IconMinus: ({ onClick, btnSize }: Pick<Icon, 'onClick' | 'btnSize'>) => import("react/jsx-runtime").JSX.Element;`

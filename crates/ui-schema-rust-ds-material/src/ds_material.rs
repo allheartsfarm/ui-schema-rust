@@ -562,6 +562,27 @@ impl TableHeaderProps {
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
+/// TypeScript `TablePaginationActionsProps` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct TablePaginationActionsProps {
+    pub count: f64,
+    pub page: f64,
+    pub rows_per_page: f64,
+    pub on_page_change: Value,
+}
+impl FromJs for TablePaginationActionsProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(TablePaginationActionsProps { count: <f64>::from_js(&support::field(v, "count"))?, page: <f64>::from_js(&support::field(v, "page"))?, rows_per_page: <f64>::from_js(&support::field(v, "rowsPerPage"))?, on_page_change: <Value>::from_js(&support::field(v, "onPageChange"))? })
+    }
+}
+impl IntoJs for TablePaginationActionsProps {
+    fn into_js(self) -> V { support::object(false, vec![("count", self.count.into_js()), ("page", self.page.into_js()), ("rowsPerPage", self.rows_per_page.into_js()), ("onPageChange", self.on_page_change.into_js())]) }
+}
+impl TablePaginationActionsProps {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// TypeScript `TableRowActionDeleteProps` in the original.
 #[derive(Debug, Clone, PartialEq)]
 pub struct TableRowActionDeleteProps {
@@ -1005,8 +1026,8 @@ pub fn table_header(props: &TableHeaderProps) -> Result<Value> {
 }
 
 /// Original declaration: `export declare const TablePaginationActions: NonNullable<TablePaginationOwnProps['ActionsComponent']>;`
-pub fn table_pagination_actions(args: &[Value]) -> Result<Value> {
-    support::call(model::p_TablePaginationActions_TablePaginationActions, args.iter().map(|a| a.0.clone()).collect())
+pub fn table_pagination_actions(props: &TablePaginationActionsProps) -> Result<Value> {
+    support::call(model::p_TablePaginationActions_TablePaginationActions, vec![props.clone().into_js()])
 }
 
 /// Original declaration: `export declare const TableRenderer: (props: Omit<WidgetProps<Omit<import("@ui-schema/react/Widget").BindingComponents, "widgetPlugins"> & { widgetPlugins?: import("@ui-schema/react/Widget").MinimalComponentType<any>[] | undefined; WidgetRenderer?: import("@ui-schema/react/Widget").MinimalComponentType<any> | undefined; widgets?: import("@ui-schema/ui-schema/WidgetsBinding").WidgetsBindingRoot<{}> `

@@ -63,6 +63,29 @@ impl StoreActionHandlersMap {
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
+/// TypeScript `UIStoreActionListItemAddWithValue` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct UIStoreActionListItemAddWithValue {
+    pub type_: Value,
+    pub item_value: Value,
+    pub store_keys: Value,
+    pub schema: Option<Value>,
+    pub required: Option<Value>,
+    pub effect: Option<Value>,
+}
+impl FromJs for UIStoreActionListItemAddWithValue {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemAddWithValue { type_: <Value>::from_js(&support::field(v, "type"))?, item_value: <Value>::from_js(&support::field(v, "itemValue"))?, store_keys: <Value>::from_js(&support::field(v, "storeKeys"))?, schema: <Option<Value>>::from_js(&support::field(v, "schema"))?, required: <Option<Value>>::from_js(&support::field(v, "required"))?, effect: <Option<Value>>::from_js(&support::field(v, "effect"))? })
+    }
+}
+impl IntoJs for UIStoreActionListItemAddWithValue {
+    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("itemValue", self.item_value.into_js()), ("storeKeys", self.store_keys.into_js()), ("schema", self.schema.into_js()), ("required", self.required.into_js()), ("effect", self.effect.into_js())]) }
+}
+impl UIStoreActionListItemAddWithValue {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// TypeScript `undefined` in the original: one of these.
 #[derive(Debug, Clone, PartialEq)]
 pub enum TextOrListOfText {
@@ -192,6 +215,27 @@ impl FromJs for ListOfValue {
 }
 impl IntoJs for ListOfValue {
     fn into_js(self) -> V { match self { ListOfValue::List(x) => x.into_js() } }
+}
+
+/// TypeScript `NextWidgetPlugin` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NextWidgetPlugin {
+    pub component: Value,
+    pub plugin: Value,
+    pub index: Value,
+    pub name: Value,
+}
+impl FromJs for NextWidgetPlugin {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NextWidgetPlugin { component: <Value>::from_js(&support::field(v, "Component"))?, plugin: <Value>::from_js(&support::field(v, "plugin"))?, index: <Value>::from_js(&support::field(v, "index"))?, name: <Value>::from_js(&support::field(v, "name"))? })
+    }
+}
+impl IntoJs for NextWidgetPlugin {
+    fn into_js(self) -> V { support::object(false, vec![("Component", self.component.into_js()), ("plugin", self.plugin.into_js()), ("index", self.index.into_js()), ("name", self.name.into_js())]) }
+}
+impl NextWidgetPlugin {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
 /// TypeScript `ParseRefsContent` in the original.
@@ -456,6 +500,87 @@ impl UseDebounceValueResult {
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
+/// TypeScript `SomeSchema` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SomeSchema {
+    pub size: f64,
+    pub set: Value,
+    pub merge: Value,
+    pub concat: Value,
+    pub merge_with: Value,
+    pub merge_deep: Value,
+    pub map: Value,
+    pub map_keys: Value,
+    pub map_entries: Value,
+    pub flat_map: Value,
+    pub filter: Value,
+    pub partition: Value,
+    pub flip: Value,
+    pub delete: Value,
+    pub remove: Value,
+    pub delete_all: Value,
+    pub remove_all: Value,
+    pub clear: Value,
+    pub update: Value,
+    pub merge_deep_with: Value,
+    pub set_in: Value,
+    pub delete_in: Value,
+    pub remove_in: Value,
+    pub update_in: Value,
+    pub merge_in: Value,
+    pub merge_deep_in: Value,
+    pub with_mutations: Value,
+    pub as_mutable: Value,
+    pub was_altered: Value,
+    pub as_immutable: Value,
+    pub sort: Value,
+    pub sort_by: Value,
+    pub to_js: Value,
+    pub to_json: Value,
+    pub to_array: Value,
+    pub to_seq: Value,
+    pub ___iterator_153: Value,
+    pub equals: Value,
+    pub hash_code: Value,
+    pub get: Value,
+    pub has: Value,
+    pub includes: Value,
+    pub contains: Value,
+    pub first: Value,
+    pub last: Value,
+    pub get_in: Value,
+    pub has_in: Value,
+    pub to_object: Value,
+    pub to_map: Value,
+    pub to_ordered_map: Value,
+    pub to_set: Value,
+    pub to_ordered_set: Value,
+    pub to_list: Value,
+    pub to_stack: Value,
+    pub to_keyed_seq: Value,
+    pub to_indexed_seq: Value,
+    pub to_set_seq: Value,
+    pub keys: Value,
+    pub values: Value,
+    pub entries: Value,
+    pub key_seq: Value,
+    pub value_seq: Value,
+    pub entry_seq: Value,
+    pub filter_not: Value,
+}
+impl FromJs for SomeSchema {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SomeSchema { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge_with: <Value>::from_js(&support::field(v, "mergeWith"))?, merge_deep: <Value>::from_js(&support::field(v, "mergeDeep"))?, map: <Value>::from_js(&support::field(v, "map"))?, map_keys: <Value>::from_js(&support::field(v, "mapKeys"))?, map_entries: <Value>::from_js(&support::field(v, "mapEntries"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, flip: <Value>::from_js(&support::field(v, "flip"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, delete_all: <Value>::from_js(&support::field(v, "deleteAll"))?, remove_all: <Value>::from_js(&support::field(v, "removeAll"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, update: <Value>::from_js(&support::field(v, "update"))?, merge_deep_with: <Value>::from_js(&support::field(v, "mergeDeepWith"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, sort: <Value>::from_js(&support::field(v, "sort"))?, sort_by: <Value>::from_js(&support::field(v, "sortBy"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, ___iterator_153: <Value>::from_js(&support::field(v, "__@iterator@153"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, get: <Value>::from_js(&support::field(v, "get"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, to_set_seq: <Value>::from_js(&support::field(v, "toSetSeq"))?, keys: <Value>::from_js(&support::field(v, "keys"))?, values: <Value>::from_js(&support::field(v, "values"))?, entries: <Value>::from_js(&support::field(v, "entries"))?, key_seq: <Value>::from_js(&support::field(v, "keySeq"))?, value_seq: <Value>::from_js(&support::field(v, "valueSeq"))?, entry_seq: <Value>::from_js(&support::field(v, "entrySeq"))?, filter_not: <Value>::from_js(&support::field(v, "filterNot"))? })
+    }
+}
+impl IntoJs for SomeSchema {
+    fn into_js(self) -> V { support::object(false, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("merge", self.merge.into_js()), ("concat", self.concat.into_js()), ("mergeWith", self.merge_with.into_js()), ("mergeDeep", self.merge_deep.into_js()), ("map", self.map.into_js()), ("mapKeys", self.map_keys.into_js()), ("mapEntries", self.map_entries.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("flip", self.flip.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("deleteAll", self.delete_all.into_js()), ("removeAll", self.remove_all.into_js()), ("clear", self.clear.into_js()), ("update", self.update.into_js()), ("mergeDeepWith", self.merge_deep_with.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("sort", self.sort.into_js()), ("sortBy", self.sort_by.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("toSeq", self.to_seq.into_js()), ("__@iterator@153", self.___iterator_153.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("get", self.get.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js()), ("toSetSeq", self.to_set_seq.into_js()), ("keys", self.keys.into_js()), ("values", self.values.into_js()), ("entries", self.entries.into_js()), ("keySeq", self.key_seq.into_js()), ("valueSeq", self.value_seq.into_js()), ("entrySeq", self.entry_seq.into_js()), ("filterNot", self.filter_not.into_js())]) }
+}
+impl SomeSchema {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// TypeScript `UseSchemaNetworkRefResult` in the original.
 #[derive(Debug, Clone, PartialEq)]
 pub struct UseSchemaNetworkRefResult {
@@ -546,25 +671,6 @@ impl IntoJs for UIStoreContext {
     fn into_js(self) -> V { support::object(false, vec![("store", self.store.into_js()), ("showValidity", self.show_validity.into_js())]) }
 }
 impl UIStoreContext {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `UIStoreActionListItemAddWithValue` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreActionListItemAddWithValue {
-    pub type_: String,
-    pub item_value: Value,
-}
-impl FromJs for UIStoreActionListItemAddWithValue {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemAddWithValue { type_: <String>::from_js(&support::field(v, "type"))?, item_value: <Value>::from_js(&support::field(v, "itemValue"))? })
-    }
-}
-impl IntoJs for UIStoreActionListItemAddWithValue {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("itemValue", self.item_value.into_js())]) }
-}
-impl UIStoreActionListItemAddWithValue {
     /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
@@ -924,8 +1030,8 @@ pub fn is_root_schema(schema: &support::Map<Value>) -> Result<bool> {
 }
 
 /// Original declaration: `export declare const makeNext: <PWidgetPlugin extends WidgetPluginProps>(WidgetRenderer: MinimalComponentType<PWidgetPlugin> | undefined | null, widgetPlugins: MinimalComponentType<PWidgetPlugin>[] | undefined | null) => NextWidgetPlugin<Omit<PWidgetPlugin, "Next">>;`
-pub fn make_next(widget_renderer: &Value, widget_plugins: Option<Option<ListOfValue>>) -> Result<Value> {
-    support::call(model::p_NextPlugin_makeNext, vec![widget_renderer.into_js(), widget_plugins.into_js()])
+pub fn make_next(widget_renderer: &Value, widget_plugins: Option<Option<ListOfValue>>) -> Result<NextWidgetPlugin> {
+    support::call(model::p_NextPlugin_makeNext, vec![widget_renderer.into_js(), widget_plugins.into_js()]).and_then(|v| <NextWidgetPlugin>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const makeUrlFromRef: (schemaRef: string, id: string | undefined) => string;`
@@ -1155,8 +1261,8 @@ pub fn use_memo_with_object<R: FromJs + IntoJs + Clone + 'static>(factory: impl 
 }
 
 /// Original declaration: `export declare const useNext: <PWidgetPlugin extends WidgetPluginProps>(WidgetRenderer: MinimalComponentType<PWidgetPlugin> | undefined | null, widgetPlugins: MinimalComponentType<PWidgetPlugin>[] | undefined | null) => NextWidgetPlugin<Omit<PWidgetPlugin, "Next">>;`
-pub fn use_next(widget_renderer: &Value, widget_plugins: Option<Option<ListOfValue>>) -> Result<Value> {
-    support::call(model::p_NextPlugin_useNext, vec![widget_renderer.into_js(), widget_plugins.into_js()])
+pub fn use_next(widget_renderer: &Value, widget_plugins: Option<Option<ListOfValue>>) -> Result<NextWidgetPlugin> {
+    support::call(model::p_NextPlugin_useNext, vec![widget_renderer.into_js(), widget_plugins.into_js()]).and_then(|v| <NextWidgetPlugin>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare function useProgress(): [PROGRESS, React.Dispatch<React.SetStateAction<PROGRESS>>];`
@@ -1165,8 +1271,8 @@ pub fn use_progress() -> Result<Value> {
 }
 
 /// Original declaration: `export declare const useSchemaCombine: (validate: ValidateFn | undefined, schema: SomeSchema, value: unknown) => SomeSchema;`
-pub fn use_schema_combine(validate: Option<&Value>, schema: &support::Map<Value>, value: &Value) -> Result<Value> {
-    support::call(model::p_useSchemaCombine_useSchemaCombine, vec![validate.cloned().into_js(), schema.clone().into_js(), value.into_js()])
+pub fn use_schema_combine(validate: Option<&Value>, schema: &support::Map<Value>, value: &Value) -> Result<SomeSchema> {
+    support::call(model::p_useSchemaCombine_useSchemaCombine, vec![validate.cloned().into_js(), schema.clone().into_js(), value.into_js()]).and_then(|v| <SomeSchema>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const useSchemaNetworkRef: () => { getSchema: getSchemaRefPlugin; loadSchema: loadSchemaRefPlugin; };`

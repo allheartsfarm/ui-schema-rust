@@ -1183,6 +1183,9 @@ pub fn p_ao_screen_host_src_index_dicEN_value_lambda_205(bound: &[V], args: &[V]
 /// ao_screen_host_src_index_CustomTable_lambda_226 (packages/ao-screen-host/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:65#ao_screen_host_src_index_CustomTable_lambda_226
 pub fn p_ao_screen_host_src_index_CustomTable_lambda_226(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_ao_screen_host_src_index_CustomTable_lambda_226_run)
+}
+fn p_ao_screen_host_src_index_CustomTable_lambda_226_run(bound: &[V], args: &[V]) -> R {
     let mut v_binding = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_field_1: V = V::Undef;
     v_field_1 = merge_then(&[(if ((strict_eq(&v_binding, &V::Null)) || matches!(v_binding, V::Undef)) { V::Undef } else { member_lit(&v_binding, "widgets")? })], vec![("string", declared_value(proc_value(p_TextFieldCell_StringRendererCell, vec![], "StringRendererCell"), p_TextFieldCell_StringRendererCell as ProcFn)), ("number", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("integer", declared_value(proc_value(p_TextFieldCell_NumberRendererCell, vec![], "NumberRendererCell"), p_TextFieldCell_NumberRendererCell as ProcFn)), ("Text", declared_value(proc_value(p_TextFieldCell_TextRendererCell, vec![], "TextRendererCell"), p_TextFieldCell_TextRendererCell as ProcFn))])?;

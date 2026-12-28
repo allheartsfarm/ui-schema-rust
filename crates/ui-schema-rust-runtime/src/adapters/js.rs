@@ -46,7 +46,7 @@ pub fn port(id: &str, args: &[V]) -> Option<R> {
             for k in keys { let v = member(&x, &k)?; out.push(if id == "Object.entries" { arr(vec![k, v]) } else { v }); }
             Ok(arr(out))
         })(),
-        "Object.keys" => match a(0) { h @ V::Host(_) if js_ref_of(&h).is_some() => ref_entries(&h).unwrap().map(|es| arr(es.into_iter().map(|(k, _)| s(&k)).collect())), V::Obj(o) => Ok(arr(o.borrow().keys.iter().filter(|k| !k.starts_with(SYM_KEY)).map(|k| s(k)).collect())), V::Arr(xs) => Ok(arr((0..xs.borrow().len()).map(|i| s(&i.to_string())).collect())), V::Undef | V::Null => Err(type_error("Cannot convert undefined or null to object")), _ => Ok(arr(vec![])) },
+        "Object.keys" => match a(0) { h @ V::Host(_) if js_ref_of(&h).is_some() => ref_entries(&h).unwrap().map(|es| arr(es.into_iter().map(|(k, _)| s(&k)).collect())), V::Obj(o) => Ok(arr(o.borrow().keys.iter().filter(|k| !k.starts_with(SYM_KEY)).map(|k| s(k)).collect())), V::Arr(xs) => Ok(arr((0..xs.borrow().len()).map(|i| s(&i.to_string())).collect())), V::Str(t) => Ok(arr((0..len16(&t)).map(|i| s(&i.to_string())).collect())), V::Undef | V::Null => Err(type_error("Cannot convert undefined or null to object")), _ => Ok(arr(vec![])) },
         _ => {
             if let Some(r) = port_more(id, args) { return Some(r); }
             if let Some(r) = port_globals(id, args) { return Some(r); }
@@ -185,7 +185,7 @@ pub fn port_more(id: &str, args: &[V]) -> Option<R> {
         "Object.getPrototypeOf" => match a(0) { V::Undef | V::Null => Err(type_error("Cannot convert undefined or null to object")), x => Ok(crate::rt::proto_of_value(&x)) },
         "Object.setPrototypeOf" => crate::rt::set_proto(&a(0), &a(1)),
         "Object.defineProperty" => crate::rt::define_property(&a(0), &a(1), &a(2)),
-        "Object.getOwnPropertyNames" => match a(0) { V::Obj(o) => Ok(arr(o.borrow().keys.iter().filter(|k| !k.starts_with(SYM_KEY)).map(|k| s(k)).chain(o.borrow().getters.iter().map(|(k, _, _)| s(k))).collect())), V::Arr(xs) => Ok(arr((0..xs.borrow().len()).map(|i| s(&i.to_string())).chain(std::iter::once(s("length"))).collect())), _ => Ok(arr(vec![])) },
+        "Object.getOwnPropertyNames" => match a(0) { V::Obj(o) => Ok(arr(o.borrow().keys.iter().filter(|k| !k.starts_with(SYM_KEY)).map(|k| s(k)).chain(o.borrow().getters.iter().map(|(k, _, _)| s(k))).collect())), V::Arr(xs) => Ok(arr((0..xs.borrow().len()).map(|i| s(&i.to_string())).chain(std::iter::once(s("length"))).collect())), V::Str(t) => Ok(arr((0..len16(&t)).map(|i| s(&i.to_string())).chain(std::iter::once(s("length"))).collect())), _ => Ok(arr(vec![])) },
         "Object.getOwnPropertySymbols" => match a(0) { V::Obj(o) => Ok(arr(o.borrow().keys.iter().filter_map(|k| symbol_of_key(k)).collect())), _ => Ok(arr(vec![])) },
         "Object.is" => Ok(V::Bool(crate::rt::same_value(&a(0), &a(1)))),
         "Symbol.for" => { let k = match to_str(&a(0)) { Ok(t) => t, Err(e) => return Some(Err(e)) }; Ok(registered_symbol(&k)) }
@@ -203,6 +203,8 @@ pub fn port_more(id: &str, args: &[V]) -> Option<R> {
                 h @ V::Host(_) if js_ref_of(h).is_some() => match ref_entries(h).unwrap() { Ok(es) => es, Err(e) => return Some(Err(e)) },
                 V::Obj(o) => { let keys: Vec<String> = o.borrow().keys.iter().map(|k| k.to_string()).collect(); let mut es = vec![]; for k in keys { match property(&src, &s(&k)) { Ok(v) => es.push((k, v)), Err(e) => return Some(Err(e)) } } es }
                 V::Arr(xs) => xs.borrow().iter().enumerate().map(|(i, v)| (i.to_string(), v.clone())).collect(),
+                // a string's indexes, as Object.keys gives them
+                V::Str(t) => u16s(t).into_iter().enumerate().map(|(i, u)| (i.to_string(), s(&String::from_utf16_lossy(&[u])))).collect(),
                 _ => vec![],
             };
             let mut o = Obj::default();
@@ -478,6 +480,8 @@ pub fn member_of(v: &V, k: &str) -> Option<R> {
         return Some(Ok(match k { "source" => s(&r.source), "flags" => s(&r.flags), "global" => V::Bool(r.flags.contains('g')), "lastIndex" => n(r.last.get() as f64), _ => V::Undef }));
     }
     if host_of::<IterV>(v).is_some() { return Some(Ok(V::Undef)); }
+    // a symbol's description (the text it was made with, undefined when none)
+    if let Some(y) = host_of::<SymbolV>(v) { return Some(Ok(match (k, &y.0) { ("description", Some(d)) => s(d), _ => V::Undef })); }
     None
 }
 /// a method called on one of these host values
@@ -562,7 +566,9 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
             o => (|| {
                 let taken: Vec<String> = spread(&a(1)).iter().map(to_str).collect::<Result<_, _>>()?;
                 let mut out = Obj::default();
-                for k in spread(&keys_of(&o)?) { let k = to_str(&k)?; if !taken.contains(&k) { let x = member(&o, &s(&k))?; out.set(&k, x); } }
+                // its own enumerable keys as Object.keys gives them (a string's indexes too)
+                let keys = match port("Object.keys", &[o.clone()]) { Some(r) => r?, None => keys_of(&o)? };
+                for k in spread(&keys) { let k = to_str(&k)?; if !taken.contains(&k) { let x = member(&o, &s(&k))?; out.set(&k, x); } }
                 Ok(V::Obj(Rc::new(RefCell::new(out))))
             })(),
         },
@@ -596,6 +602,37 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
             V::Host(_) if id == "delete" => method_of(&a(0), "delete", &args[1.min(args.len())..], "delete").unwrap_or(Ok(V::Bool(true))),
             _ => Ok(V::Bool(true)),
         },
+        // x instanceof TypeError (or another built-in error class): an error made in Rust by its class (every one is an
+        // Error); a value the host keeps is the host's to answer
+        i if i.starts_with("instanceof.") && ERROR_CLASSES.contains(&&i[11..]) => match a(0) {
+            V::Obj(o) => { let c = o.borrow().class.clone(); Ok(V::Bool(matches!(c, Some(c) if &i[11..] == "Error" || c == i[11..]))) }
+            V::Host(_) | V::Func(_) => return None,
+            _ => Ok(V::Bool(false)),
+        },
+        // { get g() {...}, set g(v) {...} } (the reader's js.accessor, one call per half): kept on the object in Rust, the
+        // half not given staying as it was
+        "accessor" => match a(0) {
+            V::Obj(o) => (|| {
+                let key = key_of(&a(1))?.into_owned(); let (get, set) = (a(2), a(3));
+                let mut ob = o.borrow_mut();
+                let (g0, s0) = ob.getters.iter().find(|(k, _, _)| *k == key).map(|(_, g, s)| (g.clone(), s.clone())).unwrap_or((V::Undef, V::Undef));
+                let (g, st) = (if matches!(get, V::Undef | V::Null) { g0 } else { get }, if matches!(set, V::Undef | V::Null) { s0 } else { set });
+                ob.remove(&key); ob.getters.retain(|(k, _, _)| *k != key); ob.getters.push((key, g, st));
+                drop(ob); Ok(a(0))
+            })(),
+            _ => return None,
+        },
+        // String.fromCharCode: each argument's ToUint16 a code unit; String.fromCodePoint: each a whole code point
+        "String.fromCharCode" => (|| { let mut us = Vec::with_capacity(args.len()); for x in args { let v = to_num(x)?; us.push(if v.is_finite() { v.trunc().rem_euclid(65536.0) as u16 } else { 0 }); } Ok(s(&from_u16(&us))) })(),
+        "String.fromCodePoint" => (|| {
+            let mut us = Vec::with_capacity(args.len());
+            for x in args {
+                let v = to_num(x)?;
+                if !(v.fract() == 0.0 && (0.0..=1114111.0).contains(&v)) { return Err(error("RangeError", &format!("Invalid code point {}", to_str(x)?))); }
+                let c = v as u32; if c < 0x10000 { us.push(c as u16); } else { let c = c - 0x10000; us.push(0xD800 + (c >> 10) as u16); us.push(0xDC00 + (c & 0x3FF) as u16); }
+            }
+            Ok(s(&from_u16(&us)))
+        })(),
         "Number.isSafeInteger" => Ok(V::Bool(matches!(a(0), V::Num(x) if x.is_finite() && x.fract() == 0.0 && x.abs() <= 9007199254740991.0))),
         "Number.parseFloat" | "parseFloat" => to_str(&a(0)).map(|t| n(parse_float_prefix(&t))),
         "new.Map" => { let m = V::Host(Rc::new(MapV { entries: RefCell::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(es)) => { for e in es { let (k, x) = (member(&e, &n(0.0)), member(&e, &n(1.0))); match (k, x) { (Ok(k), Ok(x)) => { let _ = method_of(&m, "set", &[k, x], ""); } (Err(e), _) | (_, Err(e)) => return Some(Err(e)) } } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
@@ -639,6 +676,8 @@ pub fn global_value(g: &str) -> V {
         _ => &[],
     };
     for (k, x) in consts { let _ = put(&f, &s(k), n(*x)); }
+    // its name, as the host's own global has it (({}).constructor.name is "Object")
+    let _ = put(&f, &s("name"), s(g));
     let methods: &[&str] = match g {
         "Number" => &["isNaN", "isFinite", "isInteger", "isSafeInteger", "parseFloat"],
         "Math" => &["round", "floor", "ceil", "trunc", "abs", "max", "min", "pow", "sqrt", "sign", "log", "exp", "random"],
@@ -647,10 +686,12 @@ pub fn global_value(g: &str) -> V {
         "Array" => &["isArray", "from", "of"],
         "JSON" => &["stringify", "parse"],
         "Date" => &["now"],
+        "String" => &["fromCharCode", "fromCodePoint"],
         _ => &[],
     };
     match g {
         "Object" => { let _ = put(&f, &s("prototype"), crate::rt::object_proto()); }
+        "Array" => { let _ = put(&f, &s("prototype"), crate::rt::array_proto()); }
         "Symbol" => { for w in ["iterator", "asyncIterator", "hasInstance", "toPrimitive", "toStringTag"] { let _ = put(&f, &s(w), well_known_symbol(w)); } }
         _ => {}
     }
@@ -677,6 +718,14 @@ pub fn string_match(t: &str, p: &V) -> R {
     let re = regex_of(r)?; r.last.set(0);
     let all: Vec<V> = re.find_iter(t).map(|m| s(&t[m.range()])).collect();
     Ok(if all.is_empty() { V::Null } else { arr(all) })
+}
+
+/// String.prototype.search(pattern): the code unit index of the first match (a RegExp's own flags but g; anything else
+/// made into a RegExp), -1 when none; lastIndex is left as it was
+pub fn string_search(t: &str, p: &V) -> R {
+    let made = match host_of::<RegExpV>(p) { Some(r) => RegExpV { source: r.source.clone(), flags: r.flags.replace('g', ""), last: Cell::new(0) }, None => RegExpV { source: match p { V::Undef => "(?:)".into(), x => to_str(x)? }, flags: String::new(), last: Cell::new(0) } };
+    let re = regex_of(&made)?;
+    Ok(n(match re.find_from(t, 0).next() { Some(m) if !made.flags.contains('y') || m.range().start == 0 => len16(&t[..m.range().start]) as f64, _ => -1.0 }))
 }
 
 // ---- live JavaScript objects --------------------------------------------------------------------------------------

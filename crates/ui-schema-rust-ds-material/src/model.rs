@@ -99,7 +99,7 @@ pub fn p_TableFooter_TableFooterErrorsBase(bound: &[V], args: &[V]) -> R {
         v_port_8 = adapters::port("@mui/material/TableRow.value.TableRow", &[], "")?;
         v_port_9 = adapters::port("@mui/material/TableCell.value.TableCell", &[], "")?;
         v_port_10 = adapters::element(declared_value(proc_value(p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), p_ds_material_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?;
-        v_port_11 = adapters::element(v_port_9.clone(), &[("colSpan", add(&v_colSize, &n(1.0_f64))?)], &[v_port_10.clone()], "")?;
+        v_port_11 = adapters::element(v_port_9.clone(), &[("colSpan", (match (&v_colSize,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) + 1.0_f64)), _ => add(&v_colSize, &n(1.0_f64))? }))], &[v_port_10.clone()], "")?;
         v_t_13 = (adapters::port("framework.element", &[v_port_8.clone(), V::Null, v_port_11.clone()], "")?);
     } else {
         v_t_13 = V::Null;
@@ -228,7 +228,7 @@ pub fn p_TableFooter_TableFooterBase(bound: &[V], args: &[V]) -> R {
     } else {
         v_t_46 = V::Undef;
     }
-    v_port_47 = adapters::element(v_port_36.clone(), &[("rowsPerPageOptions", v_t_42.clone()), ("colSpan", add(&v_colSize, &n(1.0_f64))?), ("count", (if (truthy(&v_listSize)) { v_listSize.clone() } else { n(0.0_f64) })), ("rowsPerPage", v_rows.clone()), ("page", v_page.clone()), ("sx", obj_lit(vec![("& .MuiToolbar-root", obj_lit(vec![("overflow", crate::lit!("auto")), ("scrollbarWidth", crate::lit!("thin"))]))])), ("SelectProps", obj_lit(vec![("inputProps", obj_lit(vec![("aria-label", v_t_44.clone())]))])), ("onPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_89, vec![v_setPage.clone()], "")), ("onRowsPerPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_90, vec![v_setPage.clone(), v_setRows.clone()], "")), ("backIconButtonProps", obj_lit(vec![("size", v_btnSize.clone()), ("noFirstPageButton", v_noFirstPageButton.clone())])), ("nextIconButtonProps", obj_lit(vec![("size", v_btnSize.clone()), ("style", obj_lit(vec![("padding", (if (strict_eq(&v_btnSize, &crate::lit!("small"))) { n(2.0_f64) } else { V::Undef }))])), ("noLastPageButton", v_noLastPageButton.clone())])), ("ActionsComponent", declared_value(proc_value(p_TablePaginationActions_TablePaginationActions, vec![], "TablePaginationActions"), p_TablePaginationActions_TablePaginationActions as ProcFn)), ("labelRowsPerPage", v_t_46.clone()), ("labelDisplayedRows", proc_value(p_TableFooter_TableFooterBase_lambda_91, vec![v_t.clone()], ""))], &[], "")?;
+    v_port_47 = adapters::element(v_port_36.clone(), &[("rowsPerPageOptions", v_t_42.clone()), ("colSpan", (match (&v_colSize,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) + 1.0_f64)), _ => add(&v_colSize, &n(1.0_f64))? })), ("count", (if (truthy(&v_listSize)) { v_listSize.clone() } else { n(0.0_f64) })), ("rowsPerPage", v_rows.clone()), ("page", v_page.clone()), ("sx", obj_lit(vec![("& .MuiToolbar-root", obj_lit(vec![("overflow", crate::lit!("auto")), ("scrollbarWidth", crate::lit!("thin"))]))])), ("SelectProps", obj_lit(vec![("inputProps", obj_lit(vec![("aria-label", v_t_44.clone())]))])), ("onPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_89, vec![v_setPage.clone()], "")), ("onRowsPerPageChange", proc_value(p_TableFooter_TableFooterBase_lambda_90, vec![v_setPage.clone(), v_setRows.clone()], "")), ("backIconButtonProps", obj_lit(vec![("size", v_btnSize.clone()), ("noFirstPageButton", v_noFirstPageButton.clone())])), ("nextIconButtonProps", obj_lit(vec![("size", v_btnSize.clone()), ("style", obj_lit(vec![("padding", (if (strict_eq(&v_btnSize, &crate::lit!("small"))) { n(2.0_f64) } else { V::Undef }))])), ("noLastPageButton", v_noLastPageButton.clone())])), ("ActionsComponent", declared_value(proc_value(p_TablePaginationActions_TablePaginationActions, vec![], "TablePaginationActions"), p_TablePaginationActions_TablePaginationActions as ProcFn)), ("labelRowsPerPage", v_t_46.clone()), ("labelDisplayedRows", proc_value(p_TableFooter_TableFooterBase_lambda_91, vec![v_t.clone()], ""))], &[], "")?;
     v_port_48 = adapters::port("framework.element", &[v_port_26.clone(), V::Null, v_port_35.clone(), v_port_47.clone()], "")?;
     v_port_50 = adapters::element((p_TableFooter_TableFooterErrors_value(&[], &[])?), &[("colSize", v_colSize.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?;
     return Ok((adapters::port("framework.element", &[v_port_25.clone(), V::Null, v_port_48.clone(), v_port_50.clone()], "")?));
@@ -421,7 +421,7 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
             v_t_24 = (adapters::element((adapters::port("@mui/icons-material/FirstPage.value.FirstPageIcon", &[], "")?), &[("style", v_iconStyle.clone())], &[], "")?);
         }
         v_port_25 = adapters::element(declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), &[("title", v_port_19.clone())], &[v_t_24.clone()], "")?;
-        v_t_27 = (adapters::element(v_port_18.clone(), &[("onClick", v_handleFirstPageButtonClick.clone()), ("disabled", V::Bool(strict_eq(&v_page, &n(0.0_f64)))), ("size", v_btnSize.clone())], &[v_port_25.clone()], "")?);
+        v_t_27 = (adapters::element(v_port_18.clone(), &[("onClick", v_handleFirstPageButtonClick.clone()), ("disabled", (match (&v_page,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == 0.0_f64)), _ => V::Bool(strict_eq(&v_page, &n(0.0_f64))) })), ("size", v_btnSize.clone())], &[v_port_25.clone()], "")?);
     }
     v_port_28 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
     v_port_29 = adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("text", crate::lit!("pagination.prev-page"))], &[], "")?;
@@ -431,7 +431,7 @@ pub fn p_TablePaginationActions_TablePaginationActions(bound: &[V], args: &[V]) 
         v_t_34 = (adapters::element((adapters::port("@mui/icons-material/KeyboardArrowLeft.value.KeyboardArrowLeft", &[], "")?), &[("style", v_iconStyle.clone())], &[], "")?);
     }
     v_port_35 = adapters::element(declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), &[("title", v_port_29.clone())], &[v_t_34.clone()], "")?;
-    v_port_36 = adapters::port("framework.element", &[v_port_28.clone(), merge_list(&[obj_lit(vec![("onClick", v_handleBackButtonClick.clone()), ("disabled", V::Bool(strict_eq(&v_page, &n(0.0_f64)))), ("size", v_btnSize.clone())]), v_backIconButtonProps.clone()])?, v_port_35.clone()], "")?;
+    v_port_36 = adapters::port("framework.element", &[v_port_28.clone(), merge_list(&[obj_lit(vec![("onClick", v_handleBackButtonClick.clone()), ("disabled", (match (&v_page,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == 0.0_f64)), _ => V::Bool(strict_eq(&v_page, &n(0.0_f64))) })), ("size", v_btnSize.clone())]), v_backIconButtonProps.clone()])?, v_port_35.clone()], "")?;
     v_port_37 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
     v_left_39 = v_page.clone();
     v_port_38 = adapters::port("js.Math.ceil", &[(match (&v_count_, &v_rowsPerPage,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Num(((*scalar_0) / (*scalar_1))), _ => arith("div", &v_count_, &v_rowsPerPage)? })], "Math.ceil")?;
@@ -646,7 +646,7 @@ pub fn p_TableRenderer_TableRendererBase(bound: &[V], args: &[V]) -> R {
     v_dense = (if (truthy(&v_port_49)) { v_port_49.clone() } else { V::Bool(false) });
     v_itemsSchema = (adapters::port("react.useMemo", &[proc_value(p_TableRenderer_TableRendererBase_lambda_98, vec![v_schema.clone(), v_resource.clone()], ""), arr(vec![v_schema.clone(), v_resource.clone()])], "React.useMemo")?);
     v_readOnly = (adapters::lib_method("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?);
-    v_currentRows = (if (strict_eq(&v_rows, &n(-1.0_f64))) { (if (truthy(&v_listSize)) { v_listSize.clone() } else { n(0.0_f64) }) } else { v_rows.clone() });
+    v_currentRows = (if truthy(&(match (&v_rows,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == -1.0_f64)), _ => V::Bool(strict_eq(&v_rows, &n(-1.0_f64))) })) { (if (truthy(&v_listSize)) { v_listSize.clone() } else { n(0.0_f64) }) } else { v_rows.clone() });
     v_currentRowsStartVisible = (match (&v_page, &v_currentRows,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Num(((*scalar_0) * (*scalar_1))), _ => arith("mul", &v_page, &v_currentRows)? });
     v_t_61 = v_itemsSchema.clone();
     if (truthy(&v_t_61)) {
@@ -1453,11 +1453,11 @@ pub fn p_GenericListItemPos_GenericListItemPos(bound: &[V], args: &[V]) -> R {
     v_port_22 = adapters::port("@mui/utils.value.visuallyHidden", &[], "")?;
     v_port_23 = adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("text", crate::lit!("labels.entry"))], &[], "")?;
     v_port_24 = adapters::element(crate::lit!("span"), &[("style", v_port_22.clone())], &[v_port_23.clone()], "")?;
-    v_port_25 = adapters::element(v_port_21.clone(), &[("component", crate::lit!("p")), ("variant", crate::lit!("caption")), ("align", crate::lit!("center")), ("style", obj_lit(vec![("margin", crate::lit!("6px 0")), ("minWidth", crate::lit!("2rem"))]))], &[add(&v_index, &n(1.0_f64))?, crate::lit!("."), v_port_24.clone()], "")?;
+    v_port_25 = adapters::element(v_port_21.clone(), &[("component", crate::lit!("p")), ("variant", crate::lit!("caption")), ("align", crate::lit!("center")), ("style", obj_lit(vec![("margin", crate::lit!("6px 0")), ("minWidth", crate::lit!("2rem"))]))], &[(match (&v_index,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) + 1.0_f64)), _ => add(&v_index, &n(1.0_f64))? }), crate::lit!("."), v_port_24.clone()], "")?;
     if truthy(&{ let t = { let t = not(&V::Bool(truthy(&v_readOnly))); if truthy(&t) { not(&V::Bool(truthy(&v_notSortable))) } else { t } }; if truthy(&t) { (match (&v_index, &v_listSize,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) < ((*scalar_1) - 1.0_f64))), _ => compare("lt", &v_index, &arith("sub", &v_listSize, &n(1.0_f64))?)? }) } else { t } }) {
         v_port_26 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
         v_prop_27 = proc_value(p_GenericListItemPos_GenericListItemPos_lambda_111, vec![v_onChange.clone(), v_storeKeys.clone(), v_index.clone(), v_schema.clone(), v_listRequired.clone()], "");
-        v_port_28 = adapters::port("immutable.Map", &[obj_lit(vec![("nextIndex", add(&add(&v_index, &n(1.0_f64))?, &n(1.0_f64))?)])], "Map")?;
+        v_port_28 = adapters::port("immutable.Map", &[obj_lit(vec![("nextIndex", (match (&v_index,) { (V::Num(scalar_0),) => V::Num((((*scalar_0) + 1.0_f64) + 1.0_f64)), _ => add(&add(&v_index, &n(1.0_f64))?, &n(1.0_f64))? }))])], "Map")?;
         v_port_29 = adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("text", crate::lit!("labels.move-to-position")), ("context", v_port_28.clone())], &[], "")?;
         v_port_31 = adapters::element((adapters::port("@mui/icons-material/KeyboardArrowDown.value.KeyboardArrowDown", &[], "")?), &[("fontSize", crate::lit!("inherit")), ("style", obj_lit(vec![("margin", (if (strict_eq(&v_btnSize, &crate::lit!("small"))) { n(2.0_f64) } else { V::Undef }))]))], &[], "")?;
         v_port_32 = adapters::element(declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), &[("title", v_port_29.clone())], &[v_port_31.clone()], "")?;
@@ -4822,7 +4822,7 @@ pub fn p_TableFooter_TableFooterBase_lambda_91(bound: &[V], args: &[V]) -> R {
     } else {
         v_t_6 = crate::lit!("of");
     }
-    return Ok(add(&add(&add(&add(&string_of(&(if (!strict_eq(&v_to, &n(-1.0_f64))) { add(&add(&v_from, &crate::lit!("-"))?, &v_to)? } else { v_count_.clone() }))?, &crate::lit!(" "))?, &string_of(&v_t_6)?)?, &crate::lit!(" "))?, &string_of(&(if (!strict_eq(&v_count_, &n(-1.0_f64))) { v_count_.clone() } else { n(0.0_f64) }))?)?);
+    return Ok(add(&add(&add(&add(&string_of(&(if truthy(&(match (&v_to,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) != -1.0_f64)), _ => V::Bool(!strict_eq(&v_to, &n(-1.0_f64))) })) { add(&add(&v_from, &crate::lit!("-"))?, &v_to)? } else { v_count_.clone() }))?, &crate::lit!(" "))?, &string_of(&v_t_6)?)?, &crate::lit!(" "))?, &string_of(&(if truthy(&(match (&v_count_,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) != -1.0_f64)), _ => V::Bool(!strict_eq(&v_count_, &n(-1.0_f64))) })) { v_count_.clone() } else { n(0.0_f64) }))?)?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -6853,7 +6853,7 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_264(bound: &[V], args: &[V]) -
     let mut v_called_5: V = V::Undef;
     v_t_2 = not(&V::Bool(truthy(&v_listMode)));
     if truthy(&v_t_2) {
-        v_t_2 = (adapters::port("js.isNaN", &[(match (&v_newValue,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) * 1.0_f64)), _ => arith("mul", &v_newValue, &n(1.0_f64))? })], "isNaN")?);
+        v_t_2 = (adapters::port("js.isNaN", &[arith("mul", &v_newValue, &n(1.0_f64))?], "isNaN")?);
     }
     if (truthy(&v_t_2)) {
         v_port_3 = adapters::port("js.console.error", &[crate::lit!("Invalid Type: input not a number in:"), member_lit(&v_e, "target")?, v_newValue.clone()], "console.error")?;
@@ -7131,7 +7131,7 @@ pub fn p_Accordions_AccordionStackBase_lambda_260_lambda_337(bound: &[V], args: 
     let ao_undef = V::Undef;
     let v_k: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut v_ownKey = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    return Ok((if (strict_eq(&v_k, &v_ownKey)) { crate::lit!("") } else { v_ownKey.clone() }));
+    return Ok((if truthy(&(match (&v_k, &v_ownKey,) { (V::Str(scalar_0), V::Str(scalar_1),) => V::Bool((scalar_0 == scalar_1)), _ => V::Bool(strict_eq(&v_k, &v_ownKey)) })) { crate::lit!("") } else { v_ownKey.clone() }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -7198,6 +7198,9 @@ pub fn p_NumberSlider_NumberSliderRenderer_lambda_263_lambda_343(bound: &[V], ar
 /// NumberSlider_NumberSliderRenderer_lambda_264_lambda_344 (packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx)
 /// @origin @ui-schema/ds-material@0.0.0/Widgets/NumberSlider/NumberSlider.tsx:167#NumberSlider_NumberSliderRenderer_lambda_264_lambda_344
 pub fn p_NumberSlider_NumberSliderRenderer_lambda_264_lambda_344(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_NumberSlider_NumberSliderRenderer_lambda_264_lambda_344_run)
+}
+fn p_NumberSlider_NumberSliderRenderer_lambda_264_lambda_344_run(bound: &[V], args: &[V]) -> R {
     let mut v_listMode = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_newValue = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
     let mut v_t_2: V = V::Undef;

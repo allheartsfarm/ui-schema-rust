@@ -169,7 +169,7 @@ pub fn p_calcIntentDataKeys_calcIntentDataKeys(bound: &[V], args: &[V]) -> R {
     } else {
         if !(truthy(&((method_call(&v_fromDataKeys, &crate::lit!("equals"), &[v_toDataKeys.clone()], false, false, "fromDataKeys.equals")?)))) {
             return Ok(obj_lit(vec![("level", member_lit(&(p_KitDnd_DndIntents_value(&[], &[])?), "switch")?)]));
-        } else if (strict_eq(&v_fromIndex, &v_toIndex)) {
+        } else if (match (&v_fromIndex, &v_toIndex,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) == (*scalar_1)), _ => (strict_eq(&v_fromIndex, &v_toIndex)) }) {
             return Ok(V::Undef);
         } else {
             v_wasBeforeRelative = (match (&v_fromIndex, &v_toIndex,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) < (*scalar_1))), _ => compare("lt", &v_fromIndex, &v_toIndex)? });
@@ -457,7 +457,7 @@ pub fn p_checkIsOtherTarget_checkIsOtherTarget(bound: &[V], args: &[V]) -> R {
     v_toIndex = (member(v_arg_0, &crate::lit!("toIndex"))?);
     v_toDataKeys = (member(v_arg_0, &crate::lit!("toDataKeys"))?);
     v_fromIndex = (member(v_arg_0, &crate::lit!("fromIndex"))?);
-    return Ok({ let t = not(&V::Bool(truthy(&((method_call(&((member(v_arg_0, &crate::lit!("fromDataKeys"))?)), &crate::lit!("equals"), &[v_toDataKeys.clone()], false, false, "fromDataKeys.equals")?))))); if truthy(&t) { t } else { V::Bool(!strict_eq(&v_toIndex, &v_fromIndex)) } });
+    return Ok({ let t = not(&V::Bool(truthy(&((method_call(&((member(v_arg_0, &crate::lit!("fromDataKeys"))?)), &crate::lit!("equals"), &[v_toDataKeys.clone()], false, false, "fromDataKeys.equals")?))))); if truthy(&t) { t } else { (match (&v_toIndex, &v_fromIndex,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) != (*scalar_1))), _ => V::Bool(!strict_eq(&v_toIndex, &v_fromIndex)) }) } });
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }

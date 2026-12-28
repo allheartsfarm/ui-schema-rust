@@ -45,6 +45,24 @@ impl IntoJs for TextOrListOfText {
     fn into_js(self) -> V { match self { TextOrListOfText::Text(x) => x.into_js(), TextOrListOfText::List(x) => x.into_js() } }
 }
 
+/// TypeScript `InheritKeywordsResult` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct InheritKeywordsResult {
+    pub handle: Value,
+}
+impl FromJs for InheritKeywordsResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(InheritKeywordsResult { handle: <Value>::from_js(&support::field(v, "handle"))? })
+    }
+}
+impl IntoJs for InheritKeywordsResult {
+    fn into_js(self) -> V { support::object(false, vec![("handle", self.handle.into_js())]) }
+}
+impl InheritKeywordsResult {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// TypeScript `ValidateParams` in the original.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ValidateParams {
@@ -66,6 +84,121 @@ impl IntoJs for ValidateParams {
     fn into_js(self) -> V { support::object(false, vec![("instanceLocation", self.instance_location.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceKey", self.instance_key.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js()), ("canonicalUri", self.canonical_uri.into_js()), ("parentSchema", self.parent_schema.into_js()), ("failFast", self.fail_fast.into_js()), ("recursive", self.recursive.into_js())]) }
 }
 impl ValidateParams {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `ValidationError` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ValidationError {
+    pub context: Option<Value>,
+    pub error: String,
+    pub keyword_location: Option<String>,
+    pub instance_location: Option<String>,
+    pub absolute_keyword_location: Option<String>,
+}
+impl FromJs for ValidationError {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidationError { context: <Option<Value>>::from_js(&support::field(v, "context"))?, error: <String>::from_js(&support::field(v, "error"))?, keyword_location: <Option<String>>::from_js(&support::field(v, "keywordLocation"))?, instance_location: <Option<String>>::from_js(&support::field(v, "instanceLocation"))?, absolute_keyword_location: <Option<String>>::from_js(&support::field(v, "absoluteKeywordLocation"))? })
+    }
+}
+impl IntoJs for ValidationError {
+    fn into_js(self) -> V { support::object(false, vec![("context", self.context.into_js()), ("error", self.error.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceLocation", self.instance_location.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js())]) }
+}
+impl ValidationError {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextOrValidationError {
+    Text(String),
+    ValidationError(ValidationError),
+}
+impl FromJs for TextOrValidationError {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrValidationError::Text(x)); }
+        if let Ok(x) = <ValidationError>::from_js(v) { return Ok(TextOrValidationError::ValidationError(x)); }
+        Err(support::Error::wrong_type("one of Text, ValidationError", v))
+    }
+}
+impl IntoJs for TextOrValidationError {
+    fn into_js(self) -> V { match self { TextOrValidationError::Text(x) => x.into_js(), TextOrValidationError::ValidationError(x) => x.into_js() } }
+}
+
+/// TypeScript `ValidatorOutput` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ValidatorOutput {
+    pub err_count: f64,
+    pub errors: Vec<ValidationError>,
+    pub annotations: Vec<Value>,
+    pub add_error: Value,
+}
+impl FromJs for ValidatorOutput {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidatorOutput { err_count: <f64>::from_js(&support::field(v, "errCount"))?, errors: <Vec<ValidationError>>::from_js(&support::field(v, "errors"))?, annotations: <Vec<Value>>::from_js(&support::field(v, "annotations"))?, add_error: <Value>::from_js(&support::field(v, "addError"))? })
+    }
+}
+impl IntoJs for ValidatorOutput {
+    fn into_js(self) -> V { support::object(false, vec![("errCount", self.err_count.into_js()), ("errors", self.errors.into_js()), ("annotations", self.annotations.into_js()), ("addError", self.add_error.into_js())]) }
+}
+impl ValidatorOutput {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `NewMockStateResultContext` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NewMockStateResultContext {
+}
+impl FromJs for NewMockStateResultContext {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NewMockStateResultContext {  })
+    }
+}
+impl IntoJs for NewMockStateResultContext {
+    fn into_js(self) -> V { support::object(false, vec![]) }
+}
+impl NewMockStateResultContext {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `NewMockStateResult` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NewMockStateResult {
+    pub output: ValidatorOutput,
+    pub validate: Value,
+    pub context: NewMockStateResultContext,
+}
+impl FromJs for NewMockStateResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NewMockStateResult { output: <ValidatorOutput>::from_js(&support::field(v, "output"))?, validate: <Value>::from_js(&support::field(v, "validate"))?, context: <NewMockStateResultContext>::from_js(&support::field(v, "context"))? })
+    }
+}
+impl IntoJs for NewMockStateResult {
+    fn into_js(self) -> V { support::object(false, vec![("output", self.output.into_js()), ("validate", self.validate.into_js()), ("context", self.context.into_js())]) }
+}
+impl NewMockStateResult {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `NewMockStateNestedResult` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NewMockStateNestedResult {
+    pub validate: Value,
+}
+impl FromJs for NewMockStateNestedResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NewMockStateNestedResult { validate: <Value>::from_js(&support::field(v, "validate"))? })
+    }
+}
+impl IntoJs for NewMockStateNestedResult {
+    fn into_js(self) -> V { support::object(false, vec![("validate", self.validate.into_js())]) }
+}
+impl NewMockStateNestedResult {
     /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
@@ -123,6 +256,24 @@ impl IntoJs for ValidateItemsAgainstSchemaResult {
     fn into_js(self) -> V { support::object(false, vec![("found", self.found.into_js())]) }
 }
 impl ValidateItemsAgainstSchemaResult {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `ValidateOneOfResult` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ValidateOneOfResult {
+    pub error_count: f64,
+}
+impl FromJs for ValidateOneOfResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidateOneOfResult { error_count: <f64>::from_js(&support::field(v, "errorCount"))? })
+    }
+}
+impl IntoJs for ValidateOneOfResult {
+    fn into_js(self) -> V { support::object(false, vec![("errorCount", self.error_count.into_js())]) }
+}
+impl ValidateOneOfResult {
     /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
@@ -285,8 +436,8 @@ pub fn get_value_type(value: &Value) -> Result<Option<String>> {
 
 /// Original declaration: `export declare const InheritKeywords: <TProps extends WidgetPayload>(keywords: (string | (string[]))[], should?: (props: Partial<TProps>) => boolean) => { handle: (props: Partial<TProps>) => { schema: TProps["schema"] | undefined; } | null; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/InheritKeywords/InheritKeywords.ts#L4))
-pub fn inherit_keywords(keywords: &[TextOrListOfText], should: Option<&Value>) -> Result<Value> {
-    support::call(model::p_InheritKeywords_InheritKeywords, vec![keywords.into_js(), should.cloned().into_js()])
+pub fn inherit_keywords(keywords: &[TextOrListOfText], should: Option<&Value>) -> Result<InheritKeywordsResult> {
+    support::call(model::p_InheritKeywords_InheritKeywords, vec![keywords.into_js(), should.cloned().into_js()]).and_then(|v| <InheritKeywordsResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare function makeParams(): ValidatorParams;`
@@ -331,14 +482,14 @@ pub fn merge_schemas(base_schema: &Value, applied_schemas: &[Value]) -> Result<V
 
 /// Original declaration: `export declare const newMockState: () => { output: ValidatorOutput; validate: import("@ui-schema/ui-schema/Validate").ValidateFn; context: {}; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/tests/mocks/ValidatorState.mock.ts#L12))
-pub fn new_mock_state() -> Result<Value> {
-    support::call(model::p_ValidatorState_mock_newMockState, vec![])
+pub fn new_mock_state() -> Result<NewMockStateResult> {
+    support::call(model::p_ValidatorState_mock_newMockState, vec![]).and_then(|v| <NewMockStateResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const newMockStateNested: () => { validate: import("@ui-schema/ui-schema/Validate").ValidateFn; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/tests/mocks/ValidatorState.mock.ts#L8))
-pub fn new_mock_state_nested() -> Result<Value> {
-    support::call(model::p_ValidatorState_mock_newMockStateNested, vec![])
+pub fn new_mock_state_nested() -> Result<NewMockStateNestedResult> {
+    support::call(model::p_ValidatorState_mock_newMockStateNested, vec![]).and_then(|v| <NewMockStateNestedResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const objectValidator: ValidatorHandler;`
@@ -482,8 +633,8 @@ pub fn validate_object(schema: &support::Map<Value>, value: &Value, params: &Val
 
 /// Original declaration: `export declare const validateOneOf: (oneOfSchemas: List<UISchemaMap>, value: any, params: ValidatorParams & ValidatorState) => { errorCount: number; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts#L8))
-pub fn validate_one_of(one_of_schemas: &[support::Map<Value>], value: &Value, params: &Value) -> Result<Value> {
-    support::call(model::p_OneOfValidator_validateOneOf, vec![support::list(one_of_schemas.into_js()), value.into_js(), params.into_js()])
+pub fn validate_one_of(one_of_schemas: &[support::Map<Value>], value: &Value, params: &Value) -> Result<ValidateOneOfResult> {
+    support::call(model::p_OneOfValidator_validateOneOf, vec![support::list(one_of_schemas.into_js()), value.into_js(), params.into_js()]).and_then(|v| <ValidateOneOfResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const validatePattern: (value?: any, pattern?: string) => boolean;`

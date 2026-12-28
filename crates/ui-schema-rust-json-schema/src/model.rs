@@ -646,7 +646,7 @@ pub fn p_ArrayValidator_validateContains(bound: &[V], args: &[V]) -> R {
         v_check_5 = destructure(&v_r_4, &crate::lit!("found"), &V::Null)?;
         v_found = (member_lit(&v_r_4, "found")?);
         if (match (&v_found, &v_minContains,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) < (*scalar_1)), _ => truthy(&compare("lt", &v_found, &v_minContains)?) }) {
-            v_t_8 = V::Bool(strict_eq(&v_minContains, &n(1.0_f64)));
+            v_t_8 = (match (&v_minContains,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == 1.0_f64)), _ => V::Bool(strict_eq(&v_minContains, &n(1.0_f64))) });
             if truthy(&v_t_8) {
                 v_t_8 = not(&V::Bool(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("minContains")], "schema.has")?))));
             }
@@ -1382,6 +1382,9 @@ pub fn p_TypeValidator_ERROR_WRONG_TYPE_value(bound: &[V], args: &[V]) -> R {
 /// validateType (packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/TypeValidator/TypeValidator.ts:6#validateType
 pub fn p_TypeValidator_validateType(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_TypeValidator_validateType_run)
+}
+fn p_TypeValidator_validateType_run(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let v_type = args.get(1).unwrap_or(&V::Undef);
     let mut v_isValidType: V = V::Undef;
@@ -1449,6 +1452,9 @@ pub fn p_TypeValidator_validateType(bound: &[V], args: &[V]) -> R {
 /// validateTypes (packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/TypeValidator/TypeValidator.ts:45#validateTypes
 pub fn p_TypeValidator_validateTypes(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_TypeValidator_validateTypes_run)
+}
+fn p_TypeValidator_validateTypes_run(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let mut v_type = arg(args, 1);
     if truthy(&is_undefined(v_value)) {
@@ -1542,6 +1548,9 @@ pub fn p_valueValidatorEnum_ERROR_ENUM_MISMATCH_value(bound: &[V], args: &[V]) -
 /// validateEnum (packages/json-schema/src/Validators/ValueValidator/valueValidatorEnum.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ValueValidator/valueValidatorEnum.ts:5#validateEnum
 pub fn p_valueValidatorEnum_validateEnum(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_valueValidatorEnum_validateEnum_run)
+}
+fn p_valueValidatorEnum_validateEnum_run(bound: &[V], args: &[V]) -> R {
     let mut v__enum = arg(args, 0);
     let mut v_value = arg(args, 1);
     let mut v_t_7: V = V::Undef;
@@ -1788,7 +1797,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_4(bound: &[V], args:
     let mut v_called_8: V = V::Undef;
     let mut v_t_11: V = V::Undef;
     let mut v_called_10: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("$ref")], "schema.has")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("$ref")], "schema.has")?)))))? {
         return Ok(V::Undef);
     } else {
         if ((strict_eq(&member(v_params, &crate::lit!("resource"))?, &V::Null)) || matches!(member(v_params, &crate::lit!("resource"))?, V::Undef)) {
@@ -1805,7 +1814,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_4(bound: &[V], args:
             v_result = (method_call(v_params, &crate::lit!("validate"), &[v_called_6.clone(), (*v_value).clone(), merge_then(&[(*v_params).clone()], vec![("keywordLocation", concat_then(&[v_port_7.clone()], vec![crate::lit!("$ref")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?);
             v_called_8 = method_call(&v_applied, &crate::lit!("push"), &[(method_call(&v_refSchema, &crate::lit!("value"), &[], false, false, "refSchema.value")?)], false, false, "applied.push")?;
             v_t_11 = member_lit(&v_result, "applied")?;
-            v_called_10 = method_call(&v_applied, &crate::lit!("push"), &spread(&(adapters::loop_port("items", &[(if (truthy(&v_t_11)) { v_t_11.clone() } else { arr(vec![]) })], "")?)), false, false, "applied.push")?;
+            v_called_10 = crate::rt::push_items_or(&v_applied, &v_t_11, "applied.push")?;
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
@@ -1922,7 +1931,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_7(bound: &[V], args:
     let mut v_port_8: V = V::Undef;
     let mut v_port_9: V = V::Undef;
     let mut v_called_4: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("pattern")], "schema.has")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("pattern")], "schema.has")?)))))? {
         return Ok(V::Undef);
     } else {
         v_port_2 = adapters::lib_method("immutable.get", &[(*v_schema).clone(), crate::lit!("pattern")], "schema.get")?;
@@ -1957,7 +1966,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_8(bound: &[V], args:
     let mut v_r_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
     let mut v_called_4: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("const")], "schema.has")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("const")], "schema.has")?)))))? {
         return Ok(V::Undef);
     } else {
         if !(truthy(&(traced("valueValidatorConst_validateConst", &[(adapters::lib_method("immutable.get", &[(*v_schema).clone(), crate::lit!("const")], "schema.get")?), (*v_value).clone()], p_valueValidatorConst_validateConst)?))) {
@@ -1990,7 +1999,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_9(bound: &[V], args:
     let mut v_r_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
     let mut v_called_4: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("enum")], "schema.has")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("enum")], "schema.has")?)))))? {
         return Ok(V::Undef);
     } else {
         if !(truthy(&(traced("valueValidatorEnum_validateEnum", &[(adapters::lib_method("immutable.get", &[(*v_schema).clone(), crate::lit!("enum")], "schema.get")?), (*v_value).clone()], p_valueValidatorEnum_validateEnum)?))) {
@@ -2023,7 +2032,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_10(bound: &[V], args
     let mut v_r_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
     let mut v_called_4: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("multipleOf")], "schema.has")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("multipleOf")], "schema.has")?)))))? {
         return Ok(V::Undef);
     } else {
         if !(truthy(&(traced("MultipleOfValidator_validateMultipleOf", &[(adapters::lib_method("immutable.get", &[(*v_schema).clone(), crate::lit!("multipleOf")], "schema.get")?), (*v_value).clone()], p_MultipleOfValidator_validateMultipleOf)?))) {
@@ -2053,7 +2062,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_11(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), proc_value(p_StandardValidators_standardValidators_value_lambda_11_lambda_54, vec![(*v_schema).clone()], "")], "")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), proc_value(p_StandardValidators_standardValidators_value_lambda_11_lambda_54, vec![(*v_schema).clone()], "")], "")?)))))? {
         return Ok(V::Undef);
     } else {
         v_r_2 = traced("MinMaxValidatorString_validateMinMaxString", &[(*v_schema).clone(), (*v_value).clone(), member(v_params, &crate::lit!("output"))?], p_MinMaxValidatorString_validateMinMaxString)?;
@@ -2070,7 +2079,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_12(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), proc_value(p_StandardValidators_standardValidators_value_lambda_12_lambda_55, vec![(*v_schema).clone()], "")], "")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), proc_value(p_StandardValidators_standardValidators_value_lambda_12_lambda_55, vec![(*v_schema).clone()], "")], "")?)))))? {
         return Ok(V::Undef);
     } else {
         v_r_2 = traced("MinMaxValidatorNumber_validateMinMaxNumber", &[(*v_schema).clone(), (*v_value).clone(), member(v_params, &crate::lit!("output"))?], p_MinMaxValidatorNumber_validateMinMaxNumber)?;
@@ -2087,7 +2096,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_13(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), proc_value(p_StandardValidators_standardValidators_value_lambda_13_lambda_56, vec![(*v_schema).clone()], "")], "")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), proc_value(p_StandardValidators_standardValidators_value_lambda_13_lambda_56, vec![(*v_schema).clone()], "")], "")?)))))? {
         return Ok(V::Undef);
     } else {
         v_r_2 = traced("MinMaxValidatorArray_validateMinMaxArray", &[(*v_schema).clone(), (*v_value).clone(), member(v_params, &crate::lit!("output"))?], p_MinMaxValidatorArray_validateMinMaxArray)?;
@@ -2104,7 +2113,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_14(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), proc_value(p_StandardValidators_standardValidators_value_lambda_14_lambda_57, vec![(*v_schema).clone()], "")], "")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), proc_value(p_StandardValidators_standardValidators_value_lambda_14_lambda_57, vec![(*v_schema).clone()], "")], "")?)))))? {
         return Ok(V::Undef);
     } else {
         v_r_2 = traced("MinMaxValidatorObject_validateMinMaxObject", &[(*v_schema).clone(), (*v_value).clone(), member(v_params, &crate::lit!("output"))?], p_MinMaxValidatorObject_validateMinMaxObject)?;
@@ -2438,6 +2447,9 @@ pub fn p_Validator_createRegister_lambda_22(bound: &[V], args: &[V]) -> R {
 /// Validator_Validator_lambda_23 (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:132#Validator_Validator_lambda_23
 pub fn p_Validator_Validator_lambda_23(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, 2, "output", p_Validator_Validator_lambda_23_run)
+}
+fn p_Validator_Validator_lambda_23_run(bound: &[V], args: &[V]) -> R {
     let mut vl_afterAll: Vec<V> = Vec::new();
     let ao_undef = V::Undef;
     let v_schema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
@@ -2482,7 +2494,7 @@ pub fn p_Validator_Validator_lambda_23(bound: &[V], args: &[V]) -> R {
         v_validator = ao_x;
         v_result = (call_text(&v_validator, &[v_schema.clone(), v_value.clone(), v_scopedParams.clone()], "validator")?);
         v_t_10 = (if ((strict_eq(&v_result, &V::Null)) || matches!(v_result, V::Undef)) { V::Undef } else { member_lit(&v_result, "applied")? });
-        v_called_9 = method_call(&v_applied, &crate::lit!("push"), &spread(&(adapters::loop_port("items", &[(if (truthy(&v_t_10)) { v_t_10.clone() } else { arr(vec![]) })], "")?)), false, false, "applied.push")?;
+        v_called_9 = crate::rt::push_items_or(&v_applied, &v_t_10, "applied.push")?;
         if (truthy(&(if ((strict_eq(&v_result, &V::Null)) || matches!(v_result, V::Undef)) { V::Undef } else { member_lit(&v_result, "afterAll")? }))) {
             vl_afterAll.push(member_lit(&v_result, "afterAll")?);
         }
@@ -2497,7 +2509,7 @@ pub fn p_Validator_Validator_lambda_23(bound: &[V], args: &[V]) -> R {
                 v_validator = ao_x;
                 v_result = (call_text(&v_validator, &[v_schema.clone(), v_value.clone(), v_scopedParams.clone()], "validator")?);
                 v_t_20 = (if ((strict_eq(&v_result, &V::Null)) || matches!(v_result, V::Undef)) { V::Undef } else { member_lit(&v_result, "applied")? });
-                v_called_19 = method_call(&v_applied, &crate::lit!("push"), &spread(&(adapters::loop_port("items", &[(if (truthy(&v_t_20)) { v_t_20.clone() } else { arr(vec![]) })], "")?)), false, false, "applied.push")?;
+                v_called_19 = crate::rt::push_items_or(&v_applied, &v_t_20, "applied.push")?;
                 if (truthy(&(if ((strict_eq(&v_result, &V::Null)) || matches!(v_result, V::Undef)) { V::Undef } else { member_lit(&v_result, "afterAll")? }))) {
                     vl_afterAll.push(member_lit(&v_result, "afterAll")?);
                 }
@@ -3110,7 +3122,7 @@ pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), proc_value(p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_69, vec![(*v_schema).clone()], "")], "")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), proc_value(p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_69, vec![(*v_schema).clone()], "")], "")?)))))? {
         return Ok(V::Undef);
     } else {
         v_r_2 = traced("ArrayValidator_validateContains", &[(*v_schema).clone(), (*v_value).clone(), (*v_params).clone()], p_ArrayValidator_validateContains)?;
@@ -3131,7 +3143,7 @@ pub fn p_ArrayValidator_arrayUniqueValidator_value_lambda_30(bound: &[V], args: 
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2: V = V::Undef;
-    if !(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("uniqueItems")], "schema.has")?))) {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.has", &[(*v_schema).clone(), crate::lit!("uniqueItems")], "schema.has")?)))))? {
         return Ok(V::Undef);
     } else {
         v_r_2 = traced("ArrayValidator_validateUniqueItems", &[(*v_schema).clone(), (*v_value).clone(), (*v_params).clone()], p_ArrayValidator_validateUniqueItems)?;
@@ -3769,7 +3781,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_63(bound: 
             v_called_10 = method_call(&v_applied, &crate::lit!("push"), &[v_key_dependentSchemas.clone()], false, false, "applied.push")?;
             v_port_12 = adapters::loop_port("items", &[member_lit(&v_params, "keywordLocation")?], "params.keywordLocation")?;
             v_t_14 = member_lit(&((method_call(&v_params, &crate::lit!("validate"), &[v_key_dependentSchemas.clone(), v_value.clone(), merge_then(&[v_params.clone()], vec![("keywordLocation", concat_then(&[v_port_12.clone()], vec![crate::lit!("dependentRequired")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef)])?], false, false, "params.validate")?)), "applied")?;
-            v_called_13 = method_call(&v_applied, &crate::lit!("push"), &spread(&(adapters::loop_port("items", &[(if (truthy(&v_t_14)) { v_t_14.clone() } else { arr(vec![]) })], "")?)), false, false, "applied.push")?;
+            v_called_13 = crate::rt::push_items_or(&v_applied, &v_t_14, "applied.push")?;
         }
         if (truthy(&v_key_dependentRequired)) {
             v_called_16 = method_call(&v_applied, &crate::lit!("push"), &[(adapters::port("immutable.Map", &[obj_lit(vec![("required", v_key_dependentRequired.clone())])], "Map")?)], false, false, "applied.push")?;
@@ -3914,6 +3926,9 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_65(bound: &[V], args: &[V
 /// ValidatorPlugin_mergeSchemas_lambda_26_lambda_66 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:238#ValidatorPlugin_mergeSchemas_lambda_26_lambda_66
 pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_66(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_66_run)
+}
+fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_66_run(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     let v_baseItem: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let v_idx: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);

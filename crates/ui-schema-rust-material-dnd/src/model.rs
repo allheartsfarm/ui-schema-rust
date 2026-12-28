@@ -1718,7 +1718,7 @@ pub fn p_DropArea_DropAreaBase_lambda_183_lambda_290(bound: &[V], args: &[V]) ->
 /// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:108#useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354
 pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354(bound: &[V], args: &[V]) -> R {
     let v_toIndexRelativeFirst = args.get(0).unwrap_or(&V::Undef);
-    return Ok((if (type_is(v_toIndexRelativeFirst, "number")) { (match (v_toIndexRelativeFirst,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))? }) } else { (*v_toIndexRelativeFirst).clone() }));
+    return Ok((if (type_is(v_toIndexRelativeFirst, "number")) { arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))? } else { (*v_toIndexRelativeFirst).clone() }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1880,22 +1880,11 @@ pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_la
     Ok(V::Undef)
 }
 
-
-#[inline]
-fn native_p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400(a0: f64) -> f64 {
-    (a0 - 1.0_f64)
-}
 /// useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400 (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
 /// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:183#useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400
 pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400(bound: &[V], args: &[V]) -> R {
-    if bound.is_empty() {
-        if let Some(out) = (|| -> Option<f64> {
-        let a0: f64 = match args.get(0)? { V::Num(v) => *v, _ => return None };
-        Some(native_p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400(a0))
-        })() { return Ok(V::Num(out)); }
-    }
     let v_toIndexRelativeFirst = args.get(0).unwrap_or(&V::Undef);
-    return Ok((match (v_toIndexRelativeFirst,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))? }));
+    return Ok(arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }

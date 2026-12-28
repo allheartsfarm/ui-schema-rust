@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.3.0
+
+A breaking version: the model now keeps the TypeScript checker's own types, so 18 more public functions take or return
+typed values instead of `Value` (listed below).
+
+- Validation: schema facts kept once per schema, two rounds of runtime speed work, and an edit rechecks only what it
+  changed; answers are the same with that reuse on and off.
+- The runtime adds `push_items`, `push_items_or`, `memo_test`, `reuse_call`, `reuse_answers` and `reused_kept`.
+
+### Updating a call
+
+- Typed answers still read like a `Value`: `get(key)` on every answer struct, as in 0.2.0.
+- A function that took `args: &[Value]` (a component's props as one list) now takes its props struct, built with
+  `Props::from_js(&value.0)?` from the value you passed before.
+
+### Changed signatures
+
+### ui-schema-rust
+
+- `ui_schema::create_map`: `create_map(data: Option<Value>) -> Result<Value>` is now `create_map(data: Option<&Value>) -> Result<Value>`
+- `ui_schema::create_ordered_map`: `create_ordered_map(data: Option<Value>) -> Result<Value>` is now `create_ordered_map(data: Option<&Value>) -> Result<Value>`
+- `ui_schema::get_fields`: `get_fields(schema: &support::Map<Value>, options: Option<GetFieldsOptions>) -> Result<Value>` is now `get_fields(schema: &support::Map<Value>, options: Option<GetFieldsOptions>) -> Result<GetFieldsResult>`
+- `ui_schema::make_canonical`: `make_canonical(options: &Value) -> Result<Value>` is now `make_canonical(options: &Value) -> Result<MakeCanonicalResult>`
+- `ui_schema::schema_plugin_stack`: `schema_plugin_stack<TProps: FromJs + IntoJs + Clone + 'static>(props: TProps, schema_plugins: &[SchemaPlugin]) -> Result<Value>` is now `schema_plugin_stack<TProps: FromJs + IntoJs + Clone + 'static>(props: TProps, schema_plugins: &[SchemaPlugin]) -> Result<SchemaPluginProps>`
+- `ui_schema::translator_relative`: `translator_relative(args: &[Value]) -> Result<Value>` is now `translator_relative(text: &str, context: Option<TranslatorContext>, schema: Option<&Value>) -> Result<Value>`
+
+### ui-schema-rust-ds-bootstrap
+
+- `ds_bootstrap::group_renderer`: `group_renderer(args: &[Value]) -> Result<Value>` is now `group_renderer(props: &GroupRendererProps) -> Result<Value>`
+
+### ui-schema-rust-ds-material
+
+- `ds_material::table_pagination_actions`: `table_pagination_actions(args: &[Value]) -> Result<Value>` is now `table_pagination_actions(props: &TablePaginationActionsProps) -> Result<Value>`
+
+### ui-schema-rust-engine
+
+- `engine::make_next`: `make_next(widget_renderer: &Value, widget_plugins: Option<Option<ListOfValue>>) -> Result<Value>` is now `make_next(widget_renderer: &Value, widget_plugins: Option<Option<ListOfValue>>) -> Result<NextWidgetPlugin>`
+- `engine::use_next`: `use_next(widget_renderer: &Value, widget_plugins: Option<Option<ListOfValue>>) -> Result<Value>` is now `use_next(widget_renderer: &Value, widget_plugins: Option<Option<ListOfValue>>) -> Result<NextWidgetPlugin>`
+- `engine::use_schema_combine`: `use_schema_combine(validate: Option<&Value>, schema: &support::Map<Value>, value: &Value) -> Result<Value>` is now `use_schema_combine(validate: Option<&Value>, schema: &support::Map<Value>, value: &Value) -> Result<SomeSchema>`
+
+### ui-schema-rust-json-schema
+
+- `json_schema::inherit_keywords`: `inherit_keywords(keywords: &[TextOrListOfText], should: Option<&Value>) -> Result<Value>` is now `inherit_keywords(keywords: &[TextOrListOfText], should: Option<&Value>) -> Result<InheritKeywordsResult>`
+- `json_schema::new_mock_state`: `new_mock_state() -> Result<Value>` is now `new_mock_state() -> Result<NewMockStateResult>`
+- `json_schema::new_mock_state_nested`: `new_mock_state_nested() -> Result<Value>` is now `new_mock_state_nested() -> Result<NewMockStateNestedResult>`
+- `json_schema::validate_one_of`: `validate_one_of(one_of_schemas: &[support::Map<Value>], value: &Value, params: &Value) -> Result<Value>` is now `validate_one_of(one_of_schemas: &[support::Map<Value>], value: &Value, params: &Value) -> Result<ValidateOneOfResult>`
+
+### ui-schema-rust-material-dnd
+
+- `material_dnd::drag_drop_block_selector`: `drag_drop_block_selector(args: &[Value]) -> Result<Value>` is now `drag_drop_block_selector(props: &DragDropBlockSelectorProps) -> Result<Value>`
+- `material_dnd::match_block`: `match_block(blocks: &Value, val: &Value) -> Result<Option<MatchBlockResult>>` is now `match_block(blocks: &MatchBlockBlocks, val: &Value) -> Result<Option<MatchBlockResult>>`
+- `material_dnd::use_blocks`: `use_blocks() -> Result<Value>` is now `use_blocks() -> Result<DragDropBlockContextType>`
+
 ## 0.2.0
 
 A breaking version: the public functions now take and return Rust types read from the originals' TypeScript

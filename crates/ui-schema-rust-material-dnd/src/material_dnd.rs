@@ -94,6 +94,41 @@ impl DragDropProviderProps {
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
+/// TypeScript `DragDropBlockSelectorProps` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DragDropBlockSelectorProps {
+    pub on_select: Value,
+}
+impl FromJs for DragDropBlockSelectorProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DragDropBlockSelectorProps { on_select: <Value>::from_js(&support::field(v, "onSelect"))? })
+    }
+}
+impl IntoJs for DragDropBlockSelectorProps {
+    fn into_js(self) -> V { support::object(false, vec![("onSelect", self.on_select.into_js())]) }
+}
+impl DragDropBlockSelectorProps {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `MatchBlockBlocks` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MatchBlockBlocks {
+}
+impl FromJs for MatchBlockBlocks {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MatchBlockBlocks {  })
+    }
+}
+impl IntoJs for MatchBlockBlocks {
+    fn into_js(self) -> V { support::object(false, vec![]) }
+}
+impl MatchBlockBlocks {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
 /// TypeScript `MatchBlockResult` in the original.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MatchBlockResult {
@@ -109,6 +144,24 @@ impl IntoJs for MatchBlockResult {
     fn into_js(self) -> V { support::object(false, vec![("block", self.block.into_js()), ("id", self.id.into_js())]) }
 }
 impl MatchBlockResult {
+    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
+    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+}
+
+/// TypeScript `DragDropBlockContextType` in the original.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DragDropBlockContextType {
+    pub blocks: Value,
+}
+impl FromJs for DragDropBlockContextType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DragDropBlockContextType { blocks: <Value>::from_js(&support::field(v, "blocks"))? })
+    }
+}
+impl IntoJs for DragDropBlockContextType {
+    fn into_js(self) -> V { support::object(false, vec![("blocks", self.blocks.into_js())]) }
+}
+impl DragDropBlockContextType {
     /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
     pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
@@ -448,8 +501,8 @@ pub fn drag_drop_block_provider(props: &DragDropProviderProps) -> Result<Value> 
 }
 
 /// Original declaration: `export declare const DragDropBlockSelector: DragDropBlockComponentsBinding['DndBlockSelector'];`
-pub fn drag_drop_block_selector(args: &[Value]) -> Result<Value> {
-    support::call(model::p_DragDropBlockSelector_DragDropBlockSelector, args.iter().map(|a| a.0.clone()).collect())
+pub fn drag_drop_block_selector(props: &DragDropBlockSelectorProps) -> Result<Value> {
+    support::call(model::p_DragDropBlockSelector_DragDropBlockSelector, vec![props.clone().into_js()])
 }
 
 /// Original declaration: `export declare const DropArea: ({ binding, ...props }: WidgetProps<BindingTypeGeneric & DragDropBlockComponentsBinding>) => React.ReactElement;`
@@ -476,8 +529,8 @@ pub fn inject_block<P: FromJs + IntoJs + Clone + 'static>(component: impl Fn(P) 
 }
 
 /// Original declaration: `export declare const matchBlock: (blocks: DragDropBlockContextType['blocks'], val: OrderedMap<unknown, unknown>) => { block: DndBlock; id: string; } | undefined;`
-pub fn match_block(blocks: &Value, val: &Value) -> Result<Option<MatchBlockResult>> {
-    support::call(model::p_matchBlock_matchBlock, vec![blocks.into_js(), val.into_js()]).and_then(|v| <Option<MatchBlockResult>>::from_js(&v.0))
+pub fn match_block(blocks: &MatchBlockBlocks, val: &Value) -> Result<Option<MatchBlockResult>> {
+    support::call(model::p_matchBlock_matchBlock, vec![blocks.clone().into_js(), val.into_js()]).and_then(|v| <Option<MatchBlockResult>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const SortableList: ({ idKey, ...props }: WidgetProps & WithOnChange & SortableListProps) => React.ReactElement;`
@@ -503,8 +556,8 @@ pub fn sortable_list_item_base(options: &Value) -> Result<Value> {
 }
 
 /// Original declaration: `export declare const useBlocks: () => DragDropBlockContextType;`
-pub fn use_blocks() -> Result<Value> {
-    support::call(model::p_DragDropBlockProvider_useBlocks, vec![])
+pub fn use_blocks() -> Result<DragDropBlockContextType> {
+    support::call(model::p_DragDropBlockProvider_useBlocks, vec![]).and_then(|v| <DragDropBlockContextType>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const useOnDirectedMove: <C extends HTMLElement = HTMLElement, S extends DragDropSpec = DragDropSpec>(onIntent: onIntentFactory<C, S>, onChange: onChangeHandler, debug?: boolean) => { onMove: onMovedType<C, S>; };`

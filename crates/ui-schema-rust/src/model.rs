@@ -99,6 +99,9 @@ pub fn p_createMap_createOrderedMap(bound: &[V], args: &[V]) -> R {
 /// createMap (packages/ui-schema/src/createMap/createMap.ts)
 /// @origin @ui-schema/ui-schema@0.5.0-alpha.3/createMap/createMap.ts:76#createMap
 pub fn p_createMap_createMap(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_createMap_createMap_run)
+}
+fn p_createMap_createMap_run(bound: &[V], args: &[V]) -> R {
     let v_data = args.get(0).unwrap_or(&V::Undef);
     return Ok((adapters::port("immutable.Map", &[(adapters::port("immutable.fromJS", &[(*v_data).clone()], "fromJS")?)], "Map")?));
     #[allow(unreachable_code)]
@@ -411,7 +414,7 @@ pub fn p_Canonical_resolveCanonicalId(bound: &[V], args: &[V]) -> R {
     v_retrievalUri = (member(v_arg_0, &crate::lit!("retrievalUri"))?);
     v_canonical = V::Undef;
     v_protoPos = (method_call(&v_id, &crate::lit!("indexOf"), &[crate::lit!("://")], false, false, "id.indexOf")?);
-    v_t_8 = V::Bool(!strict_eq(&v_protoPos, &n(-1.0_f64)));
+    v_t_8 = (match (&v_protoPos,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) != -1.0_f64)), _ => V::Bool(!strict_eq(&v_protoPos, &n(-1.0_f64))) });
     if truthy(&v_t_8) {
         v_left_7 = v_protoPos.clone();
         v_called_6 = method_call(&v_id, &crate::lit!("indexOf"), &[crate::lit!("/")], false, false, "id.indexOf")?;
@@ -642,7 +645,7 @@ pub fn p_schemaTypeIsDistinct_schemaTypeIsDistinct(bound: &[V], args: &[V]) -> R
             let mut ao_it_port_4 = adapters::for_of(&[(*v_isType).clone()], "isType")?;
             while let Some(ao_x) = ao_it_port_4.next_value()? {
                 v_type = ao_x;
-                if (strict_eq(&v_type, v_expectedType)) {
+                if (match (&v_type, v_expectedType,) { (V::Str(scalar_0), V::Str(scalar_1),) => (scalar_0 == scalar_1), _ => (strict_eq(&v_type, v_expectedType)) }) {
                     v_foundExpectedType = V::Bool(true);
                     continue;
                 }
@@ -1519,6 +1522,9 @@ pub fn p_walkBranch_walkBranch(bound: &[V], args: &[V]) -> R {
 /// isEqualObjectContents (packages/ui-schema/src/Utils/isEqualObjectContents/isEqualObjectContents.ts)
 /// @origin @ui-schema/ui-schema@0.5.0-alpha.3/Utils/isEqualObjectContents/isEqualObjectContents.ts:4#isEqualObjectContents
 pub fn p_isEqualObjectContents_isEqualObjectContents(bound: &[V], args: &[V]) -> R {
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_isEqualObjectContents_isEqualObjectContents_run)
+}
+fn p_isEqualObjectContents_isEqualObjectContents_run(bound: &[V], args: &[V]) -> R {
     let v_lastObject = args.get(0).unwrap_or(&V::Undef);
     let v_currentObject = args.get(1).unwrap_or(&V::Undef);
     let mut v_isEqual = arg(args, 2);
@@ -2018,9 +2024,9 @@ pub fn p_Canonical_resolveUri(bound: &[V], args: &[V]) -> R {
         return Ok((*v_relative).clone());
     } else {
         v_pathPos = (method_call(&v_base, &crate::lit!("indexOf"), &[crate::lit!("/"), add(&(method_call(&v_base, &crate::lit!("indexOf"), &[crate::lit!("://")], false, false, "base.indexOf")?), &n(3.0_f64))?], false, false, "base.indexOf")?);
-        v_hashPos = (method_call(&v_base, &crate::lit!("indexOf"), &[crate::lit!("#"), (if (strict_eq(&v_pathPos, &n(-1.0_f64))) { V::Undef } else { v_pathPos.clone() })], false, false, "base.indexOf")?);
-        v_origin = (method_call(&v_base, &crate::lit!("slice"), &[n(0.0_f64), (if (strict_eq(&v_pathPos, &n(-1.0_f64))) { (if (strict_eq(&v_hashPos, &n(-1.0_f64))) { V::Undef } else { v_hashPos.clone() }) } else { v_pathPos.clone() })], false, false, "base.slice")?);
-        v_path = (method_call(&v_base, &crate::lit!("slice"), &[(if (strict_eq(&v_pathPos, &n(-1.0_f64))) { member_lit(&v_origin, "length")? } else { v_pathPos.clone() }), (if (strict_eq(&v_hashPos, &n(-1.0_f64))) { V::Undef } else { v_hashPos.clone() })], false, false, "base.slice")?);
+        v_hashPos = (method_call(&v_base, &crate::lit!("indexOf"), &[crate::lit!("#"), (if truthy(&(match (&v_pathPos,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == -1.0_f64)), _ => V::Bool(strict_eq(&v_pathPos, &n(-1.0_f64))) })) { V::Undef } else { v_pathPos.clone() })], false, false, "base.indexOf")?);
+        v_origin = (method_call(&v_base, &crate::lit!("slice"), &[n(0.0_f64), (if truthy(&(match (&v_pathPos,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == -1.0_f64)), _ => V::Bool(strict_eq(&v_pathPos, &n(-1.0_f64))) })) { (if truthy(&(match (&v_hashPos,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == -1.0_f64)), _ => V::Bool(strict_eq(&v_hashPos, &n(-1.0_f64))) })) { V::Undef } else { v_hashPos.clone() }) } else { v_pathPos.clone() })], false, false, "base.slice")?);
+        v_path = (method_call(&v_base, &crate::lit!("slice"), &[(if truthy(&(match (&v_pathPos,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == -1.0_f64)), _ => V::Bool(strict_eq(&v_pathPos, &n(-1.0_f64))) })) { member_lit(&v_origin, "length")? } else { v_pathPos.clone() }), (if truthy(&(match (&v_hashPos,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == -1.0_f64)), _ => V::Bool(strict_eq(&v_hashPos, &n(-1.0_f64))) })) { V::Undef } else { v_hashPos.clone() })], false, false, "base.slice")?);
         if (truthy(&starts_with(v_relative, &crate::lit!("#"))?)) {
             return Ok(add(&add(&string_of(&v_origin)?, &string_of(&v_path)?)?, &string_of(&(if (strict_eq(v_relative, &crate::lit!("#"))) { crate::lit!("") } else { (*v_relative).clone() }))?)?);
         } else {
@@ -2056,10 +2062,10 @@ pub fn p_Canonical_getHashPortion(bound: &[V], args: &[V]) -> R {
     let mut v_hashIndex: V = V::Undef;
     let mut v_hashPart: V = V::Undef;
     v_hashIndex = (method_call(v_testUri, &crate::lit!("indexOf"), &[crate::lit!("#")], false, false, "testUri.indexOf")?);
-    if (strict_eq(&v_hashIndex, &n(-1.0_f64))) {
+    if (match (&v_hashIndex,) { (V::Num(scalar_0),) => ((*scalar_0) == -1.0_f64), _ => (strict_eq(&v_hashIndex, &n(-1.0_f64))) }) {
         return Ok(V::Null);
     } else {
-        v_hashPart = (method_call(v_testUri, &crate::lit!("substring"), &[add(&v_hashIndex, &n(1.0_f64))?], false, false, "testUri.substring")?);
+        v_hashPart = (method_call(v_testUri, &crate::lit!("substring"), &[(match (&v_hashIndex,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) + 1.0_f64)), _ => add(&v_hashIndex, &n(1.0_f64))? })], false, false, "testUri.substring")?);
         return Ok((if (truthy(&v_hashPart)) { v_hashPart.clone() } else { crate::lit!("") }));
     }
     #[allow(unreachable_code)]
@@ -2118,7 +2124,11 @@ pub fn p_Canonical_resolveCanonicalLocation(bound: &[V], args: &[V]) -> R {
 pub fn p_Canonical_areSameBase(bound: &[V], args: &[V]) -> R {
     let v_branchUri = args.get(0).unwrap_or(&V::Undef);
     let v_testUri = args.get(1).unwrap_or(&V::Undef);
-    return Ok(V::Bool(strict_eq(&((traced("Canonical_getBaseUrl", &[(*v_branchUri).clone()], p_Canonical_getBaseUrl)?)), &((traced("Canonical_getBaseUrl", &[(*v_testUri).clone()], p_Canonical_getBaseUrl)?)))));
+    let mut v_currentRoot: V = V::Undef;
+    let mut v_nextRoot: V = V::Undef;
+    v_currentRoot = (traced("Canonical_getBaseUrl", &[(*v_branchUri).clone()], p_Canonical_getBaseUrl)?);
+    v_nextRoot = (traced("Canonical_getBaseUrl", &[(*v_testUri).clone()], p_Canonical_getBaseUrl)?);
+    return Ok((match (&v_currentRoot, &v_nextRoot,) { (V::Str(scalar_0), V::Str(scalar_1),) => V::Bool((scalar_0 == scalar_1)), _ => V::Bool(strict_eq(&v_currentRoot, &v_nextRoot)) }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }

@@ -17,10 +17,10 @@
 | --- | --- | --- |
 | `beautifyKey` | `ui_schema::beautify_key` | Value (a union of value | num) |
 | `combineSchema` | `ui_schema::combine_schema` | Value (a map with keys that are not text) |
-| `createMap` | `ui_schema::create_map` | Value (a map with keys that are not text) |
+| `createMap` | `ui_schema::create_map` | Value ( not read as a type yet) |
 | `createMapStrict` | `ui_schema::create_map_strict` | Value (a union of struct | list | map | value) |
 | `createOrdered` | `ui_schema::create_ordered` | yes |
-| `createOrderedMap` | `ui_schema::create_ordered_map` | Value (a map with keys that are not text) |
+| `createOrderedMap` | `ui_schema::create_ordered_map` | Value ( not read as a type yet) |
 | `createOrderedMapStrict` | `ui_schema::create_ordered_map_strict` | Value (a union of struct | list | map | value) |
 | `createOrderedStrict` | `ui_schema::create_ordered_strict` | yes |
 | `ErrorNoWidgetMatches` | `ui_schema::new_error_no_widget_matches` | Value (a class: instances are Values (no Rust struct yet)) |
@@ -28,7 +28,7 @@
 | `fromJSOrdered` | `ui_schema::from_js_ordered` | yes |
 | `fromJSOrderedStrict` | `ui_schema::from_js_ordered_strict` | yes |
 | `getBaseUrl` | `ui_schema::get_base_url` | yes |
-| `getFields` | `ui_schema::get_fields` | Value (the reader left no type for this position) |
+| `getFields` | `ui_schema::get_fields` | yes |
 | `getSchemaId` | `ui_schema::get_schema_id` | yes |
 | `getSchemaTranslationRelative` | `ui_schema::get_schema_translation_relative` | Value (a map with keys that are not text) |
 | `getTranslatableEnum` | `ui_schema::get_translatable_enum` | yes |
@@ -46,7 +46,7 @@
 | `resolveCanonicalId` | `ui_schema::resolve_canonical_id` | yes |
 | `resolveSchema` | `ui_schema::resolve_schema` | yes |
 | `resourceFromSchema` | `ui_schema::resource_from_schema` | yes |
-| `SchemaPluginStack` | `ui_schema::schema_plugin_stack` | Value (the reader left no type for this position) |
+| `SchemaPluginStack` | `ui_schema::schema_plugin_stack` | yes |
 | `schemaRulesToNative` | `ui_schema::schema_rules_to_native` | yes |
 | `schemaTypeIs` | `ui_schema::schema_type_is` | yes |
 | `schemaTypeIsAny` | `ui_schema::schema_type_is_any` | yes |
@@ -54,7 +54,7 @@
 | `schemaTypeIsNumeric` | `ui_schema::schema_type_is_numeric` | yes |
 | `schemaTypeToDistinct` | `ui_schema::schema_type_to_distinct` | yes |
 | `sortScalarList` | `ui_schema::sort_scalar_list` | yes |
-| `translatorRelative` | `ui_schema::translator_relative` | Value (declaration is not a plain function type) |
+| `translatorRelative` | `ui_schema::translator_relative` | Value (a map with keys that are not text) |
 | `ValidatorOutput` | `ui_schema::new_validator_output` | Value (a class: instances are Values (no Rust struct yet)) |
 | `walkBranch` | `ui_schema::walk_branch` | Value (the reader left no type for this position) |
 
@@ -89,8 +89,8 @@
 | `InheritKeywords` | `json_schema::inherit_keywords` | Value (Partial not read as a type yet) |
 | `makeParams` | `json_schema::make_params` | yes |
 | `mergeSchemas` | `json_schema::merge_schemas` | yes |
-| `newMockState` | `json_schema::new_mock_state` | Value (the reader left no type for this position) |
-| `newMockStateNested` | `json_schema::new_mock_state_nested` | Value (the reader left no type for this position) |
+| `newMockState` | `json_schema::new_mock_state` | yes |
+| `newMockStateNested` | `json_schema::new_mock_state_nested` | yes |
 | `objectValidator` | `json_schema::object_validator()` | yes |
 | `oneOfValidator` | `json_schema::one_of_validator()` | yes |
 | `requiredPlugin` | `json_schema::required_plugin()` | yes |

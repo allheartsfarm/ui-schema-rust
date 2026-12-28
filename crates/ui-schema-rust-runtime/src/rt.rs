@@ -76,12 +76,14 @@ pub fn is_instance(v: &V, id: &str) -> bool {
     match crate::model::class(id) { Some(c) => in_chain(v, &proto_object(&c)), None => false }
 }
 impl Obj {
+    #[inline]
     pub fn get(&self, k: &str) -> Option<V> { self.keys.iter().position(|x| &**x == k).map(|i| self.vals[i].clone()) }
     pub fn set(&mut self, k: &str, v: V) {
         if let Some(i) = self.keys.iter().position(|x| &**x == k) { self.vals[i] = v; return; }
         self.add(key_text(k), v);
     }
     /// set with a key already shared (copying keys from another object makes no new text)
+    #[inline]
     pub fn set_key(&mut self, k: &Rc<str>, v: V) {
         if let Some(i) = self.keys.iter().position(|x| Rc::ptr_eq(x, k) || x == k) { self.vals[i] = v; return; }
         self.add(k.clone(), v);
@@ -156,7 +158,9 @@ pub enum V { Undef, Null, Bool(bool), Num(f64), Str(Rc<str>), Arr(Rc<RefCell<Vec
 #[macro_export]
 macro_rules! lit { ($t:literal) => {{ thread_local! { static L: $crate::rt::V = $crate::rt::s($t); } L.with(|v| v.clone()) }} }
 pub fn s(x: &str) -> V { V::Str(Rc::from(pair_lone(x).as_ref())) }
+#[inline]
 pub fn n(x: f64) -> V { V::Num(x) }
+#[inline]
 pub fn arr(xs: Vec<V>) -> V { V::Arr(Rc::new(RefCell::new(xs))) }
 /// an object literal the writer spelled out: its keys are texts in the code ('static), each found by its place
 pub fn obj_lit(kv: Vec<(&'static str, V)>) -> V {
@@ -188,7 +192,9 @@ pub fn declared_value(made: V, f: ProcFn) -> V {
 pub fn native(f: impl Fn(&[V]) -> R + 'static) -> V { V::Func(Rc::new(Func::Native(Rc::new(f)))) }
 impl Default for V { fn default() -> V { V::Undef } }
 /// an empty list only read (the items of `...(x || [])`): one per thread, shared, never written
+#[inline]
 pub fn no_items() -> V { thread_local! { static NONE: V = arr(vec![]); } NONE.with(|v| v.clone()) }
+#[inline]
 pub fn arg(args: &[V], i: usize) -> V { args.get(i).cloned().unwrap_or(V::Undef) }
 
 /// A JavaScript Error of a class, thrown as Err(...)
@@ -200,6 +206,7 @@ pub fn error(class: &str, message: &str) -> V {
 pub fn type_error(message: &str) -> V { error("TypeError", message) }
 
 // ---- JavaScript's conversions -------------------------------------------------------------------------------------
+#[inline]
 pub fn truthy(v: &V) -> bool {
     match v { V::Undef | V::Null => false, V::Bool(b) => *b, V::Num(x) => !(*x == 0.0 || x.is_nan()), V::Str(t) => !t.is_empty(), _ => true }
 }
@@ -209,6 +216,9 @@ pub fn num_text(x: f64) -> String {
     if x.is_infinite() { return if x > 0.0 { "Infinity".into() } else { "-Infinity".into() }; }
     ryu_js::Buffer::new().format(x).to_string()
 }
+/// Number::exponentiate: as powf but for what ECMAScript sets apart (a NaN exponent, or 1 or -1 to an infinite power, is
+/// NaN; IEEE pow answers 1)
+pub fn js_pow(x: f64, y: f64) -> f64 { if y.is_nan() || (x.abs() == 1.0 && y.is_infinite()) { f64::NAN } else { x.powf(y) } }
 /// String(v), as JavaScript writes it
 pub fn to_str(v: &V) -> Result<String, V> {
     Ok(match v {
@@ -295,6 +305,7 @@ pub fn slice16(t: &str, start: f64, end: Option<f64>) -> String {
 
 // ---- operators ----------------------------------------------------------------------------------------------------
 /// ===
+#[inline]
 pub fn strict_eq(a: &V, b: &V) -> bool {
     match (a, b) {
         (V::Undef, V::Undef) | (V::Null, V::Null) => true,
@@ -327,7 +338,7 @@ pub fn arith(op: &str, a: &V, b: &V) -> R {
             (to_num(a)?, to_num(b)?)
         }
     };
-    Ok(n(match op { "sub" => x - y, "mul" => x * y, "div" => x / y, "pow" => x.powf(y), _ => f64::NAN }))
+    Ok(n(match op { "sub" => x - y, "mul" => x * y, "div" => x / y, "pow" => js_pow(x, y), _ => f64::NAN }))
 }
 pub fn neg(a: &V) -> R { if let Some(r) = crate::adapters::js::bigint_neg(a) { return r; } Ok(n(-to_num(a)?)) }
 /// < <= > >= (JavaScript's abstract relational comparison)
@@ -347,8 +358,10 @@ pub fn compare(op: &str, a: &V, b: &V) -> R {
 }
 
 // ---- reading values -----------------------------------------------------------------------------------------------
-const ARRAY_METHODS: &[&str] = &["map", "filter", "forEach", "reduce", "some", "every", "find", "findIndex", "indexOf", "includes", "join", "slice", "concat", "push", "pop", "shift", "unshift", "splice", "sort", "reverse", "flat", "flatMap", "keys", "values", "entries", "at", "fill", "lastIndexOf", "reduceRight", "toString"];
-const STRING_METHODS: &[&str] = &["charAt", "charCodeAt", "codePointAt", "concat", "endsWith", "includes", "indexOf", "lastIndexOf", "match", "matchAll", "padEnd", "padStart", "repeat", "replace", "replaceAll", "slice", "split", "startsWith", "substring", "toLowerCase", "toUpperCase", "trim", "trimEnd", "trimStart", "at", "toString"];
+const ARRAY_METHODS: &[&str] = &["map", "filter", "forEach", "reduce", "some", "every", "find", "findIndex", "indexOf", "includes", "join", "slice", "concat", "push", "pop", "shift", "unshift", "splice", "sort", "reverse", "flat", "flatMap", "keys", "values", "entries", "at", "fill", "lastIndexOf", "reduceRight", "toString", "findLast", "findLastIndex", "toSorted", "toReversed", "toSpliced", "with"];
+/// an Array method name (as ARRAY_METHODS lists them), by a match the compiler makes a jump table of, not a scan
+fn is_array_method(k: &str) -> bool { matches!(k, "map" | "filter" | "forEach" | "reduce" | "some" | "every" | "find" | "findIndex" | "indexOf" | "includes" | "join" | "slice" | "concat" | "push" | "pop" | "shift" | "unshift" | "splice" | "sort" | "reverse" | "flat" | "flatMap" | "keys" | "values" | "entries" | "at" | "fill" | "lastIndexOf" | "reduceRight" | "toString" | "findLast" | "findLastIndex" | "toSorted" | "toReversed" | "toSpliced" | "with") }
+const STRING_METHODS: &[&str] = &["charAt", "charCodeAt", "codePointAt", "concat", "endsWith", "includes", "indexOf", "lastIndexOf", "match", "matchAll", "padEnd", "padStart", "repeat", "replace", "replaceAll", "slice", "split", "startsWith", "substring", "toLowerCase", "toUpperCase", "trim", "trimEnd", "trimStart", "at", "toString", "normalize", "search", "localeCompare", "valueOf"];
 /// v[k] where v is no null or undefined
 fn read(v: &V, k: &V) -> R {
     let r = read_inner(v, k)?;
@@ -362,12 +375,14 @@ fn read_inner(v: &V, k: &V) -> R {
             if key == "length" { return Ok(n(xs.len() as f64)); }
             if is_index_key(&key) { return Ok(xs.get(key.parse::<usize>().unwrap()).cloned().unwrap_or(V::Undef)); }
             if let Some(x) = arr_prop(v, &key) { return Ok(x); }
-            Ok(if ARRAY_METHODS.contains(&&*key) { V::Func(Rc::new(Func::Builtin(format!("Array.prototype.{}", key)))) } else { V::Undef })
+            if &*key == "constructor" { return Ok(crate::adapters::js::global_value("Array")); }
+            Ok(if is_array_method(&key) { V::Func(Rc::new(Func::Builtin(format!("Array.prototype.{}", key)))) } else { V::Undef })
         }
         V::Str(t) => {
             let key = key_of(k)?;
             if key == "length" { return Ok(n(len16(t) as f64)); }
             if is_index_key(&key) { let u = u16s(t); let i: usize = key.parse().unwrap(); return Ok(u.get(i).map(|c| s(&from_u16(&[*c]))).unwrap_or(V::Undef)); }
+            if &*key == "constructor" { return Ok(crate::adapters::js::global_value("String")); }
             Ok(if STRING_METHODS.contains(&&*key) { V::Func(Rc::new(Func::Builtin(format!("String.prototype.{}", key)))) } else { V::Undef })
         }
         V::Obj(o) => {
@@ -375,8 +390,11 @@ fn read_inner(v: &V, k: &V) -> R {
             if let Some(x) = ob.get(&key) { return Ok(x); }
             if let Some(c) = &ob.proto { if let Some(f) = c.method(&key) { return Ok(bound_method(f, v.clone(), &key)); } }
             if ob.class.is_some() && key == "name" { return Ok(s(ob.class.as_ref().unwrap())); }
+            // an error of a built-in class made in Rust: its constructor is the host's own (TypeError, RangeError ...), so
+            // e.constructor.name and e.constructor === TypeError answer as in JavaScript
+            if key == "constructor" && ob.proto.is_none() && ob.pobj.is_none() { if let Some(c) = ob.class.clone() { if crate::adapters::js::ERROR_CLASSES.contains(&c.as_str()) { drop(ob); return crate::bridge::host_global("__global.get", &[s(&c)]); } } }
             drop(ob);
-            Ok(find_member(v, &key)?.unwrap_or(V::Undef))
+            match find_member(v, &key)? { Some(x) => Ok(x), None if key == "constructor" && reaches_object_proto(v) => Ok(crate::adapters::js::global_value("Object")), None => Ok(V::Undef) }
         }
         V::Host(h) => crate::adapters::host_member(h, &key_of(k)?),
         V::Func(f) => {
@@ -386,13 +404,17 @@ fn read_inner(v: &V, k: &V) -> R {
             // a plain function's own prototype object, made when first read ({constructor: f}), so new f() and
             // f.prototype.m = ... work as in JavaScript
             if key == "prototype" && matches!(&**f, Func::Proc { method: false, .. }) { let p = V::Obj(Rc::new(RefCell::new(Obj { pobj: Some(object_proto()), ..Default::default() }))); put(&p, &s("constructor"), v.clone())?; put(v, &s("prototype"), p.clone())?; return Ok(p); }
-            Ok(match (&**f, &*key) { (Func::Proc { name, .. }, "name") => s(name), _ => V::Undef })
+            Ok(match (&**f, &*key) { (Func::Proc { name, .. }, "name") => s(name), (_, "constructor") => crate::adapters::js::global_value("Function"), _ => V::Undef })
         }
+        // a number's or a boolean's constructor (the wrapper's): Number, Boolean
+        V::Num(_) if key_of(k)? == "constructor" => Ok(crate::adapters::js::global_value("Number")),
+        V::Bool(_) if key_of(k)? == "constructor" => Ok(crate::adapters::js::global_value("Boolean")),
         _ => Ok(V::Undef),
     }
 }
 fn shown_key(k: &V) -> String { match k { V::Str(t) => t.to_string(), _ => to_str(k).unwrap_or_default() } }
 /// member(v, k): v.k / v[k], a TypeError on null or undefined
+#[inline]
 pub fn member(v: &V, k: &V) -> R {
     match v {
         V::Undef | V::Null => Err(type_error(&format!("Cannot read properties of {} (reading '{}')", if matches!(v, V::Undef) { "undefined" } else { "null" }, shown_key(k)))),
@@ -405,11 +427,13 @@ thread_local! { static READS_TRACKED: std::cell::Cell<bool> = const { std::cell:
 /// the whole way (read()), so no fast path skips the record
 pub fn track_reads(on: bool) { READS_TRACKED.with(|c| c.set(on)) }
 #[inline] pub fn reads_tracked() -> bool { READS_TRACKED.with(|c| c.get()) }
+#[inline]
 pub fn member_lit(v: &V, k: &'static str) -> R {
     if let V::Obj(o) = v { if !reads_tracked() { if let Some(x) = o.borrow().get(k) { return Ok(x); } } }
     member(v, &V::Str(lit_key(k)))
 }
 /// property(v, k): v?.[k]
+#[inline]
 pub fn property(v: &V, k: &V) -> R { match v { V::Undef | V::Null => Ok(V::Undef), _ => read(v, k) } }
 /// a list's item counted from 1 (FEEL's [i]), undefined outside it
 pub fn at(v: &V, i: &V) -> R {
@@ -436,6 +460,7 @@ pub fn type_of(v: &V) -> V { word(type_word(v)) }
 /// typeof v === w, with w written in the code
 #[inline] pub fn type_is(v: &V, w: &str) -> bool { type_word(v) == w }
 /// kind of(v) = w, with w written in the code
+#[inline]
 pub fn kind_is(v: &V, w: &str) -> bool { match v { V::Obj(o) => match o.borrow().get("@type") { Some(V::Str(t)) => &*t == w, _ => w == "map" }, V::Undef | V::Null => w == "null", V::Arr(_) => w == "list", V::Str(_) => w == "text", V::Num(_) => w == "number", V::Bool(_) => w == "boolean", V::Func(_) => w == "function", V::Host(_) => w == "map" } }
 pub fn length_of(v: &V) -> V { match v { V::Arr(xs) => n(xs.borrow().len() as f64), V::Str(t) => n(len16(t) as f64), _ => V::Null } }
 pub fn count(v: &V) -> R { Ok(match v { V::Arr(xs) => n(xs.borrow().len() as f64), V::Undef | V::Null => n(0.0), V::Host(h) => crate::adapters::host_member(h, "size")?, _ => n(1.0) }) }
@@ -524,6 +549,7 @@ thread_local! { pub static TRACE: std::cell::Cell<bool> = std::cell::Cell::new(f
 /// a call of an exported process from inside the library: when the host records calls (its recorder is on), the call
 /// goes through the host so it is recorded as the original's inner calls are (the host may hand back the arguments
 /// with callbacks wrapped, so their calls are recorded too); otherwise a plain call
+#[inline]
 pub fn traced(pid: &str, args: &[V], f: ProcFn) -> R {
     if !TRACE.with(|t| t.get()) { return f(&[], args); }
     match crate::bridge::trace_begin(pid, args) {
@@ -533,6 +559,7 @@ pub fn traced(pid: &str, args: &[V], f: ProcFn) -> R {
 }
 
 /// calling a function value (fn.call): a process of the model, a host callback, a native closure
+#[inline]
 pub fn call(f: &V, args: &[V]) -> R {
     match f {
         V::Func(fv) => match &**fv {
@@ -619,6 +646,15 @@ pub fn merge_then(items: &[V], tail: Vec<(&'static str, V)>) -> R {
 }
 fn merge_room(items: &[V], more: usize) -> R {
     let mut o = Obj::default();
+    // {...p, k: v}: one plain object's keys and values copied as they stand (they hold no key twice, in order already)
+    if let [V::Obj(src)] = items {
+        let src = src.borrow();
+        if src.class.is_none() {
+            o.keys.reserve_exact(src.keys.len() + more); o.vals.reserve_exact(src.keys.len() + more);
+            o.keys.extend(src.keys.iter().cloned()); o.vals.extend(src.vals.iter().cloned());
+            return Ok(V::Obj(Rc::new(RefCell::new(o))));
+        }
+    }
     // room for every key at once (a key given twice leaves a little over)
     let room: usize = more + items.iter().map(|m| match m { V::Obj(x) => x.borrow().keys.len(), V::Arr(x) => x.borrow().len(), _ => 0 }).sum::<usize>();
     o.keys.reserve_exact(room); o.vals.reserve_exact(room);
@@ -651,7 +687,7 @@ pub fn has_property(v: &V, k: &V) -> R {
     if let Some(r) = crate::adapters::js::js_ref_of(v) { return crate::bridge::host_global("__ref.has", &[n(r as f64), s(&key)]); }
     if matches!(has_own(v, k)?, V::Bool(true)) || OBJECT_PROTO.contains(&&*key) { return Ok(V::Bool(true)); }
     Ok(V::Bool(match v {
-        V::Arr(_) => ARRAY_METHODS.contains(&&*key),
+        V::Arr(_) => is_array_method(&key),
         V::Obj(o) => o.borrow().class.is_some() && (key == "name" || key == "message" || key == "stack"),
         V::Func(_) => ["apply", "bind", "call"].contains(&&*key),
         V::Host(_) => match crate::adapters::immutable::has_member(v, &key) { Some(b) => b, None => key == "size" || !matches!(read(v, k)?, V::Undef) },
@@ -759,10 +795,16 @@ pub fn method_call(v: &V, name: &V, args: &[V], link: bool, opt_call: bool, text
     }
     match v {
         V::Undef | V::Null => Err(type_error(&format!("Cannot read properties of {} (reading '{}')", if matches!(v, V::Undef) { "undefined" } else { "null" }, key))),
+        // an item or a named property holding a function (fs[0](), xs.custom()): called with the list as this
+        V::Arr(_) if !is_array_method(&key) => match read(v, name)? { f @ V::Func(_) => call_with_this(&f, v, args, text, &key), V::Undef | V::Null if opt_call => Ok(V::Undef), _ => Err(not_fn(text, &key)) },
         V::Arr(_) => array_method(v, &key, args, text),
         V::Str(t) => string_method(t, &key, args, text),
         V::Num(x) if key == "toString" => num_to_radix(*x, &arg(args, 0)),
         V::Num(x) if key == "toFixed" => to_fixed(*x, &arg(args, 0)),
+        V::Num(x) if key == "toPrecision" => to_precision(*x, &arg(args, 0)),
+        V::Num(x) if key == "toExponential" => to_exponential(*x, &arg(args, 0)),
+        V::Num(x) if key == "valueOf" => Ok(n(*x)),
+        V::Num(x) if key == "toLocaleString" => Ok(s(&num_text(*x))),
         V::Host(_) => crate::adapters::host_method(v, &key, args, text),
         V::Func(_) if key == "call" => { let rest = if args.is_empty() { vec![] } else { args[1..].to_vec() }; call_with_this(v, &arg(args, 0), &rest, text, &key) }
         V::Func(_) if key == "apply" => call_with_this(v, &arg(args, 0), &spread(&arg(args, 1)), text, &key),
@@ -803,6 +845,13 @@ pub fn builtin_on(name: &str, this: &V, args: &[V]) -> R {
         "Object.prototype.valueOf" => Ok(this.clone()),
         "Object.prototype.toLocaleString" => Ok(s(&to_str(this)?)),
         "Object.prototype.toString" => Ok(s(&object_tag(this))),
+        // an Array method on something array-like (Array.prototype.map.call("ab", f), on {length, 0: ...}): on its items
+        // as a list, as the generic algorithms read them through length and indexes
+        _ if name.starts_with("Array.prototype.") && !matches!(this, V::Arr(_)) && !matches!(this, V::Undef | V::Null) => {
+            let len = to_num(&read(this, &s("length"))?)?; let len = if len.is_nan() || len < 0.0 { 0 } else { len.min(4294967295.0) as usize };
+            let mut items = Vec::with_capacity(len); for i in 0..len { items.push(read(this, &n(i as f64))?); }
+            method_call(&arr(items), &s(key), args, false, false, name)
+        }
         _ => method_call(this, &s(key), args, false, false, name),
     }
 }
@@ -867,8 +916,35 @@ pub fn array_method(v: &V, key: &str, args: &[V], text: &str) -> R {
         "values" => Ok(crate::adapters::js::iterator_over(items())),
         "entries" => Ok(crate::adapters::js::iterator_over(items().into_iter().enumerate().map(|(i, x)| arr(vec![n(i as f64), x])).collect())),
         "toString" => Ok(s(&to_str(v)?)),
+        // ES2023's from-the-end searches and copying methods (the list itself unchanged)
+        "findLast" | "findLastIndex" => {
+            let f = a(0); if !matches!(f, V::Func(_)) { return Err(type_error(&format!("{} is not a function", shown_value(&f)))); }
+            let it = items();
+            for i in (0..it.len()).rev() { if truthy(&cb(&f, &it[i], i)?) { return Ok(if key == "findLast" { it[i].clone() } else { n(i as f64) }); } }
+            Ok(if key == "findLast" { V::Undef } else { n(-1.0) })
+        }
+        "toSorted" => {
+            let f = a(0); if !matches!(f, V::Undef | V::Func(_)) { return Err(type_error(&format!("The comparison function must be either a function or undefined: {}", to_str(&f).unwrap_or_default()))); }
+            let copy = arr(items()); array_method(&copy, "sort", args, text)
+        }
+        "toReversed" => { let mut it = items(); it.reverse(); Ok(arr(it)) }
+        "toSpliced" => {
+            let mut it = items(); let st = rel_index(&a(0), it.len(), 0.0)?;
+            let del = match args.len() { 0 => 0, 1 => it.len() - st, _ => { let d = to_num(&a(1))?; (if d.is_nan() { 0.0 } else { d.trunc().max(0.0) }).min((it.len() - st) as f64) as usize } };
+            it.splice(st..st + del, args.iter().skip(2).cloned()); Ok(arr(it))
+        }
+        "with" => {
+            let mut it = items(); let r = to_num(&a(0))?; let r = if r.is_nan() { 0.0 } else { r.trunc() };
+            let i = if r >= 0.0 { r } else { it.len() as f64 + r };
+            if i < 0.0 || i >= it.len() as f64 { return Err(error("RangeError", &format!("Invalid index : {}", num_text(r)))); }
+            it[i as usize] = a(1); Ok(arr(it))
+        }
         _ => Err(not_fn(text, key)),
     }
+}
+/// a value as V8 names it in a TypeError ("number 3 is not a function", "#<Object>")
+fn shown_value(v: &V) -> String {
+    match v { V::Str(t) => format!("\"{}\"", t), V::Obj(_) => "#<Object>".into(), V::Arr(_) => to_str(v).unwrap_or_default(), V::Num(_) => format!("number {}", to_str(v).unwrap_or_default()), V::Bool(_) => format!("boolean {}", to_str(v).unwrap_or_default()), _ => to_str(v).unwrap_or_default() }
 }
 /// String.prototype methods
 pub fn string_method(t: &str, key: &str, args: &[V], text: &str) -> R {
@@ -892,6 +968,21 @@ pub fn string_method(t: &str, key: &str, args: &[V], text: &str) -> R {
         "replace" | "replaceAll" => crate::adapters::js::string_replace(t, &a(0), &a(1), key == "replaceAll"),
         "toString" | "valueOf" => Ok(s(t)),
         "concat" => { let mut out = t.to_string(); for x in args { out.push_str(&to_str(x)?); } Ok(s(&out)) }
+        "at" => { let h = u(); let r = to_num(&a(0))?; let r = if r.is_nan() { 0.0 } else { r.trunc() }; let i = if r >= 0.0 { r } else { h.len() as f64 + r }; Ok(if i >= 0.0 && i < h.len() as f64 { s(&from_u16(&h[i as usize..i as usize + 1])) } else { V::Undef }) }
+        "codePointAt" => {
+            let h = u(); let p = to_num(&a(0))?; let p = if p.is_nan() { 0.0 } else { p.trunc() };
+            if p < 0.0 || p >= h.len() as f64 { return Ok(V::Undef); }
+            let i = p as usize; let c = h[i];
+            Ok(n(if (0xD800..0xDC00).contains(&c) && i + 1 < h.len() && (0xDC00..0xE000).contains(&h[i + 1]) { (((c as u32 - 0xD800) << 10) + (h[i + 1] as u32 - 0xDC00) + 0x10000) as f64 } else { c as f64 }))
+        }
+        "search" => crate::adapters::js::string_search(t, &a(0)),
+        // Unicode normalization is the host's own (its tables are the engine's): asked of it, the form checked here
+        "normalize" => {
+            let f = match a(0) { V::Undef => "NFC".to_string(), x => to_str(&x)? };
+            if !["NFC", "NFD", "NFKC", "NFKD"].contains(&f.as_str()) { return Err(error("RangeError", "The normalization form should be one of NFC, NFD, NFKC, NFKD.")); }
+            if t.is_ascii() { return Ok(s(t)); }
+            crate::bridge::host_global("__string.normalize", &[s(t), s(&f)])
+        }
         _ => Err(not_fn(text, key)),
     }
 }
@@ -1003,6 +1094,7 @@ pub fn late_cell() -> Rc<LateCell> { Rc::new(LateCell(RefCell::new(V::Undef))) }
 pub fn late_cap(v: &V, cell: &Rc<LateCell>) -> V { if matches!(v, V::Undef) { V::Host(cell.clone()) } else { v.clone() } }
 pub fn late_set(cell: &Rc<LateCell>, v: &V) { *cell.0.borrow_mut() = v.clone(); }
 /// a bound value as the closure reads it: through a late cell, else as it is
+#[inline]
 pub fn bound_arg(bound: &[V], i: usize) -> V {
     match bound.get(i) { Some(V::Host(h)) => match h.as_any().downcast_ref::<LateCell>() { Some(c) => c.0.borrow().clone(), None => V::Host(h.clone()) }, Some(v) => v.clone(), None => V::Undef }
 }
@@ -1035,6 +1127,7 @@ pub fn fn_props(f: &V) -> Option<Vec<(String, V)>> { if let V::Func(r) = f { let
 
 /// calling a value a step names (fn.call): one that isn't a function throws "<the source> is not a function", as
 /// JavaScript names the expression called
+#[inline]
 pub fn call_text(f: &V, args: &[V], text: &str) -> R {
     if !text.is_empty() && !matches!(f, V::Func(_)) && !matches!(f, V::Obj(o) if o.borrow().class_of.is_some()) { return Err(type_error(&format!("{} is not a function", text))); }
     call(f, args)
@@ -1086,6 +1179,58 @@ pub fn to_fixed(x: f64, digits: &V) -> R {
     let out = if d == 0 { ip.to_string() } else { format!("{}.{}", ip, fp) };
     // x < 0 keeps its sign even when the digits are all zero ((-0.0001).toFixed(2) is "-0.00"); -0 has none
     Ok(s(&if neg { format!("-{}", out) } else { out }))
+}
+/// the exact decimal digits of a finite double's magnitude (no leading or trailing zeros) and the power of ten of the
+/// first one (1234.5 is ([1,2,3,4,5], 3)); zero is ([], 0)
+fn exact_digits(ax: f64) -> (Vec<u8>, i32) {
+    let t = format!("{:.1100}", ax);
+    let (ip, fp) = t.split_once('.').unwrap_or((&t, ""));
+    let all: Vec<u8> = ip.bytes().chain(fp.bytes()).map(|b| b - b'0').collect();
+    let Some(k) = all.iter().position(|d| *d != 0) else { return (vec![], 0) };
+    let mut ds = all[k..].to_vec(); while ds.last() == Some(&0) { ds.pop(); }
+    (ds, ip.len() as i32 - 1 - k as i32)
+}
+/// those digits rounded to p significant ones, half up (as ECMAScript picks the larger n on a tie), and the power of
+/// ten of the first after rounding
+fn round_digits(ds: &[u8], e: i32, p: usize) -> (Vec<u8>, i32) {
+    let mut out: Vec<u8> = (0..p).map(|i| ds.get(i).copied().unwrap_or(0)).collect();
+    if ds.get(p).map(|d| *d >= 5).unwrap_or(false) {
+        let mut i = p;
+        loop { if i == 0 { out.insert(0, 1); out.truncate(p); return (out, e + 1); } i -= 1; if out[i] == 9 { out[i] = 0; } else { out[i] += 1; break; } }
+    }
+    (out, e)
+}
+fn exp_text(ds: &[u8], e: i32) -> String {
+    let d: String = ds.iter().map(|b| (b + b'0') as char).collect();
+    format!("{}{}{}e{}{}", &d[..1], if d.len() > 1 { "." } else { "" }, &d[1..], if e < 0 { "-" } else { "+" }, e.abs())
+}
+/// Number.prototype.toPrecision(precision), as ECMAScript words it
+pub fn to_precision(x: f64, precision: &V) -> R {
+    if matches!(precision, V::Undef) { return Ok(s(&num_text(x))); }
+    let p = to_num(precision)?; let p = if p.is_nan() { 0.0 } else { p.trunc() };
+    if !x.is_finite() { return Ok(s(&num_text(x))); }
+    if !(1.0..=100.0).contains(&p) { return Err(error("RangeError", "toPrecision() argument must be between 1 and 100")); }
+    let p = p as usize; let sign = if x < 0.0 { "-" } else { "" };
+    let (ds, e) = if x == 0.0 { (vec![0; p], 0) } else { let (d, e) = exact_digits(x.abs()); round_digits(&d, e, p) };
+    let d: String = ds.iter().map(|b| (b + b'0') as char).collect();
+    let body = if e < -6 || e >= p as i32 { exp_text(&ds, e) }
+        else if e >= 0 { let (a, b) = d.split_at(e as usize + 1); if b.is_empty() { a.to_string() } else { format!("{}.{}", a, b) } }
+        else { format!("0.{}{}", "0".repeat((-e - 1) as usize), d) };
+    Ok(s(&format!("{}{}", sign, body)))
+}
+/// Number.prototype.toExponential(fractionDigits), as ECMAScript words it (none: as many digits as the number needs)
+pub fn to_exponential(x: f64, digits: &V) -> R {
+    let f = match digits { V::Undef => None, v => { let f = to_num(v)?; Some(if f.is_nan() { 0.0 } else { f.trunc() }) } };
+    if !x.is_finite() { return Ok(s(&num_text(x))); }
+    if let Some(f) = f { if !(0.0..=100.0).contains(&f) { return Err(error("RangeError", "toExponential() argument must be between 0 and 100")); } }
+    let sign = if x < 0.0 { "-" } else { "" };
+    let (ds, e) = match f {
+        _ if x == 0.0 => (vec![0; f.unwrap_or(0.0) as usize + 1], 0),
+        // the shortest digits that read back as x (ryu-js's, as ToString writes them)
+        None => { let t = format!("{:e}", x.abs()); let (m, e) = t.split_once('e').unwrap(); (m.bytes().filter(|b| b.is_ascii_digit()).map(|b| b - b'0').collect(), e.parse().unwrap()) }
+        Some(f) => { let (d, e) = exact_digits(x.abs()); round_digits(&d, e, f as usize + 1) }
+    };
+    Ok(s(&format!("{}{}", sign, exp_text(&ds, e))))
 }
 /// Number.prototype.toString(radix): radix 10 (or none) as ToString; another radix 2..36 digit by digit as V8 writes
 /// it (DoubleToRadixCString): fraction digits only up to the double's own precision, rounded half to even, then the
@@ -1258,6 +1403,12 @@ pub fn proto_object(c: &Rc<Class>) -> V {
     v
 }
 /// Object.getPrototypeOf(v)
+/// whether Object.prototype is on v's prototype chain (an object made with a null prototype has no constructor)
+fn reaches_object_proto(v: &V) -> bool {
+    let op = object_proto(); let mut cur = proto_of_value(v);
+    for _ in 0..10_000 { match &cur { V::Obj(r) => { if let V::Obj(o) = &op { if Rc::ptr_eq(r, o) { return true; } } let next = proto_of_value(&cur); cur = next; } _ => return false } }
+    false
+}
 pub fn proto_of_value(v: &V) -> V {
     match v {
         V::Obj(o) => {
@@ -1434,3 +1585,228 @@ mod typed_arithmetic {
         }
     }
 }
+
+/// a.push(...xs) for a list a and a list xs: xs's items appended in place, no argument list made (an empty xs does
+/// nothing); anything else goes the way method_call takes it (an iterable xs read as items first)
+pub fn push_items(a: &V, xs: &V, text: &str) -> R {
+    if let (V::Arr(to), V::Arr(from)) = (a, xs) {
+        if !Rc::ptr_eq(to, from) {
+            let from = from.borrow();
+            if from.is_empty() { return Ok(V::Num(to.borrow().len() as f64)); }
+            let mut to = to.borrow_mut();
+            to.extend(from.iter().cloned());
+            return Ok(V::Num(to.len() as f64));
+        }
+    }
+    method_call(a, &s("push"), &spread(&crate::adapters::loop_port("items", &[xs.clone()], "")?), false, false, text)
+}
+
+/// a.push(...(xs || [])): nothing done for a falsy xs, xs's items appended otherwise (push_items)
+pub fn push_items_or(a: &V, xs: &V, text: &str) -> R {
+    if !truthy(xs) { return Ok(match a { V::Arr(to) => V::Num(to.borrow().len() as f64), _ => return push_items(a, &no_items(), text) }); }
+    push_items(a, xs, text)
+}
+
+/// A test of an Immutable value alone (a function's early return on what its schema holds), answered once per value:
+/// an Immutable value never changes, so the same value (the same pointer, held here so no other value can take its
+/// address: a weak reference keeps the allocation, not the value) gives the same answer. Any other value is tested
+/// each time. `site` names the test (its place in the code).
+pub fn memo_test(site: usize, input: &V, test: impl FnOnce() -> Result<bool, V>) -> Result<bool, V> {
+    let V::Host(h) = input else { return test() };
+    if reads_tracked() || crate::adapters::immutable::as_coll(input).is_none() { return test(); }
+    thread_local! { static SEEN: RefCell<std::collections::HashMap<(usize, usize), (std::rc::Weak<dyn Host>, bool), KeyHash>> = RefCell::new(Default::default()); }
+    let key = (site, Rc::as_ptr(h) as *const () as usize);
+    if let Some(b) = SEEN.with(|m| m.borrow().get(&key).map(|x| x.1)) { return Ok(b); }
+    let b = test()?;
+    SEEN.with(|m| { let mut m = m.borrow_mut(); if m.len() >= 65_536 { m.clear(); } m.insert(key, (Rc::downgrade(h), b)); });
+    Ok(b)
+}
+
+/// Reuse of a call's answer when nothing it reads has changed (project rule, Dec 28 2026: recheck only what changed).
+/// The call's arguments and bound values are written down as a fingerprint: texts, numbers and booleans by value,
+/// plain lists and objects by their contents, Immutable values and functions by identity (held weakly, so no other
+/// value can take their address while the entry lives). A value of any other kind (a class instance, a host object
+/// that can change) is not fingerprinted and the call just runs. One argument field, `out` of argument `out_arg`, is
+/// where the call reports (an object it only adds to): its numbers' growth and its lists' new items are kept with the
+/// answer and replayed on reuse; a call that changes it any other way, or fails, is not kept.
+#[derive(PartialEq, Eq, Hash, Clone)]
+enum Fp { U, Nl, B(bool), N(u64), S(Rc<str>), P(usize), A(usize), O(usize), K(Rc<str>) }
+enum Pin { H(std::rc::Weak<dyn Host>), F(std::rc::Weak<Func>), O(std::rc::Weak<RefCell<Obj>>), A(std::rc::Weak<RefCell<Vec<V>>>) }
+impl Pin { fn alive(&self) -> bool { match self { Pin::H(w) => w.strong_count() > 0, Pin::F(w) => w.strong_count() > 0, Pin::O(w) => w.strong_count() > 0, Pin::A(w) => w.strong_count() > 0 } } }
+// a value by identity alone (a translated function's bound values: made once, read, not compared by contents)
+fn identity(v: &V, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>) -> bool {
+    match v {
+        V::Obj(o) => { fp.push(Fp::P(Rc::as_ptr(o) as *const u8 as usize)); pins.push(Pin::O(Rc::downgrade(o))); }
+        V::Arr(a) => { fp.push(Fp::P(Rc::as_ptr(a) as *const u8 as usize)); pins.push(Pin::A(Rc::downgrade(a))); }
+        V::Func(f) => return func_fp(f, fp, pins),
+        V::Host(h) => { fp.push(Fp::P(Rc::as_ptr(h) as *const () as usize)); pins.push(Pin::H(Rc::downgrade(h))); }
+        x => { let mut p = vec![]; return fingerprint(x, fp, &mut p, 0, None); }
+    }
+    true
+}
+// a translated function by what it runs and the identities of what it holds (two closures of one process over the
+// same values are the same function to a call); any other function by identity
+fn func_fp(f: &Rc<Func>, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>) -> bool {
+    if let Func::Proc { f: run, bound, method, .. } = &**f {
+        fp.push(Fp::P(*run as usize)); fp.push(Fp::B(*method)); fp.push(Fp::A(bound.len()));
+        for b in bound { if let V::Func(g) = b { fp.push(Fp::P(Rc::as_ptr(g) as *const () as usize)); pins.push(Pin::F(Rc::downgrade(g))); } else if !identity(b, fp, pins) { return false; } }
+        return true;
+    }
+    fp.push(Fp::P(Rc::as_ptr(f) as *const () as usize)); pins.push(Pin::F(Rc::downgrade(f))); true
+}
+fn fingerprint(v: &V, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>, depth: usize, skip: Option<&str>) -> bool {
+    if fp.len() > 512 || depth > 6 { return false; }
+    match v {
+        V::Undef => fp.push(Fp::U), V::Null => fp.push(Fp::Nl), V::Bool(b) => fp.push(Fp::B(*b)),
+        V::Num(n) => fp.push(Fp::N(n.to_bits())), V::Str(t) => fp.push(Fp::S(t.clone())),
+        V::Host(h) => { if crate::adapters::immutable::as_coll(v).is_none() { return false; } fp.push(Fp::P(Rc::as_ptr(h) as *const () as usize)); pins.push(Pin::H(Rc::downgrade(h))); }
+        V::Func(f) => { if !func_fp(f, fp, pins) { return false; } }
+        V::Arr(xs) => { let xs = xs.borrow(); fp.push(Fp::A(xs.len())); for x in xs.iter() { if !fingerprint(x, fp, pins, depth + 1, None) { return false; } } }
+        V::Obj(o) => {
+            let o = o.borrow();
+            if o.class.is_some() || o.proto.is_some() || o.pobj.is_some() || o.class_of.is_some() { return false; }
+            fp.push(Fp::O(o.keys.len()));
+            for (k, x) in o.keys.iter().zip(&o.vals) { fp.push(Fp::K(k.clone())); if Some(&**k) == skip { continue; } if !fingerprint(x, fp, pins, depth + 1, None) { return false; } }
+        }
+    }
+    true
+}
+// an answer's own fields: keys, and values by identity (numbers, texts and booleans by value)
+fn shallow(v: &V) -> Option<Vec<Fp>> {
+    let id = |x: &V| match x {
+        V::Undef => Fp::U, V::Null => Fp::Nl, V::Bool(b) => Fp::B(*b), V::Num(n) => Fp::N(n.to_bits()), V::Str(t) => Fp::S(t.clone()),
+        V::Arr(r) => Fp::P(Rc::as_ptr(r) as *const u8 as usize), V::Obj(r) => Fp::P(Rc::as_ptr(r) as *const u8 as usize),
+        V::Func(r) => Fp::P(Rc::as_ptr(r) as *const u8 as usize), V::Host(r) => Fp::P(Rc::as_ptr(r) as *const () as usize) };
+    match v {
+        V::Obj(o) => { let o = o.borrow(); let mut s = vec![Fp::O(o.keys.len())]; for (k, x) in o.keys.iter().zip(&o.vals) { s.push(Fp::K(k.clone())); s.push(id(x)); } Some(s) }
+        V::Arr(xs) => { let xs = xs.borrow(); let mut s = vec![Fp::A(xs.len())]; s.extend(xs.iter().map(id)); Some(s) }
+        x => Some(vec![id(x)]),
+    }
+}
+// whether an answer's own fields are still those written down when it was kept (as shallow, without a list made)
+fn same_shape(v: &V, shape: &[Fp]) -> bool {
+    let id = |x: &V, f: &Fp| match (x, f) {
+        (V::Undef, Fp::U) | (V::Null, Fp::Nl) => true, (V::Bool(b), Fp::B(c)) => b == c, (V::Num(n), Fp::N(m)) => n.to_bits() == *m,
+        (V::Str(t), Fp::S(u)) => t == u, (V::Arr(r), Fp::P(p)) => Rc::as_ptr(r) as *const u8 as usize == *p,
+        (V::Obj(r), Fp::P(p)) => Rc::as_ptr(r) as *const u8 as usize == *p, (V::Func(r), Fp::P(p)) => Rc::as_ptr(r) as *const u8 as usize == *p,
+        (V::Host(r), Fp::P(p)) => Rc::as_ptr(r) as *const () as usize == *p, _ => false };
+    match v {
+        V::Obj(o) => { let o = o.borrow(); if shape.len() != 1 + 2 * o.keys.len() || shape[0] != Fp::O(o.keys.len()) { return false; }
+            o.keys.iter().zip(&o.vals).enumerate().all(|(i, (k, x))| matches!(&shape[1 + 2 * i], Fp::K(j) if j == k) && id(x, &shape[2 + 2 * i])) }
+        V::Arr(xs) => { let xs = xs.borrow(); shape.len() == 1 + xs.len() && shape[0] == Fp::A(xs.len()) && xs.iter().zip(&shape[1..]).all(|(x, f)| id(x, f)) }
+        x => shape.len() == 1 && id(x, &shape[0]),
+    }
+}
+// fingerprint lists used again from call to call (a call inside a call takes its own), so writing one down allocates
+// only when an answer is kept with it
+thread_local! { static FP_POOL: RefCell<Vec<(Vec<Fp>, Vec<Pin>)>> = const { RefCell::new(Vec::new()) }; }
+fn fp_lists() -> (Vec<Fp>, Vec<Pin>) { FP_POOL.with(|p| p.borrow_mut().pop()).unwrap_or_else(|| (Vec::with_capacity(64), Vec::with_capacity(8))) }
+fn fp_return(mut fp: Vec<Fp>, mut pins: Vec<Pin>) { fp.clear(); pins.clear(); FP_POOL.with(|p| { let mut p = p.borrow_mut(); if p.len() < 16 { p.push((fp, pins)); } }); }
+// what a caller could still see of an argument after the call: a list or object only the argument itself holds (an
+// object written into the call, as {...p, context: {}}) may change, so only its parts held elsewhere too are written
+// down (and compared before and after)
+fn shared_parts(v: &V, fp: &mut Vec<Fp>, depth: usize, held: bool, skip: Option<&str>) -> bool {
+    if fp.len() > 512 || depth > 6 { return false; }
+    match v {
+        V::Arr(xs) => {
+            let mine = !held && Rc::strong_count(xs) == 1;
+            let xs = xs.borrow(); if !mine { fp.push(Fp::A(xs.len())); } else { fp.push(Fp::U); }
+            for x in xs.iter() { if !shared_parts(x, fp, depth + 1, !mine, None) { return false; } }
+        }
+        V::Obj(o) => {
+            let mine = !held && Rc::strong_count(o) == 1;
+            let o = o.borrow();
+            if o.class.is_some() || o.proto.is_some() || o.pobj.is_some() || o.class_of.is_some() { return false; }
+            if mine { fp.push(Fp::U); for (k, x) in o.keys.iter().zip(&o.vals) { if Some(&**k) == skip { continue; } if let V::Host(h) = x { if Rc::strong_count(h) == 1 { continue; } } if !shared_parts(x, fp, depth + 1, false, None) { return false; } } }
+            else { fp.push(Fp::O(o.keys.len())); for (k, x) in o.keys.iter().zip(&o.vals) { fp.push(Fp::K(k.clone())); if Some(&**k) == skip { continue; } if !shared_parts(x, fp, depth + 1, true, None) { return false; } } }
+        }
+        V::Host(h) => { if crate::adapters::immutable::as_coll(v).is_none() { return false; } fp.push(Fp::P(Rc::as_ptr(h) as *const () as usize)); }
+        V::Undef => fp.push(Fp::U), V::Null => fp.push(Fp::Nl), V::Bool(b) => fp.push(Fp::B(*b)),
+        V::Num(n) => fp.push(Fp::N(n.to_bits())), V::Str(t) => fp.push(Fp::S(t.clone())),
+        V::Func(g) => fp.push(Fp::P(Rc::as_ptr(g) as *const () as usize)),
+    }
+    true
+}
+thread_local! { static KEPT: RefCell<std::collections::HashMap<Vec<Fp>, Reused, KeyHash>> = RefCell::new(Default::default()); }
+/// how many answers are kept now (at most 8,192; the store starts again when full)
+pub fn reused_kept() -> usize { KEPT.with(|m| m.borrow().len()) }
+struct Reused { pins: Vec<Pin>, answer: V, shape: Vec<Fp>, nums: Vec<(Rc<str>, f64)>, items: Vec<(Rc<str>, Vec<V>)> }
+// the report object's fields as they stand: numbers by value, lists by identity and length, anything else by identity
+fn report_state(out: &V) -> Option<Vec<(Rc<str>, V, usize)>> {
+    let V::Obj(o) = out else { return None };
+    Some(o.borrow().keys.iter().zip(&o.borrow().vals).map(|(k, x)| (k.clone(), x.clone(), if let V::Arr(xs) = x { xs.borrow().len() } else { 0 })).collect())
+}
+thread_local! { static REUSE_ON: std::cell::Cell<bool> = const { std::cell::Cell::new(true) }; }
+/// answers reused (the default) or every call run (checks compare the two)
+pub fn reuse_answers(on: bool) { REUSE_ON.with(|c| c.set(on)); }
+pub fn reuse_call(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'static str, f: ProcFn) -> R {
+    if reads_tracked() || !REUSE_ON.with(|c| c.get()) { return f(bound, args); }
+    // a place whose answers have not been reused for a long run of calls (every input new, as with a new schema each
+    // time) is tried on one call in 32 only, until an answer is reused there again
+    thread_local! { static RUN: RefCell<std::collections::HashMap<usize, (u32, u32), KeyHash>> = RefCell::new(Default::default()); }
+    let skip = RUN.with(|r| { let mut r = r.borrow_mut(); let e = r.entry(site).or_insert((0, 0)); e.1 = e.1.wrapping_add(1); e.0 > 1024 && e.1 % 32 != 0 });
+    if skip { return f(bound, args); }
+    let missed = |hit: bool| RUN.with(|r| { if let Some(e) = r.borrow_mut().get_mut(&site) { e.0 = if hit { 0 } else { e.0.saturating_add(1) }; } });
+    let (mut fp, mut pins) = fp_lists();
+    // the place in the code, then what the function holds (each bound value by identity)
+    fp.push(Fp::P(site)); fp.push(Fp::A(bound.len()));
+    let mut ok = true;
+    for x in bound { if !identity(x, &mut fp, &mut pins) { ok = false; break; } }
+    if ok { for (i, a) in args.iter().enumerate() { if !fingerprint(a, &mut fp, &mut pins, 0, if i == out_arg { Some(out) } else { None }) { ok = false; break; } } }
+    if !ok { fp_return(fp, pins); return f(bound, args); }
+    let report = match args.get(out_arg).map(|p| member_lit(p, out)).transpose() { Ok(r) => r.unwrap_or(V::Undef), Err(e) => { fp_return(fp, pins); return Err(e); } };
+    // a kept answer whose own fields a caller has set since is not given again (its fields are compared by identity:
+    // a list in it may be the report's own, which grows); the report's growth is replayed in place
+    let hit = KEPT.with(|m| {
+        let m = m.borrow();
+        let Some(e) = m.get(&fp) else { return None };
+        if !e.pins.iter().all(Pin::alive) || !same_shape(&e.answer, &e.shape) { return None; }
+        match &report {
+            V::Obj(o) => {
+                let mut o = o.borrow_mut();
+                for (k, d) in &e.nums { if let Some(i) = o.keys.iter().position(|x| x == k) { if let V::Num(n) = o.vals[i] { o.vals[i] = V::Num(n + d); } } }
+                for (k, xs) in &e.items { if let Some(i) = o.keys.iter().position(|x| x == k) { if let V::Arr(l) = &o.vals[i] { l.borrow_mut().extend(xs.iter().cloned()); } } }
+                Some(e.answer.clone())
+            }
+            V::Undef => Some(e.answer.clone()),
+            _ => None,
+        }
+    });
+    missed(hit.is_some());
+    if let Some(answer) = hit { fp_return(fp, pins); return Ok(answer); }
+    let r = reuse_miss(fp, pins, bound, args, out_arg, out, report, f);
+    r
+}
+#[allow(clippy::too_many_arguments)]
+fn reuse_miss(fp: Vec<Fp>, pins: Vec<Pin>, bound: &[V], args: &[V], out_arg: usize, out: &'static str, report: V, f: ProcFn) -> R {
+    // each way out that keeps nothing gives the lists back
+    macro_rules! give { ($e:expr) => {{ fp_return(fp, pins); return $e; }} }
+    let seen_before = { let mut s = vec![]; for (i, a) in args.iter().enumerate() { if !shared_parts(a, &mut s, 0, false, if i == out_arg { Some(out) } else { None }) { give!(f(bound, args)) } } s };
+    let before = if matches!(report, V::Undef) { Some(vec![]) } else { report_state(&report) };
+    let answer = match f(bound, args) { Ok(a) => a, Err(e) => give!(Err(e)) };
+    // with no report (a pure function's answers) only a plain answer (text, number, boolean) is kept: a value made
+    // fresh each time stays fresh, as code may tell two of them apart
+    if out_arg == usize::MAX && !matches!(answer, V::Undef | V::Null | V::Bool(_) | V::Num(_) | V::Str(_)) { give!(Ok(answer)) }
+    let Some(before) = before else { give!(Ok(answer)) };
+    let after = if matches!(report, V::Undef) { Some(vec![]) } else { report_state(&report) };
+    let Some(after) = after else { give!(Ok(answer)) };
+    if after.len() != before.len() { give!(Ok(answer)) }
+    let (mut nums, mut items) = (vec![], vec![]);
+    for ((k, b, bl), (k2, a, al)) in before.iter().zip(&after) {
+        if k != k2 { give!(Ok(answer)) }
+        match (b, a) {
+            (V::Num(x), V::Num(y)) => if x != y { nums.push((k.clone(), y - x)); },
+            (V::Arr(x), V::Arr(y)) if Rc::ptr_eq(x, y) && al >= bl => if al > bl { items.push((k.clone(), y.borrow()[*bl..].to_vec())); },
+            _ => if !strict_eq(b, a) { give!(Ok(answer)) },
+        }
+    }
+    // the call left what its caller can still see of its arguments as it was (apart from what it reported)
+    let Some(shape) = shallow(&answer) else { give!(Ok(answer)) };
+    let mut a2 = vec![];
+    for (i, a) in args.iter().enumerate() { if !shared_parts(a, &mut a2, 0, false, if i == out_arg { Some(out) } else { None }) { give!(Ok(answer)) } }
+    if a2 != seen_before { give!(Ok(answer)) }
+
+    KEPT.with(|m| { let mut m = m.borrow_mut(); if m.len() >= 8192 { m.clear(); } m.insert(fp, Reused { pins, answer: answer.clone(), shape, nums, items }); });
+    Ok(answer)
+}
+
