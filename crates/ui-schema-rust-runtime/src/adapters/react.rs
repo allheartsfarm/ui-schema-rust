@@ -14,7 +14,8 @@ const FRAGMENT: &str = "ao.fragment";
 
 thread_local! {
     // hook slots by the component's place in the tree; the place and slot being rendered now
-    static SLOTS: RefCell<HashMap<String, Vec<V>>> = RefCell::new(HashMap::new());
+    // by path, in order: a subtree's slots sit together, so a sweep can step over a reused subtree
+    static SLOTS: RefCell<std::collections::BTreeMap<String, Vec<V>>> = RefCell::new(Default::default());
     static AT: RefCell<Vec<(String, usize)>> = RefCell::new(vec![]);
     static SEEN: RefCell<crate::reads::FxSet<String>> = RefCell::new(Default::default());
     static CONTEXTS: RefCell<Vec<(u32, V)>> = RefCell::new(vec![]);
@@ -542,7 +543,7 @@ fn render_hooks(here: &str, f: impl Fn() -> R) -> R {
 thread_local! {
     // a host element's handle per place in the tree (one value for the element's life, as a DOM node is), and the
     // callback ref last given it (called again only when the ref changes, as React does)
-    static HANDLES: RefCell<HashMap<String, (V, V)>> = RefCell::new(HashMap::new());
+    static HANDLES: RefCell<std::collections::BTreeMap<String, (V, V)>> = RefCell::new(Default::default());
 }
 /// the handle a host element's ref receives: its tag, its data-* attributes as dataset, and getBoundingClientRect
 /// (the rectangle the drawing adapter last drew it in, adapters/dnd.rs keeps them)
@@ -707,6 +708,7 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
         let out = result.inspect_err(|_| EFFECTS.with(|q| q.borrow_mut().clear()))?;
         PASSES.with(|c| c.set(c.get() + 1));
         if !effects { EFFECTS.with(|e| e.borrow_mut().clear()); return Ok(out); }
+        let tg = std::time::Instant::now();
         if !partial {
             // a component no longer in the tree: its effects clean up and its slots go
             // Reuse the hash table capacity. Release every borrow before callbacks.
@@ -714,22 +716,51 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
             let (stale, gone) = SEEN.with(|s| {
                 let seen = s.borrow();
                 // a path is under a reused subtree when one of its prefixes (cut before a '/' or ':') is one
-                let under_kept = |k: &str| !kept.is_empty() && (kept.contains(k) || k.char_indices().any(|(i, c)| (c == '/' || c == ':') && kept.contains(&k[..i])));
-                let seen = |k: &str| seen.contains(k) || under_kept(k);
-                let stale = HANDLES.with(|h| h.borrow().keys().filter(|k| !seen(k.as_str())).cloned().collect::<Vec<_>>());
-                let gone = SLOTS.with(|m| m.borrow().keys().filter(|k| !seen(k.as_str())).cloned().collect::<Vec<_>>());
+                // rolling hash over each prefix: one pass per path (a reused subtree's own path is checked as a prefix too)
+                fn roll(h: u64, b: u8) -> u64 { (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3) }
+                let whole = |k: &str| k.bytes().fold(0xcbf2_9ce4_8422_2325u64, roll);
+                let kept_h: crate::reads::FxSet<u64> = kept.iter().map(|k| whole(k)).collect();
+                // where a path's reused-subtree prefix ends (the separator after it), if it has one
+                let kept_at = |k: &str| -> Option<usize> {
+                    if kept_h.is_empty() { return None; }
+                    let mut h = 0xcbf2_9ce4_8422_2325u64;
+                    for (i, b) in k.bytes().enumerate() { if (b == b'/' || b == b':') && kept_h.contains(&h) { return Some(i); } h = roll(h, b); }
+                    if kept_h.contains(&h) { Some(k.len()) } else { None }
+                };
+                let seen = |k: &str| seen.contains(k);
+                let stale = HANDLES.with(|h| sweep(&h.borrow(), &seen, &kept_at));
+                let gone = SLOTS.with(|m| sweep(&m.borrow(), &seen, &kept_at));
                 (stale, gone)
             });
             for k in stale { if let Some((_,rf))=HANDLES.with(|h| h.borrow_mut().remove(&k)) { detach(&rf)?; } }
             for p in gone { LANES.with(|l| l.borrow_mut().remove(&p)); if let Some(xs) = SLOTS.with(|m| m.borrow_mut().remove(&p)) { for x in xs { if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } } }
         }
+        if std::env::var_os("AO_TIME").is_some() { eprintln!("  sweep {:.1} ms", tg.elapsed().as_secs_f64() * 1000.0); }
+        let te = std::time::Instant::now();
         let effects = post_order(EFFECTS.with(|e| std::mem::take(&mut *e.borrow_mut())));
         for (_, _, e) in &effects { let cell = field(e, "cell"); if let f @ V::Func(_) = field(&cell, "cleanup") { call(&f, &[])?; } }
         for (_, _, e) in &effects { let cell = field(e, "cell"); let r = call(&field(e, "run"), &[])?; put(&cell, &s("cleanup"), r)?; put(&cell, &s("ran"), V::Bool(true))?; }
+        if std::env::var_os("AO_TIME").is_some() { eprintln!("  effects {} {:.1} ms", effects.len(), te.elapsed().as_secs_f64() * 1000.0); }
         if !DIRTY.with(|d| d.get()) { return Ok(out); }
         if track.enabled { last = Some(out.clone()); }
     }
     Err(error("Error", "Too many re-renders. React limits the number of renders to prevent an infinite loop."))
+}
+
+/// the paths of a table not rendered this pass: a path under a reused subtree is kept, and the whole run of paths
+/// under it ("<subtree>/..." or "<subtree>:...") is stepped over at once
+fn sweep<T>(m: &std::collections::BTreeMap<String, T>, seen: &dyn Fn(&str) -> bool, kept_at: &dyn Fn(&str) -> Option<usize>) -> Vec<String> {
+    use std::ops::Bound::{Excluded, Included, Unbounded};
+    let (mut out, mut from): (Vec<String>, std::ops::Bound<String>) = (vec![], Unbounded);
+    loop {
+        let Some(k) = m.range::<String, _>((from.clone(), Unbounded)).next().map(|(k, _)| k) else { break };
+        if kept_at(k) == Some(k.len()) { from = Excluded(k.clone()); continue; }
+        if let Some(i) = kept_at(k) {
+            // everything starting "<prefix><sep>" sorts below "<prefix><sep + 1>"
+            let mut next = k[..i].to_string(); next.push((k.as_bytes()[i] + 1) as char); from = Included(next);
+        } else { if !seen(k) { out.push(k.clone()); } from = Excluded(k.clone()); }
+    }
+    out
 }
 
 // React commits a tree from the leaves up: a component's effects run after those of every component inside it (and

@@ -44,6 +44,28 @@ fn main() {
         settle(&ctx, &mut form, k(egui::Key::A));
         settle(&ctx, &mut form, vec![egui::Event::Text("changed".into())]);
         let mut typed = t.elapsed().as_secs_f64() * 1000.0;
+        // AO_CHECK=1: edit two more fields after the first and check every edit shows in the values and on screen
+        if std::env::var_os("AO_CHECK").is_some() {
+            for (label, key, text) in [("Field 5", "f5", "five"), ("Field 13", "f13", "thirteen"), ("Field 0", "f0", "zero"), ("Field 5", "f5", "x"), ("Field 0", "f0", "z")] {
+                let (out, _) = settle(&ctx, &mut form, vec![]);
+                let Some(id) = find(&out, label) else { panic!("no {label}") };
+                let act = |a| egui::Event::AccessKitActionRequest(ak::ActionRequest { action: a, target_tree: ak::TreeId::ROOT, target_node: id, data: None });
+                settle(&ctx, &mut form, vec![act(ak::Action::Focus)]);
+                settle(&ctx, &mut form, k(egui::Key::A));
+                let (out, _) = settle(&ctx, &mut form, vec![egui::Event::Text(text.into())]);
+                let got = form.values().get(key).as_str().unwrap_or_default();
+                let want = if key == "f0" { text.to_string() } else { text.to_string() };
+                let shown = out.platform_output.accesskit_update.as_ref().unwrap().nodes.iter().find(|(i, _)| *i == id).and_then(|(_, n)| n.value().map(|v| v.to_string())).unwrap_or_default();
+                eprintln!("check {label}: value {got:?} shown {shown:?}");
+                assert_eq!(got, want, "{label} value"); assert_eq!(shown, want, "{label} shown");
+            }
+            if let Ok(path) = std::env::var("AO_DUMP") {
+                let (out, _) = settle(&ctx, &mut form, vec![]);
+                let mut lines: Vec<String> = out.platform_output.accesskit_update.as_ref().unwrap().nodes.iter().map(|(_, n)| format!("{:?} {:?} {:?}", n.role(), n.label(), n.value())).collect();
+                lines.sort(); std::fs::write(path, lines.join("\n")).unwrap();
+            }
+            eprintln!("check ok: f0 {:?} f5 {:?} f13 {:?} f3 {:?}", form.values().get("f0").as_str(), form.values().get("f5").as_str(), form.values().get("f13").as_str(), form.values().get("f3").as_str());
+        }
         // per keystroke after the first edit: AO_KEYS=n more single characters, each settled
         if let Some(n) = std::env::var("AO_KEYS").ok().and_then(|x| x.parse::<usize>().ok()) {
             let t = Instant::now(); let mut fr = 0;
