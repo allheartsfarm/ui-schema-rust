@@ -17,7 +17,8 @@ thread_local! {
     // by path, in order: a subtree's slots sit together, so a sweep can step over a reused subtree
     static SLOTS: RefCell<std::collections::BTreeMap<String, Vec<V>>> = RefCell::new(Default::default());
     static AT: RefCell<Vec<(String, usize)>> = RefCell::new(vec![]);
-    static SEEN: RefCell<crate::reads::FxSet<String>> = RefCell::new(Default::default());
+    // paths rendered this pass, by a 64-bit hash of the path (no copies of the text)
+    static SEEN: RefCell<crate::reads::FxSet<u64>> = RefCell::new(Default::default());
     static CONTEXTS: RefCell<Vec<(u32, V)>> = RefCell::new(vec![]);
     static EFFECTS: RefCell<Vec<(String, usize, V)>> = RefCell::new(vec![]);
     // A missing owner on a dirty tree means a full pass (external or multiple owners).
@@ -226,7 +227,7 @@ struct Track {
 
 impl Track {
     fn seen(&mut self, path: &str) {
-        if !SEEN.with(|s| s.borrow_mut().insert(path.to_owned())) {
+        if !SEEN.with(|s| s.borrow_mut().insert(path_hash(path))) {
             self.ambiguous = true;
         }
     }
@@ -378,7 +379,7 @@ fn render_reusable(wrapper: &V, ty: V, compare: V, props: &V, rf: &V, path: &str
                 if equal {
                     let tr = std::time::Instant::now();
                     // its paths count as seen, and as rendered for any recording around it; its inner subtrees stay reusable
-                    if SEEN.with(|s| s.borrow().contains(path)) { track.ambiguous = true; }
+                    if SEEN.with(|s| s.borrow().contains(&path_hash(path))) { track.ambiguous = true; }
                     KEPT.with(|k| k.borrow_mut().insert(path.to_owned()));
                     // positions inside a reused subtree are not tracked: no single-node patches there this frame
                     track.ambiguous = true;
@@ -727,7 +728,7 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
                     for (i, b) in k.bytes().enumerate() { if (b == b'/' || b == b':') && kept_h.contains(&h) { return Some(i); } h = roll(h, b); }
                     if kept_h.contains(&h) { Some(k.len()) } else { None }
                 };
-                let seen = |k: &str| seen.contains(k);
+                let seen = |k: &str| seen.contains(&path_hash(k));
                 let stale = HANDLES.with(|h| sweep(&h.borrow(), &seen, &kept_at));
                 let gone = SLOTS.with(|m| sweep(&m.borrow(), &seen, &kept_at));
                 (stale, gone)
@@ -747,6 +748,7 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
     Err(error("Error", "Too many re-renders. React limits the number of renders to prevent an infinite loop."))
 }
 
+fn path_hash(p: &str) -> u64 { p.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3)) }
 /// the paths of a table not rendered this pass: a path under a reused subtree is kept, and the whole run of paths
 /// under it ("<subtree>/..." or "<subtree>:...") is stepped over at once
 fn sweep<T>(m: &std::collections::BTreeMap<String, T>, seen: &dyn Fn(&str) -> bool, kept_at: &dyn Fn(&str) -> Option<usize>) -> Vec<String> {
