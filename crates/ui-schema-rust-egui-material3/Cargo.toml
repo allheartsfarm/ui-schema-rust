@@ -12,7 +12,7 @@
 [package]
 edition = "2021"
 name = "ui-schema-rust-egui-material3"
-version = "0.37.1"
+version = "0.37.2"
 authors = ["Woojae Park <nikescar@gmail.com>"]
 build = "build.rs"
 exclude = [
