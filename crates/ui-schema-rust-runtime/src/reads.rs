@@ -9,12 +9,42 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
+/// a small fast hasher for the runtime's own tables (keys are paths and addresses, not attacker input)
+#[derive(Default, Clone, Copy)]
+pub struct Fx(u64);
+impl std::hash::Hasher for Fx {
+    fn finish(&self) -> u64 { self.0 }
+    fn write(&mut self, bytes: &[u8]) { for c in bytes.chunks(8) { let mut b = [0u8; 8]; b[..c.len()].copy_from_slice(c); self.write_u64(u64::from_le_bytes(b)); } }
+    fn write_u64(&mut self, x: u64) { self.0 = (self.0.rotate_left(5) ^ x).wrapping_mul(0x51_7c_c1_b7_27_22_0a_95); }
+    fn write_usize(&mut self, x: usize) { self.write_u64(x as u64) }
+    fn write_u32(&mut self, x: u32) { self.write_u64(x as u64) }
+    fn write_u8(&mut self, x: u8) { self.write_u64(x as u64) }
+}
+pub type FxBuild = std::hash::BuildHasherDefault<Fx>;
+pub type FxMap<K, V> = HashMap<K, V, FxBuild>;
+pub type FxSet<K> = std::collections::HashSet<K, FxBuild>;
+
+/// a read path: a chain from a source (root) through keys, each step hashed (shared, never copied)
+pub struct Step { pub parent: Option<Rc<Step>>, pub root: u32, pub key: V, pub hash: u64, pub len: usize }
+impl Step {
+    /// the keys from the source to here
+    pub fn keys(&self) -> Vec<V> { let mut out = Vec::with_capacity(self.len); let mut s = Some(self); while let Some(x) = s { if x.parent.is_some() { out.push(x.key.clone()); } s = x.parent.as_deref(); } out.reverse(); out }
+}
+fn key_hash(k: &V) -> u64 {
+    use std::hash::Hasher; let mut h = Fx::default();
+    match k { V::Str(t) => { h.write_u8(1); h.write(t.as_bytes()); } V::Num(x) => { h.write_u8(2); h.write_u64(if *x == 0.0 { 0 } else { x.to_bits() }); } V::Bool(b) => { h.write_u8(3); h.write_u8(*b as u8); } _ => { h.write_u8(4); h.write_usize(addr(k).unwrap_or(0)); } }
+    h.finish()
+}
+fn mix(a: u64, b: u64) -> u64 { (a.rotate_left(17) ^ b).wrapping_mul(0x9e37_79b9_7f4a_7c15) }
 #[derive(Clone)]
-pub struct Read { pub root: u32, pub path: Vec<V>, pub answer: V, pub whole: bool }
+pub struct Read { pub root: u32, pub at: Option<usize>, pub step: Rc<Step>, pub answer: V, pub whole: bool }
+impl Read { pub fn path(&self) -> Vec<V> { self.step.keys() } }
 thread_local! {
     static ACTIVE: Cell<usize> = const { Cell::new(0) };
-    static FRAMES: RefCell<Vec<(usize, Vec<Read>)>> = const { RefCell::new(Vec::new()) };
-    static ORIGIN: RefCell<HashMap<usize, (u32, Option<usize>, Rc<Vec<V>>)>> = RefCell::new(HashMap::new());
+    // every read of the frames open now, in order; each frame keeps where it started and its depth
+    static LOG: RefCell<Vec<Read>> = const { RefCell::new(Vec::new()) };
+    static FRAMES: RefCell<Vec<(usize, usize)>> = const { RefCell::new(Vec::new()) };
+    static ORIGIN: RefCell<FxMap<usize, (Option<usize>, Rc<Step>)>> = RefCell::new(FxMap::default());
 }
 pub fn addr(v: &V) -> Option<usize> {
     match v {
@@ -27,35 +57,45 @@ pub fn addr(v: &V) -> Option<usize> {
 #[inline] pub fn active() -> bool { ACTIVE.with(|a| a.get() > 0) }
 pub fn clear_origins() { ORIGIN.with(|o| o.borrow_mut().clear()); }
 /// start recording work whose own sources sit at `depth` and below (sources above it are outside the work)
-pub fn begin(depth: usize) { ACTIVE.with(|a| a.set(a.get() + 1)); FRAMES.with(|f| f.borrow_mut().push((depth, vec![]))); }
-pub fn end() -> Vec<Read> { ACTIVE.with(|a| a.set(a.get().saturating_sub(1))); FRAMES.with(|f| f.borrow_mut().pop().map(|x| reduce(x.1)).unwrap_or_default()) }
-/// a value read only to read further into it is not itself a dependency: keep the deepest reads, and any read used whole
-fn reduce(rs: Vec<Read>) -> Vec<Read> {
-    let key = |r: &Read| -> String { let mut k = r.root.to_string(); for p in &r.path { k.push('\u{1}'); k.push_str(&to_str(p).unwrap_or_default()); } k };
-    let keys: Vec<String> = rs.iter().map(key).collect();
-    let mut inner: std::collections::HashSet<&str> = std::collections::HashSet::new();
-    for (r, k) in rs.iter().zip(&keys) { if r.path.is_empty() { continue; } if let Some(i) = k.rfind('\u{1}') { let mut p = &k[..i]; inner.insert(p); while let Some(j) = p.rfind('\u{1}') { p = &p[..j]; inner.insert(p); } } }
-    let whole: std::collections::HashSet<&str> = rs.iter().zip(&keys).filter(|(r, _)| r.whole).map(|(_, k)| k.as_str()).collect();
-    let mut seen = std::collections::HashSet::new();
-    rs.iter().zip(&keys).filter(|(_, k)| (!inner.contains(k.as_str()) || whole.contains(k.as_str())) && seen.insert(k.as_str())).map(|(r, _)| r.clone()).collect()
+pub fn begin(depth: usize) { ACTIVE.with(|a| a.set(a.get() + 1)); let start = LOG.with(|l| l.borrow().len()); FRAMES.with(|f| f.borrow_mut().push((start, depth))); }
+/// the reads of the work begun last: outside sources only, the deepest reads, each once
+pub fn end() -> Vec<Read> {
+    ACTIVE.with(|a| a.set(a.get().saturating_sub(1)));
+    let Some((start, depth)) = FRAMES.with(|f| f.borrow_mut().pop()) else { return vec![] };
+    let out = LOG.with(|l| reduce(&l.borrow()[start..], depth));
+    if FRAMES.with(|f| f.borrow().is_empty()) { LOG.with(|l| l.borrow_mut().clear()); }
+    out
 }
-fn record(at: Option<usize>, r: Read) { FRAMES.with(|f| for (depth, xs) in f.borrow_mut().iter_mut() { if at.map_or(true, |k| k < *depth) { xs.push(r.clone()); } }) }
+/// reads kept from earlier work that is reused as it was: the work around it depends on them too
+pub fn replay(rs: &[Read]) { if active() { LOG.with(|l| l.borrow_mut().extend(rs.iter().cloned())); } }
+/// a value read only to read further into it is not itself a dependency: keep the deepest reads, and any read used whole
+fn reduce(rs: &[Read], depth: usize) -> Vec<Read> {
+    let outside = |r: &Read| r.at.map_or(true, |k| k < depth);
+    let mut inner: FxSet<u64> = FxSet::default(); let mut whole: FxSet<u64> = FxSet::default();
+    for r in rs.iter().filter(|r| outside(r)) {
+        if r.whole { whole.insert(r.step.hash); }
+        let mut p = r.step.parent.as_deref(); while let Some(x) = p { if !inner.insert(x.hash) { break; } p = x.parent.as_deref(); }
+    }
+    let mut seen: FxSet<u64> = FxSet::default();
+    rs.iter().filter(|r| outside(r) && (whole.contains(&r.step.hash) || !inner.contains(&r.step.hash)) && seen.insert(r.step.hash)).cloned().collect()
+}
+fn record(r: Read) { LOG.with(|l| l.borrow_mut().push(r)) }
 /// a source value handed out under `root` (e.g. a context's current value): reads through it are tracked
 /// `at`: where the source sits (None = outside every piece of work)
 pub fn root(root: u32, at: Option<usize>, v: &V) {
-    if let Some(a) = addr(v) { ORIGIN.with(|o| { o.borrow_mut().insert(a, (root, at, Rc::new(vec![]))); }); }
+    if let Some(a) = addr(v) { let step = Rc::new(Step { parent: None, root, key: V::Undef, hash: mix(0x5eed, root as u64), len: 0 }); ORIGIN.with(|o| { o.borrow_mut().insert(a, (at, step)); }); }
 }
-fn origin(v: &V) -> Option<(u32, Option<usize>, Rc<Vec<V>>)> { let a = addr(v)?; ORIGIN.with(|o| o.borrow().get(&a).cloned()) }
+fn origin(v: &V) -> Option<(Option<usize>, Rc<Step>)> { let a = addr(v)?; ORIGIN.with(|o| o.borrow().get(&a).cloned()) }
 /// a keyed read of `v` answered `answer` (property, index, or a collection's get along `keys`)
 pub fn on_read(v: &V, keys: &[V], answer: &V) {
     if !active() { return; }
-    let Some((root, at, path)) = origin(v) else { return };
-    let mut p = (*path).clone(); p.extend(keys.iter().cloned());
-    if let Some(a) = addr(answer) { let p2 = Rc::new(p.clone()); ORIGIN.with(|o| { o.borrow_mut().insert(a, (root, at, p2)); }); }
-    record(at, Read { root, path: p, answer: answer.clone(), whole: false });
+    let Some((at, mut step)) = origin(v) else { return };
+    for k in keys { step = Rc::new(Step { root: step.root, hash: mix(step.hash, key_hash(k)), len: step.len + 1, key: k.clone(), parent: Some(step) }); }
+    if let Some(a) = addr(answer) { ORIGIN.with(|o| { o.borrow_mut().insert(a, (at, step.clone())); }); }
+    record(Read { root: step.root, at, step, answer: answer.clone(), whole: false });
 }
 /// `v` used in a way that may depend on all of it (iteration, conversion, a call taking it): recorded whole
 pub fn on_whole(v: &V) {
     if !active() { return; }
-    if let Some((root, at, path)) = origin(v) { record(at, Read { root, path: (*path).clone(), answer: v.clone(), whole: true }); }
+    if let Some((at, step)) = origin(v) { record(Read { root: step.root, at, step, answer: v.clone(), whole: true }); }
 }

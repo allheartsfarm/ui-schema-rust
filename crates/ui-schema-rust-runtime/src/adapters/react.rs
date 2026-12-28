@@ -16,7 +16,7 @@ thread_local! {
     // hook slots by the component's place in the tree; the place and slot being rendered now
     static SLOTS: RefCell<HashMap<String, Vec<V>>> = RefCell::new(HashMap::new());
     static AT: RefCell<Vec<(String, usize)>> = RefCell::new(vec![]);
-    static SEEN: RefCell<std::collections::HashSet<String>> = RefCell::new(Default::default());
+    static SEEN: RefCell<crate::reads::FxSet<String>> = RefCell::new(Default::default());
     static CONTEXTS: RefCell<Vec<(u32, V)>> = RefCell::new(vec![]);
     static EFFECTS: RefCell<Vec<(String, usize, V)>> = RefCell::new(vec![]);
     // A missing owner on a dirty tree means a full pass (external or multiple owners).
@@ -228,7 +228,6 @@ impl Track {
         if !SEEN.with(|s| s.borrow_mut().insert(path.to_owned())) {
             self.ambiguous = true;
         }
-        RECORD.with(|r| for xs in r.borrow_mut().iter_mut() { xs.push(path.to_owned()); });
     }
 
     fn output(&mut self, ty: &V, props: &V, rf: &V, path: &str, child: V, out: &mut Vec<Node>) -> Result<(), V> {
@@ -294,7 +293,7 @@ fn equal_props(a: &V, b: &V) -> bool {
 
 /// Reuse a memo component's whole subtree when React would skip it: same memo, same props by its compare, same
 /// contexts, and no state changed at or under its place since it rendered (React.memo semantics, any subtree size).
-pub(crate) struct Sub { memo: V, ty: V, props: V, contexts: Vec<(u32, V)>, reads: Vec<crate::reads::Read>, nodes: Vec<Node>, paths: Vec<String> }
+pub(crate) struct Sub { memo: V, ty: V, props: V, contexts: Vec<(u32, V)>, reads: Vec<crate::reads::Read>, nodes: Vec<Node>, children: crate::reads::FxMap<String, Sub> }
 fn follow(v: &V, k: &V) -> V { if crate::adapters::immutable::is_imm(v) { crate::adapters::immutable::get(v, k, &V::Undef).unwrap_or(V::Undef) } else { property(v, k).unwrap_or(V::Undef) } }
 fn same_answer(a: &V, b: &V) -> bool {
     // two closures of the same code over the same captured values act the same (a value remade by a re-render)
@@ -314,24 +313,33 @@ fn reads_hold(sub: &Sub) -> bool {
     let was = crate::reads::active();
     let _ = was;
     for (i, x) in &sub.contexts { if !roots.contains(i) { let _ = x; } }
-    for r in &sub.reads { let Some(mut v) = context_now(r.root) else { why("read: no root"); return false }; for k in &r.path { v = follow(&v, k); }
-        if !same_answer(&v, &r.answer) { let p: Vec<String> = r.path.iter().map(|k| to_str(k).unwrap_or_default()).collect(); let kind = match &r.answer { V::Func(f) => match &**f { Func::Proc { name, bound, .. } => Box::leak(format!("proc {} {}", name, bound.len()).into_boxed_str()), Func::Native(_) => "native", _ => "fn" }, V::Obj(_) => "obj", V::Arr(_) => "arr", V::Host(_) => "host", _ => "prim" }; WHY.with(|w| *w.borrow_mut().entry(Box::leak(format!("read {} [{}] {}", r.root, p.join("."), kind).into_boxed_str())).or_default() += 1); return false; } }
+    for r in &sub.reads { let Some(mut v) = context_now(r.root) else { why("read: no root"); return false }; for k in &r.path() { v = follow(&v, k); }
+        if !same_answer(&v, &r.answer) { let p: Vec<String> = r.path().iter().map(|k| to_str(k).unwrap_or_default()).collect(); let kind = match &r.answer { V::Func(f) => match &**f { Func::Proc { name, bound, .. } => Box::leak(format!("proc {} {}", name, bound.len()).into_boxed_str()), Func::Native(_) => "native", _ => "fn" }, V::Obj(_) => "obj", V::Arr(_) => "arr", V::Host(_) => "host", _ => "prim" }; WHY.with(|w| *w.borrow_mut().entry(Box::leak(format!("read {} [{}] {}", r.root, p.join("."), kind).into_boxed_str())).or_default() += 1); return false; } }
     true
 }
 thread_local! {
-    static SUBS: RefCell<HashMap<String, Sub>> = RefCell::new(HashMap::new());
-    static OLD_SUBS: RefCell<HashMap<String, Sub>> = RefCell::new(HashMap::new());
+    static SUBS: RefCell<crate::reads::FxMap<String, Sub>> = RefCell::new(Default::default());
+    static OLD_SUBS: RefCell<crate::reads::FxMap<String, Sub>> = RefCell::new(Default::default());
     static CHANGED: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static CHANGED_NOW: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static ALL_CHANGED: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
     static ALL_NOW: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
-    static RECORD: RefCell<Vec<Vec<String>>> = const { RefCell::new(Vec::new()) };
+    // the subtrees recorded inside each subtree being recorded now (innermost last); outside any, they go to SUBS
+    static OPEN: RefCell<Vec<crate::reads::FxMap<String, Sub>>> = const { RefCell::new(Vec::new()) };
+    // subtrees reused this pass: every path under one counts as seen
+    static KEPT: RefCell<crate::reads::FxSet<String>> = RefCell::new(Default::default());
 }
 fn inside_or_at(p: &str, q: &str) -> bool { q == p || (q.len() > p.len() && q.starts_with(p) && matches!(q.as_bytes()[p.len()], b'/' | b':')) }
 /// a full pass starts: what changed since the last one decides which subtrees may be reused in it
+/// a subtree recorded or reused this pass: kept inside the subtree being recorded around it, else at the top
+fn keep_sub(path: &str, sub: Sub) {
+    let sub = Some(sub);
+    let rest = OPEN.with(|o| { let mut o = o.borrow_mut(); match o.last_mut() { Some(m) => { m.insert(path.to_owned(), sub.unwrap()); None } None => sub } });
+    if let Some(sub) = rest { SUBS.with(|s| s.borrow_mut().insert(path.to_owned(), sub)); }
+}
 fn subs_begin() {
     crate::reads::clear_origins();
-    OLD_SUBS.with(|o| SUBS.with(|s| *o.borrow_mut() = std::mem::take(&mut *s.borrow_mut())));
+    OLD_SUBS.with(|o| SUBS.with(|s| { let n = s.borrow().len(); *o.borrow_mut() = std::mem::take(&mut *s.borrow_mut()); s.borrow_mut().reserve(n); }));
     CHANGED.with(|c| CHANGED_NOW.with(|n| *n.borrow_mut() = std::mem::take(&mut *c.borrow_mut())));
     ALL_NOW.with(|a| a.set(ALL_CHANGED.with(|c| c.replace(false))));
 }
@@ -339,6 +347,16 @@ thread_local! { pub static PASSES: std::cell::Cell<usize> = const { std::cell::C
 fn why(k: &'static str) { WHY.with(|w| *w.borrow_mut().entry(k).or_default() += 1); }
 fn render_memo(wrapper: &V, props: &V, rf: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
     let ty = field(wrapper, "type");
+    let compare = field(wrapper, "compare");
+    render_reusable(wrapper, ty, compare, props, rf, path, out, track)
+}
+thread_local! { static DIRECT: Cell<bool> = const { Cell::new(false) }; }
+/// a function component is pure (React's rule): with the same props, the same reads and no state change inside, it
+/// renders the same, so it is reused like a memo with no compare. AO_PURE=0 turns this off.
+/// the element itself is a keyed item of a list (path .../k<key>:<Type>): where one change fans out to many siblings
+fn keyed_item(here: &str) -> bool { let seg = here.rsplit('/').next().unwrap_or(""); seg.starts_with('k') && seg.matches(':').count() == 1 }
+fn pure_on() -> bool { thread_local! { static ON: bool = std::env::var("AO_PURE").map_or(true, |v| v != "0"); } ON.with(|o| *o) }
+fn render_reusable(wrapper: &V, ty: V, compare: V, props: &V, rf: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
     if !track.enabled || !matches!(ty, V::Func(_)) || !matches!(rf, V::Null | V::Undef) {
         why(if !track.enabled { "off" } else if !matches!(ty, V::Func(_)) { "not fn" } else { "ref" });
         return render_type(&ty, props, rf, path, out, track);
@@ -350,24 +368,30 @@ fn render_memo(wrapper: &V, props: &V, rf: &V, path: &str, out: &mut Vec<Node>, 
             let same_context = reads_hold(&old) || std::env::var_os("AO_IGNORE_CTX").is_some();
             TH.with(|t| t.set(t.get() + th.elapsed().as_secs_f64()));
             if !changed && same_context && same_value(&old.memo, wrapper) && same_value(&old.ty, &ty) {
-                let equal = match field(wrapper, "compare") {
+                // the same props, value for value: a pure compare can only say equal, so it isn't called
+                let equal = shallow_same(&old.props, props) || match compare.clone() {
                     f @ V::Func(_) => truthy(&call(&f, &[old.props.clone(), props.clone()])?),
                     V::Null | V::Undef => equal_props(&old.props, props),
                     _ => false,
                 };
                 if equal {
                     let tr = std::time::Instant::now();
-                    for q in &old.paths { track.seen(q); if let Some(inner) = OLD_SUBS.with(|o| o.borrow_mut().remove(q)) { SUBS.with(|s| s.borrow_mut().insert(q.clone(), inner)); } }
+                    // its paths count as seen, and as rendered for any recording around it; its inner subtrees stay reusable
+                    if SEEN.with(|s| s.borrow().contains(path)) { track.ambiguous = true; }
+                    KEPT.with(|k| k.borrow_mut().insert(path.to_owned()));
                     // positions inside a reused subtree are not tracked: no single-node patches there this frame
                     track.ambiguous = true;
+                    crate::reads::replay(&old.reads);
                     out.extend(old.nodes.iter().cloned());
                     BAILS.with(|c| c.set(c.get() + 1));
-                    SUBS.with(|s| s.borrow_mut().insert(path.to_owned(), Sub { props: props.clone(), ..old }));
+                    keep_sub(path, Sub { props: props.clone(), ..old });
                     TR.with(|t| t.set(t.get() + tr.elapsed().as_secs_f64()));
                     return Ok(());
                 }
                 why("sub props differ");
-            } else { why(if changed { "sub changed" } else if !same_context { "sub context" } else if !same_value(&old.memo, wrapper) { "sub memo differs" } else { "sub type" }); }
+                OLD_SUBS.with(|o| o.borrow_mut().extend(old.children));
+            } else {
+                OLD_SUBS.with(|o| o.borrow_mut().extend(old.children)); why(if changed { "sub changed" } else if !same_context { "sub context" } else if !same_value(&old.memo, wrapper) { "sub memo differs" } else { "sub type" }); }
         } else { why("no sub"); }
     }
     if track.previous.is_none() { why("no previous"); }
@@ -406,13 +430,16 @@ fn render_memo(wrapper: &V, props: &V, rf: &V, path: &str, out: &mut Vec<Node>, 
         }
     }
     let (start, epoch) = (out.len(), track.boundaries);
-    if track.enabled { RECORD.with(|r| r.borrow_mut().push(vec![])); CTX_READS.with(|r| { let d = CONTEXTS.with(|c| c.borrow().len()); r.borrow_mut().push((d, vec![])) }); crate::reads::begin(CONTEXTS.with(|c| c.borrow().len())); }
+    if track.enabled { OPEN.with(|o| o.borrow_mut().push(Default::default())); CTX_READS.with(|r| { let d = CONTEXTS.with(|c| c.borrow().len()); r.borrow_mut().push((d, vec![])) }); crate::reads::begin(CONTEXTS.with(|c| c.borrow().len())); }
+    DIRECT.with(|d| d.set(true));
     let rendered = render_type(&ty, props, rf, path, out, track);
     let reads = if track.enabled { crate::reads::end() } else { vec![] };
-    let paths = if track.enabled { RECORD.with(|r| r.borrow_mut().pop().unwrap_or_default()) } else { vec![] };
+    let children = if track.enabled { OPEN.with(|o| o.borrow_mut().pop().unwrap_or_default()) } else { Default::default() };
     let ctx_now = if track.enabled { CTX_READS.with(|r| r.borrow_mut().pop().map(|x| x.1).unwrap_or_default()) } else { vec![] };
     rendered?;
-    if track.enabled { SUBS.with(|s| s.borrow_mut().insert(path.to_owned(), Sub { memo: wrapper.clone(), ty: ty.clone(), props: props.clone(), contexts: ctx_now, reads, nodes: out[start..].to_vec(), paths })); }
+    if track.enabled {
+        keep_sub(path, Sub { memo: wrapper.clone(), ty: ty.clone(), props: props.clone(), contexts: ctx_now, reads, nodes: out[start..].to_vec(), children });
+    }
     if !(track.boundaries == epoch + 1 && out.len() == start + 1) { why(if out.len() != start + 1 { "not one node" } else { "boundaries" }); } else { why("leaf kept"); }
     if track.boundaries == epoch + 1 && out.len() == start + 1 {
         track.leaves.insert(path.to_owned(), Leaf {
@@ -455,7 +482,13 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track
             if !held && matches!(rf, V::Obj(_) | V::Func(_)) { attach_ref(rf, here, t, &ps)?; ps.push(("ref".into(), rf.clone())); ps.push(("$$aoPlace".into(), s(here))); }
             out.push(Node::Tag { tag: t.to_string(), props: ps, kids }); Ok(())
         }
-        V::Func(_) => component(ty, props, rf, track, here, out, || call(ty, &[props.clone()])),
+        V::Func(_) => {
+            if track.enabled && !DIRECT.with(|d| d.replace(false)) && pure_on() && matches!(rf, V::Null | V::Undef) && keyed_item(here) {
+                track.boundaries -= 1;
+                return render_reusable(ty, ty.clone(), V::Null, props, rf, here, out, track);
+            }
+            component(ty, props, rf, track, here, out, || call(ty, &[props.clone()]))
+        }
         _ => match tag_of(ty).as_deref() {
             Some("ao.memo") => render_memo(ty, props, rf, here, out, track),
             Some("ao.forward_ref") => component(ty, props, rf, track, here, out, || call(&field(ty, "render"), &[props.clone(), rf.clone()])),
@@ -662,10 +695,13 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
         } else {
             track.keep_labels = false;
             track.leaves.clear();
-            SEEN.with(|s| s.borrow_mut().clear());
+            SEEN.with(|s| s.borrow_mut().clear()); KEPT.with(|k| k.borrow_mut().clear()); OPEN.with(|o| o.borrow_mut().clear());
             if track.enabled { subs_begin(); }
             let mut out = vec![];
-            render_node(root, "", &mut out, track).map(|_| out)
+            let tt = std::time::Instant::now();
+            let r = render_node(root, "", &mut out, track).map(|_| out);
+            if std::env::var_os("AO_TIME").is_some() { eprintln!("  tree {:.1} ms", tt.elapsed().as_secs_f64() * 1000.0); }
+            r
         };
         track.previous = None;
         let out = result.inspect_err(|_| EFFECTS.with(|q| q.borrow_mut().clear()))?;
@@ -674,10 +710,14 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
         if !partial {
             // a component no longer in the tree: its effects clean up and its slots go
             // Reuse the hash table capacity. Release every borrow before callbacks.
+            let kept = KEPT.with(|k| std::mem::take(&mut *k.borrow_mut()));
             let (stale, gone) = SEEN.with(|s| {
                 let seen = s.borrow();
-                let stale = HANDLES.with(|h| h.borrow().keys().filter(|k| !seen.contains(*k)).cloned().collect::<Vec<_>>());
-                let gone = SLOTS.with(|m| m.borrow().keys().filter(|k| !seen.contains(*k)).cloned().collect::<Vec<_>>());
+                // a path is under a reused subtree when one of its prefixes (cut before a '/' or ':') is one
+                let under_kept = |k: &str| !kept.is_empty() && (kept.contains(k) || k.char_indices().any(|(i, c)| (c == '/' || c == ':') && kept.contains(&k[..i])));
+                let seen = |k: &str| seen.contains(k) || under_kept(k);
+                let stale = HANDLES.with(|h| h.borrow().keys().filter(|k| !seen(k.as_str())).cloned().collect::<Vec<_>>());
+                let gone = SLOTS.with(|m| m.borrow().keys().filter(|k| !seen(k.as_str())).cloned().collect::<Vec<_>>());
                 (stale, gone)
             });
             for k in stale { if let Some((_,rf))=HANDLES.with(|h| h.borrow_mut().remove(&k)) { detach(&rf)?; } }
