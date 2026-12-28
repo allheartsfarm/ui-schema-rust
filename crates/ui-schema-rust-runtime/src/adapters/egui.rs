@@ -14,7 +14,7 @@ use egui::{Color32, Response, RichText};
 
 // the tables being drawn (innermost last): each column's width this frame, the width its cells asked for (their content
 // laid out on one line, read next frame), and the column the next cell of the current row starts at
-struct TableAt { widths: Vec<f32>, want: Vec<f32>, col: usize }
+struct TableAt { widths: Vec<f32>, want: Vec<f32>, col: usize, small: bool }
 thread_local! { static TABLES: std::cell::RefCell<Vec<TableAt>> = const { std::cell::RefCell::new(Vec::new()) }; }
 // CSS's automatic table layout, as browsers do it: each column as wide as its widest cell's content, the room left
 // shared out in proportion to those widths (or, when they pass the room, each cut back in proportion)
@@ -233,17 +233,20 @@ fn host_tree(root: &V) -> Result<HostTree, V> {
 /// Paint every egui frame. Use react::invalidate after external in-place changes.
 pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
     material::setup(ui.ctx());
+    // the timers JavaScript set that are due (bridge.rs runs them when no JavaScript host does), and a repaint when the
+    // next comes due; a timer's state change is drawn this frame
+    let (ran, next) = crate::bridge::run_due_timers()?;
+    // a timer may change what the tree shows without a setter (a debounced store write): render it again
+    if ran { super::react::invalidate(); ui.ctx().request_repaint(); } else if let Some(wait) = next { ui.ctx().request_repaint_after(std::time::Duration::from_millis(wait as u64)); }
     let nodes = host_tree(root)?;
     COUNTERS.with(|c| c.borrow_mut().clear());
-    // the timers JavaScript set that are due (bridge.rs runs them when no JavaScript host does), and a repaint when the
-    // next comes due
-    let (ran, next) = crate::bridge::run_due_timers()?;
-    if ran { super::react::invalidate(); ui.ctx().request_repaint(); } else if let Some(wait) = next { ui.ctx().request_repaint_after(std::time::Duration::from_millis(wait as u64)); }
-    super::dnd_egui::frame_start();
-    let result = draw_nodes(ui, &nodes).and_then(|_| super::dnd_egui::frame_end(ui));
+    crate::adapters::dnd_egui::frame_start();
+    // what the pointer and keys did to drag and drop this frame (adapters/dnd_egui.rs); the next frame draws it
+    let result = draw_nodes(ui, &nodes).and_then(|_| crate::adapters::dnd_egui::frame_end(ui));
     match result {
         Ok(changed) => {
-            if changed || super::react::dirty() { ui.ctx().request_repaint(); }
+            let moved = TREE.with(|t| t.borrow().as_ref().map_or(true, |m| m.version != crate::adapters::dnd::version()));
+            if changed || moved || crate::adapters::react::dirty() { ui.ctx().request_repaint(); }
             Ok(())
         }
         Err(e) => { reset_tree(); Err(e) }
@@ -331,8 +334,6 @@ pub(crate) fn slider_change(props: &[(String, V)], values: &[f64], many: bool, i
     let next = if many { let mut xs = values.to_vec(); xs[i] = x; xs.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal)); arr(xs.into_iter().map(n).collect()) } else { n(x) };
     fire(props, "onChange", control_event(props, vec![("value", next)]))
 }
-
-// draws each node; answers the first control drawn (a field's label, helper text and screen-reader state go to it)
 // Only rows with predictable layout and at most one focus target are eligible.
 // Hash the primitive props that affect geometry. Never cache handlers or values.
 fn row_key(nd: &Node) -> Option<egui::Id> {
@@ -341,7 +342,7 @@ fn row_key(nd: &Node) -> Option<egui::Id> {
     let mut key = egui::Id::unique(tag);
     for (name, value) in props {
         match name.as_str() {
-            "className" | "class" | "ref" | "style" | "data-draw" | "component" => return None,
+            "ref" | "style" | "data-draw" | "component" => return None,
             "type" | "value" | "placeholder" | "aria-label" | "required" | "disabled" | "readOnly" | "checked" => {
                 key = match value {
                     V::Str(s) => key.with((name, 0, s.as_ref())),
@@ -431,7 +432,7 @@ fn measured_rows(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, 
 // draws each node; answers the first control drawn (a field's label, helper text and screen-reader state go to it)
 pub(crate) fn draw_nodes(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, V> {
     // AccessKit, keyboard traversal, sizing and dragging require the complete list.
-    if nodes.len() >= 16 && TABLES.with(|t| t.borrow().is_empty()) && ui.layout().main_dir() == egui::Direction::TopDown
+    if nodes.len() >= 16 && ui.layout().main_dir() == egui::Direction::TopDown
         && ui.layout().cross_align() == egui::Align::Min && !ui.layout().main_wrap()
         && !ui.is_sizing_pass() && !ui.ctx().has_accesskit_node(egui::accesskit_root_id())
         && !ui.input(|i| i.key_pressed(egui::Key::Tab) || i.key_pressed(egui::Key::ArrowUp)
@@ -467,6 +468,25 @@ pub(crate) fn draw_gapped(ui: &mut egui::Ui, nodes: &[Node], gap: f32) -> Result
     Ok(first)
 }
 pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
+    // a style's opacity (react-dnd sources fade the item being dragged: opacity .4) dims everything drawn inside
+    if let Node::Tag { props, .. } = nd {
+        if let Some(o) = prop(props, "style").and_then(|st| property(st, &s("opacity")).ok()).and_then(|o| match o { V::Num(x) => Some(x), V::Str(x) => x.trim().parse().ok(), _ => None }) {
+            if o < 1.0 { return ui.scope(|ui| { ui.multiply_opacity(o.max(0.0) as f32); draw_node_opaque(ui, nd) }).inner; }
+        }
+    }
+    draw_node_opaque(ui, nd)
+}
+fn draw_node_opaque(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
+    // a div's style padding (a number of pixels, or "Npx") around what it holds
+    if let Node::Tag { tag, props, .. } = nd {
+        if tag == "div" {
+            let pad = prop(props, "style").and_then(|st| property(st, &s("padding")).ok()).and_then(|v| match v { V::Num(x) => Some(x), V::Str(x) => x.trim().strip_suffix("px").unwrap_or(x.trim()).trim().parse().ok(), _ => None }).unwrap_or(0.0);
+            if pad > 0.0 { return egui::Frame::NONE.inner_margin(pad.min(127.0) as i8).show(ui, |ui| draw_node_inner(ui, nd)).inner; }
+        }
+    }
+    draw_node_inner(ui, nd)
+}
+fn draw_node_inner(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
     // an element a drag and drop connector was given: a source or target (adapters/dnd_egui.rs)
     if let Node::Tag { props, .. } = nd { if crate::adapters::dnd_egui::connected(props) { return crate::adapters::dnd_egui::wrap(ui, props, |ui| draw_tag(ui, nd)); } }
     draw_tag(ui, nd)
@@ -499,11 +519,28 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                 // its 1.43 line, else the page's 16px on 1.5), 4px above and 5px below, the whole width, and its style's
                 // text-align (a number cell's text at the end)
                 let align = match prop(props, "style").map(|st| property(st, &s("textAlign"))) { Some(Ok(V::Str(a))) if &*a == "right" || &*a == "end" => egui::Align::Max, Some(Ok(V::Str(a))) if &*a == "center" => egui::Align::Center, _ => egui::Align::Min };
-                let (size, line) = if TABLES.with(|c| !c.borrow().is_empty()) { (14.0, 14.0 * 1.43) } else { (16.0, 24.0) };
-                let edit = edit.frame(egui::Frame::NONE).margin(egui::Margin { left: 0, right: 0, top: 4, bottom: 5 }).font(egui::FontId::proportional(size)).horizontal_align(align).vertical_align(egui::Align::Center).desired_width(f32::INFINITY).min_size(egui::vec2(0.0, (line + 9.0_f32).round()));
+                // (InputBase sets its own font, body1's 16px on a 1.4375em line, in a table cell too)
+                let (size, line) = (16.0, 16.0 * 1.4375);
+                // a date input as Chromium shows one: the value as month/day/year and the calendar button at its end; the
+                // text a person edits (and a reader hears) stays the value's yyyy-mm-dd
+                let date = kind == "date";
+                let editing = date && ui.memory(|m| m.has_focus(ui.next_auto_id()));
+                let edit = if date && !editing { edit.text_color(egui::Color32::TRANSPARENT) } else { edit };
+                let edit = edit.frame(egui::Frame::NONE).margin(egui::Margin { left: 0, right: if date { 28 } else { 0 }, top: 4, bottom: 5 }).font(egui::FontId::proportional(size)).horizontal_align(align).vertical_align(egui::Align::Center).desired_width(f32::INFINITY).min_size(egui::vec2(0.0, (line + 9.0_f32).round()));
                 let edit = edit.interactive(!flag(props, "readOnly")).password(kind == "password").hint_text(text(props, "placeholder"));
                 let r = ui.add_enabled(!disabled, edit);
-                if kind == "number" { number_field(ui, r.id, props, &text(props, "value")); }
+                let shown = text(props, "value");
+                if kind == "number" { number_field(ui, r.id, props, &shown); }
+                if date {
+                    let ink = if disabled { egui::Color32::from_black_alpha(97) } else { egui::Color32::from_black_alpha(222) };
+                    let parts: Vec<&str> = shown.split('-').collect();
+                    if !editing {
+                        let face = if parts.len() == 3 { format!("{}/{}/{}", parts[1], parts[2], parts[0]) } else if shown.is_empty() { "mm/dd/yyyy".into() } else { shown.clone() };
+                        ui.painter().text(egui::pos2(r.rect.left(), r.rect.center().y), egui::Align2::LEFT_CENTER, face, egui::FontId::proportional(size), ink);
+                    }
+                    let at = egui::Rect::from_center_size(egui::pos2(r.rect.right() - 12.0, r.rect.center().y), egui::vec2(18.0, 18.0));
+                    material::paint_mui_icon(ui.painter(), at, "CalendarToday", "calendar_today", ink);
+                }
                 // named by what its aria-labelledby points at, else its aria-label
                 if ui.ctx().has_accesskit_node(egui::accesskit_root_id()) {
                     let name = squash(&labelled_name(props));
@@ -657,6 +694,9 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
             let n_grow = items.iter().filter(|k| grows(k)).count().max(1) as f32;
             let fixed: f32 = items.iter().zip(&known).filter(|(k, _)| !grows(k)).map(|(_, w)| *w).sum::<f32>() + gap * (items.len().saturating_sub(1)) as f32;
             let share = ((full - fixed) / n_grow).max(48.0);
+            let center = matches!(prop(props, "alignItems"), Some(V::Str(a)) if &**a == "center");
+            let known_h: Vec<f32> = (0..items.len()).map(|i| ui.data(|d| d.get_temp::<f32>(base.with(("h", i)))).unwrap_or(0.0)).collect();
+            let tallest = known_h.iter().cloned().fold(0.0, f32::max);
             ui.horizontal_top(|ui| {
                 ui.spacing_mut().item_spacing.x = gap;
                 let mut first = None;
@@ -664,8 +704,12 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                     let g = grows(k);
                     // a fixed child is measured at its own width, not squeezed by a share that hasn't counted it yet
                     let room = if g { share } else { ui.available_width().max(full) };
-                    let inner = ui.push_id(("flex", i), |ui| ui.allocate_ui_with_layout(egui::vec2(room, 0.0), egui::Layout::top_down(egui::Align::Min), |ui| { if g { ui.set_width(room); } draw_node(ui, k) })).inner;
+                    // align-items center: each child moved down by half the room the tallest leaves it (heights from last frame)
+                    let drop = if center { ((tallest - known_h[i]) / 2.0).max(0.0) } else { 0.0 };
+                    let inner = ui.push_id(("flex", i), |ui| ui.allocate_ui_with_layout(egui::vec2(room, 0.0), egui::Layout::top_down(egui::Align::Min), |ui| { if g { ui.set_width(room); } ui.add_space(drop); draw_node(ui, k) })).inner;
                     let w = inner.response.rect.width();
+                    let h = inner.response.rect.height() - drop;
+                    if center && (h - known_h[i]).abs() > 0.5 { ui.data_mut(|d| d.insert_temp(base.with(("h", i)), h)); ui.ctx().request_repaint(); }
                     if !g && (w - known[i]).abs() > 0.5 { ui.data_mut(|d| d.insert_temp(base.with(i), w)); ui.ctx().request_repaint(); }
                     first = first.take().or(inner.inner?);
                 }
@@ -818,7 +862,8 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
         // a box's margins above and below it (Material UI's mt / mb system props)
         "ao-margin" => {
             let num = |k: &str| match prop(props, k) { Some(V::Num(x)) => *x as f32, _ => 0.0 };
-            ui.vertical(|ui| { ui.add_space(num("top")); let r = draw_nodes(ui, kids); ui.add_space(num("bottom")); r }).inner
+            let m = |k: &str| num(k).clamp(0.0, 127.0) as i8;
+            egui::Frame::NONE.inner_margin(egui::Margin { left: m("left"), right: m("right"), top: m("top"), bottom: m("bottom") }).show(ui, |ui| ui.vertical(|ui| draw_nodes(ui, kids)).inner).inner
         }
         // a 1px rule the whole width, taking its own pixel (a CSS border under a box), not egui's separator with its spacing
         "ao-rule" => {
@@ -860,7 +905,7 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                     let n = table_columns(kids).max(1);
                     let key = ui.next_auto_id().with("ao-table");
                     let want = ui.data(|d| d.get_temp::<Vec<f32>>(key)).unwrap_or_default();
-                    TABLES.with(|c| c.borrow_mut().push(TableAt { widths: table_widths(&want, n, ui.available_width()), want: vec![0.0; n], col: 0 }));
+                    TABLES.with(|c| c.borrow_mut().push(TableAt { widths: table_widths(&want, n, ui.available_width()), want: vec![0.0; n], col: 0, small: text(props, "size") == "small" }));
                     let r = ui.vertical(|ui| { ui.spacing_mut().item_spacing.y = 0.0; inner(ui) }).inner;
                     let seen = TABLES.with(|c| c.borrow_mut().pop()).map(|t| t.want).unwrap_or_default();
                     let moved = seen.len() != want.len() || seen.iter().zip(&want).any(|(a, b)| (a - b).abs() > 0.5);
@@ -878,7 +923,10 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                     let (col, w) = TABLES.with(|c| c.borrow().last().map(|t| (t.col, t.widths.iter().skip(t.col).take(span).sum::<f32>())).unwrap_or((0, 0.0)));
                     TABLES.with(|c| if let Some(t) = c.borrow_mut().last_mut() { t.col += span; });
                     let w = w.floor().max(1.0);
-                    let h = if t == "th" { 56.0 } else { 52.0 };
+                    // Material UI's row heights with the rule under them: 16 above and under (6 in a small table, size="small")
+                    // and a 24 line for a header, 20 for a cell
+                    let small = TABLES.with(|c| c.borrow().last().map(|t| t.small).unwrap_or(false));
+                    let h = match (t == "th", small) { (true, false) => 56.0, (false, false) => 52.0, (true, true) => 37.0, (false, true) => 33.0 };
                     let end = matches!(text(props, "align").as_str(), "right" | "end");
                     let out = ui.allocate_ui_with_layout(egui::vec2(w, h), egui::Layout::top_down(egui::Align::Min), |ui| {
                         ui.set_width(w);
@@ -1097,10 +1145,11 @@ fn frame_again(ctx: &egui::Context, root: &V, events: Vec<egui::Event>) -> Resul
     let screen = PICTURE.with(|p| p.borrow().as_ref().map(|p| egui::Rect::from_min_size(egui::Pos2::ZERO, p.size)));
     let input = egui::RawInput { events, screen_rect: screen, ..Default::default() };
     // the comparison page's body margin (16px, adapters/gates/material3/build.mjs), so the drawing sits where the page's does
-    let out = ctx.run_ui(input, |ui| { egui::Frame::NONE.inner_margin(16).show(ui, |ui| { if let Err(e) = draw(ui, root) { err = Some(e); } }); });
+    let mut out = ctx.run_ui(input, |ui| { egui::Frame::NONE.inner_margin(16).show(ui, |ui| { if let Err(e) = draw(ui, root) { err = Some(e); } }); });
     if let Some(e) = err { return Err(e); }
     let again = out.viewport_output.values().any(|v| v.repaint_delay.is_zero());
     PICTURE.with(|p| if let Some(p) = p.borrow_mut().as_mut() { p.keep(&out); });
+    out.textures_delta.clear(); // headless frames have no renderer to free textures
     let tree = tree_of(out);
     Ok((tree, again))
 }
@@ -1233,6 +1282,13 @@ fn aria_rows(t: &Tree) -> Vec<(NodeId, V)> {
 }
 fn aria_value(rows: &[(NodeId, V)]) -> V { arr(rows.iter().map(|(_, r)| r.clone()).collect()) }
 // the control a person means: by its ARIA role and exact name, else the first of that role whose name starts with it
+// the nth control (from 0, in reading order) with exactly this ARIA role and name
+fn find_aria_nth(t: &Tree, role: &str, name: &str, nth: usize) -> Result<NodeId, V> {
+    let rows = aria_rows(t);
+    let field_of = |r: &V, k: &str| to_str(&property(r, &s(k)).unwrap_or(V::Undef)).unwrap_or_default();
+    let same: Vec<NodeId> = rows.iter().filter(|(_, r)| field_of(r, "role") == role && field_of(r, "name") == name).map(|(id, _)| *id).collect();
+    same.get(nth).copied().ok_or_else(|| s(&format!("no {role} named {name:?} number {nth} ({} of them)", same.len())))
+}
 fn find_aria(t: &Tree, role: &str, name: &str) -> Result<NodeId, V> {
     let rows = aria_rows(t);
     let name_of = |r: &V| to_str(&property(r, &s("name")).unwrap_or(V::Undef)).unwrap_or_default();
@@ -1327,6 +1383,7 @@ pub fn drive(root: &V, steps: &[V]) -> Result<V, V> {
     PICTURE.with(|p| *p.borrow_mut() = None);
     crate::adapters::react::unmount()?;
     crate::adapters::dnd::reset();
+    crate::adapters::dnd_egui::reset();
     answer
 }
 fn action(id: NodeId, action: ak::Action) -> egui::Event { egui::Event::AccessKitActionRequest(ak::ActionRequest { action, target_tree: ak::TreeId::ROOT, target_node: id, data: None }) }
@@ -1359,9 +1416,12 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
         let parts = match step { V::Arr(a) => a.borrow().iter().cloned().collect::<Vec<_>>(), _ => vec![] };
         let part = |i: usize| parts.get(i).map(|v| to_str(v).unwrap_or_default()).unwrap_or_default();
         let kind = part(0);
-        let by_role = (kind == "click" && parts.len() >= 3) || (kind == "type" && parts.len() >= 4) || (kind == "key" && parts.len() >= 4);
+        // drag and drop by role and name too: ["drag" | "over" | "glide" | "drop", role, name, n?] (n: which of the controls with that
+        // role and name, from 0, in reading order: a list's unnamed drag handles)
+        let pointer = matches!(kind.as_str(), "drag" | "over" | "glide" | "drop") && parts.len() >= 3;
+        let by_role = (kind == "click" && parts.len() >= 3) || (kind == "type" && parts.len() >= 4) || (kind == "key" && parts.len() >= 4) || pointer;
         let nodes = &tree.nodes;
-        let id = if by_role { find_aria(&tree, &part(1), &part(2))? } else {
+        let id = if pointer { find_aria_nth(&tree, &part(1), &part(2), parts.get(3).map(|v| to_num(v).unwrap_or(0.0) as usize).unwrap_or(0))? } else if by_role { find_aria(&tree, &part(1), &part(2))? } else {
             let rows = text_rows(&tree);
             let text = part(1);
             let is_input = |id: &NodeId| nodes.get(id).map_or(false, |nd| nd.role() == Role::TextInput);
@@ -1371,12 +1431,7 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
             let empty = || if kind == "type" && text.is_empty() { t_order_first(&tree, |nd| nd.role() == Role::TextInput && nd.value().map_or(true, |v| v.is_empty())) } else { None };
             // a part with no name of its own (a colour area, an unnamed toggle) is found by the id its widget gives it
             let by_author = || tree.order.iter().copied().find(|id| nodes[id].author_id() == Some(text.as_str()));
-            // Sortable rows can identify themselves by an editable headline whose
-            // accessible label is the field name and whose value is the row text.
-            let row_value = || if matches!(kind.as_str(), "drag" | "over" | "drop" | "key") {
-                t_order_first(&tree, |nd| nd.role() == Role::TextInput && nd.value() == Some(text.as_str()))
-            } else { None };
-            match field().or_else(row_value).or_else(|| rows.iter().find(|(_, _, t, _)| *t == text).map(|r| r.0)).or_else(empty).or_else(by_author) {
+            match field().or_else(|| rows.iter().find(|(_, _, t, _)| *t == text).map(|r| r.0)).or_else(empty).or_else(by_author) {
                 Some(id) => id,
                 None => return Err(s(&format!("no widget shows {text:?} (shown: {:?})", rows.iter().map(|r| r.2.as_str()).collect::<Vec<_>>()))),
             }
@@ -1408,14 +1463,23 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
                 key(key_named(part(3))?, egui::Modifiers::NONE)
             }
             "drag" => {
-                let (center, _) = at()?;
-                let (c, _) = super::dnd_egui::source_for(center)
-                    .ok_or_else(|| s(&format!("no drag handle for {:?}", part(1))))?;
+                // past the drag distance (6 points), staying on the element
+                let (c, half) = at()?;
+                // a row named by its label is dragged by its handle (dnd_egui::source_for)
+                let c = crate::adapters::dnd_egui::source_for(c).map_or(c, |(p, _)| p);
                 frame(&ctx, root, vec![egui::Event::PointerMoved(c), button(c, true)])?;
-                vec![egui::Event::PointerMoved(c + egui::vec2(9.0, 0.0))]
+                vec![egui::Event::PointerMoved(c + egui::vec2(7.0_f32.min(half.max(7.0)), 0.0))]
             }
-            // onto the element (a point off its centre when the pointer is there already: a move)
-            "over" => { let (c, _) = at()?; let now = ctx.input(|i| i.pointer.latest_pos()); vec![egui::Event::PointerMoved(if now == Some(c) { c + egui::vec2(1.0, 0.0) } else { c })] }
+            // "over": onto the element in one move (a point off its centre when the pointer is there already), so each
+            // step hovers once, as one dragover does. "glide": onto it as a hand moves a pointer, in 12 steps of one
+            // frame each (a drop target's hover sees the pointer travel, as a browser's repeated dragover events show
+            // it; kit-dnd's intent is the direction moved)
+            "over" | "glide" => {
+                let (c, _) = at()?;
+                let now = ctx.input(|i| i.pointer.latest_pos());
+                if kind == "glide" { if let Some(from) = now { for i in 1..12 { frame(&ctx, root, vec![egui::Event::PointerMoved(from + (c - from) * (i as f32 / 12.0))])?; } } }
+                vec![egui::Event::PointerMoved(if now == Some(c) { c + egui::vec2(1.0, 0.0) } else { c })]
+            }
             "drop" => { let (c, _) = at()?; vec![egui::Event::PointerMoved(c), button(c, false)] }
             // ["press", part, key]: focus the element, then press the key
             "press" => {
@@ -1490,12 +1554,14 @@ mod redraw_tests {
         }
         assert_eq!(calls.get(), 1);
         // The second click can only find its target if the first committed the
-        // new label. Setting the same value again must not rerun the component.
+        // new label. Setting the same value again reruns the component once, as
+        // React does while the update still marks the other copy (react.rs LANES),
+        // and then bails out.
         let steps = ["start", "updated"].map(|name| arr(vec![s("click"), s(name)]));
         assert!(drive(&root, &steps).is_ok());
-        assert_eq!(calls.get(), 2);
+        assert_eq!(calls.get(), 3);
         assert!(host_tree(&root).is_ok());
-        assert_eq!(calls.get(), 3, "unmount must release the prior snapshot");
+        assert_eq!(calls.get(), 4, "unmount must release the prior snapshot");
         assert!(unmount().is_ok());
     }
 

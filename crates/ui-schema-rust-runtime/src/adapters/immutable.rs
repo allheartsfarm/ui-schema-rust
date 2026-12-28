@@ -259,6 +259,11 @@ fn set_key(v: &V, k: &V, x: V) -> R {
 }
 fn remove_key(v: &V, k: &V) -> R {
     let c = as_coll(v).unwrap();
+    // a record of a known type keeps the key, back at its default (Record#remove; deleteIn/removeIn end here too)
+    if c.kind == Kind::Record { if let Some(rt) = c.rtype.clone() {
+        let es: Vec<(V, V)> = c.entries.borrow().iter().map(|(k2, x)| if is(k2, k) { (k2.clone(), rt.defaults.iter().find(|(d, _)| is(d, k)).map(|(_, x)| x.clone()).unwrap_or(V::Undef)) } else { (k2.clone(), x.clone()) }).collect();
+        return Ok(rebuild(v, c.kind, vec![], es));
+    } }
     if c.kind.indexed() { let mut xs = c.items.borrow().clone(); if let Some(i) = index_of_key(xs.len(), k) { xs.remove(i); } return Ok(with_items(v, xs)); }
     // an unordered Map or Set keeps its few entries in one array (immutable-js's ArrayMapNode): a removed entry's slot
     // takes the last entry, so the order after a removal is immutable-js's; ordered kinds keep their order
@@ -342,9 +347,21 @@ pub fn from_js(v: &V) -> V {
         _ => v.clone(),
     }
 }
-/// toJS(): Lists and Sets to arrays, Maps to objects (keys as text), deeply
+/// toJS(): Lists and Sets to arrays, Maps to objects (keys as text), deeply; plain arrays and objects on the way are
+/// copied with their contents converted (immutable-js's toJS treats them as data structures too)
 pub fn to_js(v: &V) -> Result<V, V> {
-    let c = match as_coll(v) { Some(c) => c, None => return Ok(v.clone()) };
+    let c = match as_coll(v) {
+        Some(c) => c,
+        None => return match v {
+            V::Arr(xs) => { let xs = xs.borrow().clone(); Ok(arr(xs.iter().map(to_js).collect::<Result<Vec<_>, _>>()?)) }
+            V::Obj(o) if o.borrow().class.is_none() && o.borrow().proto.is_none() => {
+                let (keys, vals) = { let o = o.borrow(); (o.keys.clone(), o.vals.clone()) };
+                let mut out = Obj::default(); for (k, x) in keys.iter().zip(vals.iter()) { out.set(k, to_js(x)?); }
+                Ok(V::Obj(Rc::new(RefCell::new(out))))
+            }
+            _ => Ok(v.clone()),
+        },
+    };
     if c.kind.keyed() { let mut o = Obj::default(); for (k, x) in c.entries.borrow().iter() { o.set(&to_str(k)?, to_js(x)?); } return Ok(V::Obj(Rc::new(RefCell::new(o)))); }
     let mut out = vec![]; for x in c.items.borrow().iter() { out.push(to_js(x)?); } Ok(arr(out))
 }

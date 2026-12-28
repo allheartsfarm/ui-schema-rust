@@ -20,7 +20,7 @@ pub const LIBRARIES: &[&str] = &["react-dnd", "dnd-core", "react-dnd-html5-backe
 #[derive(Clone, Copy, PartialEq)]
 pub enum Role { Source, Target }
 
-struct Drag { sortable: bool, source: String, item: V, item_type: V, public: bool, targets: Vec<String>, drop_result: V, did_drop: bool, initial: Option<(f64, f64)>, client: Option<(f64, f64)>, initial_source: Option<(f64, f64)> }
+struct Drag { source: String, item: V, item_type: V, public: bool, targets: Vec<String>, drop_result: V, did_drop: bool, initial: Option<(f64, f64)>, client: Option<(f64, f64)>, initial_source: Option<(f64, f64)> }
 
 thread_local! {
     static NEXT_ID: Cell<u32> = Cell::new(0);
@@ -130,7 +130,7 @@ fn monitor_of(id: &str) -> V { holder(id).map(|(_, h)| property(&h, &s("monitor"
 /// answers it, so connectors chain (drag(drop(preview(ref))))
 fn connect(holder: &V, key: &str, x: &V) -> R {
     match x {
-        V::Undef | V::Null => { put(holder, &s(&format!("{key}Ref")), V::Null)?; Ok(x.clone()) }
+        V::Undef | V::Null => { put(holder, &s(key), V::Null)?; Ok(x.clone()) }
         V::Obj(_) if matches!(property(x, &s("$$typeof"))?, V::Str(t) if &*t == "ao.element") => {
             // an element: a copy carrying a ref this connector keeps (the element's own ref goes on being set too)
             let own = property(x, &s("ref"))?;
@@ -158,9 +158,9 @@ fn type_of_handler(id: &str, role: Role) -> V { spec_fn(id, if role == Role::Sou
 fn matches_type(target_type: &V, item_type: &V) -> bool {
     match target_type { V::Arr(xs) => xs.borrow().iter().any(|t| strict_eq(t, item_type)), t => strict_eq(t, item_type) }
 }
-pub fn version() -> u64 { VERSION.with(|v| v.get()) }
-pub fn sortable() -> bool { drag_get(|d| d.sortable).unwrap_or(false) }
 fn moved() { VERSION.with(|v| v.set(v.get() + 1)); }
+/// how many moves the drag monitor has seen (a change asks egui.rs to render again)
+pub fn version() -> u64 { VERSION.with(|v| v.get()) }
 pub fn is_dragging() -> bool { DRAG.with(|d| d.borrow().is_some()) }
 fn drag_get<T>(f: impl FnOnce(&Drag) -> T) -> Option<T> { DRAG.with(|d| d.borrow().as_ref().map(f)) }
 
@@ -192,14 +192,11 @@ pub fn begin_drag(sources: &[String], client: Option<(f64, f64)>, source_offset:
     // none can drag: only the pointer's place is noted (a state change all the same: every collect runs again)
     let Some(id) = chosen else { moved(); return Ok(false) };
     let item = match spec_fn(&id, "item") { f @ V::Func(_) => call(&f, &[monitor_of(&id)])?, V::Undef | V::Null => obj(vec![]), v => v };
-    // UI Schema rows can lack _bid. Keep transient identity off the form.
-    let sortable = matches!(item, V::Obj(_)) && matches!(property(&item,&s("index"))?, V::Num(_))
-        && !matches!(property(&item,&s("dataKeys"))?, V::Undef | V::Null);
-    let item = if sortable && matches!(property(&item,&s("id"))?, V::Undef | V::Null) {
-        merge_maps(&arr(vec![item, obj(vec![("id",obj(vec![]))])]))?
-    } else { item };
+    // UI Schema's sortable rows (index + dataKeys) can lack _bid: the drag gets a transient id the form never stores
+    let sortable = matches!(item, V::Obj(_)) && matches!(property(&item, &s("index"))?, V::Num(_)) && !matches!(property(&item, &s("dataKeys"))?, V::Undef | V::Null);
+    let item = if sortable && matches!(property(&item, &s("id"))?, V::Undef | V::Null) { merge_maps(&arr(vec![item, obj(vec![("id", obj(vec![]))])]))? } else { item };
     let item_type = type_of_handler(&id, Role::Source);
-    DRAG.with(|d| *d.borrow_mut() = Some(Drag { sortable, source: id, item, item_type, public: false, targets: vec![], drop_result: V::Null, did_drop: false, initial: client, client, initial_source: source_offset }));
+    DRAG.with(|d| *d.borrow_mut() = Some(Drag { source: id, item, item_type, public: false, targets: vec![], drop_result: V::Null, did_drop: false, initial: client, client, initial_source: source_offset }));
     moved();
     Ok(true)
 }
@@ -207,13 +204,11 @@ pub fn publish() { DRAG.with(|d| if let Some(dr) = d.borrow_mut().as_mut() { dr.
 pub fn is_public() -> bool { drag_get(|d| d.public).unwrap_or(false) }
 /// hover these targets (outermost first): the ones taking the dragged type, each one's hover called before the list
 /// changes (as dnd-core's hover action does)
-pub fn hover(targets: &[String], client: Option<(f64, f64)>) -> Result<(), V> {
-    update_targets(targets, client, true)
-}
-pub fn preview(targets: &[String], client: Option<(f64,f64)>) -> Result<(),V> {
-    update_targets(targets, client, false)
-}
-fn update_targets(targets: &[String], client: Option<(f64,f64)>, notify: bool) -> Result<(),V> {
+pub fn hover(targets: &[String], client: Option<(f64, f64)>) -> Result<(), V> { update_targets(targets, client, true) }
+/// the pointer is over these targets now, without calling their hover (the dragover a fast release skips: the drop
+/// that follows hovers them once, seeing isOver())
+pub fn preview(targets: &[String], client: Option<(f64, f64)>) -> Result<(), V> { update_targets(targets, client, false) }
+fn update_targets(targets: &[String], client: Option<(f64, f64)>, notify: bool) -> Result<(), V> {
     let Some(item_type) = drag_get(|d| d.item_type.clone()) else { return Ok(()) };
     let ids: Vec<String> = targets.iter().filter(|t| holder(t).is_some() && matches_type(&type_of_handler(t, Role::Target), &item_type)).cloned().collect();
     DRAG.with(|d| if let Some(dr) = d.borrow_mut().as_mut() { if client.is_some() { dr.client = client; } });
@@ -245,10 +240,10 @@ pub fn drop() -> Result<(), V> {
 /// end the drag: the source's end(item, monitor), then nothing is dragged
 pub fn end_drag() -> Result<(), V> {
     let Some((src, item)) = drag_get(|d| (d.source.clone(), d.item.clone())) else { return Ok(()) };
-    let result = match spec_fn(&src,"end") { f @ V::Func(_) => call(&f,&[item,monitor_of(&src)]).map(|_|()), _ => Ok(()) };
+    if let f @ V::Func(_) = spec_fn(&src, "end") { call(&f, &[item, monitor_of(&src)])?; }
     DRAG.with(|d| *d.borrow_mut() = None);
     moved();
-    result
+    Ok(())
 }
 /// what's dragged now (the source's id), and the targets hovered
 pub fn dragged() -> Option<(String, Vec<String>)> { drag_get(|d| (d.source.clone(), d.targets.clone())) }
@@ -257,9 +252,8 @@ pub fn handlers(role: Role) -> Vec<String> { HANDLERS.with(|hs| hs.borrow().iter
 
 /// forget every handler and drag (a new drawing)
 pub fn reset() {
-    #[cfg(feature = "ui-egui")]
-    super::dnd_egui::reset();
-    moved();
+    // a reset monitor with handlers or a drag is a change: egui.rs renders again (and registers its handlers again)
+    if HANDLERS.with(|h| !h.borrow().is_empty()) || is_dragging() { moved(); }
     HANDLERS.with(|h| h.borrow_mut().clear());
     DRAG.with(|d| *d.borrow_mut() = None);
     RECTS.with(|r| r.borrow_mut().clear());

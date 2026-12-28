@@ -11,6 +11,7 @@ pub struct Model {
     pub name: &'static str,
     pub process: fn(&str) -> Option<(ProcFn, &'static [&'static str])>,
     pub class: fn(&str) -> Option<Rc<Class>>,
+    pub react_error_handler: fn(&str) -> Option<ProcFn>,
     pub live_objects: bool,
     pub init_library: fn() -> Result<(), V>,
     pub init_module: fn(&str) -> Result<(), V>,
@@ -23,6 +24,8 @@ pub fn register(m: Model) { MODELS.with(|ms| { let mut ms = ms.borrow_mut(); if 
 fn models() -> Vec<Model> { MODELS.with(|ms| ms.borrow().iter().map(|(m, _)| *m).collect()) }
 pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> { models().iter().find_map(|m| (m.process)(id)) }
 pub fn class(id: &str) -> Option<Rc<Class>> { models().iter().find_map(|m| (m.class)(id)) }
+/// a React class component's error boundary handler (static getDerivedStateFromError), from the model that holds it
+pub fn react_error_handler(id: &str) -> Option<ProcFn> { models().iter().find_map(|m| (m.react_error_handler)(id)) }
 pub fn live_objects() -> bool { models().iter().any(|m| m.live_objects) }
 /// each registered model's top levels, once, in the order the models joined (dependencies first)
 pub fn init_library() -> Result<(), V> {

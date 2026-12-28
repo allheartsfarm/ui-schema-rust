@@ -82,7 +82,7 @@ pub fn p_UIStorePro_toHistory(bound: &[V], args: &[V]) -> R {
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
-    if truthy(&{ let t = compare("ge", v_index, &n(0.0_f64))?; if truthy(&t) { compare("lt", v_index, &member(&member(v_prevStore, &crate::lit!("list"))?, &crate::lit!("size"))?)? } else { t } }) {
+    if truthy(&{ let t = (match (v_index,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) >= 0.0_f64)), _ => compare("ge", v_index, &n(0.0_f64))? }); if truthy(&t) { compare("lt", v_index, &member(&member(v_prevStore, &crate::lit!("list"))?, &crate::lit!("size"))?)? } else { t } }) {
         v_port_1 = adapters::port("immutable.get", &[member(v_prevStore, &crate::lit!("list"))?, (*v_index).clone()], "prevStore.list.get")?;
         v_port_2 = adapters::port("immutable.set", &[(*v_prevStore).clone(), crate::lit!("current"), v_port_1.clone()], "")?;
         v_port_3 = adapters::port("immutable.set", &[v_port_2.clone(), crate::lit!("activeIndex"), (*v_index).clone()], "")?;
@@ -557,6 +557,14 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
 pub fn class_UIStorePro_UIStorePro() -> std::rc::Rc<Class> {
     thread_local! { static C: std::rc::Rc<Class> = std::rc::Rc::new(Class { id: "UIStorePro_UIStorePro", name: "UIStorePro", extends: Some("value:UIStorePro_UIStoreProRecord_value"), parent: None, super_args: None, init: Some(p_UIStorePro_UIStorePro_init as ProcFn), methods: &[], callable: false, no_super: false, statics: &[] }); }
     C.with(|c| c.clone())
+}
+
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
 }
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,

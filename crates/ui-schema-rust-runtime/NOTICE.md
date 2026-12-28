@@ -260,7 +260,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-Used for `mui.rs`, `mui_table.rs`, `material.rs`.
+Used for `mui.rs`, `mui_table.rs`, `mui_icons.rs`, `material.rs`.
 
 ### @mui/material 6.5.0
 

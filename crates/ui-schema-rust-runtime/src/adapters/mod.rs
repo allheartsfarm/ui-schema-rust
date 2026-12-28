@@ -16,6 +16,8 @@ pub mod react;
 pub mod codemirror;
 #[cfg(feature = "ui-egui")]
 pub mod egui;
+// when to render the mounted tree again and when a drag delivers a move, compiled from rust-js/interaction.bpmn
+pub mod interaction;
 // computed styles, popup places and transition amounts as egui values (for egui.rs to draw with)
 #[cfg(feature = "ui-egui")]
 pub mod egui_style;
@@ -23,10 +25,13 @@ pub mod egui_style;
 // widgets. A Material 2 module built on Material UI's own Rust translation can sit beside it as another feature.
 #[cfg(feature = "material3")]
 pub mod material;
+// the Material UI icons' own shapes (written from @mui/icons-material by rust-js/mui-icons.mjs)
+#[cfg(feature = "material3")]
+pub mod mui_icons;
 #[cfg(feature = "ui-egui")]
 pub mod design {
     #[cfg(feature = "material3")]
-    pub use super::material::{draw, setup, role_color, theme_roles, weight_font};
+    pub use super::material::{draw, setup, role_color, theme_roles, weight_font, paint_mui_icon};
     #[cfg(not(feature = "material3"))]
     pub fn setup(_: &::egui::Context) {}
     /// plain egui has no colour roles: a palette name keeps the token set's own colour
@@ -38,6 +43,9 @@ pub mod design {
     /// plain egui paints with no Material colour roles
     #[cfg(not(feature = "material3"))]
     pub fn theme_roles(_: &::egui::Context) -> Vec<(&'static str, String)> { vec![] }
+    /// plain egui has no icon set: a 24-point icon is painted as its symbol's name would be, as nothing
+    #[cfg(not(feature = "material3"))]
+    pub fn paint_mui_icon(_: &::egui::Painter, _: ::egui::Rect, _: &str, _: &str, _: ::egui::Color32) {}
     /// no design system's widgets: every part draws as plain egui
     #[cfg(not(feature = "material3"))]
     pub fn draw(_: &mut ::egui::Ui, _: &str, _: &[(String, crate::rt::V)], _: &[crate::adapters::react::Node], _: &str) -> Option<Result<Option<::egui::Response>, crate::rt::V>> { None }
@@ -57,8 +65,6 @@ pub mod imm_for_in;
 pub mod dnd;
 #[cfg(feature = "ui-egui")]
 pub mod dnd_egui;
-#[cfg(feature = "ui-egui")]
-mod interaction;
 #[cfg(feature = "ui-native")]
 pub mod dates;
 #[cfg(feature = "ui-native")]

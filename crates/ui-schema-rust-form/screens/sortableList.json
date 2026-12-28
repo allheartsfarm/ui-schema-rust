@@ -22,10 +22,12 @@
  },
  "data": [
   {
+   "_bid": "item-a",
    "headline": "First",
    "content": "one"
   },
   {
+   "_bid": "item-b",
    "headline": "Second",
    "content": "two"
   }

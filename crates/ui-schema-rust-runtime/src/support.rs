@@ -268,6 +268,27 @@ pub mod __translated {
         let c = crate::model::class(id).ok_or_else(|| rt::type_error(&format!("no class {id}")))?;
         super::run(|| rt::class_new(c, args)).map(|v| v.0).map_err(|e| e.thrown.0)
     }
+    /// an element rendered to rest by the translated React runtime, as a tree of plain values a test can query:
+    /// a text node is a string, an element `{$tag, $props, $kids}` (feature ui-native; an error without it)
+    pub fn render_tree(el: &V) -> rt::R {
+        #[cfg(feature = "ui-native")]
+        {
+            fn tree(n: &crate::adapters::react::Node) -> V {
+                match n {
+                    crate::adapters::react::Node::Text(t) => rt::s(t),
+                    crate::adapters::react::Node::Tag { tag, props, kids } => {
+                        let mut p = Obj::default();
+                        for (k, x) in props { p.set(k, x.clone()); }
+                        rt::obj(vec![("$tag", rt::s(tag)), ("$props", V::Obj(std::rc::Rc::new(std::cell::RefCell::new(p)))), ("$kids", rt::arr(kids.iter().map(tree).collect()))])
+                    }
+                }
+            }
+            let nodes = super::run(|| Ok(rt::arr(crate::adapters::react::render(el)?.iter().map(tree).collect()))).map_err(|e| e.thrown.0)?;
+            Ok(nodes.0)
+        }
+        #[cfg(not(feature = "ui-native"))]
+        { let _ = el; Err(rt::type_error("rendering needs the runtime's ui-native feature")) }
+    }
     /// `JSON.parse` of a text (plain arrays and objects)
     pub fn json_parse(text: &V) -> rt::R { super::Value::from_json(&rt::to_str(text)?).map(|v| v.0).map_err(|e| e.thrown.0) }
     /// `Object.is`

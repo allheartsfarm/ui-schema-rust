@@ -92,13 +92,13 @@ pub fn p_calcIntentPos_calcIntentPos(bound: &[V], args: &[V]) -> R {
     v_value_13 = p_KitDnd_DndIntents_value(&[], &[])?;
     v_value_14 = p_KitDnd_DndIntents_value(&[], &[])?;
     v_intent = obj(vec![("x", member(&v_value_13, &crate::lit!("same"))?), ("y", member(&v_value_14, &crate::lit!("same"))?), ("colX", n(0.0_f64)), ("colY", n(0.0_f64)), ("edgeY", V::Undef), ("edgeX", V::Undef), ("posQuarter", V::Undef)]);
-    v_offsetX = arith("sub", &v_clientX, &v_targetX)?;
-    v_offsetY = arith("sub", &v_clientY, &v_targetY)?;
-    v_called_15 = method_call(&arith("div", &v_offsetX, &arith("div", &v_targetWidth, &v_cols)?)?, &crate::lit!("toFixed"), &[n(0.0_f64)], false, false, "")?;
+    v_offsetX = (match (&v_clientX, &v_targetX,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Num(((*scalar_0) - (*scalar_1))), _ => arith("sub", &v_clientX, &v_targetX)? });
+    v_offsetY = (match (&v_clientY, &v_targetY,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Num(((*scalar_0) - (*scalar_1))), _ => arith("sub", &v_clientY, &v_targetY)? });
+    v_called_15 = method_call(&(match (&v_offsetX, &v_targetWidth, &v_cols,) { (V::Num(scalar_0), V::Num(scalar_1), V::Num(scalar_2),) => V::Num(((*scalar_0) / ((*scalar_1) / (*scalar_2)))), _ => arith("div", &v_offsetX, &arith("div", &v_targetWidth, &v_cols)?)? }), &crate::lit!("toFixed"), &[n(0.0_f64)], false, false, "")?;
     v_port_16 = adapters::port("js.Number", &[v_called_15.clone()], "Number")?;
     v_port_17 = adapters::port("js.Math.ceil", &[v_port_16.clone()], "Math.ceil")?;
     let _ = put(&v_intent, &crate::lit!("colX"), v_port_17.clone()).map(|_| V::Null)?;
-    v_called_18 = method_call(&arith("div", &v_offsetY, &arith("div", &v_targetHeight, &v_cols)?)?, &crate::lit!("toFixed"), &[n(0.0_f64)], false, false, "")?;
+    v_called_18 = method_call(&(match (&v_offsetY, &v_targetHeight, &v_cols,) { (V::Num(scalar_0), V::Num(scalar_1), V::Num(scalar_2),) => V::Num(((*scalar_0) / ((*scalar_1) / (*scalar_2)))), _ => arith("div", &v_offsetY, &arith("div", &v_targetHeight, &v_cols)?)? }), &crate::lit!("toFixed"), &[n(0.0_f64)], false, false, "")?;
     v_port_19 = adapters::port("js.Number", &[v_called_18.clone()], "Number")?;
     v_port_20 = adapters::port("js.Math.ceil", &[v_port_19.clone()], "Math.ceil")?;
     let _ = put(&v_intent, &crate::lit!("colY"), v_port_20.clone()).map(|_| V::Null)?;
@@ -111,27 +111,27 @@ pub fn p_calcIntentPos_calcIntentPos(bound: &[V], args: &[V]) -> R {
     } else if truthy(&{ let t = compare("gt", &member(&v_intent, &crate::lit!("colX"))?, &n(6.0_f64))?; if truthy(&t) { compare("gt", &member(&v_intent, &crate::lit!("colY"))?, &n(6.0_f64))? } else { t } }) {
         let _ = put(&v_intent, &crate::lit!("posQuarter"), crate::lit!("bottom-right")).map(|_| V::Null)?;
     }
-    if truthy(&compare("lt", &v_offsetX, &v_edgeSize)?) {
+    if (match (&v_offsetX, &v_edgeSize,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) < (*scalar_1)), _ => truthy(&compare("lt", &v_offsetX, &v_edgeSize)?) }) {
         let _ = put(&v_intent, &crate::lit!("edgeX"), crate::lit!("left")).map(|_| V::Null)?;
-    } else if truthy(&compare("lt", &arith("sub", &v_targetWidth, &v_offsetX)?, &v_edgeSize)?) {
+    } else if (match (&v_targetWidth, &v_offsetX, &v_edgeSize,) { (V::Num(scalar_0), V::Num(scalar_1), V::Num(scalar_2),) => (((*scalar_0) - (*scalar_1)) < (*scalar_2)), _ => truthy(&compare("lt", &arith("sub", &v_targetWidth, &v_offsetX)?, &v_edgeSize)?) }) {
         let _ = put(&v_intent, &crate::lit!("edgeX"), crate::lit!("right")).map(|_| V::Null)?;
     }
-    if truthy(&compare("lt", &v_offsetY, &v_edgeSize)?) {
+    if (match (&v_offsetY, &v_edgeSize,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) < (*scalar_1)), _ => truthy(&compare("lt", &v_offsetY, &v_edgeSize)?) }) {
         let _ = put(&v_intent, &crate::lit!("edgeY"), crate::lit!("top")).map(|_| V::Null)?;
-    } else if truthy(&compare("lt", &arith("sub", &v_targetHeight, &v_offsetY)?, &v_edgeSize)?) {
+    } else if (match (&v_targetHeight, &v_offsetY, &v_edgeSize,) { (V::Num(scalar_0), V::Num(scalar_1), V::Num(scalar_2),) => (((*scalar_0) - (*scalar_1)) < (*scalar_2)), _ => truthy(&compare("lt", &arith("sub", &v_targetHeight, &v_offsetY)?, &v_edgeSize)?) }) {
         let _ = put(&v_intent, &crate::lit!("edgeY"), crate::lit!("bottom")).map(|_| V::Null)?;
     }
-    if truthy(&compare("gt", &v_clientX, &v_initialClientX)?) {
+    if (match (&v_clientX, &v_initialClientX,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) > (*scalar_1)), _ => truthy(&compare("gt", &v_clientX, &v_initialClientX)?) }) {
         v_value_21 = p_KitDnd_DndIntents_value(&[], &[])?;
         let _ = put(&v_intent, &crate::lit!("x"), member(&v_value_21, &crate::lit!("right"))?).map(|_| V::Null)?;
-    } else if truthy(&compare("lt", &v_clientX, &v_initialClientX)?) {
+    } else if (match (&v_clientX, &v_initialClientX,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) < (*scalar_1)), _ => truthy(&compare("lt", &v_clientX, &v_initialClientX)?) }) {
         v_value_22 = p_KitDnd_DndIntents_value(&[], &[])?;
         let _ = put(&v_intent, &crate::lit!("x"), member(&v_value_22, &crate::lit!("left"))?).map(|_| V::Null)?;
     }
-    if truthy(&compare("gt", &v_clientY, &v_initialClientY)?) {
+    if (match (&v_clientY, &v_initialClientY,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) > (*scalar_1)), _ => truthy(&compare("gt", &v_clientY, &v_initialClientY)?) }) {
         v_value_23 = p_KitDnd_DndIntents_value(&[], &[])?;
         let _ = put(&v_intent, &crate::lit!("y"), member(&v_value_23, &crate::lit!("down"))?).map(|_| V::Null)?;
-    } else if truthy(&compare("lt", &v_clientY, &v_initialClientY)?) {
+    } else if (match (&v_clientY, &v_initialClientY,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) < (*scalar_1)), _ => truthy(&compare("lt", &v_clientY, &v_initialClientY)?) }) {
         v_value_24 = p_KitDnd_DndIntents_value(&[], &[])?;
         let _ = put(&v_intent, &crate::lit!("y"), member(&v_value_24, &crate::lit!("up"))?).map(|_| V::Null)?;
     }
@@ -203,7 +203,7 @@ pub fn p_calcIntentDataKeys_calcIntentDataKeys(bound: &[V], args: &[V]) -> R {
             v_called_11 = method_call(&v_called_10, &crate::lit!("equals"), &[v_fromDataKeys.clone()], false, false, "")?;
             v_t_12 = v_called_11.clone();
         }
-        v_wasBeforeRelative = (if truthy(&V::Bool(truthy(&v_t_12))) { compare("lt", &v_fromIndex, &v_toIndexRelativeFirst)? } else { v_t_12.clone() });
+        v_wasBeforeRelative = (if truthy(&V::Bool(truthy(&v_t_12))) { (match (&v_fromIndex, &v_toIndexRelativeFirst,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) < (*scalar_1))), _ => compare("lt", &v_fromIndex, &v_toIndexRelativeFirst)? }) } else { v_t_12.clone() });
         v_value_13 = p_KitDnd_DndIntents_value(&[], &[])?;
         return Ok(obj(vec![("wasBeforeRelative", v_wasBeforeRelative.clone()), ("willBeParent", v_willBeParent.clone()), ("level", member(&v_value_13, &crate::lit!("down"))?)]));
     } else if truthy(&compare("gt", &member(&v_fromDataKeys, &crate::lit!("size"))?, &member(&v_toDataKeys, &crate::lit!("size"))?)?) {
@@ -226,7 +226,7 @@ pub fn p_calcIntentDataKeys_calcIntentDataKeys(bound: &[V], args: &[V]) -> R {
         } else if truthy(&V::Bool(strict_eq(&v_fromIndex, &v_toIndex))) {
             return Ok(V::Undef);
         } else {
-            v_wasBeforeRelative = compare("lt", &v_fromIndex, &v_toIndex)?;
+            v_wasBeforeRelative = (match (&v_fromIndex, &v_toIndex,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) < (*scalar_1))), _ => compare("lt", &v_fromIndex, &v_toIndex)? });
             v_value_23 = p_KitDnd_DndIntents_value(&[], &[])?;
             if truthy(&V::Bool(truthy(&v_wasBeforeRelative))) {
                 v_value_24 = p_KitDnd_DndIntents_value(&[], &[])?;
@@ -335,16 +335,6 @@ pub fn p_KitDndProvider_KitDndProvider(bound: &[V], args: &[V]) -> R {
     v_value_6 = p_KitDndProvider_KitDndProviderContext_value(&[], &[])?;
     v_port_7 = adapters::port("framework.element", &[member(&v_value_6, &crate::lit!("Provider"))?, obj(vec![("value", v_ctx.clone())]), v_children.clone()], "")?;
     return Ok(v_port_7.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// KitDndProvider_KitDndProvider_lambda_155 (packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx)
-/// @origin @ui-schema/kit-dnd@0.0.0/KitDndProvider/KitDndProvider.tsx:23#KitDndProvider_KitDndProvider_lambda_155
-pub fn p_KitDndProvider_KitDndProvider_lambda_155(bound: &[V], args: &[V]) -> R {
-    let mut v_onMove = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_scope = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    return Ok(obj(vec![("onMove", v_onMove.clone()), ("scope", v_scope.clone())]));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -525,6 +515,121 @@ pub fn p_useDraggable_useDraggable(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
+/// useOnIntent (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:21#useOnIntent
+pub fn p_useOnIntent_useOnIntent(bound: &[V], args: &[V]) -> R {
+    let mut v_arg_0 = arg(args, 0);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_cols: V = V::Undef;
+    let mut v_part_3: V = V::Undef;
+    let mut v_edgeSize: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_initialHoverClientOffset: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    let mut v_onIntent: V = V::Undef;
+    if truthy(&is_undefined(&v_arg_0)) {
+        v_arg_0 = obj(vec![]);
+    }
+    v_check_1 = destructure(&v_arg_0, &crate::lit!("cols"), &V::Null)?;
+    v_part_2 = member(&v_arg_0, &crate::lit!("cols"))?;
+    v_cols = v_part_2.clone();
+    v_part_3 = member(&v_arg_0, &crate::lit!("edgeSize"))?;
+    v_edgeSize = v_part_3.clone();
+    v_port_4 = adapters::port("react.useRef", &[V::Undef], "React.useRef")?;
+    v_initialHoverClientOffset = v_port_4.clone();
+    v_port_5 = adapters::port("react.useCallback", &[proc_value(p_useOnIntent_useOnIntent_lambda_158, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone()], ""), arr(vec![v_cols.clone(), v_edgeSize.clone()])], "React.useCallback")?;
+    v_onIntent = v_port_5.clone();
+    return Ok(obj(vec![("onIntent", v_onIntent.clone())]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// addNestKey (packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/addNestKey/addNestKey.ts:3#addNestKey
+pub fn p_addNestKey_addNestKey(bound: &[V], args: &[V]) -> R {
+    let v_nestKey = args.get(0).unwrap_or(&V::Undef);
+    let v_keys = args.get(1).unwrap_or(&V::Undef);
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_t_3: V = V::Undef;
+    if truthy(&V::Bool(truthy(v_nestKey))) {
+        v_port_1 = adapters::port("immutable.List", &[arr(vec![])], "List")?;
+        v_port_2 = adapters::port("immutable.reduce", &[(*v_keys).clone(), proc_value(p_addNestKey_addNestKey_lambda_159, vec![(*v_nestKey).clone()], ""), v_port_1.clone()], "keys.reduce")?;
+        v_t_3 = v_port_2.clone();
+    } else {
+        v_t_3 = (*v_keys).clone();
+    }
+    return Ok(v_t_3.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// checkIsOtherTarget (packages/kit-dnd/src/Utils/checkIsOtherTarget/checkIsOtherTarget.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/checkIsOtherTarget/checkIsOtherTarget.ts:3#checkIsOtherTarget
+pub fn p_checkIsOtherTarget_checkIsOtherTarget(bound: &[V], args: &[V]) -> R {
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_toIndex: V = V::Undef;
+    let mut v_part_3: V = V::Undef;
+    let mut v_toDataKeys: V = V::Undef;
+    let mut v_part_4: V = V::Undef;
+    let mut v_fromIndex: V = V::Undef;
+    let mut v_part_5: V = V::Undef;
+    let mut v_fromDataKeys: V = V::Undef;
+    let mut v_called_6: V = V::Undef;
+    let mut v_sameKeys: V = V::Undef;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("toIndex"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("toIndex"))?;
+    v_toIndex = v_part_2.clone();
+    v_part_3 = member(v_arg_0, &crate::lit!("toDataKeys"))?;
+    v_toDataKeys = v_part_3.clone();
+    v_part_4 = member(v_arg_0, &crate::lit!("fromIndex"))?;
+    v_fromIndex = v_part_4.clone();
+    v_part_5 = member(v_arg_0, &crate::lit!("fromDataKeys"))?;
+    v_fromDataKeys = v_part_5.clone();
+    v_called_6 = method_call(&v_fromDataKeys, &crate::lit!("equals"), &[v_toDataKeys.clone()], false, false, "fromDataKeys.equals")?;
+    v_sameKeys = v_called_6.clone();
+    return Ok({ let t = not(&V::Bool(truthy(&v_sameKeys))); if truthy(&t) { t } else { V::Bool(!strict_eq(&v_toIndex, &v_fromIndex)) } });
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// moveDraggedValue (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:12#moveDraggedValue
+pub fn p_moveDraggedValue_moveDraggedValue(bound: &[V], args: &[V]) -> R {
+    let mut v_store = arg(args, 0);
+    let v_fromKeys = args.get(1).unwrap_or(&V::Undef);
+    let v_fromIndex = args.get(2).unwrap_or(&V::Undef);
+    let v_toKeys = args.get(3).unwrap_or(&V::Undef);
+    let v_toIndex = args.get(4).unwrap_or(&V::Undef);
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_item: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    v_port_1 = adapters::port("immutable.push", &[(*v_fromKeys).clone(), (*v_fromIndex).clone()], "fromKeys.push")?;
+    v_port_2 = adapters::port("immutable.getIn", &[v_store.clone(), v_port_1.clone()], "store.getIn")?;
+    v_item = v_port_2.clone();
+    v_port_3 = adapters::port("immutable.updateIn", &[v_store.clone(), (*v_fromKeys).clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_160, vec![(*v_fromIndex).clone(), (*v_fromKeys).clone()], "")], "")?;
+    v_port_4 = adapters::port("immutable.updateIn", &[v_port_3.clone(), (*v_toKeys).clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_161, vec![(*v_toIndex).clone(), v_item.clone(), (*v_toKeys).clone()], "")], "")?;
+    v_store = v_port_4.clone();
+    return Ok(v_store.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// KitDndProvider_KitDndProvider_lambda_155 (packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx)
+/// @origin @ui-schema/kit-dnd@0.0.0/KitDndProvider/KitDndProvider.tsx:23#KitDndProvider_KitDndProvider_lambda_155
+pub fn p_KitDndProvider_KitDndProvider_lambda_155(bound: &[V], args: &[V]) -> R {
+    let mut v_onMove = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_scope = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    return Ok(obj(vec![("onMove", v_onMove.clone()), ("scope", v_scope.clone())]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
 /// useDraggable_useDraggable_lambda_156 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:51#useDraggable_useDraggable_lambda_156
 pub fn p_useDraggable_useDraggable_lambda_156(bound: &[V], args: &[V]) -> R {
@@ -549,6 +654,90 @@ pub fn p_useDraggable_useDraggable_lambda_157(bound: &[V], args: &[V]) -> R {
     let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_disableDrag = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
     return Ok(obj(vec![("type", (if truthy(&V::Bool(truthy(&v_localScope))) { v_localScope.clone() } else { (if truthy(&V::Bool(truthy(&v_scope))) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("item", merge_maps(&arr(vec![v_item.clone()]))?), ("collect", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_281, vec![], "collect")), ("canDrag", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_282, vec![v_disableDrag.clone()], "canDrag")), ("isDragging", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_283, vec![v_item.clone()], "isDragging"))]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// useOnIntent_useOnIntent_lambda_158 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:29#useOnIntent_useOnIntent_lambda_158
+pub fn p_useOnIntent_useOnIntent_lambda_158(bound: &[V], args: &[V]) -> R {
+    let mut v_cb = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_initialHoverClientOffset = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_cols = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
+    let mut v_edgeSize = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
+    return Ok(proc_value(p_useOnIntent_useOnIntent_lambda_158_lambda_284, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone(), v_cb.clone()], ""));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// addNestKey_addNestKey_lambda_159 (packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/addNestKey/addNestKey.ts:6#addNestKey_addNestKey_lambda_159
+pub fn p_addNestKey_addNestKey_lambda_159(bound: &[V], args: &[V]) -> R {
+    let mut v_nk = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_sk = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
+    let mut v_nestKey = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    v_port_1 = adapters::port("immutable.List", &[arr(vec![v_nestKey.clone()])], "List")?;
+    v_port_2 = adapters::port("immutable.concat", &[v_nk.clone(), v_sk.clone(), v_port_1.clone()], "nk.concat")?;
+    return Ok(v_port_2.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// moveDraggedValue_moveDraggedValue_lambda_160 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:26#moveDraggedValue_moveDraggedValue_lambda_160
+pub fn p_moveDraggedValue_moveDraggedValue_lambda_160(bound: &[V], args: &[V]) -> R {
+    let mut v_list = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_fromIndex = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_fromKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    if truthy(&is_undefined(&v_list)) {
+        v_port_1 = adapters::port("immutable.List", &[], "List")?;
+        v_list = v_port_1.clone();
+    }
+    if truthy(&has_property(&v_list, &crate::lit!("splice"))?) {
+        v_port_2 = adapters::port("immutable.splice", &[v_list.clone(), v_fromIndex.clone(), n(1.0_f64)], "list.splice")?;
+        return Ok(v_port_2.clone());
+    } else {
+        v_port_3 = adapters::port("immutable.push", &[v_fromKeys.clone(), v_fromIndex.clone()], "fromKeys.push")?;
+        v_port_4 = adapters::port("immutable.toJS", &[v_port_3.clone()], "")?;
+        v_port_5 = adapters::port("js.new.Error", &[add(&crate::lit!("try to move item from list, which is not of type list "), &string_join(&v_port_4, &crate::lit!("."))?)?], "")?;
+        return Err(v_port_5.clone());
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// moveDraggedValue_moveDraggedValue_lambda_161 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
+/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:38#moveDraggedValue_moveDraggedValue_lambda_161
+pub fn p_moveDraggedValue_moveDraggedValue_lambda_161(bound: &[V], args: &[V]) -> R {
+    let mut v_list = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_toIndex = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
+    let mut v_toKeys = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    if truthy(&is_undefined(&v_list)) {
+        v_port_1 = adapters::port("immutable.List", &[], "List")?;
+        v_list = v_port_1.clone();
+    }
+    if truthy(&has_property(&v_list, &crate::lit!("splice"))?) {
+        v_port_2 = adapters::port("immutable.splice", &[v_list.clone(), v_toIndex.clone(), n(0.0_f64), v_item.clone()], "list.splice")?;
+        return Ok(v_port_2.clone());
+    } else {
+        v_port_3 = adapters::port("immutable.push", &[v_toKeys.clone(), v_toIndex.clone()], "toKeys.push")?;
+        v_port_4 = adapters::port("immutable.toJS", &[v_port_3.clone()], "")?;
+        v_port_5 = adapters::port("js.new.Error", &[add(&crate::lit!("try to move item to list, which is not of type list "), &string_join(&v_port_4, &crate::lit!("."))?)?], "")?;
+        return Err(v_port_5.clone());
+    }
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -636,9 +825,20 @@ pub fn p_useDraggable_useDraggable_lambda_157_lambda_281(bound: &[V], args: &[V]
     Ok(V::Undef)
 }
 
+
+#[inline]
+fn native_p_useDraggable_useDraggable_lambda_157_lambda_282(a0: bool) -> bool {
+    (!a0)
+}
 /// useDraggable_useDraggable_lambda_157_lambda_282 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:90#useDraggable_useDraggable_lambda_157_lambda_282
 pub fn p_useDraggable_useDraggable_lambda_157_lambda_282(bound: &[V], args: &[V]) -> R {
+    if bound.is_empty() {
+        if let Some(out) = (|| -> Option<bool> {
+        let a0: bool = match args.get(0)? { V::Bool(v) => *v, _ => return None };
+        Some(native_p_useDraggable_useDraggable_lambda_157_lambda_282(a0))
+        })() { return Ok(V::Bool(out)); }
+    }
     let mut v_disableDrag = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     return Ok(not(&V::Bool(truthy(&v_disableDrag))));
     #[allow(unreachable_code)]
@@ -701,48 +901,6 @@ pub fn p_useDraggable_useDraggable_lambda_157_lambda_283(bound: &[V], args: &[V]
         }
         return Ok(v_t_14.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// useOnIntent (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:21#useOnIntent
-pub fn p_useOnIntent_useOnIntent(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_cols: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
-    let mut v_edgeSize: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_initialHoverClientOffset: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    let mut v_onIntent: V = V::Undef;
-    if truthy(&is_undefined(&v_arg_0)) {
-        v_arg_0 = obj(vec![]);
-    }
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("cols"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("cols"))?;
-    v_cols = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("edgeSize"))?;
-    v_edgeSize = v_part_3.clone();
-    v_port_4 = adapters::port("react.useRef", &[V::Undef], "React.useRef")?;
-    v_initialHoverClientOffset = v_port_4.clone();
-    v_port_5 = adapters::port("react.useCallback", &[proc_value(p_useOnIntent_useOnIntent_lambda_158, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone()], ""), arr(vec![v_cols.clone(), v_edgeSize.clone()])], "React.useCallback")?;
-    v_onIntent = v_port_5.clone();
-    return Ok(obj(vec![("onIntent", v_onIntent.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// useOnIntent_useOnIntent_lambda_158 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:29#useOnIntent_useOnIntent_lambda_158
-pub fn p_useOnIntent_useOnIntent_lambda_158(bound: &[V], args: &[V]) -> R {
-    let mut v_cb = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_initialHoverClientOffset = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_cols = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
-    let mut v_edgeSize = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
-    return Ok(proc_value(p_useOnIntent_useOnIntent_lambda_158_lambda_284, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone(), v_cb.clone()], ""));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -884,153 +1042,6 @@ pub fn p_useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353(bound: &[V], a
     Ok(V::Undef)
 }
 
-/// addNestKey (packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/addNestKey/addNestKey.ts:3#addNestKey
-pub fn p_addNestKey_addNestKey(bound: &[V], args: &[V]) -> R {
-    let v_nestKey = args.get(0).unwrap_or(&V::Undef);
-    let v_keys = args.get(1).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_t_3: V = V::Undef;
-    if truthy(&V::Bool(truthy(v_nestKey))) {
-        v_port_1 = adapters::port("immutable.List", &[arr(vec![])], "List")?;
-        v_port_2 = adapters::port("immutable.reduce", &[(*v_keys).clone(), proc_value(p_addNestKey_addNestKey_lambda_159, vec![(*v_nestKey).clone()], ""), v_port_1.clone()], "keys.reduce")?;
-        v_t_3 = v_port_2.clone();
-    } else {
-        v_t_3 = (*v_keys).clone();
-    }
-    return Ok(v_t_3.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// addNestKey_addNestKey_lambda_159 (packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/addNestKey/addNestKey.ts:6#addNestKey_addNestKey_lambda_159
-pub fn p_addNestKey_addNestKey_lambda_159(bound: &[V], args: &[V]) -> R {
-    let mut v_nk = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_sk = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
-    let mut v_nestKey = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    v_port_1 = adapters::port("immutable.List", &[arr(vec![v_nestKey.clone()])], "List")?;
-    v_port_2 = adapters::port("immutable.concat", &[v_nk.clone(), v_sk.clone(), v_port_1.clone()], "nk.concat")?;
-    return Ok(v_port_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// checkIsOtherTarget (packages/kit-dnd/src/Utils/checkIsOtherTarget/checkIsOtherTarget.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/checkIsOtherTarget/checkIsOtherTarget.ts:3#checkIsOtherTarget
-pub fn p_checkIsOtherTarget_checkIsOtherTarget(bound: &[V], args: &[V]) -> R {
-    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_toIndex: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
-    let mut v_toDataKeys: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
-    let mut v_fromIndex: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
-    let mut v_fromDataKeys: V = V::Undef;
-    let mut v_called_6: V = V::Undef;
-    let mut v_sameKeys: V = V::Undef;
-    v_check_1 = destructure(v_arg_0, &crate::lit!("toIndex"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("toIndex"))?;
-    v_toIndex = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("toDataKeys"))?;
-    v_toDataKeys = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("fromIndex"))?;
-    v_fromIndex = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("fromDataKeys"))?;
-    v_fromDataKeys = v_part_5.clone();
-    v_called_6 = method_call(&v_fromDataKeys, &crate::lit!("equals"), &[v_toDataKeys.clone()], false, false, "fromDataKeys.equals")?;
-    v_sameKeys = v_called_6.clone();
-    return Ok({ let t = not(&V::Bool(truthy(&v_sameKeys))); if truthy(&t) { t } else { V::Bool(!strict_eq(&v_toIndex, &v_fromIndex)) } });
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// moveDraggedValue (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:12#moveDraggedValue
-pub fn p_moveDraggedValue_moveDraggedValue(bound: &[V], args: &[V]) -> R {
-    let mut v_store = arg(args, 0);
-    let v_fromKeys = args.get(1).unwrap_or(&V::Undef);
-    let v_fromIndex = args.get(2).unwrap_or(&V::Undef);
-    let v_toKeys = args.get(3).unwrap_or(&V::Undef);
-    let v_toIndex = args.get(4).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_item: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    v_port_1 = adapters::port("immutable.push", &[(*v_fromKeys).clone(), (*v_fromIndex).clone()], "fromKeys.push")?;
-    v_port_2 = adapters::port("immutable.getIn", &[v_store.clone(), v_port_1.clone()], "store.getIn")?;
-    v_item = v_port_2.clone();
-    v_port_3 = adapters::port("immutable.updateIn", &[v_store.clone(), (*v_fromKeys).clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_160, vec![(*v_fromIndex).clone(), (*v_fromKeys).clone()], "")], "")?;
-    v_port_4 = adapters::port("immutable.updateIn", &[v_port_3.clone(), (*v_toKeys).clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_161, vec![(*v_toIndex).clone(), v_item.clone(), (*v_toKeys).clone()], "")], "")?;
-    v_store = v_port_4.clone();
-    return Ok(v_store.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// moveDraggedValue_moveDraggedValue_lambda_160 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:26#moveDraggedValue_moveDraggedValue_lambda_160
-pub fn p_moveDraggedValue_moveDraggedValue_lambda_160(bound: &[V], args: &[V]) -> R {
-    let mut v_list = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_fromIndex = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_fromKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    if truthy(&is_undefined(&v_list)) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_list = v_port_1.clone();
-    }
-    if truthy(&has_property(&v_list, &crate::lit!("splice"))?) {
-        v_port_2 = adapters::port("immutable.splice", &[v_list.clone(), v_fromIndex.clone(), n(1.0_f64)], "list.splice")?;
-        return Ok(v_port_2.clone());
-    } else {
-        v_port_3 = adapters::port("immutable.push", &[v_fromKeys.clone(), v_fromIndex.clone()], "fromKeys.push")?;
-        v_port_4 = adapters::port("immutable.toJS", &[v_port_3.clone()], "")?;
-        v_port_5 = adapters::port("js.new.Error", &[add(&crate::lit!("try to move item from list, which is not of type list "), &string_join(&v_port_4, &crate::lit!("."))?)?], "")?;
-        return Err(v_port_5.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// moveDraggedValue_moveDraggedValue_lambda_161 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
-/// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:38#moveDraggedValue_moveDraggedValue_lambda_161
-pub fn p_moveDraggedValue_moveDraggedValue_lambda_161(bound: &[V], args: &[V]) -> R {
-    let mut v_list = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_toIndex = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
-    let mut v_toKeys = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    if truthy(&is_undefined(&v_list)) {
-        v_port_1 = adapters::port("immutable.List", &[], "List")?;
-        v_list = v_port_1.clone();
-    }
-    if truthy(&has_property(&v_list, &crate::lit!("splice"))?) {
-        v_port_2 = adapters::port("immutable.splice", &[v_list.clone(), v_toIndex.clone(), n(0.0_f64), v_item.clone()], "list.splice")?;
-        return Ok(v_port_2.clone());
-    } else {
-        v_port_3 = adapters::port("immutable.push", &[v_toKeys.clone(), v_toIndex.clone()], "toKeys.push")?;
-        v_port_4 = adapters::port("immutable.toJS", &[v_port_3.clone()], "")?;
-        v_port_5 = adapters::port("js.new.Error", &[add(&crate::lit!("try to move item to list, which is not of type list "), &string_join(&v_port_4, &crate::lit!("."))?)?], "")?;
-        return Err(v_port_5.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
 /// every process by its model id, with its parameter names
 pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
     match id {
@@ -1041,31 +1052,39 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "KitDndProvider_KitDndProviderContext_value" => Some((p_KitDndProvider_KitDndProviderContext_value as ProcFn, &[])),
         "KitDndProvider_useKitDnd" => Some((p_KitDndProvider_useKitDnd as ProcFn, &[])),
         "KitDndProvider_KitDndProvider" => Some((p_KitDndProvider_KitDndProvider as ProcFn, &["arg_0"])),
-        "KitDndProvider_KitDndProvider_lambda_155" => Some((p_KitDndProvider_KitDndProvider_lambda_155 as ProcFn, &["onMove", "scope"])),
         "useDraggable_useDraggable" => Some((p_useDraggable_useDraggable as ProcFn, &["arg_0"])),
+        "useOnIntent_useOnIntent" => Some((p_useOnIntent_useOnIntent as ProcFn, &["arg_0"])),
+        "addNestKey_addNestKey" => Some((p_addNestKey_addNestKey as ProcFn, &["nestKey", "keys"])),
+        "checkIsOtherTarget_checkIsOtherTarget" => Some((p_checkIsOtherTarget_checkIsOtherTarget as ProcFn, &["arg_0"])),
+        "moveDraggedValue_moveDraggedValue" => Some((p_moveDraggedValue_moveDraggedValue as ProcFn, &["store", "fromKeys", "fromIndex", "toKeys", "toIndex"])),
+        "KitDndProvider_KitDndProvider_lambda_155" => Some((p_KitDndProvider_KitDndProvider_lambda_155 as ProcFn, &["onMove", "scope"])),
         "useDraggable_useDraggable_lambda_156" => Some((p_useDraggable_useDraggable_lambda_156 as ProcFn, &["localScope", "scope", "item", "allowedTypes", "onMove", "refRoot"])),
         "useDraggable_useDraggable_lambda_157" => Some((p_useDraggable_useDraggable_lambda_157 as ProcFn, &["localScope", "scope", "item", "disableDrag"])),
+        "useOnIntent_useOnIntent_lambda_158" => Some((p_useOnIntent_useOnIntent_lambda_158 as ProcFn, &["cb", "initialHoverClientOffset", "cols", "edgeSize"])),
+        "addNestKey_addNestKey_lambda_159" => Some((p_addNestKey_addNestKey_lambda_159 as ProcFn, &["nk", "sk", "nestKey"])),
+        "moveDraggedValue_moveDraggedValue_lambda_160" => Some((p_moveDraggedValue_moveDraggedValue_lambda_160 as ProcFn, &["list", "fromIndex", "fromKeys"])),
+        "moveDraggedValue_moveDraggedValue_lambda_161" => Some((p_moveDraggedValue_moveDraggedValue_lambda_161 as ProcFn, &["list", "toIndex", "item", "toKeys"])),
         "useDraggable_useDraggable_lambda_156_lambda_278" => Some((p_useDraggable_useDraggable_lambda_156_lambda_278 as ProcFn, &["monitor"])),
         "useDraggable_useDraggable_lambda_156_lambda_279" => Some((p_useDraggable_useDraggable_lambda_156_lambda_279 as ProcFn, &["fromItem", "monitor", "item", "allowedTypes"])),
         "useDraggable_useDraggable_lambda_156_lambda_280" => Some((p_useDraggable_useDraggable_lambda_156_lambda_280 as ProcFn, &["fromItem", "monitor", "onMove", "refRoot", "item"])),
         "useDraggable_useDraggable_lambda_157_lambda_281" => Some((p_useDraggable_useDraggable_lambda_157_lambda_281 as ProcFn, &["monitor"])),
         "useDraggable_useDraggable_lambda_157_lambda_282" => Some((p_useDraggable_useDraggable_lambda_157_lambda_282 as ProcFn, &["disableDrag"])),
         "useDraggable_useDraggable_lambda_157_lambda_283" => Some((p_useDraggable_useDraggable_lambda_157_lambda_283 as ProcFn, &["monitor", "item"])),
-        "useOnIntent_useOnIntent" => Some((p_useOnIntent_useOnIntent as ProcFn, &["arg_0"])),
-        "useOnIntent_useOnIntent_lambda_158" => Some((p_useOnIntent_useOnIntent_lambda_158 as ProcFn, &["cb", "initialHoverClientOffset", "cols", "edgeSize"])),
         "useOnIntent_useOnIntent_lambda_158_lambda_284" => Some((p_useOnIntent_useOnIntent_lambda_158_lambda_284 as ProcFn, &["details", "initialHoverClientOffset", "cols", "edgeSize", "cb"])),
         "useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353" => Some((p_useOnIntent_useOnIntent_lambda_158_lambda_284_lambda_353 as ProcFn, &["keys", "ix", "initialHoverClientOffset", "clientOffset", "fromItem", "toDataKeys", "toIndex"])),
-        "addNestKey_addNestKey" => Some((p_addNestKey_addNestKey as ProcFn, &["nestKey", "keys"])),
-        "addNestKey_addNestKey_lambda_159" => Some((p_addNestKey_addNestKey_lambda_159 as ProcFn, &["nk", "sk", "nestKey"])),
-        "checkIsOtherTarget_checkIsOtherTarget" => Some((p_checkIsOtherTarget_checkIsOtherTarget as ProcFn, &["arg_0"])),
-        "moveDraggedValue_moveDraggedValue" => Some((p_moveDraggedValue_moveDraggedValue as ProcFn, &["store", "fromKeys", "fromIndex", "toKeys", "toIndex"])),
-        "moveDraggedValue_moveDraggedValue_lambda_160" => Some((p_moveDraggedValue_moveDraggedValue_lambda_160 as ProcFn, &["list", "fromIndex", "fromKeys"])),
-        "moveDraggedValue_moveDraggedValue_lambda_161" => Some((p_moveDraggedValue_moveDraggedValue_lambda_161 as ProcFn, &["list", "toIndex", "item", "toKeys"])),
         _ => None,
     }
 }
 
 
+
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
+}
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live

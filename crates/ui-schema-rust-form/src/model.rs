@@ -183,7 +183,7 @@ pub fn p_ao_screen_host_src_index_Screen(bound: &[V], args: &[V]) -> R {
 }
 
 /// __package_dictionary (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:144#__package_dictionary (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:150#__package_dictionary (made once)
 pub fn p_ao_screen_host_src_index___package_dictionary_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -221,7 +221,7 @@ pub fn p_ao_screen_host_src_index___package_dictionary_value(bound: &[V], args: 
 }
 
 /// __package_engine (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:200#__package_engine (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:206#__package_engine (made once)
 pub fn p_ao_screen_host_src_index___package_engine_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -457,7 +457,7 @@ pub fn p_ao_screen_host_src_index___package_engine_value(bound: &[V], args: &[V]
 }
 
 /// __package_ds_material (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:253#__package_ds_material (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:259#__package_ds_material (made once)
 pub fn p_ao_screen_host_src_index___package_ds_material_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -743,7 +743,7 @@ pub fn p_ao_screen_host_src_index___package_ds_material_value(bound: &[V], args:
 }
 
 /// __package_pro (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:255#__package_pro (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:261#__package_pro (made once)
 pub fn p_ao_screen_host_src_index___package_pro_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index___package_pro_value"))?) {
@@ -757,7 +757,7 @@ pub fn p_ao_screen_host_src_index___package_pro_value(bound: &[V], args: &[V]) -
 }
 
 /// __package_kit_dnd (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:266#__package_kit_dnd (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:272#__package_kit_dnd (made once)
 pub fn p_ao_screen_host_src_index___package_kit_dnd_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -775,7 +775,7 @@ pub fn p_ao_screen_host_src_index___package_kit_dnd_value(bound: &[V], args: &[V
 }
 
 /// __package_material_pickers (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:270#__package_material_pickers (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:276#__package_material_pickers (made once)
 pub fn p_ao_screen_host_src_index___package_material_pickers_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_src_index___package_material_pickers_value"))?) {
@@ -789,7 +789,7 @@ pub fn p_ao_screen_host_src_index___package_material_pickers_value(bound: &[V], 
 }
 
 /// __package_material_dnd (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:284#__package_material_dnd (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:290#__package_material_dnd (made once)
 pub fn p_ao_screen_host_src_index___package_material_dnd_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -847,7 +847,7 @@ pub fn p_ao_screen_host_src_index___package_material_dnd_value(bound: &[V], args
 }
 
 /// __package_ds_bootstrap (made once)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:301#__package_ds_bootstrap (made once)
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:307#__package_ds_bootstrap (made once)
 pub fn p_ao_screen_host_src_index___package_ds_bootstrap_value(bound: &[V], args: &[V]) -> R {
     let mut v_value_1: V = V::Undef;
     let mut v_value_2: V = V::Undef;
@@ -923,38 +923,49 @@ pub fn p_ao_screen_host_src_index___package_ds_bootstrap_value(bound: &[V], args
 }
 
 /// ao_screen_host_src_index_Screen_lambda_1 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:110#ao_screen_host_src_index_Screen_lambda_1
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:112#ao_screen_host_src_index_Screen_lambda_1
 pub fn p_ao_screen_host_src_index_Screen_lambda_1(bound: &[V], args: &[V]) -> R {
     let mut v_screen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_t_2: V = V::Undef;
     let mut v_t_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
     let mut v_r_3: V = V::Undef;
-    v_t_1 = member(&v_screen, &crate::lit!("data"))?;
-    v_r_2 = match v_t_1 {
-        V::Arr(_) | V::Obj(_) => p_createMap_createOrdered(&[], &[v_t_1.clone()])?,
-        V::Undef | V::Null => {
-            let schema = member(&v_screen, &crate::lit!("schema"))?;
-            let kind = member(&schema, &crate::lit!("type"))?;
-            match &kind {
-                V::Str(t) if &**t == "boolean" => {
-                    match member(&schema, &crate::lit!("default"))? {
-                        V::Bool(value) => V::Bool(value),
-                        _ => V::Bool(false),
-                    }
-                }
-                _ => p_createMap_createOrdered(&[], &[obj(vec![])])?,
+    let mut v_t_8: V = V::Undef;
+    let mut v_opt_4: V = V::Undef;
+    let mut v_t_6: V = V::Undef;
+    let mut v_r_5: V = V::Undef;
+    let mut v_t_7: V = V::Undef;
+    let mut v_r_9: V = V::Undef;
+    v_t_2 = V::Bool(strict_eq(&kind_of(&member(&v_screen, &crate::lit!("data"))?), &crate::lit!("list")));
+    if truthy(&not(&v_t_2)) {
+        v_t_1 = member(&v_screen, &crate::lit!("data"))?;
+        v_t_2 = (if truthy(&V::Bool(truthy(&v_t_1))) { V::Bool(strict_eq(&type_of(&member(&v_screen, &crate::lit!("data"))?), &crate::lit!("object"))) } else { v_t_1.clone() });
+    }
+    if truthy(&V::Bool(truthy(&v_t_2))) {
+        v_r_3 = p_createMap_createOrdered(&[], &[member(&v_screen, &crate::lit!("data"))?])?;
+        v_t_8 = v_r_3.clone();
+    } else {
+        if truthy(&{ let t = is_undefined(&member(&v_screen, &crate::lit!("data"))?); if truthy(&t) { t } else { V::Bool(strict_eq(&member(&v_screen, &crate::lit!("data"))?, &V::Null)) } }) {
+            v_opt_4 = member(&v_screen, &crate::lit!("schema"))?;
+            if truthy(&V::Bool(strict_eq(&(if truthy(&{ let t = V::Bool(strict_eq(&v_opt_4, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_opt_4) } }) { V::Undef } else { member(&v_opt_4, &crate::lit!("type"))? }), &crate::lit!("boolean")))) {
+                v_t_6 = (if truthy(&V::Bool(strict_eq(&type_of(&member(&member(&v_screen, &crate::lit!("schema"))?, &crate::lit!("default"))?), &crate::lit!("boolean")))) { member(&member(&v_screen, &crate::lit!("schema"))?, &crate::lit!("default"))? } else { V::Bool(false) });
+            } else {
+                v_r_5 = p_createMap_createOrdered(&[], &[obj(vec![])])?;
+                v_t_6 = v_r_5.clone();
             }
+            v_t_7 = v_t_6.clone();
+        } else {
+            v_t_7 = member(&v_screen, &crate::lit!("data"))?;
         }
-        _ => v_t_1.clone(),
-    };
-    v_r_3 = p_UIStore_createStore(&[], &[v_r_2.clone()])?;
-    return Ok(v_r_3.clone());
+        v_t_8 = v_t_7.clone();
+    }
+    v_r_9 = p_UIStore_createStore(&[], &[v_t_8.clone()])?;
+    return Ok(v_r_9.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
 /// ao_screen_host_src_index_Screen_lambda_2 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:111#ao_screen_host_src_index_Screen_lambda_2
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:117#ao_screen_host_src_index_Screen_lambda_2
 pub fn p_ao_screen_host_src_index_Screen_lambda_2(bound: &[V], args: &[V]) -> R {
     let mut v_screen = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
     let mut v_r_1: V = V::Undef;
@@ -965,7 +976,7 @@ pub fn p_ao_screen_host_src_index_Screen_lambda_2(bound: &[V], args: &[V]) -> R 
 }
 
 /// ao_screen_host_src_index_Screen_lambda_3 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:112#ao_screen_host_src_index_Screen_lambda_3
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:118#ao_screen_host_src_index_Screen_lambda_3
 pub fn p_ao_screen_host_src_index_Screen_lambda_3(bound: &[V], args: &[V]) -> R {
     let mut v_actions = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_setStore = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
@@ -1128,7 +1139,7 @@ pub fn p_ao_screen_host_src_index_DndScreen(bound: &[V], args: &[V]) -> R {
 }
 
 /// ao_screen_host_src_index_Screen_lambda_3_lambda_4 (packages/ao-screen-host/src/index.tsx)
-/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:112#ao_screen_host_src_index_Screen_lambda_3_lambda_4
+/// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:118#ao_screen_host_src_index_Screen_lambda_3_lambda_4
 pub fn p_ao_screen_host_src_index_Screen_lambda_3_lambda_4(bound: &[V], args: &[V]) -> R {
     let mut v_prev = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut v_actions = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
@@ -1291,6 +1302,14 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
 }
 
 
+
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
+}
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live

@@ -5,7 +5,7 @@
 //! the root element and hands it to the egui adapter; every widget, plugin and validator under it is translated code.
 use crate::adapters;
 use crate::rt::{self, V};
-use crate::support::{Error, Result, Value};
+use crate::support::{Error, Key, Result, Value};
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -50,8 +50,64 @@ impl Form {
     pub fn values(&self) -> Value { self.values.borrow().clone() }
     /// The form's validity now, as UI Schema's store keeps it: per field (by its keys) `__valid` and `errors`, plain JSON.
     pub fn validity(&self) -> Value { self.validity.borrow().clone() }
-    /// Whether every field is valid now (no `"__valid": false` anywhere in [`Form::validity`]).
-    pub fn is_valid(&self) -> bool { !self.validity.borrow().to_json().replace(' ', "").contains("\"__valid\":false") }
+    /// Whether every field is valid now: no node of [`Form::validity`] has `valid: false` (the root's own `valid`
+    /// stays `true` while a child is invalid, so the whole tree is read).
+    pub fn is_valid(&self) -> bool { !walk_invalid(&self.validity.borrow().0) }
+    /// Every validation error now, field by field in the schema's order: where it is (`path`, and
+    /// [`FieldError::pointer`] as a JSON Pointer), the validator's error name (`"min-length"`, `"required"`, ...: the
+    /// keys ds-material's messages are looked up by) and its `context` (such as `{"min": 3}`).
+    pub fn errors(&self) -> Vec<FieldError> {
+        let mut out = Vec::new();
+        collect_errors(&self.validity.borrow().0, &mut Vec::new(), &mut out);
+        out
+    }
+    /// The errors of one field (by its path), empty when it is valid.
+    pub fn errors_at<K: Into<Key>>(&self, path: impl IntoIterator<Item = K>) -> Vec<FieldError> {
+        let want: Vec<Key> = path.into_iter().map(Into::into).collect();
+        self.errors().into_iter().filter(|e| e.path == want).collect()
+    }
+}
+
+/// One validation error of one field, read from the store's validity.
+#[derive(Clone, Debug, PartialEq)]
+pub struct FieldError {
+    /// the field's keys from the form's root (property names and array indexes)
+    pub path: Vec<Key>,
+    /// the validator's error name, such as `"min-length"`, `"required"` or `"type"`
+    pub error: String,
+    /// details the message is filled from, such as `{"min": 3}` (`null` when the validator gave none)
+    pub context: Value,
+}
+
+impl FieldError {
+    /// The field's path as a JSON Pointer (`""` for the root, `"/tags/0"` for the first tag).
+    pub fn pointer(&self) -> String {
+        self.path.iter().map(|k| match k { Key::Name(t) => format!("/{}", t.replace('~', "~0").replace('/', "~1")), Key::Index(i) => format!("/{i}") }).collect()
+    }
+}
+
+/// the children of a validity node, keyed by property name (object) or index (array)
+fn children(node: &V) -> Vec<(Key, V)> {
+    match rt::property(node, &rt::s("children")).unwrap_or(V::Undef) {
+        V::Obj(o) => { let o = o.borrow(); o.keys.iter().cloned().zip(o.vals.iter().cloned()).map(|(k, v)| (Key::Name(k.to_string()), v)).collect() }
+        V::Arr(xs) => xs.borrow().iter().cloned().enumerate().map(|(i, v)| (Key::Index(i as f64), v)).collect(),
+        _ => vec![],
+    }
+}
+
+fn walk_invalid(node: &V) -> bool {
+    matches!(rt::property(node, &rt::s("valid")), Ok(V::Bool(false))) || children(node).iter().any(|(_, c)| walk_invalid(c))
+}
+
+fn collect_errors(node: &V, path: &mut Vec<Key>, out: &mut Vec<FieldError>) {
+    if let Ok(V::Arr(errs)) = rt::property(node, &rt::s("errors")) {
+        for e in errs.borrow().iter() {
+            let error = match rt::property(e, &rt::s("error")) { Ok(V::Str(t)) => t.to_string(), _ => continue };
+            let context = Value(match rt::property(e, &rt::s("context")) { Ok(V::Undef) | Err(_) => V::Null, Ok(c) => c });
+            out.push(FieldError { path: path.clone(), error, context });
+        }
+    }
+    for (k, c) in children(node) { path.push(k); collect_errors(&c, path, out); path.pop(); }
 }
 
 impl Drop for Form {
@@ -106,7 +162,7 @@ mod interactions {
         let space: &[&str] = &["key", "First", "Space"];
         let down: &[&str] = &["key", "First", "ArrowDown"];
         let original = play(demo, &[]);
-        let expected = r#"[{"headline":"Second","content":"two"},{"headline":"First","content":"one"}]"#;
+        let expected = r#"[{"_bid":"item-b","headline":"Second","content":"two"},{"_bid":"item-a","headline":"First","content":"one"}]"#;
         assert_eq!(play(demo, &[drag, drop]), expected);
         assert_eq!(play(demo, &[drag, over, drop]), expected);
         assert_eq!(play(demo, &[space, down, space]), expected);

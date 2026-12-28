@@ -79,8 +79,8 @@
       "package": "@ui-schema/dictionary",
       "crate": "ui-schema-rust-dictionary",
       "tests": {
-        "ours": null,
-        "of": null
+        "ours": 0,
+        "of": 0
       },
       "exports": {
         "ours": 7,
@@ -104,8 +104,8 @@
       "package": "@ui-schema/react",
       "crate": "ui-schema-rust-engine",
       "tests": {
-        "ours": null,
-        "of": null
+        "ours": 190,
+        "of": 190
       },
       "exports": {
         "ours": 115,
@@ -129,8 +129,8 @@
       "package": "@ui-schema/ds-material",
       "crate": "ui-schema-rust-ds-material",
       "tests": {
-        "ours": null,
-        "of": null
+        "ours": 51,
+        "of": 68
       },
       "exports": {
         "ours": 134,
@@ -154,8 +154,8 @@
       "package": "@ui-schema/pro",
       "crate": "ui-schema-rust-pro",
       "tests": {
-        "ours": null,
-        "of": null
+        "ours": 0,
+        "of": 0
       },
       "exports": {
         "ours": 4,
@@ -179,8 +179,8 @@
       "package": "@ui-schema/kit-dnd",
       "crate": "ui-schema-rust-kit-dnd",
       "tests": {
-        "ours": null,
-        "of": null
+        "ours": 13,
+        "of": 13
       },
       "exports": {
         "ours": 12,
@@ -204,8 +204,8 @@
       "package": "@ui-schema/material-pickers",
       "crate": "ui-schema-rust-material-pickers",
       "tests": {
-        "ours": null,
-        "of": null
+        "ours": 0,
+        "of": 0
       },
       "exports": {
         "ours": 3,
@@ -229,8 +229,8 @@
       "package": "@ui-schema/material-dnd",
       "crate": "ui-schema-rust-material-dnd",
       "tests": {
-        "ours": null,
-        "of": null
+        "ours": 0,
+        "of": 0
       },
       "exports": {
         "ours": 22,
@@ -254,8 +254,8 @@
       "package": "@ui-schema/ds-bootstrap",
       "crate": "ui-schema-rust-ds-bootstrap",
       "tests": {
-        "ours": null,
-        "of": null
+        "ours": 8,
+        "of": 8
       },
       "exports": {
         "ours": 31,
@@ -303,30 +303,225 @@
       "package": "@ui-schema/json-pointer",
       "cases": 59,
       "tests": 59,
-      "skipped": {}
+      "skipped": {},
+      "recorded": null
     },
     {
       "package": "@ui-schema/ui-schema",
       "cases": 334,
       "tests": 334,
-      "skipped": {}
+      "skipped": {},
+      "recorded": {
+        "calls": 379,
+        "tests": 201,
+        "skipped": {
+          "passes a recorded map value, which the recording can't build again": 3,
+          "passes a value the recording host's maker schemaLocationPointer builds, not data": 47,
+          "passes a value the recording host's maker BranchType builds, not data": 10,
+          "passes a value the recording host's maker isEqual builds, not data": 2,
+          "passes a value the recording host's maker lastObject builds, not data": 47,
+          "passes a value the recording host's maker currentObject builds, not data": 9,
+          "passes the test's function validate": 2,
+          "passes a value the recording host's maker walkHandlers builds, not data": 2,
+          "passes a value the recording host's maker walkRoot builds, not data": 47,
+          "passes a value the recording host's maker walkContext builds, not data": 9
+        }
+      }
     },
     {
       "package": "@ui-schema/json-schema",
       "cases": 661,
       "tests": 661,
-      "skipped": {}
+      "skipped": {},
+      "recorded": {
+        "calls": 650,
+        "tests": 124,
+        "skipped": {
+          "passes a value the recording host's maker pluginProps builds, not data": 38,
+          "passes a value the recording host's maker vParams builds, not data": 12,
+          "passes a value the recording host's maker vItems builds, not data": 63,
+          "passes a value the recording host's maker vSchema builds, not data": 201,
+          "passes the test's function validate": 5,
+          "passes a value the recording host's maker vValue builds, not data": 36,
+          "the export oneOfValidator has no translated function": 81,
+          "passes a value the recording host's maker inheritProps builds, not data": 2,
+          "passes a value the recording host's maker inheritKeys builds, not data": 47,
+          "passes a value the recording host's maker inheritShould builds, not data": 9,
+          "passes a value the recording host's maker sortProps builds, not data": 32
+        }
+      }
+    },
+    {
+      "package": "@ui-schema/dictionary",
+      "cases": 0,
+      "tests": 0,
+      "skipped": {},
+      "recorded": {
+        "calls": 16,
+        "tests": 16,
+        "skipped": {}
+      }
+    },
+    {
+      "package": "@ui-schema/react",
+      "cases": 190,
+      "tests": 190,
+      "skipped": {},
+      "recorded": {
+        "calls": 1594,
+        "tests": 150,
+        "skipped": {
+          "a hook: called inside a component React renders": 157,
+          "a component rendered by React: compared by its rendered HTML, not as a call": 1166,
+          "the export SchemaRefPending has no translated function": 13,
+          "passes a recorded map value, which the recording can't build again": 20,
+          "passes a recorded element value, which the recording can't build again": 8,
+          "passes a value the recording host's maker validate builds, not data": 18,
+          "passes a value the recording host's maker Component builds, not data": 8,
+          "passes a value the recording host's maker WrappedComponent builds, not data": 4,
+          "passes a value the recording host's maker storeKeys builds, not data": 10,
+          "passes a value the recording host's maker store builds, not data": 36,
+          "passes a value the recording host's maker handlersMap builds, not data": 4
+        }
+      }
+    },
+    {
+      "package": "@ui-schema/ds-material",
+      "cases": 68,
+      "tests": 68,
+      "skipped": {},
+      "recorded": {
+        "calls": 4675,
+        "tests": 323,
+        "skipped": {
+          "a component rendered by React: compared by its rendered HTML, not as a call": 4271,
+          "passes a recorded element value, which the recording can't build again": 37,
+          "a hook: called inside a component React renders": 25,
+          "passes a recorded map value, which the recording can't build again": 8,
+          "passes the test's function ErrorFallback": 9,
+          "passes the test's function ancestor": 2
+        }
+      }
+    },
+    {
+      "package": "@ui-schema/pro",
+      "cases": 0,
+      "tests": 0,
+      "skipped": {},
+      "recorded": {
+        "calls": 192,
+        "tests": 40,
+        "skipped": {
+          "the export UIStorePro has no translated function": 128,
+          "a hook: called inside a component React renders": 24
+        }
+      }
+    },
+    {
+      "package": "@ui-schema/kit-dnd",
+      "cases": 13,
+      "tests": 13,
+      "skipped": {},
+      "recorded": {
+        "calls": 258,
+        "tests": 93,
+        "skipped": {
+          "a component rendered by React: compared by its rendered HTML, not as a call": 36,
+          "the original answers this call in more than one way": 1,
+          "a hook: called inside a component React renders": 128
+        }
+      }
+    },
+    {
+      "package": "@ui-schema/material-pickers",
+      "cases": 0,
+      "tests": 0,
+      "skipped": {},
+      "recorded": {
+        "calls": 299,
+        "tests": 0,
+        "skipped": {
+          "a component rendered by React: compared by its rendered HTML, not as a call": 273,
+          "a hook: called inside a component React renders": 1,
+          "the export schemaDatePickers has no translated function": 1,
+          "the export browserT has no translated function": 24
+        }
+      }
+    },
+    {
+      "package": "@ui-schema/material-dnd",
+      "cases": 0,
+      "tests": 0,
+      "skipped": {},
+      "recorded": {
+        "calls": 998,
+        "tests": 41,
+        "skipped": {
+          "a component rendered by React: compared by its rendered HTML, not as a call": 953,
+          "a hook: called inside a component React renders": 4
+        }
+      }
+    },
+    {
+      "package": "@ui-schema/ds-bootstrap",
+      "cases": 8,
+      "tests": 8,
+      "skipped": {},
+      "recorded": {
+        "calls": 789,
+        "tests": 337,
+        "skipped": {
+          "passes a recorded element value, which the recording can't build again": 47,
+          "passes a recorded map value, which the recording can't build again": 1,
+          "a component rendered by React: compared by its rendered HTML, not as a call": 404
+        }
+      }
     }
   ],
   "cargoTest": {
     "lib": {
-      "passed": 5,
+      "passed": 18,
       "failed": 0,
-      "ignored": 0
+      "ignored": 3
     },
     "ui_schema": {
       "passed": 334,
       "failed": 0,
+      "ignored": 0
+    },
+    "ui_schema_recorded": {
+      "passed": 201,
+      "failed": 0,
+      "ignored": 0
+    },
+    "dictionary": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "dictionary_recorded": {
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0
+    },
+    "ds_bootstrap": {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    },
+    "ds_bootstrap_recorded": {
+      "passed": 321,
+      "failed": 16,
+      "ignored": 0
+    },
+    "ds_material": {
+      "passed": 51,
+      "failed": 17,
+      "ignored": 0
+    },
+    "ds_material_recorded": {
+      "passed": 258,
+      "failed": 65,
       "ignored": 0
     },
     "a11y": {
@@ -580,12 +775,22 @@
       "ignored": 0
     },
     "typography": {
-      "passed": 14,
+      "passed": 15,
       "failed": 0,
       "ignored": 0
     },
+    "engine": {
+      "passed": 190,
+      "failed": 0,
+      "ignored": 0
+    },
+    "engine_recorded": {
+      "passed": 148,
+      "failed": 2,
+      "ignored": 0
+    },
     "screens": {
-      "passed": 1,
+      "passed": 2,
       "failed": 0,
       "ignored": 0
     },
@@ -599,81 +804,56 @@
       "failed": 0,
       "ignored": 0
     },
+    "json_schema_recorded": {
+      "passed": 124,
+      "failed": 0,
+      "ignored": 0
+    },
+    "kit_dnd": {
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    "kit_dnd_recorded": {
+      "passed": 64,
+      "failed": 29,
+      "ignored": 0
+    },
+    "material_dnd": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "material_dnd_recorded": {
+      "passed": 39,
+      "failed": 2,
+      "ignored": 0
+    },
+    "material_pickers": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "material_pickers_recorded": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "pro": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "pro_recorded": {
+      "passed": 40,
+      "failed": 0,
+      "ignored": 0
+    },
     "doc": {
       "passed": 0,
       "failed": 0,
       "ignored": 0
     }
   },
-  "writerGaps": 0,
-  "version": "0.1.9",
-  "writerRevision": "d740a04b11d80bc41390b19c40f806a5432a3a7a",
-  "translation": [
-    {
-      "id": "dictionary",
-      "processes": 43,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "ds-bootstrap",
-      "processes": 116,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "ds-material",
-      "processes": 344,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "json-pointer",
-      "processes": 8,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "json-schema",
-      "processes": 143,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "kit-dnd",
-      "processes": 27,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "material-dnd",
-      "processes": 128,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "material-pickers",
-      "processes": 40,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "pro",
-      "processes": 34,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "react",
-      "processes": 272,
-      "reader": 0,
-      "writer": 0
-    },
-    {
-      "id": "ui-schema",
-      "processes": 80,
-      "reader": 0,
-      "writer": 0
-    }
-  ]
+  "writerGaps": 0
 }

@@ -26,6 +26,8 @@ struct State {
     keys: Option<Option<usize>>,
 }
 thread_local! { static STATE: RefCell<State> = RefCell::new(State::default()); }
+/// forget a drag in progress (a new drive or an unmount)
+pub fn reset() { STATE.with(|s| *s.borrow_mut() = State::default()); }
 
 /// whether a host element's props carry a ref a connector was given
 pub fn connected(props: &[(String, V)]) -> bool { props.iter().any(|(k, v)| k == "ref" && !dnd::connected_to(v).is_empty()) }
@@ -38,7 +40,7 @@ pub fn wrap(ui: &mut egui::Ui, props: &[(String, V)], draw: impl FnOnce(&mut egu
     let slot = STATE.with(|s| { let mut s = s.borrow_mut(); s.drawn.push(None); s.drawn.len() - 1 });
     let inner = ui.scope(|ui| { ui.style_mut().interaction.selectable_labels = false; draw(ui) });
     let rect = inner.response.rect;
-    let container = ui.scope_id().with(("ao-dnd", &place));
+    let container = ui.id().with(("ao-dnd", &place));
     if ids.iter().any(|(_, r)| *r == Role::Source) {
         // focusable, with no text of its own: its content is what a screen reader reads
         let r = ui.interact(rect, container, egui::Sense::focusable_noninteractive());
@@ -74,26 +76,30 @@ pub fn frame_end(ui: &egui::Ui) -> Result<bool, V> {
                 let sources: Vec<String> = src.ids.iter().filter(|(_, r)| *r == Role::Source).map(|(i, _)| i.clone()).collect();
                 let c = src.rect.center();
                 if dnd::begin_drag(&sources, xy(c), xy(src.rect.min))? {
-                    let at = targets.iter().rposition(|t| t.rect.contains(c));
+                    // the row the source is (or is the handle of)
+                    let at = targets.iter().position(|t| t.rect == src.rect).or_else(|| targets.iter().position(|t| t.rect.contains_rect(src.rect)));
                     STATE.with(|s| s.borrow_mut().keys = Some(at));
                     changed = true;
                 }
             }
             (egui::Key::ArrowDown | egui::Key::ArrowRight | egui::Key::ArrowUp | egui::Key::ArrowLeft, Some(at)) if !targets.is_empty() => {
                 let forward = matches!(key, egui::Key::ArrowDown | egui::Key::ArrowRight);
-                let next = match at { None => if forward { 0 } else { targets.len() - 1 }, Some(i) => if forward { (i + 1).min(targets.len() - 1) } else { i.saturating_sub(1).min(targets.len()-1) } };
+                let next = match at { None => if forward { 0 } else { targets.len() - 1 }, Some(i) => if forward { (i + 1).min(targets.len() - 1) } else { i.saturating_sub(1) } };
                 STATE.with(|s| s.borrow_mut().keys = Some(Some(next)));
-                if !dnd::is_public() { dnd::publish(); }
-                let c = targets[next].rect.center();
-                dispatch(&under(&drawn, c, Role::Target), c, false, false)?;
-                changed = true;
+                if !dnd::is_public() { dnd::publish(); changed = true; }
+                // past the last row (or before the first) nothing moves, so no target is hovered again
+                if at != Some(next) {
+                    let c = targets[next].rect.center();
+                    dnd::hover(&under(&drawn, c, Role::Target), xy(c))?;
+                    changed = true;
+                }
             }
             (egui::Key::Space | egui::Key::Enter, Some(at)) => {
                 if let Some(t) = at.and_then(|i| targets.get(i)) { let c = t.rect.center(); let over = under(&drawn, c, Role::Target); finish(&over, c)?; } else { dnd::end_drag()?; }
                 STATE.with(|s| s.borrow_mut().keys = None);
                 changed = true;
             }
-            (egui::Key::Escape, _) if dnd::is_dragging() => { dispatch(&[], egui::Pos2::ZERO, true, false)?; return Ok(true); }
+            (egui::Key::Escape, Some(_)) => { dnd::end_drag()?; STATE.with(|s| s.borrow_mut().keys = None); changed = true; }
             _ => {}
         }
     }
@@ -112,10 +118,6 @@ pub fn frame_end(ui: &egui::Ui) -> Result<bool, V> {
             }
         }
     }
-    if dnd::is_dragging() && (!down && !released || released && pos.is_none()) {
-        dispatch(&[],egui::Pos2::ZERO,true,false)?;
-        return Ok(true);
-    }
     if dnd::is_dragging() && !started {
         if let Some(p) = pos {
             if released {
@@ -124,7 +126,7 @@ pub fn frame_end(ui: &egui::Ui) -> Result<bool, V> {
                 changed = true;
             } else if delta != egui::Vec2::ZERO {
                 if !dnd::is_public() { dnd::publish(); }
-                dispatch(&under(&drawn, p, Role::Target), p, false, false)?;
+                dnd::hover(&under(&drawn, p, Role::Target), xy(p))?;
                 changed = true;
             }
         }
@@ -132,55 +134,34 @@ pub fn frame_end(ui: &egui::Ui) -> Result<bool, V> {
     if released { STATE.with(|s| { let mut s = s.borrow_mut(); s.press = None; s.tried = false; }); }
     Ok(changed)
 }
-pub fn reset() { STATE.with(|s| *s.borrow_mut() = State::default()); }
-
+// a release (or a keyboard drop) over these targets: hover and drop when one can take it, then end
 fn finish(over: &[String], p: egui::Pos2) -> Result<(), V> {
-    dispatch(over,p,over.is_empty(),true)
+    // a browser fires dragover on a target before the drop there: a drop on targets the drag wasn't over yet (a fast
+    // release) is over them first, so canDrop and the hover before the drop see isOver()
+    if !dnd::is_public() { dnd::publish(); }
+    if dnd::dragged().map_or(false, |(_, now)| now.as_slice() != over) { dnd::preview(over, xy(p))?; }
+    let mut takes = false;
+    for t in over { if dnd::can_drop_on_target(t)? { takes = true; } }
+    if takes { dnd::hover(over, xy(p))?; dnd::drop()?; }
+    dnd::end_drag()
 }
-
-// Both input paths use the policy emitted from interaction.bpmn.
-fn dispatch(over: &[String], p: egui::Pos2, cancelled: bool, released: bool) -> Result<(),V> {
-    let phase = super::interaction::p_dragPhase(&[], &[V::Bool(cancelled),V::Bool(released),V::Bool(dnd::sortable())])?;
-    let result = (|| match to_str(&phase)?.as_str() {
-        "cancel" => Ok(()),
-        "hover" => dnd::hover(over,xy(p)),
-        "preview" => dnd::preview(over,xy(p)),
-        "commit" => {
-            if !dnd::is_public() { dnd::publish(); }
-            // A fast release may be the first event over this row.
-            dnd::preview(over,xy(p))?;
-            for id in over {
-                if dnd::can_drop_on_target(id)? {
-                    dnd::hover(over,xy(p))?;
-                    return dnd::drop();
-                }
-            }
-            Ok(())
-        }
-        _ => Err(type_error("unknown BPMN drag phase")),
-    })();
-    if cancelled || released || result.is_err() {
-        STATE.with(|s| {let mut s=s.borrow_mut(); s.keys=None; s.tried=true; s.press=None;});
-        return result.and(dnd::end_drag());
-    }
-    result
-}
-
-// Test input may name row content adjacent to its dedicated handle.
-pub fn source_for(c: egui::Pos2) -> Option<(egui::Pos2,egui::accesskit::NodeId)> {
+/// the drag source at `c` (its centre and egui id): the source drawn there, else the one inside the drop target drawn
+/// there (a sortable row whose handle is a separate button: a drive step names the row by its label)
+pub fn source_for(c: egui::Pos2) -> Option<(egui::Pos2, egui::accesskit::NodeId)> {
     STATE.with(|s| {
-        let state=s.borrow();
-        let drawn=state.drawn.iter().rev().flatten();
-        let has=|d:&Drawn, role| d.ids.iter().any(|(_,r)| *r==role);
-        let row=drawn.clone().find(|d| has(d,Role::Target) && d.rect.contains(c));
-        let mut sources=drawn.filter(|d| has(d,Role::Source));
-        let src=sources.clone().find(|d| d.rect.contains(c)).or_else(|| sources.find(|d| row.is_some_and(|r| r.rect.contains_rect(d.rect))))?;
-        Some((src.rect.center(),src.container.accesskit_id()))
+        let state = s.borrow();
+        let drawn = state.drawn.iter().rev().flatten();
+        let has = |d: &Drawn, role| d.ids.iter().any(|(_, r)| *r == role);
+        let row = drawn.clone().find(|d| has(d, Role::Target) && d.rect.contains(c));
+        let mut sources = drawn.filter(|d| has(d, Role::Source));
+        let src = sources.clone().find(|d| d.rect.contains(c)).or_else(|| sources.find(|d| row.is_some_and(|r| r.rect.contains_rect(d.rect))))?;
+        Some((src.rect.center(), src.container.accesskit_id()))
     })
 }
 /// the egui id of the focusable source whose content shows the accesskit node `inside` (keyboard steps in a drive)
 pub fn source_containing(nodes: &std::collections::HashMap<egui::accesskit::NodeId, egui::accesskit::Node>, inside: egui::accesskit::NodeId) -> Option<egui::accesskit::NodeId> {
     let rect = nodes.get(&inside)?.bounds()?;
     let c = egui::pos2(((rect.x0 + rect.x1) / 2.0) as f32, ((rect.y0 + rect.y1) / 2.0) as f32);
-    source_for(c).map(|(_,id)|id)
+    source_for(c).map(|(_, id)| id)
 }
+

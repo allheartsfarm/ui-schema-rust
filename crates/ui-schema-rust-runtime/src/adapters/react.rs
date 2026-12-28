@@ -17,11 +17,6 @@ thread_local! {
     static SLOTS: RefCell<HashMap<String, Vec<V>>> = RefCell::new(HashMap::new());
     static AT: RefCell<Vec<(String, usize)>> = RefCell::new(vec![]);
     static SEEN: RefCell<std::collections::HashSet<String>> = RefCell::new(Default::default());
-    static CONTEXTS: RefCell<Vec<(u32, V)>> = RefCell::new(vec![]);
-    static EFFECTS: RefCell<Vec<(String, usize, V)>> = RefCell::new(vec![]);
-    // A missing owner on a dirty tree means a full pass (external or multiple owners).
-    static OWNER: RefCell<Option<String>> = const { RefCell::new(None) };
-    static DIRTY: Cell<bool> = Cell::new(false);
     // each component's update marks, as React keeps them on a fiber and its alternate (the two copies it renders into
     // in turn): [this copy, the other (none before its first update render)]. An update marks both; a render clears the
     // copy it renders into, which then stands, the other keeping its mark. A setState computes at once only when
@@ -32,11 +27,16 @@ thread_local! {
     static REAL: RefCell<Vec<bool>> = RefCell::new(vec![]);
     // whether the component rendering now queued an update on itself (React's render-phase update: render it again)
     static AGAIN: Cell<bool> = Cell::new(false);
+    static CONTEXTS: RefCell<Vec<(u32, V)>> = RefCell::new(vec![]);
+    static EFFECTS: RefCell<Vec<(String, usize, V)>> = RefCell::new(vec![]);
+    // A missing owner on a dirty tree means a full pass (external or multiple owners).
+    static OWNER: RefCell<Option<String>> = const { RefCell::new(None) };
+    static DIRTY: Cell<bool> = Cell::new(false);
     static NEXT_CONTEXT: Cell<u32> = Cell::new(0);
     static NEXT_ID: Cell<u32> = Cell::new(0);
 }
 
-fn tag_of(v: &V) -> Option<String> { if let V::Obj(o) = v { o.borrow().get("$$typeof").and_then(|t| if let V::Str(t) = t { Some(t.to_string()) } else { None }) } else { None } }
+fn tag_of(v: &V) -> Option<Rc<str>> { if let V::Obj(o) = v { o.borrow().get("$$typeof").and_then(|t| if let V::Str(t) = t { Some(t) } else { None }) } else { None } }
 fn field(v: &V, k: &str) -> V { if let V::Obj(o) = v { o.borrow().get(k).unwrap_or(V::Undef) } else { V::Undef } }
 
 /// createElement(type, props, ...children): key and ref leave the props, children join them (one child as itself)
@@ -55,19 +55,23 @@ pub fn element(args: &[V]) -> R {
 /// the react and framework ports this runtime fills (None: not one of them)
 pub fn port(id: &str, args: &[V]) -> Option<R> {
     let a = |i| arg(args, i);
+    // a hook called with no component rendering: React has no dispatcher then, and reading the hook off it throws
+    if let Some(h) = id.strip_prefix("react.").filter(|h| h.starts_with("use")) {
+        if AT.with(|t| t.borrow().is_empty()) { return Some(Err(type_error(&format!("Cannot read properties of null (reading '{h}')")))); }
+    }
     Some(match id {
         "framework.element" | "react.createElement" => element(args),
         "framework.fragment" | "react.value.Fragment" | "react.Fragment" => Ok(s(FRAGMENT)),
         "react.isValidElement" => Ok(V::Bool(tag_of(&a(0)).as_deref() == Some(ELEMENT))),
         "react.useState" => use_state(a(0)),
         "react.useReducer" => use_reducer(a(0), a(1), a(2)),
-        "react.useRef" => Ok(slot(|| obj(vec![("current", a(0))]))),
+        "react.useRef" => slot(|| Ok(obj(vec![("current", a(0))]))),
         "react.useMemo" => use_memo(&a(0), &a(1)),
         "react.useCallback" => { let f = a(0); use_memo(&native(move |_| Ok(f.clone())), &a(1)) }
         "react.useEffect" | "react.useLayoutEffect" => use_effect(a(0), a(1)),
         "react.useContext" => Ok(use_context(&a(0))),
         // one id per hook for its life, unique among every component's (React's ":r<n>:" form)
-        "react.useId" => Ok(slot(|| s(&format!(":r{}:", NEXT_ID.with(|c| { let n = c.get(); c.set(n + 1); n }))))),
+        "react.useId" => slot(|| Ok(s(&format!(":r{}:", NEXT_ID.with(|c| { let n = c.get(); c.set(n + 1); n }))))),
         "react.useDebugValue" => Ok(V::Undef),
         "react.createContext" => Ok(create_context(a(0))),
         "react.memo" => Ok(obj(vec![("$$typeof", s("ao.memo")), ("type", a(0)), ("compare", a(1))])),
@@ -81,9 +85,25 @@ impl IntoOk for V { fn into_ok(self) -> R { Ok(self) } }
 
 // ---- hooks --------------------------------------------------------------------------------------------------------
 /// this hook's slot: made by `init` on the first render, the same value after
-fn slot(init: impl FnOnce() -> V) -> V {
-    let (path, i) = AT.with(|t| { let mut t = t.borrow_mut(); let top = t.last_mut().expect("a hook called outside a component"); let i = top.1; top.1 += 1; (top.0.clone(), i) });
-    SLOTS.with(|m| { let mut m = m.borrow_mut(); let xs = m.entry(path).or_default(); if xs.len() <= i { xs.push(init()); } xs[i].clone() })
+fn slot(init: impl FnOnce() -> R) -> R {
+    let (path, i) = AT.with(|t| {
+        let mut stack = t.borrow_mut();
+        let top = stack.last_mut()?;
+        top.1 += 1;
+        Some((top.0.clone(), top.1 - 1))
+    }).ok_or_else(|| type_error("Hook outside a component"))?;
+    if let Some(v) = SLOTS.with(|m| m.borrow().get(&path)?.get(i).cloned()) {
+        return Ok(v);
+    }
+    // An initializer may throw or call user code. Never hold the map borrow across it.
+    let value = init()?;
+    SLOTS.with(|m| {
+        let mut slots = m.borrow_mut();
+        let xs = slots.entry(path).or_default();
+        if xs.len() != i { return Err(type_error("Invalid hook order")); }
+        xs.push(value.clone());
+        Ok(value)
+    })
 }
 fn here() -> (String, usize) { AT.with(|t| t.borrow().last().cloned().unwrap_or_default()) }
 // ---- state updates: queued per hook slot, applied in order at the component's next render, as React does --------------
@@ -96,7 +116,8 @@ fn queue(cell: &V, path: &str, update: V) -> Result<(), V> {
     if let V::Arr(xs) = &q { xs.borrow_mut().push(update); }
     if rendering(path) { AGAIN.with(|a| a.set(true)); }
     else { LANES.with(|l| { if let Some(e) = l.borrow_mut().get_mut(path) { e.0 = true; if e.1.is_some() { e.1 = Some(true); } } }); }
-    mark_owner(path);
+    // outside a render: this component is the one that changed (egui.rs may render it alone); during one, all again
+    if rendering(path) { DIRTY.with(|d| d.set(true)); OWNER.with(|p| p.take()); } else { mark_owner(path); }
     Ok(())
 }
 fn rendering(path: &str) -> bool { AT.with(|t| t.borrow().last().map(|(p, _)| p == path).unwrap_or(false)) }
@@ -110,12 +131,16 @@ fn drain(cell: &V, step: &dyn Fn(&V, &V) -> R) -> Result<(), V> {
 }
 fn basic_state(state: &V, action: &V) -> R { match action { f @ V::Func(_) => call(f, &[state.clone()]), x => Ok(x.clone()) } }
 fn use_state(init: V) -> R {
-    let cell = slot(|| { let v = if matches!(init, V::Func(_)) { call(&init, &[]).unwrap_or(V::Undef) } else { init.clone() }; obj(vec![("value", v)]) });
+    let cell = slot(|| { let v = if matches!(init, V::Func(_)) { call(&init, &[])? } else { init.clone() }; Ok(obj(vec![("value", v)])) })?;
     drain(&cell, &basic_state)?;
     // the setter is one value for the slot's life (React keeps it the same), made once beside the value
     if field(&cell, "set").is_undefined_v() {
-        let (c2, path) = (cell.clone(), here().0);
+        let V::Obj(owner) = &cell else { return Err(type_error("Invalid state slot")); };
+        let (weak, path) = (Rc::downgrade(owner), here().0);
         let set = native(move |args| {
+            // a setter kept after its component unmounted does nothing (React drops it)
+            let Some(owner) = weak.upgrade() else { return Ok(V::Undef); };
+            let c2 = V::Obj(owner);
             let action = arg(args, 0);
             let idle = !rendering(&path) && LANES.with(|l| l.borrow().get(&path).map_or(true, |(c, a)| !c && *a != Some(true))) && !matches!(field(&c2, "queue"), V::Arr(ref q) if !q.borrow().is_empty());
             if idle {
@@ -131,12 +156,13 @@ fn use_state(init: V) -> R {
     Ok(arr(vec![field(&cell, "value"), field(&cell, "set")]))
 }
 fn use_reducer(reducer: V, init: V, init_fn: V) -> R {
-    let cell = slot(|| { let v = if matches!(init_fn, V::Func(_)) { call(&init_fn, &[init.clone()]).unwrap_or(V::Undef) } else { init.clone() }; obj(vec![("value", v)]) });
+    let cell = slot(|| { let v = if matches!(init_fn, V::Func(_)) { call(&init_fn, &[init.clone()])? } else { init.clone() }; Ok(obj(vec![("value", v)])) })?;
     put(&cell, &s("reducer"), reducer.clone())?;
     drain(&cell, &|st: &V, a: &V| call(&reducer, &[st.clone(), a.clone()]))?;
     if field(&cell, "dispatch").is_undefined_v() {
-        let (c2, path) = (cell.clone(), here().0);
-        let dispatch = native(move |args| queue(&c2, &path, arr(vec![arg(args, 0), V::Bool(false), V::Undef])).map(|_| V::Undef));
+        let V::Obj(owner) = &cell else { return Err(type_error("Invalid state slot")); };
+        let (weak, path) = (Rc::downgrade(owner), here().0);
+        let dispatch = native(move |args| { let Some(owner) = weak.upgrade() else { return Ok(V::Undef); }; queue(&V::Obj(owner), &path, arr(vec![arg(args, 0), V::Bool(false), V::Undef])).map(|_| V::Undef) });
         put(&cell, &s("dispatch"), dispatch)?;
     }
     Ok(arr(vec![field(&cell, "value"), field(&cell, "dispatch")]))
@@ -148,7 +174,7 @@ fn deps_changed(old: &V, new: &V) -> bool {
     }
 }
 fn use_memo(f: &V, deps: &V) -> R {
-    let cell = slot(|| obj(vec![]));
+    let cell = slot(|| Ok(obj(vec![])))?;
     let had = field(&cell, "deps");
     if field(&cell, "made").is_undefined_v() || deps_changed(&had, deps) {
         let v = call(f, &[])?; put(&cell, &s("value"), v)?; put(&cell, &s("deps"), deps.clone())?; put(&cell, &s("made"), V::Bool(true))?;
@@ -156,7 +182,7 @@ fn use_memo(f: &V, deps: &V) -> R {
     Ok(field(&cell, "value"))
 }
 fn use_effect(f: V, deps: V) -> R {
-    let cell = slot(|| obj(vec![]));
+    let cell = slot(|| Ok(obj(vec![])))?;
     if field(&cell, "ran").is_undefined_v() || deps_changed(&field(&cell, "deps"), &deps) {
         put(&cell, &s("deps"), deps)?;
         let (path, i) = here();
@@ -184,17 +210,6 @@ impl UndefV for V { fn is_undefined_v(&self) -> bool { matches!(self, V::Undef) 
 /// a rendered host node: text, or a tag with its props (children rendered into `kids`)
 #[derive(Clone)]
 pub enum Node { Text(String), Tag { tag: String, props: Vec<(String, V)>, kids: Vec<Node> } }
-
-/// a host element as a ref sees it: one per place, kept across renders; append(child) keeps the child
-#[cfg(feature = "code-editor")]
-fn host_element(here: &str, tag: &str) -> V {
-    thread_local! { static ELEMENTS: RefCell<HashMap<String, V>> = RefCell::new(HashMap::new()); }
-    ELEMENTS.with(|m| m.borrow_mut().entry(here.to_string()).or_insert_with(|| {
-        let kids = Rc::new(RefCell::new(Vec::new()));
-        let k2 = kids.clone();
-        obj(vec![("tagName", s(&tag.to_uppercase())), ("__children", V::Arr(kids)), ("append", native(move |a| { k2.borrow_mut().extend(a.iter().cloned()); Ok(V::Undef) }))])
-    }).clone())
-}
 // A mounted leaf owns exactly one host node and no descendant hooks or refs.
 // Store locations with the egui snapshot so paths never outlive their tree.
 pub(crate) struct Leaf {
@@ -272,7 +287,24 @@ fn render_node(v: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Res
         _ => Err(error("Error", "Objects are not valid as a React child")),
     }
 }
-fn type_name(ty: &V) -> String { match ty { V::Str(t) => t.to_string(), V::Func(f) => match &**f { Func::Proc { name, .. } if !name.is_empty() => name.clone(), _ => format!("fn{:x}", Rc::as_ptr(f) as *const u8 as usize) }, _ => tag_of(ty).unwrap_or_else(|| "?".into()) } }
+/// a host element as a ref sees it: one per place, kept across renders; append(child) keeps the child
+#[cfg(feature = "code-editor")]
+fn host_element(here: &str, tag: &str) -> V {
+    thread_local! { static ELEMENTS: RefCell<HashMap<String, V>> = RefCell::new(HashMap::new()); }
+    ELEMENTS.with(|m| m.borrow_mut().entry(here.to_string()).or_insert_with(|| {
+        let kids = Rc::new(RefCell::new(Vec::new()));
+        let k2 = kids.clone();
+        obj(vec![("tagName", s(&tag.to_uppercase())), ("__children", V::Arr(kids)), ("append", native(move |a| { k2.borrow_mut().extend(a.iter().cloned()); Ok(V::Undef) }))])
+    }).clone())
+}
+// props with the element's ref among them (a copy; none: the props as they are)
+fn with_ref(props: &V, rf: &V) -> V {
+    if !matches!(rf, V::Obj(_) | V::Func(_)) { return props.clone(); }
+    let V::Obj(o) = props else { return props.clone() };
+    let mut c = Obj::default(); { let o = o.borrow(); c.keys = o.keys.clone(); c.vals = o.vals.clone(); } c.set("ref", rf.clone());
+    V::Obj(Rc::new(RefCell::new(c)))
+}
+fn type_name(ty: &V) -> String { match ty { V::Str(t) => t.to_string(), V::Func(f) => match &**f { Func::Proc { name, .. } if !name.is_empty() => name.clone(), _ => format!("fn{:x}", Rc::as_ptr(f) as *const u8 as usize) }, _ => tag_of(ty).as_deref().unwrap_or("?").to_owned() } }
 // A shared reducer may rebuild the parent while only one memoized field's
 // selected props change. Compare every prop including callbacks and every
 // enclosing provider before reusing a single-node, ref-free result.
@@ -331,6 +363,32 @@ fn render_memo(wrapper: &V, props: &V, rf: &V, path: &str, out: &mut Vec<Node>, 
     Ok(())
 }
 
+/// a function component at its place, then what it renders: rendered as React would in this pass (new, updated, or under
+/// a parent that rendered) it renders into its other copy, which stands after (LANES)
+fn component(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track: &mut Track, f: impl Fn() -> R) -> Result<(), V> {
+    track.seen(here);
+    let parent = REAL.with(|r| r.borrow().last().copied().unwrap_or(false));
+    let real = LANES.with(|l| {
+        let mut l = l.borrow_mut();
+        match l.get_mut(here) { None => { l.insert(here.to_string(), (false, None)); true } Some(e) => { let real = e.0 || parent; if real { *e = (false, Some(e.0)); } real } }
+    });
+    REAL.with(|r| r.borrow_mut().push(real));
+    let r = render_hooks(here, f).and_then(|child| track.output(ty, props, rf, here, child, out));
+    REAL.with(|r| r.borrow_mut().pop());
+    r
+}
+/// one function component's render at its place: its hooks by call order, rendered again at once while it queues
+/// updates on itself during its render (React's render-phase updates)
+fn render_hooks(here: &str, f: impl Fn() -> R) -> R {
+    for _ in 0..25 {
+        AGAIN.with(|a| a.set(false));
+        AT.with(|t| t.borrow_mut().push((here.to_string(), 0)));
+        let r = f();
+        AT.with(|t| t.borrow_mut().pop());
+        if r.is_err() || !AGAIN.with(|a| a.get()) { return r; }
+    }
+    Err(error("Error", "Too many re-renders. React limits the number of renders to prevent an infinite loop."))
+}
 fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
     // A nested component or ref has its own lifetime. Its parent cannot be
     // replaced directly without reconciling that lifetime.
@@ -343,25 +401,30 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track
             let result = render_node(&field(props, "children"), here, &mut kids, track);
             if track.enabled { track.parents.pop(); }
             result?;
-            if matches!(rf, V::Obj(_) | V::Func(_)) { track.boundaries += 1; track.seen(here); }
             #[allow(unused_mut)]
             let mut ps: Vec<(String, V)> = if let V::Obj(o) = props { let o = o.borrow(); o.keys.iter().zip(&o.vals).filter(|(k, _)| k.as_str() != "children").map(|(k, x)| (k.clone(), x.clone())).collect() } else { vec![] };
             // an object ref on a host element holds that element (with the code editor: what useCodeMirror appends
             // the editor to); the node keeps the ref so egui can draw what was appended
             #[cfg(feature = "code-editor")]
-            let held = if let V::Obj(r) = rf { if r.borrow().get("current").is_some() { r.borrow_mut().set("current", host_element(here, t)); ps.push(("ref".into(), rf.clone())); true } else { false } } else { false };
+            let held = if let V::Obj(r) = rf { if r.borrow().get("current").is_some() && crate::adapters::dnd::connected_to(rf).is_empty() { r.borrow_mut().set("current", host_element(here, t)); ps.push(("ref".into(), rf.clone())); true } else { false } } else { false };
             #[cfg(not(feature = "code-editor"))]
             let held = false;
-            // otherwise a host element's ref: a ref object's current (or a callback ref's argument) is the element's
-            // handle, and the ref stays on the node, so a drawing adapter knows which element a library connected it to
-            // (react-dnd's drag and drop connectors, adapters/dnd.rs)
-            if !held && matches!(rf, V::Obj(_) | V::Func(_)) { attach_ref(rf, here, t, &ps)?; ps.push(("ref".into(), rf.clone())); ps.push(("$$aoPlace".into(), s(here))); }
+            // otherwise a host element's ref: its handle, and the ref stays on the node so a drawing adapter knows which
+            // element a library connected it to (react-dnd's connectors, adapters/dnd.rs)
+            if !held && matches!(rf,V::Obj(_) | V::Func(_)) {
+                track.seen(here);
+                track.boundaries += 1;
+                attach_ref(rf,here,t,&ps)?;
+                ps.push(("ref".into(),rf.clone()));
+                ps.push(("$$aoPlace".into(),s(here)));
+            }
             out.push(Node::Tag { tag: t.to_string(), props: ps, kids }); Ok(())
         }
-        V::Func(_) => component(ty, props, rf, track, here, out, || call(ty, &[props.clone()])),
+        // React 19 hands a function component its ref as a prop (MUI's components put it on their root element)
+        V::Func(_) => component(ty, props, rf, here, out, track, || call(ty, &[with_ref(props, rf)])),
         _ => match tag_of(ty).as_deref() {
             Some("ao.memo") => render_memo(ty, props, rf, here, out, track),
-            Some("ao.forward_ref") => component(ty, props, rf, track, here, out, || call(&field(ty, "render"), &[props.clone(), rf.clone()])),
+            Some("ao.forward_ref") => component(ty, props, rf, here, out, track, || call(&field(ty, "render"), &[props.clone(), rf.clone()])),
             Some("ao.provider") => {
                 let id = context_id(&field(ty, "_context")).unwrap_or(u32::MAX);
                 CONTEXTS.with(|c| c.borrow_mut().push((id, field(props, "value"))));
@@ -376,62 +439,38 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track
                 AT.with(|t| t.borrow_mut().push((here.to_string(), 0)));
                 let r = render_class(&c, props);
                 AT.with(|t| t.borrow_mut().pop());
-                render_node(&r?, here, out, track)
+                let (inst, child) = r?;
+                let start = out.len();
+                // Keep error boundaries on the ordinary reconciliation path.
+                let enabled = track.enabled;
+                track.enabled = false;
+                let result = render_node(&child, here, out, track);
+                track.enabled = enabled;
+                match (result, crate::model::react_error_handler(c.id)) {
+                    (Err(err), Some(derive)) => {
+                        // Discard the partial subtree. A failure in the fallback belongs
+                        // to the next ancestor, never to this boundary.
+                        out.truncate(start);
+                        let patch = derive(&[], std::slice::from_ref(&err))?;
+                        let state = merge_maps(&arr(vec![field(&inst, "state"), patch]))?;
+                        put(&inst, &s("state"), state)?;
+                        let render = c.method("render").ok_or_else(|| type_error("missing boundary render"))?;
+                        let fallback = render(&[], std::slice::from_ref(&inst))?;
+                        track.enabled = false;
+                        let result = render_node(&fallback, here, out, track);
+                        track.enabled = enabled;
+                        result?;
+                        if let Some(caught) = c.method("componentDidCatch") {
+                            caught(&[], &[inst, err, obj(vec![("componentStack", s(here))])])?;
+                        }
+                        Ok(())
+                    }
+                    (other, _) => other,
+                }
             }
             _ => Err(type_error(&format!("Element type is invalid: {} (under {})", if matches!(ty, V::Undef) { "undefined".to_string() } else { type_name(ty) }, here))),
         },
     }
-}
-
-/// a function component at its place, then what it renders: rendered as React would in this pass (new, updated, or under
-/// a parent that rendered) it renders into its other copy, which stands after (LANES)
-fn component(ty: &V, props: &V, rf: &V, track: &mut Track, here: &str, out: &mut Vec<Node>, f: impl Fn() -> R) -> Result<(), V> {
-    track.seen(here);
-    let parent = REAL.with(|r| r.borrow().last().copied().unwrap_or(false));
-    let real = LANES.with(|l| {
-        let mut l = l.borrow_mut();
-        match l.get_mut(here) { None => { l.insert(here.to_string(), (false, None)); true } Some(e) => { let real = e.0 || parent; if real { *e = (false, Some(e.0)); } real } }
-    });
-    REAL.with(|r| r.borrow_mut().push(real));
-    let r = render_hooks(here, f).and_then(|r| track.output(ty, props, rf, here, r, out));
-    REAL.with(|r| r.borrow_mut().pop());
-    r
-}
-/// one function component's render at its place: its updates taken (it is rendering now), its hooks by call order, and
-/// rendered again at once while it queues updates on itself during its render (React's render-phase updates)
-fn render_hooks(here: &str, f: impl Fn() -> R) -> R {
-    for _ in 0..25 {
-        AGAIN.with(|a| a.set(false));
-        AT.with(|t| t.borrow_mut().push((here.to_string(), 0)));
-        let r = f();
-        AT.with(|t| t.borrow_mut().pop());
-        if r.is_err() || !AGAIN.with(|a| a.get()) { return r; }
-    }
-    Err(error("Error", "Too many re-renders. React limits the number of renders to prevent an infinite loop."))
-}
-thread_local! {
-    // a host element's handle per place in the tree (one value for the element's life, as a DOM node is), and the
-    // callback ref last given it (called again only when the ref changes, as React does)
-    static HANDLES: RefCell<HashMap<String, (V, V)>> = RefCell::new(HashMap::new());
-}
-/// the handle a host element's ref receives: its tag, its data-* attributes as dataset, and getBoundingClientRect
-/// (the rectangle the drawing adapter last drew it in, adapters/dnd.rs keeps them)
-fn attach_ref(rf: &V, here: &str, tag: &str, props: &[(String, V)]) -> Result<(), V> {
-    let (handle, last) = HANDLES.with(|h| h.borrow().get(here).cloned()).unwrap_or_else(|| {
-        let key = here.to_string();
-        let rect = native(move |_| Ok(crate::adapters::dnd::rect_of(&key)));
-        (obj(vec![("tagName", s(&tag.to_uppercase())), ("nodeName", s(&tag.to_uppercase())), ("getBoundingClientRect", rect), ("focus", native(|_| Ok(V::Undef)))]), V::Undef)
-    });
-    let dataset = obj(vec![]);
-    for (k, x) in props { if let Some(d) = k.strip_prefix("data-") { let mut name = String::new(); let mut up = false; for c in d.chars() { if c == '-' { up = true; } else if up { name.extend(c.to_uppercase()); up = false; } else { name.push(c); } } put(&dataset, &s(&name), s(&to_str(x)?))?; } }
-    put(&handle, &s("dataset"), dataset)?;
-    put(&handle, &s("$$aoPlace"), s(here))?;
-    match rf {
-        V::Func(_) => { if !same_value(&last, rf) { call(rf, &[handle.clone()])?; } }
-        _ => put(rf, &s("current"), handle.clone())?,
-    }
-    HANDLES.with(|h| h.borrow_mut().insert(here.to_string(), (handle, rf.clone())));
-    Ok(())
 }
 
 // a class component (class X extends React.Component | PureComponent): the model's class an element's type names
@@ -450,14 +489,17 @@ fn component_class(ty: &V) -> Option<Rc<Class>> {
 // one render of a class component: its instance made once for its place in the tree (new C(props)), this.props the
 // element's props, this.setState merging into this.state (a function of the state and props, or the part to merge) and
 // asking for another pass, as React's Component does; answers what its render() gives
-fn render_class(c: &Rc<Class>, props: &V) -> R {
-    let made = slot(|| V::Undef);
+fn render_class(c: &Rc<Class>, props: &V) -> Result<(V, V), V> {
+    let made = slot(|| Ok(V::Undef))?;
     let inst = if made.is_undefined_v() {
         let inst = class_new(c.clone(), &[props.clone()])?;
         let (path, i) = here();
         SLOTS.with(|m| { if let Some(xs) = m.borrow_mut().get_mut(&path) { xs[i - 1] = inst.clone(); } });
-        let me = inst.clone();
+        let V::Obj(owner) = &inst else { return Err(type_error("Invalid component instance")); };
+        let weak = Rc::downgrade(owner);
         put(&inst, &s("setState"), native(move |args| {
+            let Some(owner) = weak.upgrade() else { return Ok(V::Undef); };
+            let me = V::Obj(owner);
             let old = field(&me, "state");
             let part = match arg(args, 0) { f @ V::Func(_) => call(&f, &[old.clone(), field(&me, "props")])?, x => x };
             if let V::Obj(p) = &part {
@@ -475,7 +517,8 @@ fn render_class(c: &Rc<Class>, props: &V) -> R {
         inst
     } else { made };
     put(&inst, &s("props"), props.clone())?;
-    match c.method("render") { Some(f) => f(&[], &[inst]), None => Ok(V::Null) }
+    let child = match c.method("render") { Some(f) => f(&[], std::slice::from_ref(&inst))?, None => V::Null };
+    Ok((inst, child))
 }
 
 /// render an element to host nodes: effects run after each pass (their cleanups first), again while state changes
@@ -662,9 +705,9 @@ pub fn markup(nodes: &[Node]) -> Result<String, V> {
 pub fn unmount() -> Result<(), V> {
     #[cfg(feature="ui-egui")]
     { super::egui::reset_tree(); super::dnd_egui::reset(); }
-    LANES.with(|l| l.borrow_mut().clear());
     super::dnd::reset();
     EFFECTS.with(|q| q.borrow_mut().clear());
+    LANES.with(|l| l.borrow_mut().clear());
     let mut result = Ok(());
     let all = SLOTS.with(|m| std::mem::take(&mut *m.borrow_mut()));
     for (_,rf) in HANDLES.with(|h| std::mem::take(&mut *h.borrow_mut())).into_values() {
@@ -679,6 +722,31 @@ pub fn unmount() -> Result<(), V> {
 }
 pub fn render_markup(root: &V) -> R { let nodes = render_with(root, false)?; SLOTS.with(|m| m.borrow_mut().clear()); LANES.with(|l| l.borrow_mut().clear()); Ok(s(&markup(&nodes)?)) }
 
+thread_local! {
+    // a host element's handle per place in the tree (one value for the element's life, as a DOM node is), and the
+    // callback ref last given it (called again only when the ref changes, as React does)
+    static HANDLES: RefCell<HashMap<String, (V, V)>> = RefCell::new(HashMap::new());
+}
+/// the handle a host element's ref receives: its tag, its data-* attributes as dataset, and getBoundingClientRect
+/// (the rectangle the drawing adapter last drew it in, adapters/dnd.rs keeps them)
+fn attach_ref(rf: &V, here: &str, tag: &str, props: &[(String, V)]) -> Result<(), V> {
+    let (handle, last) = HANDLES.with(|h| h.borrow().get(here).cloned()).unwrap_or_else(|| {
+        let key = here.to_string();
+        let rect = native(move |_| Ok(crate::adapters::dnd::rect_of(&key)));
+        (obj(vec![("tagName", s(&tag.to_uppercase())), ("nodeName", s(&tag.to_uppercase())), ("getBoundingClientRect", rect), ("focus", native(|_| Ok(V::Undef)))]), V::Undef)
+    });
+    let dataset = obj(vec![]);
+    for (k, x) in props { if let Some(d) = k.strip_prefix("data-") { let mut name = String::new(); let mut up = false; for c in d.chars() { if c == '-' { up = true; } else if up { name.extend(c.to_uppercase()); up = false; } else { name.push(c); } } put(&dataset, &s(&name), s(&to_str(x)?))?; } }
+    put(&handle, &s("dataset"), dataset)?;
+    put(&handle, &s("$$aoPlace"), s(here))?;
+    if !same_value(&last,rf) { detach(&last)?; }
+    match rf {
+        V::Func(_) => { if !same_value(&last, rf) { call(rf, &[handle.clone()])?; } }
+        _ => put(rf, &s("current"), handle.clone())?,
+    }
+    HANDLES.with(|h| h.borrow_mut().insert(here.to_string(), (handle, rf.clone())));
+    Ok(())
+}
 /// Mark external changes that do not use a React setter.
 pub fn invalidate() {
     OWNER.with(|p| p.take());

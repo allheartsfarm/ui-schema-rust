@@ -60,7 +60,7 @@ node convert/cli.mjs package release ui-schema-rust
 
 1. Each package's TypeScript is read into BPMN step models (one process per function; decisions, loops, calls and
    library calls as steps), and its unit tests into cases.
-2. A writer turns the step models into Rust (`src/model.rs`, 9954 lines). It keeps JavaScript's semantics
+2. A writer turns the step models into Rust (`src/model.rs`, 9990 lines). It keeps JavaScript's semantics
    (strict equality, UTF-16 string lengths, `undefined`), because the proof is that it answers exactly as the original.
    That makes `model.rs` read like translated JavaScript, not like hand-written Rust; the typed modules are the API.
 3. The typed API modules, the tests, this README, `API.md`, `PARITY.md`, the licence files and `Cargo.toml` are
@@ -89,13 +89,21 @@ Hand-written once, the same for every package the pipeline translates (copied fr
 ## What matches the original, and what doesn't yet
 
 `cargo test` here runs **1054** of the original's unit-test assertions translated to Rust: **1054 pass, 0 fail**.
-0 of the original's 1054 test cases are not translated to Rust tests yet, by reason:
+0 of the original's 1333 test cases are not translated to Rust tests yet, by reason:
 
 | Package | Test cases | As Rust tests | Not yet, and why |
 | --- | --- | --- | --- |
 | `@ui-schema/json-pointer` | 59 | 59 | none |
 | `@ui-schema/ui-schema` | 334 | 334 | none |
 | `@ui-schema/json-schema` | 661 | 661 | none |
+| `@ui-schema/dictionary` | 0 | 0 | none |
+| `@ui-schema/react` | 190 | 190 | none |
+| `@ui-schema/ds-material` | 68 | 68 | none |
+| `@ui-schema/pro` | 0 | 0 | none |
+| `@ui-schema/kit-dnd` | 13 | 13 | none |
+| `@ui-schema/material-pickers` | 0 | 0 | none |
+| `@ui-schema/material-dnd` | 0 | 0 | none |
+| `@ui-schema/ds-bootstrap` | 8 | 8 | none |
 
 Those cases are not unproven: the translator's repository runs the original's whole jest suite against this same
 Rust code compiled to WebAssembly (the original's tests unchanged, only the package swapped), plus thousands of calls
@@ -141,7 +149,7 @@ let values = form.values();
 ## What's missing
 
 - Colour widgets: `material-color` is in the ui-schema-rust-color repository; `material-colorful` is not published yet.
-- Drag and drop does not reorder a list in Rust yet: a drag is drawn and dropped, but the stored order does not change (being fixed).
+- Material UI look, still different in Rust: sliders (drawn as Material 3 sliders), the table's date cells and rows-per-page select, radio and checkbox rows 2px closer. Icons are drawn from Material UI's own icon shapes.
 - The form crate draws Material UI's look only: choosing Bootstrap's look (`ds-bootstrap`) from `ui-schema-rust-form` comes in the next version.
 - Date and time pickers (`material-pickers`) and drag and drop (`kit-dnd`, `material-dnd`) are drawn with plain egui parts: the pickers' calendar and clock popups, and drag previews, are simpler than Material UI's and react-dnd's HTML5 backend; dates use Luxon's en-US rules only.
 - `ds-bootstrap` is drawn with Bootstrap 5.3.7's look (values read from Bootstrap's own CSS); the font differs. `pro` has no tests of its own in the original.

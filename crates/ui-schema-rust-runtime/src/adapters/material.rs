@@ -39,6 +39,11 @@ pub fn look_theme() -> m3::MaterialTheme {
     for (name, hex) in crate::adapters::mui_table::LOOK_ROLES {
         if let (Some(role), Some(c)) = (m3::ColorRole::from_name(name), hexa(hex)) { theme.colors.set(role, c); }
     }
+    // Material UI's greys over white (the Rust screens look as the originals, which are Material UI):
+    // outlined fields' border rgba(0,0,0,.23), labels and secondary text rgba(0,0,0,.6), text rgba(0,0,0,.87)
+    theme.colors.set(m3::ColorRole::Outline, eg::Color32::from_gray(0xc4));
+    theme.colors.set(m3::ColorRole::OnSurfaceVariant, eg::Color32::from_gray(0x66));
+    theme.colors.set(m3::ColorRole::OnSurface, eg::Color32::from_gray(0x21));
     theme
 }
 thread_local! { static LOOK: m3::MaterialTheme = look_theme(); }
@@ -145,6 +150,23 @@ fn icon_of(n: &Node) -> Option<Result<String, String>> {
     if tag != "ao-icon" { return None; }
     Some(symbol(&text(props, "name")).ok_or_else(|| text(props, "glyph")))
 }
+// an icon painted as Material UI paints it: the export's own SVG shape when the table has it (adapters/mui_icons.rs),
+// else the Material Symbols glyph (filled for the plain exports, outlined for the suffixed ones)
+pub fn paint_mui_icon(p: &eg::Painter, rect: Rect, export: &str, symbol: &str, tint: eg::Color32) {
+    if let Some(svg) = crate::adapters::mui_icons::svg(export) { m3::paint_icon(p, rect, &m3::Icon::svg(svg.as_bytes().to_vec()), &m3::icon::SymbolOptions::default(), tint); return; }
+    let filled = !["Outlined", "Rounded", "Sharp", "TwoTone"].iter().any(|x| export.ends_with(x));
+    m3::paint_icon(p, rect, &m3::Icon::Symbol(symbol.to_owned()), &m3::icon::SymbolOptions { filled, ..Default::default() }, tint);
+}
+// the fontSize of the first icon among `kids` ("" when it gives none)
+fn first_icon_size(kids: &[Node]) -> String {
+    for k in kids { if let Node::Tag { tag, props, kids } = k { if tag == "ao-icon" { return text(props, "fontSize"); } let n = first_icon_size(kids); if !n.is_empty() { return n; } } }
+    String::new()
+}
+// the export name of the first icon among `kids`
+fn first_icon_name(kids: &[Node]) -> Option<String> {
+    for k in kids { if let Node::Tag { tag, props, kids } = k { if tag == "ao-icon" { return Some(text(props, "name")); } if let Some(n) = first_icon_name(kids) { return Some(n); } } }
+    None
+}
 fn first_icon(kids: &[Node]) -> Option<Result<String, String>> {
     for k in kids { if let Some(i) = icon_of(k) { return Some(i); } if let Node::Tag { kids, .. } = k { if let Some(i) = first_icon(kids) { return Some(i); } } }
     None
@@ -153,7 +175,10 @@ fn icon(ui: &mut Ui, props: &Props) -> Drawn {
     let name = symbol(&text(props, "name"))?;
     let theme = m3::MaterialTheme::of(ui.ctx());
     let color = match text(props, "color").as_str() { "error" => m3::ColorRole::Error, "primary" => m3::ColorRole::Primary, "secondary" => m3::ColorRole::Secondary, _ => m3::ColorRole::OnSurfaceVariant };
-    ui.add(m3::MaterialIcon::new(name.as_str()).size(24.0).color(theme.color(color)));
+    let export = text(props, "name");
+    let side = match text(props, "fontSize").as_str() { "small" => 20.0, "large" => 35.0, _ => 24.0 };
+    let (rect, _) = ui.allocate_exact_size(eg::vec2(side, side), Sense::hover());
+    paint_mui_icon(ui.painter(), rect, &export, &name, theme.color(color));
     Some(Ok(None))
 }
 
@@ -166,7 +191,61 @@ fn button_parts(props: &Props, kids: &[Node]) -> (String, String) {
 }
 // the variant: the element's own (Material UI's contained / outlined / text), else the table's
 fn variant(props: &Props) -> String { let v = text(props, "variant"); if v.is_empty() { text(props, "data-variant") } else { v } }
+// Material UI's Button: its text in capitals, 14px medium (13 small, 15 large), on a 4-cornered box; contained: the
+// colour behind white text with elevation 2's shadow; outlined: a border in the colour at .5; text: the colour alone.
+// Padding 6x16 (outlined 5x15 inside its border, text 6x8); small 4x10 (text 4x5); large 8x22 (text 8x11). A start or
+// end icon 20 points, 8 from the text (its margin -4 / 8). Disabled: rgba(0,0,0,.26), contained behind rgba(0,0,0,.12)
 fn button(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
+    let (shown, name) = button_parts(props, kids);
+    let enabled = !flag(props, "disabled");
+    let v = variant(props);
+    let kind = match v.as_str() { "contained" | "filled" => 2, "outlined" => 1, _ => 0 };
+    let main = match text(props, "color").as_str() {
+        "secondary" => eg::Color32::from_rgb(0x9c, 0x27, 0xb0), "error" => eg::Color32::from_rgb(0xd3, 0x2f, 0x2f), "success" => eg::Color32::from_rgb(0x2e, 0x7d, 0x32),
+        "info" => eg::Color32::from_rgb(0x02, 0x88, 0xd1), "warning" => eg::Color32::from_rgb(0xed, 0x6c, 0x02), "inherit" => eg::Color32::from_black_alpha(222), _ => eg::Color32::from_rgb(0x19, 0x76, 0xd2),
+    };
+    let size = text(props, "size");
+    let (font, py, px): (f32, f32, f32) = match (size.as_str(), kind) {
+        ("small", 0) => (13.0, 4.0, 5.0), ("small", _) => (13.0, 4.0, 10.0),
+        ("large", 0) => (15.0, 8.0, 11.0), ("large", _) => (15.0, 8.0, 22.0),
+        (_, 0) => (14.0, 6.0, 8.0), _ => (14.0, 6.0, 16.0),
+    };
+    let fg = if !enabled { eg::Color32::from_black_alpha(66) } else if kind == 2 { eg::Color32::WHITE } else { main };
+    let face = shown.to_uppercase();
+    let fid = weight_font(ui.ctx(), font, 500);
+    let galley = ui.fonts_mut(|f| f.layout_no_wrap(face, fid, fg));
+    let lead = kids.first().and_then(icon_of).and_then(|i| i.ok()).filter(|_| kids.len() > 1 || shown.is_empty());
+    let trail = if kids.len() > 1 { kids.last().and_then(icon_of).and_then(|i| i.ok()) } else { None };
+    let icon_w = |i: &Option<String>| -> f32 { if i.is_some() { 20.0 + if shown.is_empty() { 0.0 } else { 8.0 } } else { 0.0 } };
+    let lead_w = icon_w(&lead) - if lead.is_some() { 4.0 } else { 0.0 };
+    let trail_w = icon_w(&trail) - if trail.is_some() { 4.0 } else { 0.0 };
+    let line = font * 1.75;
+    let w = galley.size().x + 2.0 * px + lead_w.max(0.0) + trail_w.max(0.0);
+    let (rect, r) = ui.allocate_exact_size(eg::vec2(w.max(64.0), line + 2.0 * py), if enabled { Sense::click() } else { Sense::hover() });
+    let p = ui.painter();
+    if kind == 2 {
+        if enabled { p.rect_filled(rect.translate(eg::vec2(0.0, 1.0)), 4.0, eg::Color32::from_black_alpha(40)); }
+        p.rect_filled(rect, 4.0, if enabled { if r.hovered() { main.gamma_multiply(0.85) } else { main } } else { eg::Color32::from_black_alpha(31) });
+    } else {
+        if enabled && r.hovered() { p.rect_filled(rect, 4.0, main.gamma_multiply(0.04)); }
+        if kind == 1 { p.rect_stroke(rect.shrink(0.5), 4.0, eg::Stroke::new(1.0, if enabled { main.gamma_multiply(0.5) } else { eg::Color32::from_black_alpha(31) }), eg::StrokeKind::Inside); }
+    }
+    let content_w = galley.size().x + lead_w.max(0.0) + trail_w.max(0.0);
+    let mut x = rect.center().x - content_w / 2.0;
+    let cy = rect.center().y;
+    if let Some(i) = &lead { m3::paint_icon(p, Rect::from_center_size(eg::pos2(x + 10.0, cy), eg::vec2(20.0, 20.0)), &m3::Icon::Symbol(i.clone()), &m3::icon::SymbolOptions { filled: true, ..Default::default() }, fg); x += lead_w.max(0.0); }
+    let gw = galley.size().x;
+    p.galley(eg::pos2(x, cy - galley.size().y / 2.0), galley, fg);
+    x += gw;
+    if let Some(i) = &trail { m3::paint_icon(p, Rect::from_center_size(eg::pos2(x + trail_w - 10.0, cy), eg::vec2(20.0, 20.0)), &m3::Icon::Symbol(i.clone()), &m3::icon::SymbolOptions { filled: true, ..Default::default() }, fg); }
+    let said = name.clone();
+    r.widget_info(move || WidgetInfo::labeled(eg::Role::Button, enabled, said.clone()));
+    ui.ctx().accesskit_node_builder(r.id, |n| if name.is_empty() { n.clear_label() } else { n.set_label(name.clone()) });
+    if r.clicked() && enabled { fire(props, "onClick", event(vec![]))?; }
+    Ok(Some(r))
+}
+#[allow(dead_code)]
+fn button_m3(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
     let (shown, name) = button_parts(props, kids);
     // icons the font draws go in the icon slots; glyphs it lacks stay in the text
     let (mut leading, mut trailing, mut face) = (None, None, shown.clone());
@@ -211,7 +290,23 @@ fn icon_button(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
     let (shown, name) = button_parts(props, kids);
     if !shown.is_empty() { return Some(button(ui, props, kids)); }
     let enabled = !flag(props, "disabled");
-    let r = touch_target(ui, eg::vec2(4.0, 4.0), 4.0, |ui| ui.add(m3::MaterialIconButton::standard(sym.as_str()).label(name.clone()).enabled(enabled)));
+    // MUI's IconButton: a round button its padding (8, or its style's) around a 24-point icon, the icon in
+    // rgba(0,0,0,.54) (.26 disabled), a faint circle under the pointer; @mui/icons-material's plain exports are the
+    // filled faces (DeleteOutlined and the other suffixed names are not)
+    let style = prop(props, "style").cloned().unwrap_or(V::Undef);
+    let size = text(props, "size");
+    let base = match size.as_str() { "small" => 5.0, "large" => 12.0, _ => 8.0 };
+    let pad = match property(&style, &s("padding")) { Ok(V::Num(x)) => x as f32, Ok(V::Str(x)) => x.trim_end_matches("px").trim().parse().unwrap_or(base), _ => base };
+    // the icon's own fontSize: small 20, large 35, inherit the button's (18 small, 28 large, 24), else 24
+    let glyph = match first_icon_size(kids).as_str() { "small" => 20.0, "large" => 35.0, "inherit" => match size.as_str() { "small" => 18.0, "large" => 28.0, _ => 24.0 }, _ => 24.0 };
+    let filled = first_icon_name(kids).map(|n| !["Outlined", "Rounded", "Sharp", "TwoTone"].iter().any(|x| n.ends_with(x))).unwrap_or(false);
+    let side = glyph + 2.0 * pad;
+    let (rect, r) = ui.allocate_exact_size(eg::vec2(side, side), if enabled { Sense::click() } else { Sense::hover() });
+    if enabled && (r.hovered() || r.is_pointer_button_down_on()) { ui.painter().circle_filled(rect.center(), side / 2.0, eg::Color32::from_black_alpha(10)); }
+    let tint = eg::Color32::from_black_alpha(if enabled { 138 } else { 66 });
+    let _ = filled;
+    paint_mui_icon(ui.painter(), Rect::from_center_size(rect.center(), eg::vec2(glyph, glyph)), &first_icon_name(kids).unwrap_or_default(), &sym, tint);
+    r.widget_info(|| WidgetInfo::labeled(eg::WidgetType::Button, enabled, name.as_str()));
     ui.ctx().accesskit_node_builder(r.id, |n| if name.is_empty() { n.clear_label() } else { n.set_label(name.clone()) });
     if r.clicked() && enabled { if let Err(e) = fire(props, "onClick", event(vec![])) { return Some(Err(e)); } }
     Some(Ok(Some(r)))
@@ -240,14 +335,55 @@ fn check(ui: &mut Ui, props: &Props, kids: &[Node], label: Option<String>) -> Re
     // a check or radio's target also overhangs its start by 14 so its 18-20 point box sits at the row's start, as
     // Material Web's md-checkbox and md-radio do (their state layer spills outside the box)
     let over_x = if kind == "switch" { 0.0 } else { 14.0 };
+    if kind == "switch" {
+        let r = mui_switch(ui, &mut on, &label, enabled, text(props, "size") == "small");
+        check_validity(ui, &r, props, was);
+        if on != was { fire(props, "onChange", control_event(props, vec![("checked", V::Bool(on)), ("type", s("checkbox")), ("value", prop(props, "value").cloned().unwrap_or(s("on")))]))?; }
+        return Ok(Some(r));
+    }
+    // Material UI's checkbox and radio rows are 42 high (a 24-point icon in 9 of padding): one point above and below
+    // the 40-point row
+    ui.add_space(1.0);
     let r = touch_target(ui, eg::vec2(over_x, 4.0), 0.0, |ui| match kind.as_str() {
         "radio" => { let mut sel = if on { Some(true) } else { None }; let r = ui.add(m3::MaterialRadio::new(&mut sel, true, label.as_str()).enabled(enabled)); on = sel == Some(true); r }
         "switch" => ui.add(m3::MaterialSwitch::new(&mut on).text(label.as_str()).enabled(enabled)),
         _ => ui.add(m3::MaterialCheckbox::new(&mut on, label.as_str()).indeterminate(flag(props, "indeterminate")).enabled(enabled)),
     });
+    ui.add_space(1.0);
     check_validity(ui, &r, props, was);
     if on != was { fire(props, "onChange", control_event(props, vec![("checked", V::Bool(on)), ("type", s(if kind == "radio" { "radio" } else { "checkbox" })), ("value", prop(props, "value").cloned().unwrap_or(s("on")))]))?; }
     Ok(Some(r))
+}
+// Material UI's Switch beside its label (FormControlLabel): a 34x14 track (26x10 small) round at the ends, black at
+// .38 off and the primary colour at .5 on, a 20-point thumb (16 small) white off and primary on with elevation 1's
+// shadow, in a 58x38 box (40x24 small) that overhangs the label's start by 11 (FormControlLabel's margin-left -11);
+// the label in body1 after it, centred on the box
+fn mui_switch(ui: &mut Ui, on: &mut bool, label: &str, enabled: bool, small: bool) -> Response {
+    let (bw, bh, tw, th, d): (f32, f32, f32, f32, f32) = if small { (40.0, 24.0, 26.0, 10.0, 16.0) } else { (58.0, 38.0, 34.0, 14.0, 20.0) };
+    let ink = eg::Color32::from_black_alpha(222);
+    let galley = ui.fonts_mut(|f| f.layout_no_wrap(label.to_owned(), eg::FontId::proportional(16.0), if enabled { ink } else { eg::Color32::from_black_alpha(97) }));
+    let over: f32 = if label.is_empty() { 0.0 } else { 11.0 };
+    let size = eg::vec2(bw - over + galley.size().x, bh.max(galley.size().y));
+    let (rect, mut r) = ui.allocate_exact_size(size, if enabled { Sense::click() } else { Sense::hover() });
+    if r.clicked() && enabled { *on = !*on; r.mark_changed(); }
+    let selected = *on;
+    let name = label.to_owned();
+    r.widget_info(move || { let mut i = WidgetInfo::labeled(eg::Role::Switch, enabled, name.clone()); i.selected = Some(selected); i });
+    let box_min = eg::pos2(rect.left() - over, rect.center().y - bh / 2.0);
+    let track = Rect::from_center_size(box_min + eg::vec2(bw / 2.0, bh / 2.0), eg::vec2(tw, th));
+    let primary = eg::Color32::from_rgb(0x19, 0x76, 0xd2);
+    let p = ui.painter();
+    let track_c = if selected { primary.gamma_multiply(0.5) } else { eg::Color32::from_black_alpha(97) };
+    p.rect_filled(track, th / 2.0, if enabled { track_c } else { eg::Color32::from_black_alpha(31) });
+    let t = ui.ctx().animate_bool(r.id.with("ao-switch"), selected);
+    let pad = (bh - d) / 2.0;
+    let cx = box_min.x + pad + d / 2.0 + t * (bw - 2.0 * pad - d);
+    let c = eg::pos2(cx, box_min.y + bh / 2.0);
+    if enabled && r.hovered() { p.circle_filled(c, d / 2.0 + pad, if selected { primary.gamma_multiply(0.04) } else { eg::Color32::from_black_alpha(10) }); }
+    p.circle_filled(c + eg::vec2(0.0, 1.0), d / 2.0 + 0.5, eg::Color32::from_black_alpha(40));
+    p.circle_filled(c, d / 2.0, if selected && enabled { primary } else if enabled { eg::Color32::WHITE } else { eg::Color32::from_gray(245) });
+    p.galley(eg::pos2(box_min.x + bw, rect.center().y - galley.size().y / 2.0), galley, ink);
+    r
 }
 // FormControlLabel: its control drawn with the label as its own text, by the control's own look
 fn control_label(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
@@ -266,7 +402,7 @@ fn control_label(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
         // (centred across each other, as FormControlLabel's flex row-reverse / column-reverse with align-items center:
         // beside it, the label on the control's 40-point row; above or under it, both centred on the wider one)
         let label_w = ui.fonts_mut(|f| f.layout_no_wrap(label.clone(), eg::FontId::proportional(16.0), eg::Color32::WHITE).size().x);
-        let control_w = if text(&cp, "kind") == "switch" { 52.0 } else { 40.0 };
+        let control_w = if text(&cp, "kind") == "switch" { 58.0 } else { 40.0 };
         let w = label_w.max(control_w);
         match place.as_str() {
             "start" => ui.allocate_ui_with_layout(eg::vec2(ui.available_width(), 40.0), eg::Layout::left_to_right(eg::Align::Center), |ui| { ui.set_min_height(40.0); side(ui); ui.add_space(8.0); bare(ui) }).inner,
@@ -286,11 +422,14 @@ pub struct FieldSpec {
     pub required: bool, pub error: bool, pub disabled: bool, pub read_only: bool, pub password: bool,
     pub multiline: bool, pub rows: usize, pub outlined: bool, pub width: Option<f32>, pub max_length: Option<usize>,
     pub prefix: String, pub suffix: String, pub leading_icon: Option<String>, pub trailing_icon: Option<String>,
+    // Material UI's size small: a 40-point box (the default is 56)
+    pub small: bool,
 }
 /// a labelled text field over `value`: egui-material3's MaterialInput (floating label, supporting or error text).
 /// The one place a text field is drawn: rust/egui-ao-material's AoTextField (MaterialInput with egui-rtl's
 /// right-to-left text and the design system's metrics) slots in here, with the same spec in and response out.
 pub fn text_field(ui: &mut Ui, value: &mut String, spec: &FieldSpec) -> Response {
+    if spec.small && !spec.multiline && spec.outlined && spec.prefix.is_empty() && spec.suffix.is_empty() && spec.leading_icon.is_none() && spec.trailing_icon.is_none() { return small_field(ui, value, spec); }
     let mut w = if spec.outlined { m3::MaterialInput::outlined(value) } else { m3::MaterialInput::filled(value) };
     if !spec.label.is_empty() { w = w.label(required_mark(&spec.label, spec.required)); }
     if !spec.helper.is_empty() { w = if spec.error { w.error_text(spec.helper.as_str()) } else { w.helper_text(spec.helper.as_str()) }; }
@@ -301,15 +440,60 @@ pub fn text_field(ui: &mut Ui, value: &mut String, spec: &FieldSpec) -> Response
     if let Some(i) = &spec.trailing_icon { w = w.trailing_icon(i.as_str()); }
     if let Some(x) = spec.width { w = w.width(x.min(ui.available_width())); }
     // a field with a maximum length stops typing there and counts what it holds (Material 3's character counter)
-    if let Some(m) = spec.max_length { w = w.max_length(m).show_character_count(true); }
+    // (Material UI shows no counter: the length is only enforced)
+    if let Some(m) = spec.max_length { w = w.max_length(m); }
     // a text area can be dragged taller or shorter by the grip at its bottom end, a line (24px) at a time, as the
     // browser's resize handle does on Material Web's text area (never below its own rows)
     let grow_key = ui.next_auto_id().with("ao-textarea-grow");
     let grown = if spec.multiline { ui.data(|d| d.get_temp::<f32>(grow_key)).unwrap_or(0.0) } else { 0.0 };
     let rows = (spec.rows.max(1) as f32 + (grown / TEXTAREA_LINE).round()).max(spec.rows.max(1) as f32) as usize;
     let r = w.is_error(spec.error).enabled(!spec.disabled).readonly(spec.read_only).password(spec.password).multiline(spec.multiline).min_lines(rows).show(ui).response;
-    if spec.multiline && !spec.disabled { resize_grip(ui, &r, grow_key, grown, spec.rows.max(1)); }
+    // MUI's text areas have no resize grip (resize: none)
+    let _ = (grow_key, grown, resize_grip as fn(&mut Ui, &Response, Id, f32, usize));
     r
+}
+// Material UI's small outlined TextField: a 40-point box (text 16px, padding 8.5 x 14), corners 4, a 1px border
+// rgba(0,0,0,.23) (.87 under the pointer, 2px primary focused, error red); its label inside as a placeholder until the
+// field holds text or is focused, then 12px on the border with a gap cut for it; helper text 12px under it, 14 in
+fn small_field(ui: &mut Ui, value: &mut String, spec: &FieldSpec) -> Response {
+    let width = spec.width.map(|w| w.min(ui.available_width())).unwrap_or(ui.available_width());
+    let (rect, _) = ui.allocate_exact_size(eg::vec2(width, 40.0), Sense::hover());
+    let id = ui.next_auto_id().with("ao-small-field");
+    let edit = eg::TextEdit::singleline(value).id(id).frame(eg::Frame::NONE).font(eg::FontId::proportional(16.0))
+        .text_color(if spec.disabled { eg::Color32::from_black_alpha(97) } else { eg::Color32::from_black_alpha(222) })
+        .desired_width(width - 28.0).interactive(!spec.disabled && !spec.read_only).password(spec.password);
+    let edit = if let Some(m) = spec.max_length { edit.char_limit(m) } else { edit };
+    let inner = Rect::from_min_size(eg::pos2(rect.left() + 14.0, rect.center().y - 11.5), eg::vec2(width - 28.0, 23.0));
+    let r = ui.put(inner, edit);
+    let focused = r.has_focus();
+    let hovered = ui.rect_contains_pointer(rect);
+    if hovered && !spec.disabled && ui.input(|i| i.pointer.primary_clicked()) && !focused { r.request_focus(); }
+    let primary = eg::Color32::from_rgb(0x19, 0x76, 0xd2);
+    let red = eg::Color32::from_rgb(0xd3, 0x2f, 0x2f);
+    let (stroke_w, stroke_c) = if spec.error { (if focused { 2.0 } else { 1.0 }, red) } else if focused { (2.0, primary) } else if hovered && !spec.disabled { (1.0, eg::Color32::from_black_alpha(222)) } else { (1.0, eg::Color32::from_black_alpha(59)) };
+    let p = ui.painter();
+    let label = required_mark(&spec.label, spec.required);
+    let up = focused || !value.is_empty() || !spec.placeholder.is_empty();
+    let label_c = if spec.error { red } else if focused { primary } else { eg::Color32::from_black_alpha(153) };
+    let lg = if label.is_empty() { None } else { Some(ui.fonts_mut(|f| f.layout_no_wrap(label.clone(), eg::FontId::proportional(if up { 12.0 } else { 16.0 }), label_c))) };
+    p.rect_stroke(rect.shrink(stroke_w / 2.0), 4.0, eg::Stroke::new(stroke_w, stroke_c), eg::StrokeKind::Inside);
+    if let Some(g) = lg {
+        if up {
+            let at = eg::pos2(rect.left() + 14.0, rect.top() - g.size().y / 2.0);
+            p.rect_filled(Rect::from_min_size(at - eg::vec2(4.0, 0.0), g.size() + eg::vec2(8.0, 0.0)), 0.0, eg::Color32::WHITE);
+            p.galley(at, g, label_c);
+        } else { p.galley(eg::pos2(rect.left() + 14.0, rect.center().y - g.size().y / 2.0), g, label_c); }
+    }
+    if value.is_empty() && !spec.placeholder.is_empty() && up {
+        p.text(inner.left_center(), eg::Align2::LEFT_CENTER, &spec.placeholder, eg::FontId::proportional(16.0), eg::Color32::from_black_alpha(107));
+    }
+    if !spec.helper.is_empty() {
+        let (hr, _) = ui.allocate_exact_size(eg::vec2(width, 23.0), Sense::hover());
+        ui.painter().text(eg::pos2(hr.left() + 14.0, hr.top() + 3.0), eg::Align2::LEFT_TOP, &spec.helper, eg::FontId::proportional(12.0), if spec.error { red } else { eg::Color32::from_black_alpha(153) });
+    }
+    let name = spec.label.clone();
+    if !name.is_empty() { ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.clone())); }
+    let mut out = r; out.rect = rect; out
 }
 // a text area's line, Body Large's line height
 const TEXTAREA_LINE: f32 = 24.0;
@@ -355,8 +539,8 @@ fn trailing_controls<'a>(tag: &str, kids: &'a [Node]) -> Option<(usize, &'a [Nod
 }
 // a select with no field around it (a table's rows per page) is at least this wide (the Material 3 design's table pages)
 const COMPACT_SELECT_MIN: f32 = 96.0;
-// a text area with no rows shows two, as Material Web's text field (its `rows` default) and the HTML textarea do
-const TEXTAREA_ROWS: usize = 2;
+// MUI's multiline TextField with no rows starts one line tall and grows with its text (TextareaAutosize)
+const TEXTAREA_ROWS: usize = 1;
 fn spec_for(field: &Props, input: &Props, multiline: bool, adorn: (String, String, Option<String>, Option<String>), label: String, helper: String) -> FieldSpec {
     let v = variant(field);
     let any = |k: &str| flag(field, k) || flag(input, k);
@@ -366,6 +550,7 @@ fn spec_for(field: &Props, input: &Props, multiline: bool, adorn: (String, Strin
         password: text(input, "type") == "password", multiline, rows: text(input, "rows").parse().unwrap_or(if multiline { TEXTAREA_ROWS } else { 1 }),
         outlined: v != "filled" && v != "standard", width: field_width(field), max_length: text(input, "maxLength").parse().ok(),
         prefix: adorn.0, suffix: adorn.1, leading_icon: adorn.2, trailing_icon: adorn.3,
+        small: text(field, "size") == "small" || text(input, "size") == "small",
     }
 }
 // how wide a field is: the room when it is given fullWidth, else the table's field width (none: the room)
@@ -507,6 +692,7 @@ fn select(ui: &mut Ui, props: &Props, kids: &[Node], field: Option<(&Props, Stri
         let chosen = was.map(|i| options[i].1.clone()).unwrap_or_default();
         if squash_ws(&text_of(dk)) != squash_ws(&chosen) { return None; }
     }
+    if field.is_none() { return Some(bare_select(ui, props, &options, was)); }
     let mut picked = was;
     let (fp, label, helper) = match &field { Some((fp, l, h)) => (Some(*fp), l.clone(), h.clone()), None => (None, String::new(), String::new()) };
     let fflag = |k: &str| fp.map(|f| flag(f, k)).unwrap_or(false);
@@ -550,8 +736,138 @@ fn select(ui: &mut Ui, props: &Props, kids: &[Node], field: Option<(&Props, Stri
     }).inner)
 }
 
+// a select with no field around it (TablePagination's rows per page): Material UI's standard select with no line, the
+// chosen option's text at 14px, 8 before it and 24 after it for the drop-down arrow (ArrowDropDown at 24, .54 black),
+// 24 high; pressed, a menu of the options below it. A combo box named by its aria-labelledby, its value the shown text.
+fn bare_select(ui: &mut Ui, props: &Props, options: &[(V, String)], was: Option<usize>) -> Result<Option<Response>, V> {
+    let enabled = !flag(props, "disabled");
+    let shown = was.and_then(|i| options.get(i)).map(|(_, t)| t.clone()).unwrap_or_default();
+    let color = if enabled { eg::Color32::from_black_alpha(222) } else { eg::Color32::from_black_alpha(97) };
+    let g = ui.fonts_mut(|f| f.layout_no_wrap(shown.clone(), eg::FontId::proportional(14.0), color));
+    let (rect, r) = ui.allocate_exact_size(eg::vec2(g.size().x + 32.0, 24.0), if enabled { Sense::click() } else { Sense::hover() });
+    let p = ui.painter();
+    p.galley(eg::pos2(rect.left() + 8.0, rect.center().y - g.size().y / 2.0), g, color);
+    let arrow = Rect::from_center_size(eg::pos2(rect.right() - 12.0, rect.center().y), eg::vec2(24.0, 24.0));
+    paint_mui_icon(p, arrow, "ArrowDropDown", "arrow_drop_down", eg::Color32::from_black_alpha(if enabled { 138 } else { 66 }));
+    let mut picked = was;
+    let menu = eg::Popup::menu(&r).show(|ui| {
+        ui.set_min_width(rect.width() + 16.0);
+        for (i, (_, t)) in options.iter().enumerate() {
+            if ui.add(eg::Button::selectable(picked == Some(i), eg::RichText::new(t).size(16.0)).min_size(eg::vec2(ui.available_width(), 36.0))).clicked() { picked = Some(i); ui.close(); }
+        }
+    });
+    if let Some(m) = &menu { ui.ctx().accesskit_node_builder(m.response.id, |n| n.set_role(accesskit::Role::ListBox)); }
+    let by = squash_ws(&labelled_name(props));
+    let open = menu.is_some();
+    ui.ctx().accesskit_node_builder(r.id, |n| { n.set_role(accesskit::Role::ComboBox); if !by.trim().is_empty() { n.set_label(by.clone()); } n.set_value(shown.clone()); n.set_expanded(open); if !enabled { n.set_disabled(); } });
+    if picked != was { if let Some((v, _)) = picked.and_then(|i| options.get(i)) { fire(props, "onChange", control_event(props, vec![("value", v.clone())]))?; } }
+    Ok(Some(r))
+}
+
 // ---- slider, chip, tooltip --------------------------------------------------------------------------------------------
+// Material UI's Slider: one 4-point rail across the room (the colour at .38), the track the colour between the lowest
+// thumb (the start, for one thumb) and the highest, a 20-point round thumb per value (16 small) in the colour, marks as
+// 2-point dots (white on the track, the colour at .38 off it) with their labels 14px under the rail, and with
+// valueLabelDisplay "on" each value in a grey bubble over its thumb. 30 high (13 above and under the rail), 20 more
+// when marks have labels. A thumb is dragged, or the nearest one jumps where the rail is pressed; a focused thumb moves
+// by a step with the arrow keys (Home and End: the bounds). Each thumb is a slider to a screen reader, named as before.
 fn slider(ui: &mut Ui, props: &Props) -> Result<Option<Response>, V> {
+    let num = |k: &str, d: f64| match prop(props, k) { Some(V::Num(x)) => *x, _ => d };
+    let (min, max, name, enabled) = (num("min", 0.0), num("max", 100.0), labelled_name(props), !flag(props, "disabled"));
+    let (values, said, many) = slider_thumbs(props);
+    let step = match prop(props, "step") { Some(V::Num(st)) if *st > 0.0 => Some(*st), _ => None };
+    let small = text(props, "size") == "small";
+    let main = match text(props, "color").as_str() { "secondary" => eg::Color32::from_rgb(0x9c, 0x27, 0xb0), _ => eg::Color32::from_rgb(0x19, 0x76, 0xd2) };
+    let main = if enabled { main } else { eg::Color32::from_gray(0xbd) };
+    // the marks: true = one per step; an array of {value, label?}
+    let marks: Vec<(f64, String)> = match prop(props, "marks") {
+        Some(V::Bool(true)) => match step { Some(st) if (max - min) / st <= 200.0 => { let mut v = vec![]; let mut x = min; while x <= max + 1e-9 { v.push((x, String::new())); x += st; } v } _ => vec![] },
+        Some(V::Arr(xs)) => xs.borrow().iter().map(|m| (match property(m, &s("value")) { Ok(V::Num(x)) => x, _ => 0.0 }, match property(m, &s("label")) { Ok(V::Undef) | Ok(V::Null) | Err(_) => String::new(), Ok(l) => to_str(&l).unwrap_or_default() })).collect(),
+        _ => vec![],
+    };
+    let labelled = marks.iter().any(|(_, l)| !l.is_empty());
+    let width = ui.available_width();
+    let (rect, rail_r) = ui.allocate_exact_size(eg::vec2(width, 30.0 + if labelled { 20.0 } else { 0.0 }), if enabled { Sense::click_and_drag() } else { Sense::hover() });
+    let cy = rect.top() + 15.0;
+    let (x0, x1) = (rect.left(), rect.right());
+    let span = (max - min).max(f64::EPSILON);
+    let to_x = |v: f64| x0 + ((v - min) / span).clamp(0.0, 1.0) as f32 * (x1 - x0);
+    let snap = |v: f64| { let v = v.clamp(min, max); match step { Some(st) => (min + ((v - min) / st).round() * st).clamp(min, max), None => v } };
+    let from_x = |x: f32| snap(min + ((x - x0) / (x1 - x0).max(1.0)) as f64 * span);
+    let ids: Vec<Id> = (0..values.len()).map(|i| rail_r.id.with(("thumb", i))).collect();
+    let d = if small { 16.0 } else { 20.0 };
+    // which thumb a press on the rail moves: the nearest (the one being dragged keeps the pointer)
+    let held = rail_r.id.with("held");
+    let mut next = values.clone();
+    let mut moved: Option<usize> = None;
+    let mut thumbs = vec![];
+    for (i, v) in values.iter().enumerate() {
+        let c = eg::pos2(to_x(*v), cy);
+        let r = ui.interact(Rect::from_center_size(c, eg::vec2(d + 8.0, d + 8.0)), ids[i], if enabled { Sense::click_and_drag() } else { Sense::hover() });
+        thumbs.push(r);
+    }
+    if enabled {
+        let pointer = ui.input(|inp| inp.pointer.interact_pos());
+        let pressed_on = thumbs.iter().position(|r| r.drag_started() || r.is_pointer_button_down_on() && r.dragged());
+        if let Some(i) = pressed_on { ui.data_mut(|dd| dd.insert_temp(held, i)); }
+        if rail_r.drag_started() || rail_r.clicked() {
+            if let Some(p) = pointer { let i = values.iter().enumerate().min_by(|a, b| (to_x(*a.1) - p.x).abs().partial_cmp(&(to_x(*b.1) - p.x).abs()).unwrap()).map(|(i, _)| i).unwrap_or(0); ui.data_mut(|dd| dd.insert_temp(held, i)); }
+        }
+        let down = ui.input(|inp| inp.pointer.primary_down());
+        let held_i: Option<usize> = ui.data(|dd| dd.get_temp(held));
+        if let (Some(i), Some(p)) = (held_i, pointer) {
+            if down || rail_r.clicked() || thumbs[i].clicked() || thumbs[i].drag_stopped() || rail_r.drag_stopped() {
+                let v = from_x(p.x); if (v - next[i]).abs() > 1e-12 { next[i] = v; moved = Some(i); }
+                thumbs[i].request_focus();
+            }
+        }
+        if !down { ui.data_mut(|dd| dd.remove::<usize>(held)); }
+        // keys on the focused thumb
+        for (i, r) in thumbs.iter().enumerate() {
+            if !r.has_focus() { continue; }
+            let st = step.unwrap_or(span / 100.0);
+            let keys = ui.input(|inp| (inp.key_pressed(eg::Key::ArrowRight) || inp.key_pressed(eg::Key::ArrowUp), inp.key_pressed(eg::Key::ArrowLeft) || inp.key_pressed(eg::Key::ArrowDown), inp.key_pressed(eg::Key::Home), inp.key_pressed(eg::Key::End)));
+            let v = if keys.0 { Some(next[i] + st) } else if keys.1 { Some(next[i] - st) } else if keys.2 { Some(min) } else if keys.3 { Some(max) } else { None };
+            if let Some(v) = v { let v = snap(v); if (v - next[i]).abs() > 1e-12 { next[i] = v; moved = Some(i); } }
+        }
+    }
+    // paint
+    let p = ui.painter();
+    p.rect_filled(Rect::from_min_max(eg::pos2(x0, cy - 2.0), eg::pos2(x1, cy + 2.0)), 2.0, main.gamma_multiply(0.38));
+    let (lo, hi) = if values.len() > 1 { (to_x(next.iter().cloned().fold(f64::INFINITY, f64::min)), to_x(next.iter().cloned().fold(f64::NEG_INFINITY, f64::max))) } else { (x0, to_x(next[0])) };
+    if text(props, "track") != "false" { p.rect_filled(Rect::from_min_max(eg::pos2(lo, cy - 2.0), eg::pos2(hi, cy + 2.0)), 2.0, main); }
+    for (v, l) in &marks {
+        let x = to_x(*v);
+        let on = x >= lo - 0.5 && x <= hi + 0.5;
+        p.circle_filled(eg::pos2(x, cy), 1.0, if on { eg::Color32::from_white_alpha(204) } else { main.gamma_multiply(0.38) });
+        if !l.is_empty() { p.text(eg::pos2(x, cy + 15.0), eg::Align2::CENTER_TOP, l, eg::FontId::proportional(14.0), eg::Color32::from_black_alpha(153)); }
+    }
+    let on_label = text(props, "valueLabelDisplay") == "on";
+    for (i, v) in next.iter().enumerate() {
+        let c = eg::pos2(to_x(*v), cy);
+        if enabled && (thumbs[i].hovered() || thumbs[i].has_focus() || thumbs[i].dragged()) { p.circle_filled(c, d / 2.0 + 8.0, main.gamma_multiply(0.16)); }
+        p.circle_filled(c + eg::vec2(0.0, 1.0), d / 2.0 + 0.5, eg::Color32::from_black_alpha(30));
+        p.circle_filled(c, d / 2.0, main);
+        if on_label || (text(props, "valueLabelDisplay") == "auto" && (thumbs[i].hovered() || thumbs[i].dragged())) {
+            let t = to_str(&n(*v)).unwrap_or_default();
+            let g = ui.fonts_mut(|f| f.layout_no_wrap(t, eg::FontId::proportional(12.0), eg::Color32::WHITE));
+            let b = Rect::from_center_size(eg::pos2(c.x, c.y - d / 2.0 - 24.0), eg::vec2(g.size().x + 16.0, 28.0));
+            p.rect_filled(b, 4.0, eg::Color32::from_gray(0x75));
+            p.add(eg::Shape::convex_polygon(vec![eg::pos2(c.x - 4.0, b.bottom()), eg::pos2(c.x + 4.0, b.bottom()), eg::pos2(c.x, b.bottom() + 4.0)], eg::Color32::from_gray(0x75), eg::Stroke::NONE));
+            p.galley(b.center() - g.size() / 2.0, g, eg::Color32::WHITE);
+        }
+    }
+    // the rail is not a control of its own: the thumbs are
+    ui.ctx().accesskit_node_builder(rail_r.id, |nb| { nb.set_role(accesskit::Role::GenericContainer); nb.clear_label(); });
+    for (i, r) in thumbs.iter().enumerate() {
+        let (thumb_name, bounds) = if values.len() == 2 && many { (format!("{} {}", if name.is_empty() { "Range" } else { name.as_str() }, if i == 0 { "start" } else { "end" }), if i == 0 { (min, values[1]) } else { (values[0], max) }) } else { (name.clone(), (min, max)) };
+        announce_range(ui, r.id, &thumb_name, values[i], bounds, &said[i]);
+    }
+    if let Some(i) = moved { slider_change(props, &values, many, i, next[i])?; }
+    Ok(thumbs.into_iter().next())
+}
+#[allow(dead_code)]
+fn slider_m3(ui: &mut Ui, props: &Props) -> Result<Option<Response>, V> {
     let num = |k: &str, d: f64| match prop(props, k) { Some(V::Num(x)) => *x, _ => d };
     let (min, max, name, enabled) = (num("min", 0.0), num("max", 100.0), labelled_name(props), !flag(props, "disabled"));
     let (values, said, many) = slider_thumbs(props);
@@ -588,7 +904,46 @@ fn slider(ui: &mut Ui, props: &Props) -> Result<Option<Response>, V> {
     }
     Ok(first)
 }
+// Material UI's Chip: a pill 32 high (24 small), its label 13px; outlined: a 1px border and text in its colour (default:
+// rgba(0,0,0,.87) text, #bdbdbd border), filled: its colour behind white text (default: rgba(0,0,0,.08) behind dark
+// text); a pointer over a clickable one darkens it. A chip with a delete button is drawn by chip_m3 still.
 fn chip(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
+    if matches!(prop(props, "onDelete"), Some(V::Func(_))) { return chip_m3(ui, props, kids); }
+    let label = text_of(kids);
+    let enabled = !flag(props, "disabled");
+    let clickable = matches!(prop(props, "onClick"), Some(V::Func(_)));
+    let small = text(props, "size") == "small";
+    let outlined = text(props, "variant") == "outlined";
+    let main = match text(props, "color").as_str() {
+        "primary" => Some(eg::Color32::from_rgb(0x19, 0x76, 0xd2)), "secondary" => Some(eg::Color32::from_rgb(0x9c, 0x27, 0xb0)),
+        "error" => Some(eg::Color32::from_rgb(0xd3, 0x2f, 0x2f)), "success" => Some(eg::Color32::from_rgb(0x2e, 0x7d, 0x32)),
+        "info" => Some(eg::Color32::from_rgb(0x02, 0x88, 0xd1)), "warning" => Some(eg::Color32::from_rgb(0xed, 0x6c, 0x02)), _ => None,
+    };
+    let ink = eg::Color32::from_black_alpha(222);
+    let (fg, bg, border) = match (outlined, main) {
+        (true, Some(m)) => (m, eg::Color32::TRANSPARENT, m.gamma_multiply(0.7)),
+        (true, None) => (ink, eg::Color32::TRANSPARENT, eg::Color32::from_gray(0xbd)),
+        (false, Some(m)) => (eg::Color32::WHITE, m, eg::Color32::TRANSPARENT),
+        (false, None) => (ink, eg::Color32::from_black_alpha(20), eg::Color32::TRANSPARENT),
+    };
+    let h = if small { 24.0 } else { 32.0 };
+    let pad = if small { if outlined { 7.0 } else { 8.0 } } else if outlined { 11.0 } else { 12.0 };
+    let galley = ui.fonts_mut(|f| f.layout_no_wrap(label.clone(), eg::FontId::proportional(13.0), fg));
+    let (rect, r) = ui.allocate_exact_size(eg::vec2(galley.size().x + 2.0 * pad, h), if clickable && enabled { Sense::click() } else { Sense::hover() });
+    let p = ui.painter();
+    let shade = if clickable && enabled && r.hovered() { if outlined { main.unwrap_or(ink).gamma_multiply(0.04) } else { eg::Color32::from_black_alpha(20) } } else { eg::Color32::TRANSPARENT };
+    p.rect_filled(rect, h / 2.0, bg);
+    if shade != eg::Color32::TRANSPARENT { p.rect_filled(rect, h / 2.0, shade); }
+    if border != eg::Color32::TRANSPARENT { p.rect_stroke(rect.shrink(0.5), h / 2.0, eg::Stroke::new(1.0, border), eg::StrokeKind::Inside); }
+    p.galley(eg::pos2(rect.left() + pad, rect.center().y - galley.size().y / 2.0), galley, fg);
+    let name = label.clone();
+    if clickable { r.widget_info(move || WidgetInfo::labeled(eg::Role::Button, enabled, name.clone())); }
+    else { r.widget_info(move || WidgetInfo::labeled(eg::Role::Label, enabled, name.clone())); }
+    if r.clicked() { fire(props, "onClick", event(vec![]))?; }
+    // chips side by side are 8 apart (UI Schema's chip rows set margin-right 8 or a gap)
+    Ok(Some(r))
+}
+fn chip_m3(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
     let label = text_of(kids);
     let enabled = !flag(props, "disabled");
     let deletable = matches!(prop(props, "onDelete"), Some(V::Func(_)));
@@ -648,13 +1003,27 @@ fn dialog(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>,
     out
 }
 fn card(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V> {
+    // MUI's Paper: corners 4 (theme.shape.borderRadius), white; outlined: a 1px divider border (rgba(0,0,0,.12)),
+    // otherwise its elevation's shadow (1 unless given; 0: none); padding only as its style gives it
     let mut out: Result<Option<Response>, V> = Ok(None);
-    let elevation = match prop(props, "elevation") { Some(V::Num(x)) => Some(*x), _ => None };
-    let c = match (variant(props).as_str(), elevation) { ("outlined", _) => m3::MaterialCard2::outlined(), (_, Some(e)) if e == 0.0 => m3::MaterialCard2::filled(), _ => m3::MaterialCard2::elevated() };
-    let width = ui.available_width();
-    let r = ui.add(c.width(width).margin(0.0).content(|ui| { out = ui.vertical(|ui| draw_nodes(ui, kids)).inner; }));
-    // a surface, not a control: egui-material3 names its group "Card", which the DOM's Paper doesn't say
-    ui.ctx().accesskit_node_builder(r.id, |n| n.clear_label());
+    let elevation = match prop(props, "elevation") { Some(V::Num(x)) => *x as f32, _ => 1.0 };
+    let outlined = variant(props) == "outlined";
+    let style = prop(props, "style").cloned().unwrap_or(V::Undef);
+    let px = |k: &str| match property(&style, &s(k)) { Ok(V::Num(x)) => x as f32, Ok(V::Str(x)) => x.trim_end_matches("px").trim().parse().unwrap_or(0.0), _ => 0.0 };
+    let pad = (px("padding").clamp(0.0, 127.0)) as i8;
+    let mut frame = eg::Frame::NONE.fill(eg::Color32::WHITE).corner_radius(4).inner_margin(pad);
+    if outlined { frame = frame.stroke(eg::Stroke::new(1.0, eg::Color32::from_black_alpha(31))); }
+    else if elevation > 0.0 { frame = frame.shadow(eg::Shadow { offset: [0, 1], blur: (elevation * 3.0).min(24.0) as u8, spread: 0, color: eg::Color32::from_black_alpha(51) }); }
+    // a Paper with display flex (and no column direction) lays its children out in a row, as the browser does
+    let is = |k: &str, f: &dyn Fn(&str) -> bool| matches!(property(&style, &s(k)), Ok(V::Str(x)) if f(&x));
+    let row = is("display", &|x| x == "flex") && !is("flexDirection", &|x| x.starts_with("column"));
+    let r = frame.show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        out = if row { draw_node(ui, &Node::Tag { tag: "ao-flex".into(), props: vec![("alignItems".into(), property(&style, &s("alignItems")).unwrap_or(V::Undef))], kids: kids.to_vec() }) } else { ui.vertical(|ui| draw_nodes(ui, kids)).inner };
+    }).response;
+    // a surface, not a control: a group with no name of its own (the DOM's Paper says none)
+    let g = ui.interact(r.rect, ui.id().with(("ao-paper", r.id)), Sense::hover());
+    ui.ctx().accesskit_node_builder(g.id, |n| { n.set_role(accesskit::Role::Group); n.clear_label(); });
     out
 }
 

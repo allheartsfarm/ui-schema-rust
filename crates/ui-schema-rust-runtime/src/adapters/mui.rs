@@ -45,7 +45,7 @@ pub fn port(id: &str, args: &[V]) -> Option<R> {
         ("use-theme", true) => Ok(made(&export, || native(|_| Ok(theme())))),
         ("theme-spacing", true) => Ok(made(&export, || native(|a| spacing(a)))),
         (_, true) => Ok(component(&export, &kind)),
-        (_, false) => render_kind(&kind, &export, &arg(args, 0)),
+        (_, false) => call(&component(&export, &kind), args),
     })
 }
 
@@ -67,15 +67,24 @@ fn made(key: &str, make: impl FnOnce() -> V) -> V {
 fn component(export: &str, kind: &str) -> V {
     let (e, k) = (export.to_string(), kind.to_string());
     made(&format!("component:{}", export), move || {
-        // A sortable row connects its target to Paper and its source to IconButton.
+        // A sortable row connects its target to Paper and its source to IconButton: those come as forwardRef
+        // components, so the ref React hands them (second argument) goes on the element they draw
         if matches!(k.as_str(), "button" | "block") {
             let render = native(move |args| {
                 let el = render_kind(&k, &e, &arg(args, 0))?;
-                put(&el, &s("ref"), arg(args, 1))?;
+                let rf = match arg(args, 1) { r @ (V::Obj(_) | V::Func(_)) => r, _ => p(&arg(args, 0), "ref") };
+                if matches!(rf, V::Obj(_) | V::Func(_)) { put(&el, &s("ref"), rf)?; }
                 Ok(el)
             });
-            obj(vec![("$$typeof", s("ao.forward_ref")), ("render", render)])
-        } else { native(move |args| render_kind(&k, &e, &arg(args, 0))) }
+            return obj(vec![("$$typeof", s("ao.forward_ref")), ("render", render)]);
+        }
+        native(move |args| {
+            // a ref handed to the component goes on the element it draws (as MUI forwards refs to its root)
+            let (props, el) = (arg(args, 0), render_kind(&k, &e, &arg(args, 0))?);
+            let rf = p(&props, "ref");
+            if matches!(rf, V::Obj(_) | V::Func(_)) { if let V::Obj(o) = &el { if matches!(o.borrow().get("ref"), None | Some(V::Null) | Some(V::Undef)) { o.borrow_mut().set("ref", rf); } } }
+            Ok(el)
+        })
     })
 }
 fn context(name: &'static str) -> V {
@@ -149,12 +158,14 @@ fn render_kind(kind: &str, export: &str, props: &V) -> R {
             // a column's gap is its rowGap (or gap), a row's its gap: from props, sx or style, as MUI's system reads them
             let sx = p(props, "sx");
             let gap = if tag == "ao-flex" { first(&[p(props, "gap"), p(&sx, "gap"), p(&style, "gap")]) } else { first(&[p(props, "rowGap"), p(props, "gap"), p(&sx, "rowGap"), p(&sx, "gap"), p(&style, "rowGap"), p(&style, "gap")]) };
-            let box_ = drawn(export, &tag, vec![("style", style.clone()), ("role", p(props, "role")), ("variant", p(props, "variant")), ("elevation", p(props, "elevation")), ("gap", gap), ("flexGrow", grow)], vec![children(props)])?;
+            let box_ = drawn(export, &tag, vec![("style", style.clone()), ("role", p(props, "role")), ("variant", p(props, "variant")), ("elevation", p(props, "elevation")), ("gap", gap), ("flexGrow", grow.clone())], vec![children(props)])?;
             // its system margins above and below (mt, mb, my, m: 8px steps, as the theme's spacing), around it
             let step = |k: &str| match p(props, k) { V::Num(x) => Some(x * 8.0), _ => None };
             let (top, bottom) = (step("mt").or(step("my")).or(step("m")), step("mb").or(step("my")).or(step("m")));
-            if top.is_none() && bottom.is_none() { return Ok(box_); }
-            el("ao-margin", vec![("top", n(top.unwrap_or(0.0))), ("bottom", n(bottom.unwrap_or(0.0)))], vec![box_])
+            let (left, right) = (step("ml").or(step("mx")).or(step("m")), step("mr").or(step("mx")).or(step("m")));
+            if top.is_none() && bottom.is_none() && left.is_none() && right.is_none() { return Ok(box_); }
+            // the margin box takes the Box's place in a flex row, so it grows as the Box would
+            el("ao-margin", vec![("top", n(top.unwrap_or(0.0))), ("bottom", n(bottom.unwrap_or(0.0))), ("left", n(left.unwrap_or(0.0))), ("right", n(right.unwrap_or(0.0))), ("flexGrow", grow.clone())], vec![box_])
         }
         // Grid: a container (`container`, its `spacing`) or an item (`size`: a number, or one per breakpoint), drawn by
         // the shell's 12-column grid
@@ -171,7 +182,7 @@ fn render_kind(kind: &str, export: &str, props: &V) -> R {
             provider("table-section", s(section), vec![drawn(export, tag, vec![("style", p(props, "style"))], vec![children(props)])?])
         }
         "table-cell" => table_cell(export, props, vec![children(props)]),
-        k if k.starts_with("tag:") => drawn(export, &k[4..], vec![("colSpan", p(props, "colSpan")), ("style", p(props, "style"))], vec![children(props)]),
+        k if k.starts_with("tag:") => drawn(export, &k[4..], vec![("colSpan", p(props, "colSpan")), ("style", p(props, "style")), ("size", p(props, "size"))], vec![children(props)]),
         "divider" => { let mut kids = vec![]; child_list(&children(props), &mut kids); if kids.is_empty() { drawn(export, "hr", vec![], vec![]) } else { drawn(export, "ao-row", vec![], kids) } }
         "typography" => {
             // the element it renders: its component, else Material UI's variantMapping (h1-h6 as themselves, subtitles as
@@ -198,13 +209,13 @@ fn render_kind(kind: &str, export: &str, props: &V) -> R {
         }
         "form-control" => {
             let state = obj(vec![("required", V::Bool(truthy(&p(props, "required")))), ("error", V::Bool(truthy(&p(props, "error")))), ("disabled", V::Bool(truthy(&p(props, "disabled"))))]);
-            drawn(export, "ao-field", vec![("required", p(&state, "required")), ("error", p(&state, "error")), ("disabled", p(&state, "disabled")), ("variant", p(props, "variant")), ("fullWidth", p(props, "fullWidth")), ("component", p(props, "component")), ("gap", { let sx = p(props, "sx"); first(&[p(&sx, "rowGap"), p(&sx, "gap")]) })], vec![provider("form-control", state, vec![children(props)])?])
+            drawn(export, "ao-field", vec![("required", p(&state, "required")), ("error", p(&state, "error")), ("disabled", p(&state, "disabled")), ("variant", p(props, "variant")), ("fullWidth", p(props, "fullWidth")), ("size", p(props, "size")), ("component", p(props, "component")), ("gap", { let sx = p(props, "sx"); first(&[p(&sx, "rowGap"), p(&sx, "gap")]) })], vec![provider("form-control", state, vec![children(props)])?])
         }
         "label" => drawn(export, "ao-label", vec![("required", V::Bool(flag(props, "required", &fc))), ("error", V::Bool(flag(props, "error", &fc))), ("disabled", V::Bool(flag(props, "disabled", &fc))), ("id", p(props, "id"))], vec![children(props)]),
         "helper" => drawn(export, "ao-helper", vec![("error", V::Bool(flag(props, "error", &fc)))], vec![children(props)]),
         "control-label" => control_label(export, props, &fc),
         "tooltip" => drawn(export, "ao-tooltip", vec![("placement", p(props, "placement"))], vec![el("ao-tip", vec![], vec![p(props, "title")])?, children(props)]),
-        "chip" => drawn(export, "ao-chip", vec![("onClick", p(props, "onClick")), ("onDelete", p(props, "onDelete")), ("disabled", p(props, "disabled")), ("variant", p(props, "variant")), ("color", p(props, "color")), ("style", p(props, "style"))], vec![p(props, "icon"), p(props, "label")]),
+        "chip" => drawn(export, "ao-chip", vec![("size", p(props, "size")), ("onClick", p(props, "onClick")), ("onDelete", p(props, "onDelete")), ("disabled", p(props, "disabled")), ("variant", p(props, "variant")), ("color", p(props, "color")), ("style", p(props, "style"))], vec![p(props, "icon"), p(props, "label")]),
         "alert" => drawn(export, "ao-alert", vec![("severity", p(props, "severity")), ("variant", p(props, "variant"))], vec![children(props), p(props, "action")]),
         // ListItemButton: Material UI's ButtonBase as a div with role button, focusable unless disabled
         "list-item-button" => {
@@ -243,11 +254,12 @@ fn render_kind(kind: &str, export: &str, props: &V) -> R {
             let said = |x: &V, i: usize| -> R { if let V::Func(_) = &say { call(&say, &[x.clone(), n(i as f64)]) } else { Ok(p(props, "aria-valuetext")) } };
             let valuetext = match &value { V::Arr(xs) => { let xs = xs.borrow().clone(); arr(xs.iter().enumerate().map(|(i, x)| said(x, i)).collect::<Result<Vec<_>, _>>()?) } x => said(x, 0)? };
             drawn(export, "ao-slider", vec![("value", value), ("min", p(props, "min")), ("max", p(props, "max")), ("step", match p(props, "step") { V::Undef => n(1.0), st => st }), ("disabled", p(props, "disabled")), ("name", p(props, "name")),
-                ("aria-labelledby", p(props, "aria-labelledby")), ("aria-label", p(props, "aria-label")), ("aria-valuetext", valuetext), ("onChange", change)], vec![])
+                ("aria-labelledby", p(props, "aria-labelledby")), ("aria-label", p(props, "aria-label")), ("aria-valuetext", valuetext), ("onChange", change),
+                ("marks", p(props, "marks")), ("valueLabelDisplay", p(props, "valueLabelDisplay")), ("track", p(props, "track")), ("size", p(props, "size")), ("color", p(props, "color"))], vec![])
         }
         "icon" => {
             let glyph = table::GLYPHS.iter().find(|(e, _)| *e == export).map(|(_, g)| *g).unwrap_or("•");
-            drawn(export, "ao-icon", vec![("name", s(export)), ("glyph", s(glyph)), ("color", p(props, "color"))], vec![])
+            drawn(export, "ao-icon", vec![("name", s(export)), ("glyph", s(glyph)), ("color", p(props, "color")), ("fontSize", p(props, "fontSize"))], vec![])
         }
         _ => Err(type_error(&format!("adapters/mui.json gives {} the kind {:?}, which adapters/mui.rs doesn't know", export, kind))),
     }
@@ -269,7 +281,7 @@ fn text_field(export: &str, props: &V) -> R {
     if shows(&label) { parts.push(el("ao-label", vec![("required", V::Bool(required)), ("error", V::Bool(error)), ("disabled", V::Bool(disabled))], vec![label])?); }
     parts.push(control);
     if truthy(&helper) { parts.push(el("ao-helper", vec![("error", V::Bool(error))], vec![helper])?); }
-    drawn(export, "ao-field", vec![("required", V::Bool(required)), ("error", V::Bool(error)), ("disabled", V::Bool(disabled)), ("variant", p(props, "variant")), ("fullWidth", p(props, "fullWidth"))], parts)
+    drawn(export, "ao-field", vec![("required", V::Bool(required)), ("error", V::Bool(error)), ("disabled", V::Bool(disabled)), ("variant", p(props, "variant")), ("fullWidth", p(props, "fullWidth")), ("size", p(props, "size"))], parts)
 }
 
 // an input or textarea (multiline); adornments (from `adorn`: the props, or TextField's InputProps) beside it
@@ -326,7 +338,7 @@ fn check(export: &str, kind: &str, props: &V, fc: &V) -> R {
     drawn(export, "ao-check", vec![("kind", s(kind)), ("checked", checked), ("indeterminate", p(props, "indeterminate")), ("disabled", V::Bool(flag(props, "disabled", fc))),
         ("required", V::Bool(truthy(&p(props, "required")))), ("aria-invalid", p(&html, "aria-invalid")),
         ("name", first(&[p(props, "name"), p(&group, "name")])), ("value", if given(&value) { s(&to_str(&value)?) } else { V::Undef }),
-        ("aria-label", first(&[p(&html, "aria-label"), p(props, "aria-label")])), ("onChange", change)], vec![])
+        ("aria-label", first(&[p(&html, "aria-label"), p(props, "aria-label")])), ("size", p(props, "size")), ("onChange", change)], vec![])
 }
 
 // FormControlLabel: its control with the label beside it; checked, name, onChange, value, inputRef and disabled

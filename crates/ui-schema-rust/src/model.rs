@@ -485,7 +485,7 @@ pub fn p_Canonical_resolveCanonicalId(bound: &[V], args: &[V]) -> R {
     if truthy(&v_t_8) {
         v_left_7 = v_protoPos.clone();
         v_called_6 = method_call(&v_id, &crate::lit!("indexOf"), &[crate::lit!("/")], false, false, "id.indexOf")?;
-        v_t_8 = compare("lt", &v_left_7, &v_called_6)?;
+        v_t_8 = (match (&v_left_7, &v_called_6,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) < (*scalar_1))), _ => compare("lt", &v_left_7, &v_called_6)? });
     }
     if truthy(&V::Bool(truthy(&v_t_8))) {
         v_canonical = v_id.clone();
@@ -1315,15 +1315,15 @@ pub fn p_moveItem_moveItem(bound: &[V], args: &[V]) -> R {
     let mut v_srcItem: V = V::Undef;
     let mut v_port_7: V = V::Undef;
     let mut v_port_8: V = V::Undef;
-    v_t_2 = { let t = not(&V::Bool(truthy(v_value))); if truthy(&t) { t } else { compare("lt", v_newI, &n(0.0_f64))? } };
+    v_t_2 = { let t = not(&V::Bool(truthy(v_value))); if truthy(&t) { t } else { (match (v_newI,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) < 0.0_f64)), _ => compare("lt", v_newI, &n(0.0_f64))? }) } };
     if truthy(&not(&v_t_2)) {
         v_port_1 = adapters::port("immutable.size", &[(*v_value).clone()], "")?;
-        v_t_2 = compare("le", &v_port_1, v_newI)?;
+        v_t_2 = (match (&v_port_1, v_newI,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) <= (*scalar_1))), _ => compare("le", &v_port_1, v_newI)? });
     }
-    v_t_4 = (if truthy(&V::Bool(truthy(&v_t_2))) { v_t_2.clone() } else { compare("lt", v_oldI, &n(0.0_f64))? });
+    v_t_4 = (if truthy(&V::Bool(truthy(&v_t_2))) { v_t_2.clone() } else { (match (v_oldI,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) < 0.0_f64)), _ => compare("lt", v_oldI, &n(0.0_f64))? }) });
     if truthy(&not(&V::Bool(truthy(&v_t_4)))) {
         v_port_3 = adapters::port("immutable.size", &[(*v_value).clone()], "")?;
-        v_t_4 = compare("le", &v_port_3, v_oldI)?;
+        v_t_4 = (match (&v_port_3, v_oldI,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) <= (*scalar_1))), _ => compare("le", &v_port_3, v_oldI)? });
     }
     if truthy(&V::Bool(truthy(&v_t_4))) {
         return Ok((*v_value).clone());
@@ -2230,7 +2230,7 @@ pub fn p_schemaRulesToNative_schemaRulesToNative(bound: &[V], args: &[V]) -> R {
         if truthy(&V::Bool(truthy(&v_t_21))) {
             v_key_22 = crate::lit!("max");
             v_called_23 = method_call(v_schema, &crate::lit!("get"), &[crate::lit!("maximum")], false, false, "schema.get")?;
-            v_port_24 = adapters::port("js.String", &[arith("sub", &v_called_23, &n(1.0_f64))?], "String")?;
+            v_port_24 = adapters::port("js.String", &[(match (&v_called_23,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", &v_called_23, &n(1.0_f64))? })], "String")?;
             let _ = put(&v_inputProps, &v_key_22, v_port_24.clone()).map(|_| V::Null)?;
         } else {
             v_key_25 = crate::lit!("max");
@@ -2242,7 +2242,7 @@ pub fn p_schemaRulesToNative_schemaRulesToNative(bound: &[V], args: &[V]) -> R {
         if truthy(&V::Bool(strict_eq(&type_of(&v_called_27), &crate::lit!("number")))) {
             v_key_28 = crate::lit!("max");
             v_called_29 = method_call(v_schema, &crate::lit!("get"), &[crate::lit!("exclusiveMaximum")], false, false, "schema.get")?;
-            let _ = put(&v_inputProps, &v_key_28, arith("sub", &v_called_29, &n(1.0_f64))?).map(|_| V::Null)?;
+            let _ = put(&v_inputProps, &v_key_28, (match (&v_called_29,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", &v_called_29, &n(1.0_f64))? })).map(|_| V::Null)?;
         }
     }
     v_called_30 = method_call(v_schema, &crate::lit!("get"), &[crate::lit!("multipleOf")], false, false, "schema.get")?;
@@ -2944,7 +2944,7 @@ pub fn p_sortScalarList_sortScalarList_lambda_15(bound: &[V], args: &[V]) -> R {
         v_called_1 = method_call(v_a, &crate::lit!("localeCompare"), &[v_b.clone()], false, false, "a.localeCompare")?;
         v_t_2 = v_called_1.clone();
     } else {
-        v_t_2 = (if truthy(&V::Bool(strict_eq(&type_of(v_a), &crate::lit!("number")))) { (if truthy(&compare("gt", v_a, &v_b)?) { n(1.0_f64) } else { (if truthy(&compare("lt", v_a, &v_b)?) { n(-1.0_f64) } else { n(0.0_f64) }) }) } else { n(1.0_f64) });
+        v_t_2 = (if truthy(&V::Bool(strict_eq(&type_of(v_a), &crate::lit!("number")))) { (if truthy(&(match (v_a, &v_b,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) > (*scalar_1))), _ => compare("gt", v_a, &v_b)? })) { n(1.0_f64) } else { (if truthy(&(match (v_a, &v_b,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) < (*scalar_1))), _ => compare("lt", v_a, &v_b)? })) { n(-1.0_f64) } else { n(0.0_f64) }) }) } else { n(1.0_f64) });
     }
     return Ok(v_t_2.clone());
     #[allow(unreachable_code)]
@@ -3150,9 +3150,21 @@ pub fn p_walkBranch_walkBranch_lambda_18(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
+
+#[inline]
+fn native_p_isEqualObjectContents_isEqualObjectContents_lambda_19(a0: &V, a1: &V) -> bool {
+    strict_eq(a0, a1)
+}
 /// isEqualObjectContents_isEqualObjectContents_lambda_19 (packages/ui-schema/src/Utils/isEqualObjectContents/isEqualObjectContents.ts)
 /// @origin @ui-schema/ui-schema@0.5.0-alpha.3/Utils/isEqualObjectContents/isEqualObjectContents.ts:7#isEqualObjectContents_isEqualObjectContents_lambda_19
 pub fn p_isEqualObjectContents_isEqualObjectContents_lambda_19(bound: &[V], args: &[V]) -> R {
+    if bound.is_empty() {
+        if let Some(out) = (|| -> Option<bool> {
+        let a0 = args.get(0)?;
+        let a1 = args.get(1)?;
+        Some(native_p_isEqualObjectContents_isEqualObjectContents_lambda_19(a0, a1))
+        })() { return Ok(V::Bool(out)); }
+    }
     let v_a = args.get(0).unwrap_or(&V::Undef);
     let v_b = args.get(1).unwrap_or(&V::Undef);
     return Ok(V::Bool(strict_eq(v_a, v_b)));
@@ -3306,7 +3318,7 @@ pub fn p_getFields_getFields_lambda_21(bound: &[V], args: &[V]) -> R {
     }
     v_t_1 = member(&v_scope_1, &crate::lit!("items"))?;
     v_t_2 = (if truthy(&V::Bool(truthy(&v_t_1))) { v_t_1.clone() } else { member(&v_scope_1, &crate::lit!("prefixItems"))? });
-    if truthy(&{ let t = V::Bool(truthy(&v_t_2)); if truthy(&t) { { let t = V::Bool(strict_eq(&v_prefer, &crate::lit!("items"))); if truthy(&t) { t } else { not(&V::Bool(truthy(&member(&v_scope_1, &crate::lit!("properties"))?))) } } } else { t } }) {
+    if truthy(&{ let t = V::Bool(truthy(&v_t_2)); if truthy(&t) { { let t = (match &v_prefer { V::Str(value) => V::Bool(value.as_ref() == "items"), _ => V::Bool(strict_eq(&v_prefer, &crate::lit!("items"))) }); if truthy(&t) { t } else { not(&V::Bool(truthy(&member(&v_scope_1, &crate::lit!("properties"))?))) } } } else { t } }) {
         if truthy(&V::Bool(truthy(&member(&v_scope_1, &crate::lit!("items"))?))) {
             v_r_3 = traced("getFields_resolveSchema", &[member(&v_scope_1, &crate::lit!("items"))?, v_options.clone()], p_getFields_resolveSchema)?;
             if truthy(&V::Bool(strict_eq(&kind_of(&v_r_3), &crate::lit!("error")))) {
@@ -3329,7 +3341,7 @@ pub fn p_getFields_getFields_lambda_21(bound: &[V], args: &[V]) -> R {
     } else {
         v_t_9 = member(&v_scope_1, &crate::lit!("properties"))?;
         v_t_10 = (if truthy(&V::Bool(truthy(&v_t_9))) { v_t_9.clone() } else { member(&v_scope_1, &crate::lit!("additionalPropertiesSchema"))? });
-        if truthy(&{ let t = V::Bool(truthy(&v_t_10)); if truthy(&t) { { let t = V::Bool(strict_eq(&v_prefer, &crate::lit!("properties"))); if truthy(&t) { t } else { not(&V::Bool(truthy(&member(&v_scope_1, &crate::lit!("items"))?))) } } } else { t } }) {
+        if truthy(&{ let t = V::Bool(truthy(&v_t_10)); if truthy(&t) { { let t = (match &v_prefer { V::Str(value) => V::Bool(value.as_ref() == "properties"), _ => V::Bool(strict_eq(&v_prefer, &crate::lit!("properties"))) }); if truthy(&t) { t } else { not(&V::Bool(truthy(&member(&v_scope_1, &crate::lit!("items"))?))) } } } else { t } }) {
             if truthy(&V::Bool(truthy(&member(&v_scope_1, &crate::lit!("additionalPropertiesSchema"))?))) {
                 v_r_11 = traced("getFields_resolveSchema", &[member(&v_scope_1, &crate::lit!("additionalPropertiesSchema"))?, v_options.clone()], p_getFields_resolveSchema)?;
                 if truthy(&V::Bool(strict_eq(&kind_of(&v_r_11), &crate::lit!("error")))) {
@@ -3590,7 +3602,7 @@ pub fn p_getFields_combineSchema_lambda_23(bound: &[V], args: &[V]) -> R {
                     let _ = put(&v_scope_2, &crate::lit!("mergedSchema"), v_port_39.clone()).map(|_| V::Null)?;
                 } else {
                     v_port_40 = adapters::port("immutable.size", &[v_intersectedTypes.clone()], "")?;
-                    if truthy(&compare("gt", &v_port_40, &n(1.0_f64))?) {
+                    if (match (&v_port_40,) { (V::Num(scalar_0),) => ((*scalar_0) > 1.0_f64), _ => truthy(&compare("gt", &v_port_40, &n(1.0_f64))?) }) {
                         v_port_41 = adapters::port("immutable.toList", &[v_intersectedTypes.clone()], "intersectedTypes.toList")?;
                         v_port_42 = adapters::port("immutable.set", &[member(&v_scope_2, &crate::lit!("mergedSchema"))?, crate::lit!("type"), v_port_41.clone()], "mergedSchema.set")?;
                         let _ = put(&v_scope_2, &crate::lit!("mergedSchema"), v_port_42.clone()).map(|_| V::Null)?;
@@ -4246,24 +4258,6 @@ pub fn p_SchemaResource_resourceFromSchema_lambda_50(bound: &[V], args: &[V]) ->
     Ok(V::Undef)
 }
 
-/// SchemaResource_resourceFromSchema_lambda_49_lambda_73 (packages/ui-schema/src/SchemaResource/SchemaResource.ts)
-/// @origin @ui-schema/ui-schema@0.5.0-alpha.3/SchemaResource/SchemaResource.ts:165#SchemaResource_resourceFromSchema_lambda_49_lambda_73
-pub fn p_SchemaResource_resourceFromSchema_lambda_49_lambda_73(bound: &[V], args: &[V]) -> R {
-    let mut v_ancestorSchema = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    return Ok(v_ancestorSchema.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SchemaResource_resourceFromSchema_lambda_50_lambda_74 (packages/ui-schema/src/SchemaResource/SchemaResource.ts)
-/// @origin @ui-schema/ui-schema@0.5.0-alpha.3/SchemaResource/SchemaResource.ts:194#SchemaResource_resourceFromSchema_lambda_50_lambda_74
-pub fn p_SchemaResource_resourceFromSchema_lambda_50_lambda_74(bound: &[V], args: &[V]) -> R {
-    let mut v_scope_1 = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    return Ok(member(&v_scope_1, &crate::lit!("refBranch"))?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
 /// walkBranch_walkBranch_lambda_70 (packages/ui-schema/src/SchemaResource/walkBranch.ts)
 /// @origin @ui-schema/ui-schema@0.5.0-alpha.3/SchemaResource/walkBranch.ts:140#walkBranch_walkBranch_lambda_70
 pub fn p_walkBranch_walkBranch_lambda_70(bound: &[V], args: &[V]) -> R {
@@ -4403,6 +4397,24 @@ pub fn p_walkBranch_walkBranch_lambda_72(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
+/// SchemaResource_resourceFromSchema_lambda_49_lambda_73 (packages/ui-schema/src/SchemaResource/SchemaResource.ts)
+/// @origin @ui-schema/ui-schema@0.5.0-alpha.3/SchemaResource/SchemaResource.ts:165#SchemaResource_resourceFromSchema_lambda_49_lambda_73
+pub fn p_SchemaResource_resourceFromSchema_lambda_49_lambda_73(bound: &[V], args: &[V]) -> R {
+    let mut v_ancestorSchema = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    return Ok(v_ancestorSchema.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SchemaResource_resourceFromSchema_lambda_50_lambda_74 (packages/ui-schema/src/SchemaResource/SchemaResource.ts)
+/// @origin @ui-schema/ui-schema@0.5.0-alpha.3/SchemaResource/SchemaResource.ts:194#SchemaResource_resourceFromSchema_lambda_50_lambda_74
+pub fn p_SchemaResource_resourceFromSchema_lambda_50_lambda_74(bound: &[V], args: &[V]) -> R {
+    let mut v_scope_1 = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    return Ok(member(&v_scope_1, &crate::lit!("refBranch"))?);
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
 /// walkBranch_addSchemaBranch_lambda_78 (packages/ui-schema/src/SchemaResource/walkBranch.ts)
 /// @origin @ui-schema/ui-schema@0.5.0-alpha.3/SchemaResource/walkBranch.ts:49#walkBranch_addSchemaBranch_lambda_78
 pub fn p_walkBranch_addSchemaBranch_lambda_78(bound: &[V], args: &[V]) -> R {
@@ -4528,11 +4540,11 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
         "SchemaResource_resourceFromSchema_lambda_48" => Some((p_SchemaResource_resourceFromSchema_lambda_48 as ProcFn, &["locBranch", "open"])),
         "SchemaResource_resourceFromSchema_lambda_49" => Some((p_SchemaResource_resourceFromSchema_lambda_49 as ProcFn, &["canonicalRef", "currentBranch", "refs"])),
         "SchemaResource_resourceFromSchema_lambda_50" => Some((p_SchemaResource_resourceFromSchema_lambda_50 as ProcFn, &["dependentBranch", "canonicalRef", "scope_1"])),
-        "SchemaResource_resourceFromSchema_lambda_49_lambda_73" => Some((p_SchemaResource_resourceFromSchema_lambda_49_lambda_73 as ProcFn, &["ancestorSchema"])),
-        "SchemaResource_resourceFromSchema_lambda_50_lambda_74" => Some((p_SchemaResource_resourceFromSchema_lambda_50_lambda_74 as ProcFn, &["scope_1"])),
         "walkBranch_walkBranch_lambda_70" => Some((p_walkBranch_walkBranch_lambda_70 as ProcFn, &["schema", "canonicalRef"])),
         "walkBranch_walkBranch_lambda_71" => Some((p_walkBranch_walkBranch_lambda_71 as ProcFn, &["keyword", "schema", "branch", "context", "onSchema"])),
         "walkBranch_walkBranch_lambda_72" => Some((p_walkBranch_walkBranch_lambda_72 as ProcFn, &["keyword", "schema", "branch", "context", "onSchema"])),
+        "SchemaResource_resourceFromSchema_lambda_49_lambda_73" => Some((p_SchemaResource_resourceFromSchema_lambda_49_lambda_73 as ProcFn, &["ancestorSchema"])),
+        "SchemaResource_resourceFromSchema_lambda_50_lambda_74" => Some((p_SchemaResource_resourceFromSchema_lambda_50_lambda_74 as ProcFn, &["scope_1"])),
         "walkBranch_addSchemaBranch_lambda_78" => Some((p_walkBranch_addSchemaBranch_lambda_78 as ProcFn, &["schema"])),
         "walkBranch_makeBranch_lambda_80" => Some((p_walkBranch_makeBranch_lambda_80 as ProcFn, &["ancestor"])),
         _ => None,
@@ -4551,6 +4563,14 @@ pub fn class_ErrorNoWidgetMatches_ErrorNoWidgetMatches() -> std::rc::Rc<Class> {
 pub fn class_ValidatorOutput_ValidatorOutput() -> std::rc::Rc<Class> {
     thread_local! { static C: std::rc::Rc<Class> = std::rc::Rc::new(Class { id: "ValidatorOutput_ValidatorOutput", name: "ValidatorOutput", extends: None, parent: None, super_args: None, init: Some(p_ValidatorOutput_ValidatorOutput_init as ProcFn), methods: &[("addError", p_ValidatorOutput_ValidatorOutput_addError as ProcFn)], callable: false, no_super: false, statics: &[] }); }
     C.with(|c| c.clone())
+}
+
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
 }
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,

@@ -51,10 +51,28 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
 
 
 
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
 pub fn react_error_handler(id: &str) -> Option<ProcFn> {
     match id {
 
         _ => None,
+    }
+}
+
+/// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
+/// whether class instances and prototypes cross the bridge live
+pub const LIVE_OBJECTS: bool = false;
+
+/// before anything else is called
+pub fn init_library() -> Result<(), V> {
+    library_init(&[])
+}
+
+/// one module's top level, run when the face loads that module
+pub fn init_module(module: &str) -> Result<(), V> {
+    match module {
+
+        _ => Ok(()),
     }
 }
 

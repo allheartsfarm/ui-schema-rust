@@ -8,7 +8,7 @@ use crate::adapters;
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/escapePointer/escapePointer.ts:1#escapePointer
 pub fn p_escapePointer_escapePointer(bound: &[V], args: &[V]) -> R {
     let v_pointer = args.get(0).unwrap_or(&V::Undef);
-    return Ok(regex_replace(&regex_replace(v_pointer, &crate::lit!("~"), &crate::lit!("~0"))?, &crate::lit!("\\/"), &crate::lit!("~1"))?);
+    return Ok(replace_literal(&replace_literal(v_pointer, "~", "~0")?, "/", "~1")?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -95,7 +95,7 @@ pub fn p_toPointer_toPointer(bound: &[V], args: &[V]) -> R {
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/unescapePointer/unescapePointer.ts:1#unescapePointer
 pub fn p_unescapePointer_unescapePointer(bound: &[V], args: &[V]) -> R {
     let v_pointer = args.get(0).unwrap_or(&V::Undef);
-    return Ok(regex_replace(&regex_replace(v_pointer, &crate::lit!("~1"), &crate::lit!("/"))?, &crate::lit!("~0"), &crate::lit!("~"))?);
+    return Ok(replace_literal(&replace_literal(v_pointer, "~1", "/")?, "~0", "~")?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -228,6 +228,14 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
 }
 
 
+
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
+}
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live

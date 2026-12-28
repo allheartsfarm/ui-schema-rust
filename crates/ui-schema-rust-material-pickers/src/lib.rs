@@ -40,5 +40,5 @@ pub fn register() {
     thread_local! { static DONE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
     if DONE.with(|d| d.replace(true)) { return; }
     ui_schema_rust_engine::register();
-    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/material-pickers", process: model::process, class: model::class, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
+    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/material-pickers", process: model::process, class: model::class, react_error_handler: model::react_error_handler, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
 }

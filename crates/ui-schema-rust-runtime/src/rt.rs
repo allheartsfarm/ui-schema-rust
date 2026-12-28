@@ -164,7 +164,7 @@ pub fn to_num(v: &V) -> Result<f64, V> {
     })
 }
 pub fn str_to_num(t: &str) -> f64 {
-    let t = t.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}');
+    let t = t.trim_matches(|c: char| (c.is_whitespace() && c != '\u{85}') || c == '\u{feff}');
     if t.is_empty() { return 0.0; }
     let radix = |p: &str, r: u32| -> f64 { if p.is_empty() { return f64::NAN; } let mut x = 0f64; for c in p.chars() { match c.to_digit(r) { Some(d) => x = x * r as f64 + d as f64, None => return f64::NAN } } x };
     let lower = t.to_ascii_lowercase();
@@ -383,6 +383,12 @@ pub fn split(a: &V, d: &V) -> R {
     if t.is_empty() { return Ok(arr(if re.find("").is_some() { vec![] } else { vec![s("")] })); }
     for m in re.find_iter(&t) { let r = m.range(); if r.end == r.start && (r.start == 0 || r.start >= t.len()) { continue; } out.push(s(&t[last..r.start])); for g in 1..m.captures.len() + 1 { out.push(m.group(g).map(|x| s(&t[x])).unwrap_or(V::Undef)); } last = r.end; }
     out.push(s(&t[last..])); Ok(arr(out))
+}
+/// The writer proves the pattern and replacement are literals in the BPMN expression.
+pub fn replace_literal(value: &V, needle: &str, replacement: &str) -> R {
+    let V::Str(text) = value else { return text_of(value, "replace").map(|v| s(&v)); };
+    if !text.contains(needle) { return Ok(value.clone()); }
+    Ok(s(&text.replace(needle, replacement)))
 }
 /// regex replace(text, pattern, replacement): text.replace(/pattern/gu, replacement) with $&, $1 ... $<name>, $$
 pub fn regex_replace(a: &V, p: &V, r: &V) -> R {
@@ -1250,6 +1256,50 @@ pub fn library_init(steps: &[ProcFn]) -> Result<(), V> {
     if INITED.with(|c| c.replace(true)) { return INIT_THROW.with(|t| match &*t.borrow() { Some(e) => Err(e.clone()), None => Ok(()) }); }
     for f in steps { if let Err(e) = f(&[], &[]) { INIT_THROW.with(|t| *t.borrow_mut() = Some(e.clone())); return Err(e); } }
     Ok(())
+}
+
+// The generated future owns its locals across suspension. Each poll yields
+// one request to the JS host, which resumes with a value or thrown error.
+#[derive(Clone, Default)]
+pub struct Suspension {
+    request: Rc<RefCell<Option<V>>>,
+    answer: Rc<RefCell<Option<R>>>,
+}
+
+impl Suspension {
+    pub async fn pause(&self, kind: &str, value: V) -> R {
+        self.request.replace(Some(arr(vec![s(kind), value])));
+        std::future::poll_fn(|_| match self.answer.take() {
+            Some(answer) => std::task::Poll::Ready(answer),
+            None => std::task::Poll::Pending,
+        }).await
+    }
+}
+
+pub fn resumable<F: std::future::Future<Output = R> + 'static>(
+    start: impl FnOnce(Suspension) -> F,
+) -> V {
+    use std::task::{Context, Poll, Waker};
+    let state = Suspension::default();
+    let task = RefCell::new(Some(Box::pin(start(state.clone()))));
+    native(move |args| {
+        let mut slot = task.try_borrow_mut().map_err(|_| type_error("Already running"))?;
+        let mut future = slot.take().ok_or_else(|| type_error("Already complete"))?;
+        match args.first() {
+            Some(V::Str(k)) if &**k == "close" => return Ok(V::Undef),
+            Some(V::Str(k)) if &**k == "throw" => state.answer.replace(Some(Err(arg(args,1)))),
+            Some(_) => state.answer.replace(Some(Ok(arg(args,1)))),
+            None => None,
+        };
+        match future.as_mut().poll(&mut Context::from_waker(Waker::noop())) {
+            Poll::Ready(result) => result.map(|v| arr(vec![s("return"),v])),
+            Poll::Pending => {
+                let request = state.request.take().ok_or_else(|| type_error("Missing suspension"))?;
+                *slot = Some(future);
+                Ok(request)
+            }
+        }
+    })
 }
 
 #[cfg(test)]

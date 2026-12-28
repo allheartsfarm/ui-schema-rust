@@ -1,13 +1,13 @@
 # ui-schema-rust-form
 
-**Early version (0.1.9).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
+**Early version (0.1.10).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
 This is **not** an official UI Schema release and is not endorsed by its author.
 
 ## Use
 
 ```toml
 [dependencies]
-ui-schema-rust-form = { git = "https://github.com/allheartsfarm/ui-schema-rust" }
+ui-schema-rust-form = "0.1.10"
 egui = "=0.37.0"
 eframe = "=0.37.0"
 ```
@@ -53,7 +53,7 @@ fn main() -> eframe::Result<()> {
 }
 ```
 
-This is `examples/quickstart.rs` (`cargo run --example quickstart`); `--example demo` shows all of UI Schema's demo schemas. `Form::values()` gives the form's data as JSON after every frame, `Form::validity()` each field's validity and errors as UI Schema's store keeps them, and `Form::is_valid()` whether the whole form is valid.
+This is `examples/quickstart.rs` (`cargo run --example quickstart`); `--example demo` shows all of UI Schema's demo schemas. `Form::values()` gives the form's data as JSON after every frame, `Form::validity()` each field's validity and errors as UI Schema's store keeps them, `Form::is_valid()` whether the whole form is valid, and `Form::errors()` each error with its field path, error name and context.
 
 Part of [ui-schema-rust](https://github.com/allheartsfarm/ui-schema-rust): its README says how the crates are made, what is proven to match the original and what is still missing.
 

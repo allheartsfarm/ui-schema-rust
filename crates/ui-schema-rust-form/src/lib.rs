@@ -37,7 +37,7 @@ pub mod __translated {
 }
 
 mod form;
-pub use form::Form;
+pub use form::{FieldError, Form};
 
 /// Joins this crate's model (after its dependencies') to the runtime's registry; the typed calls do it themselves.
 pub fn register() {
@@ -54,5 +54,5 @@ pub fn register() {
     ui_schema_rust_material_dnd::register();
     ui_schema_rust_material_pickers::register();
     ui_schema_rust_pro::register();
-    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/ao-screen-host", process: model::process, class: model::class, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
+    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/ao-screen-host", process: model::process, class: model::class, react_error_handler: model::react_error_handler, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
 }

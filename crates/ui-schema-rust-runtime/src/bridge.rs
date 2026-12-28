@@ -516,23 +516,55 @@ fn random() -> f64 {
         (x.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 / (1u64 << 53) as f64
     })
 }
+/// the browser globals an app on its own has (no JavaScript host): the timers, and a window (also globalThis and self)
+/// holding them with a location at "/", an empty document, a navigator and a localStorage kept in memory for the run
+/// (UI Schema's schema cache, a debounced value's layout effect and drag and drop's merge timer read these)
+fn hostless_global(g: &str) -> Option<V> {
+    thread_local! { static MADE: RefCell<Vec<(String, V)>> = const { RefCell::new(Vec::new()) }; }
+    if let Some(v) = MADE.with(|m| m.borrow().iter().find(|(k, _)| k == g).map(|(_, v)| v.clone())) { return Some(v); }
+    let v = match g {
+        "setTimeout" | "setImmediate" | "queueMicrotask" | "requestAnimationFrame" => native(|a| set_timer(a, false)),
+        "setInterval" => native(|a| set_timer(a, true)),
+        "clearTimeout" | "clearInterval" | "clearImmediate" | "cancelAnimationFrame" => native(clear_timer),
+        "localStorage" | "sessionStorage" => {
+            let store = Rc::new(RefCell::new(Vec::<(String, String)>::new()));
+            let (a, b, c, d) = (store.clone(), store.clone(), store.clone(), store);
+            obj(vec![
+                ("getItem", native(move |x| { let k = to_str(&arg(x, 0))?; Ok(a.borrow().iter().find(|(kk, _)| *kk == k).map(|(_, v)| s(v)).unwrap_or(V::Null)) })),
+                ("setItem", native(move |x| { let (k, v) = (to_str(&arg(x, 0))?, to_str(&arg(x, 1))?); let mut st = b.borrow_mut(); st.retain(|(kk, _)| *kk != k); st.push((k, v)); Ok(V::Undef) })),
+                ("removeItem", native(move |x| { let k = to_str(&arg(x, 0))?; c.borrow_mut().retain(|(kk, _)| *kk != k); Ok(V::Undef) })),
+                ("clear", native(move |_| { d.borrow_mut().clear(); Ok(V::Undef) })),
+            ])
+        }
+        "location" => obj(vec![("href", s("app:/")), ("origin", s("app:")), ("protocol", s("app:")), ("host", s("")), ("hostname", s("")), ("pathname", s("/")), ("search", s("")), ("hash", s(""))]),
+        "navigator" => obj(vec![("language", s("en-US")), ("languages", arr(vec![s("en-US")])), ("userAgent", s("ui-schema-rust")), ("onLine", V::Bool(true))]),
+        "document" => obj(vec![]),
+        "window" | "globalThis" | "self" => {
+            let w = obj(vec![]);
+            for k in ["setTimeout", "setInterval", "clearTimeout", "clearInterval", "queueMicrotask", "requestAnimationFrame", "cancelAnimationFrame", "localStorage", "sessionStorage", "location", "navigator", "document"] { if let Some(x) = hostless_global(k) { let _ = put(&w, &s(k), x); } }
+            for k in ["window", "globalThis", "self"] { MADE.with(|m| m.borrow_mut().push((k.into(), w.clone()))); }
+            return Some(w);
+        }
+        _ => return None,
+    };
+    MADE.with(|m| m.borrow_mut().push((g.into(), v.clone())));
+    Some(v)
+}
 /// a host global answered without a host (see PIPED)
 #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 fn hostless(args: &[V]) -> R {
     let name = match arg(args, 0) { V::Str(x) => x.to_string(), _ => String::new() };
     let a = args.get(1..).unwrap_or(&[]);
     let g = match arg(a, 0) { V::Str(x) => x.to_string(), _ => String::new() };
-    let timer = |g: &str| -> Option<V> { Some(match g {
-        "setTimeout" | "setImmediate" | "queueMicrotask" | "requestAnimationFrame" => native(|a| set_timer(a, false)),
-        "setInterval" => native(|a| set_timer(a, true)),
-        "clearTimeout" | "clearInterval" | "clearImmediate" | "cancelAnimationFrame" => native(clear_timer),
-        _ => return None,
-    }) };
+    let found = hostless_global(&g);
     match name.as_str() {
         "Date.now" => Ok(n(clock_ms().floor())),
         "Math.random" => Ok(n(random())),
-        "__global.get" | "__global.named" => match timer(&g) { Some(f) => Ok(f), None if name == "__global.get" => Ok(V::Undef), None => Err(error("ReferenceError", &format!("{g} is not defined"))) },
-        "__global.typeof" => Ok(s(if timer(&g).is_some() { "function" } else { "undefined" })),
+        // a setting: the process's environment (nothing to read in WebAssembly)
+        #[cfg(not(target_arch = "wasm32"))]
+        "process.env" => Ok(std::env::var(to_str(&arg(a, 0)).unwrap_or_default()).map(|v| s(&v)).unwrap_or(V::Undef)),
+        "__global.get" | "__global.named" => match found { Some(f) => Ok(f), None if name == "__global.get" => Ok(V::Undef), None => Err(error("ReferenceError", &format!("{g} is not defined"))) },
+        "__global.typeof" => Ok(s(match found { Some(V::Func(_)) => "function", Some(_) => "object", None => "undefined" })),
         "console.warn" | "console.log" | "console.error" | "console.info" | "console.debug" => { eprintln!("{}", a.iter().map(|x| to_str(x).unwrap_or_default()).collect::<Vec<_>>().join(" ")); Ok(V::Undef) }
         "port" => Err(type_error(&format!("{g} has no Rust adapter, and this app runs without a JavaScript host to answer it"))),
         _ => Err(type_error(&format!("{name} needs a JavaScript host, and this app runs without one"))),
@@ -665,5 +697,13 @@ mod hostless_tests {
         assert!(matches!(host_global("__global.typeof", &[s("setTimeout")]), Ok(V::Str(t)) if &*t == "function"));
         assert!(matches!(host_global("Math.random", &[]), Ok(V::Num(x)) if (0.0..1.0).contains(&x)));
         assert!(host_global("port", &[s("some-lib.fn")]).is_err());
+        // a window holding the timers, a location and a localStorage kept for the run
+        let w = get("window");
+        assert!(matches!(host_global("__global.typeof", &[s("window")]), Ok(V::Str(t)) if &*t == "object"));
+        assert!(matches!(property(&w, &s("clearTimeout")), Ok(V::Func(_))));
+        let ls = property(&w, &s("localStorage")).unwrap_or(V::Undef);
+        ok(method_call(&ls, &s("setItem"), &[s("k"), s("v")], false, false, "setItem"));
+        assert!(matches!(method_call(&ls, &s("getItem"), &[s("k")], false, false, "getItem"), Ok(V::Str(t)) if &*t == "v"));
+        assert!(matches!(property(&property(&w, &s("location")).unwrap_or(V::Undef), &s("pathname")), Ok(V::Str(t)) if &*t == "/"));
     }
 }

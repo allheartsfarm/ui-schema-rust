@@ -82,7 +82,7 @@ pub fn p_DndBlocksRenderer_DndBlocksRendererBase(bound: &[V], args: &[V]) -> R {
         v_i_14 = n(1.0_f64);
         while truthy(&compare("le", &v_i_14, &count(&coalesce(&v_matched, &arr(vec![])))?)?) {
             v_info = at(&v_matched, &v_i_14)?;
-            v_j = arith("sub", &v_i_14, &n(1.0_f64))?;
+            v_j = (match (&v_i_14,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", &v_i_14, &n(1.0_f64))? });
             v_ret_17 = V::Null;
             if truthy(&V::Bool(true)) {
                 if truthy(&{ let t = not(&V::Bool(truthy(&v_info))); if truthy(&t) { t } else { not(&V::Bool(truthy(&member(&v_info, &crate::lit!("block"))?))) } }) {
@@ -121,69 +121,6 @@ pub fn p_DndBlocksRenderer_DndBlocksRenderer_value(bound: &[V], args: &[V]) -> R
         v_r_2 = p_extractValue_extractValue(&[], &[v_r_1.clone()])?;
         let _ = put(&v_app, &crate::lit!("DndBlocksRenderer_DndBlocksRenderer_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("DndBlocksRenderer_DndBlocksRenderer_value"))?);
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DndBlocksRenderer_DndBlocksRendererBase_lambda_171 (packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/DndBlocksRenderer/DndBlocksRenderer.tsx:46#DndBlocksRenderer_DndBlocksRendererBase_lambda_171
-pub fn p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171(bound: &[V], args: &[V]) -> R {
-    let mut v_value = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_blocks = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_opt_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_opt_5: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    v_port_1 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
-    if truthy(&not(&V::Bool(truthy(&v_port_1)))) {
-        return Ok(arr(vec![]));
-    } else {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_value, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_value) } }) {
-            v_opt_3 = V::Undef;
-        } else {
-            v_port_2 = adapters::port("immutable.map", &[v_value.clone(), proc_value(p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285, vec![v_storeKeys.clone(), v_blocks.clone()], "")], "value?.map")?;
-            v_opt_3 = v_port_2.clone();
-        }
-        if truthy(&{ let t = V::Bool(strict_eq(&v_value, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_value) } }) {
-            v_opt_5 = V::Undef;
-        } else {
-            v_port_4 = adapters::port("immutable.toArray", &[v_opt_3.clone()], "")?;
-            v_opt_5 = v_port_4.clone();
-        }
-        return Ok(v_opt_5.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285 (packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/DndBlocksRenderer/DndBlocksRenderer.tsx:48#DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285
-pub fn p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285(bound: &[V], args: &[V]) -> R {
-    let mut v_val = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_blocks = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    let mut v_r_6: V = V::Undef;
-    v_port_1 = adapters::port("immutable.OrderedMap.isOrderedMap", &[v_val.clone()], "OrderedMap.isOrderedMap")?;
-    v_t_3 = not(&V::Bool(truthy(&v_port_1)));
-    if truthy(&v_t_3) {
-        v_port_2 = adapters::port("immutable.Map.isMap", &[v_val.clone()], "Map.isMap")?;
-        v_t_3 = not(&V::Bool(truthy(&v_port_2)));
-    }
-    if truthy(&V::Bool(truthy(&v_t_3))) {
-        v_port_4 = adapters::port("immutable.toArray", &[v_storeKeys.clone()], "storeKeys.toArray")?;
-        v_port_5 = adapters::port("js.new.Error", &[add(&crate::lit!("Detected non-object in DndBlocksRenderer, atm. only objects are supported as list elements at storeKeys:"), &string_join(&v_port_4, &crate::lit!("."))?)?], "")?;
-        return Err(v_port_5.clone());
-    } else {
-        v_r_6 = p_matchBlock_matchBlock(&[], &[v_blocks.clone(), v_val.clone()])?;
-        return Ok(v_r_6.clone());
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -345,61 +282,6 @@ pub fn p_DndListRenderer_DndListRenderer_value(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// DndListRenderer_DndListRendererBase_lambda_172 (packages/material-dnd/src/DndListRenderer/DndListRenderer.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/DndListRenderer/DndListRenderer.tsx:59#DndListRenderer_DndListRendererBase_lambda_172
-pub fn p_DndListRenderer_DndListRendererBase_lambda_172(bound: &[V], args: &[V]) -> R {
-    let mut v_val = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_j = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
-    let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
-    let mut v_value = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 1) };
-    let mut v_idKey = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 2) };
-    let mut v_Item = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 3) };
-    let mut v_scoped = if bound.is_empty() { arg(args, 6) } else { bound_arg(bound, 4) };
-    let mut v_itemType = if bound.is_empty() { arg(args, 7) } else { bound_arg(bound, 5) };
-    let mut v_itemsSchema = if bound.is_empty() { arg(args, 8) } else { bound_arg(bound, 6) };
-    let mut v_parentSchema = if bound.is_empty() { arg(args, 9) } else { bound_arg(bound, 7) };
-    let mut v_onChange = if bound.is_empty() { arg(args, 10) } else { bound_arg(bound, 8) };
-    let mut v_required = if bound.is_empty() { arg(args, 11) } else { bound_arg(bound, 9) };
-    let mut v_port_1: V = V::Undef;
-    let mut v_t_3: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_opt_5: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
-    let mut v_port_7: V = V::Undef;
-    let mut v_itemCount: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_blockId: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    v_port_1 = adapters::port("immutable.OrderedMap.isOrderedMap", &[v_val.clone()], "OrderedMap.isOrderedMap")?;
-    v_t_3 = not(&V::Bool(truthy(&v_port_1)));
-    if truthy(&v_t_3) {
-        v_port_2 = adapters::port("immutable.Map.isMap", &[v_val.clone()], "Map.isMap")?;
-        v_t_3 = not(&V::Bool(truthy(&v_port_2)));
-    }
-    if truthy(&V::Bool(truthy(&v_t_3))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_storeKeys, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_storeKeys) } }) {
-            v_opt_5 = V::Undef;
-        } else {
-            v_port_4 = adapters::port("immutable.toJS", &[v_storeKeys.clone()], "storeKeys?.toJS")?;
-            v_opt_5 = v_port_4.clone();
-        }
-        v_port_6 = adapters::port("js.console.error", &[crate::lit!("Detected non-object in DndListRenderer, atm. only objects are supported as list elements."), v_opt_5.clone()], "console.error")?;
-        return Ok(V::Null);
-    } else {
-        v_port_7 = adapters::port("immutable.size", &[v_value.clone()], "")?;
-        v_itemCount = v_port_7.clone();
-        v_port_8 = adapters::port("immutable.get", &[v_val.clone(), v_idKey.clone()], "val.get")?;
-        v_blockId = v_port_8.clone();
-        v_port_9 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_j.clone()], "storeKeys.push")?;
-        v_port_10 = adapters::port("framework.element", &[v_Item.clone(), obj(vec![("key", v_blockId.clone()), ("id", v_blockId.clone()), ("isLast", compare("ge", &v_j, &arith("sub", &v_itemCount, &n(1.0_f64))?)?), ("isFirst", V::Bool(strict_eq(&v_j, &n(0.0_f64)))), ("index", v_j.clone()), ("dataKeys", v_storeKeys.clone()), ("scope", v_scoped.clone()), ("itemType", v_itemType.clone()), ("storeKeys", v_port_9.clone()), ("schema", v_itemsSchema.clone()), ("parentSchema", v_parentSchema.clone()), ("onChange", v_onChange.clone()), ("required", v_required.clone())])], "")?;
-        return Ok(v_port_10.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
 /// DragDropBlockContext (made once)
 /// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockProvider/DragDropBlockProvider.tsx:26#DragDropBlockContext (made once)
 pub fn p_DragDropBlockProvider_DragDropBlockContext_value(bound: &[V], args: &[V]) -> R {
@@ -451,32 +333,6 @@ pub fn p_DragDropBlockProvider_DragDropBlockProvider(bound: &[V], args: &[V]) ->
     v_value_5 = p_DragDropBlockProvider_DragDropBlockContext_value(&[], &[])?;
     v_port_6 = adapters::port("framework.element", &[member(&v_value_5, &crate::lit!("Provider"))?, obj(vec![("value", v_ctx.clone())]), v_children.clone()], "")?;
     return Ok(v_port_6.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DragDropBlockProvider_DragDropBlockProvider_lambda_173 (packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockProvider/DragDropBlockProvider.tsx:36#DragDropBlockProvider_DragDropBlockProvider_lambda_173
-pub fn p_DragDropBlockProvider_DragDropBlockProvider_lambda_173(bound: &[V], args: &[V]) -> R {
-    let mut v_blocks = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
-    v_called_1 = method_call(&v_blocks, &crate::lit!("reduce"), &[proc_value(p_DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286, vec![], ""), obj(vec![])], false, false, "blocks.reduce")?;
-    return Ok(obj(vec![("blocks", v_called_1.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286 (packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockProvider/DragDropBlockProvider.tsx:37#DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286
-pub fn p_DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286(bound: &[V], args: &[V]) -> R {
-    let v_allBlocks = args.get(0).unwrap_or(&V::Undef);
-    let v_block = args.get(1).unwrap_or(&V::Undef);
-    let mut v_key_1: V = V::Undef;
-    let mut v_map_2: V = V::Undef;
-    v_key_1 = property_key(&member(v_block, &crate::lit!("type"))?)?;
-    v_map_2 = obj(vec![]);
-    let _ = put(&v_map_2, &v_key_1, (*v_block).clone()).map(|_| V::Null)?;
-    return Ok(merge_maps(&arr(vec![(*v_allBlocks).clone(), v_map_2.clone()]))?);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -542,6 +398,999 @@ pub fn p_DragDropBlockSelector_DragDropBlockSelector(bound: &[V], args: &[V]) ->
     Ok(V::Undef)
 }
 
+/// handleMouseMoveInDraggable (packages/material-dnd/src/handleMouseMoveInDraggable/handleMouseMoveInDraggable.ts)
+/// @origin @ui-schema/material-dnd@0.0.0/handleMouseMoveInDraggable/handleMouseMoveInDraggable.ts:3#handleMouseMoveInDraggable
+pub fn p_handleMouseMoveInDraggable_handleMouseMoveInDraggable(bound: &[V], args: &[V]) -> R {
+    let v_noDragOnNodes = args.get(0).unwrap_or(&V::Undef);
+    let v_canDrag = args.get(1).unwrap_or(&V::Undef);
+    let v_setDisableDrag = args.get(2).unwrap_or(&V::Undef);
+    return Ok(proc_value(p_handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175, vec![(*v_noDragOnNodes).clone(), (*v_canDrag).clone(), (*v_setDisableDrag).clone()], ""));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// injectBlock (packages/material-dnd/src/injectBlock/injectBlock.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/injectBlock/injectBlock.tsx:13#injectBlock
+pub fn p_injectBlock_injectBlock(bound: &[V], args: &[V]) -> R {
+    let v_Component = args.get(0).unwrap_or(&V::Undef);
+    let mut v_InjectBlock: V = V::Undef;
+    let mut v_r_1: V = V::Undef;
+    v_InjectBlock = proc_value(p_injectBlock_injectBlock_lambda_176, vec![(*v_Component).clone()], "InjectBlock");
+    v_r_1 = p_getDisplayName_getDisplayName(&[], &[(*v_Component).clone()])?;
+    let _ = put(&v_InjectBlock, &crate::lit!("displayName"), add(&add(&crate::lit!("InjectBlock("), &string_of(&v_r_1)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
+    return Ok(v_InjectBlock.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// useOnDirectedMove (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
+/// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:8#useOnDirectedMove
+pub fn p_useOnDirectedMove_useOnDirectedMove(bound: &[V], args: &[V]) -> R {
+    let v_onIntent = args.get(0).unwrap_or(&V::Undef);
+    let v_onChange = args.get(1).unwrap_or(&V::Undef);
+    let v_debug = args.get(2).unwrap_or(&V::Undef);
+    let mut v_port_1: V = V::Undef;
+    let mut v_lastMergeTag: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_onMove: V = V::Undef;
+    v_port_1 = adapters::port("react.useRef", &[obj(vec![("time", n(0.0_f64)), ("timer", V::Undef), ("merge", V::Undef), ("id", V::Undef)])], "React.useRef")?;
+    v_lastMergeTag = v_port_1.clone();
+    v_port_2 = adapters::port("react.useMemo", &[proc_value(p_useOnDirectedMove_useOnDirectedMove_lambda_177, vec![(*v_onIntent).clone(), v_lastMergeTag.clone(), (*v_debug).clone(), (*v_onChange).clone()], ""), arr(vec![(*v_onChange).clone(), (*v_onIntent).clone(), v_lastMergeTag.clone(), (*v_debug).clone()])], "React.useMemo")?;
+    v_onMove = v_port_2.clone();
+    return Ok(obj(vec![("onMove", v_onMove.clone())]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DragDropAreaBase (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:21#DragDropAreaBase
+pub fn p_DragDropArea_DragDropAreaBase(bound: &[V], args: &[V]) -> R {
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_binding: V = V::Undef;
+    let mut v_part_3: V = V::Undef;
+    let mut v_block: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_props: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    let mut v_port_6: V = V::Undef;
+    let mut v_done_7: V = V::Undef;
+    let mut v_part_8: V = V::Undef;
+    let mut v_port_9: V = V::Undef;
+    let mut v_showSelector: V = V::Undef;
+    let mut v_part_10: V = V::Undef;
+    let mut v_port_11: V = V::Undef;
+    let mut v_setShowSelector: V = V::Undef;
+    let mut v_port_12: V = V::Undef;
+    let mut v_check_13: V = V::Undef;
+    let mut v_part_14: V = V::Undef;
+    let mut v_schema: V = V::Undef;
+    let mut v_part_15: V = V::Undef;
+    let mut v_storeKeys: V = V::Undef;
+    let mut v_part_16: V = V::Undef;
+    let mut v_onChange: V = V::Undef;
+    let mut v_part_17: V = V::Undef;
+    let mut v_required: V = V::Undef;
+    let mut v_port_18: V = V::Undef;
+    let mut v_btnSize: V = V::Undef;
+    let mut v_port_19: V = V::Undef;
+    let mut v_notAddable: V = V::Undef;
+    let mut v_Selector: V = V::Undef;
+    let mut v_port_20: V = V::Undef;
+    let mut v_port_21: V = V::Undef;
+    let mut v_storeKeysList: V = V::Undef;
+    let mut v_port_22: V = V::Undef;
+    let mut v_port_23: V = V::Undef;
+    let mut v_port_24: V = V::Undef;
+    let mut v_port_25: V = V::Undef;
+    let mut v_port_26: V = V::Undef;
+    let mut v_port_27: V = V::Undef;
+    let mut v_port_28: V = V::Undef;
+    let mut v_t_29: V = V::Undef;
+    let mut v_value_30: V = V::Undef;
+    let mut v_value_31: V = V::Undef;
+    let mut v_port_32: V = V::Undef;
+    let mut v_port_33: V = V::Undef;
+    let mut v_port_34: V = V::Undef;
+    let mut v_port_35: V = V::Undef;
+    let mut v_t_36: V = V::Undef;
+    let mut v_port_37: V = V::Undef;
+    let mut v_port_38: V = V::Undef;
+    let mut v_t_39: V = V::Undef;
+    let mut v_port_40: V = V::Undef;
+    let mut v_port_41: V = V::Undef;
+    let mut v_port_42: V = V::Undef;
+    let mut v_port_43: V = V::Undef;
+    let mut v_port_44: V = V::Undef;
+    let mut v_port_45: V = V::Undef;
+    let mut v_t_46: V = V::Undef;
+    let mut v_port_47: V = V::Undef;
+    let mut v_port_48: V = V::Undef;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("binding"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("binding"))?;
+    v_binding = v_part_2.clone();
+    v_part_3 = member(v_arg_0, &crate::lit!("block"))?;
+    v_block = v_part_3.clone();
+    v_port_4 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("binding"), crate::lit!("block")])], "")?;
+    v_props = v_port_4.clone();
+    v_port_5 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
+    v_port_6 = adapters::port("js.iterator", &[v_port_5.clone()], "")?;
+    v_done_7 = V::Bool(false);
+    v_part_8 = V::Undef;
+    if truthy(&not(&v_done_7)) {
+        v_port_9 = adapters::port("js.next", &[v_port_6.clone()], "")?;
+        if truthy(&member(&v_port_9, &crate::lit!("done"))?) {
+            v_done_7 = V::Bool(true);
+        } else {
+            v_part_8 = member(&v_port_9, &crate::lit!("value"))?;
+        }
+    }
+    v_showSelector = v_part_8.clone();
+    v_part_10 = V::Undef;
+    if truthy(&not(&v_done_7)) {
+        v_port_11 = adapters::port("js.next", &[v_port_6.clone()], "")?;
+        if truthy(&member(&v_port_11, &crate::lit!("done"))?) {
+            v_done_7 = V::Bool(true);
+        } else {
+            v_part_10 = member(&v_port_11, &crate::lit!("value"))?;
+        }
+    }
+    v_setShowSelector = v_part_10.clone();
+    if truthy(&not(&v_done_7)) {
+        v_port_12 = adapters::port("js.iteratorClose", &[v_port_6.clone()], "")?;
+    }
+    v_check_13 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_14 = member(&v_props, &crate::lit!("schema"))?;
+    v_schema = v_part_14.clone();
+    v_part_15 = member(&v_props, &crate::lit!("storeKeys"))?;
+    v_storeKeys = v_part_15.clone();
+    v_part_16 = member(&v_props, &crate::lit!("onChange"))?;
+    v_onChange = v_part_16.clone();
+    v_part_17 = member(&v_props, &crate::lit!("required"))?;
+    v_required = v_part_17.clone();
+    v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
+    v_btnSize = (if truthy(&V::Bool(truthy(&v_port_18))) { v_port_18.clone() } else { crate::lit!("medium") });
+    v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("notAddable")], "schema.get")?;
+    v_notAddable = v_port_19.clone();
+    v_Selector = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("DndBlockSelector"))? });
+    if truthy(&not(&V::Bool(truthy(&v_block)))) {
+        v_port_20 = adapters::port("js.new.Error", &[crate::lit!("Missing `block` in DragDropArea")], "")?;
+        return Err(v_port_20.clone());
+    } else {
+        v_port_21 = adapters::port("immutable.push", &[v_storeKeys.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_block, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_block) } }) { V::Undef } else { member(&v_block, &crate::lit!("listKey"))? })], "storeKeys.push")?;
+        v_storeKeysList = v_port_21.clone();
+        v_port_22 = adapters::port("framework.fragment", &[], "")?;
+        v_port_23 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("showTitle")])], "schema.getIn")?;
+        if truthy(&V::Bool(truthy(&v_port_23))) {
+            v_port_24 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
+            v_port_25 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "schema.getIn")?;
+            v_port_26 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], "schema.getIn")?;
+            v_port_27 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
+            v_port_28 = adapters::port("framework.element", &[v_port_24.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_port_25))) { v_port_25.clone() } else { crate::lit!("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_port_26))) { v_port_26.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_27.clone()], "")?;
+            v_t_29 = v_port_28.clone();
+        } else {
+            v_t_29 = V::Null;
+        }
+        v_value_30 = p_DndBlocksRenderer_DndBlocksRenderer_value(&[], &[])?;
+        v_value_31 = p_AreaRenderer_AreaRenderer_value(&[], &[])?;
+        v_port_32 = adapters::port("framework.element", &[v_value_30.clone(), obj(vec![("listSchema", v_schema.clone()), ("storeKeys", v_storeKeysList.clone()), ("required", v_required.clone()), ("Item", v_value_31.clone())])], "")?;
+        if truthy(&V::Bool(truthy(&v_Selector))) {
+            v_port_33 = adapters::port("@mui/material/Dialog.value.Dialog", &[], "")?;
+            v_port_34 = adapters::port("framework.element", &[v_Selector.clone(), obj(vec![("onSelect", proc_value(p_DragDropArea_DragDropAreaBase_lambda_179, vec![v_onChange.clone(), v_storeKeysList.clone()], ""))])], "")?;
+            v_port_35 = adapters::port("framework.element", &[v_port_33.clone(), obj(vec![("open", v_showSelector.clone()), ("onClose", proc_value(p_DragDropArea_DragDropAreaBase_lambda_178, vec![v_setShowSelector.clone()], ""))]), v_port_34.clone()], "")?;
+            v_t_36 = v_port_35.clone();
+        } else {
+            v_t_36 = V::Null;
+        }
+        v_port_37 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
+        v_port_38 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+        v_t_39 = { let t = not(&V::Bool(truthy(&v_port_38))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable))) } else { t } };
+        if truthy(&V::Bool(truthy(&(if truthy(&v_t_39) { v_Selector.clone() } else { v_t_39.clone() })))) {
+            v_port_40 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
+            v_port_41 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-item"))])], "")?;
+            v_port_42 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
+            v_port_43 = adapters::port("framework.element", &[v_port_42.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
+            v_port_44 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_41.clone())]), v_port_43.clone()], "")?;
+            v_port_45 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("onClick", proc_value(p_DragDropArea_DragDropAreaBase_lambda_180, vec![v_setShowSelector.clone()], "")), ("size", v_btnSize.clone())]), v_port_44.clone()], "")?;
+            v_t_46 = v_port_45.clone();
+        } else {
+            v_t_46 = V::Null;
+        }
+        v_port_47 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("mt", n(1.0_f64))]), v_t_46.clone()], "")?;
+        v_port_48 = adapters::port("framework.element", &[v_port_22.clone(), V::Null, v_t_29.clone(), v_port_32.clone(), v_t_36.clone(), v_port_47.clone()], "")?;
+        return Ok(v_port_48.clone());
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DragDropArea (made once)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:86#DragDropArea (made once)
+pub fn p_DragDropArea_DragDropArea_value(bound: &[V], args: &[V]) -> R {
+    let mut v_r_1: V = V::Undef;
+    let mut v_r_2: V = V::Undef;
+    let mut v_app = app_state();
+    if truthy(&has_own(&v_app, &crate::lit!("DragDropArea_DragDropArea_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("DragDropArea_DragDropArea_value"))?);
+    } else {
+        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_DragDropArea_DragDropAreaBase, vec![], "DragDropAreaBase"), p_DragDropArea_DragDropAreaBase as ProcFn)])?;
+        v_r_2 = p_injectBlock_injectBlock(&[], &[v_r_1.clone()])?;
+        let _ = put(&v_app, &crate::lit!("DragDropArea_DragDropArea_value"), v_r_2.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("DragDropArea_DragDropArea_value"))?);
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DropAreaBase (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:20#DropAreaBase
+pub fn p_DropArea_DropAreaBase(bound: &[V], args: &[V]) -> R {
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_binding: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_props: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    let mut v_done_6: V = V::Undef;
+    let mut v_part_7: V = V::Undef;
+    let mut v_port_8: V = V::Undef;
+    let mut v_showSelector: V = V::Undef;
+    let mut v_part_9: V = V::Undef;
+    let mut v_port_10: V = V::Undef;
+    let mut v_setShowSelector: V = V::Undef;
+    let mut v_port_11: V = V::Undef;
+    let mut v_check_12: V = V::Undef;
+    let mut v_part_13: V = V::Undef;
+    let mut v_schema: V = V::Undef;
+    let mut v_part_14: V = V::Undef;
+    let mut v_storeKeys: V = V::Undef;
+    let mut v_part_15: V = V::Undef;
+    let mut v_onChange: V = V::Undef;
+    let mut v_part_16: V = V::Undef;
+    let mut v_required: V = V::Undef;
+    let mut v_port_17: V = V::Undef;
+    let mut v_btnSize: V = V::Undef;
+    let mut v_port_18: V = V::Undef;
+    let mut v_notAddable: V = V::Undef;
+    let mut v_Selector: V = V::Undef;
+    let mut v_port_19: V = V::Undef;
+    let mut v_port_20: V = V::Undef;
+    let mut v_port_21: V = V::Undef;
+    let mut v_port_22: V = V::Undef;
+    let mut v_port_23: V = V::Undef;
+    let mut v_port_24: V = V::Undef;
+    let mut v_port_25: V = V::Undef;
+    let mut v_t_26: V = V::Undef;
+    let mut v_value_27: V = V::Undef;
+    let mut v_value_28: V = V::Undef;
+    let mut v_port_29: V = V::Undef;
+    let mut v_port_30: V = V::Undef;
+    let mut v_port_31: V = V::Undef;
+    let mut v_port_32: V = V::Undef;
+    let mut v_t_33: V = V::Undef;
+    let mut v_port_34: V = V::Undef;
+    let mut v_port_35: V = V::Undef;
+    let mut v_t_36: V = V::Undef;
+    let mut v_port_37: V = V::Undef;
+    let mut v_port_38: V = V::Undef;
+    let mut v_port_39: V = V::Undef;
+    let mut v_port_40: V = V::Undef;
+    let mut v_port_41: V = V::Undef;
+    let mut v_port_42: V = V::Undef;
+    let mut v_t_43: V = V::Undef;
+    let mut v_port_44: V = V::Undef;
+    let mut v_port_45: V = V::Undef;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("binding"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("binding"))?;
+    v_binding = v_part_2.clone();
+    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("binding")])], "")?;
+    v_props = v_port_3.clone();
+    v_port_4 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
+    v_port_5 = adapters::port("js.iterator", &[v_port_4.clone()], "")?;
+    v_done_6 = V::Bool(false);
+    v_part_7 = V::Undef;
+    if truthy(&not(&v_done_6)) {
+        v_port_8 = adapters::port("js.next", &[v_port_5.clone()], "")?;
+        if truthy(&member(&v_port_8, &crate::lit!("done"))?) {
+            v_done_6 = V::Bool(true);
+        } else {
+            v_part_7 = member(&v_port_8, &crate::lit!("value"))?;
+        }
+    }
+    v_showSelector = v_part_7.clone();
+    v_part_9 = V::Undef;
+    if truthy(&not(&v_done_6)) {
+        v_port_10 = adapters::port("js.next", &[v_port_5.clone()], "")?;
+        if truthy(&member(&v_port_10, &crate::lit!("done"))?) {
+            v_done_6 = V::Bool(true);
+        } else {
+            v_part_9 = member(&v_port_10, &crate::lit!("value"))?;
+        }
+    }
+    v_setShowSelector = v_part_9.clone();
+    if truthy(&not(&v_done_6)) {
+        v_port_11 = adapters::port("js.iteratorClose", &[v_port_5.clone()], "")?;
+    }
+    v_check_12 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_13 = member(&v_props, &crate::lit!("schema"))?;
+    v_schema = v_part_13.clone();
+    v_part_14 = member(&v_props, &crate::lit!("storeKeys"))?;
+    v_storeKeys = v_part_14.clone();
+    v_part_15 = member(&v_props, &crate::lit!("onChange"))?;
+    v_onChange = v_part_15.clone();
+    v_part_16 = member(&v_props, &crate::lit!("required"))?;
+    v_required = v_part_16.clone();
+    v_port_17 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
+    v_btnSize = (if truthy(&V::Bool(truthy(&v_port_17))) { v_port_17.clone() } else { crate::lit!("medium") });
+    v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("notAddable")], "schema.get")?;
+    v_notAddable = v_port_18.clone();
+    v_Selector = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("DndBlockSelector"))? });
+    v_port_19 = adapters::port("framework.fragment", &[], "")?;
+    v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("showTitle")])], "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_port_20))) {
+        v_port_21 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
+        v_port_22 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "schema.getIn")?;
+        v_port_23 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], "schema.getIn")?;
+        v_port_24 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
+        v_port_25 = adapters::port("framework.element", &[v_port_21.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_port_22))) { v_port_22.clone() } else { crate::lit!("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_port_23))) { v_port_23.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_24.clone()], "")?;
+        v_t_26 = v_port_25.clone();
+    } else {
+        v_t_26 = V::Null;
+    }
+    v_value_27 = p_DndBlocksRenderer_DndBlocksRenderer_value(&[], &[])?;
+    v_value_28 = p_AreaRenderer_AreaRenderer_value(&[], &[])?;
+    v_port_29 = adapters::port("framework.element", &[v_value_27.clone(), obj(vec![("listSchema", v_schema.clone()), ("storeKeys", v_storeKeys.clone()), ("required", v_required.clone()), ("Item", v_value_28.clone())])], "")?;
+    if truthy(&V::Bool(truthy(&v_Selector))) {
+        v_port_30 = adapters::port("@mui/material/Dialog.value.Dialog", &[], "")?;
+        v_port_31 = adapters::port("framework.element", &[v_Selector.clone(), obj(vec![("onSelect", proc_value(p_DropArea_DropAreaBase_lambda_182, vec![v_onChange.clone(), v_storeKeys.clone()], ""))])], "")?;
+        v_port_32 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("open", v_showSelector.clone()), ("onClose", proc_value(p_DropArea_DropAreaBase_lambda_181, vec![v_setShowSelector.clone()], ""))]), v_port_31.clone()], "")?;
+        v_t_33 = v_port_32.clone();
+    } else {
+        v_t_33 = V::Null;
+    }
+    v_port_34 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
+    v_port_35 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+    v_t_36 = { let t = not(&V::Bool(truthy(&v_port_35))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable))) } else { t } };
+    if truthy(&V::Bool(truthy(&(if truthy(&v_t_36) { v_Selector.clone() } else { v_t_36.clone() })))) {
+        v_port_37 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
+        v_port_38 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-item"))])], "")?;
+        v_port_39 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
+        v_port_40 = adapters::port("framework.element", &[v_port_39.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
+        v_port_41 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_38.clone())]), v_port_40.clone()], "")?;
+        v_port_42 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("onClick", proc_value(p_DropArea_DropAreaBase_lambda_183, vec![v_setShowSelector.clone()], "")), ("size", v_btnSize.clone())]), v_port_41.clone()], "")?;
+        v_t_43 = v_port_42.clone();
+    } else {
+        v_t_43 = V::Null;
+    }
+    v_port_44 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("mt", n(1.0_f64))]), v_t_43.clone()], "")?;
+    v_port_45 = adapters::port("framework.element", &[v_port_19.clone(), V::Null, v_t_26.clone(), v_port_29.clone(), v_t_33.clone(), v_port_44.clone()], "")?;
+    return Ok(v_port_45.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DropArea (made once)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:81#DropArea (made once)
+pub fn p_DropArea_DropArea_value(bound: &[V], args: &[V]) -> R {
+    let mut v_r_1: V = V::Undef;
+    let mut v_app = app_state();
+    if truthy(&has_own(&v_app, &crate::lit!("DropArea_DropArea_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("DropArea_DropArea_value"))?);
+    } else {
+        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_DropArea_DropAreaBase, vec![], "DropAreaBase"), p_DropArea_DropAreaBase as ProcFn)])?;
+        let _ = put(&v_app, &crate::lit!("DropArea_DropArea_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("DropArea_DropArea_value"))?);
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SortableListBase (packages/material-dnd/src/Widgets/SortableList/SortableList.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/SortableList/SortableList.tsx:24#SortableListBase
+pub fn p_SortableList_SortableListBase(bound: &[V], args: &[V]) -> R {
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_idKey: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_props: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_uid: V = V::Undef;
+    let mut v_check_5: V = V::Undef;
+    let mut v_part_6: V = V::Undef;
+    let mut v_schema: V = V::Undef;
+    let mut v_part_7: V = V::Undef;
+    let mut v_storeKeys: V = V::Undef;
+    let mut v_part_8: V = V::Undef;
+    let mut v_onChange: V = V::Undef;
+    let mut v_port_9: V = V::Undef;
+    let mut v_btnSize: V = V::Undef;
+    let mut v_port_10: V = V::Undef;
+    let mut v_notAddable: V = V::Undef;
+    let mut v_port_11: V = V::Undef;
+    let mut v_itemsSchema: V = V::Undef;
+    let mut v_port_12: V = V::Undef;
+    let mut v_port_13: V = V::Undef;
+    let mut v_t_19: V = V::Undef;
+    let mut v_port_14: V = V::Undef;
+    let mut v_port_15: V = V::Undef;
+    let mut v_port_16: V = V::Undef;
+    let mut v_port_17: V = V::Undef;
+    let mut v_port_18: V = V::Undef;
+    let mut v_value_20: V = V::Undef;
+    let mut v_value_21: V = V::Undef;
+    let mut v_port_22: V = V::Undef;
+    let mut v_port_23: V = V::Undef;
+    let mut v_port_24: V = V::Undef;
+    let mut v_port_25: V = V::Undef;
+    let mut v_port_26: V = V::Undef;
+    let mut v_port_27: V = V::Undef;
+    let mut v_port_28: V = V::Undef;
+    let mut v_port_29: V = V::Undef;
+    let mut v_port_30: V = V::Undef;
+    let mut v_port_31: V = V::Undef;
+    let mut v_t_32: V = V::Undef;
+    let mut v_port_33: V = V::Undef;
+    let mut v_port_34: V = V::Undef;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("idKey"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("idKey"))?;
+    if truthy(&is_undefined(&v_part_2)) {
+        v_part_2 = crate::lit!("_bid");
+    }
+    v_idKey = v_part_2.clone();
+    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("idKey")])], "")?;
+    v_props = v_port_3.clone();
+    v_port_4 = adapters::port("react.useId", &[], "React.useId")?;
+    v_uid = v_port_4.clone();
+    v_check_5 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
+    v_part_6 = member(&v_props, &crate::lit!("schema"))?;
+    v_schema = v_part_6.clone();
+    v_part_7 = member(&v_props, &crate::lit!("storeKeys"))?;
+    v_storeKeys = v_part_7.clone();
+    v_part_8 = member(&v_props, &crate::lit!("onChange"))?;
+    v_onChange = v_part_8.clone();
+    v_port_9 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
+    v_btnSize = (if truthy(&V::Bool(truthy(&v_port_9))) { v_port_9.clone() } else { crate::lit!("medium") });
+    v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("notAddable")], "schema.get")?;
+    v_notAddable = v_port_10.clone();
+    v_port_11 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
+    v_itemsSchema = v_port_11.clone();
+    v_port_12 = adapters::port("framework.fragment", &[], "")?;
+    v_port_13 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_port_13))) {
+        v_t_19 = V::Null;
+    } else {
+        v_port_14 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
+        v_port_15 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "schema.getIn")?;
+        v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], "schema.getIn")?;
+        v_port_17 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
+        v_port_18 = adapters::port("framework.element", &[v_port_14.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_port_15))) { v_port_15.clone() } else { crate::lit!("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_port_16))) { v_port_16.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_17.clone()], "")?;
+        v_t_19 = v_port_18.clone();
+    }
+    v_value_20 = p_DndListRenderer_DndListRenderer_value(&[], &[])?;
+    v_value_21 = p_SortableListItem_SortableListItem_value(&[], &[])?;
+    v_port_22 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("widget")], "schema.get")?;
+    v_port_23 = adapters::port("framework.element", &[v_value_20.clone(), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Item", v_value_21.clone()), ("idKey", v_idKey.clone()), ("scoped", add(&crate::lit!("#"), &v_uid)?), ("itemsSchema", v_itemsSchema.clone()), ("parentSchema", v_schema.clone()), ("itemType", v_port_22.clone())])]))?], "")?;
+    v_port_24 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
+    v_port_25 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
+    if truthy(&{ let t = not(&V::Bool(truthy(&v_port_25))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable))) } else { t } }) {
+        v_port_26 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
+        v_port_27 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-item"))])], "")?;
+        v_port_28 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
+        v_port_29 = adapters::port("framework.element", &[v_port_28.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
+        v_port_30 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_27.clone())]), v_port_29.clone()], "")?;
+        v_port_31 = adapters::port("framework.element", &[v_port_26.clone(), obj(vec![("onClick", proc_value(p_SortableList_SortableListBase_lambda_184, vec![v_onChange.clone(), v_storeKeys.clone(), v_idKey.clone()], "")), ("size", v_btnSize.clone())]), v_port_30.clone()], "")?;
+        v_t_32 = v_port_31.clone();
+    } else {
+        v_t_32 = V::Null;
+    }
+    v_port_33 = adapters::port("framework.element", &[v_port_24.clone(), obj(vec![("mt", n(1.0_f64))]), v_t_32.clone()], "")?;
+    v_port_34 = adapters::port("framework.element", &[v_port_12.clone(), V::Null, v_t_19.clone(), v_port_23.clone(), v_port_33.clone()], "")?;
+    return Ok(v_port_34.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SortableList (made once)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/SortableList/SortableList.tsx:79#SortableList (made once)
+pub fn p_SortableList_SortableList_value(bound: &[V], args: &[V]) -> R {
+    let mut v_r_1: V = V::Undef;
+    let mut v_app = app_state();
+    if truthy(&has_own(&v_app, &crate::lit!("SortableList_SortableList_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("SortableList_SortableList_value"))?);
+    } else {
+        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_SortableList_SortableListBase, vec![], "SortableListBase"), p_SortableList_SortableListBase as ProcFn)])?;
+        let _ = put(&v_app, &crate::lit!("SortableList_SortableList_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("SortableList_SortableList_value"))?);
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// AreaRendererBase (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:16#AreaRendererBase
+pub fn p_AreaRenderer_AreaRendererBase(bound: &[V], args: &[V]) -> R {
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_id: V = V::Undef;
+    let mut v_part_3: V = V::Undef;
+    let mut v_index: V = V::Undef;
+    let mut v_part_4: V = V::Undef;
+    let mut v_onChange: V = V::Undef;
+    let mut v_part_5: V = V::Undef;
+    let mut v_required: V = V::Undef;
+    let mut v_part_6: V = V::Undef;
+    let mut v_storeKeys: V = V::Undef;
+    let mut v_part_7: V = V::Undef;
+    let mut v_listSchema: V = V::Undef;
+    let mut v_part_8: V = V::Undef;
+    let mut v_block: V = V::Undef;
+    let mut v_part_9: V = V::Undef;
+    let mut v_noDragOnNodes: V = V::Undef;
+    let mut v_port_10: V = V::Undef;
+    let mut v_refRoot: V = V::Undef;
+    let mut v_check_11: V = V::Undef;
+    let mut v_part_12: V = V::Undef;
+    let mut v_schema: V = V::Undef;
+    let mut v_part_13: V = V::Undef;
+    let mut v_type: V = V::Undef;
+    let mut v_part_14: V = V::Undef;
+    let mut v_listKey: V = V::Undef;
+    let mut v_part_15: V = V::Undef;
+    let mut v_isDroppable: V = V::Undef;
+    let mut v_opt_17: V = V::Undef;
+    let mut v_port_16: V = V::Undef;
+    let mut v_allowedTypesList: V = V::Undef;
+    let mut v_opt_19: V = V::Undef;
+    let mut v_port_18: V = V::Undef;
+    let mut v_allowedTypesBlock: V = V::Undef;
+    let mut v_opt_21: V = V::Undef;
+    let mut v_port_20: V = V::Undef;
+    let mut v_t_22: V = V::Undef;
+    let mut v_allowedTypes: V = V::Undef;
+    let mut v_port_23: V = V::Undef;
+    let mut v_item: V = V::Undef;
+    let mut v_r_24: V = V::Undef;
+    let mut v_check_25: V = V::Undef;
+    let mut v_part_26: V = V::Undef;
+    let mut v_drop: V = V::Undef;
+    let mut v_part_27: V = V::Undef;
+    let mut v_preview: V = V::Undef;
+    let mut v_part_28: V = V::Undef;
+    let mut v_drag: V = V::Undef;
+    let mut v_part_29: V = V::Undef;
+    let mut v_isDragging: V = V::Undef;
+    let mut v_part_30: V = V::Undef;
+    let mut v_setDisableDrag: V = V::Undef;
+    let mut v_part_31: V = V::Undef;
+    let mut v_canDrag: V = V::Undef;
+    let mut v_called_33: V = V::Undef;
+    let mut v_called_32: V = V::Undef;
+    let mut v_called_34: V = V::Undef;
+    let mut v_port_35: V = V::Undef;
+    let mut v_prop_36: V = V::Undef;
+    let mut v_port_37: V = V::Undef;
+    let mut v_port_38: V = V::Undef;
+    let mut v_port_39: V = V::Undef;
+    let mut v_port_40: V = V::Undef;
+    let mut v_port_41: V = V::Undef;
+    let mut v_r_42: V = V::Undef;
+    let mut v_port_43: V = V::Undef;
+    let mut v_port_44: V = V::Undef;
+    let mut v_port_45: V = V::Undef;
+    let mut v_prop_46: V = V::Undef;
+    let mut v_port_47: V = V::Undef;
+    let mut v_port_48: V = V::Undef;
+    let mut v_port_49: V = V::Undef;
+    let mut v_port_50: V = V::Undef;
+    let mut v_port_51: V = V::Undef;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("id"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("id"))?;
+    v_id = v_part_2.clone();
+    v_part_3 = member(v_arg_0, &crate::lit!("index"))?;
+    v_index = v_part_3.clone();
+    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
+    v_onChange = v_part_4.clone();
+    v_part_5 = member(v_arg_0, &crate::lit!("required"))?;
+    v_required = v_part_5.clone();
+    v_part_6 = member(v_arg_0, &crate::lit!("storeKeys"))?;
+    v_storeKeys = v_part_6.clone();
+    v_part_7 = member(v_arg_0, &crate::lit!("listSchema"))?;
+    v_listSchema = v_part_7.clone();
+    v_part_8 = member(v_arg_0, &crate::lit!("block"))?;
+    v_block = v_part_8.clone();
+    v_part_9 = member(v_arg_0, &crate::lit!("noDragOnNodes"))?;
+    if truthy(&is_undefined(&v_part_9)) {
+        v_part_9 = arr(vec![crate::lit!("INPUT")]);
+    }
+    v_noDragOnNodes = v_part_9.clone();
+    v_port_10 = adapters::port("react.useRef", &[V::Null], "React.useRef")?;
+    v_refRoot = v_port_10.clone();
+    v_check_11 = destructure(&v_block, &crate::lit!("schema"), &crate::lit!("block"))?;
+    v_part_12 = member(&v_block, &crate::lit!("schema"))?;
+    v_schema = v_part_12.clone();
+    v_part_13 = member(&v_block, &crate::lit!("type"))?;
+    v_type = v_part_13.clone();
+    v_part_14 = member(&v_block, &crate::lit!("listKey"))?;
+    v_listKey = v_part_14.clone();
+    v_part_15 = member(&v_block, &crate::lit!("isDroppable"))?;
+    v_isDroppable = v_part_15.clone();
+    if truthy(&{ let t = V::Bool(strict_eq(&v_listSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_listSchema) } }) {
+        v_opt_17 = V::Undef;
+    } else {
+        v_port_16 = adapters::port("immutable.getIn", &[v_listSchema.clone(), arr(vec![crate::lit!("dragDrop"), crate::lit!("allowed")])], "listSchema?.getIn")?;
+        v_opt_17 = v_port_16.clone();
+    }
+    v_allowedTypesList = v_opt_17.clone();
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+        v_opt_19 = V::Undef;
+    } else {
+        v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("dragDrop"), crate::lit!("allowed")])], "schema?.getIn")?;
+        v_opt_19 = v_port_18.clone();
+    }
+    v_allowedTypesBlock = v_opt_19.clone();
+    if truthy(&V::Bool(truthy(&v_allowedTypesList))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_allowedTypesBlock, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_allowedTypesBlock) } }) {
+            v_opt_21 = V::Undef;
+        } else {
+            v_port_20 = adapters::port("immutable.concat", &[v_allowedTypesBlock.clone(), v_allowedTypesList.clone()], "allowedTypesBlock?.concat")?;
+            v_opt_21 = v_port_20.clone();
+        }
+        v_t_22 = (if truthy(&V::Bool(truthy(&v_opt_21))) { v_opt_21.clone() } else { v_allowedTypesList.clone() });
+    } else {
+        v_t_22 = v_allowedTypesBlock.clone();
+    }
+    v_allowedTypes = v_t_22.clone();
+    v_port_23 = adapters::port("react.useMemo", &[proc_value(p_AreaRenderer_AreaRendererBase_lambda_185, vec![v_type.clone(), v_id.clone(), v_storeKeys.clone(), v_listKey.clone(), v_isDroppable.clone(), v_index.clone()], ""), arr(vec![v_type.clone(), v_listKey.clone(), v_id.clone(), v_index.clone(), v_storeKeys.clone(), v_isDroppable.clone()])], "React.useMemo")?;
+    v_item = v_port_23.clone();
+    v_r_24 = p_useDraggable_useDraggable(&[], &[obj(vec![("item", v_item.clone()), ("allowedTypes", v_allowedTypes.clone()), ("refRoot", v_refRoot.clone())])])?;
+    v_check_25 = destructure(&v_r_24, &crate::lit!("drop"), &V::Null)?;
+    v_part_26 = member(&v_r_24, &crate::lit!("drop"))?;
+    v_drop = v_part_26.clone();
+    v_part_27 = member(&v_r_24, &crate::lit!("preview"))?;
+    v_preview = v_part_27.clone();
+    v_part_28 = member(&v_r_24, &crate::lit!("drag"))?;
+    v_drag = v_part_28.clone();
+    v_part_29 = member(&v_r_24, &crate::lit!("isDragging"))?;
+    v_isDragging = v_part_29.clone();
+    v_part_30 = member(&v_r_24, &crate::lit!("setDisableDrag"))?;
+    v_setDisableDrag = v_part_30.clone();
+    v_part_31 = member(&v_r_24, &crate::lit!("canDrag"))?;
+    v_canDrag = v_part_31.clone();
+    v_called_33 = call_text(&v_preview, &[v_refRoot.clone()], "preview")?;
+    v_called_32 = call_text(&v_drop, &[v_called_33.clone()], "drop")?;
+    v_called_34 = call_text(&v_drag, &[v_refRoot.clone()], "drag")?;
+    v_port_35 = adapters::port("@mui/material/Paper.value.Paper", &[], "")?;
+    v_prop_36 = obj(vec![("padding", n(6.0_f64)), ("display", crate::lit!("flex")), ("alignItems", crate::lit!("center")), ("opacity", (if truthy(&V::Bool(truthy(&v_isDragging))) { n(0.4_f64) } else { n(1.0_f64) })), ("flexGrow", n(1.0_f64)), ("transition", crate::lit!("opacity 0.25s ease-out"))]);
+    v_port_37 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
+    v_port_38 = adapters::port("@mui/icons-material/DragHandle.value.IcDrag", &[], "")?;
+    v_port_39 = adapters::port("framework.element", &[v_port_38.clone(), V::Null], "")?;
+    v_port_40 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("style", obj(vec![("cursor", crate::lit!("grab")), ("padding", n(6.0_f64))]))]), v_port_39.clone()], "")?;
+    v_port_41 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
+    v_r_42 = p_handleMouseMoveInDraggable_handleMouseMoveInDraggable(&[], &[v_noDragOnNodes.clone(), v_canDrag.clone(), v_setDisableDrag.clone()])?;
+    v_port_43 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("schema", v_schema.clone()), ("parentSchema", v_listSchema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
+    v_port_44 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("style", obj(vec![("flexGrow", n(1.0_f64))])), ("mx", n(1.0_f64)), ("my", n(2.0_f64)), ("onMouseMoveCapture", v_r_42.clone()), ("onMouseLeave", proc_value(p_AreaRenderer_AreaRendererBase_lambda_186, vec![v_setDisableDrag.clone()], ""))]), v_port_43.clone()], "")?;
+    v_port_45 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
+    v_prop_46 = proc_value(p_AreaRenderer_AreaRendererBase_lambda_187, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+    v_port_47 = adapters::port("@mui/icons-material/Delete.value.IcDelete", &[], "")?;
+    v_port_48 = adapters::port("framework.element", &[v_port_47.clone(), V::Null], "")?;
+    v_port_49 = adapters::port("framework.element", &[v_port_45.clone(), obj(vec![("style", obj(vec![("padding", n(6.0_f64))])), ("onClick", v_prop_46.clone())]), v_port_48.clone()], "")?;
+    v_port_50 = adapters::port("framework.element", &[v_port_35.clone(), obj(vec![("variant", crate::lit!("outlined")), ("style", v_prop_36.clone())]), v_port_40.clone(), v_port_44.clone(), v_port_49.clone()], "")?;
+    v_port_51 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("ref", v_called_34.clone()), ("data-item-id", v_id.clone()), ("draggable", v_canDrag.clone()), ("style", obj(vec![("flexBasis", crate::lit!("100%")), ("padding", n(3.0_f64)), ("margin", n(0.0_f64)), ("display", crate::lit!("flex"))]))]), v_port_50.clone()], "")?;
+    return Ok(v_port_51.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// AreaRenderer (made once)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:130#AreaRenderer (made once)
+pub fn p_AreaRenderer_AreaRenderer_value(bound: &[V], args: &[V]) -> R {
+    let mut v_r_1: V = V::Undef;
+    let mut v_app = app_state();
+    if truthy(&has_own(&v_app, &crate::lit!("AreaRenderer_AreaRenderer_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("AreaRenderer_AreaRenderer_value"))?);
+    } else {
+        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_AreaRenderer_AreaRendererBase, vec![], "AreaRendererBase"), p_AreaRenderer_AreaRendererBase as ProcFn)])?;
+        let _ = put(&v_app, &crate::lit!("AreaRenderer_AreaRenderer_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("AreaRenderer_AreaRenderer_value"))?);
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SortableListItemBase (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:17#SortableListItemBase
+pub fn p_SortableListItem_SortableListItemBase(bound: &[V], args: &[V]) -> R {
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_id: V = V::Undef;
+    let mut v_part_3: V = V::Undef;
+    let mut v_index: V = V::Undef;
+    let mut v_part_4: V = V::Undef;
+    let mut v_onChange: V = V::Undef;
+    let mut v_part_5: V = V::Undef;
+    let mut v_required: V = V::Undef;
+    let mut v_part_6: V = V::Undef;
+    let mut v_fullDrag: V = V::Undef;
+    let mut v_part_7: V = V::Undef;
+    let mut v_itemType: V = V::Undef;
+    let mut v_part_8: V = V::Undef;
+    let mut v_dataKeys: V = V::Undef;
+    let mut v_part_9: V = V::Undef;
+    let mut v_scope: V = V::Undef;
+    let mut v_part_10: V = V::Undef;
+    let mut v_storeKeys: V = V::Undef;
+    let mut v_part_11: V = V::Undef;
+    let mut v_schema: V = V::Undef;
+    let mut v_part_12: V = V::Undef;
+    let mut v_parentSchema: V = V::Undef;
+    let mut v_part_13: V = V::Undef;
+    let mut v_noDragOnNodes: V = V::Undef;
+    let mut v_port_14: V = V::Undef;
+    let mut v_refRoot: V = V::Undef;
+    let mut v_opt_16: V = V::Undef;
+    let mut v_port_15: V = V::Undef;
+    let mut v_allowedTypes: V = V::Undef;
+    let mut v_port_17: V = V::Undef;
+    let mut v_item: V = V::Undef;
+    let mut v_r_18: V = V::Undef;
+    let mut v_check_19: V = V::Undef;
+    let mut v_part_20: V = V::Undef;
+    let mut v_drop: V = V::Undef;
+    let mut v_part_21: V = V::Undef;
+    let mut v_preview: V = V::Undef;
+    let mut v_part_22: V = V::Undef;
+    let mut v_drag: V = V::Undef;
+    let mut v_part_23: V = V::Undef;
+    let mut v_isDragging: V = V::Undef;
+    let mut v_part_24: V = V::Undef;
+    let mut v_setDisableDrag: V = V::Undef;
+    let mut v_part_25: V = V::Undef;
+    let mut v_canDrag: V = V::Undef;
+    let mut v_called_27: V = V::Undef;
+    let mut v_called_26: V = V::Undef;
+    let mut v_called_28: V = V::Undef;
+    let mut v_t_29: V = V::Undef;
+    let mut v_rr: V = V::Undef;
+    let mut v_port_30: V = V::Undef;
+    let mut v_prop_31: V = V::Undef;
+    let mut v_port_32: V = V::Undef;
+    let mut v_port_33: V = V::Undef;
+    let mut v_port_34: V = V::Undef;
+    let mut v_port_35: V = V::Undef;
+    let mut v_port_36: V = V::Undef;
+    let mut v_r_37: V = V::Undef;
+    let mut v_port_38: V = V::Undef;
+    let mut v_port_39: V = V::Undef;
+    let mut v_port_40: V = V::Undef;
+    let mut v_port_41: V = V::Undef;
+    let mut v_port_42: V = V::Undef;
+    let mut v_port_43: V = V::Undef;
+    let mut v_t_44: V = V::Undef;
+    let mut v_port_45: V = V::Undef;
+    let mut v_port_46: V = V::Undef;
+    let mut v_port_47: V = V::Undef;
+    let mut v_prop_48: V = V::Undef;
+    let mut v_port_49: V = V::Undef;
+    let mut v_port_50: V = V::Undef;
+    let mut v_port_51: V = V::Undef;
+    let mut v_port_52: V = V::Undef;
+    let mut v_port_53: V = V::Undef;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("id"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("id"))?;
+    v_id = v_part_2.clone();
+    v_part_3 = member(v_arg_0, &crate::lit!("index"))?;
+    v_index = v_part_3.clone();
+    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
+    v_onChange = v_part_4.clone();
+    v_part_5 = member(v_arg_0, &crate::lit!("required"))?;
+    v_required = v_part_5.clone();
+    v_part_6 = member(v_arg_0, &crate::lit!("fullDrag"))?;
+    v_fullDrag = v_part_6.clone();
+    v_part_7 = member(v_arg_0, &crate::lit!("itemType"))?;
+    v_itemType = v_part_7.clone();
+    v_part_8 = member(v_arg_0, &crate::lit!("dataKeys"))?;
+    v_dataKeys = v_part_8.clone();
+    v_part_9 = member(v_arg_0, &crate::lit!("scope"))?;
+    v_scope = v_part_9.clone();
+    v_part_10 = member(v_arg_0, &crate::lit!("storeKeys"))?;
+    v_storeKeys = v_part_10.clone();
+    v_part_11 = member(v_arg_0, &crate::lit!("schema"))?;
+    v_schema = v_part_11.clone();
+    v_part_12 = member(v_arg_0, &crate::lit!("parentSchema"))?;
+    v_parentSchema = v_part_12.clone();
+    v_part_13 = member(v_arg_0, &crate::lit!("noDragOnNodes"))?;
+    if truthy(&is_undefined(&v_part_13)) {
+        v_part_13 = arr(vec![crate::lit!("INPUT")]);
+    }
+    v_noDragOnNodes = v_part_13.clone();
+    v_port_14 = adapters::port("react.useRef", &[V::Null], "React.useRef")?;
+    v_refRoot = v_port_14.clone();
+    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
+        v_opt_16 = V::Undef;
+    } else {
+        v_port_15 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("dragDrop"), crate::lit!("allowed")])], "schema?.getIn")?;
+        v_opt_16 = v_port_15.clone();
+    }
+    v_allowedTypes = v_opt_16.clone();
+    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_SortableListItem_SortableListItemBase_lambda_188, vec![v_itemType.clone(), v_id.clone(), v_dataKeys.clone(), v_index.clone()], ""), arr(vec![v_itemType.clone(), v_id.clone(), v_dataKeys.clone(), v_index.clone()])], "React.useMemo")?;
+    v_item = v_port_17.clone();
+    v_r_18 = p_useDraggable_useDraggable(&[], &[obj(vec![("item", v_item.clone()), ("allowedTypes", v_allowedTypes.clone()), ("scope", v_scope.clone()), ("refRoot", v_refRoot.clone())])])?;
+    v_check_19 = destructure(&v_r_18, &crate::lit!("drop"), &V::Null)?;
+    v_part_20 = member(&v_r_18, &crate::lit!("drop"))?;
+    v_drop = v_part_20.clone();
+    v_part_21 = member(&v_r_18, &crate::lit!("preview"))?;
+    v_preview = v_part_21.clone();
+    v_part_22 = member(&v_r_18, &crate::lit!("drag"))?;
+    v_drag = v_part_22.clone();
+    v_part_23 = member(&v_r_18, &crate::lit!("isDragging"))?;
+    v_isDragging = v_part_23.clone();
+    v_part_24 = member(&v_r_18, &crate::lit!("setDisableDrag"))?;
+    v_setDisableDrag = v_part_24.clone();
+    v_part_25 = member(&v_r_18, &crate::lit!("canDrag"))?;
+    v_canDrag = v_part_25.clone();
+    v_called_27 = call_text(&v_preview, &[v_refRoot.clone()], "preview")?;
+    v_called_26 = call_text(&v_drop, &[v_called_27.clone()], "drop")?;
+    if truthy(&V::Bool(truthy(&v_fullDrag))) {
+        v_called_28 = call_text(&v_drag, &[v_refRoot.clone()], "drag")?;
+        v_t_29 = v_called_28.clone();
+    } else {
+        v_t_29 = v_refRoot.clone();
+    }
+    v_rr = v_t_29.clone();
+    v_port_30 = adapters::port("@mui/material/Paper.value.Paper", &[], "")?;
+    v_prop_31 = obj(vec![("padding", n(6.0_f64)), ("display", crate::lit!("flex")), ("alignItems", crate::lit!("center")), ("opacity", (if truthy(&V::Bool(truthy(&v_isDragging))) { n(0.4_f64) } else { n(1.0_f64) })), ("flexGrow", n(1.0_f64)), ("transition", crate::lit!("opacity 0.25s ease-out, background 0.16s ease-in"))]);
+    v_port_32 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
+    v_port_33 = adapters::port("@mui/icons-material/DragHandle.value.IcDrag", &[], "")?;
+    v_port_34 = adapters::port("framework.element", &[v_port_33.clone(), V::Null], "")?;
+    v_port_35 = adapters::port("framework.element", &[v_port_32.clone(), obj(vec![("ref", (if truthy(&V::Bool(truthy(&v_fullDrag))) { V::Undef } else { v_drag.clone() })), ("style", obj(vec![("cursor", crate::lit!("grab")), ("padding", n(6.0_f64))]))]), v_port_34.clone()], "")?;
+    v_port_36 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
+    v_r_37 = p_handleMouseMoveInDraggable_handleMouseMoveInDraggable(&[], &[v_noDragOnNodes.clone(), v_canDrag.clone(), v_setDisableDrag.clone()])?;
+    v_port_38 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("showTitle")])], "schema.getIn")?;
+    if truthy(&V::Bool(truthy(&v_port_38))) {
+        v_port_39 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
+        v_port_40 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "schema.getIn")?;
+        v_port_41 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], "schema.getIn")?;
+        v_port_42 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
+        v_port_43 = adapters::port("framework.element", &[v_port_39.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_port_40))) { v_port_40.clone() } else { crate::lit!("subtitle1") })), ("component", (if truthy(&V::Bool(truthy(&v_port_41))) { v_port_41.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_42.clone()], "")?;
+        v_t_44 = v_port_43.clone();
+    } else {
+        v_t_44 = V::Null;
+    }
+    v_port_45 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("schema", v_schema.clone()), ("parentSchema", v_parentSchema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
+    v_port_46 = adapters::port("framework.element", &[v_port_36.clone(), obj(vec![("style", obj(vec![("flexGrow", n(1.0_f64))])), ("mx", n(1.0_f64)), ("my", n(2.0_f64)), ("onMouseMoveCapture", v_r_37.clone()), ("onMouseLeave", proc_value(p_SortableListItem_SortableListItemBase_lambda_189, vec![v_setDisableDrag.clone()], ""))]), v_t_44.clone(), v_port_45.clone()], "")?;
+    v_port_47 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
+    v_prop_48 = proc_value(p_SortableListItem_SortableListItemBase_lambda_190, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
+    v_port_49 = adapters::port("@mui/icons-material/Delete.value.IcDelete", &[], "")?;
+    v_port_50 = adapters::port("framework.element", &[v_port_49.clone(), V::Null], "")?;
+    v_port_51 = adapters::port("framework.element", &[v_port_47.clone(), obj(vec![("style", obj(vec![("padding", n(6.0_f64))])), ("onClick", v_prop_48.clone())]), v_port_50.clone()], "")?;
+    v_port_52 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("variant", crate::lit!("outlined")), ("style", v_prop_31.clone())]), v_port_35.clone(), v_port_46.clone(), v_port_51.clone()], "")?;
+    v_port_53 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("ref", v_rr.clone()), ("data-item-id", v_id.clone()), ("style", obj(vec![("flexBasis", crate::lit!("100%")), ("padding", n(3.0_f64)), ("margin", n(0.0_f64)), ("display", crate::lit!("flex"))]))]), v_port_52.clone()], "")?;
+    return Ok(v_port_53.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SortableListItem (made once)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:135#SortableListItem (made once)
+pub fn p_SortableListItem_SortableListItem_value(bound: &[V], args: &[V]) -> R {
+    let mut v_r_1: V = V::Undef;
+    let mut v_app = app_state();
+    if truthy(&has_own(&v_app, &crate::lit!("SortableListItem_SortableListItem_value"))?) {
+        return Ok(property(&v_app, &crate::lit!("SortableListItem_SortableListItem_value"))?);
+    } else {
+        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_SortableListItem_SortableListItemBase, vec![], "SortableListItemBase"), p_SortableListItem_SortableListItemBase as ProcFn)])?;
+        let _ = put(&v_app, &crate::lit!("SortableListItem_SortableListItem_value"), v_r_1.clone()).map(|_| V::Null)?;
+        return Ok(property(&v_app, &crate::lit!("SortableListItem_SortableListItem_value"))?);
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DndBlocksRenderer_DndBlocksRendererBase_lambda_171 (packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/DndBlocksRenderer/DndBlocksRenderer.tsx:46#DndBlocksRenderer_DndBlocksRendererBase_lambda_171
+pub fn p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171(bound: &[V], args: &[V]) -> R {
+    let mut v_value = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    let mut v_blocks = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_port_1: V = V::Undef;
+    let mut v_opt_3: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_opt_5: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    v_port_1 = adapters::port("immutable.List.isList", &[v_value.clone()], "List.isList")?;
+    if truthy(&not(&V::Bool(truthy(&v_port_1)))) {
+        return Ok(arr(vec![]));
+    } else {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_value, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_value) } }) {
+            v_opt_3 = V::Undef;
+        } else {
+            v_port_2 = adapters::port("immutable.map", &[v_value.clone(), proc_value(p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285, vec![v_storeKeys.clone(), v_blocks.clone()], "")], "value?.map")?;
+            v_opt_3 = v_port_2.clone();
+        }
+        if truthy(&{ let t = V::Bool(strict_eq(&v_value, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_value) } }) {
+            v_opt_5 = V::Undef;
+        } else {
+            v_port_4 = adapters::port("immutable.toArray", &[v_opt_3.clone()], "")?;
+            v_opt_5 = v_port_4.clone();
+        }
+        return Ok(v_opt_5.clone());
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DndListRenderer_DndListRendererBase_lambda_172 (packages/material-dnd/src/DndListRenderer/DndListRenderer.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/DndListRenderer/DndListRenderer.tsx:59#DndListRenderer_DndListRendererBase_lambda_172
+pub fn p_DndListRenderer_DndListRendererBase_lambda_172(bound: &[V], args: &[V]) -> R {
+    let mut v_val = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_j = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 0) };
+    let mut v_value = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 1) };
+    let mut v_idKey = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 2) };
+    let mut v_Item = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 3) };
+    let mut v_scoped = if bound.is_empty() { arg(args, 6) } else { bound_arg(bound, 4) };
+    let mut v_itemType = if bound.is_empty() { arg(args, 7) } else { bound_arg(bound, 5) };
+    let mut v_itemsSchema = if bound.is_empty() { arg(args, 8) } else { bound_arg(bound, 6) };
+    let mut v_parentSchema = if bound.is_empty() { arg(args, 9) } else { bound_arg(bound, 7) };
+    let mut v_onChange = if bound.is_empty() { arg(args, 10) } else { bound_arg(bound, 8) };
+    let mut v_required = if bound.is_empty() { arg(args, 11) } else { bound_arg(bound, 9) };
+    let mut v_port_1: V = V::Undef;
+    let mut v_t_3: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_opt_5: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_port_6: V = V::Undef;
+    let mut v_port_7: V = V::Undef;
+    let mut v_itemCount: V = V::Undef;
+    let mut v_port_8: V = V::Undef;
+    let mut v_blockId: V = V::Undef;
+    let mut v_port_9: V = V::Undef;
+    let mut v_port_10: V = V::Undef;
+    v_port_1 = adapters::port("immutable.OrderedMap.isOrderedMap", &[v_val.clone()], "OrderedMap.isOrderedMap")?;
+    v_t_3 = not(&V::Bool(truthy(&v_port_1)));
+    if truthy(&v_t_3) {
+        v_port_2 = adapters::port("immutable.Map.isMap", &[v_val.clone()], "Map.isMap")?;
+        v_t_3 = not(&V::Bool(truthy(&v_port_2)));
+    }
+    if truthy(&V::Bool(truthy(&v_t_3))) {
+        if truthy(&{ let t = V::Bool(strict_eq(&v_storeKeys, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_storeKeys) } }) {
+            v_opt_5 = V::Undef;
+        } else {
+            v_port_4 = adapters::port("immutable.toJS", &[v_storeKeys.clone()], "storeKeys?.toJS")?;
+            v_opt_5 = v_port_4.clone();
+        }
+        v_port_6 = adapters::port("js.console.error", &[crate::lit!("Detected non-object in DndListRenderer, atm. only objects are supported as list elements."), v_opt_5.clone()], "console.error")?;
+        return Ok(V::Null);
+    } else {
+        v_port_7 = adapters::port("immutable.size", &[v_value.clone()], "")?;
+        v_itemCount = v_port_7.clone();
+        v_port_8 = adapters::port("immutable.get", &[v_val.clone(), v_idKey.clone()], "val.get")?;
+        v_blockId = v_port_8.clone();
+        v_port_9 = adapters::port("immutable.push", &[v_storeKeys.clone(), v_j.clone()], "storeKeys.push")?;
+        v_port_10 = adapters::port("framework.element", &[v_Item.clone(), obj(vec![("key", v_blockId.clone()), ("id", v_blockId.clone()), ("isLast", (match (&v_j, &v_itemCount,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) >= ((*scalar_1) - 1.0_f64))), _ => compare("ge", &v_j, &arith("sub", &v_itemCount, &n(1.0_f64))?)? })), ("isFirst", (match (&v_j,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) == 0.0_f64)), _ => V::Bool(strict_eq(&v_j, &n(0.0_f64))) })), ("index", v_j.clone()), ("dataKeys", v_storeKeys.clone()), ("scope", v_scoped.clone()), ("itemType", v_itemType.clone()), ("storeKeys", v_port_9.clone()), ("schema", v_itemsSchema.clone()), ("parentSchema", v_parentSchema.clone()), ("onChange", v_onChange.clone()), ("required", v_required.clone())])], "")?;
+        return Ok(v_port_10.clone());
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DragDropBlockProvider_DragDropBlockProvider_lambda_173 (packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockProvider/DragDropBlockProvider.tsx:36#DragDropBlockProvider_DragDropBlockProvider_lambda_173
+pub fn p_DragDropBlockProvider_DragDropBlockProvider_lambda_173(bound: &[V], args: &[V]) -> R {
+    let mut v_blocks = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_called_1: V = V::Undef;
+    v_called_1 = method_call(&v_blocks, &crate::lit!("reduce"), &[proc_value(p_DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286, vec![], ""), obj(vec![])], false, false, "blocks.reduce")?;
+    return Ok(obj(vec![("blocks", v_called_1.clone())]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
 /// DragDropBlockSelector_DragDropBlockSelector_lambda_174 (packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockSelector/DragDropBlockSelector.tsx:16#DragDropBlockSelector_DragDropBlockSelector_lambda_174
 pub fn p_DragDropBlockSelector_DragDropBlockSelector_lambda_174(bound: &[V], args: &[V]) -> R {
@@ -551,17 +1400,6 @@ pub fn p_DragDropBlockSelector_DragDropBlockSelector_lambda_174(bound: &[V], arg
     let mut v_called_1: V = V::Undef;
     v_called_1 = call_text(&v_onSelect, &[member(&v_blocks, &v_blockId)?], "onSelect")?;
     return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// handleMouseMoveInDraggable (packages/material-dnd/src/handleMouseMoveInDraggable/handleMouseMoveInDraggable.ts)
-/// @origin @ui-schema/material-dnd@0.0.0/handleMouseMoveInDraggable/handleMouseMoveInDraggable.ts:3#handleMouseMoveInDraggable
-pub fn p_handleMouseMoveInDraggable_handleMouseMoveInDraggable(bound: &[V], args: &[V]) -> R {
-    let v_noDragOnNodes = args.get(0).unwrap_or(&V::Undef);
-    let v_canDrag = args.get(1).unwrap_or(&V::Undef);
-    let v_setDisableDrag = args.get(2).unwrap_or(&V::Undef);
-    return Ok(proc_value(p_handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175, vec![(*v_noDragOnNodes).clone(), (*v_canDrag).clone(), (*v_setDisableDrag).clone()], ""));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -594,20 +1432,6 @@ pub fn p_handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175(bound:
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// injectBlock (packages/material-dnd/src/injectBlock/injectBlock.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/injectBlock/injectBlock.tsx:13#injectBlock
-pub fn p_injectBlock_injectBlock(bound: &[V], args: &[V]) -> R {
-    let v_Component = args.get(0).unwrap_or(&V::Undef);
-    let mut v_InjectBlock: V = V::Undef;
-    let mut v_r_1: V = V::Undef;
-    v_InjectBlock = proc_value(p_injectBlock_injectBlock_lambda_176, vec![(*v_Component).clone()], "InjectBlock");
-    v_r_1 = p_getDisplayName_getDisplayName(&[], &[(*v_Component).clone()])?;
-    let _ = put(&v_InjectBlock, &crate::lit!("displayName"), add(&add(&crate::lit!("InjectBlock("), &string_of(&v_r_1)?)?, &crate::lit!(")"))?).map(|_| V::Null)?;
-    return Ok(v_InjectBlock.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -662,6 +1486,281 @@ pub fn p_injectBlock_injectBlock_lambda_176(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
+/// useOnDirectedMove_useOnDirectedMove_lambda_177 (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
+/// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:22#useOnDirectedMove_useOnDirectedMove_lambda_177
+pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177(bound: &[V], args: &[V]) -> R {
+    let mut v_onIntent = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_lastMergeTag = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    let mut v_debug = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_onChange = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
+    let mut v_called_1: V = V::Undef;
+    v_called_1 = call_text(&v_onIntent, &[proc_value(p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288, vec![v_lastMergeTag.clone(), v_debug.clone(), v_onChange.clone()], "")], "onIntent")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DragDropArea_DragDropAreaBase_lambda_178 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:59#DragDropArea_DragDropAreaBase_lambda_178
+pub fn p_DragDropArea_DragDropAreaBase_lambda_178(bound: &[V], args: &[V]) -> R {
+    let mut v_setShowSelector = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_called_1: V = V::Undef;
+    v_called_1 = call_text(&v_setShowSelector, &[V::Bool(false)], "setShowSelector")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DragDropArea_DragDropAreaBase_lambda_179 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:62#DragDropArea_DragDropAreaBase_lambda_179
+pub fn p_DragDropArea_DragDropAreaBase_lambda_179(bound: &[V], args: &[V]) -> R {
+    let mut v_block = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_storeKeysList = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
+    let mut v_key_2: V = V::Undef;
+    let mut v_r_3: V = V::Undef;
+    let mut v_map_4: V = V::Undef;
+    let mut v_key_5: V = V::Undef;
+    let mut v_field_6: V = V::Undef;
+    let mut v_map_7: V = V::Undef;
+    let mut v_port_8: V = V::Undef;
+    let mut v_called_1: V = V::Undef;
+    v_key_2 = property_key(&member(&v_block, &crate::lit!("idKey"))?)?;
+    v_r_3 = p_genId_genId(&[], &[V::Undef, V::Undef])?;
+    v_map_4 = obj(vec![]);
+    let _ = put(&v_map_4, &v_key_2, v_r_3.clone()).map(|_| V::Null)?;
+    v_key_5 = property_key(&member(&v_block, &crate::lit!("typeKey"))?)?;
+    v_field_6 = member(&v_block, &crate::lit!("type"))?;
+    v_map_7 = obj(vec![]);
+    let _ = put(&v_map_7, &v_key_5, v_field_6.clone()).map(|_| V::Null)?;
+    v_port_8 = adapters::port("immutable.OrderedMap", &[merge_maps(&arr(vec![v_map_4.clone(), v_map_7.clone()]))?], "OrderedMap")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeysList.clone()), ("type", crate::lit!("list-item-add")), ("itemValue", v_port_8.clone())])], "onChange")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DragDropArea_DragDropAreaBase_lambda_180 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:76#DragDropArea_DragDropAreaBase_lambda_180
+pub fn p_DragDropArea_DragDropAreaBase_lambda_180(bound: &[V], args: &[V]) -> R {
+    let mut v_setShowSelector = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_called_1: V = V::Undef;
+    v_called_1 = call_text(&v_setShowSelector, &[proc_value(p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289, vec![], "")], "setShowSelector")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DropArea_DropAreaBase_lambda_181 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:54#DropArea_DropAreaBase_lambda_181
+pub fn p_DropArea_DropAreaBase_lambda_181(bound: &[V], args: &[V]) -> R {
+    let mut v_setShowSelector = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_called_1: V = V::Undef;
+    v_called_1 = call_text(&v_setShowSelector, &[V::Bool(false)], "setShowSelector")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DropArea_DropAreaBase_lambda_182 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:57#DropArea_DropAreaBase_lambda_182
+pub fn p_DropArea_DropAreaBase_lambda_182(bound: &[V], args: &[V]) -> R {
+    let mut v_block = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
+    let mut v_key_2: V = V::Undef;
+    let mut v_r_3: V = V::Undef;
+    let mut v_map_4: V = V::Undef;
+    let mut v_key_5: V = V::Undef;
+    let mut v_field_6: V = V::Undef;
+    let mut v_map_7: V = V::Undef;
+    let mut v_port_8: V = V::Undef;
+    let mut v_called_1: V = V::Undef;
+    v_key_2 = property_key(&member(&v_block, &crate::lit!("idKey"))?)?;
+    v_r_3 = p_genId_genId(&[], &[V::Undef, V::Undef])?;
+    v_map_4 = obj(vec![]);
+    let _ = put(&v_map_4, &v_key_2, v_r_3.clone()).map(|_| V::Null)?;
+    v_key_5 = property_key(&member(&v_block, &crate::lit!("typeKey"))?)?;
+    v_field_6 = member(&v_block, &crate::lit!("type"))?;
+    v_map_7 = obj(vec![]);
+    let _ = put(&v_map_7, &v_key_5, v_field_6.clone()).map(|_| V::Null)?;
+    v_port_8 = adapters::port("immutable.OrderedMap", &[merge_maps(&arr(vec![v_map_4.clone(), v_map_7.clone()]))?], "OrderedMap")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-add")), ("itemValue", v_port_8.clone())])], "onChange")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DropArea_DropAreaBase_lambda_183 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:71#DropArea_DropAreaBase_lambda_183
+pub fn p_DropArea_DropAreaBase_lambda_183(bound: &[V], args: &[V]) -> R {
+    let mut v_setShowSelector = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_called_1: V = V::Undef;
+    v_called_1 = call_text(&v_setShowSelector, &[proc_value(p_DropArea_DropAreaBase_lambda_183_lambda_290, vec![], "")], "setShowSelector")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SortableList_SortableListBase_lambda_184 (packages/material-dnd/src/Widgets/SortableList/SortableList.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/SortableList/SortableList.tsx:61#SortableList_SortableListBase_lambda_184
+pub fn p_SortableList_SortableListBase_lambda_184(bound: &[V], args: &[V]) -> R {
+    let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    let mut v_idKey = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_key_2: V = V::Undef;
+    let mut v_r_3: V = V::Undef;
+    let mut v_map_4: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    let mut v_called_1: V = V::Undef;
+    v_key_2 = property_key(&v_idKey)?;
+    v_r_3 = p_genId_genId(&[], &[V::Undef, V::Undef])?;
+    v_map_4 = obj(vec![]);
+    let _ = put(&v_map_4, &v_key_2, v_r_3.clone()).map(|_| V::Null)?;
+    v_port_5 = adapters::port("immutable.OrderedMap", &[merge_maps(&arr(vec![v_map_4.clone()]))?], "OrderedMap")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-add")), ("itemValue", v_port_5.clone())])], "onChange")?;
+    return Ok(V::Undef);
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// AreaRenderer_AreaRendererBase_lambda_185 (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:36#AreaRenderer_AreaRendererBase_lambda_185
+pub fn p_AreaRenderer_AreaRendererBase_lambda_185(bound: &[V], args: &[V]) -> R {
+    let mut v_type = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_id = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_listKey = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
+    let mut v_isDroppable = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
+    let mut v_index = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 5) };
+    let mut v_port_1: V = V::Undef;
+    v_port_1 = adapters::port("immutable.splice", &[v_storeKeys.clone(), n(-1.0_f64), n(1.0_f64)], "storeKeys.splice")?;
+    return Ok(obj(vec![("type", v_type.clone()), ("id", v_id.clone()), ("dataKeys", v_port_1.clone()), ("listKey", v_listKey.clone()), ("isDroppable", v_isDroppable.clone()), ("index", v_index.clone())]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// AreaRenderer_AreaRendererBase_lambda_186 (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:104#AreaRenderer_AreaRendererBase_lambda_186
+pub fn p_AreaRenderer_AreaRendererBase_lambda_186(bound: &[V], args: &[V]) -> R {
+    let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_setDisableDrag = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_called_1: V = V::Undef;
+    let mut v_called_2: V = V::Undef;
+    v_called_1 = method_call(&v_e, &crate::lit!("stopPropagation"), &[], false, false, "e.stopPropagation")?;
+    v_called_2 = call_text(&v_setDisableDrag, &[V::Bool(false)], "setDisableDrag")?;
+    return Ok(V::Undef);
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// AreaRenderer_AreaRendererBase_lambda_187 (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:116#AreaRenderer_AreaRendererBase_lambda_187
+pub fn p_AreaRenderer_AreaRendererBase_lambda_187(bound: &[V], args: &[V]) -> R {
+    let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
+    let mut v_port_2: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_called_1: V = V::Undef;
+    v_port_2 = adapters::port("immutable.splice", &[v_storeKeys.clone(), n(-1.0_f64), n(1.0_f64)], "storeKeys.splice")?;
+    v_port_3 = adapters::port("immutable.last", &[v_storeKeys.clone()], "storeKeys.last")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_port_2.clone()), ("type", crate::lit!("list-item-delete")), ("index", v_port_3.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SortableListItem_SortableListItemBase_lambda_188 (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:32#SortableListItem_SortableListItemBase_lambda_188
+pub fn p_SortableListItem_SortableListItemBase_lambda_188(bound: &[V], args: &[V]) -> R {
+    let mut v_itemType = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_id = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    let mut v_dataKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_index = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
+    return Ok(obj(vec![("type", v_itemType.clone()), ("id", v_id.clone()), ("dataKeys", v_dataKeys.clone()), ("index", v_index.clone())]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SortableListItem_SortableListItemBase_lambda_189 (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:100#SortableListItem_SortableListItemBase_lambda_189
+pub fn p_SortableListItem_SortableListItemBase_lambda_189(bound: &[V], args: &[V]) -> R {
+    let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_setDisableDrag = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_called_1: V = V::Undef;
+    let mut v_called_2: V = V::Undef;
+    v_called_1 = method_call(&v_e, &crate::lit!("stopPropagation"), &[], false, false, "e.stopPropagation")?;
+    v_called_2 = call_text(&v_setDisableDrag, &[V::Bool(false)], "setDisableDrag")?;
+    return Ok(V::Undef);
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// SortableListItem_SortableListItemBase_lambda_190 (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:121#SortableListItem_SortableListItemBase_lambda_190
+pub fn p_SortableListItem_SortableListItemBase_lambda_190(bound: &[V], args: &[V]) -> R {
+    let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
+    let mut v_port_2: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_called_1: V = V::Undef;
+    v_port_2 = adapters::port("immutable.splice", &[v_storeKeys.clone(), n(-1.0_f64), n(1.0_f64)], "storeKeys.splice")?;
+    v_port_3 = adapters::port("immutable.last", &[v_storeKeys.clone()], "storeKeys.last")?;
+    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_port_2.clone()), ("type", crate::lit!("list-item-delete")), ("index", v_port_3.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
+    return Ok(v_called_1.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285 (packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/DndBlocksRenderer/DndBlocksRenderer.tsx:48#DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285
+pub fn p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285(bound: &[V], args: &[V]) -> R {
+    let mut v_val = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_blocks = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
+    let mut v_port_1: V = V::Undef;
+    let mut v_t_3: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    let mut v_r_6: V = V::Undef;
+    v_port_1 = adapters::port("immutable.OrderedMap.isOrderedMap", &[v_val.clone()], "OrderedMap.isOrderedMap")?;
+    v_t_3 = not(&V::Bool(truthy(&v_port_1)));
+    if truthy(&v_t_3) {
+        v_port_2 = adapters::port("immutable.Map.isMap", &[v_val.clone()], "Map.isMap")?;
+        v_t_3 = not(&V::Bool(truthy(&v_port_2)));
+    }
+    if truthy(&V::Bool(truthy(&v_t_3))) {
+        v_port_4 = adapters::port("immutable.toArray", &[v_storeKeys.clone()], "storeKeys.toArray")?;
+        v_port_5 = adapters::port("js.new.Error", &[add(&crate::lit!("Detected non-object in DndBlocksRenderer, atm. only objects are supported as list elements at storeKeys:"), &string_join(&v_port_4, &crate::lit!("."))?)?], "")?;
+        return Err(v_port_5.clone());
+    } else {
+        v_r_6 = p_matchBlock_matchBlock(&[], &[v_blocks.clone(), v_val.clone()])?;
+        return Ok(v_r_6.clone());
+    }
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286 (packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/DragDropBlockProvider/DragDropBlockProvider.tsx:37#DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286
+pub fn p_DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286(bound: &[V], args: &[V]) -> R {
+    let v_allBlocks = args.get(0).unwrap_or(&V::Undef);
+    let v_block = args.get(1).unwrap_or(&V::Undef);
+    let mut v_key_1: V = V::Undef;
+    let mut v_map_2: V = V::Undef;
+    v_key_1 = property_key(&member(v_block, &crate::lit!("type"))?)?;
+    v_map_2 = obj(vec![]);
+    let _ = put(&v_map_2, &v_key_1, (*v_block).clone()).map(|_| V::Null)?;
+    return Ok(merge_maps(&arr(vec![(*v_allBlocks).clone(), v_map_2.clone()]))?);
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
 /// injectBlock_injectBlock_lambda_176_lambda_287 (packages/material-dnd/src/injectBlock/injectBlock.tsx)
 /// @origin @ui-schema/material-dnd@0.0.0/injectBlock/injectBlock.tsx:25#injectBlock_injectBlock_lambda_176_lambda_287
 pub fn p_injectBlock_injectBlock_lambda_176_lambda_287(bound: &[V], args: &[V]) -> R {
@@ -696,39 +1795,6 @@ pub fn p_injectBlock_injectBlock_lambda_176_lambda_287(bound: &[V], args: &[V]) 
             return Ok(v_r_8.clone());
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// useOnDirectedMove (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
-/// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:8#useOnDirectedMove
-pub fn p_useOnDirectedMove_useOnDirectedMove(bound: &[V], args: &[V]) -> R {
-    let v_onIntent = args.get(0).unwrap_or(&V::Undef);
-    let v_onChange = args.get(1).unwrap_or(&V::Undef);
-    let v_debug = args.get(2).unwrap_or(&V::Undef);
-    let mut v_port_1: V = V::Undef;
-    let mut v_lastMergeTag: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_onMove: V = V::Undef;
-    v_port_1 = adapters::port("react.useRef", &[obj(vec![("time", n(0.0_f64)), ("timer", V::Undef), ("merge", V::Undef), ("id", V::Undef)])], "React.useRef")?;
-    v_lastMergeTag = v_port_1.clone();
-    v_port_2 = adapters::port("react.useMemo", &[proc_value(p_useOnDirectedMove_useOnDirectedMove_lambda_177, vec![(*v_onIntent).clone(), v_lastMergeTag.clone(), (*v_debug).clone(), (*v_onChange).clone()], ""), arr(vec![(*v_onChange).clone(), (*v_onIntent).clone(), v_lastMergeTag.clone(), (*v_debug).clone()])], "React.useMemo")?;
-    v_onMove = v_port_2.clone();
-    return Ok(obj(vec![("onMove", v_onMove.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// useOnDirectedMove_useOnDirectedMove_lambda_177 (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
-/// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:22#useOnDirectedMove_useOnDirectedMove_lambda_177
-pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177(bound: &[V], args: &[V]) -> R {
-    let mut v_onIntent = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_lastMergeTag = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_debug = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_onChange = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
-    let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_onIntent, &[proc_value(p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288, vec![v_lastMergeTag.clone(), v_debug.clone(), v_onChange.clone()], "")], "onIntent")?;
-    return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -994,7 +2060,7 @@ pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288(bound: &[V], 
                                     return Ok(V::Undef);
                                 } else {
                                     v_sinceLastMerge = arith("sub", &v_ts, &member(&member(&v_lastMergeTag, &crate::lit!("current"))?, &crate::lit!("time"))?)?;
-                                    if truthy(&compare("gt", &v_sinceLastMerge, &n(450.0_f64))?) {
+                                    if (match (&v_sinceLastMerge,) { (V::Num(scalar_0),) => ((*scalar_0) > 450.0_f64), _ => truthy(&compare("gt", &v_sinceLastMerge, &n(450.0_f64))?) }) {
                                         v_port_61 = adapters::port("js.global.window", &[], "")?;
                                         v_called_62 = method_call(&v_port_61, &crate::lit!("clearTimeout"), &[member(&member(&v_lastMergeTag, &crate::lit!("current"))?, &crate::lit!("timer"))?], false, false, "window.clearTimeout")?;
                                         v_obj_63 = member(&v_lastMergeTag, &crate::lit!("current"))?;
@@ -1029,11 +2095,51 @@ pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288(bound: &[V], 
     Ok(V::Undef)
 }
 
+
+#[inline]
+fn native_p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289(a0: bool) -> bool {
+    (!a0)
+}
+/// DragDropArea_DragDropAreaBase_lambda_180_lambda_289 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:76#DragDropArea_DragDropAreaBase_lambda_180_lambda_289
+pub fn p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289(bound: &[V], args: &[V]) -> R {
+    if bound.is_empty() {
+        if let Some(out) = (|| -> Option<bool> {
+        let a0: bool = match args.get(0)? { V::Bool(v) => *v, _ => return None };
+        Some(native_p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289(a0))
+        })() { return Ok(V::Bool(out)); }
+    }
+    let v_o = args.get(0).unwrap_or(&V::Undef);
+    return Ok(not(&V::Bool(truthy(v_o))));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+
+#[inline]
+fn native_p_DropArea_DropAreaBase_lambda_183_lambda_290(a0: bool) -> bool {
+    (!a0)
+}
+/// DropArea_DropAreaBase_lambda_183_lambda_290 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
+/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:71#DropArea_DropAreaBase_lambda_183_lambda_290
+pub fn p_DropArea_DropAreaBase_lambda_183_lambda_290(bound: &[V], args: &[V]) -> R {
+    if bound.is_empty() {
+        if let Some(out) = (|| -> Option<bool> {
+        let a0: bool = match args.get(0)? { V::Bool(v) => *v, _ => return None };
+        Some(native_p_DropArea_DropAreaBase_lambda_183_lambda_290(a0))
+        })() { return Ok(V::Bool(out)); }
+    }
+    let v_o = args.get(0).unwrap_or(&V::Undef);
+    return Ok(not(&V::Bool(truthy(v_o))));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
 /// useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354 (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
 /// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:108#useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354
 pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354(bound: &[V], args: &[V]) -> R {
     let v_toIndexRelativeFirst = args.get(0).unwrap_or(&V::Undef);
-    return Ok((if truthy(&V::Bool(strict_eq(&type_of(v_toIndexRelativeFirst), &crate::lit!("number")))) { arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))? } else { (*v_toIndexRelativeFirst).clone() }));
+    return Ok((if truthy(&V::Bool(strict_eq(&type_of(v_toIndexRelativeFirst), &crate::lit!("number")))) { (match (v_toIndexRelativeFirst,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))? }) } else { (*v_toIndexRelativeFirst).clone() }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -1189,7 +2295,7 @@ pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_la
     v_ti = v_t_10.clone();
     v_t_11 = { let t = V::Bool(strict_eq(&member(&v_intentKeys, &crate::lit!("level"))?, &crate::lit!("same"))); if truthy(&t) { V::Bool(strict_eq(&member(&v_intentKeys, &crate::lit!("container"))?, &crate::lit!("down"))) } else { t } };
     if truthy(&{ let t = v_t_11.clone(); if truthy(&t) { V::Bool(truthy(&member(&v_intentKeys, &crate::lit!("wasBeforeRelative"))?)) } else { t } }) {
-        v_t_12 = arith("sub", &v_toIndex, &n(1.0_f64))?;
+        v_t_12 = (match (&v_toIndex,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", &v_toIndex, &n(1.0_f64))? });
         v_port_13 = adapters::port("immutable.push", &[v_dk_5.clone(), (if truthy(&V::Bool(truthy(&v_t_12))) { v_t_12.clone() } else { n(0.0_f64) })], "dk.push")?;
         v_dk_5 = v_port_13.clone();
     } else {
@@ -1238,1095 +2344,22 @@ pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_la
     Ok(V::Undef)
 }
 
+
+#[inline]
+fn native_p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400(a0: f64) -> f64 {
+    (a0 - 1.0_f64)
+}
 /// useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400 (packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts)
 /// @origin @ui-schema/material-dnd@0.0.0/useOnDirectedMove/useOnDirectedMove.ts:183#useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400
 pub fn p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400(bound: &[V], args: &[V]) -> R {
+    if bound.is_empty() {
+        if let Some(out) = (|| -> Option<f64> {
+        let a0: f64 = match args.get(0)? { V::Num(v) => *v, _ => return None };
+        Some(native_p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400(a0))
+        })() { return Ok(V::Num(out)); }
+    }
     let v_toIndexRelativeFirst = args.get(0).unwrap_or(&V::Undef);
-    return Ok(arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DragDropAreaBase (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:21#DragDropAreaBase
-pub fn p_DragDropArea_DragDropAreaBase(bound: &[V], args: &[V]) -> R {
-    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_binding: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
-    let mut v_block: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_props: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    let mut v_port_6: V = V::Undef;
-    let mut v_done_7: V = V::Undef;
-    let mut v_part_8: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
-    let mut v_showSelector: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
-    let mut v_setShowSelector: V = V::Undef;
-    let mut v_port_12: V = V::Undef;
-    let mut v_check_13: V = V::Undef;
-    let mut v_part_14: V = V::Undef;
-    let mut v_schema: V = V::Undef;
-    let mut v_part_15: V = V::Undef;
-    let mut v_storeKeys: V = V::Undef;
-    let mut v_part_16: V = V::Undef;
-    let mut v_onChange: V = V::Undef;
-    let mut v_part_17: V = V::Undef;
-    let mut v_required: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
-    let mut v_btnSize: V = V::Undef;
-    let mut v_port_19: V = V::Undef;
-    let mut v_notAddable: V = V::Undef;
-    let mut v_Selector: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
-    let mut v_port_21: V = V::Undef;
-    let mut v_storeKeysList: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
-    let mut v_port_24: V = V::Undef;
-    let mut v_port_25: V = V::Undef;
-    let mut v_port_26: V = V::Undef;
-    let mut v_port_27: V = V::Undef;
-    let mut v_port_28: V = V::Undef;
-    let mut v_t_29: V = V::Undef;
-    let mut v_value_30: V = V::Undef;
-    let mut v_value_31: V = V::Undef;
-    let mut v_port_32: V = V::Undef;
-    let mut v_port_33: V = V::Undef;
-    let mut v_port_34: V = V::Undef;
-    let mut v_port_35: V = V::Undef;
-    let mut v_t_36: V = V::Undef;
-    let mut v_port_37: V = V::Undef;
-    let mut v_port_38: V = V::Undef;
-    let mut v_t_39: V = V::Undef;
-    let mut v_port_40: V = V::Undef;
-    let mut v_port_41: V = V::Undef;
-    let mut v_port_42: V = V::Undef;
-    let mut v_port_43: V = V::Undef;
-    let mut v_port_44: V = V::Undef;
-    let mut v_port_45: V = V::Undef;
-    let mut v_t_46: V = V::Undef;
-    let mut v_port_47: V = V::Undef;
-    let mut v_port_48: V = V::Undef;
-    v_check_1 = destructure(v_arg_0, &crate::lit!("binding"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("binding"))?;
-    v_binding = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("block"))?;
-    v_block = v_part_3.clone();
-    v_port_4 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("binding"), crate::lit!("block")])], "")?;
-    v_props = v_port_4.clone();
-    v_port_5 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
-    v_port_6 = adapters::port("js.iterator", &[v_port_5.clone()], "")?;
-    v_done_7 = V::Bool(false);
-    v_part_8 = V::Undef;
-    if truthy(&not(&v_done_7)) {
-        v_port_9 = adapters::port("js.next", &[v_port_6.clone()], "")?;
-        if truthy(&member(&v_port_9, &crate::lit!("done"))?) {
-            v_done_7 = V::Bool(true);
-        } else {
-            v_part_8 = member(&v_port_9, &crate::lit!("value"))?;
-        }
-    }
-    v_showSelector = v_part_8.clone();
-    v_part_10 = V::Undef;
-    if truthy(&not(&v_done_7)) {
-        v_port_11 = adapters::port("js.next", &[v_port_6.clone()], "")?;
-        if truthy(&member(&v_port_11, &crate::lit!("done"))?) {
-            v_done_7 = V::Bool(true);
-        } else {
-            v_part_10 = member(&v_port_11, &crate::lit!("value"))?;
-        }
-    }
-    v_setShowSelector = v_part_10.clone();
-    if truthy(&not(&v_done_7)) {
-        v_port_12 = adapters::port("js.iteratorClose", &[v_port_6.clone()], "")?;
-    }
-    v_check_13 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_14 = member(&v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_14.clone();
-    v_part_15 = member(&v_props, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_15.clone();
-    v_part_16 = member(&v_props, &crate::lit!("onChange"))?;
-    v_onChange = v_part_16.clone();
-    v_part_17 = member(&v_props, &crate::lit!("required"))?;
-    v_required = v_part_17.clone();
-    v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
-    v_btnSize = (if truthy(&V::Bool(truthy(&v_port_18))) { v_port_18.clone() } else { crate::lit!("medium") });
-    v_port_19 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("notAddable")], "schema.get")?;
-    v_notAddable = v_port_19.clone();
-    v_Selector = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("DndBlockSelector"))? });
-    if truthy(&not(&V::Bool(truthy(&v_block)))) {
-        v_port_20 = adapters::port("js.new.Error", &[crate::lit!("Missing `block` in DragDropArea")], "")?;
-        return Err(v_port_20.clone());
-    } else {
-        v_port_21 = adapters::port("immutable.push", &[v_storeKeys.clone(), (if truthy(&{ let t = V::Bool(strict_eq(&v_block, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_block) } }) { V::Undef } else { member(&v_block, &crate::lit!("listKey"))? })], "storeKeys.push")?;
-        v_storeKeysList = v_port_21.clone();
-        v_port_22 = adapters::port("framework.fragment", &[], "")?;
-        v_port_23 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("showTitle")])], "schema.getIn")?;
-        if truthy(&V::Bool(truthy(&v_port_23))) {
-            v_port_24 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-            v_port_25 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "schema.getIn")?;
-            v_port_26 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], "schema.getIn")?;
-            v_port_27 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-            v_port_28 = adapters::port("framework.element", &[v_port_24.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_port_25))) { v_port_25.clone() } else { crate::lit!("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_port_26))) { v_port_26.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_27.clone()], "")?;
-            v_t_29 = v_port_28.clone();
-        } else {
-            v_t_29 = V::Null;
-        }
-        v_value_30 = p_DndBlocksRenderer_DndBlocksRenderer_value(&[], &[])?;
-        v_value_31 = p_AreaRenderer_AreaRenderer_value(&[], &[])?;
-        v_port_32 = adapters::port("framework.element", &[v_value_30.clone(), obj(vec![("listSchema", v_schema.clone()), ("storeKeys", v_storeKeysList.clone()), ("required", v_required.clone()), ("Item", v_value_31.clone())])], "")?;
-        if truthy(&V::Bool(truthy(&v_Selector))) {
-            v_port_33 = adapters::port("@mui/material/Dialog.value.Dialog", &[], "")?;
-            v_port_34 = adapters::port("framework.element", &[v_Selector.clone(), obj(vec![("onSelect", proc_value(p_DragDropArea_DragDropAreaBase_lambda_179, vec![v_onChange.clone(), v_storeKeysList.clone()], ""))])], "")?;
-            v_port_35 = adapters::port("framework.element", &[v_port_33.clone(), obj(vec![("open", v_showSelector.clone()), ("onClose", proc_value(p_DragDropArea_DragDropAreaBase_lambda_178, vec![v_setShowSelector.clone()], ""))]), v_port_34.clone()], "")?;
-            v_t_36 = v_port_35.clone();
-        } else {
-            v_t_36 = V::Null;
-        }
-        v_port_37 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-        v_port_38 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
-        v_t_39 = { let t = not(&V::Bool(truthy(&v_port_38))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable))) } else { t } };
-        if truthy(&V::Bool(truthy(&(if truthy(&v_t_39) { v_Selector.clone() } else { v_t_39.clone() })))) {
-            v_port_40 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-            v_port_41 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-item"))])], "")?;
-            v_port_42 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
-            v_port_43 = adapters::port("framework.element", &[v_port_42.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
-            v_port_44 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_41.clone())]), v_port_43.clone()], "")?;
-            v_port_45 = adapters::port("framework.element", &[v_port_40.clone(), obj(vec![("onClick", proc_value(p_DragDropArea_DragDropAreaBase_lambda_180, vec![v_setShowSelector.clone()], "")), ("size", v_btnSize.clone())]), v_port_44.clone()], "")?;
-            v_t_46 = v_port_45.clone();
-        } else {
-            v_t_46 = V::Null;
-        }
-        v_port_47 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("mt", n(1.0_f64))]), v_t_46.clone()], "")?;
-        v_port_48 = adapters::port("framework.element", &[v_port_22.clone(), V::Null, v_t_29.clone(), v_port_32.clone(), v_t_36.clone(), v_port_47.clone()], "")?;
-        return Ok(v_port_48.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DragDropArea (made once)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:86#DragDropArea (made once)
-pub fn p_DragDropArea_DragDropArea_value(bound: &[V], args: &[V]) -> R {
-    let mut v_r_1: V = V::Undef;
-    let mut v_r_2: V = V::Undef;
-    let mut v_app = app_state();
-    if truthy(&has_own(&v_app, &crate::lit!("DragDropArea_DragDropArea_value"))?) {
-        return Ok(property(&v_app, &crate::lit!("DragDropArea_DragDropArea_value"))?);
-    } else {
-        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_DragDropArea_DragDropAreaBase, vec![], "DragDropAreaBase"), p_DragDropArea_DragDropAreaBase as ProcFn)])?;
-        v_r_2 = p_injectBlock_injectBlock(&[], &[v_r_1.clone()])?;
-        let _ = put(&v_app, &crate::lit!("DragDropArea_DragDropArea_value"), v_r_2.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app, &crate::lit!("DragDropArea_DragDropArea_value"))?);
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DragDropArea_DragDropAreaBase_lambda_178 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:59#DragDropArea_DragDropAreaBase_lambda_178
-pub fn p_DragDropArea_DragDropAreaBase_lambda_178(bound: &[V], args: &[V]) -> R {
-    let mut v_setShowSelector = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setShowSelector, &[V::Bool(false)], "setShowSelector")?;
-    return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DragDropArea_DragDropAreaBase_lambda_179 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:62#DragDropArea_DragDropAreaBase_lambda_179
-pub fn p_DragDropArea_DragDropAreaBase_lambda_179(bound: &[V], args: &[V]) -> R {
-    let mut v_block = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_storeKeysList = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
-    let mut v_key_2: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
-    let mut v_map_4: V = V::Undef;
-    let mut v_key_5: V = V::Undef;
-    let mut v_field_6: V = V::Undef;
-    let mut v_map_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    v_key_2 = property_key(&member(&v_block, &crate::lit!("idKey"))?)?;
-    v_r_3 = p_genId_genId(&[], &[V::Undef, V::Undef])?;
-    v_map_4 = obj(vec![]);
-    let _ = put(&v_map_4, &v_key_2, v_r_3.clone()).map(|_| V::Null)?;
-    v_key_5 = property_key(&member(&v_block, &crate::lit!("typeKey"))?)?;
-    v_field_6 = member(&v_block, &crate::lit!("type"))?;
-    v_map_7 = obj(vec![]);
-    let _ = put(&v_map_7, &v_key_5, v_field_6.clone()).map(|_| V::Null)?;
-    v_port_8 = adapters::port("immutable.OrderedMap", &[merge_maps(&arr(vec![v_map_4.clone(), v_map_7.clone()]))?], "OrderedMap")?;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeysList.clone()), ("type", crate::lit!("list-item-add")), ("itemValue", v_port_8.clone())])], "onChange")?;
-    return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DragDropArea_DragDropAreaBase_lambda_180 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:76#DragDropArea_DragDropAreaBase_lambda_180
-pub fn p_DragDropArea_DragDropAreaBase_lambda_180(bound: &[V], args: &[V]) -> R {
-    let mut v_setShowSelector = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setShowSelector, &[proc_value(p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289, vec![], "")], "setShowSelector")?;
-    return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DragDropArea_DragDropAreaBase_lambda_180_lambda_289 (packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DragDropArea/DragDropArea.tsx:76#DragDropArea_DragDropAreaBase_lambda_180_lambda_289
-pub fn p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289(bound: &[V], args: &[V]) -> R {
-    let v_o = args.get(0).unwrap_or(&V::Undef);
-    return Ok(not(&V::Bool(truthy(v_o))));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DropAreaBase (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:20#DropAreaBase
-pub fn p_DropArea_DropAreaBase(bound: &[V], args: &[V]) -> R {
-    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_binding: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_props: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    let mut v_done_6: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_showSelector: V = V::Undef;
-    let mut v_part_9: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_setShowSelector: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
-    let mut v_check_12: V = V::Undef;
-    let mut v_part_13: V = V::Undef;
-    let mut v_schema: V = V::Undef;
-    let mut v_part_14: V = V::Undef;
-    let mut v_storeKeys: V = V::Undef;
-    let mut v_part_15: V = V::Undef;
-    let mut v_onChange: V = V::Undef;
-    let mut v_part_16: V = V::Undef;
-    let mut v_required: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
-    let mut v_btnSize: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
-    let mut v_notAddable: V = V::Undef;
-    let mut v_Selector: V = V::Undef;
-    let mut v_port_19: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
-    let mut v_port_21: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
-    let mut v_port_24: V = V::Undef;
-    let mut v_port_25: V = V::Undef;
-    let mut v_t_26: V = V::Undef;
-    let mut v_value_27: V = V::Undef;
-    let mut v_value_28: V = V::Undef;
-    let mut v_port_29: V = V::Undef;
-    let mut v_port_30: V = V::Undef;
-    let mut v_port_31: V = V::Undef;
-    let mut v_port_32: V = V::Undef;
-    let mut v_t_33: V = V::Undef;
-    let mut v_port_34: V = V::Undef;
-    let mut v_port_35: V = V::Undef;
-    let mut v_t_36: V = V::Undef;
-    let mut v_port_37: V = V::Undef;
-    let mut v_port_38: V = V::Undef;
-    let mut v_port_39: V = V::Undef;
-    let mut v_port_40: V = V::Undef;
-    let mut v_port_41: V = V::Undef;
-    let mut v_port_42: V = V::Undef;
-    let mut v_t_43: V = V::Undef;
-    let mut v_port_44: V = V::Undef;
-    let mut v_port_45: V = V::Undef;
-    v_check_1 = destructure(v_arg_0, &crate::lit!("binding"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("binding"))?;
-    v_binding = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("binding")])], "")?;
-    v_props = v_port_3.clone();
-    v_port_4 = or_not_iterable(adapters::port("react.useState", &[V::Bool(false)], "React.useState"))?;
-    v_port_5 = adapters::port("js.iterator", &[v_port_4.clone()], "")?;
-    v_done_6 = V::Bool(false);
-    v_part_7 = V::Undef;
-    if truthy(&not(&v_done_6)) {
-        v_port_8 = adapters::port("js.next", &[v_port_5.clone()], "")?;
-        if truthy(&member(&v_port_8, &crate::lit!("done"))?) {
-            v_done_6 = V::Bool(true);
-        } else {
-            v_part_7 = member(&v_port_8, &crate::lit!("value"))?;
-        }
-    }
-    v_showSelector = v_part_7.clone();
-    v_part_9 = V::Undef;
-    if truthy(&not(&v_done_6)) {
-        v_port_10 = adapters::port("js.next", &[v_port_5.clone()], "")?;
-        if truthy(&member(&v_port_10, &crate::lit!("done"))?) {
-            v_done_6 = V::Bool(true);
-        } else {
-            v_part_9 = member(&v_port_10, &crate::lit!("value"))?;
-        }
-    }
-    v_setShowSelector = v_part_9.clone();
-    if truthy(&not(&v_done_6)) {
-        v_port_11 = adapters::port("js.iteratorClose", &[v_port_5.clone()], "")?;
-    }
-    v_check_12 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_13 = member(&v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_13.clone();
-    v_part_14 = member(&v_props, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_14.clone();
-    v_part_15 = member(&v_props, &crate::lit!("onChange"))?;
-    v_onChange = v_part_15.clone();
-    v_part_16 = member(&v_props, &crate::lit!("required"))?;
-    v_required = v_part_16.clone();
-    v_port_17 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
-    v_btnSize = (if truthy(&V::Bool(truthy(&v_port_17))) { v_port_17.clone() } else { crate::lit!("medium") });
-    v_port_18 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("notAddable")], "schema.get")?;
-    v_notAddable = v_port_18.clone();
-    v_Selector = (if truthy(&{ let t = V::Bool(strict_eq(&v_binding, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_binding) } }) { V::Undef } else { member(&v_binding, &crate::lit!("DndBlockSelector"))? });
-    v_port_19 = adapters::port("framework.fragment", &[], "")?;
-    v_port_20 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("showTitle")])], "schema.getIn")?;
-    if truthy(&V::Bool(truthy(&v_port_20))) {
-        v_port_21 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-        v_port_22 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "schema.getIn")?;
-        v_port_23 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], "schema.getIn")?;
-        v_port_24 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_25 = adapters::port("framework.element", &[v_port_21.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_port_22))) { v_port_22.clone() } else { crate::lit!("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_port_23))) { v_port_23.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_24.clone()], "")?;
-        v_t_26 = v_port_25.clone();
-    } else {
-        v_t_26 = V::Null;
-    }
-    v_value_27 = p_DndBlocksRenderer_DndBlocksRenderer_value(&[], &[])?;
-    v_value_28 = p_AreaRenderer_AreaRenderer_value(&[], &[])?;
-    v_port_29 = adapters::port("framework.element", &[v_value_27.clone(), obj(vec![("listSchema", v_schema.clone()), ("storeKeys", v_storeKeys.clone()), ("required", v_required.clone()), ("Item", v_value_28.clone())])], "")?;
-    if truthy(&V::Bool(truthy(&v_Selector))) {
-        v_port_30 = adapters::port("@mui/material/Dialog.value.Dialog", &[], "")?;
-        v_port_31 = adapters::port("framework.element", &[v_Selector.clone(), obj(vec![("onSelect", proc_value(p_DropArea_DropAreaBase_lambda_182, vec![v_onChange.clone(), v_storeKeys.clone()], ""))])], "")?;
-        v_port_32 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("open", v_showSelector.clone()), ("onClose", proc_value(p_DropArea_DropAreaBase_lambda_181, vec![v_setShowSelector.clone()], ""))]), v_port_31.clone()], "")?;
-        v_t_33 = v_port_32.clone();
-    } else {
-        v_t_33 = V::Null;
-    }
-    v_port_34 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    v_port_35 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
-    v_t_36 = { let t = not(&V::Bool(truthy(&v_port_35))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable))) } else { t } };
-    if truthy(&V::Bool(truthy(&(if truthy(&v_t_36) { v_Selector.clone() } else { v_t_36.clone() })))) {
-        v_port_37 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_port_38 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-item"))])], "")?;
-        v_port_39 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
-        v_port_40 = adapters::port("framework.element", &[v_port_39.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
-        v_port_41 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_38.clone())]), v_port_40.clone()], "")?;
-        v_port_42 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("onClick", proc_value(p_DropArea_DropAreaBase_lambda_183, vec![v_setShowSelector.clone()], "")), ("size", v_btnSize.clone())]), v_port_41.clone()], "")?;
-        v_t_43 = v_port_42.clone();
-    } else {
-        v_t_43 = V::Null;
-    }
-    v_port_44 = adapters::port("framework.element", &[v_port_34.clone(), obj(vec![("mt", n(1.0_f64))]), v_t_43.clone()], "")?;
-    v_port_45 = adapters::port("framework.element", &[v_port_19.clone(), V::Null, v_t_26.clone(), v_port_29.clone(), v_t_33.clone(), v_port_44.clone()], "")?;
-    return Ok(v_port_45.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DropArea (made once)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:81#DropArea (made once)
-pub fn p_DropArea_DropArea_value(bound: &[V], args: &[V]) -> R {
-    let mut v_r_1: V = V::Undef;
-    let mut v_app = app_state();
-    if truthy(&has_own(&v_app, &crate::lit!("DropArea_DropArea_value"))?) {
-        return Ok(property(&v_app, &crate::lit!("DropArea_DropArea_value"))?);
-    } else {
-        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_DropArea_DropAreaBase, vec![], "DropAreaBase"), p_DropArea_DropAreaBase as ProcFn)])?;
-        let _ = put(&v_app, &crate::lit!("DropArea_DropArea_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app, &crate::lit!("DropArea_DropArea_value"))?);
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DropArea_DropAreaBase_lambda_181 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:54#DropArea_DropAreaBase_lambda_181
-pub fn p_DropArea_DropAreaBase_lambda_181(bound: &[V], args: &[V]) -> R {
-    let mut v_setShowSelector = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setShowSelector, &[V::Bool(false)], "setShowSelector")?;
-    return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DropArea_DropAreaBase_lambda_182 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:57#DropArea_DropAreaBase_lambda_182
-pub fn p_DropArea_DropAreaBase_lambda_182(bound: &[V], args: &[V]) -> R {
-    let mut v_block = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_onChange = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
-    let mut v_key_2: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
-    let mut v_map_4: V = V::Undef;
-    let mut v_key_5: V = V::Undef;
-    let mut v_field_6: V = V::Undef;
-    let mut v_map_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    v_key_2 = property_key(&member(&v_block, &crate::lit!("idKey"))?)?;
-    v_r_3 = p_genId_genId(&[], &[V::Undef, V::Undef])?;
-    v_map_4 = obj(vec![]);
-    let _ = put(&v_map_4, &v_key_2, v_r_3.clone()).map(|_| V::Null)?;
-    v_key_5 = property_key(&member(&v_block, &crate::lit!("typeKey"))?)?;
-    v_field_6 = member(&v_block, &crate::lit!("type"))?;
-    v_map_7 = obj(vec![]);
-    let _ = put(&v_map_7, &v_key_5, v_field_6.clone()).map(|_| V::Null)?;
-    v_port_8 = adapters::port("immutable.OrderedMap", &[merge_maps(&arr(vec![v_map_4.clone(), v_map_7.clone()]))?], "OrderedMap")?;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-add")), ("itemValue", v_port_8.clone())])], "onChange")?;
-    return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DropArea_DropAreaBase_lambda_183 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:71#DropArea_DropAreaBase_lambda_183
-pub fn p_DropArea_DropAreaBase_lambda_183(bound: &[V], args: &[V]) -> R {
-    let mut v_setShowSelector = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
-    v_called_1 = call_text(&v_setShowSelector, &[proc_value(p_DropArea_DropAreaBase_lambda_183_lambda_290, vec![], "")], "setShowSelector")?;
-    return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// DropArea_DropAreaBase_lambda_183_lambda_290 (packages/material-dnd/src/Widgets/DropArea/DropArea.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/DropArea/DropArea.tsx:71#DropArea_DropAreaBase_lambda_183_lambda_290
-pub fn p_DropArea_DropAreaBase_lambda_183_lambda_290(bound: &[V], args: &[V]) -> R {
-    let v_o = args.get(0).unwrap_or(&V::Undef);
-    return Ok(not(&V::Bool(truthy(v_o))));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SortableListBase (packages/material-dnd/src/Widgets/SortableList/SortableList.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/SortableList/SortableList.tsx:24#SortableListBase
-pub fn p_SortableList_SortableListBase(bound: &[V], args: &[V]) -> R {
-    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_idKey: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_props: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_uid: V = V::Undef;
-    let mut v_check_5: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
-    let mut v_schema: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
-    let mut v_storeKeys: V = V::Undef;
-    let mut v_part_8: V = V::Undef;
-    let mut v_onChange: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
-    let mut v_btnSize: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_notAddable: V = V::Undef;
-    let mut v_port_11: V = V::Undef;
-    let mut v_itemsSchema: V = V::Undef;
-    let mut v_port_12: V = V::Undef;
-    let mut v_port_13: V = V::Undef;
-    let mut v_t_19: V = V::Undef;
-    let mut v_port_14: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
-    let mut v_value_20: V = V::Undef;
-    let mut v_value_21: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
-    let mut v_port_24: V = V::Undef;
-    let mut v_port_25: V = V::Undef;
-    let mut v_port_26: V = V::Undef;
-    let mut v_port_27: V = V::Undef;
-    let mut v_port_28: V = V::Undef;
-    let mut v_port_29: V = V::Undef;
-    let mut v_port_30: V = V::Undef;
-    let mut v_port_31: V = V::Undef;
-    let mut v_t_32: V = V::Undef;
-    let mut v_port_33: V = V::Undef;
-    let mut v_port_34: V = V::Undef;
-    v_check_1 = destructure(v_arg_0, &crate::lit!("idKey"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("idKey"))?;
-    if truthy(&is_undefined(&v_part_2)) {
-        v_part_2 = crate::lit!("_bid");
-    }
-    v_idKey = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("idKey")])], "")?;
-    v_props = v_port_3.clone();
-    v_port_4 = adapters::port("react.useId", &[], "React.useId")?;
-    v_uid = v_port_4.clone();
-    v_check_5 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
-    v_part_6 = member(&v_props, &crate::lit!("schema"))?;
-    v_schema = v_part_6.clone();
-    v_part_7 = member(&v_props, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_7.clone();
-    v_part_8 = member(&v_props, &crate::lit!("onChange"))?;
-    v_onChange = v_part_8.clone();
-    v_port_9 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?;
-    v_btnSize = (if truthy(&V::Bool(truthy(&v_port_9))) { v_port_9.clone() } else { crate::lit!("medium") });
-    v_port_10 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("notAddable")], "schema.get")?;
-    v_notAddable = v_port_10.clone();
-    v_port_11 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("items")], "schema.get")?;
-    v_itemsSchema = v_port_11.clone();
-    v_port_12 = adapters::port("framework.fragment", &[], "")?;
-    v_port_13 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("hideTitle")])], "schema.getIn")?;
-    if truthy(&V::Bool(truthy(&v_port_13))) {
-        v_t_19 = V::Null;
-    } else {
-        v_port_14 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-        v_port_15 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "schema.getIn")?;
-        v_port_16 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], "schema.getIn")?;
-        v_port_17 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_18 = adapters::port("framework.element", &[v_port_14.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_port_15))) { v_port_15.clone() } else { crate::lit!("h5") })), ("component", (if truthy(&V::Bool(truthy(&v_port_16))) { v_port_16.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_17.clone()], "")?;
-        v_t_19 = v_port_18.clone();
-    }
-    v_value_20 = p_DndListRenderer_DndListRenderer_value(&[], &[])?;
-    v_value_21 = p_SortableListItem_SortableListItem_value(&[], &[])?;
-    v_port_22 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("widget")], "schema.get")?;
-    v_port_23 = adapters::port("framework.element", &[v_value_20.clone(), merge_maps(&arr(vec![v_props.clone(), obj(vec![("Item", v_value_21.clone()), ("idKey", v_idKey.clone()), ("scoped", add(&crate::lit!("#"), &v_uid)?), ("itemsSchema", v_itemsSchema.clone()), ("parentSchema", v_schema.clone()), ("itemType", v_port_22.clone())])]))?], "")?;
-    v_port_24 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    v_port_25 = adapters::port("immutable.get", &[v_schema.clone(), crate::lit!("readOnly")], "schema.get")?;
-    if truthy(&{ let t = not(&V::Bool(truthy(&v_port_25))); if truthy(&t) { not(&V::Bool(truthy(&v_notAddable))) } else { t } }) {
-        v_port_26 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-        v_port_27 = adapters::port("framework.element", &[declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), obj(vec![("text", crate::lit!("labels.add-item"))])], "")?;
-        v_port_28 = adapters::port("@mui/icons-material/Add.value.Add", &[], "")?;
-        v_port_29 = adapters::port("framework.element", &[v_port_28.clone(), obj(vec![("fontSize", crate::lit!("inherit"))])], "")?;
-        v_port_30 = adapters::port("framework.element", &[declared_value(proc_value(p_Tooltip_AccessTooltipIcon, vec![], "AccessTooltipIcon"), p_Tooltip_AccessTooltipIcon as ProcFn), obj(vec![("title", v_port_27.clone())]), v_port_29.clone()], "")?;
-        v_port_31 = adapters::port("framework.element", &[v_port_26.clone(), obj(vec![("onClick", proc_value(p_SortableList_SortableListBase_lambda_184, vec![v_onChange.clone(), v_storeKeys.clone(), v_idKey.clone()], "")), ("size", v_btnSize.clone())]), v_port_30.clone()], "")?;
-        v_t_32 = v_port_31.clone();
-    } else {
-        v_t_32 = V::Null;
-    }
-    v_port_33 = adapters::port("framework.element", &[v_port_24.clone(), obj(vec![("mt", n(1.0_f64))]), v_t_32.clone()], "")?;
-    v_port_34 = adapters::port("framework.element", &[v_port_12.clone(), V::Null, v_t_19.clone(), v_port_23.clone(), v_port_33.clone()], "")?;
-    return Ok(v_port_34.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SortableList (made once)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/SortableList/SortableList.tsx:79#SortableList (made once)
-pub fn p_SortableList_SortableList_value(bound: &[V], args: &[V]) -> R {
-    let mut v_r_1: V = V::Undef;
-    let mut v_app = app_state();
-    if truthy(&has_own(&v_app, &crate::lit!("SortableList_SortableList_value"))?) {
-        return Ok(property(&v_app, &crate::lit!("SortableList_SortableList_value"))?);
-    } else {
-        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_SortableList_SortableListBase, vec![], "SortableListBase"), p_SortableList_SortableListBase as ProcFn)])?;
-        let _ = put(&v_app, &crate::lit!("SortableList_SortableList_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app, &crate::lit!("SortableList_SortableList_value"))?);
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SortableList_SortableListBase_lambda_184 (packages/material-dnd/src/Widgets/SortableList/SortableList.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/Widgets/SortableList/SortableList.tsx:61#SortableList_SortableListBase_lambda_184
-pub fn p_SortableList_SortableListBase_lambda_184(bound: &[V], args: &[V]) -> R {
-    let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_idKey = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_key_2: V = V::Undef;
-    let mut v_r_3: V = V::Undef;
-    let mut v_map_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    v_key_2 = property_key(&v_idKey)?;
-    v_r_3 = p_genId_genId(&[], &[V::Undef, V::Undef])?;
-    v_map_4 = obj(vec![]);
-    let _ = put(&v_map_4, &v_key_2, v_r_3.clone()).map(|_| V::Null)?;
-    v_port_5 = adapters::port("immutable.OrderedMap", &[merge_maps(&arr(vec![v_map_4.clone()]))?], "OrderedMap")?;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_storeKeys.clone()), ("type", crate::lit!("list-item-add")), ("itemValue", v_port_5.clone())])], "onChange")?;
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// AreaRendererBase (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:16#AreaRendererBase
-pub fn p_AreaRenderer_AreaRendererBase(bound: &[V], args: &[V]) -> R {
-    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_id: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
-    let mut v_index: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
-    let mut v_onChange: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
-    let mut v_required: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
-    let mut v_storeKeys: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
-    let mut v_listSchema: V = V::Undef;
-    let mut v_part_8: V = V::Undef;
-    let mut v_block: V = V::Undef;
-    let mut v_part_9: V = V::Undef;
-    let mut v_noDragOnNodes: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_refRoot: V = V::Undef;
-    let mut v_check_11: V = V::Undef;
-    let mut v_part_12: V = V::Undef;
-    let mut v_schema: V = V::Undef;
-    let mut v_part_13: V = V::Undef;
-    let mut v_type: V = V::Undef;
-    let mut v_part_14: V = V::Undef;
-    let mut v_listKey: V = V::Undef;
-    let mut v_part_15: V = V::Undef;
-    let mut v_isDroppable: V = V::Undef;
-    let mut v_opt_17: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
-    let mut v_allowedTypesList: V = V::Undef;
-    let mut v_opt_19: V = V::Undef;
-    let mut v_port_18: V = V::Undef;
-    let mut v_allowedTypesBlock: V = V::Undef;
-    let mut v_opt_21: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
-    let mut v_t_22: V = V::Undef;
-    let mut v_allowedTypes: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
-    let mut v_item: V = V::Undef;
-    let mut v_r_24: V = V::Undef;
-    let mut v_check_25: V = V::Undef;
-    let mut v_part_26: V = V::Undef;
-    let mut v_drop: V = V::Undef;
-    let mut v_part_27: V = V::Undef;
-    let mut v_preview: V = V::Undef;
-    let mut v_part_28: V = V::Undef;
-    let mut v_drag: V = V::Undef;
-    let mut v_part_29: V = V::Undef;
-    let mut v_isDragging: V = V::Undef;
-    let mut v_part_30: V = V::Undef;
-    let mut v_setDisableDrag: V = V::Undef;
-    let mut v_part_31: V = V::Undef;
-    let mut v_canDrag: V = V::Undef;
-    let mut v_called_33: V = V::Undef;
-    let mut v_called_32: V = V::Undef;
-    let mut v_called_34: V = V::Undef;
-    let mut v_port_35: V = V::Undef;
-    let mut v_prop_36: V = V::Undef;
-    let mut v_port_37: V = V::Undef;
-    let mut v_port_38: V = V::Undef;
-    let mut v_port_39: V = V::Undef;
-    let mut v_port_40: V = V::Undef;
-    let mut v_port_41: V = V::Undef;
-    let mut v_r_42: V = V::Undef;
-    let mut v_port_43: V = V::Undef;
-    let mut v_port_44: V = V::Undef;
-    let mut v_port_45: V = V::Undef;
-    let mut v_prop_46: V = V::Undef;
-    let mut v_port_47: V = V::Undef;
-    let mut v_port_48: V = V::Undef;
-    let mut v_port_49: V = V::Undef;
-    let mut v_port_50: V = V::Undef;
-    let mut v_port_51: V = V::Undef;
-    v_check_1 = destructure(v_arg_0, &crate::lit!("id"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("id"))?;
-    v_id = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("index"))?;
-    v_index = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
-    v_onChange = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("required"))?;
-    v_required = v_part_5.clone();
-    v_part_6 = member(v_arg_0, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_6.clone();
-    v_part_7 = member(v_arg_0, &crate::lit!("listSchema"))?;
-    v_listSchema = v_part_7.clone();
-    v_part_8 = member(v_arg_0, &crate::lit!("block"))?;
-    v_block = v_part_8.clone();
-    v_part_9 = member(v_arg_0, &crate::lit!("noDragOnNodes"))?;
-    if truthy(&is_undefined(&v_part_9)) {
-        v_part_9 = arr(vec![crate::lit!("INPUT")]);
-    }
-    v_noDragOnNodes = v_part_9.clone();
-    v_port_10 = adapters::port("react.useRef", &[V::Null], "React.useRef")?;
-    v_refRoot = v_port_10.clone();
-    v_check_11 = destructure(&v_block, &crate::lit!("schema"), &crate::lit!("block"))?;
-    v_part_12 = member(&v_block, &crate::lit!("schema"))?;
-    v_schema = v_part_12.clone();
-    v_part_13 = member(&v_block, &crate::lit!("type"))?;
-    v_type = v_part_13.clone();
-    v_part_14 = member(&v_block, &crate::lit!("listKey"))?;
-    v_listKey = v_part_14.clone();
-    v_part_15 = member(&v_block, &crate::lit!("isDroppable"))?;
-    v_isDroppable = v_part_15.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_listSchema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_listSchema) } }) {
-        v_opt_17 = V::Undef;
-    } else {
-        v_port_16 = adapters::port("immutable.getIn", &[v_listSchema.clone(), arr(vec![crate::lit!("dragDrop"), crate::lit!("allowed")])], "listSchema?.getIn")?;
-        v_opt_17 = v_port_16.clone();
-    }
-    v_allowedTypesList = v_opt_17.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
-        v_opt_19 = V::Undef;
-    } else {
-        v_port_18 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("dragDrop"), crate::lit!("allowed")])], "schema?.getIn")?;
-        v_opt_19 = v_port_18.clone();
-    }
-    v_allowedTypesBlock = v_opt_19.clone();
-    if truthy(&V::Bool(truthy(&v_allowedTypesList))) {
-        if truthy(&{ let t = V::Bool(strict_eq(&v_allowedTypesBlock, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_allowedTypesBlock) } }) {
-            v_opt_21 = V::Undef;
-        } else {
-            v_port_20 = adapters::port("immutable.concat", &[v_allowedTypesBlock.clone(), v_allowedTypesList.clone()], "allowedTypesBlock?.concat")?;
-            v_opt_21 = v_port_20.clone();
-        }
-        v_t_22 = (if truthy(&V::Bool(truthy(&v_opt_21))) { v_opt_21.clone() } else { v_allowedTypesList.clone() });
-    } else {
-        v_t_22 = v_allowedTypesBlock.clone();
-    }
-    v_allowedTypes = v_t_22.clone();
-    v_port_23 = adapters::port("react.useMemo", &[proc_value(p_AreaRenderer_AreaRendererBase_lambda_185, vec![v_type.clone(), v_id.clone(), v_storeKeys.clone(), v_listKey.clone(), v_isDroppable.clone(), v_index.clone()], ""), arr(vec![v_type.clone(), v_listKey.clone(), v_id.clone(), v_index.clone(), v_storeKeys.clone(), v_isDroppable.clone()])], "React.useMemo")?;
-    v_item = v_port_23.clone();
-    v_r_24 = p_useDraggable_useDraggable(&[], &[obj(vec![("item", v_item.clone()), ("allowedTypes", v_allowedTypes.clone()), ("refRoot", v_refRoot.clone())])])?;
-    v_check_25 = destructure(&v_r_24, &crate::lit!("drop"), &V::Null)?;
-    v_part_26 = member(&v_r_24, &crate::lit!("drop"))?;
-    v_drop = v_part_26.clone();
-    v_part_27 = member(&v_r_24, &crate::lit!("preview"))?;
-    v_preview = v_part_27.clone();
-    v_part_28 = member(&v_r_24, &crate::lit!("drag"))?;
-    v_drag = v_part_28.clone();
-    v_part_29 = member(&v_r_24, &crate::lit!("isDragging"))?;
-    v_isDragging = v_part_29.clone();
-    v_part_30 = member(&v_r_24, &crate::lit!("setDisableDrag"))?;
-    v_setDisableDrag = v_part_30.clone();
-    v_part_31 = member(&v_r_24, &crate::lit!("canDrag"))?;
-    v_canDrag = v_part_31.clone();
-    v_called_33 = call_text(&v_preview, &[v_refRoot.clone()], "preview")?;
-    v_called_32 = call_text(&v_drop, &[v_called_33.clone()], "drop")?;
-    v_called_34 = call_text(&v_drag, &[v_refRoot.clone()], "drag")?;
-    v_port_35 = adapters::port("@mui/material/Paper.value.Paper", &[], "")?;
-    v_prop_36 = obj(vec![("padding", n(6.0_f64)), ("display", crate::lit!("flex")), ("alignItems", crate::lit!("center")), ("opacity", (if truthy(&V::Bool(truthy(&v_isDragging))) { n(0.4_f64) } else { n(1.0_f64) })), ("flexGrow", n(1.0_f64)), ("transition", crate::lit!("opacity 0.25s ease-out"))]);
-    v_port_37 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-    v_port_38 = adapters::port("@mui/icons-material/DragHandle.value.IcDrag", &[], "")?;
-    v_port_39 = adapters::port("framework.element", &[v_port_38.clone(), V::Null], "")?;
-    v_port_40 = adapters::port("framework.element", &[v_port_37.clone(), obj(vec![("style", obj(vec![("cursor", crate::lit!("grab")), ("padding", n(6.0_f64))]))]), v_port_39.clone()], "")?;
-    v_port_41 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    v_r_42 = p_handleMouseMoveInDraggable_handleMouseMoveInDraggable(&[], &[v_noDragOnNodes.clone(), v_canDrag.clone(), v_setDisableDrag.clone()])?;
-    v_port_43 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("schema", v_schema.clone()), ("parentSchema", v_listSchema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-    v_port_44 = adapters::port("framework.element", &[v_port_41.clone(), obj(vec![("style", obj(vec![("flexGrow", n(1.0_f64))])), ("mx", n(1.0_f64)), ("my", n(2.0_f64)), ("onMouseMoveCapture", v_r_42.clone()), ("onMouseLeave", proc_value(p_AreaRenderer_AreaRendererBase_lambda_186, vec![v_setDisableDrag.clone()], ""))]), v_port_43.clone()], "")?;
-    v_port_45 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-    v_prop_46 = proc_value(p_AreaRenderer_AreaRendererBase_lambda_187, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
-    v_port_47 = adapters::port("@mui/icons-material/Delete.value.IcDelete", &[], "")?;
-    v_port_48 = adapters::port("framework.element", &[v_port_47.clone(), V::Null], "")?;
-    v_port_49 = adapters::port("framework.element", &[v_port_45.clone(), obj(vec![("style", obj(vec![("padding", n(6.0_f64))])), ("onClick", v_prop_46.clone())]), v_port_48.clone()], "")?;
-    v_port_50 = adapters::port("framework.element", &[v_port_35.clone(), obj(vec![("variant", crate::lit!("outlined")), ("style", v_prop_36.clone())]), v_port_40.clone(), v_port_44.clone(), v_port_49.clone()], "")?;
-    v_port_51 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("ref", v_called_34.clone()), ("data-item-id", v_id.clone()), ("draggable", v_canDrag.clone()), ("style", obj(vec![("flexBasis", crate::lit!("100%")), ("padding", n(3.0_f64)), ("margin", n(0.0_f64)), ("display", crate::lit!("flex"))]))]), v_port_50.clone()], "")?;
-    return Ok(v_port_51.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// AreaRenderer (made once)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:130#AreaRenderer (made once)
-pub fn p_AreaRenderer_AreaRenderer_value(bound: &[V], args: &[V]) -> R {
-    let mut v_r_1: V = V::Undef;
-    let mut v_app = app_state();
-    if truthy(&has_own(&v_app, &crate::lit!("AreaRenderer_AreaRenderer_value"))?) {
-        return Ok(property(&v_app, &crate::lit!("AreaRenderer_AreaRenderer_value"))?);
-    } else {
-        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_AreaRenderer_AreaRendererBase, vec![], "AreaRendererBase"), p_AreaRenderer_AreaRendererBase as ProcFn)])?;
-        let _ = put(&v_app, &crate::lit!("AreaRenderer_AreaRenderer_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app, &crate::lit!("AreaRenderer_AreaRenderer_value"))?);
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// AreaRenderer_AreaRendererBase_lambda_185 (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:36#AreaRenderer_AreaRendererBase_lambda_185
-pub fn p_AreaRenderer_AreaRendererBase_lambda_185(bound: &[V], args: &[V]) -> R {
-    let mut v_type = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_id = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_storeKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_listKey = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
-    let mut v_isDroppable = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
-    let mut v_index = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 5) };
-    let mut v_port_1: V = V::Undef;
-    v_port_1 = adapters::port("immutable.splice", &[v_storeKeys.clone(), n(-1.0_f64), n(1.0_f64)], "storeKeys.splice")?;
-    return Ok(obj(vec![("type", v_type.clone()), ("id", v_id.clone()), ("dataKeys", v_port_1.clone()), ("listKey", v_listKey.clone()), ("isDroppable", v_isDroppable.clone()), ("index", v_index.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// AreaRenderer_AreaRendererBase_lambda_186 (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:104#AreaRenderer_AreaRendererBase_lambda_186
-pub fn p_AreaRenderer_AreaRendererBase_lambda_186(bound: &[V], args: &[V]) -> R {
-    let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_setDisableDrag = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
-    v_called_1 = method_call(&v_e, &crate::lit!("stopPropagation"), &[], false, false, "e.stopPropagation")?;
-    v_called_2 = call_text(&v_setDisableDrag, &[V::Bool(false)], "setDisableDrag")?;
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// AreaRenderer_AreaRendererBase_lambda_187 (packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/AreaRenderer/AreaRenderer.tsx:116#AreaRenderer_AreaRendererBase_lambda_187
-pub fn p_AreaRenderer_AreaRendererBase_lambda_187(bound: &[V], args: &[V]) -> R {
-    let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    v_port_2 = adapters::port("immutable.splice", &[v_storeKeys.clone(), n(-1.0_f64), n(1.0_f64)], "storeKeys.splice")?;
-    v_port_3 = adapters::port("immutable.last", &[v_storeKeys.clone()], "storeKeys.last")?;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_port_2.clone()), ("type", crate::lit!("list-item-delete")), ("index", v_port_3.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
-    return Ok(v_called_1.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SortableListItemBase (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:17#SortableListItemBase
-pub fn p_SortableListItem_SortableListItemBase(bound: &[V], args: &[V]) -> R {
-    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_id: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
-    let mut v_index: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
-    let mut v_onChange: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
-    let mut v_required: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
-    let mut v_fullDrag: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
-    let mut v_itemType: V = V::Undef;
-    let mut v_part_8: V = V::Undef;
-    let mut v_dataKeys: V = V::Undef;
-    let mut v_part_9: V = V::Undef;
-    let mut v_scope: V = V::Undef;
-    let mut v_part_10: V = V::Undef;
-    let mut v_storeKeys: V = V::Undef;
-    let mut v_part_11: V = V::Undef;
-    let mut v_schema: V = V::Undef;
-    let mut v_part_12: V = V::Undef;
-    let mut v_parentSchema: V = V::Undef;
-    let mut v_part_13: V = V::Undef;
-    let mut v_noDragOnNodes: V = V::Undef;
-    let mut v_port_14: V = V::Undef;
-    let mut v_refRoot: V = V::Undef;
-    let mut v_opt_16: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
-    let mut v_allowedTypes: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
-    let mut v_item: V = V::Undef;
-    let mut v_r_18: V = V::Undef;
-    let mut v_check_19: V = V::Undef;
-    let mut v_part_20: V = V::Undef;
-    let mut v_drop: V = V::Undef;
-    let mut v_part_21: V = V::Undef;
-    let mut v_preview: V = V::Undef;
-    let mut v_part_22: V = V::Undef;
-    let mut v_drag: V = V::Undef;
-    let mut v_part_23: V = V::Undef;
-    let mut v_isDragging: V = V::Undef;
-    let mut v_part_24: V = V::Undef;
-    let mut v_setDisableDrag: V = V::Undef;
-    let mut v_part_25: V = V::Undef;
-    let mut v_canDrag: V = V::Undef;
-    let mut v_called_27: V = V::Undef;
-    let mut v_called_26: V = V::Undef;
-    let mut v_called_28: V = V::Undef;
-    let mut v_t_29: V = V::Undef;
-    let mut v_rr: V = V::Undef;
-    let mut v_port_30: V = V::Undef;
-    let mut v_prop_31: V = V::Undef;
-    let mut v_port_32: V = V::Undef;
-    let mut v_port_33: V = V::Undef;
-    let mut v_port_34: V = V::Undef;
-    let mut v_port_35: V = V::Undef;
-    let mut v_port_36: V = V::Undef;
-    let mut v_r_37: V = V::Undef;
-    let mut v_port_38: V = V::Undef;
-    let mut v_port_39: V = V::Undef;
-    let mut v_port_40: V = V::Undef;
-    let mut v_port_41: V = V::Undef;
-    let mut v_port_42: V = V::Undef;
-    let mut v_port_43: V = V::Undef;
-    let mut v_t_44: V = V::Undef;
-    let mut v_port_45: V = V::Undef;
-    let mut v_port_46: V = V::Undef;
-    let mut v_port_47: V = V::Undef;
-    let mut v_prop_48: V = V::Undef;
-    let mut v_port_49: V = V::Undef;
-    let mut v_port_50: V = V::Undef;
-    let mut v_port_51: V = V::Undef;
-    let mut v_port_52: V = V::Undef;
-    let mut v_port_53: V = V::Undef;
-    v_check_1 = destructure(v_arg_0, &crate::lit!("id"), &V::Null)?;
-    v_part_2 = member(v_arg_0, &crate::lit!("id"))?;
-    v_id = v_part_2.clone();
-    v_part_3 = member(v_arg_0, &crate::lit!("index"))?;
-    v_index = v_part_3.clone();
-    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
-    v_onChange = v_part_4.clone();
-    v_part_5 = member(v_arg_0, &crate::lit!("required"))?;
-    v_required = v_part_5.clone();
-    v_part_6 = member(v_arg_0, &crate::lit!("fullDrag"))?;
-    v_fullDrag = v_part_6.clone();
-    v_part_7 = member(v_arg_0, &crate::lit!("itemType"))?;
-    v_itemType = v_part_7.clone();
-    v_part_8 = member(v_arg_0, &crate::lit!("dataKeys"))?;
-    v_dataKeys = v_part_8.clone();
-    v_part_9 = member(v_arg_0, &crate::lit!("scope"))?;
-    v_scope = v_part_9.clone();
-    v_part_10 = member(v_arg_0, &crate::lit!("storeKeys"))?;
-    v_storeKeys = v_part_10.clone();
-    v_part_11 = member(v_arg_0, &crate::lit!("schema"))?;
-    v_schema = v_part_11.clone();
-    v_part_12 = member(v_arg_0, &crate::lit!("parentSchema"))?;
-    v_parentSchema = v_part_12.clone();
-    v_part_13 = member(v_arg_0, &crate::lit!("noDragOnNodes"))?;
-    if truthy(&is_undefined(&v_part_13)) {
-        v_part_13 = arr(vec![crate::lit!("INPUT")]);
-    }
-    v_noDragOnNodes = v_part_13.clone();
-    v_port_14 = adapters::port("react.useRef", &[V::Null], "React.useRef")?;
-    v_refRoot = v_port_14.clone();
-    if truthy(&{ let t = V::Bool(strict_eq(&v_schema, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_schema) } }) {
-        v_opt_16 = V::Undef;
-    } else {
-        v_port_15 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("dragDrop"), crate::lit!("allowed")])], "schema?.getIn")?;
-        v_opt_16 = v_port_15.clone();
-    }
-    v_allowedTypes = v_opt_16.clone();
-    v_port_17 = adapters::port("react.useMemo", &[proc_value(p_SortableListItem_SortableListItemBase_lambda_188, vec![v_itemType.clone(), v_id.clone(), v_dataKeys.clone(), v_index.clone()], ""), arr(vec![v_itemType.clone(), v_id.clone(), v_dataKeys.clone(), v_index.clone()])], "React.useMemo")?;
-    v_item = v_port_17.clone();
-    v_r_18 = p_useDraggable_useDraggable(&[], &[obj(vec![("item", v_item.clone()), ("allowedTypes", v_allowedTypes.clone()), ("scope", v_scope.clone()), ("refRoot", v_refRoot.clone())])])?;
-    v_check_19 = destructure(&v_r_18, &crate::lit!("drop"), &V::Null)?;
-    v_part_20 = member(&v_r_18, &crate::lit!("drop"))?;
-    v_drop = v_part_20.clone();
-    v_part_21 = member(&v_r_18, &crate::lit!("preview"))?;
-    v_preview = v_part_21.clone();
-    v_part_22 = member(&v_r_18, &crate::lit!("drag"))?;
-    v_drag = v_part_22.clone();
-    v_part_23 = member(&v_r_18, &crate::lit!("isDragging"))?;
-    v_isDragging = v_part_23.clone();
-    v_part_24 = member(&v_r_18, &crate::lit!("setDisableDrag"))?;
-    v_setDisableDrag = v_part_24.clone();
-    v_part_25 = member(&v_r_18, &crate::lit!("canDrag"))?;
-    v_canDrag = v_part_25.clone();
-    v_called_27 = call_text(&v_preview, &[v_refRoot.clone()], "preview")?;
-    v_called_26 = call_text(&v_drop, &[v_called_27.clone()], "drop")?;
-    if truthy(&V::Bool(truthy(&v_fullDrag))) {
-        v_called_28 = call_text(&v_drag, &[v_refRoot.clone()], "drag")?;
-        v_t_29 = v_called_28.clone();
-    } else {
-        v_t_29 = v_refRoot.clone();
-    }
-    v_rr = v_t_29.clone();
-    v_port_30 = adapters::port("@mui/material/Paper.value.Paper", &[], "")?;
-    v_prop_31 = obj(vec![("padding", n(6.0_f64)), ("display", crate::lit!("flex")), ("alignItems", crate::lit!("center")), ("opacity", (if truthy(&V::Bool(truthy(&v_isDragging))) { n(0.4_f64) } else { n(1.0_f64) })), ("flexGrow", n(1.0_f64)), ("transition", crate::lit!("opacity 0.25s ease-out, background 0.16s ease-in"))]);
-    v_port_32 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-    v_port_33 = adapters::port("@mui/icons-material/DragHandle.value.IcDrag", &[], "")?;
-    v_port_34 = adapters::port("framework.element", &[v_port_33.clone(), V::Null], "")?;
-    v_port_35 = adapters::port("framework.element", &[v_port_32.clone(), obj(vec![("ref", (if truthy(&V::Bool(truthy(&v_fullDrag))) { V::Undef } else { v_drag.clone() })), ("style", obj(vec![("cursor", crate::lit!("grab")), ("padding", n(6.0_f64))]))]), v_port_34.clone()], "")?;
-    v_port_36 = adapters::port("@mui/material/Box.value.Box", &[], "")?;
-    v_r_37 = p_handleMouseMoveInDraggable_handleMouseMoveInDraggable(&[], &[v_noDragOnNodes.clone(), v_canDrag.clone(), v_setDisableDrag.clone()])?;
-    v_port_38 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("showTitle")])], "schema.getIn")?;
-    if truthy(&V::Bool(truthy(&v_port_38))) {
-        v_port_39 = adapters::port("@mui/material/Typography.value.Typography", &[], "")?;
-        v_port_40 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleVariant")])], "schema.getIn")?;
-        v_port_41 = adapters::port("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("titleComp")])], "schema.getIn")?;
-        v_port_42 = adapters::port("framework.element", &[declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), obj(vec![("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-        v_port_43 = adapters::port("framework.element", &[v_port_39.clone(), obj(vec![("variant", (if truthy(&V::Bool(truthy(&v_port_40))) { v_port_40.clone() } else { crate::lit!("subtitle1") })), ("component", (if truthy(&V::Bool(truthy(&v_port_41))) { v_port_41.clone() } else { crate::lit!("p") })), ("gutterBottom", V::Bool(true))]), v_port_42.clone()], "")?;
-        v_t_44 = v_port_43.clone();
-    } else {
-        v_t_44 = V::Null;
-    }
-    v_port_45 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("schema", v_schema.clone()), ("parentSchema", v_parentSchema.clone()), ("storeKeys", v_storeKeys.clone())])], "")?;
-    v_port_46 = adapters::port("framework.element", &[v_port_36.clone(), obj(vec![("style", obj(vec![("flexGrow", n(1.0_f64))])), ("mx", n(1.0_f64)), ("my", n(2.0_f64)), ("onMouseMoveCapture", v_r_37.clone()), ("onMouseLeave", proc_value(p_SortableListItem_SortableListItemBase_lambda_189, vec![v_setDisableDrag.clone()], ""))]), v_t_44.clone(), v_port_45.clone()], "")?;
-    v_port_47 = adapters::port("@mui/material/IconButton.value.IconButton", &[], "")?;
-    v_prop_48 = proc_value(p_SortableListItem_SortableListItemBase_lambda_190, vec![v_onChange.clone(), v_storeKeys.clone(), v_schema.clone(), v_required.clone()], "");
-    v_port_49 = adapters::port("@mui/icons-material/Delete.value.IcDelete", &[], "")?;
-    v_port_50 = adapters::port("framework.element", &[v_port_49.clone(), V::Null], "")?;
-    v_port_51 = adapters::port("framework.element", &[v_port_47.clone(), obj(vec![("style", obj(vec![("padding", n(6.0_f64))])), ("onClick", v_prop_48.clone())]), v_port_50.clone()], "")?;
-    v_port_52 = adapters::port("framework.element", &[v_port_30.clone(), obj(vec![("variant", crate::lit!("outlined")), ("style", v_prop_31.clone())]), v_port_35.clone(), v_port_46.clone(), v_port_51.clone()], "")?;
-    v_port_53 = adapters::port("framework.element", &[crate::lit!("div"), obj(vec![("ref", v_rr.clone()), ("data-item-id", v_id.clone()), ("style", obj(vec![("flexBasis", crate::lit!("100%")), ("padding", n(3.0_f64)), ("margin", n(0.0_f64)), ("display", crate::lit!("flex"))]))]), v_port_52.clone()], "")?;
-    return Ok(v_port_53.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SortableListItem (made once)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:135#SortableListItem (made once)
-pub fn p_SortableListItem_SortableListItem_value(bound: &[V], args: &[V]) -> R {
-    let mut v_r_1: V = V::Undef;
-    let mut v_app = app_state();
-    if truthy(&has_own(&v_app, &crate::lit!("SortableListItem_SortableListItem_value"))?) {
-        return Ok(property(&v_app, &crate::lit!("SortableListItem_SortableListItem_value"))?);
-    } else {
-        v_r_1 = p_memo_memo(&[], &[declared_value(proc_value(p_SortableListItem_SortableListItemBase, vec![], "SortableListItemBase"), p_SortableListItem_SortableListItemBase as ProcFn)])?;
-        let _ = put(&v_app, &crate::lit!("SortableListItem_SortableListItem_value"), v_r_1.clone()).map(|_| V::Null)?;
-        return Ok(property(&v_app, &crate::lit!("SortableListItem_SortableListItem_value"))?);
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SortableListItem_SortableListItemBase_lambda_188 (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:32#SortableListItem_SortableListItemBase_lambda_188
-pub fn p_SortableListItem_SortableListItemBase_lambda_188(bound: &[V], args: &[V]) -> R {
-    let mut v_itemType = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_id = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_dataKeys = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_index = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
-    return Ok(obj(vec![("type", v_itemType.clone()), ("id", v_id.clone()), ("dataKeys", v_dataKeys.clone()), ("index", v_index.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SortableListItem_SortableListItemBase_lambda_189 (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:100#SortableListItem_SortableListItemBase_lambda_189
-pub fn p_SortableListItem_SortableListItemBase_lambda_189(bound: &[V], args: &[V]) -> R {
-    let mut v_e = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut v_setDisableDrag = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut v_called_1: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
-    v_called_1 = method_call(&v_e, &crate::lit!("stopPropagation"), &[], false, false, "e.stopPropagation")?;
-    v_called_2 = call_text(&v_setDisableDrag, &[V::Bool(false)], "setDisableDrag")?;
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// SortableListItem_SortableListItemBase_lambda_190 (packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx)
-/// @origin @ui-schema/material-dnd@0.0.0/WidgetsBase/SortableListItem/SortableListItem.tsx:121#SortableListItem_SortableListItemBase_lambda_190
-pub fn p_SortableListItem_SortableListItemBase_lambda_190(bound: &[V], args: &[V]) -> R {
-    let mut v_onChange = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_storeKeys = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_schema = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_required = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    v_port_2 = adapters::port("immutable.splice", &[v_storeKeys.clone(), n(-1.0_f64), n(1.0_f64)], "storeKeys.splice")?;
-    v_port_3 = adapters::port("immutable.last", &[v_storeKeys.clone()], "storeKeys.last")?;
-    v_called_1 = call_text(&v_onChange, &[obj(vec![("storeKeys", v_port_2.clone()), ("type", crate::lit!("list-item-delete")), ("index", v_port_3.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?;
-    return Ok(v_called_1.clone());
+    return Ok((match (v_toIndexRelativeFirst,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", v_toIndexRelativeFirst, &n(1.0_f64))? }));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -2336,63 +2369,71 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
     match id {
         "DndBlocksRenderer_DndBlocksRendererBase" => Some((p_DndBlocksRenderer_DndBlocksRendererBase as ProcFn, &["arg_0"])),
         "DndBlocksRenderer_DndBlocksRenderer_value" => Some((p_DndBlocksRenderer_DndBlocksRenderer_value as ProcFn, &[])),
-        "DndBlocksRenderer_DndBlocksRendererBase_lambda_171" => Some((p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171 as ProcFn, &["value", "storeKeys", "blocks"])),
-        "DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285" => Some((p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285 as ProcFn, &["val", "storeKeys", "blocks"])),
         "matchBlock_matchBlock" => Some((p_matchBlock_matchBlock as ProcFn, &["blocks", "val"])),
         "DndListRenderer_DndListRendererBase" => Some((p_DndListRenderer_DndListRendererBase as ProcFn, &["arg_0"])),
         "DndListRenderer_DndListRenderer_value" => Some((p_DndListRenderer_DndListRenderer_value as ProcFn, &[])),
-        "DndListRenderer_DndListRendererBase_lambda_172" => Some((p_DndListRenderer_DndListRendererBase_lambda_172 as ProcFn, &["val", "j", "storeKeys", "value", "idKey", "Item", "scoped", "itemType", "itemsSchema", "parentSchema", "onChange", "required"])),
         "DragDropBlockProvider_DragDropBlockContext_value" => Some((p_DragDropBlockProvider_DragDropBlockContext_value as ProcFn, &[])),
         "DragDropBlockProvider_useBlocks" => Some((p_DragDropBlockProvider_useBlocks as ProcFn, &[])),
         "DragDropBlockProvider_DragDropBlockProvider" => Some((p_DragDropBlockProvider_DragDropBlockProvider as ProcFn, &["arg_0"])),
-        "DragDropBlockProvider_DragDropBlockProvider_lambda_173" => Some((p_DragDropBlockProvider_DragDropBlockProvider_lambda_173 as ProcFn, &["blocks"])),
-        "DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286" => Some((p_DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286 as ProcFn, &["allBlocks", "block"])),
         "DragDropBlockSelector_DragDropBlockSelector" => Some((p_DragDropBlockSelector_DragDropBlockSelector as ProcFn, &["arg_0"])),
-        "DragDropBlockSelector_DragDropBlockSelector_lambda_174" => Some((p_DragDropBlockSelector_DragDropBlockSelector_lambda_174 as ProcFn, &["onSelect", "blocks", "blockId"])),
         "handleMouseMoveInDraggable_handleMouseMoveInDraggable" => Some((p_handleMouseMoveInDraggable_handleMouseMoveInDraggable as ProcFn, &["noDragOnNodes", "canDrag", "setDisableDrag"])),
-        "handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175" => Some((p_handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175 as ProcFn, &["e", "noDragOnNodes", "canDrag", "setDisableDrag"])),
         "injectBlock_injectBlock" => Some((p_injectBlock_injectBlock as ProcFn, &["Component"])),
-        "injectBlock_injectBlock_lambda_176" => Some((p_injectBlock_injectBlock_lambda_176 as ProcFn, &["p", "Component"])),
-        "injectBlock_injectBlock_lambda_176_lambda_287" => Some((p_injectBlock_injectBlock_lambda_176_lambda_287 as ProcFn, &["val", "storeKeys", "blocks"])),
         "useOnDirectedMove_useOnDirectedMove" => Some((p_useOnDirectedMove_useOnDirectedMove as ProcFn, &["onIntent", "onChange", "debug"])),
+        "DragDropArea_DragDropAreaBase" => Some((p_DragDropArea_DragDropAreaBase as ProcFn, &["arg_0"])),
+        "DragDropArea_DragDropArea_value" => Some((p_DragDropArea_DragDropArea_value as ProcFn, &[])),
+        "DropArea_DropAreaBase" => Some((p_DropArea_DropAreaBase as ProcFn, &["arg_0"])),
+        "DropArea_DropArea_value" => Some((p_DropArea_DropArea_value as ProcFn, &[])),
+        "SortableList_SortableListBase" => Some((p_SortableList_SortableListBase as ProcFn, &["arg_0"])),
+        "SortableList_SortableList_value" => Some((p_SortableList_SortableList_value as ProcFn, &[])),
+        "AreaRenderer_AreaRendererBase" => Some((p_AreaRenderer_AreaRendererBase as ProcFn, &["arg_0"])),
+        "AreaRenderer_AreaRenderer_value" => Some((p_AreaRenderer_AreaRenderer_value as ProcFn, &[])),
+        "SortableListItem_SortableListItemBase" => Some((p_SortableListItem_SortableListItemBase as ProcFn, &["arg_0"])),
+        "SortableListItem_SortableListItem_value" => Some((p_SortableListItem_SortableListItem_value as ProcFn, &[])),
+        "DndBlocksRenderer_DndBlocksRendererBase_lambda_171" => Some((p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171 as ProcFn, &["value", "storeKeys", "blocks"])),
+        "DndListRenderer_DndListRendererBase_lambda_172" => Some((p_DndListRenderer_DndListRendererBase_lambda_172 as ProcFn, &["val", "j", "storeKeys", "value", "idKey", "Item", "scoped", "itemType", "itemsSchema", "parentSchema", "onChange", "required"])),
+        "DragDropBlockProvider_DragDropBlockProvider_lambda_173" => Some((p_DragDropBlockProvider_DragDropBlockProvider_lambda_173 as ProcFn, &["blocks"])),
+        "DragDropBlockSelector_DragDropBlockSelector_lambda_174" => Some((p_DragDropBlockSelector_DragDropBlockSelector_lambda_174 as ProcFn, &["onSelect", "blocks", "blockId"])),
+        "handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175" => Some((p_handleMouseMoveInDraggable_handleMouseMoveInDraggable_lambda_175 as ProcFn, &["e", "noDragOnNodes", "canDrag", "setDisableDrag"])),
+        "injectBlock_injectBlock_lambda_176" => Some((p_injectBlock_injectBlock_lambda_176 as ProcFn, &["p", "Component"])),
         "useOnDirectedMove_useOnDirectedMove_lambda_177" => Some((p_useOnDirectedMove_useOnDirectedMove_lambda_177 as ProcFn, &["onIntent", "lastMergeTag", "debug", "onChange"])),
+        "DragDropArea_DragDropAreaBase_lambda_178" => Some((p_DragDropArea_DragDropAreaBase_lambda_178 as ProcFn, &["setShowSelector"])),
+        "DragDropArea_DragDropAreaBase_lambda_179" => Some((p_DragDropArea_DragDropAreaBase_lambda_179 as ProcFn, &["block", "onChange", "storeKeysList"])),
+        "DragDropArea_DragDropAreaBase_lambda_180" => Some((p_DragDropArea_DragDropAreaBase_lambda_180 as ProcFn, &["setShowSelector"])),
+        "DropArea_DropAreaBase_lambda_181" => Some((p_DropArea_DropAreaBase_lambda_181 as ProcFn, &["setShowSelector"])),
+        "DropArea_DropAreaBase_lambda_182" => Some((p_DropArea_DropAreaBase_lambda_182 as ProcFn, &["block", "onChange", "storeKeys"])),
+        "DropArea_DropAreaBase_lambda_183" => Some((p_DropArea_DropAreaBase_lambda_183 as ProcFn, &["setShowSelector"])),
+        "SortableList_SortableListBase_lambda_184" => Some((p_SortableList_SortableListBase_lambda_184 as ProcFn, &["onChange", "storeKeys", "idKey"])),
+        "AreaRenderer_AreaRendererBase_lambda_185" => Some((p_AreaRenderer_AreaRendererBase_lambda_185 as ProcFn, &["type", "id", "storeKeys", "listKey", "isDroppable", "index"])),
+        "AreaRenderer_AreaRendererBase_lambda_186" => Some((p_AreaRenderer_AreaRendererBase_lambda_186 as ProcFn, &["e", "setDisableDrag"])),
+        "AreaRenderer_AreaRendererBase_lambda_187" => Some((p_AreaRenderer_AreaRendererBase_lambda_187 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
+        "SortableListItem_SortableListItemBase_lambda_188" => Some((p_SortableListItem_SortableListItemBase_lambda_188 as ProcFn, &["itemType", "id", "dataKeys", "index"])),
+        "SortableListItem_SortableListItemBase_lambda_189" => Some((p_SortableListItem_SortableListItemBase_lambda_189 as ProcFn, &["e", "setDisableDrag"])),
+        "SortableListItem_SortableListItemBase_lambda_190" => Some((p_SortableListItem_SortableListItemBase_lambda_190 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
+        "DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285" => Some((p_DndBlocksRenderer_DndBlocksRendererBase_lambda_171_lambda_285 as ProcFn, &["val", "storeKeys", "blocks"])),
+        "DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286" => Some((p_DragDropBlockProvider_DragDropBlockProvider_lambda_173_lambda_286 as ProcFn, &["allBlocks", "block"])),
+        "injectBlock_injectBlock_lambda_176_lambda_287" => Some((p_injectBlock_injectBlock_lambda_176_lambda_287 as ProcFn, &["val", "storeKeys", "blocks"])),
         "useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288" => Some((p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288 as ProcFn, &["arg_0", "intent", "rawIntentKeys", "done", "lastMergeTag", "debug", "onChange"])),
+        "DragDropArea_DragDropAreaBase_lambda_180_lambda_289" => Some((p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289 as ProcFn, &["o"])),
+        "DropArea_DropAreaBase_lambda_183_lambda_290" => Some((p_DropArea_DropAreaBase_lambda_183_lambda_290 as ProcFn, &["o"])),
         "useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354" => Some((p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_354 as ProcFn, &["toIndexRelativeFirst"])),
         "useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_355" => Some((p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_355 as ProcFn, &["arg_0", "fromDataKeys", "fromIndex", "toIndex", "scope_4"])),
         "useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356" => Some((p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356 as ProcFn, &["doMerge", "onChange", "toDataKeys", "toIndex", "intent", "intentKeys", "fromDataKeys", "toListKey", "debug", "fromIndex", "done", "scope_4"])),
         "useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_357" => Some((p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_357 as ProcFn, &["setter", "doMerge"])),
         "useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382" => Some((p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382 as ProcFn, &["arg_0", "toDataKeys", "toIndex", "intent", "intentKeys", "fromDataKeys", "doMerge", "toListKey", "debug", "fromIndex", "done", "scope_4"])),
         "useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400" => Some((p_useOnDirectedMove_useOnDirectedMove_lambda_177_lambda_288_lambda_356_lambda_382_lambda_400 as ProcFn, &["toIndexRelativeFirst"])),
-        "DragDropArea_DragDropAreaBase" => Some((p_DragDropArea_DragDropAreaBase as ProcFn, &["arg_0"])),
-        "DragDropArea_DragDropArea_value" => Some((p_DragDropArea_DragDropArea_value as ProcFn, &[])),
-        "DragDropArea_DragDropAreaBase_lambda_178" => Some((p_DragDropArea_DragDropAreaBase_lambda_178 as ProcFn, &["setShowSelector"])),
-        "DragDropArea_DragDropAreaBase_lambda_179" => Some((p_DragDropArea_DragDropAreaBase_lambda_179 as ProcFn, &["block", "onChange", "storeKeysList"])),
-        "DragDropArea_DragDropAreaBase_lambda_180" => Some((p_DragDropArea_DragDropAreaBase_lambda_180 as ProcFn, &["setShowSelector"])),
-        "DragDropArea_DragDropAreaBase_lambda_180_lambda_289" => Some((p_DragDropArea_DragDropAreaBase_lambda_180_lambda_289 as ProcFn, &["o"])),
-        "DropArea_DropAreaBase" => Some((p_DropArea_DropAreaBase as ProcFn, &["arg_0"])),
-        "DropArea_DropArea_value" => Some((p_DropArea_DropArea_value as ProcFn, &[])),
-        "DropArea_DropAreaBase_lambda_181" => Some((p_DropArea_DropAreaBase_lambda_181 as ProcFn, &["setShowSelector"])),
-        "DropArea_DropAreaBase_lambda_182" => Some((p_DropArea_DropAreaBase_lambda_182 as ProcFn, &["block", "onChange", "storeKeys"])),
-        "DropArea_DropAreaBase_lambda_183" => Some((p_DropArea_DropAreaBase_lambda_183 as ProcFn, &["setShowSelector"])),
-        "DropArea_DropAreaBase_lambda_183_lambda_290" => Some((p_DropArea_DropAreaBase_lambda_183_lambda_290 as ProcFn, &["o"])),
-        "SortableList_SortableListBase" => Some((p_SortableList_SortableListBase as ProcFn, &["arg_0"])),
-        "SortableList_SortableList_value" => Some((p_SortableList_SortableList_value as ProcFn, &[])),
-        "SortableList_SortableListBase_lambda_184" => Some((p_SortableList_SortableListBase_lambda_184 as ProcFn, &["onChange", "storeKeys", "idKey"])),
-        "AreaRenderer_AreaRendererBase" => Some((p_AreaRenderer_AreaRendererBase as ProcFn, &["arg_0"])),
-        "AreaRenderer_AreaRenderer_value" => Some((p_AreaRenderer_AreaRenderer_value as ProcFn, &[])),
-        "AreaRenderer_AreaRendererBase_lambda_185" => Some((p_AreaRenderer_AreaRendererBase_lambda_185 as ProcFn, &["type", "id", "storeKeys", "listKey", "isDroppable", "index"])),
-        "AreaRenderer_AreaRendererBase_lambda_186" => Some((p_AreaRenderer_AreaRendererBase_lambda_186 as ProcFn, &["e", "setDisableDrag"])),
-        "AreaRenderer_AreaRendererBase_lambda_187" => Some((p_AreaRenderer_AreaRendererBase_lambda_187 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
-        "SortableListItem_SortableListItemBase" => Some((p_SortableListItem_SortableListItemBase as ProcFn, &["arg_0"])),
-        "SortableListItem_SortableListItem_value" => Some((p_SortableListItem_SortableListItem_value as ProcFn, &[])),
-        "SortableListItem_SortableListItemBase_lambda_188" => Some((p_SortableListItem_SortableListItemBase_lambda_188 as ProcFn, &["itemType", "id", "dataKeys", "index"])),
-        "SortableListItem_SortableListItemBase_lambda_189" => Some((p_SortableListItem_SortableListItemBase_lambda_189 as ProcFn, &["e", "setDisableDrag"])),
-        "SortableListItem_SortableListItemBase_lambda_190" => Some((p_SortableListItem_SortableListItemBase_lambda_190 as ProcFn, &["onChange", "storeKeys", "schema", "required"])),
         _ => None,
     }
 }
 
 
+
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
+}
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live
