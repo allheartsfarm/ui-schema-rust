@@ -88,7 +88,7 @@ Hand-written once, the same for every package the pipeline translates (copied fr
 
 ## What matches the original, and what doesn't yet
 
-`cargo test` here runs **1054** of the original's unit-test assertions translated to Rust: **1054 pass, 0 fail**.
+`cargo test` here runs **1333** of the original's unit-test assertions translated to Rust, in every package that has tests: **1316 pass, 17 fail** (each failing test is listed by name in `PARITY.md`).
 0 of the original's 1333 test cases are not translated to Rust tests yet, by reason:
 
 | Package | Test cases | As Rust tests | Not yet, and why |
@@ -110,21 +110,23 @@ Rust code compiled to WebAssembly (the original's tests unchanged, only the pack
 recorded from the original's own test runs, replayed on both sides. That harness needs Node and the original
 repository, so it lives with the translator, not here. `PARITY.md` has the details and the list of known gaps.
 
-## Known differences
+## Recorded uses
 
-The original's whole test run recorded and replayed with each package swapped for this Rust code (compiled to WebAssembly); each call matched with the original's answer. Writer commit 4d83377c, Dec 24 2026.
+Calls recorded while the original's own tests ran, replayed here as Rust tests and matched with the original's answers:
+**1211 pass, 114 differ** (each listed in `PARITY.md`).
 
-| Package | Same | Different | Not compared |
-| --- | --- | --- | --- |
-| `@ui-schema/json-pointer` | 559 | 0 | 4 |
-| `@ui-schema/ui-schema` | 2821 | 52 | 1455 (mostly calls made inside Rust (recursion), which have no JavaScript call to pair with) |
-| `@ui-schema/json-schema` | 2796 | 0 | 15 |
-
-The calls counted as different come from these causes:
-
-- Fixed since that run: `for...in` over an Immutable.js value now visits what JavaScript visits, so `is_equal_object_contents(Map{k:1}, {})` answers false as the original does.
-- `walk_branch` (40 calls): the original's recording wrote the argument down after the call changed it (the root branch's value is replaced during the walk), while the Rust side wrote it down when the call started. Not a different answer; not compared yet.
-- `is_equal_object` (12 calls): the same kind of pairing gap in the recording, not yet traced call by call; not compared yet.
+| Recorded from | Pass | Differ |
+| --- | --- | --- |
+| `ui_schema` | 201 | 0 |
+| `dictionary` | 16 | 0 |
+| `ds_bootstrap` | 321 | 16 |
+| `ds_material` | 258 | 65 |
+| `engine` | 148 | 2 |
+| `json_schema` | 124 | 0 |
+| `kit_dnd` | 64 | 29 |
+| `material_dnd` | 39 | 2 |
+| `material_pickers` | 0 | 0 |
+| `pro` | 40 | 0 |
 
 ## Forms in egui (`ui-schema-rust-form`)
 
@@ -148,14 +150,12 @@ let values = form.values();
 
 ## What's missing
 
-- Colour widgets: `material-color` is in the ui-schema-rust-color repository; `material-colorful` is not published yet.
+- Colour widgets (`material-color`, `material-colorful`) and the code editor widgets (`kit-codemirror`, `material-code`) are in their own repositories, ui-schema-rust-color and ui-schema-rust-codemirror, at the same version.
 - Material UI look, still different in Rust: sliders (drawn as Material 3 sliders), the table's date cells and rows-per-page select, radio and checkbox rows 2px closer. Icons are drawn from Material UI's own icon shapes.
-- The form crate draws Material UI's look only: choosing Bootstrap's look (`ds-bootstrap`) from `ui-schema-rust-form` comes in the next version.
-- Date and time pickers (`material-pickers`) and drag and drop (`kit-dnd`, `material-dnd`) are drawn with plain egui parts: the pickers' calendar and clock popups, and drag previews, are simpler than Material UI's and react-dnd's HTML5 backend; dates use Luxon's en-US rules only.
-- `ds-bootstrap` is drawn with Bootstrap 5.3.7's look (values read from Bootstrap's own CSS); the font differs. `pro` has no tests of its own in the original.
+- Bootstrap's look: give the screen `"look": "bootstrap"` (`Form::from_screen`) and `ds-bootstrap` draws with Bootstrap 5.3.7's own values; the font differs. `pro` has no tests of its own in the original.
+- Date and time pickers (`material-pickers`) format and read dates in any of 385 languages (Luxon's and CLDR's data); their popups, the select menus and dialogs share one set of rules (placement, Escape, a press outside, focus going back). Drag and drop (`kit-dnd`, `material-dnd`) previews are drawn by egui, not by a browser's HTML5 drag image.
 - Stepper and rich text: UI Schema's demo leaves them to custom widgets, so the demo screens show `missing-custom-Stepper` and `missing-custom-TextRich`, as the original's demo does without them.
-- Layout: spacing, line heights and a few widget sizes still differ slightly from the original drawn by Material UI in a browser.
-- Speed: the translated code keeps JavaScript's value model, so it is slower than the original; json-schema validation is about 20 times slower than UI Schema in Node today, which large forms feel. Making it fast is later work in the translator.
+- Speed: the translated code keeps JavaScript's value model; json-schema validation is still slower than UI Schema in Node. Each version's measured timings are in `CHANGELOG.md`.
 - Unicode normalization (`String.prototype.normalize`) of non-ASCII text isn't available in the native build.
 
 
