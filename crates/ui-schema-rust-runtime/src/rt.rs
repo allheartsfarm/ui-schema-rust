@@ -242,22 +242,33 @@ pub fn same_value(a: &V, b: &V) -> bool {
 fn prim(v: &V) -> Result<V, V> { if crate::adapters::js::is_bigint(v) { return Ok(v.clone()); } Ok(match v { V::Arr(_) | V::Obj(_) | V::Host(_) | V::Func(_) => s(&to_str(v)?), _ => v.clone() }) }
 /// a + b
 pub fn add(a: &V, b: &V) -> R {
+    if let (V::Num(x), V::Num(y)) = (a, b) { return Ok(n(*x + *y)); }
     let (pa, pb) = (prim(a)?, prim(b)?);
     if let Some(r) = crate::adapters::js::bigint_op("add", &pa, &pb) { return r; }
     if matches!(pa, V::Str(_)) || matches!(pb, V::Str(_)) { return Ok(s(&(to_str(&pa)? + &to_str(&pb)?))); }
     Ok(n(to_num(&pa)? + to_num(&pb)?))
 }
 pub fn arith(op: &str, a: &V, b: &V) -> R {
-    if let Some(r) = crate::adapters::js::bigint_op(op, &prim(a)?, &prim(b)?) { return r; }
-    let (x, y) = (to_num(a)?, to_num(b)?);
+    let (x, y) = match (a, b) {
+        (V::Num(x), V::Num(y)) => (*x, *y),
+        _ => {
+            if let Some(r) = crate::adapters::js::bigint_op(op, &prim(a)?, &prim(b)?) { return r; }
+            (to_num(a)?, to_num(b)?)
+        }
+    };
     Ok(n(match op { "sub" => x - y, "mul" => x * y, "div" => x / y, "pow" => x.powf(y), _ => f64::NAN }))
 }
 pub fn neg(a: &V) -> R { if let Some(r) = crate::adapters::js::bigint_neg(a) { return r; } Ok(n(-to_num(a)?)) }
 /// < <= > >= (JavaScript's abstract relational comparison)
 pub fn compare(op: &str, a: &V, b: &V) -> R {
+    if let (V::Num(x), V::Num(y)) = (a, b) {
+        return Ok(V::Bool(match op {
+            "lt" => x < y, "le" => x <= y, "gt" => x > y, "ge" => x >= y, _ => false,
+        }));
+    }
     let (pa, pb) = (prim(a)?, prim(b)?);
     if let Some(r) = crate::adapters::js::bigint_op(op, &pa, &pb) { return r; }
-    let ord = if let (V::Str(x), V::Str(y)) = (&pa, &pb) { Some(u16s(x).cmp(&u16s(y))) } else {
+    let ord = if let (V::Str(x), V::Str(y)) = (&pa, &pb) { Some(if x.is_ascii() && y.is_ascii() { x.cmp(y) } else { u16s(x).cmp(&u16s(y)) }) } else {
         let (x, y) = (to_num(&pa)?, to_num(&pb)?); x.partial_cmp(&y)
     };
     use std::cmp::Ordering::*;
@@ -1239,4 +1250,22 @@ pub fn library_init(steps: &[ProcFn]) -> Result<(), V> {
     if INITED.with(|c| c.replace(true)) { return INIT_THROW.with(|t| match &*t.borrow() { Some(e) => Err(e.clone()), None => Ok(()) }); }
     for f in steps { if let Err(e) = f(&[], &[]) { INIT_THROW.with(|t| *t.borrow_mut() = Some(e.clone())); return Err(e); } }
     Ok(())
+}
+
+#[cfg(test)]
+mod typed_arithmetic {
+    use super::*;
+
+    #[test]
+    fn fast_paths_preserve_js_semantics() {
+        assert!(matches!(add(&n(1.0), &n(2.0)), Ok(V::Num(3.0))));
+        assert!(matches!(add(&s("1"), &n(2.0)), Ok(V::Str(v)) if &*v == "12"));
+        assert!(matches!(arith("mul", &n(-0.0), &n(2.0)), Ok(V::Num(v)) if v.is_sign_negative()));
+        assert!(matches!(arith("div", &n(0.0), &n(0.0)), Ok(V::Num(v)) if v.is_nan()));
+        assert!(matches!(compare("gt", &s("z"), &s("a")), Ok(V::Bool(true))));
+        assert!(matches!(compare("lt", &s("\u{10000}"), &s("\u{e000}")), Ok(V::Bool(true))));
+        for op in ["lt", "le", "gt", "ge"] {
+            assert!(matches!(compare(op, &n(f64::NAN), &n(0.0)), Ok(V::Bool(false))));
+        }
+    }
 }

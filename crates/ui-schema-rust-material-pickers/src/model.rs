@@ -9,7 +9,7 @@ pub use ui_schema_rust_engine::model::*;
 /// WidgetDatePicker (packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx)
 /// @origin @ui-schema/material-pickers@0.0.0/WidgetDatePicker/WidgetDatePicker.tsx:14#WidgetDatePicker
 pub fn p_WidgetDatePicker_WidgetDatePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
@@ -54,20 +54,20 @@ pub fn p_WidgetDatePicker_WidgetDatePicker(bound: &[V], args: &[V]) -> R {
     let mut v_port_25: V = V::Undef;
     let mut v_prop_26: V = V::Undef;
     let mut v_port_27: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("Picker"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("Picker"))?;
     v_Picker = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("pickerProps"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("pickerProps"))?;
     v_pickerProps = v_part_8.clone();
     v_port_9 = adapters::port("@mui/x-date-pickers/LocalizationProvider.value.MuiPickersAdapterContext", &[], "")?;
     v_port_10 = adapters::port("react.useContext", &[v_port_9.clone()], "React.useContext")?;
@@ -175,7 +175,7 @@ pub fn p_WidgetDatePicker_WidgetDatePicker_lambda_164(bound: &[V], args: &[V]) -
 /// WidgetDateTimePicker (packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx)
 /// @origin @ui-schema/material-pickers@0.0.0/WidgetDateTimePicker/WidgetDateTimePicker.tsx:14#WidgetDateTimePicker
 pub fn p_WidgetDateTimePicker_WidgetDateTimePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
@@ -220,20 +220,20 @@ pub fn p_WidgetDateTimePicker_WidgetDateTimePicker(bound: &[V], args: &[V]) -> R
     let mut v_port_25: V = V::Undef;
     let mut v_prop_26: V = V::Undef;
     let mut v_port_27: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("Picker"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("Picker"))?;
     v_Picker = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("pickerProps"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("pickerProps"))?;
     v_pickerProps = v_part_8.clone();
     v_port_9 = adapters::port("@mui/x-date-pickers/LocalizationProvider.value.MuiPickersAdapterContext", &[], "")?;
     v_port_10 = adapters::port("react.useContext", &[v_port_9.clone()], "React.useContext")?;
@@ -341,7 +341,7 @@ pub fn p_WidgetDateTimePicker_WidgetDateTimePicker_lambda_167(bound: &[V], args:
 /// WidgetTimePicker (packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx)
 /// @origin @ui-schema/material-pickers@0.0.0/WidgetTimePicker/WidgetTimePicker.tsx:15#WidgetTimePicker
 pub fn p_WidgetTimePicker_WidgetTimePicker(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
@@ -386,20 +386,20 @@ pub fn p_WidgetTimePicker_WidgetTimePicker(bound: &[V], args: &[V]) -> R {
     let mut v_port_25: V = V::Undef;
     let mut v_prop_26: V = V::Undef;
     let mut v_port_27: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("storeKeys"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("storeKeys"))?;
     v_storeKeys = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("schema"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("schema"))?;
     v_schema = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("required"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("required"))?;
     v_required = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("Picker"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("Picker"))?;
     v_Picker = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("pickerProps"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("pickerProps"))?;
     v_pickerProps = v_part_8.clone();
     v_port_9 = adapters::port("@mui/x-date-pickers/LocalizationProvider.value.MuiPickersAdapterContext", &[], "")?;
     v_port_10 = adapters::port("react.useContext", &[v_port_9.clone()], "React.useContext")?;

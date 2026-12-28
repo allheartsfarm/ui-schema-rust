@@ -45,7 +45,7 @@ pub fn port(id: &str, args: &[V]) -> Option<R> {
         ("use-theme", true) => Ok(made(&export, || native(|_| Ok(theme())))),
         ("theme-spacing", true) => Ok(made(&export, || native(|a| spacing(a)))),
         (_, true) => Ok(component(&export, &kind)),
-        (_, false) => call(&component(&export, &kind), args),
+        (_, false) => render_kind(&kind, &export, &arg(args, 0)),
     })
 }
 
@@ -66,7 +66,17 @@ fn made(key: &str, make: impl FnOnce() -> V) -> V {
 }
 fn component(export: &str, kind: &str) -> V {
     let (e, k) = (export.to_string(), kind.to_string());
-    made(&format!("component:{}", export), move || native(move |args| render_kind(&k, &e, &arg(args, 0))))
+    made(&format!("component:{}", export), move || {
+        // A sortable row connects its target to Paper and its source to IconButton.
+        if matches!(k.as_str(), "button" | "block") {
+            let render = native(move |args| {
+                let el = render_kind(&k, &e, &arg(args, 0))?;
+                put(&el, &s("ref"), arg(args, 1))?;
+                Ok(el)
+            });
+            obj(vec![("$$typeof", s("ao.forward_ref")), ("render", render)])
+        } else { native(move |args| render_kind(&k, &e, &arg(args, 0))) }
+    })
 }
 fn context(name: &'static str) -> V {
     if let Some(v) = CONTEXTS.with(|c| c.borrow().get(name).cloned()) { return v; }

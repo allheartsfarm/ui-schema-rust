@@ -1152,7 +1152,12 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
             let empty = || if kind == "type" && text.is_empty() { t_order_first(&tree, |nd| nd.role() == Role::TextInput && nd.value().map_or(true, |v| v.is_empty())) } else { None };
             // a part with no name of its own (a colour area, an unnamed toggle) is found by the id its widget gives it
             let by_author = || tree.order.iter().copied().find(|id| nodes[id].author_id() == Some(text.as_str()));
-            match field().or_else(|| rows.iter().find(|(_, _, t, _)| *t == text).map(|r| r.0)).or_else(empty).or_else(by_author) {
+            // Sortable rows can identify themselves by an editable headline whose
+            // accessible label is the field name and whose value is the row text.
+            let row_value = || if matches!(kind.as_str(), "drag" | "over" | "drop" | "key") {
+                t_order_first(&tree, |nd| nd.role() == Role::TextInput && nd.value() == Some(text.as_str()))
+            } else { None };
+            match field().or_else(row_value).or_else(|| rows.iter().find(|(_, _, t, _)| *t == text).map(|r| r.0)).or_else(empty).or_else(by_author) {
                 Some(id) => id,
                 None => return Err(s(&format!("no widget shows {text:?} (shown: {:?})", rows.iter().map(|r| r.2.as_str()).collect::<Vec<_>>()))),
             }
@@ -1184,10 +1189,11 @@ fn drive_frames(root: &V, steps: &[V]) -> Result<V, V> {
                 key(key_named(part(3))?, egui::Modifiers::NONE)
             }
             "drag" => {
-                // past the drag distance (6 points), staying on the element
-                let (c, half) = at()?;
+                let (center, _) = at()?;
+                let (c, _) = super::dnd_egui::source_for(center)
+                    .ok_or_else(|| s(&format!("no drag handle for {:?}", part(1))))?;
                 frame(&ctx, root, vec![egui::Event::PointerMoved(c), button(c, true)])?;
-                vec![egui::Event::PointerMoved(c + egui::vec2(7.0_f32.min(half.max(7.0)), 0.0))]
+                vec![egui::Event::PointerMoved(c + egui::vec2(9.0, 0.0))]
             }
             // onto the element (a point off its centre when the pointer is there already: a move)
             "over" => { let (c, _) = at()?; let now = ctx.input(|i| i.pointer.latest_pos()); vec![egui::Event::PointerMoved(if now == Some(c) { c + egui::vec2(1.0, 0.0) } else { c })] }

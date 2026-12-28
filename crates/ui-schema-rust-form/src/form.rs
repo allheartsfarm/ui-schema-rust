@@ -55,5 +55,61 @@ impl Form {
 }
 
 impl Drop for Form {
-    fn drop(&mut self) { let _ = adapters::react::unmount().map_err(|e| Error::from_v(e)); }
+    fn drop(&mut self) {
+        let _ = adapters::react::unmount().map_err(|e| Error::from_v(e));
+        adapters::dnd::reset();
+    }
+}
+
+#[cfg(test)]
+mod interactions {
+    use super::*;
+
+    fn play(screen: &str, steps: &[&[&str]]) -> String {
+        let form = Form::from_screen(&Value::from_json(screen).unwrap()).unwrap();
+        let events: Vec<_> = steps.iter().map(|parts| {
+            rt::arr(parts.iter().map(|part| rt::s(part)).collect())
+        }).collect();
+        crate::support::run(|| adapters::egui::drive(&form.root, &events)).unwrap();
+        assert!(!adapters::dnd::is_dragging());
+        form.values().to_json()
+    }
+
+    #[test]
+    fn boolean_initial_values_and_clicks() {
+        let demo = include_str!("../screens/demoSimples.schemaSimBoolean.json");
+        let click: &[&str] = &["click", "switch", "widget.title"];
+        assert_eq!(play(demo, &[]), "false");
+        assert_eq!(play(demo, &[click]), "true");
+        assert_eq!(play(demo, &[click, click]), "false");
+        for initial in [true, false] {
+            let screen = format!(r#"{{"schema":{{"type":"boolean","default":{}}},"data":{initial}}}"#, !initial);
+            assert_eq!(play(&screen, &[]), initial.to_string());
+        }
+        assert_eq!(play(r#"{"schema":{"type":"boolean","default":true}}"#, &[]), "true");
+    }
+
+    #[test]
+    fn radio_round_trip() {
+        let demo = include_str!("../screens/demoSimples.schemaSimRadio.json");
+        for label in ["Left", "Center", "Right"] {
+            assert_eq!(play(demo, &[&["click", "radio", label]]), format!("{:?}", label.to_lowercase()));
+        }
+    }
+
+    #[test]
+    fn sortable_rows_use_the_dedicated_handle() {
+        let demo = include_str!("../screens/sortableList.json");
+        let drag: &[&str] = &["drag", "First"];
+        let drop: &[&str] = &["drop", "Second"];
+        let over: &[&str] = &["over", "Second"];
+        let space: &[&str] = &["key", "First", "Space"];
+        let down: &[&str] = &["key", "First", "ArrowDown"];
+        let original = play(demo, &[]);
+        let expected = r#"[{"headline":"Second","content":"two"},{"headline":"First","content":"one"}]"#;
+        assert_eq!(play(demo, &[drag, drop]), expected);
+        assert_eq!(play(demo, &[drag, over, drop]), expected);
+        assert_eq!(play(demo, &[space, down, space]), expected);
+        assert_eq!(play(demo, &[space, down, &["key", "First", "Escape"]]), original);
+    }
 }

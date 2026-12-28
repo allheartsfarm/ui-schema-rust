@@ -35,8 +35,8 @@ pub fn p_UIStorePro_UIStoreProRecord_value(bound: &[V], args: &[V]) -> R {
 /// UIStorePro (a new one)
 /// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:42#UIStorePro (a new one)
 pub fn p_UIStorePro_UIStorePro_init(bound: &[V], args: &[V]) -> R {
-    let mut v_this = arg(args, 0);
-    return Ok(v_this.clone());
+    let v_this = args.get(0).unwrap_or(&V::Undef);
+    return Ok((*v_this).clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -44,7 +44,7 @@ pub fn p_UIStorePro_UIStorePro_init(bound: &[V], args: &[V]) -> R {
 /// makeStorePro (packages/pro/src/UIStorePro/UIStorePro.ts)
 /// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:47#makeStorePro
 pub fn p_UIStorePro_makeStorePro(bound: &[V], args: &[V]) -> R {
-    let mut v_type = arg(args, 0);
+    let v_type = args.get(0).unwrap_or(&V::Undef);
     let mut v_initialStore = arg(args, 1);
     let mut v_t_3: V = V::Undef;
     let mut v_r_2: V = V::Undef;
@@ -58,12 +58,12 @@ pub fn p_UIStorePro_makeStorePro(bound: &[V], args: &[V]) -> R {
     }
     v_t_3 = v_initialStore.clone();
     if truthy(&not(&V::Bool(truthy(&v_t_3)))) {
-        v_r_2 = p_UIStore_createEmptyStore(&[], &[v_type.clone()])?;
+        v_r_2 = p_UIStore_createEmptyStore(&[], &[(*v_type).clone()])?;
         v_t_3 = v_r_2.clone();
     }
     v_t_5 = v_initialStore.clone();
     if truthy(&not(&V::Bool(truthy(&v_t_5)))) {
-        v_r_4 = p_UIStore_createEmptyStore(&[], &[v_type.clone()])?;
+        v_r_4 = p_UIStore_createEmptyStore(&[], &[(*v_type).clone()])?;
         v_t_5 = v_r_4.clone();
     }
     v_port_6 = adapters::port("immutable.List", &[arr(vec![v_t_5.clone()])], "List")?;
@@ -77,18 +77,18 @@ pub fn p_UIStorePro_makeStorePro(bound: &[V], args: &[V]) -> R {
 /// toHistory (packages/pro/src/UIStorePro/UIStorePro.ts)
 /// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:74#toHistory
 pub fn p_UIStorePro_toHistory(bound: &[V], args: &[V]) -> R {
-    let mut v_prevStore = arg(args, 0);
-    let mut v_index = arg(args, 1);
+    let v_prevStore = args.get(0).unwrap_or(&V::Undef);
+    let v_index = args.get(1).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
-    if truthy(&{ let t = compare("ge", &v_index, &n(0.0_f64))?; if truthy(&t) { compare("lt", &v_index, &member(&member(&v_prevStore, &crate::lit!("list"))?, &crate::lit!("size"))?)? } else { t } }) {
-        v_port_1 = adapters::port("immutable.get", &[member(&v_prevStore, &crate::lit!("list"))?, v_index.clone()], "prevStore.list.get")?;
-        v_port_2 = adapters::port("immutable.set", &[v_prevStore.clone(), crate::lit!("current"), v_port_1.clone()], "")?;
-        v_port_3 = adapters::port("immutable.set", &[v_port_2.clone(), crate::lit!("activeIndex"), v_index.clone()], "")?;
+    if truthy(&{ let t = compare("ge", v_index, &n(0.0_f64))?; if truthy(&t) { compare("lt", v_index, &member(&member(v_prevStore, &crate::lit!("list"))?, &crate::lit!("size"))?)? } else { t } }) {
+        v_port_1 = adapters::port("immutable.get", &[member(v_prevStore, &crate::lit!("list"))?, (*v_index).clone()], "prevStore.list.get")?;
+        v_port_2 = adapters::port("immutable.set", &[(*v_prevStore).clone(), crate::lit!("current"), v_port_1.clone()], "")?;
+        v_port_3 = adapters::port("immutable.set", &[v_port_2.clone(), crate::lit!("activeIndex"), (*v_index).clone()], "")?;
         return Ok(v_port_3.clone());
     } else {
-        return Ok(v_prevStore.clone());
+        return Ok((*v_prevStore).clone());
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -97,7 +97,7 @@ pub fn p_UIStorePro_toHistory(bound: &[V], args: &[V]) -> R {
 /// useStorePro (packages/pro/src/UIStorePro/UIStorePro.ts)
 /// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:87#useStorePro
 pub fn p_UIStorePro_useStorePro(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_debounceTime: V = V::Undef;
@@ -135,29 +135,29 @@ pub fn p_UIStorePro_useStorePro(bound: &[V], args: &[V]) -> R {
     let mut v_undoHistory: V = V::Undef;
     let mut v_port_23: V = V::Undef;
     let mut v_reset: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("debounceTime"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("debounceTime"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("debounceTime"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("debounceTime"))?;
     if truthy(&is_undefined(&v_part_2)) {
         v_part_2 = n(380.0_f64);
     }
     v_debounceTime = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("updateRate"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("updateRate"))?;
     if truthy(&is_undefined(&v_part_3)) {
         v_part_3 = n(6.0_f64);
     }
     v_updateRate = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("type"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("type"))?;
     if truthy(&is_undefined(&v_part_4)) {
         v_value_5 = p_UIStorePro_defaultStoreOptions_value(&[], &[])?;
         v_part_4 = member(&v_value_5, &crate::lit!("type"))?;
     }
     v_type = v_part_4.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("initialStore"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("initialStore"))?;
     if truthy(&is_undefined(&v_part_6)) {
         v_part_6 = V::Undef;
     }
     v_initialStore = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("storeUpdater"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("storeUpdater"))?;
     v_storeUpdater = v_part_7.clone();
     v_port_8 = adapters::port("react.useRef", &[V::Undef], "React.useRef")?;
     v_timer = v_port_8.clone();
@@ -330,9 +330,9 @@ pub fn p_UIStorePro_useStorePro_lambda_154(bound: &[V], args: &[V]) -> R {
 /// UIStorePro_useStorePro_lambda_151_lambda_273 (packages/pro/src/UIStorePro/UIStorePro.ts)
 /// @origin @ui-schema/pro@0.0.0/UIStorePro/UIStorePro.ts:112#UIStorePro_useStorePro_lambda_151_lambda_273
 pub fn p_UIStorePro_useStorePro_lambda_151_lambda_273(bound: &[V], args: &[V]) -> R {
-    let mut v_action = arg(args, 0);
+    let v_action = args.get(0).unwrap_or(&V::Undef);
     let mut v_r_1: V = V::Undef;
-    v_r_1 = p_UIStoreActions_isAffectingValue(&[], &[v_action.clone()])?;
+    v_r_1 = p_UIStoreActions_isAffectingValue(&[], &[(*v_action).clone()])?;
     return Ok(v_r_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)

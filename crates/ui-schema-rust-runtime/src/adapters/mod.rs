@@ -57,6 +57,8 @@ pub mod imm_for_in;
 pub mod dnd;
 #[cfg(feature = "ui-egui")]
 pub mod dnd_egui;
+#[cfg(feature = "ui-egui")]
+mod interaction;
 #[cfg(feature = "ui-native")]
 pub mod dates;
 #[cfg(feature = "ui-native")]
