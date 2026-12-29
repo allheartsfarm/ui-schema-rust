@@ -53,7 +53,7 @@
         ],
         "why": {},
         "answers": {
-          "checked": 55,
+          "checked": 46,
           "mismatch": []
         }
       },
@@ -523,7 +523,7 @@
       },
       "modelTypes": {
         "ours": 366,
-        "of": 507
+        "of": 508
       },
       "moduleImports": {
         "ours": 23,
@@ -939,8 +939,8 @@
         }
       },
       "modelTypes": {
-        "ours": 226,
-        "of": 316
+        "ours": 225,
+        "of": 315
       },
       "moduleImports": {
         "ours": 13,
@@ -1239,7 +1239,7 @@
   ],
   "cargoTest": {
     "lib": {
-      "passed": 50,
+      "passed": 52,
       "failed": 0,
       "ignored": 3
     },
@@ -1642,13 +1642,13 @@
   "realTypes": {
     "ui-schema-rust-json-pointer": 5,
     "ui-schema-rust": 54,
-    "ui-schema-rust-json-schema": 78,
+    "ui-schema-rust-json-schema": 114,
     "ui-schema-rust-dictionary": 31,
     "ui-schema-rust-engine": 162,
     "ui-schema-rust-ds-material": 173,
     "ui-schema-rust-pro": 15,
     "ui-schema-rust-kit-dnd": 24,
-    "ui-schema-rust-material-pickers": 12,
+    "ui-schema-rust-material-pickers": 308,
     "ui-schema-rust-material-dnd": 44,
     "ui-schema-rust-ds-bootstrap": 49
   },
@@ -1686,7 +1686,7 @@
         "case": "JSON nested 100,000 deep",
         "ok": true,
         "answered": false,
-        "threw": "parse value: SyntaxError: JSON nested deeper than 7903 levels (the most this thread's stack holds)"
+        "threw": "parse value: SyntaxError: JSON nested deeper than 7904 levels (the most this thread's stack holds)"
       }
     ],
     "forms": {
@@ -1717,15 +1717,15 @@
     "failed": [],
     "allFeatures": true,
     "ports": {
-      "ids": 206,
+      "ids": 248,
       "unanswered": [],
       "ended": null
     }
   },
   "semver": {
-    "baseline": "0.4.0",
-    "version": "0.4.1",
-    "bumped": false,
-    "breaking": 0
+    "baseline": "0.4.1",
+    "version": "0.5.0",
+    "bumped": true,
+    "breaking": 6
   }
 }

@@ -21,14 +21,13 @@ fn text(props: &[(String, V)], k: &str) -> String { match prop(props, k) { None 
 fn num(props: &[(String, V)], k: &str) -> Option<i64> { match prop(props, k) { Some(V::Num(x)) => Some(*x as i64), _ => None } }
 fn text_of(nodes: &[Node]) -> String { nodes.iter().map(|n| match n { Node::Text(t) => t.clone(), Node::Tag { kids, .. } => text_of(kids) }).collect() }
 fn fire(props: &[(String, V)], name: &str, arg: V) -> Result<(), V> { if let Some(f @ V::Func(_)) = prop(props, name) { call(f, &[arg])?; } Ok(()) }
-// a date of the field's day (and time) written in its language by a Luxon format (AdapterLuxon's fullDate "DD",
-// fullTime "t", monthAndYear "LLLL yyyy")
+// a date of the field's day (and time) written in its language by a format of the pickers' adapter (fullDate "DD",
+// fullTime "t", "LLLL yyyy"): the picker's `write` (adapters/pickers.rs) asks the adapter
 fn written(props: &[(String, V)], y: i64, m: i64, d: i64, h: i64, mi: i64, fmt: &str) -> String {
-    use crate::adapters::dates::{self, Dt, Parts};
-    let locale = match prop(props, "locale") { Some(V::Str(l)) => l.to_string(), _ => "en-US".into() };
-    let ts = dates::ts_of(&Parts { year: y, month: m, day: d, hour: h, minute: mi, second: 0, ms: 0 }, 0);
-    dates::format_dt(&Dt { locale, ..Dt::utc(ts) }, fmt)
+    match prop(props, "write") { Some(f @ V::Func(_)) => call(f, &[n(y as f64), n(m as f64), n(d as f64), n(h as f64), n(mi as f64), s(fmt)]).and_then(|v| to_str(&v)).unwrap_or_default(), _ => String::new() }
 }
+// the days of a month (1..12), and the weekday its first day falls on (0 Sunday), by the language's calendar arithmetic
+fn days_in_month(y: i64, m: i64) -> i64 { use crate::adapters::intl::days_from_civil as d; let (ny, nm) = if m >= 12 { (y + 1, 1) } else { (y, m + 1) }; d(ny, nm, 1) - d(y, m, 1) }
 
 // ---- dates ---------------------------------------------------------------------------------------------------------
 #[derive(Clone, Default)]
@@ -59,7 +58,7 @@ pub fn draw_date(ui: &mut egui::Ui, props: &[(String, V)], kids: &[Node]) -> Res
                     // a whole text at once (typed over a selection, pasted): given as it is; key by key: once it reads
                     // as a whole valid value, or is empty
                     let whole = ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Paste(_)) || matches!(e, egui::Event::Text(x) if x.chars().count() > 1)));
-                    let valid = t.is_empty() || crate::adapters::dates::parse_in(&t, &text(props, "read"), 0.0, &text(props, "locale")).is_valid();
+                    let valid = match prop(props, "check") { Some(f @ V::Func(_)) => call(f, &[s(&t)]).map(|v| truthy(&v)).unwrap_or(false), _ => t.is_empty() };
                     if whole || valid { commit = Some(obj(vec![("text", s(&t))])); st.buffer = None; } else { st.buffer = Some(t.clone()); }
                 }
                 if r.lost_focus() { st.buffer = None; }
@@ -119,8 +118,8 @@ fn time_name(props: &[(String, V)]) -> String {
 }
 // a month's days as buttons, with the previous and next month; answers the picked day
 fn calendar(ui: &mut egui::Ui, props: &[(String, V)], st: &mut DateState) -> Option<V> {
-    let today = crate::adapters::dates::of(&crate::adapters::dates::now_value()).map(|d| d.parts());
-    let (y, m) = st.shown.unwrap_or_else(|| match (num(props, "year"), num(props, "month")) { (Some(y), Some(m)) => (y, m), _ => today.map(|t| (t.year, t.month)).unwrap_or((1970, 1)) });
+    let today = num(props, "todayYear").zip(num(props, "todayMonth"));
+    let (y, m) = st.shown.unwrap_or_else(|| match (num(props, "year"), num(props, "month")) { (Some(y), Some(m)) => (y, m), _ => today.unwrap_or((1970, 1)) });
     let mut picked = None;
     // Material UI's header: the month, the switch to the year view, then the month arrows
     let mut switch = false;
@@ -146,13 +145,13 @@ fn calendar(ui: &mut egui::Ui, props: &[(String, V)], st: &mut DateState) -> Opt
         }));
         if let Some(yy) = picked {
             st.years = false; st.shown = Some((yy, m));
-            let d = num(props, "day").unwrap_or(1).min(crate::adapters::dates::days_in_month(yy, m));
+            let d = num(props, "day").unwrap_or(1).min(days_in_month(yy, m));
             return Some(obj(vec![("day", arr(vec![n(yy as f64), n(m as f64), n(d as f64)]))]));
         }
         return None;
     }
-    let first = (crate::adapters::dates::days_from_civil(y, m, 1) + 4).rem_euclid(7); // 0 Sunday
-    let days = crate::adapters::dates::days_in_month(y, m);
+    let first = (crate::adapters::intl::days_from_civil(y, m, 1) + 4).rem_euclid(7); // 0 Sunday
+    let days = days_in_month(y, m);
     let chosen = (num(props, "year"), num(props, "month"), num(props, "day"));
     egui::Grid::new("ao-calendar").show(ui, |ui| {
         for w in ["S", "M", "T", "W", "T", "F", "S"] { ui.weak(w); }
@@ -202,14 +201,14 @@ fn clock(ui: &mut egui::Ui, props: &[(String, V)]) -> Option<V> {
 // ---- colours -------------------------------------------------------------------------------------------------------
 #[derive(Clone, Default)]
 struct FieldState { buffer: Option<String> }
-// the colour a part shows, from any CSS colour text (tinycolor's reading)
+// the colour a part shows: its CSS colour text, read as the page reads it (adapters/style.rs)
 fn fill_of(c: &V) -> egui::Color32 {
-    let t = crate::adapters::color::tiny(c);
-    if !t.ok { return egui::Color32::GRAY; }
-    let (r, g, b, a) = t.rgb();
-    egui::Color32::from_rgba_unmultiplied(r as u8, g as u8, b as u8, (a * 255.0).round() as u8)
+    match crate::adapters::style::colour(&to_str(c).unwrap_or_default(), crate::adapters::style::Rgba::CLEAR) {
+        Some(x) => egui::Color32::from_rgba_unmultiplied(x.r.round() as u8, x.g.round() as u8, x.b.round() as u8, (x.a * 255.0).round() as u8),
+        None => egui::Color32::GRAY,
+    }
 }
-fn hue_fill(h: f64) -> egui::Color32 { fill_of(&obj(vec![("h", n(h)), ("s", n(1.0)), ("v", n(1.0))])) }
+fn hue_fill(h: f64) -> egui::Color32 { fill_of(&s(&format!("hsl({h}, 100%, 50%)"))) }
 /// draw an ao-color element (adapters/color.rs): its parts in order, each touch handed to onPart(index, touch)
 pub fn draw_color(ui: &mut egui::Ui, props: &[(String, V)]) -> Result<Option<Response>, V> {
     let parts: Vec<V> = match prop(props, "parts") { Some(V::Arr(xs)) => xs.borrow().clone(), _ => vec![] };
@@ -277,7 +276,7 @@ pub fn draw_color(ui: &mut egui::Ui, props: &[(String, V)]) -> Result<Option<Res
                     let offset = to_str(&get(p, "offset")).unwrap_or_default();
                     if i == 0 || kind_of(&parts[i - 1]) != "slider-swatch" { ui.add_space(4.0); }
                     let (rect, r) = ui.allocate_exact_size(egui::vec2(40.0, if truthy(&get(p, "active")) { 16.0 } else { 10.0 }), egui::Sense::click());
-                    ui.painter().rect_filled(rect, 2.0, fill_of(&obj(vec![("h", n(180.0)), ("s", n(0.5)), ("l", s(&offset))])));
+                    ui.painter().rect_filled(rect, 2.0, fill_of(&s(&format!("hsl(180, 50%, {}%)", to_num(&s(&offset)).unwrap_or(f64::NAN) * 100.0))));
                     ui.ctx().accesskit_node_builder(r.id, |nd| { nd.set_role(egui::accesskit::Role::Button); nd.set_author_id(format!("slider swatch {offset}")); });
                     if r.clicked() { touches.push((i, obj(vec![("kind", s("click"))]))); }
                 }

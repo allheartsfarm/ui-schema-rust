@@ -806,6 +806,8 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
     ev::enter(tag, props);
     let at = ui.id();
     let seq = ev::next_seq();
+    let held_by = HOLDER.with(|h| h.get());
+    NEXT_HOLDER.with(|n| { let id = n.get() + 1; n.set(id); HOLDER.with(|h| h.set(id)); });
     let drawn = (|| {
         ev::keys_before(ui)?;
         // a part listening for the pointer itself (enter, leave, move, press, right-click, a click with no widget of its
@@ -845,6 +847,7 @@ pub(crate) fn draw_node(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>
             Ok(r)
         }
     })();
+    HOLDER.with(|h| h.set(held_by));
     let left = ev::leave();
     let drawn = drawn?;
     left?;
@@ -949,7 +952,13 @@ pub(crate) fn flex_row(ui: &mut egui::Ui, props: &[(String, V)], kids: &[Node]) 
 fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
     let Node::Tag { tag, props, kids } = nd else {
         // text under the pointer: the element holding it is the pointer events' target (adapters/events.rs)
-        if let Node::Text(t) = nd { if !t.is_empty() { let r = ui.label(t.as_str()); crate::adapters::events::pointer_over(&r); } }
+        if let Node::Text(t) = nd { if !t.is_empty() {
+            let r = ui.label(t.as_str());
+            // a text node of the page, not a part's own label: what a test's text query joins inside its holder (own_texts)
+            let holder = HOLDER.with(|h| h.get());
+            ui.ctx().accesskit_node_builder(r.id, |n| n.set_author_id(format!("{TEXT_NODE} {holder}")));
+            crate::adapters::events::pointer_over(&r);
+        } }
         return Ok(None);
     };
     if visually_hidden(props) { return Ok(None); }
@@ -1627,6 +1636,34 @@ fn tree_of(out: egui::FullOutput) -> Tree {
 }
 // the text rows: a TextRun repeats its label's text (the label row stands for both); an empty text shows nothing (an
 // empty field, a checkbox with its label elsewhere), as a DOM's empty text shows nothing
+const TEXT_NODE: &str = "text node";
+thread_local! {
+    // the element whose children are being drawn (0: the screen's root), and the last number given one
+    static HOLDER: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+    static NEXT_HOLDER: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+// each element's own text as testing-library's text queries read it: its text nodes joined (`missing-{scope}` is the
+// texts "missing-" and "type", read as "missing-type"), or a part's own label or a control's name. Text nodes are
+// marked with the element holding them when drawn, so they are joined by holder and never found alone
+fn own_texts(t: &Tree) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = vec![];
+    let mut by_holder: Vec<(String, usize)> = vec![];
+    for id in &t.order {
+        let nd = &t.nodes[id];
+        if nd.role() == Role::TextRun { continue; }
+        let shown = if nd.role() == Role::Label { nd.value().or(nd.label()) } else { nd.label().or(nd.value()) }.map(|x| x.to_string()).unwrap_or_default();
+        if let Some(holder) = nd.author_id().and_then(|a| a.strip_prefix(TEXT_NODE)) {
+            match by_holder.iter().find(|(h, _)| h == holder) {
+                Some((_, at)) => out[*at].1.push_str(&shown),
+                None => { by_holder.push((holder.to_string(), out.len())); out.push(("Label".into(), shown)); }
+            }
+            continue;
+        }
+        if !shown.is_empty() { out.push((format!("{:?}", nd.role()), shown)); }
+    }
+    out.retain(|(_, t)| !t.is_empty());
+    out
+}
 fn text_rows(t: &Tree) -> Vec<Row> {
     t.order.iter().filter_map(|id| {
         let nd = &t.nodes[id];
@@ -1879,6 +1916,23 @@ pub fn find_by_meaning(root: &V, meaning: &V) -> Result<Vec<V>, V> {
             && (!named || !to_str(&field(r, "name")).unwrap_or_default().is_empty())
             && (!labelled || !tree.nodes[id].labelled_by().is_empty())
     }).map(|(_, r)| r).collect());
+    crate::adapters::react::unmount()?;
+    crate::adapters::dnd::reset();
+    crate::adapters::dnd_egui::reset();
+    found
+}
+/// test.find-text (convert/src/package/test-lowering.mjs): what a test finds on the drawn screen by its text, as
+/// testing-library's text queries find an element by its own text: each node a screen reader reads that text from (a
+/// label's shown text, a control's name or value), spaces squashed and the ends trimmed on both sides. Each is
+/// {role, name} (AccessKit's role, the text), in reading order.
+pub fn find_by_text(root: &V, text: &V) -> Result<Vec<V>, V> {
+    let want = squash(&to_str(text)?);
+    crate::adapters::dnd::reset();
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    material::setup(&ctx);
+    let found = settle(&ctx, root).map(|tree| own_texts(&tree).into_iter().filter(|(_, t)| squash(t) == want)
+        .map(|(role, t)| obj(vec![("role", s(&role)), ("name", s(&t))])).collect());
     crate::adapters::react::unmount()?;
     crate::adapters::dnd::reset();
     crate::adapters::dnd_egui::reset();

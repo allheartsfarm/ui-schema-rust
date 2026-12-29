@@ -19,25 +19,203 @@ use std::rc::Rc;
 // ---- fonts ----------------------------------------------------------------------------------------------------------
 /// text measured with the egui context's fonts (proportional, or monospace when the font family names a monospace one)
 pub struct EguiFonts { pub ctx: egui::Context }
-fn font_of(c: &Computed) -> egui::FontId {
-    let fam = other(c, "font-family").unwrap_or_default().to_ascii_lowercase();
-    let family = if fam.contains("mono") || fam.contains("courier") || fam.contains("consolas") { egui::FontFamily::Monospace } else { egui::FontFamily::Proportional };
-    egui::FontId::new(c.font_size as f32, family)
+// ---- font families as a browser picks them ----------------------------------------------------------------------------
+// CSS names a list of families; the first one the page has a face for wins (@font-face, or a face the shell added by
+// name), at the face whose weight and style are nearest; a generic name (serif, sans-serif, system-ui ...) is egui's
+// proportional fonts and monospace its monospace ones. A face is registered as its own egui family (with egui's fonts
+// behind it for glyphs it lacks), so the text never depends on what else the app put first in egui's lists.
+/// the faces one egui context has: (family lower case, weight, italic, egui family name)
+#[derive(Clone, Default)]
+struct Faces(Vec<(String, f64, bool, String)>);
+thread_local! {
+    /// font files by source (an @font-face url, "local:<name>", or a family name a shell gave): their bytes
+    static FONT_FILES: RefCell<Vec<(String, Rc<Vec<u8>>)>> = const { RefCell::new(Vec::new()) };
+    /// where the bytes of a source the shell didn't give come from (native: a file path or file:// url)
+    static FONT_SOURCE: std::cell::Cell<fn(&str) -> Option<Vec<u8>>> = const { std::cell::Cell::new(read_font_file) };
+    /// faces a shell added by family name (system fonts, a theme's bundled files): (family, weight, italic, bytes)
+    static SHELL_FACES: RefCell<Vec<(String, f64, bool, Rc<Vec<u8>>)>> = const { RefCell::new(Vec::new()) };
 }
-fn job(text: &str, c: &Computed, max_width: Option<f64>, colour: Color32) -> egui::text::LayoutJob {
-    let mut j = egui::text::LayoutJob::single_section(text.to_string(), egui::TextFormat { font_id: font_of(c), color: colour, line_height: c.line_height_px().map(|x| x as f32), extra_letter_spacing: c.letter_spacing.px().unwrap_or(0.0) as f32, ..Default::default() });
+fn read_font_file(src: &str) -> Option<Vec<u8>> {
+    #[cfg(not(target_arch = "wasm32"))]
+    { let path = src.strip_prefix("file://").unwrap_or(src); if src.contains("://") && !src.starts_with("file://") { return None; } return std::fs::read(path).ok(); }
+    #[allow(unreachable_code)]
+    { let _ = src; None }
+}
+/// the bytes for an @font-face source (a url as the page's CSS wrote it): a shell that fetches fonts sets this
+pub fn set_font_source(f: fn(&str) -> Option<Vec<u8>>) { FONT_SOURCE.with(|x| x.set(f)); }
+/// give a font file's bytes for a source an @font-face names (its url as written)
+pub fn add_font_file(src: &str, bytes: Vec<u8>) { FONT_FILES.with(|f| { let mut f = f.borrow_mut(); f.retain(|x| x.0 != src); f.push((src.into(), Rc::new(bytes))); }); }
+/// a face the shell has under a family name, as an installed font is to a browser (local() and plain family names)
+pub fn add_font_face(family: &str, weight: f64, italic: bool, bytes: Vec<u8>) { SHELL_FACES.with(|f| f.borrow_mut().push((family.into(), weight, italic, Rc::new(bytes)))); }
+fn face_bytes(src: &str) -> Option<Rc<Vec<u8>>> {
+    if let Some(b) = FONT_FILES.with(|f| f.borrow().iter().find(|x| x.0 == src).map(|x| x.1.clone())) { return Some(b); }
+    if let Some(name) = src.strip_prefix("local:") { return SHELL_FACES.with(|f| f.borrow().iter().find(|x| x.0.eq_ignore_ascii_case(name)).map(|x| x.3.clone())); }
+    let b = Rc::new(FONT_SOURCE.with(|x| x.get())(src)?);
+    FONT_FILES.with(|f| f.borrow_mut().push((src.into(), b.clone())));
+    Some(b)
+}
+/// register page p's @font-face faces and the shell's faces in this context (each once); true when any was added
+fn install_faces(ctx: &egui::Context, p: usize) -> bool {
+    let faces = with_page(p, |pg| pg.font_faces());
+    let mut want: Vec<(String, f64, bool, Rc<Vec<u8>>)> = SHELL_FACES.with(|f| f.borrow().clone());
+    for f in faces { if let Some(b) = f.srcs.iter().find_map(|s| face_bytes(s)) { want.push((f.family.clone(), f.weight.0, f.italic, b)); } }
+    let mut have = ctx.data(|d| d.get_temp::<Faces>(egui::Id::new("ao-page-faces"))).unwrap_or_default();
+    have.0.extend(ctx.data(|d| d.get_temp::<Faces>(egui::Id::new("ao-page-faces-pending"))).unwrap_or_default().0);
+    let new: Vec<_> = want.into_iter().filter(|(fam, w, it, _)| !have.0.iter().any(|h| h.0 == fam.to_ascii_lowercase() && h.1 == *w && h.2 == *it)).collect();
+    if new.is_empty() { return false; }
+    let mut defs = ctx.fonts(|f| f.definitions().clone());
+    let behind = defs.families.get(&egui::FontFamily::Proportional).cloned().unwrap_or_default();
+    let mut pending = ctx.data(|d| d.get_temp::<Faces>(egui::Id::new("ao-page-faces-pending"))).unwrap_or_default();
+    for (fam, w, it, bytes) in new {
+        let key = format!("ao-face:{}:{}:{}", fam.to_ascii_lowercase(), w, it);
+        // egui draws a thin space as half a space; a browser draws the font's own thin space
+        let mut tweak = egui::FontTweak::default();
+        if let Some(k) = thin_space_ratio(&bytes) { tweak.thin_space_width = k; }
+        // glyphs as headless Chromium draws them: outlines unhinted, positioned to the subpixel horizontally (measured:
+        // with egui's hinting, light or normal, 0.42% of the parts gallery differs; unhinted, 0.16%)
+        tweak.hinting = Some(false);
+        tweak.subpixel_binning = Some(true);
+        defs.font_data.insert(key.clone(), std::sync::Arc::new(egui::FontData::from_owned((*bytes).clone()).tweak(tweak)));
+        let mut list = vec![key.clone()]; list.extend(behind.iter().cloned());
+        defs.families.insert(egui::FontFamily::Name(key.clone().into()), list);
+        pending.0.push((fam.to_ascii_lowercase(), w, it, key));
+    }
+    // egui takes new fonts at its next pass: the faces are used from then on (promote_faces), never before
+    ctx.set_fonts(defs);
+    ctx.data_mut(|d| d.insert_temp(egui::Id::new("ao-page-faces-pending"), pending));
+    true
+}
+/// faces egui has taken since they were added become usable; true when any did (the pages lay out again)
+fn promote_faces(ctx: &egui::Context) -> bool {
+    let pending = ctx.data(|d| d.get_temp::<Faces>(egui::Id::new("ao-page-faces-pending"))).unwrap_or_default();
+    if pending.0.is_empty() { return false; }
+    let families = ctx.fonts(|f| f.definitions().families.keys().cloned().collect::<Vec<_>>());
+    let (ready, wait): (Vec<_>, Vec<_>) = pending.0.into_iter().partition(|f| families.contains(&egui::FontFamily::Name(f.3.clone().into())));
+    if ready.is_empty() { return false; }
+    ctx.data_mut(|d| { let mut have = d.get_temp::<Faces>(egui::Id::new("ao-page-faces")).unwrap_or_default(); have.0.extend(ready); d.insert_temp(egui::Id::new("ao-page-faces"), have); d.insert_temp(egui::Id::new("ao-page-faces-pending"), Faces(wait)); });
+    true
+}
+thread_local! { static MEASURING: RefCell<Option<egui::Context>> = const { RefCell::new(None) }; }
+/// page p's faces in the context that paints it and the one that measures it (a headless one takes them at once)
+fn faces_for(ctx: &egui::Context, p: usize) {
+    let mut changed = promote_faces(ctx);
+    install_faces(ctx, p);
+    if let Some(m) = MEASURING.with(|m| m.borrow().clone()).filter(|m| m != ctx) {
+        if install_faces(&m, p) { m.run_ui(egui::RawInput::default(), |_| {}).textures_delta.clear(); }
+        changed |= promote_faces(&m);
+    }
+    if changed { with_page(p, |pg| pg.fonts_changed()); ctx.request_repaint(); }
+}
+/// the egui family a computed style's font-family list resolves to in this context
+fn family_of(ctx: &egui::Context, c: &Computed) -> egui::FontFamily {
+    let list = crate::adapters::page_css::family_list(&other(c, "font-family").unwrap_or_default());
+    let faces = ctx.data(|d| d.get_temp::<Faces>(egui::Id::new("ao-page-faces"))).unwrap_or_default();
+    let italic = c.font_style != "normal";
+    for name in &list {
+        let lower = name.to_ascii_lowercase();
+        // CSS font matching: the style first, then the nearest weight (lighter below 400 and heavier above 500 first)
+        let mut cands: Vec<&(String, f64, bool, String)> = faces.0.iter().filter(|f| f.0 == lower).collect();
+        if !cands.is_empty() {
+            if cands.iter().any(|f| f.2 == italic) { cands.retain(|f| f.2 == italic); }
+            let w = c.font_weight;
+            let dist = |x: f64| if x == w { 0.0 } else if (w < 400.0 && x < w) || (w > 500.0 && x > w) { (x - w).abs() } else { 1000.0 + (x - w).abs() };
+            let best = cands.into_iter().min_by(|a, b| dist(a.1).total_cmp(&dist(b.1))).unwrap();
+            return egui::FontFamily::Name(best.3.clone().into());
+        }
+        match lower.as_str() {
+            "monospace" | "ui-monospace" => return egui::FontFamily::Monospace,
+            "serif" | "sans-serif" | "system-ui" | "ui-sans-serif" | "ui-serif" | "-apple-system" | "blinkmacsystemfont" | "cursive" | "fantasy" | "math" | "emoji" => return egui::FontFamily::Proportional,
+            _ if lower.contains("mono") || lower.contains("courier") || lower.contains("consolas") || lower.contains("menlo") => return egui::FontFamily::Monospace,
+            _ => {}
+        }
+    }
+    egui::FontFamily::Proportional
+}
+fn font_of(ctx: &egui::Context, c: &Computed) -> egui::FontId { egui::FontId::new(c.font_size as f32, family_of(ctx, c)) }
+/// the font's thin space (U+2009) as a share of its space
+fn thin_space_ratio(bytes: &[u8]) -> Option<f32> {
+    use skrifa::MetadataProvider;
+    let font = skrifa::FontRef::new(bytes).ok()?;
+    let (map, m) = (font.charmap(), font.glyph_metrics(skrifa::instance::Size::unscaled(), skrifa::instance::LocationRef::default()));
+    let (thin, space) = (m.advance_width(map.map('\u{2009}')?)?, m.advance_width(map.map(' ')?)?);
+    (space > 0.0).then(|| thin / space)
+}
+/// bytes from base64 (standard or URL alphabet, padding ignored)
+pub fn from_base64(t: &str) -> Vec<u8> {
+    let val = |c: u8| -> Option<u32> { Some(match c { b'A'..=b'Z' => c - b'A', b'a'..=b'z' => c - b'a' + 26, b'0'..=b'9' => c - b'0' + 52, b'+' | b'-' => 62, b'/' | b'_' => 63, _ => return None } as u32) };
+    let (mut out, mut acc, mut bits) = (vec![], 0u32, 0);
+    for v in t.bytes().filter_map(val) { acc = (acc << 6) | v; bits += 6; if bits >= 8 { bits -= 8; out.push((acc >> bits) as u8); acc &= (1 << bits) - 1; } }
+    out
+}
+fn job(ctx: &egui::Context, text: &str, c: &Computed, max_width: Option<f64>, colour: Color32) -> egui::text::LayoutJob {
+    let mut j = egui::text::LayoutJob::single_section(text.to_string(), egui::TextFormat { font_id: font_of(ctx, c), color: colour, line_height: c.line_height_px().map(|x| x as f32), extra_letter_spacing: c.letter_spacing.px().unwrap_or(0.0) as f32, ..Default::default() });
     j.wrap.max_width = match max_width { Some(w) if !nowrap(c) => w as f32 + 0.5, _ => f32::INFINITY };
     j
 }
 fn nowrap(c: &Computed) -> bool { matches!(c.white_space.as_str(), "nowrap" | "pre") }
 impl Fonts for EguiFonts {
     fn measure(&self, text: &str, c: &Computed, max_width: Option<f64>) -> (f64, f64) {
-        let g = self.ctx.fonts_mut(|f| f.layout_job(job(text, c, max_width, Color32::BLACK)));
+        // lines break between words only (egui would break inside a word that doesn't fit; a browser lets it overflow,
+        // so min-content is the longest word)
+        let max_width = match max_width {
+            Some(m) if !nowrap(c) && !matches!(other(c, "overflow-wrap").as_deref(), Some("anywhere")) && !matches!(other(c, "word-break").as_deref(), Some("break-all")) => {
+                let longest = text.split_ascii_whitespace().map(|w| { let j = job(&self.ctx, w, c, None, Color32::BLACK); self.ctx.fonts_mut(|f| f.layout_job(j)).size().x as f64 }).fold(0.0, f64::max);
+                Some(m.max(longest))
+            }
+            m => m,
+        };
+        let j = job(&self.ctx, text, c, max_width, Color32::BLACK);
+        let g = self.ctx.fonts_mut(|f| f.layout_job(j));
         let lines = g.rows.iter().filter(|r| r.ends_with_newline || !r.glyphs.is_empty()).count().max(1) as f64;
         let h = c.line_height_px().or_else(|| normal_line_height(&self.ctx, c)).map(|lh| lh * lines).unwrap_or(g.size().y as f64);
         (g.size().x as f64, h)
     }
-    fn content_height(&self, c: &Computed) -> f64 { self.ctx.fonts_mut(|f| f.row_height(&font_of(c))) as f64 }
+    fn content_height(&self, c: &Computed) -> f64 { let id = font_of(&self.ctx, c); self.ctx.fonts_mut(|f| f.row_height(&id)) as f64 }
+    fn ascent_descent(&self, c: &Computed) -> (f64, f64) {
+        let family = font_of(&self.ctx, c).family;
+        let read = self.ctx.fonts_mut(|f| {
+            let defs = f.definitions();
+            let name = defs.families.get(&family)?.first()?;
+            let data = defs.font_data.get(name)?;
+            let font = skrifa::FontRef::from_index((*data.font).as_ref(), data.index).ok()?;
+            use skrifa::raw::TableProvider;
+            // as Blink on Linux: hhea's ascender and descender, each rounded to whole pixels
+            let k = c.font_size / font.head().ok()?.units_per_em() as f64;
+            let hhea = font.hhea().ok()?;
+            Some(((hhea.ascender().to_i16() as f64 * k).round(), (-(hhea.descender().to_i16() as f64) * k).round()))
+        });
+        read.unwrap_or_else(|| { let h = self.content_height(c); (h * 0.8, h * 0.2) })
+    }
+    fn x_height(&self, c: &Computed) -> f64 {
+        let family = font_of(&self.ctx, c).family;
+        self.ctx.fonts_mut(|f| {
+            let defs = f.definitions();
+            let name = defs.families.get(&family)?.first()?;
+            let data = defs.font_data.get(name)?;
+            let font = skrifa::FontRef::from_index((*data.font).as_ref(), data.index).ok()?;
+            use skrifa::raw::TableProvider;
+            let x = font.os2().ok()?.sx_height()? as f64;
+            let upem = font.head().ok()?.units_per_em() as f64;
+            (x > 0.0).then(|| x * c.font_size / upem)
+        }).unwrap_or(c.font_size * 0.5)
+    }
+    fn char_widths(&self, c: &Computed) -> Option<(f64, f64)> {
+        let family = font_of(&self.ctx, c).family;
+        self.ctx.fonts_mut(|f| {
+            let defs = f.definitions();
+            let name = defs.families.get(&family)?.first()?;
+            let data = defs.font_data.get(name)?;
+            let font = skrifa::FontRef::from_index((*data.font).as_ref(), data.index).ok()?;
+            use skrifa::raw::TableProvider;
+            // as Skia gives Blink: the average from OS/2, the widest as the font's bounding box width (head xMax - xMin)
+            let head = font.head().ok()?;
+            let upem = head.units_per_em() as f64;
+            let avg = font.os2().ok()?.x_avg_char_width() as f64;
+            let max = (head.x_max() as f64 - head.x_min() as f64).max(0.0);
+            let k = c.font_size / upem;
+            Some((avg * k, max * k))
+        })
+    }
 }
 /// measure the page's text with this context's fonts from now on (pages lay out again)
 /// egui's fonts with no window yet (a script measuring text before the first frame): a context that has run one
@@ -46,6 +224,7 @@ pub fn headless_fonts() -> Rc<dyn Fonts> {
     let ctx = egui::Context::default();
     // the font atlas it made goes nowhere (no painter): dropped on purpose
     ctx.run_ui(egui::RawInput::default(), |_| {}).textures_delta.clear();
+    MEASURING.with(|m| *m.borrow_mut() = Some(ctx.clone()));
     Rc::new(EguiFonts { ctx })
 }
 /// glyph coverage to alpha as fits the page's canvas: egui's light-mode curve (coverage as it is, as browsers blend
@@ -64,7 +243,7 @@ fn text_coverage_for(ctx: &egui::Context, p: usize) {
 /// line-height: normal as browsers compute it from the font's own metrics: its ascent, descent and line gap at the
 /// font size, each rounded to whole px and added (Blink's rule; egui's own row height keeps fractions)
 fn normal_line_height(ctx: &egui::Context, c: &Computed) -> Option<f64> {
-    let family = font_of(c).family;
+    let family = font_of(ctx, c).family;
     let size = c.font_size as f32;
     let key = egui::Id::new(("ao-normal-line-height", format!("{family:?}"), size.to_bits()));
     if let Some(h) = ctx.data(|d| d.get_temp::<f64>(key)) { return Some(h); }
@@ -80,7 +259,7 @@ fn normal_line_height(ctx: &egui::Context, c: &Computed) -> Option<f64> {
     ctx.data_mut(|d| d.insert_temp(key, h));
     Some(h)
 }
-pub fn use_fonts(ctx: &egui::Context) { dom::set_fonts(Rc::new(EguiFonts { ctx: ctx.clone() })); }
+pub fn use_fonts(ctx: &egui::Context) { MEASURING.with(|m| *m.borrow_mut() = Some(ctx.clone())); dom::set_fonts(Rc::new(EguiFonts { ctx: ctx.clone() })); }
 
 // ---- painting -------------------------------------------------------------------------------------------------------
 fn colour(c: Rgba, opacity: f64) -> Color32 {
@@ -107,8 +286,8 @@ fn split_top(t: &str) -> Vec<String> {
     out.push(cur);
     out.into_iter().map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect()
 }
-/// one box-shadow (x y [blur [spread]] colour, either order) as egui's shadow
-fn shadow_of(t: &str, current: crate::adapters::style::Rgba, op: f64) -> Option<egui::epaint::Shadow> {
+/// one outer box-shadow's offsets, blur radius, spread and colour (CSS lengths in px), or None for an inset one
+fn shadow_parts(t: &str, current: crate::adapters::style::Rgba, op: f64) -> Option<(f32, f32, f32, f32, Color32)> {
     let mut lens = vec![];
     let mut col = None;
     let mut rest = t.trim();
@@ -116,14 +295,73 @@ fn shadow_of(t: &str, current: crate::adapters::style::Rgba, op: f64) -> Option<
         let end = if let Some(i) = rest.find('(').filter(|i| rest[..*i].chars().all(|c| c.is_ascii_alphabetic())) { rest[i..].find(')').map(|j| i + j + 1).unwrap_or(rest.len()) } else { rest.find(char::is_whitespace).unwrap_or(rest.len()) };
         let tok = &rest[..end];
         if tok == "inset" { return None; }
-        if let Some(v) = tok.strip_suffix("px").and_then(|x| x.parse::<f64>().ok()).or_else(|| (tok == "0").then_some(0.0)) { lens.push(v); }
+        if let Some(v) = tok.strip_suffix("px").and_then(|x| x.parse::<f64>().ok()).or_else(|| (tok == "0").then_some(0.0)) { lens.push(v as f32); }
         else if let Some(c) = crate::adapters::style::colour(tok, current) { col = Some(c); }
         rest = rest[end..].trim_start();
     }
     if lens.len() < 2 { return None; }
-    let c = col.unwrap_or(current);
-    let clamp8 = |x: f64| x.round().clamp(-128.0, 127.0) as i8;
-    Some(egui::epaint::Shadow { offset: [clamp8(lens[0]), clamp8(lens[1])], blur: lens.get(2).copied().unwrap_or(0.0).round().clamp(0.0, 255.0) as u8, spread: lens.get(3).copied().unwrap_or(0.0).max(0.0).round().min(255.0) as u8, color: colour(c, op) })
+    Some((lens[0], lens[1], lens.get(2).copied().unwrap_or(0.0).max(0.0), lens.get(3).copied().unwrap_or(0.0), colour(col.unwrap_or(current), op)))
+}
+/// signed distance from p to a rounded rectangle (negative inside), each corner its own radius
+fn rounded_distance(p: Pos2, r: Rect, k: [f32; 4]) -> f32 {
+    let c = r.center();
+    let (qx, qy) = (p.x - c.x, p.y - c.y);
+    let rad = match (qx >= 0.0, qy >= 0.0) { (false, false) => k[0], (true, false) => k[1], (true, true) => k[2], (false, true) => k[3] };
+    let (hx, hy) = (r.width() / 2.0 - rad, r.height() / 2.0 - rad);
+    let (ax, ay) = (qx.abs() - hx, qy.abs() - hy);
+    let outside = (ax.max(0.0).powi(2) + ay.max(0.0).powi(2)).sqrt();
+    outside + ax.max(ay).min(0.0) - rad
+}
+/// erf (Abramowitz and Stegun 7.1.26, error below 1.5e-7)
+fn erf(x: f32) -> f32 {
+    let t = 1.0 / (1.0 + 0.3275911 * x.abs());
+    let y = 1.0 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * (-x * x).exp();
+    if x >= 0.0 { y } else { -y }
+}
+/// an outer box-shadow as CSS draws it: the box's rounded shape moved and grown, blurred by a Gaussian of sigma half
+/// the blur radius, and shown only outside the box's own rounded border box (CSS Backgrounds 3, 7.1); painted as a mesh
+/// of one-pixel cells, so the cut follows the corners and the blur its true curve
+fn paint_shadow(painter: &egui::Painter, rect: Rect, cr: CornerRadius, dx: f32, dy: f32, blur: f32, spread: f32, col: Color32) {
+    let k = [cr.nw as f32, cr.ne as f32, cr.se as f32, cr.sw as f32];
+    let sr = rect.translate(Vec2::new(dx, dy)).expand(spread);
+    if sr.width() <= 0.0 || sr.height() <= 0.0 || col.a() == 0 { return; }
+    // spread grows the radii with the box (and a sharp corner stays sharp)
+    let sk = k.map(|x| if x > 0.0 { (x + spread).max(0.0).min(sr.width().min(sr.height()) / 2.0) } else { 0.0 });
+    let sigma = blur / 2.0;
+    let reach = if sigma > 0.0 { 3.0 * sigma } else { 1.0 };
+    let area = sr.expand(reach + 1.0).intersect(painter.clip_rect());
+    if !area.is_positive() { return; }
+    let (x0, y0) = (area.min.x.floor(), area.min.y.floor());
+    let (nx, ny) = ((area.max.x.ceil() - x0) as usize, (area.max.y.ceil() - y0) as usize);
+    if nx * ny > 400_000 { return; }
+    let unmul = col.to_srgba_unmultiplied();
+    let alpha = |p: Pos2| -> f32 {
+        let d = rounded_distance(p, sr, sk);
+        let shadow = if sigma > 0.0 { 0.5 * (1.0 - erf(d / (sigma * std::f32::consts::SQRT_2))) } else { (0.5 - d).clamp(0.0, 1.0) };
+        let outside = (rounded_distance(p, rect, k) + 0.5).clamp(0.0, 1.0);
+        shadow * outside
+    };
+    let mut mesh = egui::Mesh::default();
+    for j in 0..ny {
+        for i in 0..nx {
+            let (x, y) = (x0 + i as f32, y0 + j as f32);
+            // a cell's colour is its centre's (one value per pixel, as a rasteriser samples it)
+            let a = alpha(Pos2::new(x + 0.5, y + 0.5));
+            if a < 1.0 / 512.0 { continue; }
+            let c = Color32::from_rgba_unmultiplied(unmul[0], unmul[1], unmul[2], (unmul[3] as f32 * a).round() as u8);
+            mesh.add_colored_rect(Rect::from_min_size(Pos2::new(x, y), Vec2::splat(1.0)), c);
+        }
+    }
+    if !mesh.is_empty() { painter.add(egui::Shape::mesh(mesh)); }
+}
+/// a rotated or skewed box: its background and border as the turned rectangle (corner radii and shadows are not
+/// turned yet)
+fn paint_turned(painter: &egui::Painter, o: Pos2, c: &Computed, q: [[f64; 2]; 4], op: f64) {
+    let pts: Vec<Pos2> = q.iter().map(|p| Pos2::new(o.x + p[0] as f32, o.y + p[1] as f32)).collect();
+    let fill = if c.background.a > 0.0 { colour(c.background, op) } else { Color32::TRANSPARENT };
+    let w = c.used_border()[0] as f32;
+    let stroke = if w > 0.0 && c.border_colour(0).a > 0.0 { egui::Stroke::new(w, colour(c.border_colour(0), op)) } else { egui::Stroke::NONE };
+    if fill != Color32::TRANSPARENT || stroke != egui::Stroke::NONE { painter.add(egui::Shape::convex_polygon(pts, fill, stroke)); }
 }
 fn paint_box(painter: &egui::Painter, o: Pos2, c: &Computed, b: &Boxes, op: f64) {
     let rect = rect_of(o, b.border);
@@ -131,7 +369,7 @@ fn paint_box(painter: &egui::Painter, o: Pos2, c: &Computed, b: &Boxes, op: f64)
     // box-shadow: the first listed is on top, so they are painted last to first (inset ones are not drawn yet)
     if let Some(sh) = crate::adapters::page::other(c, "box-shadow").filter(|x| x != "none") {
         for one in split_top(&sh).into_iter().rev() {
-            if let Some(shadow) = shadow_of(&one, c.color, op) { painter.add(shadow.as_shape(rect, cr)); }
+            if let Some((dx, dy, blur, spread, col)) = shadow_parts(&one, c.color, op) { paint_shadow(painter, rect, cr, dx, dy, blur, spread, col); }
         }
     }
     if c.background.a > 0.0 { painter.rect_filled(rect, cr, colour(c.background, op)); }
@@ -147,25 +385,171 @@ fn paint_box(painter: &egui::Painter, o: Pos2, c: &Computed, b: &Boxes, op: f64)
 }
 fn shown_text(t: &str, c: &Computed) -> String {
     let t = if matches!(c.white_space.as_str(), "pre" | "pre-wrap" | "break-spaces") { t.to_string() } else { t.split_ascii_whitespace().collect::<Vec<_>>().join(" ") };
-    match c.text_transform.as_str() { "uppercase" => t.to_uppercase(), "lowercase" => t.to_lowercase(), _ => t }
+    crate::adapters::page::transformed(&t, &c.text_transform)
 }
-fn paint_text(painter: &egui::Painter, o: Pos2, text: &str, c: &Computed, r: [f64; 4], op: f64) {
-    if text.is_empty() || c.visibility == "hidden" { return; }
-    let g = painter.ctx().fonts_mut(|f| f.layout_job(job(text, c, Some(r[2]), colour(c.color, op))));
-    // a line box centres the glyphs' row in its line height
-    let row = g.rows.first().map(|r| r.rect().height() as f64).unwrap_or(0.0);
-    let lh = c.line_height_px().unwrap_or(row);
-    let dy = if c.line_height.ne(&crate::adapters::style::LineHeight::Normal) && g.rows.len() <= 1 { (lh - row) / 2.0 } else { 0.0 };
-    painter.galley(o + Vec2::new(r[0] as f32, (r[1] + dy.max(0.0)) as f32), g, colour(c.color, op));
+/// a style with its text sizes times a transform's scale (a scaled label's glyphs are smaller)
+fn scaled(c: &Computed, s: f64) -> std::borrow::Cow<'_, Computed> {
+    if (s - 1.0).abs() < 1e-6 { return std::borrow::Cow::Borrowed(c); }
+    let mut k = c.clone();
+    k.font_size *= s;
+    if let crate::adapters::style::LineHeight::Px(p) = k.line_height { k.line_height = crate::adapters::style::LineHeight::Px(p * s); }
+    std::borrow::Cow::Owned(k)
+}
+/// a fieldset's border with its rendered legend (HTML rendering 15.3.13): the top side runs through the legend's
+/// middle and stops where the legend is (the notch), whether the legend is seen or not
+fn paint_fieldset(painter: &egui::Painter, o: Pos2, c: &Computed, b: &Boxes, legend: &Boxes, op: f64) {
+    let w = c.used_border();
+    if w[0] <= 0.0 { return; }
+    let shift = ((legend.border[3] - w[0]) / 2.0).max(0.0);
+    let mut moved = *b; moved.border[1] += shift; moved.border[3] -= shift;
+    let rect = rect_of(o, moved.border);
+    let cr = radius_of(c, &moved);
+    let stroke = Stroke::new(w[0] as f32, colour(c.border_colour(0), op));
+    let band = rect.min.y + (w[0] as f32).max(cr.nw.max(cr.ne) as f32);
+    let (gx0, gx1) = (o.x + legend.border[0] as f32, o.x + (legend.border[0] + legend.border[2]) as f32);
+    let clip = painter.clip_rect();
+    for part in [Rect::from_min_max(Pos2::new(clip.min.x, band), clip.max), Rect::from_min_max(clip.min, Pos2::new(gx0, band)), Rect::from_min_max(Pos2::new(gx1, clip.min.y), Pos2::new(clip.max.x, band))] {
+        let part = part.intersect(clip);
+        if part.is_positive() { painter.with_clip_rect(part).rect_stroke(rect, cr, stroke, StrokeKind::Inside); }
+    }
+}
+fn paint_text(painter: &egui::Painter, o: Pos2, text: &str, c: &Computed, r: [f64; 4], op: f64) -> Option<(Pos2, std::sync::Arc<egui::Galley>)> {
+    if text.is_empty() || c.visibility == "hidden" { return None; }
+    if crate::adapters::page::vmode(c) != 0 {
+        // vertical writing (text-orientation: mixed, as Latin text sets): the line laid out along the box's height and
+        // turned a quarter clockwise, its top toward the box's right (vertical-rl) or the line start's block edge
+        let j = job(painter.ctx(), text, c, Some(r[3]), colour(c.color, op));
+        let g = painter.ctx().fonts_mut(|f| f.layout_job(j));
+        let at = text_origin(painter.ctx(), &g, c, Pos2::ZERO, [0.0, 0.0, r[3], r[2]]);
+        let pos = o + Vec2::new((r[0] + r[2]) as f32 - at.y, r[1] as f32 + at.x);
+        painter.add(egui::epaint::TextShape::new(pos, g.clone(), colour(c.color, op)).with_angle(std::f32::consts::FRAC_PI_2));
+        return Some((pos, g));
+    }
+    let mut j = job(painter.ctx(), text, c, Some(r[2]), colour(c.color, op));
+    // text-overflow: ellipsis on a line that can't wrap: cut at the box, ending in "…" (CSS Overflow 3)
+    if nowrap(c) && other(c, "text-overflow").as_deref() == Some("ellipsis") && c.overflow_x != "visible" {
+        j.wrap.max_width = r[2] as f32 + 0.5; j.wrap.max_rows = 1; j.wrap.break_anywhere = true; j.wrap.overflow_character = Some('…');
+    }
+    let g = painter.ctx().fonts_mut(|f| f.layout_job(j));
+    let at = text_origin(painter.ctx(), &g, c, o, r);
+    painter.galley(at, g.clone(), colour(c.color, op));
+    Some((at, g))
+}
+/// where a galley of text goes in the box r (page px, origin o): its first baseline where a browser puts it
+fn text_origin(ctx: &egui::Context, g: &egui::Galley, c: &Computed, o: Pos2, r: [f64; 4]) -> Pos2 {
+    // the first line's baseline where a browser puts it: the line's top, half the leading (line height less the
+    // font's ascent and descent, each rounded to whole pixels as Skia gives them; Blink floors the half), the ascent, on a
+    // whole pixel
+    let fonts = EguiFonts { ctx: ctx.clone() };
+    let (asc, desc) = fonts.ascent_descent(c);
+    let lh = c.line_height_px().or_else(|| normal_line_height(ctx, c)).unwrap_or(asc + desc);
+    let target = (o.y as f64 + r[1] + ((lh - (asc + desc)) / 2.0).floor() + asc).round();
+    let base = g.rows.first().and_then(|row| row.glyphs.first().map(|gl| (row.rect().min.y + gl.pos.y) as f64));
+    let dy = match base { Some(b) => target - o.y as f64 - r[1] - b, None => 0.0 };
+    o + Vec2::new(r[0] as f32, (r[1] + dy) as f32)
+}
+
+thread_local! {
+    /// each text control's horizontal scroll (its inner editor keeps the caret in view), by (page, node)
+    static FIELD_SCROLL: RefCell<HashMap<(usize, usize), f32>> = RefCell::new(HashMap::new());
+    /// the last painted text of each text control: where its galley lies (page px) and the galley, for the caret finder
+    static FIELD_TEXT: RefCell<HashMap<(usize, usize), (Pos2, std::sync::Arc<egui::Galley>, String)>> = RefCell::new(HashMap::new());
+    /// the focused control's caret as last painted: (page, screen rect of the control, screen rect of the caret, password)
+    static CARET: RefCell<Option<(usize, Rect, Rect, bool)>> = const { RefCell::new(None) };
+    /// when the caret last moved (its blink starts over), with what it was: (page, node, value, selection)
+    static BLINK: RefCell<(f64, usize, usize, String, (usize, usize))> = RefCell::new((0.0, 0, 0, String::new(), (0, 0)));
+}
+/// the char index (egui's cursor) of a UTF-16 offset in `v`, and back
+fn char_of(v: &str, u: usize) -> usize { v[..crate::adapters::page::u16_to_byte(v, u)].chars().count() }
+fn u16_of(v: &str, ci: usize) -> usize { v.chars().take(ci).map(char::len_utf16).sum() }
+/// a text control's inside: its value (a password's as bullets) or, empty, its placeholder in the placeholder grey;
+/// the selection behind the text; the caret (1 px, caret-color, blinking each 500 ms as Blink's) when focused.
+/// A single line scrolls sideways to keep the caret in view
+fn paint_field(pt: &egui::Painter, pg: &Page, p: usize, n: usize, c: &Computed, origin: Pos2, inner: [f64; 4], v: String, focused: bool, textarea: bool, op: f64) {
+    let password = pg.attr(n, "type").is_some_and(|t| t.eq_ignore_ascii_case("password"));
+    let shown: String = if password { v.chars().map(|_| '\u{2022}').collect() } else { v.clone() };
+    let line = c.line_height_px().unwrap_or(c.font_size * 1.15);
+    let top = if textarea { inner[1] } else { inner[1] + (inner[3] - line) / 2.0 };
+    let clip = pt.clip_rect().intersect(rect_of(origin, inner));
+    let tp = pt.with_clip_rect(clip);
+    // one line: no wrapping (Blink's inner editor is white-space: pre)
+    let mut one: Computed = c.clone();
+    if !textarea { one.white_space = "pre".into(); }
+    let scroll = if textarea { 0.0 } else { FIELD_SCROLL.with(|s| s.borrow().get(&(p, n)).copied().unwrap_or(0.0)) };
+    if shown.is_empty() {
+        FIELD_TEXT.with(|f| f.borrow_mut().remove(&(p, n)));
+        if let Some(ph) = pg.attr(n, "placeholder").filter(|x| !x.is_empty()) {
+            let mut grey = one.clone();
+            // the browser's ::placeholder colour on a light page (darkGray on a dark one)
+            grey.color = Rgba { r: 117.0, g: 117.0, b: 117.0, a: 1.0 };
+            let _ = paint_text(&tp, origin, &ph.replace('\n', " "), &grey, [inner[0], top, inner[2], line], op);
+        }
+    }
+    let (s0, s1, _) = pg.field_selection(n);
+    let (ca, cb) = (char_of(&v, s0), char_of(&v, s1));
+    // lay the text out first (selection rects go under it)
+    let j = job(pt.ctx(), if shown.is_empty() { " " } else { &shown }, &one, Some(if textarea { inner[2] } else { 1e9 }), colour(c.color, op));
+    let g = pt.ctx().fonts_mut(|f| f.layout_job(j));
+    let caret_x = g.pos_from_cursor(egui::text::CCursor::new(cb)).min.x;
+    // keep the caret inside a single line's box
+    let mut scroll = scroll;
+    if !textarea {
+        let w = inner[2] as f32;
+        if focused { if caret_x - scroll > w - 1.0 { scroll = caret_x - w + 1.0; } if caret_x - scroll < 0.0 { scroll = caret_x; } }
+        scroll = scroll.clamp(0.0, (g.size().x - w + 1.0).max(0.0));
+        FIELD_SCROLL.with(|s| { s.borrow_mut().insert((p, n), scroll); });
+    }
+    // where the text goes: as paint_text puts it (the baseline rule), shifted by the scroll
+    let at = text_origin(pt.ctx(), &g, &one, origin, [inner[0] - scroll as f64, top, inner[2], line]);
+    if !shown.is_empty() {
+        // the selection's highlight under the text
+        if focused && ca != cb {
+            let mut ci = 0;
+            for row in &g.rows {
+                for gl in &row.glyphs {
+                    if ci >= ca && ci < cb { tp.rect_filled(Rect::from_min_max(at + Vec2::new(gl.pos.x, row.rect().min.y), at + Vec2::new(gl.pos.x + gl.advance_width, row.rect().max.y)), 0, Color32::from_rgb(179, 215, 255)); }
+                    ci += 1;
+                }
+                if row.ends_with_newline { ci += 1; }
+            }
+        }
+        tp.galley(at, g.clone(), colour(c.color, op));
+    }
+    FIELD_TEXT.with(|f| { f.borrow_mut().insert((p, n), (Pos2::new(at.x - origin.x, at.y - origin.y), g.clone(), shown.clone())); });
+    if !focused { return; }
+    // the caret: caret-color (auto: the text colour), blinking from its last move
+    let now = pt.ctx().input(|i| i.time);
+    let start = BLINK.with(|b| { let mut b = b.borrow_mut(); if b.1 != p || b.2 != n || b.3 != v || b.4 != (s0, s1) { *b = (now, p, n, v.clone(), (s0, s1)); } b.0 });
+    let cr = g.pos_from_cursor(egui::text::CCursor::new(cb));
+    let caret = Rect::from_min_size(at + Vec2::new(cr.min.x, cr.min.y), Vec2::new(1.0, cr.height().max(line as f32)));
+    CARET.with(|k| *k.borrow_mut() = Some((p, rect_of(origin, inner), caret, password)));
+    let on = (((now - start) / 0.5).floor() as i64) % 2 == 0;
+    let col = other(c, "caret-color").and_then(|x| crate::adapters::style::colour(&x, c.color)).unwrap_or(c.color);
+    if on && ca == cb { tp.rect_filled(caret, 0, colour(col, op)); }
+    pt.ctx().request_repaint_after(std::time::Duration::from_millis(500));
+}
+/// where the caret falls at page point (x, y) in control n, from its text as last painted
+fn caret_in_painted(p: usize, n: usize, x: f64, y: f64) -> Option<usize> {
+    FIELD_TEXT.with(|f| {
+        let f = f.borrow();
+        let (at, g, shown) = f.get(&(p, n))?;
+        let ci = g.cursor_from_pos(Vec2::new(x as f32 - at.x, y as f32 - at.y)).index.0;
+        // the shown text has as many chars as the value (a password's bullets too)
+        let v = with_page(p, |pg| pg.field_value(n));
+        let _ = shown;
+        Some(u16_of(&v, ci))
+    })
 }
 
 /// paint page `p` at `origin` (its viewport's top left) with this painter, clipped to its clip rect
 pub fn paint(painter: &egui::Painter, p: usize, origin: Pos2) { paint_layers(painter, None, p, origin) }
 /// the same, with the elements another UI draws into (portal containers) known: what paints after such a container and
 /// outside it (a floating group, an overlay) goes to `over`, the layer above the drawn-in content, so it still covers it
-fn paint_layers(painter: &egui::Painter, over: Option<&egui::Painter>, p: usize, origin: Pos2) {
+/// `over` holds one painter per drawn-in container, in paint order: what paints after the k-th container (and outside
+/// every container) goes to over[k-1], which lies above the k-th container's content and below the next one's
+fn paint_layers(painter: &egui::Painter, over: Option<&[(usize, egui::Painter)]>, p: usize, origin: Pos2) {
     dom::layout(p);
-    let hosts: Vec<usize> = if over.is_some() { PORTALS.with(|ps| ps.borrow().iter().filter(|x| x.0 == p).map(|x| x.1).collect()) } else { vec![] };
+    let hosts: Vec<usize> = over.map(|o| o.iter().map(|x| x.0).collect()).unwrap_or_default();
     with_page(p, |pg| {
         // the canvas: the root's background, else the body's (CSS propagates it), else white
         let bg = [pg.document_element(), pg.body()].into_iter().flatten().filter_map(|n| pg.computed_now(n)).map(|c| c.background).find(|b| b.a > 0.0).unwrap_or(Rgba { r: 255.0, g: 255.0, b: 255.0, a: 1.0 });
@@ -173,43 +557,137 @@ fn paint_layers(painter: &egui::Painter, over: Option<&egui::Painter>, p: usize,
         // positioned ::before/::after boxes paint after their element's descendants (they are positioned children of
         // it); they wait here until painting leaves the element's subtree
         let mut later: Vec<(usize, usize, egui::Rect, f64)> = vec![];
-        let mut seen_host = false;
+        // outlines paint after their element's descendants (CSS's outline phase), each with its element's clip
+        let mut outlines: Vec<(usize, Rect, CornerRadius, crate::adapters::style::Outline, Rect, f64)> = vec![];
+        let mut seen_host = 0usize;
         let paint_generated = |painter: &egui::Painter, i: usize, clip: egui::Rect, op: f64| {
             let (_, _, gb, gc, text) = &pg.generated[i];
             let pt = painter.with_clip_rect(clip);
-            if gc.visibility != "hidden" { paint_box(&pt, origin, gc, gb, op * gc.opacity); }
+            if gc.visibility != "hidden" {
+                match pg.quads.get(pg.nodes.len() + i).copied().flatten() { Some(q) => paint_turned(&pt, origin, gc, q, op * gc.opacity), None => paint_box(&pt, origin, gc, gb, op * gc.opacity) }
+            }
             let inner = [gb.border[0] + gb.borders[3] + gb.padding[3], gb.border[1] + gb.borders[0] + gb.padding[0], gb.border[2], gb.border[3]];
-            paint_text(&pt, origin, &shown_text(text, gc), gc, inner, op * gc.opacity);
+            let _ = paint_text(&pt, origin, &shown_text(text, gc), gc, inner, op * gc.opacity);
+            // its outline: a ::before/::after has no descendants, so it paints right after the box
+            let ol = crate::adapters::style::outline(gc);
+            if ol.width > 0.0 && gc.visibility != "hidden" { paint_outline(painter, rect_of(origin, gb.border), radius_of(gc, gb), &ol, clip, op * gc.opacity); }
         };
+        // looked up once per frame, not once per element: the drawn-in container each element is inside (the first in
+        // paint order holding it), and each element's own text runs
+        let mut host_at: Vec<Option<usize>> = vec![None; pg.nodes.len()];
+        for (k, h) in hosts.iter().enumerate() {
+            let mut st = vec![*h];
+            while let Some(x) = st.pop() { if host_at[x].is_some() { continue; } host_at[x] = Some(k); st.extend(pg.nodes[x].children.iter().copied()); }
+        }
+        let mut texts_of: std::collections::HashMap<usize, Vec<usize>> = std::collections::HashMap::new();
+        for (i, (t, _)) in pg.text_boxes.iter().enumerate() { if pg.nodes[*t].kind == Kind::Text { if let Some(par) = pg.nodes[*t].parent { texts_of.entry(par).or_default().push(i); } } }
         for n in pg.paint_order() {
             // after a drawn-in container, what lies outside every such container paints above the drawn-in content
-            let inside_host = hosts.iter().any(|h| pg.contains(*h, n));
-            let painter = match over { Some(o) if seen_host && !inside_host => o, _ => painter };
-            if hosts.contains(&n) { seen_host = true; }
+            // inside a container: on the layer its container paints on (below the container's drawn-in content)
+            let host_of = host_at[n];
+            let inside_host = host_of.is_some();
+            let stage = match host_of { Some(k) if inside_host => k, _ => seen_host };
+            let painter = match over { Some(o) if stage > 0 => &o[stage - 1].1, _ => painter };
+            if let Some(k) = hosts.iter().position(|h| *h == n) { seen_host = seen_host.max(k + 1); }
             while let Some(&(owner, i, clip, op)) = later.last() { if pg.contains(owner, n) { break; } later.pop(); paint_generated(painter, i, clip, op); }
+            while let Some(o) = outlines.last() { if pg.contains(o.0, n) { break; } let o = outlines.pop().unwrap(); paint_outline(painter, o.1, o.2, &o.3, o.4, o.5); }
+            // a display: contents element has no box of its own; its text runs paint in its style
+            if let (Some(c), None) = (pg.computed_now(n), pg.boxes_now(n)) {
+                if c.display == "contents" && c.visibility != "hidden" {
+                    let op = opacity(pg, n);
+                    for (t, r) in &pg.text_boxes { if pg.nodes[*t].parent == Some(n) && pg.nodes[*t].kind == Kind::Text { let _ = paint_text(painter, origin, &shown_text(&pg.nodes[*t].text, &c), &c, *r, op); } }
+                }
+                continue;
+            }
             let (Some(c), Some(b)) = (pg.computed_now(n), pg.boxes_now(n)) else { continue };
             if pg.nodes[n].svg && pg.nodes[n].tag != "svg" { continue; }
             let op = opacity(pg, n);
             if op <= 0.0 { continue; }
             let clip = b.clip.map(|r| rect_of(origin, r).intersect(painter.clip_rect())).unwrap_or(painter.clip_rect());
             let pt = painter.with_clip_rect(clip);
-            if c.visibility != "hidden" { paint_box(&pt, origin, c, &b, op); }
+            let ol = crate::adapters::style::outline(c);
+            if ol.width > 0.0 && c.visibility != "hidden" { outlines.push((n, rect_of(origin, b.border), radius_of(c, &b), ol, clip, op)); }
+            // a fieldset's rendered legend notches its top border
+            let legend = if pg.nodes[n].tag == "fieldset" { pg.nodes[n].children.iter().copied().find(|k| pg.nodes[*k].kind == Kind::Element && pg.nodes[*k].tag == "legend").and_then(|k| pg.boxes_now(k)) } else { None };
+            if c.visibility != "hidden" {
+                match legend {
+                    Some(lb) => { let mut plain = c.clone(); plain.border_width = [0.0; 4]; paint_box(&pt, origin, &plain, &b, op); paint_fieldset(&pt, origin, c, &b, &lb, op); }
+                    None => match pg.quads.get(n).copied().flatten() { Some(q) => paint_turned(&pt, origin, c, q, op), None => paint_box(&pt, origin, c, &b, op) },
+                }
+            }
+            // a text field's value, in its content box, one line centred (the browser's inner editor)
+            let textarea = pg.nodes[n].tag == "textarea";
+            if (textarea || matches!(pg.nodes[n].tag.as_str(), "input" | "select")) && c.visibility != "hidden" && !matches!(pg.attr(n, "type").unwrap_or("text"), "checkbox" | "radio" | "hidden" | "range" | "color" | "file" | "image" | "submit" | "button" | "reset") {
+                let types = crate::adapters::page::types_text(&pg.nodes[n]);
+                let value = if types { Some(pg.field_value(n)) }
+                    else if pg.nodes[n].tag == "select" { crate::adapters::page::option_texts(&pg.nodes, n).into_iter().next() }
+                    else { pg.attr(n, "value").map(str::to_string) };
+                let focused = types && pg.holder("focus") == Some(n);
+                if types {
+                    // a text control: its value (bullets for a password), its selection, its caret when focused
+                    let inner = [b.border[0] + b.borders[3] + b.padding[3], b.border[1] + b.borders[0] + b.padding[0], b.border[2] - b.borders[1] - b.borders[3] - b.padding[1] - b.padding[3], b.border[3] - b.borders[0] - b.borders[2] - b.padding[0] - b.padding[2]];
+                    paint_field(&pt, pg, p, n, c, origin, inner, value.unwrap_or_default(), focused, textarea, op);
+                } else if let Some(v) = value.filter(|v| !v.is_empty()) {
+                    let v = v.as_str();
+                    let inner = [b.border[0] + b.borders[3] + b.padding[3], b.border[1] + b.borders[0] + b.padding[0], b.border[2] - b.borders[1] - b.borders[3] - b.padding[1] - b.padding[3], b.border[3] - b.borders[0] - b.borders[2] - b.padding[0] - b.padding[2]];
+                    let line = c.line_height_px().unwrap_or(c.font_size * 1.15);
+                    let top = if textarea { inner[1] } else { inner[1] + (inner[3] - line) / 2.0 };
+                    paint_text(&pt, origin, &shown_text(v, c), c, [inner[0], top, inner[2], line], op);
+                }
+            }
             if pg.nodes[n].svg { if c.visibility != "hidden" { paint_svg(&pt, pg, n, &b, origin, op); } continue; }
-            for (i, g) in pg.generated.iter().enumerate() {
-                if g.0 != n { continue; }
+            let from = pg.generated.partition_point(|g| g.0 < n);
+            for (i, g) in pg.generated.iter().enumerate().skip(from) {
+                if g.0 != n { break; }
                 if g.3.position == "static" { paint_generated(painter, i, clip, op); } else { later.push((n, i, clip, op)); }
             }
             // this element's own text runs (their clip is the element's content clip when it scrolls or hides overflow)
             let own_clip = if c.overflow_x != "visible" || c.overflow_y != "visible" { clip.intersect(rect_of(origin, [b.border[0] + b.borders[3], b.border[1] + b.borders[0], b.border[2] - b.borders[1] - b.borders[3], b.border[3] - b.borders[0] - b.borders[2]])) } else { clip };
             let tp = painter.with_clip_rect(own_clip);
-            for (t, r) in &pg.text_boxes {
-                if pg.nodes[*t].parent != Some(n) || pg.nodes[*t].kind != Kind::Text { continue; }
-                paint_text(&tp, origin, &shown_text(&pg.nodes[*t].text, c), c, *r, op);
+            for &i in texts_of.get(&n).map(|v| v.as_slice()).unwrap_or(&[]) {
+                let (t, r) = &pg.text_boxes[i];
+                let sc = pg.scales.get(n).copied().unwrap_or(1.0);
+                // an ellipsis cuts the run at the element's content box
+                let mut rr = *r;
+                if other(c, "text-overflow").as_deref() == Some("ellipsis") { rr[2] = rr[2].min(b.border[0] + b.border[2] - b.borders[1] - b.padding[1] - rr[0]).max(0.0); }
+                let _ = paint_text(&tp, origin, &shown_text(&pg.nodes[*t].text, c), &scaled(c, sc), rr, op);
             }
         }
-        let last = match over { Some(o) if seen_host => o, _ => painter };
+        let last = match over { Some(o) if seen_host > 0 => &o[seen_host - 1].1, _ => painter };
         while let Some((_, i, clip, op)) = later.pop() { paint_generated(last, i, clip, op); }
+        while let Some(o) = outlines.pop() { paint_outline(last, o.1, o.2, &o.3, o.4, o.5); }
     });
+}
+/// an outline around a border box, outside it by its offset: solid, dashed, dotted and double as borders draw them;
+/// auto as Blink's focus ring (its colour 2 px, a 1 px white ring inside it, the corners following the box's radius)
+fn paint_outline(painter: &egui::Painter, rect: Rect, cr: CornerRadius, o: &crate::adapters::style::Outline, clip: Rect, op: f64) {
+    let pt = painter.with_clip_rect(clip);
+    let out = o.offset as f32;
+    let grow = |r: Rect, k: f32| r.expand(k);
+    let round = |k: f32| { let f = |x: u8| ((x as f32 + k).max(0.0)).round().min(255.0) as u8; CornerRadius { nw: f(cr.nw), ne: f(cr.ne), sw: f(cr.sw), se: f(cr.se) } };
+    let col = colour(o.color, op);
+    match o.style.as_str() {
+        "auto" => {
+            // Blink: the ring's colour, 2 px wide, just outside the offset box, a 1 px white ring inside it
+            let w = o.width.max(2.0) as f32;
+            pt.rect_stroke(grow(rect, out), round(out), Stroke::new(1.0, colour(Rgba { r: 255.0, g: 255.0, b: 255.0, a: 1.0 }, op)), StrokeKind::Outside);
+            pt.rect_stroke(grow(rect, out + 1.0), round(out + 1.0), Stroke::new(w, col), StrokeKind::Outside);
+        }
+        "double" if o.width >= 3.0 => {
+            let third = (o.width / 3.0) as f32;
+            pt.rect_stroke(grow(rect, out), round(out), Stroke::new(third, col), StrokeKind::Outside);
+            pt.rect_stroke(grow(rect, out + o.width as f32 - third), round(out + o.width as f32 - third), Stroke::new(third, col), StrokeKind::Outside);
+        }
+        "dashed" | "dotted" => {
+            let w = o.width as f32;
+            let r = grow(rect, out + w / 2.0);
+            let (dash, gap) = if o.style == "dotted" { (w, w) } else { (3.0 * w, 3.0 * w) };
+            let corners = [r.left_top(), r.right_top(), r.right_bottom(), r.left_bottom(), r.left_top()];
+            for k in 0..4 { pt.extend(egui::Shape::dashed_line(&[corners[k], corners[k + 1]], Stroke::new(w, col), dash, gap)); }
+        }
+        "none" | "hidden" => {}
+        _ => { pt.rect_stroke(grow(rect, out), round(out), Stroke::new(o.width as f32, col), StrokeKind::Outside); }
+    }
 }
 
 // ---- portals: another UI drawing into a page element ----------------------------------------------------------------
@@ -218,13 +696,19 @@ thread_local! {
     static SHOWN: RefCell<Vec<(usize, Pos2, egui::LayerId, Rect)>> = const { RefCell::new(Vec::new()) };
     /// the page elements another UI has drawn into: (page, node)
     static PORTALS: RefCell<Vec<(usize, usize)>> = const { RefCell::new(Vec::new()) };
+    /// each drawn-in element's own layer, as the page last stacked them: (page, node, layer)
+    static PORTAL_LAYERS: RefCell<Vec<(usize, usize, egui::LayerId)>> = const { RefCell::new(Vec::new()) };
 }
+/// whether another UI draws into node n of page p (a portal host): the node is not freed while it does
+pub fn points_at(p: usize, n: usize) -> bool { PORTALS.with(|ps| ps.borrow().iter().any(|x| *x == (p, n))) || PORTAL_LAYERS.with(|ls| ls.borrow().iter().any(|x| x.0 == p && x.1 == n)) }
 /// draw another UI's content (a portal's children: React's createPortal, Vue's Teleport ...) into a page element: in
 /// the element's content box, clipped as the element's own content is, above the page and below whatever the page
 /// paints over that element afterwards. None when `container` is not a shown page's element (the caller draws in place).
 pub fn draw_portal<T>(ui: &mut egui::Ui, container: &crate::rt::V, draw: impl FnOnce(&mut egui::Ui) -> T) -> Option<T> {
     let (p, n) = dom::node_of(container)?;
     let (origin, layer, page_rect) = SHOWN.with(|sh| sh.borrow().iter().find(|x| x.0 == p).map(|x| (x.1, x.2, x.3)))?;
+    // this element's own layer when the page has stacked it (one per drawn-in element, in paint order), else the first
+    let layer = PORTAL_LAYERS.with(|ls| ls.borrow().iter().find(|x| x.0 == p && x.1 == n).map(|x| x.2)).unwrap_or(layer);
     dom::layout(p);
     let (b, clip, hides) = with_page(p, |pg| { let b = pg.boxes_now(n)?; let c = pg.computed_now(n)?; Some((b, b.clip, c.overflow_x != "visible" || c.overflow_y != "visible")) })?;
     PORTALS.with(|ps| { let mut ps = ps.borrow_mut(); if !ps.contains(&(p, n)) { ps.push((p, n)); } });
@@ -233,6 +717,15 @@ pub fn draw_portal<T>(ui: &mut egui::Ui, container: &crate::rt::V, draw: impl Fn
     let padding_box = rect_of(origin, [b.border[0] + b.borders[3], b.border[1] + b.borders[0], b.border[2] - b.borders[1] - b.borders[3], b.border[3] - b.borders[0] - b.borders[2]]);
     let clip = clip.map(|r| rect_of(origin, r)).unwrap_or(page_rect).intersect(page_rect);
     let clip = if hides { clip.intersect(padding_box) } else { clip };
+    // the layer is an area egui knows (where it shows, that it takes input), so the pointer over it is over this layer:
+    // what is drawn in it hovers, scrolls and drags (egui finds a widget's layer under the pointer before it lets it)
+    // ... but only where the page shows this element on top: where another element paints over it (a floating group's
+    // header over a docked panel), the pointer belongs to the page there, as a browser's hit-test gives it
+    let on_top = match ui.ctx().input(|i| i.pointer.latest_pos()) {
+        Some(pos) if clip.contains(pos) => { page_input::target_at(p, (pos.x - origin.x) as f64, (pos.y - origin.y) as f64).is_none_or(|e| with_page(p, |pg| pg.composed_contains(n, e))) }
+        _ => true,
+    };
+    if layer != ui.layer_id() { ui.ctx().memory_mut(|m| m.areas_mut().set_state(layer, egui::AreaState { pivot_pos: Some(clip.min), pivot: egui::Align2::LEFT_TOP, size: Some(clip.size()), interactable: on_top, last_became_visible_at: None })); }
     let r = ui.scope_builder(egui::UiBuilder::new().layer_id(layer).max_rect(content).id_salt(("ao-portal", p, n)), |ui| { ui.set_clip_rect(clip); draw(ui) });
     Some(r.inner)
 }
@@ -241,7 +734,7 @@ fn page_portal(ui: &mut egui::Ui, c: &crate::rt::V, kids: &[crate::adapters::rea
     draw_portal(ui, c, |ui| crate::adapters::egui::draw_nodes(ui, kids))
 }
 /// forget the drawn-in elements of a page (it was reset, or its window closed)
-pub fn forget_portals(p: Option<usize>) { PORTALS.with(|ps| ps.borrow_mut().retain(|x| p.is_some_and(|p| x.0 != p))); SHOWN.with(|sh| sh.borrow_mut().retain(|x| p.is_some_and(|p| x.0 != p))); }
+pub fn forget_portals(p: Option<usize>) { PORTALS.with(|ps| ps.borrow_mut().retain(|x| p.is_some_and(|p| x.0 != p))); PORTAL_LAYERS.with(|ls| ls.borrow_mut().retain(|x| p.is_some_and(|p| x.0 != p))); SHOWN.with(|sh| sh.borrow_mut().retain(|x| p.is_some_and(|p| x.0 != p))); }
 
 // ---- SVG ------------------------------------------------------------------------------------------------------------
 /// the SVG rasters one egui context has loaded, by their shapes' hash
@@ -252,6 +745,10 @@ struct SvgTextures(HashMap<u64, egui::TextureHandle>);
 struct Fill { polys: Vec<Vec<(f64, f64)>>, colour: [u8; 4], even_odd: bool }
 
 fn paint_svg(painter: &egui::Painter, pg: &Page, root: usize, b: &Boxes, origin: Pos2, op: f64) {
+    // a turned svg (transform: rotate ...): its picture is drawn at its own size and mapped onto its turned corners
+    let quad = pg.quads.get(root).copied().flatten();
+    let own;
+    let b = match quad { Some(q) => { let d = |a: [f64; 2], c: [f64; 2]| ((c[0] - a[0]).powi(2) + (c[1] - a[1]).powi(2)).sqrt(); own = Boxes { border: [0.0, 0.0, d(q[0], q[1]), d(q[0], q[3])], ..*b }; &own } None => b };
     let ppp = painter.ctx().pixels_per_point() as f64;
     let (w, h) = ((b.border[2] * ppp).ceil() as usize, (b.border[3] * ppp).ceil() as usize);
     if w == 0 || h == 0 || w * h > 4_000_000 { return; }
@@ -268,8 +765,17 @@ fn paint_svg(painter: &egui::Painter, pg: &Page, root: usize, b: &Boxes, origin:
         ctx.data_mut(|d| { let c = d.get_temp_mut_or_default::<SvgTextures>(cache_id); if c.0.len() > 512 { c.0.clear(); } c.0.insert(key, handle.clone()); });
         handle
     });
+    let tint = Color32::from_white_alpha((op * 255.0).round() as u8);
+    if let Some(q) = quad {
+        let mut mesh = egui::Mesh::with_texture(tex.id());
+        let uv = [Pos2::new(0.0, 0.0), Pos2::new(1.0, 0.0), Pos2::new(1.0, 1.0), Pos2::new(0.0, 1.0)];
+        for i in 0..4 { mesh.vertices.push(egui::epaint::Vertex { pos: origin + Vec2::new(q[i][0] as f32, q[i][1] as f32), uv: uv[i], color: tint }); }
+        mesh.indices.extend_from_slice(&[0, 1, 2, 0, 2, 3]);
+        painter.add(egui::Shape::mesh(mesh));
+        return;
+    }
     let rect = Rect::from_min_size(origin + Vec2::new(b.border[0] as f32, b.border[1] as f32), Vec2::new(w as f32 / ppp as f32, h as f32 / ppp as f32));
-    painter.image(tex.id(), rect, Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::from_white_alpha((op * 255.0).round() as u8));
+    painter.image(tex.id(), rect, Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), tint);
 }
 
 /// an svg's shapes as fills in its own device pixels (viewBox scaled to its box, as page.rs places their boxes)
@@ -465,6 +971,11 @@ pub fn input(ctx: &egui::Context, p: usize, origin: Pos2, pointer: bool, keys: b
     let events = ctx.input(|i| i.events.clone());
     let at = |pos: Pos2| ((pos.x - origin.x) as f64, (pos.y - origin.y) as f64);
     if !pointer { page_input::pointer_leave(p)?; }
+    // a finger or a mouse: touch input comes with egui's Touch events beside the pointer ones
+    if events.iter().any(|e| matches!(e, egui::Event::Touch { .. })) { page_input::set_touch(p, true); }
+    // back to a mouse only on a hover move (no button down, no touch): a finger can't hover, so a moving finger's
+    // synthesized pointer events never flip it back
+    else if !ctx.input(|i| i.pointer.any_down()) && events.iter().any(|e| matches!(e, egui::Event::PointerMoved(_))) { page_input::set_touch(p, false); }
     for e in events {
         let is_pointer = matches!(e, egui::Event::PointerMoved(_) | egui::Event::PointerButton { .. } | egui::Event::MouseWheel { .. } | egui::Event::PointerGone);
         if is_pointer && !pointer { continue; }
@@ -480,8 +991,24 @@ pub fn input(ctx: &egui::Context, p: usize, origin: Pos2, pointer: bool, keys: b
                 let k = match unit { egui::MouseWheelUnit::Line => 40.0, egui::MouseWheelUnit::Page => 400.0, _ => 1.0 };
                 if let Some(pos) = ctx.input(|i| i.pointer.latest_pos()) { let (x, y) = at(pos); page_input::wheel(p, x, y, -delta.x as f64 * k, -delta.y as f64 * k)?; }
             }
-            egui::Event::Key { key, pressed: true, modifiers, .. } if keys => { page_input::key(p, &key_name(key, modifiers.shift), [modifiers.ctrl, modifiers.shift, modifiers.alt, modifiers.mac_cmd])?; }
+            egui::Event::Key { key, pressed, repeat, modifiers, .. } if keys => {
+                let m = [modifiers.ctrl, modifiers.shift, modifiers.alt, modifiers.mac_cmd];
+                if pressed { page_input::key_down(p, &key_name(key, modifiers.shift), m, repeat)?; } else { page_input::key_up(p, &key_name(key, modifiers.shift), m)?; }
+            }
+            // the text a key typed, what the clipboard gives, and an input method's composition
+            egui::Event::Text(t) if keys => { crate::adapters::page_edit::type_text(p, &t)?; }
+            egui::Event::Paste(t) if keys => { crate::adapters::page_edit::paste(p, &t)?; }
+            egui::Event::Copy if keys => { if let Some(t) = crate::adapters::page_edit::copy(p, false)? { ctx.copy_text(t); } }
+            egui::Event::Cut if keys => { if let Some(t) = crate::adapters::page_edit::copy(p, true)? { ctx.copy_text(t); } }
+            egui::Event::Ime(ime) if keys => match ime {
+                egui::ImeEvent::Preedit { text, .. } if text.is_empty() => crate::adapters::page_edit::end_composition(p)?,
+                egui::ImeEvent::Preedit { text, .. } => crate::adapters::page_edit::compose(p, &text)?,
+                egui::ImeEvent::Commit(t) => crate::adapters::page_edit::commit(p, &t)?,
+                egui::ImeEvent::DeleteSurrounding { before_chars, after_chars } => crate::adapters::page_edit::delete_surrounding(p, before_chars, after_chars)?,
+                _ => {}
+            },
             egui::Event::PointerGone => { page_input::pointer_cancel(p)?; }
+            egui::Event::AccessKitActionRequest(req) => accesskit_action(&req)?,
             _ => {}
         }
     }
@@ -508,6 +1035,7 @@ pub fn show(ui: &mut egui::Ui, p: usize) -> egui::Response {
     dom::set_viewport(p, rect.width() as f64, rect.height() as f64, ui.ctx().pixels_per_point() as f64);
     let ctx = ui.ctx().clone();
     text_coverage_for(&ctx, p);
+    faces_for(&ctx, p);
     let pointer = resp.contains_pointer() || page_input::holds_pointer(p);
     if resp.clicked() || resp.drag_started() { resp.request_focus(); }
     if let Err(e) = input(&ctx, p, rect.min, pointer, resp.has_focus() || resp.contains_pointer()).and_then(|_| page_input::frame(p)) {
@@ -521,21 +1049,112 @@ pub fn show(ui: &mut egui::Ui, p: usize) -> egui::Response {
     ctx.set_sublayer(portal, over);
     SHOWN.with(|sh| { let mut sh = sh.borrow_mut(); sh.retain(|x| x.0 != p); sh.push((p, rect.min, portal, rect)); });
     let clip = ui.clip_rect().intersect(rect);
-    paint_layers(&ui.painter_at(rect), Some(&egui::Painter::new(ctx.clone(), over, clip)), p, rect.min);
+    // one drawn-in layer per container, in paint order, each followed by the layer for what paints after it:
+    // base, portal 1, over 1, portal 2, over 2 ... so a later container's own boxes stay under its content
+    dom::layout(p);
+    let hosts: Vec<usize> = with_page(p, |pg| { let order = pg.paint_order(); let at: std::collections::HashMap<usize, usize> = order.iter().enumerate().map(|(i, n)| (*n, i)).collect();
+        // a container that left the page is no longer drawn into (one that comes back is drawn into again)
+        PORTALS.with(|ps| ps.borrow_mut().retain(|x| x.0 != p || pg.is_connected(x.1)));
+        let mut hs: Vec<usize> = PORTALS.with(|ps| ps.borrow().iter().filter(|x| x.0 == p).map(|x| x.1).collect()); hs.retain(|h| at.contains_key(h)); hs.sort_by_key(|h| at[h]); hs });
+    let (mut below, mut overs) = (portal, vec![]);
+    PORTAL_LAYERS.with(|ls| ls.borrow_mut().retain(|x| x.0 != p));
+    for (k, h) in hosts.iter().enumerate() {
+        let host_layer = if k == 0 { portal } else { let l = egui::LayerId::new(base.order, base.id.with(("ao-page-portal", p, k))); ctx.set_sublayer(below, l); l };
+        let over_k = if k == 0 { over } else { let l = egui::LayerId::new(base.order, base.id.with(("ao-page-over", p, k))); ctx.set_sublayer(host_layer, l); l };
+        PORTAL_LAYERS.with(|ls| ls.borrow_mut().push((p, *h, host_layer)));
+        overs.push((*h, egui::Painter::new(ctx.clone(), over_k, clip)));
+        below = over_k;
+    }
+    // the caret finder for presses in text controls: the text as painted
+    crate::adapters::page_edit::set_caret_at(caret_in_painted);
+    CARET.with(|k| { let mut k = k.borrow_mut(); if k.is_some_and(|x| x.0 == p) { *k = None; } });
+    paint_layers(&ui.painter_at(rect), Some(&overs), p, rect.min);
+    // a focused text control asks the platform for text input there (the on-screen keyboard, an input method's window)
+    if resp.has_focus() || page_input::holds_pointer(p) || crate::adapters::page_edit::focused_field(p).is_some() {
+        if let Some((_, r, caret, password)) = CARET.with(|k| *k.borrow()).filter(|x| x.0 == p) {
+            ctx.output_mut(|o| o.ime = Some(egui::output::IMEOutput { purpose: if password { egui::IMEPurpose::Password } else { egui::IMEPurpose::Normal }, rect: r, cursor_rect: caret, should_interrupt_composition: false }));
+        }
+    }
     if let Some(pos) = ctx.input(|i| i.pointer.hover_pos()).filter(|q| rect.contains(*q)) {
         let (x, y) = ((pos.x - rect.min.x) as f64, (pos.y - rect.min.y) as f64);
         let c = with_page(p, |pg| { let f = dom::fonts(); pg.element_from_point(x, y, &*f).and_then(|n| pg.computed_now(n).and_then(|c| other(c, "cursor"))) });
         if let Some(c) = c { ctx.set_cursor_icon(cursor(&c)); }
     }
+    accesskit_tree(&ctx, p, resp.id, rect.min);
     if dom::has_pending() { ctx.request_repaint(); }
     resp
 }
 
+thread_local! {
+    /// the AccessKit node of each page element written this frame: (page, node) by node id
+    static AX_IDS: RefCell<std::collections::HashMap<egui::accesskit::NodeId, (usize, usize)>> = RefCell::new(Default::default());
+}
+/// the page's accessibility tree (page_ax) written into egui's AccessKit tree under the page's own node, when a screen
+/// reader (or a test) has AccessKit on: roles, names, values, states and bounds; buttons and links take Click, what
+/// takes focus takes Focus
+fn accesskit_tree(ctx: &egui::Context, p: usize, page_id: egui::Id, o: Pos2) {
+    use egui::accesskit::{Action, Role, Toggled};
+    if ctx.accesskit_node_builder(page_id, |_| ()).is_none() { return; }
+    let nodes = with_page(p, |pg| crate::adapters::page_ax::tree(pg));
+    let id_of = |i: usize| if i == 0 { page_id } else { page_id.with(("ax", nodes[i].node, nodes[i].role)) };
+    let ids: Vec<egui::Id> = (0..nodes.len()).map(id_of).collect();
+    let ours: std::collections::HashSet<egui::accesskit::NodeId> = ids.iter().skip(1).map(|i| i.accesskit_id()).collect();
+    AX_IDS.with(|m| { let mut m = m.borrow_mut(); m.retain(|_, v| v.0 != p); for (i, n) in nodes.iter().enumerate().skip(1) { m.insert(ids[i].accesskit_id(), (p, n.node)); } });
+    for (i, x) in nodes.iter().enumerate() {
+        let role = match x.role {
+            "document" => Role::Document, "StaticText" => Role::Label, "button" => Role::Button, "link" => Role::Link, "checkbox" => Role::CheckBox,
+            "radio" => Role::RadioButton, "switch" => Role::Switch, "tab" => Role::Tab, "tablist" => Role::TabList, "tabpanel" => Role::TabPanel,
+            "textbox" => if with_page(p, |pg| pg.nodes[x.node].tag == "textarea") { Role::MultilineTextInput } else { Role::TextInput }, "searchbox" => Role::SearchInput,
+            "combobox" => Role::ComboBox, "listbox" => Role::ListBox, "option" => Role::ListBoxOption, "list" => Role::List, "listitem" => Role::ListItem,
+            "heading" => Role::Heading, "img" => Role::Image, "dialog" => Role::Dialog, "alertdialog" => Role::AlertDialog, "menu" => Role::Menu, "menubar" => Role::MenuBar,
+            "menuitem" => Role::MenuItem, "menuitemcheckbox" => Role::MenuItemCheckBox, "menuitemradio" => Role::MenuItemRadio, "slider" => Role::Slider,
+            "spinbutton" => Role::SpinButton, "progressbar" => Role::ProgressIndicator, "meter" => Role::Meter, "separator" => Role::Splitter, "toolbar" => Role::Toolbar,
+            "tooltip" => Role::Tooltip, "tree" => Role::Tree, "treeitem" => Role::TreeItem, "grid" | "treegrid" => Role::Grid, "table" => Role::Table, "row" => Role::Row,
+            "cell" | "gridcell" => Role::Cell, "columnheader" => Role::ColumnHeader, "rowheader" => Role::RowHeader, "rowgroup" => Role::RowGroup, "group" | "radiogroup" => Role::Group,
+            "navigation" => Role::Navigation, "main" => Role::Main, "banner" => Role::Banner, "contentinfo" => Role::ContentInfo, "complementary" => Role::Complementary,
+            "region" => Role::Region, "form" => Role::Form, "article" => Role::Article, "paragraph" => Role::Paragraph, "figure" => Role::Figure, "status" => Role::Status,
+            "alert" => Role::Alert, "log" => Role::Log, "timer" => Role::Timer, "scrollbar" => Role::ScrollBar, "search" => Role::Search, "note" => Role::Note,
+            "term" => Role::Term, "definition" => Role::Definition, "application" => Role::Application, "feed" => Role::Feed, "math" => Role::Math, "marquee" => Role::Marquee,
+            _ => Role::GenericContainer,
+        };
+        let kids: Vec<egui::accesskit::NodeId> = x.children.iter().map(|k| ids[*k].accesskit_id()).collect();
+        let b = x.bounds;
+        ctx.accesskit_node_builder(ids[i], |nd| {
+            if i > 0 { nd.set_role(role); } else { nd.set_role(Role::Document); }
+            if !x.name.is_empty() { nd.set_label(x.name.clone()); }
+            if let Some(v) = &x.value { nd.set_value(v.clone()); }
+            if let Some(l) = x.level { nd.set_level(l); }
+            if let Some(c) = x.checked { nd.set_toggled(if c { Toggled::True } else { Toggled::False }); }
+            if let Some(s) = x.selected { nd.set_selected(s); }
+            if let Some(e) = x.expanded { nd.set_expanded(e); }
+            if x.disabled { nd.set_disabled(); }
+            if i > 0 { nd.set_bounds(egui::accesskit::Rect { x0: o.x as f64 + b[0], y0: o.y as f64 + b[1], x1: o.x as f64 + b[0] + b[2], y1: o.y as f64 + b[1] + b[3] }); }
+            if x.focusable && !x.disabled { nd.add_action(Action::Focus); }
+            if !x.disabled && matches!(x.role, "button" | "link" | "checkbox" | "radio" | "switch" | "tab" | "menuitem" | "menuitemcheckbox" | "menuitemradio" | "option" | "treeitem") { nd.add_action(Action::Click); }
+            nd.set_children(kids);
+        });
+    }
+    // each node above was first put under the tree's root (it had no parent yet): it belongs under its page node
+    ctx.accesskit_node_builder(egui::accesskit_root_id(), |r| { let keep: Vec<_> = r.children().iter().copied().filter(|c| !ours.contains(c)).collect(); r.set_children(keep); });
+}
+/// a screen reader's action on a page element: Click clicks it as Element.click() does, Focus focuses it
+fn accesskit_action(req: &egui::accesskit::ActionRequest) -> Result<(), crate::rt::V> {
+    let Some((p, n)) = AX_IDS.with(|m| m.borrow().get(&req.target_node).copied()) else { return Ok(()) };
+    match req.action {
+        egui::accesskit::Action::Click => { if let Some(r) = dom::method(&dom::node_value(p, n), "click", &[]) { r?; } }
+        egui::accesskit::Action::Focus => dom::focus(p, Some(n))?,
+        _ => {}
+    }
+    Ok(())
+}
+
 /// a picture of page 0 and the windows it opened (w x h points) painted by egui, as egui.rs answers pictures (meshes + textures a host paints)
 pub fn picture(w: f32, h: f32, only: Option<usize>) -> Result<crate::rt::V, crate::rt::V> {
-    let mut first = true;
+    let mut frame = 0;
     crate::adapters::egui::picture_of(w, h, 2, |ui| {
-        if std::mem::take(&mut first) { use_fonts(ui.ctx()); }
+        // fonts given as faces take effect a pass after they are set: the second pass measures again with them
+        if frame < 2 { use_fonts(ui.ctx()); }
+        frame += 1;
         // the whole screen, not the root Ui's inset
         let screen = ui.ctx().content_rect();
         ui.scope_builder(egui::UiBuilder::new().max_rect(screen), |ui| match only {
@@ -549,6 +1168,67 @@ pub fn picture(w: f32, h: f32, only: Option<usize>) -> Result<crate::rt::V, crat
 #[cfg(test)]
 mod portal_tests {
     use super::*;
+    /// the page's elements reach egui's AccessKit tree under the page's node (roles, names, states), and a screen
+    /// reader's Click clicks the element
+    #[test]
+    fn page_elements_reach_the_accesskit_tree_and_take_its_actions() {
+        dom::reset();
+        let btn = with_page(0, |pg| {
+            let body = pg.body().unwrap();
+            for x in pg.parse_fragment(r#"<div role="tablist"><div role="tab" aria-selected="true">One</div></div><button id="b">Save</button>"#, false) { pg.append(body, x); }
+            pg.query(0, "#b", true).unwrap()[0]
+        });
+        let clicks = std::rc::Rc::new(std::cell::Cell::new(0));
+        let c2 = clicks.clone();
+        dom::method(&dom::node_value(0, btn), "addEventListener", &[crate::rt::s("click"), crate::rt::native(move |_| { c2.set(c2.get() + 1); Ok(crate::rt::V::Undef) })]).unwrap().ok().unwrap();
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let input = |events: Vec<egui::Event>| egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(400.0, 300.0))), events, ..Default::default() };
+        let mut out = ctx.run_ui(input(vec![]), |ui| { show(ui, 0); });
+        out.textures_delta.clear();
+        let up = out.platform_output.accesskit_update.take().expect("an AccessKit update");
+        let find = |role: egui::accesskit::Role, label: &str| up.nodes.iter().find(|(_, n)| n.role() == role && n.label().as_deref() == Some(label)).map(|x| x.0);
+        let tab = find(egui::accesskit::Role::Tab, "One").expect("the tab");
+        let list = up.nodes.iter().find(|(_, n)| n.role() == egui::accesskit::Role::TabList).expect("the tab list");
+        assert!(list.1.children().contains(&tab));
+        let save = find(egui::accesskit::Role::Button, "Save").expect("the button");
+        // one parent each: nothing of the page is left under the tree's root
+        let root = up.nodes.iter().find(|(id, _)| *id == egui::accesskit_root_id().accesskit_id()).unwrap();
+        assert!(!root.1.children().contains(&tab) && !root.1.children().contains(&save));
+        let doc = up.nodes.iter().find(|(_, n)| n.role() == egui::accesskit::Role::Document).unwrap();
+        assert!(doc.1.children().contains(&list.0));
+        let click = egui::Event::AccessKitActionRequest(egui::accesskit::ActionRequest { action: egui::accesskit::Action::Click, target_tree: up.tree_id, target_node: save, data: None });
+        ctx.run_ui(input(vec![click]), |ui| { show(ui, 0); }).textures_delta.clear();
+        assert_eq!(clicks.get(), 1);
+        dom::reset();
+    }
+    /// frame cost on a real page (AO_PAGE_BENCH dir with body.html and sheet.css, as page.rs's page_bench): an idle
+    /// frame, and a frame after a tab's class changes, with each .dv-content-container drawn into (as a dock's panels are)
+    #[test]
+    #[ignore]
+    fn frame_bench() {
+        let Ok(dir) = std::env::var("AO_PAGE_BENCH") else { return };
+        dom::reset();
+        let body_html = std::fs::read_to_string(format!("{dir}/body.html")).unwrap();
+        let css = std::fs::read_to_string(format!("{dir}/sheet.css")).unwrap();
+        let (tabs, hosts) = with_page(0, |pg| {
+            let st = pg.create_element("style", false); let t = pg.create_text(&format!("html,body{{margin:0;height:100%}} #root{{height:100%}} {css}")); pg.append(st, t); let head = pg.head().unwrap(); pg.append(head, st);
+            let body = pg.body().unwrap(); pg.set_inner_html(body, &body_html);
+            let has = |pg: &Page, n: usize, c: &str| pg.attr(n, "class").is_some_and(|x| x.split_ascii_whitespace().any(|w| w == c));
+            ((0..pg.nodes.len()).filter(|&n| has(pg, n, "dv-tab")).collect::<Vec<_>>(), (0..pg.nodes.len()).filter(|&n| has(pg, n, "dv-content-container")).collect::<Vec<_>>())
+        });
+        let ctx = egui::Context::default();
+        let input = || egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(1200.0, 800.0))), ..Default::default() };
+        let mut frame = |ctx: &egui::Context| { let mut out = ctx.run_ui(input(), |ui| { show(ui, 0); for h in &hosts { draw_portal(ui, &dom::node_value(0, *h), |ui| { ui.label("panel"); }); } }); out.textures_delta.clear(); };
+        for _ in 0..3 { frame(&ctx); }
+        let n = 100;
+        let t0 = std::time::Instant::now(); for _ in 0..n { frame(&ctx); } let idle = t0.elapsed() / n;
+        let t1 = std::time::Instant::now();
+        for i in 0..n as usize { with_page(0, |pg| { pg.class_op(tabs[i % tabs.len()], "toggle", "dv-active-tab", None); }); frame(&ctx); }
+        let switch = t1.elapsed() / n;
+        eprintln!("elements {} hosts {} idle frame {idle:?}, frame after a tab class change {switch:?}", with_page(0, |pg| pg.nodes.len()), hosts.len());
+        dom::reset();
+    }
     // a page element another UI draws into: its content lands in the element's content box, clipped to it when the
     // element hides overflow, on the page's portal layer (the red box painted after it goes on the layer above)
     #[test]
@@ -578,6 +1258,122 @@ mod portal_tests {
         assert_ne!(layer, egui::LayerId::background(), "on the page's portal layer");
         assert!(PORTALS.with(|ps| ps.borrow().contains(&(0, panel))));
         assert!(draw_portal(&mut egui::Ui::new(ctx.clone(), egui::Id::new("x"), egui::UiBuilder::new()), &crate::rt::V::Null, |_| ()).is_none(), "not a page element: drawn in place");
+        dom::reset();
+    }
+    // a CSS font-family list resolves to the first family the page has a face for (@font-face, its file given by the
+    // shell), at the nearest weight; generic names are egui's own fonts
+    #[test]
+    fn font_family_lists_resolve_to_the_page_faces_as_a_browser_picks_them() {
+        dom::reset();
+        let ctx = egui::Context::default();
+        let input = || egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(400.0, 300.0))), ..Default::default() };
+        let mut out = ctx.run_ui(input(), |_| {}); out.textures_delta.clear();
+        let hack = ctx.fonts(|f| { let d = f.definitions(); let name = d.families.get(&egui::FontFamily::Monospace).and_then(|l| l.first()).cloned().unwrap(); (*d.font_data.get(&name).unwrap().font).as_ref().to_vec() });
+        add_font_file("fonts/my-mono.ttf", hack);
+        use_fonts(&ctx);
+        let (a, b) = with_page(0, |pg| {
+            let head = pg.head().unwrap(); let body = pg.body().unwrap();
+            let st = pg.create_element("style", false); let css = pg.create_text("@font-face { font-family: 'My Mono'; font-weight: 400; src: local(Nothing), url(\"fonts/my-mono.ttf\") format('truetype') } .a { font-family: Missing, 'My Mono', serif } .b { font-family: Missing, serif }");
+            pg.append(st, css); pg.append(head, st);
+            let a = pg.create_element("span", false); pg.set_attr(a, "class", "a"); let t = pg.create_text("iiii"); pg.append(a, t);
+            let b = pg.create_element("span", false); pg.set_attr(b, "class", "b"); let t = pg.create_text("iiii"); pg.append(b, t);
+            pg.append(body, a); pg.append(body, b);
+            (a, b)
+        });
+        assert_eq!(with_page(0, |pg| pg.font_faces()), vec![crate::adapters::page_css::FontFace { family: "My Mono".into(), weight: (400.0, 400.0), italic: false, srcs: vec!["local:Nothing".into(), "fonts/my-mono.ttf".into()] }]);
+        for _ in 0..3 { let mut out = ctx.run_ui(input(), |ui| { show(ui, 0); }); out.textures_delta.clear(); }
+        let f = dom::fonts();
+        let (ca, cb) = with_page(0, |pg| (pg.computed(a, &*f).unwrap(), pg.computed(b, &*f).unwrap()));
+        assert!(matches!(family_of(&ctx, &ca), egui::FontFamily::Name(ref n) if n.contains("my mono")), "the first family with a face");
+        assert_eq!(family_of(&ctx, &cb), egui::FontFamily::Proportional, "a generic name: egui's own");
+        let (wa, wb) = (f.measure("iiii", &ca, None).0, f.measure("iiii", &cb, None).0);
+        assert!(wa > wb + 4.0, "measured in the monospace face: {wa} vs {wb}");
+        dom::reset();
+    }
+    // two drawn-in elements: each has its own layer, stacked in paint order (base, portal 1, over 1, portal 2, over 2),
+    // so the second panel's own background is under the second panel's content, not over it
+    #[test]
+    fn each_drawn_in_element_has_its_own_layer_in_paint_order() {
+        dom::reset();
+        let (a, b) = with_page(0, |pg| {
+            let body = pg.body().unwrap();
+            pg.set_style_text(body, "margin:0");
+            let a = pg.create_element("div", false); pg.set_style_text(a, "position:absolute;left:0;top:0;width:100px;height:100px;background:white");
+            let b = pg.create_element("div", false); pg.set_style_text(b, "position:absolute;left:120px;top:0;width:100px;height:100px;background:white");
+            pg.append(body, a); pg.append(body, b);
+            (a, b)
+        });
+        let ctx = egui::Context::default();
+        let input = || egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(400.0, 300.0))), ..Default::default() };
+        let mut layers = (None, None);
+        for _ in 0..2 {
+            let mut out = ctx.run_ui(input(), |ui| {
+                show(ui, 0);
+                layers = (draw_portal(ui, &dom::node_value(0, a), |ui| ui.layer_id()), draw_portal(ui, &dom::node_value(0, b), |ui| ui.layer_id()));
+            });
+            out.textures_delta.clear();
+        }
+        let (la, lb) = (layers.0.unwrap(), layers.1.unwrap());
+        assert_ne!(la, lb, "one layer per drawn-in element");
+        let stacked: Vec<(usize, egui::LayerId)> = PORTAL_LAYERS.with(|ls| ls.borrow().iter().map(|x| (x.1, x.2)).collect());
+        assert_eq!(stacked, vec![(a, la), (b, lb)], "in paint order");
+        dom::reset();
+    }
+    /// where another element paints over the drawn-in element (a floating window's header over a docked panel), the
+    /// pointer is the page's: the scroll area under it doesn't take the wheel there, and does where it shows
+    #[test]
+    fn an_element_painted_over_a_drawn_in_one_takes_the_pointer_there() {
+        let run = |at: Pos2| -> f32 {
+            dom::reset();
+            let a = with_page(0, |pg| {
+                let body = pg.body().unwrap();
+                pg.set_style_text(body, "margin:0");
+                let a = pg.create_element("div", false); pg.set_style_text(a, "position:absolute;left:0;top:0;width:200px;height:100px");
+                let over = pg.create_element("div", false); pg.set_style_text(over, "position:absolute;left:0;top:0;width:200px;height:30px;z-index:5;background:red");
+                pg.append(body, a); pg.append(body, over);
+                a
+            });
+            let ctx = egui::Context::default();
+            let mut offset = 0.0;
+            for frame in 0..30 {
+                let mut events = vec![egui::Event::PointerMoved(at)];
+                if frame == 3 { events.push(egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Point, delta: Vec2::new(0.0, -40.0), modifiers: Default::default(), phase: egui::TouchPhase::Move, source: egui::MouseWheelSource::Wheel }); }
+                let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(400.0, 300.0))), events, time: Some(frame as f64 / 60.0), ..Default::default() };
+                let mut out = ctx.run_ui(input, |ui| {
+                    show(ui, 0);
+                    if let Some(o) = draw_portal(ui, &dom::node_value(0, a), |ui| egui::ScrollArea::vertical().animated(false).auto_shrink(false).show(ui, |ui| { for i in 0..40 { ui.label(format!("row {i}")); } }).state.clamped_offset().y) { offset = o; }
+                });
+                out.textures_delta.clear();
+            }
+            dom::reset();
+            offset
+        };
+        assert_eq!(run(Pos2::new(50.0, 10.0)), 0.0, "the wheel over the element painted on top is not the scroll area's");
+        assert!(run(Pos2::new(50.0, 60.0)) > 0.0, "the wheel where the drawn-in element shows scrolls it");
+    }
+    #[test]
+    fn a_scroll_area_drawn_in_an_element_scrolls_under_the_wheel() {
+        dom::reset();
+        let a = with_page(0, |pg| {
+            let body = pg.body().unwrap();
+            pg.set_style_text(body, "margin:0");
+            let a = pg.create_element("div", false); pg.set_style_text(a, "position:absolute;left:0;top:0;width:200px;height:100px");
+            pg.append(body, a);
+            a
+        });
+        let ctx = egui::Context::default();
+        let mut offset = 0.0;
+        for frame in 0..30 {
+            let mut events = vec![egui::Event::PointerMoved(Pos2::new(50.0, 50.0))];
+            if frame == 3 { events.push(egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Point, delta: Vec2::new(0.0, -40.0), modifiers: Default::default(), phase: egui::TouchPhase::Move, source: egui::MouseWheelSource::Wheel }); }
+            let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(400.0, 300.0))), events, time: Some(frame as f64 / 60.0), ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| {
+                show(ui, 0);
+                if let Some(o) = draw_portal(ui, &dom::node_value(0, a), |ui| egui::ScrollArea::vertical().animated(false).auto_shrink(false).show(ui, |ui| { for i in 0..40 { ui.label(format!("row {i}")); } }).state.clamped_offset().y) { offset = o; }
+            });
+            out.textures_delta.clear();
+        }
+        assert!(offset > 0.0, "the wheel over the element scrolls what is drawn in it (offset {offset})");
         dom::reset();
     }
 }

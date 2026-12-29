@@ -288,8 +288,16 @@ pub mod __translated {
         #[cfg(not(feature = "ui-egui"))]
         { let _ = (el, meaning); Err(rt::type_error("finding on the drawn screen needs the runtime's ui-egui feature")) }
     }
+    /// test.find-text: the drawn element's nodes that read a text, as a screen reader reads them (feature ui-egui)
+    pub fn ui_find_text(el: &V, text: &V) -> Result<Vec<V>, V> {
+        #[cfg(feature = "ui-egui")]
+        { super::run(|| Ok(rt::arr(crate::adapters::egui::find_by_text(el, text)?))).map(|v| match v.0 { V::Arr(a) => a.borrow().clone(), _ => vec![] }).map_err(|e| e.thrown.0) }
+        #[cfg(not(feature = "ui-egui"))]
+        { let _ = (el, text); Err(rt::type_error("finding on the drawn screen needs the runtime's ui-egui feature")) }
+    }
     /// the numbers the next Math.random calls answer, in order (a recorded call's own draws)
     pub fn set_random_draws(draws: &[f64]) { crate::bridge::set_random_draws(draws) }
+    pub fn define_global(g: &str, v: V) { crate::bridge::define_global(g, v) }
     /// `JSON.parse` of a text (plain arrays and objects)
     pub fn json_parse(text: &V) -> rt::R { super::Value::from_json(&rt::to_str(text)?).map(|v| v.0).map_err(|e| e.thrown.0) }
     /// `Object.is`

@@ -1,0 +1,3 @@
+# Written by convert/src/steps/writers/rust-js.mjs: WebAssembly builds without the symbol-name section
+[target.'cfg(target_arch = "wasm32")']
+rustflags = ["-C", "strip=symbols"]

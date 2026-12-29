@@ -11,6 +11,7 @@ pub struct Model {
     pub name: &'static str,
     pub process: fn(&str) -> Option<(ProcFn, &'static [&'static str])>,
     pub class: fn(&str) -> Option<Rc<Class>>,
+    pub library_class: fn(&str) -> Option<(&'static str, &str)>,
     pub react_error_handler: fn(&str) -> Option<ProcFn>,
     pub live_objects: bool,
     pub init_library: fn() -> Result<(), V>,
@@ -24,6 +25,8 @@ pub fn register(m: Model) { MODELS.with(|ms| { let mut ms = ms.borrow_mut(); if 
 fn models() -> Vec<Model> { MODELS.with(|ms| ms.borrow().iter().map(|(m, _)| *m).collect()) }
 pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> { models().iter().find_map(|m| (m.process)(id)) }
 pub fn class(id: &str) -> Option<Rc<Class>> { models().iter().find_map(|m| (m.class)(id)) }
+/// a translated library's class by the port name the package calls it by, from the model that joined that library
+pub fn library_class(port: &str) -> Option<(&'static str, &str)> { models().iter().find_map(|m| (m.library_class)(port)) }
 /// a React class component's error boundary handler (static getDerivedStateFromError), from the model that holds it
 pub fn react_error_handler(id: &str) -> Option<ProcFn> { models().iter().find_map(|m| (m.react_error_handler)(id)) }
 pub fn live_objects() -> bool { models().iter().any(|m| m.live_objects) }

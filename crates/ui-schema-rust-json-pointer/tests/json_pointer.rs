@@ -52,7 +52,8 @@ fn escape_pointer__escapepointer_escapepointer_line_2() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_11() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("/foo/bar~0/baz~1/%a")])?, "equals", &[port_call("immutable.List", &[arr(vec![s("foo"), s("bar~"), s("baz/"), s("%a")])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("/foo/bar~0/baz~1/%a")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![s("foo"), s("bar~"), s("baz/"), s("%a")])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();
@@ -65,7 +66,8 @@ fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_11() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_1() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("")])?, "equals", &[port_call("immutable.List", &[arr(vec![])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();
@@ -78,7 +80,8 @@ fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_1() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_2() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("/foo")])?, "equals", &[port_call("immutable.List", &[arr(vec![s("foo")])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("/foo")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![s("foo")])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();
@@ -91,7 +94,8 @@ fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_2() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_3() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("/foo/0")])?, "equals", &[port_call("immutable.List", &[arr(vec![s("foo"), s("0")])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("/foo/0")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![s("foo"), s("0")])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();
@@ -104,7 +108,8 @@ fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_3() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_4() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("/")])?, "equals", &[port_call("immutable.List", &[arr(vec![])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("/")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();
@@ -117,7 +122,8 @@ fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_4() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_5() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("/i\\j")])?, "equals", &[port_call("immutable.List", &[arr(vec![s("i\\j")])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("/i\\j")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![s("i\\j")])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();
@@ -130,7 +136,8 @@ fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_5() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_6() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("/ ")])?, "equals", &[port_call("immutable.List", &[arr(vec![s(" ")])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("/ ")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![s(" ")])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();
@@ -143,7 +150,8 @@ fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_6() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_7() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("/foo/-/bar")])?, "equals", &[port_call("immutable.List", &[arr(vec![s("foo"), s("-"), s("bar")])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("/foo/-/bar")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![s("foo"), s("-"), s("bar")])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();
@@ -156,7 +164,8 @@ fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_7() {
 fn pointer_to_key_seq__pointertokeyseq_pointertokeyseq_line_8() {
     let test = "JSONPointer › pointerToKeySeq($keys) $pointer (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.test.ts:11)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let got: R = (|| -> R { Ok(method_of(&call("pointerToKeySeq_pointerToKeySeq", &[s("/foo/1.0")])?, "equals", &[port_call("immutable.List", &[arr(vec![s("foo"), s("1.0")])])?], false)?) })();
+        let l_keySeq: V = call("pointerToKeySeq_pointerToKeySeq", &[s("/foo/1.0")])?;
+        let got: R = (|| -> R { Ok(method_of(&l_keySeq.clone(), "equals", &[port_call("immutable.List", &[arr(vec![s("foo"), s("1.0")])])?], false)?) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
         Ok(())
     })();

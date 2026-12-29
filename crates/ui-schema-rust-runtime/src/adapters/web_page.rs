@@ -75,7 +75,7 @@ mod web {
     }
 
     /// This layer's version, on its root element as `data-build`; raised with every change a person could notice.
-    pub const BUILD: &str = "8";
+    pub const BUILD: &str = "12";
 
     struct Mirror {
         ctx: Context,
@@ -104,6 +104,8 @@ mod web {
         page_pinch: bool,
         // the mirrored element a finger or button last pressed, and when: its click is that press's, not a new one
         pressed: Option<(u64, f64)>,
+        // the last tap that lifted on a text field's own input, and when: the browser focuses it and places the caret
+        tapped: Option<(u64, f64)>,
         // the event log: on, its element, the focus last logged
         log_on: bool,
         log_el: Option<HtmlElement>,
@@ -112,6 +114,16 @@ mod web {
         fling: Option<(Vec2, f64, Pos2)>,
         // the field and keyboard height the focused field was last lifted above the keyboard for
         lifted: Option<(u64, i64)>,
+        // the form's edges in the page: an input just before the first field the app drew and one just after the last.
+        // An app may draw only the rows on screen (a long list); a web form has every field in the page, so the
+        // keyboard's next and previous arrows (and Tab) always reach the following field. Reaching an edge scrolls the
+        // form until the following field is drawn and hands it the focus
+        edges: Option<(HtmlInputElement, HtmlInputElement)>,
+        // stepping past an edge: (direction, the field it started from, frames tried, since when the form hasn't moved, its top)
+        stepping: Option<(i32, u64, u32, u64, f64)>,
+        // the last field that had the page's focus, and the edge (direction) found to be the form's real end there
+        last_active: Option<u64>,
+        edge_end: Option<(i32, u64)>,
         // each node's parent in the last tree
         parents: HashMap<u64, NodeId>,
         _listeners: Vec<Closure<dyn FnMut(web_sys::Event)>>,
@@ -150,9 +162,23 @@ mod web {
         let mut mirror = Mirror {
             ctx: ctx.clone(), canvas: canvas.clone(), root: root.clone(), items: HashMap::new(), order: Vec::new(),
             nodes: HashMap::new(), tree_root: None, queue: Vec::new(), active: None, composing: false, left: None, pull_selection: None,
-            touching: Touching::default(), fingers: Vec::new(), pinch: None, pinching: false, page_pinch: false, pressed: None, log_on: false, log_el: None, log_last: String::new(), fling: None, lifted: None, parents: HashMap::new(), _listeners: Vec::new(),
+            touching: Touching::default(), fingers: Vec::new(), pinch: None, pinching: false, page_pinch: false, pressed: None, tapped: None, log_on: false, log_el: None, log_last: String::new(), fling: None, lifted: None, edges: None, stepping: None, last_active: None, edge_end: None, parents: HashMap::new(), _listeners: Vec::new(),
         };
         mirror._listeners = listen(&doc, &root);
+        if let Ok(edges) = make_edges(&doc, &root) {
+            for (el, dir) in [(&edges.0, -1i32), (&edges.1, 1i32)] {
+                let c = Closure::wrap(Box::new(move |e: web_sys::Event| with(|m| {
+                    let stops = m.stops();
+                    // where the focus came from: the element that just lost it (a frame may not have run since it got it)
+                    let came = e.dyn_ref::<web_sys::FocusEvent>().and_then(|f| f.related_target()).and_then(|t| t.dyn_into::<Element>().ok()).filter(|el| m.is_ours(el)).and_then(|el| el.get_attribute(MARK)).and_then(|v| v.parse::<u64>().ok());
+                    let from = came.or(m.last_active).filter(|f| stops.contains(f)).or_else(|| if dir < 0 { stops.first().copied() } else { stops.last().copied() });
+                    if let Some(from) = from { m.stepping = Some((dir, from, 0, 0, f64::NAN)); m.ctx.request_repaint(); }
+                })) as Box<dyn FnMut(web_sys::Event)>);
+                let _ = el.add_event_listener_with_callback("focus", c.as_ref().unchecked_ref());
+                mirror._listeners.push(c);
+            }
+            mirror.edges = Some(edges);
+        }
         mirror.log_on = web_sys::window().and_then(|w| w.location().search().ok()).is_some_and(|q| q.contains("ao-log"));
         MIRROR.with(|m| *m.borrow_mut() = Some(mirror));
         ctx.add_plugin(Plugin);
@@ -200,6 +226,26 @@ mod web {
         Ok(root)
     }
 
+    fn make_edges(doc: &Document, root: &HtmlElement) -> Result<(HtmlInputElement, HtmlInputElement), JsValue> {
+        let parent = root.parent_node().ok_or("the root has no parent")?;
+        let make = || -> Result<HtmlInputElement, JsValue> {
+            let el: HtmlInputElement = doc.create_element("input")?.dyn_into()?;
+            el.set_class_name("ao-web-page-edge");
+            // nothing to see or read: a place the keyboard's arrows can go (16px: iOS doesn't zoom to it). It takes
+            // hits, on top of the form, one pixel at a corner of the drawing (place_edges): iOS's previous and next
+            // buttons skip a field whose middle a tap wouldn't reach (WebKit's isObscuredElement)
+            el.set_attribute("aria-hidden", "true")?;
+            el.set_attribute("autocomplete", "off")?;
+            el.set_attribute("style", "position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;font-size:16px;pointer-events:auto;z-index:2;caret-color:transparent")?;
+            el.set_disabled(true);
+            Ok(el)
+        };
+        let (before, after) = (make()?, make()?);
+        parent.insert_before(&before, Some(root))?;
+        parent.insert_before(&after, root.next_sibling().as_ref())?;
+        Ok((before, after))
+    }
+
     // ---- page events -> egui --------------------------------------------------------------------------------------
 
     fn node_of(target: Option<web_sys::EventTarget>) -> Option<(u64, HtmlElement)> {
@@ -232,6 +278,11 @@ mod web {
             let (a, b) = (t.selection_start().ok()??, t.selection_end().ok()??);
             Some((a, b, t.selection_direction().ok().flatten().as_deref() == Some("backward")))
         }
+    }
+    // a field's caret for the log: start..end of length
+    fn caret_of(el: &HtmlElement) -> String {
+        let n = text_value(el).map(|v| v.encode_utf16().count()).unwrap_or(0);
+        match selection(el) { Some((a, b, _)) if a == b => format!("{a} of {n}"), Some((a, b, _)) => format!("{a}..{b} of {n}"), None => "none".into() }
     }
     fn set_selection(el: &HtmlElement, a: u32, b: u32, backward: bool) {
         let dir = if backward { "backward" } else { "forward" };
@@ -360,7 +411,13 @@ mod web {
         on(root_t, "scroll", true, Box::new(|e| { if let Some(el) = e.target().and_then(|t| t.dyn_into::<HtmlElement>().ok()) { el.set_scroll_top(0); el.set_scroll_left(0); } }));
         // the caret moved inside the focused field (arrows, a long press, the selection handles): egui's follows
         let doc_t: &web_sys::EventTarget = doc.as_ref();
-        on(doc_t, "selectionchange", true, Box::new(|_| with(|m| { if m.active.is_some() { m.ctx.request_repaint(); } })));
+        on(doc_t, "selectionchange", true, Box::new(|_| with(|m| {
+            if m.active.is_some() { m.ctx.request_repaint(); }
+            if m.log_on {
+                let a = web_sys::window().and_then(|w| w.document()).and_then(|d| d.active_element()).filter(|a| m.is_ours(a)).and_then(|a| a.dyn_into::<HtmlElement>().ok());
+                if let Some(a) = a.filter(|a| text_value(a).is_some()) { let line = format!("page caret moved: {}", caret_of(&a)); m.log(&line); }
+            }
+        })));
         // the event log (off until the page asks: ?ao-log in its address, or an `ao-web-page-log` event on the document):
         // focus, blur, touches, keys and resizes as the browser sends them, and the focus egui ends each frame with
         on(doc_t, "ao-web-page-log", true, Box::new(|_| with(|m| { m.log_on = !m.log_on; m.log(if m.log_on { "log on" } else { "log off" }); })));
@@ -369,7 +426,7 @@ mod web {
                 if !m.log_on { return; }
                 let what = describe(e.target());
                 let more = match name {
-                    "focusin" | "focusout" => format!(" related={}", describe(e.dyn_ref::<web_sys::FocusEvent>().and_then(|f| f.related_target()))),
+                    "focusin" | "focusout" => format!(" related={}{}", describe(e.dyn_ref::<web_sys::FocusEvent>().and_then(|f| f.related_target())), e.target().and_then(|t| t.dyn_into::<HtmlElement>().ok()).filter(|h| text_value(h).is_some()).map(|h| format!(" caret {}", caret_of(&h))).unwrap_or_default()),
                     "keydown" => format!(" key={}", e.dyn_ref::<web_sys::KeyboardEvent>().map(|k| k.key()).unwrap_or_default()),
                     "touchstart" | "touchend" | "touchcancel" => {
                         let t = e.dyn_ref::<web_sys::TouchEvent>();
@@ -499,11 +556,15 @@ mod web {
                 }
                 ::egui::TouchPhase::Move if primary => {
                     if let Some((x0, y0, t0)) = m.touching.start {
+                        // (held still until now: judged before this move counts)
+                        if !m.touching.selecting && !m.touching.dragging && !m.touching.moved && now - t0 >= LONG_PRESS_MS { m.touching.selecting = true; }
                         if !m.touching.moved && ((x - x0).powi(2) + (y - y0).powi(2)).sqrt() > TAP_SLOP { m.touching.moved = true; }
-                        // a finger that moves before a long press is egui's scroll, wherever it went down (a field, a label,
-                        // the drawing): every move is cancelled from the first, which is when iOS decides whether to pan
-                        // the page itself (and then cancels the touch); a drag after a long press is the page's selection
-                        if now - t0 < LONG_PRESS_MS && !m.touching.selecting { e.prevent_default(); } else { m.touching.selecting = true; }
+                        // a finger held still past a long press is the page's: its press-and-drag (the caret, the
+                        // loupe, a selection's handles), never a scroll. A finger that moves past the slop before then is
+                        // egui's scroll, wherever it went down (a field, a label, the drawing), and its moves are
+                        // cancelled. The small moves of a finger held still are never cancelled: iOS would take the
+                        // touch as the page's own and drop its press-and-drag
+                        if m.touching.moved && !m.touching.selecting { e.prevent_default(); }
                     }
                     // past the slop, before a long press, the finger scrolls: the press lets go where nothing is (so the
                     // field or button under it is neither dragged nor clicked), and each move is a scroll by as much as the
@@ -542,7 +603,10 @@ mod web {
                     m.queue.push(Event::PointerButton { pos, button: ::egui::PointerButton::Primary, pressed: false, modifiers: ::egui::Modifiers::NONE });
                     m.queue.push(Event::PointerGone);
                     let tap = m.touching.start.is_some_and(|(_, _, t0)| now - t0 < LONG_PRESS_MS) && !m.touching.moved;
-                    if tap && phase == ::egui::TouchPhase::End { m.pull_selection = m.touching.node; }
+                    if tap { if let Some(n) = node.filter(|n| m.items.get(n).is_some_and(|i| matches!(i.kind, Kind::Line | Kind::Lines))) { m.tapped = Some((n, now)); } }
+                    // a tap on a field's own input: the browser puts the caret where the finger was, as on any web page
+                    // (egui's caret from the same press is never written back over it: on iOS it could land first, or be
+                    // from before the field had egui's focus)
                     // a tap that missed every page element and hit the canvas: inside a field's drawn box it focuses that
                     // field here, inside the tap (iOS opens the keyboard only then, and would otherwise focus the canvas);
                     // elsewhere it leaves the field, as a tap outside a web form's field does
@@ -554,7 +618,11 @@ mod web {
                         if let Some((id, _, el)) = hit {
                             e.prevent_default();
                             let _ = focus_without_scroll(&el);
-                            m.pull_selection = Some(id);
+                            // the tap was beside the text (the box's padding, the label): the caret goes to the end, as
+                            // a browser puts it when a label focuses its field
+                            if let Some(v) = text_value(&el) { let n = v.encode_utf16().count() as u32; set_selection(&el, n, n, false); }
+                            let _ = id;
+                            if m.log_on { m.log(&format!("caret set: end (tap beside the text) -> {}", caret_of(&el))); }
                             if m.log_on { m.log(&format!("tap on canvas at {},{} -> field {}", at.x.round(), at.y.round(), describe(Some(el.into())))); }
                         } else if is_canvas(m, e) {
                             if let Some(active) = m.active.and_then(|a| m.items.get(&a)).map(|i| i.el.clone()) { let _ = active.blur(); }
@@ -593,7 +661,6 @@ mod web {
             }
             "pointerup" => {
                 m.push(Event::PointerButton { pos, button, pressed: false, modifiers });
-                if !m.touching.moved && !modifiers.shift { m.pull_selection = m.touching.node; }
                 m.touching = Touching::default();
             }
             _ => {}
@@ -664,6 +731,75 @@ mod web {
             if !self.is_ours(&a) { return None; }
             let id = a.get_attribute(MARK)?.parse::<u64>().ok()?;
             self.items.get(&id).filter(|i| matches!(i.kind, Kind::Line | Kind::Lines)).map(|_| id)
+        }
+
+        // what Tab and the keyboard's arrows go through, in reading order (fields, buttons, switches)
+        fn stops(&self) -> Vec<u64> { self.order.iter().copied().filter(|n| self.items.get(n).is_some_and(|i| i.el.tab_index() >= 0)).collect() }
+
+        // the edges are open unless the form was found to end there (the arrows then grey out, as at a web form's ends)
+        fn place_edges(&mut self) {
+            let now = web_sys::window().and_then(|w| w.document()).and_then(|d| d.active_element()).filter(|a| self.is_ours(a)).and_then(|a| a.get_attribute(MARK)).and_then(|v| v.parse::<u64>().ok());
+            if now.is_some() { self.last_active = now; }
+            let Some((before, after)) = self.edges.clone() else { return };
+            // (while stepping, an edge keeps its focus: a disabled input would lose it)
+            if self.stepping.is_some() { return; }
+            // the edges sit a pixel inside the drawing's top left and bottom left corners
+            let c: &HtmlElement = self.canvas.as_ref();
+            let (left, top, h) = (c.offset_left(), c.offset_top(), c.client_height());
+            for (el, y) in [(&before, top + 1), (&after, top + (h - 2).max(0))] {
+                let s = el.style();
+                let (l, t) = (format!("{left}px"), format!("{y}px"));
+                if s.get_property_value("left").ok().as_deref() != Some(l.as_str()) { let _ = s.set_property("left", &l); }
+                if s.get_property_value("top").ok().as_deref() != Some(t.as_str()) { let _ = s.set_property("top", &t); }
+            }
+            let stops = self.stops();
+            if self.edge_end.is_some_and(|(d, f)| stops.get(if d < 0 { 0 } else { stops.len().saturating_sub(1) }) != Some(&f)) { self.edge_end = None; }
+            for (el, dir) in [(&before, -1), (&after, 1)] {
+                let open = !stops.is_empty() && !self.edge_end.is_some_and(|(d, _)| d == dir);
+                if el.disabled() == open { el.set_disabled(!open); }
+            }
+        }
+
+        // an edge has the focus: scroll the form a little each frame until a field is drawn past the one it came from,
+        // then that field takes the focus; if the form doesn't move, it ends there, and the field keeps the focus
+        fn step_past_edge(&mut self, ctx: &Context) {
+            self.place_edges();
+            let Some((dir, from, frames, still, top)) = self.stepping else { return };
+            let fields = self.stops();
+            let at = fields.iter().position(|n| *n == from);
+            let next = at.and_then(|i| if dir > 0 { fields.get(i + 1) } else if i > 0 { fields.get(i - 1) } else { None }).and_then(|n| self.items.get(n)).map(|i| i.el.clone());
+            if let Some(next) = next {
+                self.stepping = None;
+                let _ = focus_without_scroll(&next);
+                if let Some(v) = text_value(&next) { let n = v.encode_utf16().count() as u32; set_selection(&next, n, n, false); }
+                if self.log_on { self.log(&format!("arrow past the drawn fields -> {}, caret set: end -> {}", describe(Some(next.clone().into())), caret_of(&next))); }
+                return;
+            }
+            let from_el = self.items.get(&from).map(|i| i.el.clone());
+            // what the scroll turns over and is watched on: the field it came from if it shows, else the nearest stop that
+            // shows (the one it came from may be scrolled half out, hidden: it doesn't move)
+            let shown = |n: &u64| self.items.get(n).and_then(|i| i.hit).map(|r| (*n, r));
+            let near = self.items.get(&from).and_then(|i| i.hit).map(|r| (from, r)).or_else(|| if dir < 0 { fields.iter().find_map(shown) } else { fields.iter().rev().find_map(shown) });
+            let now_top = near.and_then(|(n, _)| self.items.get(&n)).map(|i| i.el.get_bounding_client_rect().top()).unwrap_or(f64::NAN);
+            // (still: since when the form hasn't moved, in ms; it ends there once it stays put for a moment)
+            let t = js_sys::Date::now();
+            let still = if frames > 0 && (now_top - top).abs() < 0.5 { if still == 0 { t as u64 } else { still } } else { 0 };
+            let ended = still != 0 && t - still as f64 > 400.0;
+            if at.is_none() || ended || frames > 600 {
+                self.stepping = None;
+                if ended { self.edge_end = Some((dir, from)); }
+                if self.log_on { self.log("arrow past the drawn fields: the form ends here"); }
+                match from_el { Some(e) => { let _ = focus_without_scroll(&e); if let Some(v) = text_value(&e) { let n = v.encode_utf16().count() as u32; set_selection(&e, n, n, false); } } None => { if let Some((b, a)) = &self.edges { let _ = b.blur(); let _ = a.blur(); } } }
+                return;
+            }
+            // the wheel turns over the field it came from, so the scroll is the form's around it
+            if let Some((_, r)) = near {
+                let zoom = ctx.zoom_factor();
+                self.queue.push(Event::PointerMoved(Pos2::new(r.center().x / zoom, r.center().y / zoom)));
+                self.queue.push(Event::MouseWheel { unit: ::egui::MouseWheelUnit::Point, delta: Vec2::new(0.0, -(dir as f32) * 48.0 / zoom), modifiers: ::egui::Modifiers::NONE, phase: ::egui::TouchPhase::Move, source: ::egui::MouseWheelSource::Unknown });
+            }
+            self.stepping = Some((dir, from, frames + 1, still, now_top));
+            ctx.request_repaint();
         }
 
         fn focused_now(&self) -> bool {
@@ -772,6 +908,7 @@ mod web {
                 if now != self.log_last { self.log_last = now.clone(); self.log(&now); }
             }
             self.follow_egui_focus(ctx);
+            self.step_past_edge(ctx);
             self.sync_selection(ctx);
             self.keep_above_keyboard();
         }
@@ -912,6 +1049,7 @@ mod web {
                         let sel = selection(&el);
                         set_text_value(&el, &value);
                         if is_active { if let Some((a, b, back)) = sel { let n = value.encode_utf16().count() as u32; set_selection(&el, a.min(n), b.min(n), back); } }
+                        if is_active && self.log_on { let line = format!("egui's text differs, written to the focused field: caret kept {:?} -> {}", sel.map(|s| (s.0, s.1)), caret_of(&el)); self.log(&line); }
                     }
                 }
             }
@@ -970,7 +1108,20 @@ mod web {
                 let c: &Element = self.canvas.as_ref();
                 a == *c || a.previous_element_sibling().as_ref() == Some(c)
             });
-            if with_egui { let _ = focus_without_scroll(&item.el); }
+            // a tap on this field's own input: the browser is about to focus it and put the caret where the finger was
+            // (iOS moves the focus at the lift, sometimes after egui's frame); a focus from here would be a script's,
+            // which leaves WebKit's caret at the start, and the browser's own wouldn't place it again
+            if with_egui && self.tapped.is_some_and(|(n, t)| n == id && js_sys::Date::now() - t < 700.0) { ctx.request_repaint(); return; }
+            // otherwise (no tap on it: a label, a key in egui) the caret goes to the end, as when a label focuses its field
+            if with_egui {
+                let el = item.el.clone();
+                let _ = focus_without_scroll(&el);
+                if let Some(text) = text_value(&el) {
+                    let n = text.encode_utf16().count() as u32;
+                    set_selection(&el, n, n, false);
+                    if self.log_on { self.log(&format!("egui took the focus with no tap on the field -> page focuses {}, caret set: end -> {}", describe(Some(el.clone().into())), caret_of(&el))); }
+                }
+            }
         }
 
         // the focused field's caret: after a tap or click egui placed it (from its own text layout) and the input takes
@@ -1025,6 +1176,7 @@ mod web {
             let primary = if back { a } else { b };
             let same = ours.is_some_and(|r| r.primary.index.0 == primary && r.secondary.index.0 == primary);
             if !same {
+                if self.log_on { let line = format!("egui caret {:?} <- page caret {}", ours.map(|r| r.primary.index.0), primary); self.log(&line); }
                 state.cursor.set_char_range(Some(::egui::text::CCursorRange::one(::egui::text::CCursor::new(primary))));
                 state.store(ctx, egui_id);
                 ctx.request_repaint();

@@ -77,6 +77,41 @@ Desktop and mobile apps may set `panic = "abort"` if they accept that any bug cl
 Don't use `opt-level = "s"` or `"z"` natively: 13 to 20% slower. These settings were not measured for WebAssembly.
 This repository's own examples build with the same profile and allocator.
 
+### Profile-guided build (optional)
+
+A JavaScript engine watches code run and optimises for what it saw. Rust compiles ahead of time, so you give the
+compiler a training run: build your app instrumented, use it the way people will, then build it again with what was
+recorded. It is a compiler setting, so answers don't change.
+
+```sh
+rustup component add llvm-tools
+RUSTFLAGS="-Cprofile-generate=$PWD/target/pgo/raw" cargo build --release --target-dir target/pgo-train
+./target/pgo-train/release/your-app          # the training run: your app's usual work, or a program that does it
+"$(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n 's/^host: //p')/bin/llvm-profdata" \
+  merge -o target/pgo/merged.profdata target/pgo/raw
+RUSTFLAGS="-Cprofile-use=$PWD/target/pgo/merged.profdata" cargo build --release
+```
+
+Measured natively:
+- A development build close to this release, trained by a program that checks forms: a complicated form 27 to 19.5 ms, ahead of the original JavaScript (22.6 ms) on every checking row measured
+- 0.4.1 with the settings above, trained on checks and edits of a different schema: a whole form 18.4 to 11.6 ms, a new schema 22.7 to 15.5 ms, a new complex schema 42.2 to 28.1 ms, a chain of edits 5.0 to 3.7 ms (25 to 37% faster)
+- A whole desktop app (drawing and typing, trained by its own screens and fields): a form app 15 to 17% faster, an app with a dock of panels 3 to 6% (its frames are mostly page layout, which the profile barely changes)
+- Trained only by the form crate's 30 demo screens: 25 to 30% faster on the same rows
+- Trained by this repository's own tests (built unwinding, as tests must be): checks 19 to 27% faster, re-checks after an edit unchanged, and one path the tests never take (a single field set on a large map) 16% slower
+
+- The training build and the final build must compile these crates the same way: same features, same profile settings. A profile from another crate graph fits nothing and gains nothing (measured: 0 to 9%).
+- `cargo test` can't be the training run when the profile says `panic = "abort"`: tests always unwind. Train with a program, or build both with `--config 'profile.release.panic="unwind"'`.
+- Code the training run never takes is laid out as cold and can run slower (up to 16% here), so train on everything your app does often.
+
+What it costs:
+- Build time: the app is compiled twice with a training run between, about 2.5 times the plain build from empty (a form app 5 min 9 s to 13 min 3 s, a dock app 8 min 17 s to 20 min 29 s, 4 cores). Keep the merged profile and rebuild with it while the code and the compiler stay the same: that build takes as long as a plain one.
+- App size: about 5% larger (a form app 27.6 MB to 28.9 MB).
+
+Where it works:
+- Native builds on Linux, macOS and Windows: the targets whose Rust standard library ships the profiler runtime (`rustup component add llvm-tools` adds llvm-profdata). The commands above are for a Unix shell; on Windows run them from Git Bash, or set `RUSTFLAGS` the PowerShell way.
+- Not for WebAssembly: wasm32-unknown-unknown has no profiler runtime, so a browser build stays the plain release build.
+- Cross-compiled apps (a phone build made on a desktop) need the training run on the device and its profile copied back; this guide does not cover that.
+
 ## What is public
 
 The public API, which the semver check holds to the last published version:
@@ -105,7 +140,7 @@ node convert/cli.mjs package release ui-schema-rust
 
 1. Each package's TypeScript is read into BPMN step models (one process per function; decisions, loops, calls and
    library calls as steps), and its unit tests into cases.
-2. A writer turns the step models into Rust (`src/model.rs`, 15735 lines). It keeps JavaScript's semantics
+2. A writer turns the step models into Rust (`src/model.rs`, 23541 lines). It keeps JavaScript's semantics
    (strict equality, UTF-16 string lengths, `undefined`), because the proof is that it answers exactly as the original.
    That makes `model.rs` read like translated JavaScript, not like hand-written Rust; the typed modules are the API.
 3. The typed API modules, the tests, this README, `API.md`, `PARITY.md`, the licence files and `Cargo.toml` are
@@ -198,7 +233,7 @@ let values = form.values();
 - Colour widgets (`material-color`, `material-colorful`) and the code editor widgets (`kit-codemirror`, `material-code`) are in their own repositories, ui-schema-rust-color and ui-schema-rust-codemirror, at the same version.
 - Material UI look, still different in Rust: a table's columns of inputs (its date cells) are narrower than a browser's, whose inputs ask for their own width. Sliders, tables (headers on two lines, rows, date cells, rows-per-page select, the delete button), radio and checkbox groups and the buttons beside list items match Material UI; icons are drawn from Material UI's own icon shapes. What a screen reader hears matches Material UI 7 in Chromium on all 29 example screens (reports of the drag, date and colour thread).
 - Bootstrap's look: give the screen `"look": "bootstrap"` (`Form::from_screen`) and `ds-bootstrap` draws with Bootstrap 5.3.7's own values; the font differs. `pro` has no tests of its own in the original.
-- Date and time pickers (`material-pickers`) format and read dates in any of 385 languages (Luxon's and CLDR's data); their popups, the select menus and dialogs share one set of rules (placement, Escape, a press outside, focus going back). Drag and drop (`kit-dnd`, `material-dnd`) previews are drawn by egui, not by a browser's HTML5 drag image.
+- Date and time pickers (`material-pickers`) format and read dates in any of 387 languages (Luxon's and CLDR's data); their popups, the select menus and dialogs share one set of rules (placement, Escape, a press outside, focus going back). Drag and drop (`kit-dnd`, `material-dnd`) previews are drawn by egui, not by a browser's HTML5 drag image.
 - Stepper and rich text: UI Schema's demo leaves them to custom widgets, so the demo screens show `missing-custom-Stepper` and `missing-custom-TextRich`, as the original's demo does without them.
 - Speed: the translated code keeps JavaScript's value model; json-schema validation is still slower than UI Schema in Node. Each version's measured timings are in `CHANGELOG.md`.
 - Unicode normalization (`String.prototype.normalize`) of non-ASCII text isn't available in the native build.

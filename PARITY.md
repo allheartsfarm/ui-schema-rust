@@ -9,7 +9,7 @@ original test and its file and line).
 
 | Test target | Passed | Failed |
 | --- | --- | --- |
-| lib | 50 | 0 |
+| lib | 52 | 0 |
 | ui_schema | 334 | 0 |
 | ui_schema_recorded | 201 | 0 |
 | dictionary | 0 | 0 |
@@ -119,16 +119,16 @@ Ours of the original's, counted by the release command. Tests: the original's ow
 
 | Package | Crate | Tests | Exports | Imports | Functions | Plain Rust types | Typed answers checked | Model types | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `@ui-schema/json-pointer` | `ui-schema-rust-json-pointer` | 59 of 59 | 6 of 6 | match, 6 of 6 files | 8 of 8 | 6 of 6 | 55 of 55 | 19 of 25 | 6 files in 1 module |
+| `@ui-schema/json-pointer` | `ui-schema-rust-json-pointer` | 59 of 59 | 6 of 6 | match, 6 of 6 files | 8 of 8 | 6 of 6 | 46 of 46 | 19 of 25 | 6 files in 1 module |
 | `@ui-schema/ui-schema` | `ui-schema-rust` | 334 of 334 | 42 of 42 | match, 27 of 27 files | 96 of 96 | 42 of 42 | 108 of 108 | 285 of 400 | 27 files in 1 module |
-| `@ui-schema/json-schema` | `ui-schema-rust-json-schema` | 661 of 661 | 67 of 67 | match, 23 of 23 files | 132 of 132 | 55 of 55 | 155 of 155 | 366 of 507 | 23 files in 1 module |
+| `@ui-schema/json-schema` | `ui-schema-rust-json-schema` | 661 of 661 | 67 of 67 | match, 23 of 23 files | 132 of 132 | 55 of 55 | 155 of 155 | 366 of 508 | 23 files in 1 module |
 | `@ui-schema/dictionary` | `ui-schema-rust-dictionary` | 0 of 0 | 7 of 7 | match, 13 of 13 files | 43 of 43 | 13 of 13 | 0 of 0 | 38 of 76 | 13 files in 1 module |
 | `@ui-schema/react` | `ui-schema-rust-engine` | 254 of 254 | 167 of 167 | match, 54 of 54 files | 216 of 216 | 94 of 94 | 0 of 0 | 660 of 851 | 54 files in 1 module |
 | `@ui-schema/ds-material` | `ui-schema-rust-ds-material` | 68 of 68 | 134 of 134 | match, 51 of 51 files | 206 of 206 | 88 of 88 | 14 of 14 | 1035 of 1302 | 51 files in 1 module |
 | `@ui-schema/pro` | `ui-schema-rust-pro` | 0 of 0 | 4 of 4 | match, 1 of 1 files | 20 of 20 | 4 of 4 | 0 of 0 | 58 of 91 | 1 files in 1 module |
 | `@ui-schema/kit-dnd` | `ui-schema-rust-kit-dnd` | 13 of 13 | 12 of 12 | match, 10 of 10 files | 27 of 27 | 12 of 12 | 10 of 10 | 137 of 165 | 10 files in 1 module |
 | `@ui-schema/material-pickers` | `ui-schema-rust-material-pickers` | 0 of 0 | 3 of 3 | match, 3 of 3 files | 12 of 12 | 3 of 3 | 0 of 0 | 48 of 84 | 3 files in 1 module |
-| `@ui-schema/material-dnd` | `ui-schema-rust-material-dnd` | 0 of 0 | 22 of 22 | match, 13 of 13 files | 54 of 54 | 22 of 22 | 0 of 0 | 226 of 316 | 13 files in 1 module |
+| `@ui-schema/material-dnd` | `ui-schema-rust-material-dnd` | 0 of 0 | 22 of 22 | match, 13 of 13 files | 54 of 54 | 22 of 22 | 0 of 0 | 225 of 315 | 13 files in 1 module |
 | `@ui-schema/ds-bootstrap` | `ui-schema-rust-ds-bootstrap` | 8 of 8 | 31 of 31 | match, 15 of 15 files | 55 of 55 | 23 of 23 | 0 of 0 | 205 of 288 | 15 files in 1 module |
 
 ### Typed exports with `any` in the original

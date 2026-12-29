@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.5.0: faster whole-form checks; iPad typing fixes (beta)
+
+Still a plain translation of UI Schema. `Form` and the translated packages' APIs are unchanged. The breaking changes
+are all in the runtime crate's internal parts: `ObjMore` gains `integrity`, the hand-written `adapters::dates` module
+is gone (dates are translated now), and a few internal structs gain fields. UPGRADING.md lists each one.
+
+- **Faster.** Functions that are only ever called with plain lists and objects get a closed copy that skips the general
+  path (on by default); index tables for key lists are built only for lists read often enough to pay for them; the cycle
+  collector can be told which references don't hold values. The cost is a larger `ui-schema-rust-json-schema` crate and a
+  longer build of it.
+- **Web forms on touch screens (iPad).** After a tap, the browser places the cursor where you tapped. The keyboard's
+  next-field button, up and down arrows and Tab go on past the last field drawn on screen. Pressing and holding in a field, then
+  dragging, moves the cursor as in any web form. These fix 0.4.1's two known issues.
+- **More of the libraries translated, less written by hand.** Dates in the date pickers come from Luxon and
+  `@mui/x-date-pickers` translated with the package (the hand-written date code is gone), and the language's `Intl`,
+  `WeakSet`, `parseInt` and class accessors follow the standard. Same answers on every demo screen.
+- **Bigger app.** A desktop form app is about 10% larger (32.0 to 35.1 MB) and the web download about 9% larger
+  (17.1 to 18.6 MB, 5.03 to 5.35 MB compressed), from the closed copies and the translated libraries.
+- **Known: slower than JavaScript at 1,000 fields.** Typing in a 1,000-field form takes 52 to 58 ms a key against
+  JavaScript's 34 to 44 (at 200 fields Rust is faster: 5.5 to 6.9 ms against 14.5 to 15.9). A chain of edits does
+  about 8% more work than 0.4.1, within timing noise. Both are for the next release.
+- **Profile-guided builds (optional, for your app).** The README's new section shows how to build your app with a
+  training run: about 30% faster checks, ahead of the original JavaScript, for about 2.5 times the build time and a 5%
+  larger app. Native builds only (Linux, macOS, Windows); a crate can't carry it, so your app's build turns it on.
+
 ## 0.4.1: faster first checks, smaller web downloads
 
 No breaking changes. Still a plain translation of UI Schema.
@@ -159,7 +184,7 @@ typed values instead of `Value` (listed below).
 A breaking version: the public functions now take and return Rust types read from the originals' TypeScript
 declarations (structs for interfaces, enums for unions, generics), where 0.1.x took and returned `Value` everywhere.
 
-- Typing is about as fast as the JavaScript original (about 12 ms a key on a 200-field form, 0.1.10 about 110 ms);
+- Typing is about as fast as the JavaScript original (about 12 ms for a change to one field on a 200-field form to settle, 0.1.10 about 110 ms);
   validation is about 60% faster and drawing a form about 25% faster.
 - Events: one dispatcher with capture and bubble, wheel, clipboard, submit, focus and Tab order, and scroll areas.
 - Dates in any of 385 languages; popups share one set of rules (placement, Escape, outside press, focus return).

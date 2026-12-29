@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-engine"
-version = "0.4.1"
+version = "0.5.0"
 edition = "2021"
 description = "Unofficial: UI Schema's @ui-schema/react (bemit), translated to Rust by a pipeline"
 license = "MIT"
@@ -14,9 +14,10 @@ categories = ["gui"]
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.4.1", features = ["ui-native"] }
-ui-schema-rust = { path = "../ui-schema-rust", version = "0.4.1" }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.5.0", features = ["ui-native"] }
+ui-schema-rust = { path = "../ui-schema-rust", version = "0.5.0" }
 
 [dev-dependencies]
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.5.0", features = ["by-name"] }
 ui-schema-rust = { path = "../ui-schema-rust" }
 ui-schema-rust-json-schema = { path = "../ui-schema-rust-json-schema" }

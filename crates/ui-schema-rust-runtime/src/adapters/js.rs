@@ -205,6 +205,10 @@ pub fn port_more(id: &str, args: &[V]) -> Option<R> {
         "Object.getOwnPropertySymbols" => match a(0) { V::Obj(o) => Ok(arr(o.borrow().keys.iter().filter_map(|k| symbol_of_key(k)).collect())), _ => Ok(arr(vec![])) },
         "Object.is" => Ok(V::Bool(crate::rt::same_value(&a(0), &a(1)))),
         "Symbol.for" => { let k = match to_str(&a(0)) { Ok(t) => t, Err(e) => return Some(Err(e)) }; Ok(registered_symbol(&k)) }
+        // the language's own constructors read as values (new Intl.DateTimeFormat(...), new (x || Date)(t)): the
+        // Date global makes a Date; a runtime constructor answers its new object when called
+        "construct" if crate::rt::same_value(&a(0), &global_value("Date")) => crate::adapters::intl::construct(&args[1..]),
+        "construct" if matches!(a(0), V::Func(ref f) if matches!(&**f, Func::Native(_))) && crate::adapters::immutable::record_type_of(&a(0)).is_none() => crate::rt::call(&a(0), &args[1..]),
         "construct" => match crate::adapters::immutable::record_type_of(&a(0)) {
             Some(rt) => crate::adapters::immutable::new_record(&rt, &a(1)),
             None => Err(type_error(&format!("{} is not a constructor", match a(0) { V::Func(_) => "value".to_string(), x => to_str(&x).unwrap_or_else(|_| "value".into()) }))),
@@ -234,6 +238,21 @@ pub fn port_more(id: &str, args: &[V]) -> Option<R> {
         "Math.ceil" => to_num(&a(0)).map(|x| n(x.ceil())),
         "Math.trunc" => to_num(&a(0)).map(|x| n(x.trunc())),
         "Math.abs" => to_num(&a(0)).map(|x| n(x.abs())),
+        "Math.pow" => (|| Ok(n(crate::rt::js_pow(to_num(&a(0))?, to_num(&a(1))?))))(),
+        "Math.sqrt" => to_num(&a(0)).map(|x| n(x.sqrt())),
+        "Math.cbrt" => to_num(&a(0)).map(|x| n(x.cbrt())),
+        // sign keeps -0 and NaN
+        "Math.sign" => to_num(&a(0)).map(|x| n(if x > 0.0 { 1.0 } else if x < 0.0 { -1.0 } else { x })),
+        "Math.log" => to_num(&a(0)).map(|x| n(x.ln())),
+        "Math.log2" => to_num(&a(0)).map(|x| n(x.log2())),
+        "Math.log10" => to_num(&a(0)).map(|x| n(x.log10())),
+        "Math.exp" => to_num(&a(0)).map(|x| n(x.exp())),
+        "Math.sin" => to_num(&a(0)).map(|x| n(x.sin())),
+        "Math.cos" => to_num(&a(0)).map(|x| n(x.cos())),
+        "Math.tan" => to_num(&a(0)).map(|x| n(x.tan())),
+        "Math.atan" => to_num(&a(0)).map(|x| n(x.atan())),
+        "Math.atan2" => (|| Ok(n(to_num(&a(0))?.atan2(to_num(&a(1))?))))(),
+        "Math.hypot" => (|| { let mut xs = vec![]; for x in args { xs.push(to_num(x)?); } Ok(n(if xs.iter().any(|x| x.is_infinite()) { f64::INFINITY } else { xs.iter().fold(0.0, |acc, x| acc.hypot(*x)) })) })(),
         "Math.max" => math_extreme(args, true),
         "Math.min" => math_extreme(args, false),
         "Array.from" => array_from(args),
@@ -273,10 +292,13 @@ impl Host for MapV { fn kind(&self) -> &'static str { "JsMap" } fn as_any(&self)
     fn trace(&self, f: &mut dyn FnMut(&V)) { if let Ok(es) = self.entries.try_borrow() { for (k, v) in es.iter() { f(k); f(v); } } }
     fn clear(&self) { if let Ok(mut es) = self.entries.try_borrow_mut() { let _gone = std::mem::take(&mut *es); } self.idx.clear(); } }
 /// JavaScript's WeakMap: keys are objects, found by identity (the key is held, which only delays its collection)
-pub struct WeakMapV { pub entries: RefCell<std::collections::HashMap<usize, (V, V)>> }
+pub struct WeakMapV { pub entries: RefCell<std::collections::HashMap<usize, (V, V), crate::rt::KeyHash>> }
 impl Host for WeakMapV { fn kind(&self) -> &'static str { "JsWeakMap" } fn as_any(&self) -> &dyn std::any::Any { self }
     fn trace(&self, f: &mut dyn FnMut(&V)) { if let Ok(es) = self.entries.try_borrow() { for (k, v) in es.values() { f(k); f(v); } } }
     fn clear(&self) { if let Ok(mut es) = self.entries.try_borrow_mut() { let _gone = std::mem::take(&mut *es); } } }
+/// JavaScript's WeakSet: objects by identity (held while the set holds them, as the WeakMap here does)
+pub struct WeakSetV { pub entries: RefCell<std::collections::HashMap<usize, V>> }
+impl Host for WeakSetV { fn kind(&self) -> &'static str { "JsWeakSet" } fn as_any(&self) -> &dyn std::any::Any { self } }
 fn object_addr(v: &V) -> Option<usize> { match v { V::Arr(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Obj(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Host(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Func(x) => Some(Rc::as_ptr(x) as *const u8 as usize), _ => None } }
 /// JavaScript's Set: values in insertion order, compared by SameValueZero
 pub struct SetV { pub items: crate::rt::Marked<Vec<V>>, pub idx: KeyIndex }
@@ -540,6 +562,17 @@ pub fn method_of(v: &V, name: &str, args: &[V], text: &str) -> Option<R> {
             _ => return bad(),
         }));
     }
+    if let Some(m) = host_of::<WeakSetV>(v) {
+        let key = object_addr(&a(0));
+        return Some(Ok(match (name, key) {
+            ("has", Some(k)) => V::Bool(m.entries.borrow().contains_key(&k)),
+            ("delete", Some(k)) => V::Bool(m.entries.borrow_mut().remove(&k).is_some()),
+            ("add", Some(k)) => { m.entries.borrow_mut().insert(k, a(0)); v.clone() }
+            ("add", None) => return Some(Err(type_error("Invalid value used in weak set"))),
+            ("has" | "delete", None) => V::Bool(false),
+            _ => return bad(),
+        }));
+    }
     if let Some(m) = host_of::<MapV>(v) {
         let pos = |k: &V| { let es = m.entries.borrow(); m.idx.find(es.len(), |i| &es[i].0, k) };
         return Some(Ok(match name {
@@ -574,6 +607,7 @@ pub fn method_of(v: &V, name: &str, args: &[V], text: &str) -> Option<R> {
         return match name { "exec" => Some(regexp_exec(r, &t)), "test" => Some(regexp_exec(r, &t).map(|m| V::Bool(!matches!(m, V::Null)))), "toString" => Some(Ok(s(&format!("/{}/{}", r.source, r.flags)))), _ => bad() };
     }
     if let Some(it) = host_of::<IterV>(v) { return match name { "next" => Some(Ok(iter_next(it))), _ => bad() }; }
+    if let Some(d) = host_of::<crate::adapters::intl::DateV>(v) { return crate::adapters::intl::method(d, name, args).or_else(bad); }
     None
 }
 /// JSON.stringify of one of these host values (a Map or Set writes {}, a URL its href)
@@ -587,8 +621,10 @@ pub fn text_of(v: &V) -> Option<String> {
     if let Some(r) = js_ref_of(v) { return ref_op("__ref.text", r, &[]).ok().map(|t| to_str(&t).unwrap_or_default()); }
     if let Some(u) = host_of::<UrlV>(v) { return Some(url_href(u)); }
     if let Some(r) = host_of::<RegExpV>(v) { return Some(format!("/{}/{}", r.source, r.flags)); }
+    if let Some(d) = host_of::<crate::adapters::intl::DateV>(v) { return Some(crate::adapters::intl::date_text(d.0.get())); }
     if host_of::<MapV>(v).is_some() { return Some("[object Map]".into()); }
     if host_of::<WeakMapV>(v).is_some() { return Some("[object WeakMap]".into()); }
+    if host_of::<WeakSetV>(v).is_some() { return Some("[object WeakSet]".into()); }
     if host_of::<SetV>(v).is_some() { return Some("[object Set]".into()); }
     if host_of::<IterV>(v).is_some() { return Some("[object Array Iterator]".into()); }
     None
@@ -596,6 +632,7 @@ pub fn text_of(v: &V) -> Option<String> {
 
 /// the globals added for UI Schema core, reached from port() for names it doesn't know
 pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
+    if let Some(r) = crate::adapters::standard::port(id, args) { return Some(r); }
     let a = |i| arg(args, i);
     Some(match id {
         "JSON.stringify" => json_stringify(&a(0), &a(2)),
@@ -625,11 +662,17 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         "globalTypeof" => crate::bridge::host_global("__global.typeof", args),
         // the clock is the host's (a test's fake Date.now included)
         "Date.now" => crate::bridge::host_global("Date.now", args),
+        // the language's Date (adapters/intl.rs)
+        "new.Date" => crate::adapters::intl::construct(args),
+        "Date.UTC" => crate::adapters::intl::utc(args),
+        "Date.parse" => to_str(&a(0)).map(|t| n(crate::adapters::intl::parse(&t))),
         // new C(...a) on a value the reader can't see (a host class): made by the host
         "construct" => match a(0) {
             V::Func(ref f) if matches!(&**f, Func::Host(_)) => crate::bridge::host_global("__construct", args),
             _ => return None,
         },
+        // d.getTime(), d.setUTCHours(...) ... as a method port, receiver first: the Date's own method
+        m if crate::adapters::intl::date_of(&a(0)).is_some() && crate::adapters::intl::is_method(m) => crate::adapters::intl::method(crate::adapters::intl::date_of(&a(0)).unwrap(), m, &args[1..]).unwrap(),
         "globalNamed" => crate::bridge::host_global("__global.named", args),
         // promises are the host's (its event loop runs them): new Promise(executor) and Promise.resolve/reject/all/race there
         "new.Promise" => { let p = match crate::bridge::host_global("__global.get", &[s("Promise")]) { Ok(p) => p, Err(e) => return Some(Err(e)) }; let mut a2 = vec![p]; a2.extend(args.iter().cloned()); crate::bridge::host_global("__construct", &a2) }
@@ -644,6 +687,10 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
             V::Func(ref f) if matches!(&**f, Func::Host(_)) => crate::bridge::host_global("__instanceof", args),
             _ => return None,
         },
+        // the language's own globals are the runtime's, with a host or without (new Date, Intl.DateTimeFormat, RegExp(...)
+        // answer as the runtime's own values do natively), the platform's the host's
+        "global.Intl" => Ok(crate::adapters::intl::intl()),
+        g if matches!(&g[g.len().min(7)..], "Date" | "Math" | "Number" | "Object" | "Symbol" | "Array" | "JSON" | "String" | "Boolean" | "BigInt" | "RegExp" | "isNaN" | "parseFloat" | "parseInt") && g.starts_with("global.") => Ok(global_value(&g[7..])),
         g if g.starts_with("global.") => crate::bridge::host_global("__global.get", &[s(&g[7..])]),
         // delete o[k] (js.deleteProperty; js.delete in older models): the key leaves, true (our objects are never frozen)
         "deleteProperty" | "delete" => match a(0) {
@@ -661,6 +708,17 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
             V::Host(_) | V::Func(_) => return None,
             _ => Ok(V::Bool(false)),
         },
+        // x instanceof Object / Array / Function on a value made in Rust: Object.prototype on its chain (not an
+        // Object.create(null) object), an array, a function or class
+        "instanceof.Object" | "instanceof.Array" | "instanceof.Function" if !matches!(a(0), V::Host(_)) => {
+            let v = a(0);
+            let class = matches!(&v, V::Obj(o) if o.borrow().class_of.is_some());
+            Ok(V::Bool(match &id[11..] {
+                "Array" => matches!(v, V::Arr(_)),
+                "Function" => matches!(v, V::Func(_)) || class,
+                _ => matches!(v, V::Arr(_) | V::Func(_)) || class || (matches!(v, V::Obj(_)) && crate::rt::in_chain(&v, &crate::rt::object_proto())),
+            }))
+        }
         // { get g() {...}, set g(v) {...} } (the reader's js.accessor, one call per half): kept on the object in Rust, the
         // half not given staying as it was
         "accessor" => match a(0) {
@@ -688,6 +746,7 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         })(),
         "Number.isSafeInteger" => Ok(V::Bool(matches!(a(0), V::Num(x) if x.is_finite() && x.fract() == 0.0 && x.abs() <= 9007199254740991.0))),
         "Number.parseFloat" | "parseFloat" => to_str(&a(0)).map(|t| n(parse_float_prefix(&t))),
+        "Number.parseInt" | "parseInt" => (|| { let t = to_str(&a(0))?; let r = match a(1) { V::Undef => 0.0, x => to_num(&x)? }; Ok(n(parse_int_prefix(&t, r))) })(),
         "new.Map" => { let m = crate::rt::tracked_host(Rc::new(MapV { entries: crate::rt::Marked::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(es)) => { for e in es { let (k, x) = (member(&e, &n(0.0)), member(&e, &n(1.0))); match (k, x) { (Ok(k), Ok(x)) => { let _ = method_of(&m, "set", &[k, x], ""); } (Err(e), _) | (_, Err(e)) => return Some(Err(e)) } } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
         // new Array(n): n empty places; new Array(a, b ...): those items
         "new.Array" | "Array" => match (args.len(), a(0)) {
@@ -697,13 +756,16 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         // Object(x): an object as itself, a new empty object for null or undefined (a primitive stays as it is here)
         "Object" | "new.Object" => Ok(match a(0) { V::Undef | V::Null => obj(vec![]), x => x }),
         "new.WeakMap" => Ok(crate::rt::tracked_host(Rc::new(WeakMapV { entries: RefCell::new(Default::default()) }))),
+        "new.WeakSet" => { let w = V::Host(Rc::new(WeakSetV { entries: RefCell::new(Default::default()) })); match iterate(&a(0)) { Ok(Some(xs)) => { for x in xs { if let Some(Err(e)) = method_of(&w, "add", &[x], "") { return Some(Err(e)); } } Ok(w) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(w), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
         "new.Set" => { let m = crate::rt::tracked_host(Rc::new(SetV { items: crate::rt::Marked::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(xs)) => { for x in xs { let _ = method_of(&m, "add", &[x], ""); } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
         "new.URL" => {
             let input = match to_str(&a(0)) { Ok(t) => t, Err(e) => return Some(Err(e)) };
             let base = match a(1) { V::Undef => None, b => match host_of::<UrlV>(&b) { Some(u) => Some(UrlV { protocol: u.protocol.clone(), host: u.host.clone(), hostname: u.hostname.clone(), port: u.port.clone(), pathname: u.pathname.clone(), search: u.search.clone(), hash: u.hash.clone(), special: u.special, opaque: u.opaque }), None => match to_str(&b).map(|t| parse_url(&t, None)) { Ok(Ok(u)) => Some(u), Ok(Err(e)) | Err(e) => return Some(Err(e)) } } };
             parse_url(&input, base.as_ref()).map(|u| V::Host(Rc::new(u)))
         }
-        "new.RegExp" => {
+        // RegExp(x) called without new: a new RegExp the same (a RegExp handed alone, with no flags, is that one)
+        "RegExp" if args.len() < 2 && host_of::<RegExpV>(&a(0)).is_some() => Ok(a(0)),
+        "new.RegExp" | "RegExp" => {
             let (src, fl) = match host_of::<RegExpV>(&a(0)) { Some(r) => (r.source.clone(), r.flags.clone()), None => (match a(0) { V::Undef => "(?:)".into(), x => match to_str(&x) { Ok(t) => t, Err(e) => return Some(Err(e)) } }, String::new()) };
             let fl = match a(1) { V::Undef => fl, x => match to_str(&x) { Ok(t) => t, Err(e) => return Some(Err(e)) } };
             let r = RegExpV { source: src, flags: fl, last: Cell::new(0) };
@@ -732,15 +794,17 @@ pub fn global_value(g: &str) -> V {
     // its name, as the host's own global has it (({}).constructor.name is "Object")
     let _ = put(&f, &s("name"), s(g));
     let methods: &[&str] = match g {
-        "Number" => &["isNaN", "isFinite", "isInteger", "isSafeInteger", "parseFloat"],
-        "Math" => &["round", "floor", "ceil", "trunc", "abs", "max", "min", "pow", "sqrt", "sign", "log", "exp", "random"],
-        "Object" => &["keys", "values", "entries", "assign", "freeze", "fromEntries", "create", "getPrototypeOf", "setPrototypeOf", "defineProperty", "getOwnPropertyNames", "getOwnPropertySymbols", "is"],
+        // every function the standard (through ES2023) puts on these globals (rust-js-standard.test.mjs checks the list
+        // against the JavaScript engine's own)
+        "Number" => &["isNaN", "isFinite", "isInteger", "isSafeInteger", "parseFloat", "parseInt"],
+        "Math" => &["abs", "acos", "acosh", "asin", "asinh", "atan", "atan2", "atanh", "cbrt", "ceil", "clz32", "cos", "cosh", "exp", "expm1", "floor", "fround", "hypot", "imul", "log", "log10", "log1p", "log2", "max", "min", "pow", "random", "round", "sign", "sin", "sinh", "sqrt", "tan", "tanh", "trunc"],
+        "Object" => &["assign", "create", "defineProperties", "defineProperty", "entries", "freeze", "fromEntries", "getOwnPropertyDescriptor", "getOwnPropertyDescriptors", "getOwnPropertyNames", "getOwnPropertySymbols", "getPrototypeOf", "hasOwn", "is", "isExtensible", "isFrozen", "isSealed", "keys", "preventExtensions", "seal", "setPrototypeOf", "values"],
         "Symbol" => &["for"],
         "Array" => &["isArray", "from", "of"],
-        "String" => &["fromCharCode", "fromCodePoint"],
+        "String" => &["fromCharCode", "fromCodePoint", "raw"],
         "JSON" => &["stringify", "parse"],
-        "Date" => &["now"],
-        "String" => &["fromCharCode", "fromCodePoint"],
+        "Date" => &["now", "parse", "UTC"],
+        "Promise" => &["all", "allSettled", "any", "race", "reject", "resolve"],
         _ => &[],
     };
     match g {
@@ -752,6 +816,20 @@ pub fn global_value(g: &str) -> V {
     for m in methods { let id = format!("{}.{}", g, m); let _ = put(&f, &s(m), native(move |args| match port(&id, args) { Some(r) => r, None => Err(type_error(&format!("{} is not a function", id))) })); }
     GLOBALS.with(|c| c.borrow_mut().push((g.to_string(), f.clone())));
     f
+}
+/// parseInt(text, radix): white space, a sign, the radix (0 or none = 10, or 16 after 0x), then the longest run of that
+/// radix's digits; none, or a radix outside 2..36, = NaN (ECMA-262 parseInt)
+fn parse_int_prefix(t: &str, radix: f64) -> f64 {
+    let t = t.trim_start_matches(|c: char| c.is_whitespace() || c == '\u{feff}');
+    let (neg, t) = match t.as_bytes().first() { Some(b'-') => (true, &t[1..]), Some(b'+') => (false, &t[1..]), _ => (false, t) };
+    let r = if radix.is_finite() { (radix.trunc() as i64 as i32) as i64 } else { 0 };
+    let (mut r, mut strip) = (r, true);
+    if r != 0 { if !(2..=36).contains(&r) { return f64::NAN; } if r != 16 { strip = false; } } else { r = 10; }
+    let t = if strip && (t.starts_with("0x") || t.starts_with("0X")) { r = 16; &t[2..] } else { t };
+    let ds: Vec<u32> = t.chars().map_while(|c| c.to_digit(r as u32)).collect();
+    if ds.is_empty() { return f64::NAN; }
+    let v = if r == 10 { t[..ds.len()].parse::<f64>().unwrap_or(f64::NAN) } else { ds.iter().fold(0.0, |acc, d| acc * r as f64 + *d as f64) };
+    if neg { -v } else { v }
 }
 /// parseFloat: the longest leading decimal number after white space (Infinity included), else NaN
 fn parse_float_prefix(t: &str) -> f64 {

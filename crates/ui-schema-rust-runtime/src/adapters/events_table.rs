@@ -1,4 +1,4 @@
-// Written from convert/src/steps/writers/rust-js/events.json by the Rust writer: edit the JSON, not this file.
+// Written from convert/src/steps/writers/rust-js/event-spellings.dmn (through events.json) by the Rust writer: edit the DMN, not this file.
 /// handler prop -> (DOM event type, bubbles in React, family) for every event the shell raises
 pub const EVENTS: &[(&str, &str, bool, &str)] = &[
     ("onClick", "click", true, "mouse"),

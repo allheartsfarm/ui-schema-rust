@@ -68,7 +68,7 @@ pub fn register() {
     #[cfg(feature = "drag")] ui_schema_rust_material_dnd::register();
     #[cfg(feature = "pickers")] ui_schema_rust_material_pickers::register();
     ui_schema_rust_pro::register();
-    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/ao-screen-host", process: model::process, class: model::class, react_error_handler: model::react_error_handler, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
+    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/ao-screen-host", process: model::process, class: model::class, library_class: model::library_class, react_error_handler: model::react_error_handler, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
 }
 #[cfg(not(feature = "drag"))]
 mod off_ui_schema_rust_kit_dnd;

@@ -4,6 +4,9 @@
 pub mod facade;
 pub mod immutable;
 pub mod js;
+pub mod standard;
+// load-later parts: data fetched on first use and kept (AI models, languages, icon sets); fetch on the web is the "later" feature
+pub mod later;
 // which values a rendered subtree read (rt::read and Immutable get/getIn/has), so a subtree whose reads still hold is reused
 pub mod reads;
 // styling and popups: Emotion, stylis, dom-helpers, Popper (styling.rs) over pure cores held to the originals' answers
@@ -18,10 +21,23 @@ pub mod transition;
 pub mod page;
 #[cfg(feature = "ui-page")]
 pub mod page_css;
+// style sheets read once per text, and the ones compiled at translation time (page_sheets_known.rs, written per crate)
+// page changes the translator can see, as direct calls (generic path when the receiver is not a plain page node)
+pub mod page_direct;
+#[cfg(feature = "ui-page")]
+pub mod page_sheets;
+#[cfg(feature = "ui-page")]
+pub mod page_sheets_known;
 #[cfg(feature = "ui-page")]
 pub mod page_dom;
 #[cfg(feature = "ui-page")]
 pub mod page_input;
+// editing text in form controls (typing, selection, clipboard, input methods, a click's activation)
+#[cfg(feature = "ui-page")]
+pub mod page_edit;
+// the page's accessibility tree (roles, names, states) for the platform's screen readers
+#[cfg(feature = "ui-page")]
+pub mod page_ax;
 #[cfg(all(feature = "ui-page", feature = "ui-egui"))]
 pub mod page_egui;
 #[cfg(all(feature = "ui-page", feature = "ui-egui"))]
@@ -88,6 +104,9 @@ pub mod mui;
 #[cfg(feature = "ui-native")]
 pub mod mui_table;
 pub mod imm_for_in;
+// one drag-on-a-tree engine for every shell (tree-drag.bpmn, drop-zone.dmn): react-dnd's manager and the page layer's HTML drag drive it
+#[cfg(any(feature = "ui-native", feature = "ui-page"))]
+pub mod tree_drag;
 #[cfg(feature = "ui-native")]
 pub mod dnd;
 #[cfg(feature = "ui-egui")]
@@ -100,10 +119,9 @@ pub mod events_table;
 // overlays' shared rules (placement, Escape and outside press, focus back, modal hides the page)
 #[cfg(feature = "ui-egui")]
 pub mod overlay;
-#[cfg(feature = "ui-native")]
-pub mod dates;
-#[cfg(feature = "ui-native")]
+// the language table (CLDR names, weeks, patterns) and the language's Date and Intl over it
 pub mod date_locales;
+pub mod intl;
 #[cfg(feature = "ui-native")]
 pub mod pickers;
 #[cfg(feature = "ui-native")]
@@ -219,6 +237,8 @@ pub fn for_of(args: &[V], text: &str) -> Result<ForOf, V> {
 /// a list spread into a list literal ([...a, x], read by concat_then): a list is handed back as itself (the join copies
 /// its items as it reads them, so no copy of its own is made first); anything else iterable is copied as loop_port does
 pub fn spread_src(args: &[V], text: &str) -> R { if let [V::Arr(_)] = args { return Ok(args[0].clone()); } loop_port("items", args, text) }
+/// for_of where the model's next() step names the same source as its iterator (the writer keeps which one in the name)
+pub fn for_of_named(args: &[V], text: &str) -> Result<ForOf, V> { for_of(args, text) }
 pub fn loop_port(name: &str, args: &[V], text: &str) -> R {
     // [...list]: an array's items copied as they stand, before the name is looked up among the globals' ports
     if let [V::Arr(xs)] = args { if name == "items" { return Ok(crate::rt::arr(xs.borrow().clone())); } }
@@ -243,12 +263,6 @@ pub fn styling_port(id: &str, args: &[V], text: &str) -> R {
 pub fn dnd_port(id: &str, args: &[V], text: &str) -> R {
     #[cfg(feature = "ui-native")]
     if let Some(r) = dnd::port(id, args) { return r; }
-    port(id, args, text)
-}
-/// a Luxon port as the writer names it (dates.rs LIBRARIES): only a build whose code names one keeps the date engine
-pub fn dates_port(id: &str, args: &[V], text: &str) -> R {
-    #[cfg(feature = "ui-native")]
-    if let Some(r) = dates::port(id, args) { return r; }
     port(id, args, text)
 }
 /// a colour picker library's port as the writer names it (color.rs LIBRARIES): only a build whose code names one keeps
@@ -335,6 +349,16 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
             _ => method_call(&recv, &V::Str(crate::rt::key_text(name)), rest, false, false, text),
         };
     }
+    // a library the pipeline translated with the package (a dependency decided "convert", package/library-ports.mjs): the
+    // model lists its exports by port id; it answers before any hand-written adapter of the same library
+    // (a function that reads this takes it as its first argument: called as a plain function, this is undefined)
+    if let Some((f, ps)) = crate::model::process(id) { return if ps.first() == Some(&"this") { f(&[], &[&[V::Undef][..], args].concat()) } else { f(&[], args) }; }
+    // a translated library's class (luxon's DateTime): the class itself, or a static read or called on it (DateTime.fromMillis)
+    if let Some((cid, m)) = crate::model::library_class(id) {
+        let c = crate::rt::class_value_of(&s(cid));
+        if m.is_empty() { return Ok(c); }
+        return match crate::rt::member(&c, &s(m))? { V::Func(_) => method_call(&c, &s(m), args, false, false, text), v => Ok(v) };
+    }
     // CodeMirror and @lezer/highlight (adapters/codemirror.rs)
     #[cfg(feature = "code-editor")]
     if let Some(r) = codemirror::port(id, args) { return r; }
@@ -350,20 +374,15 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
     #[cfg(feature = "ui-native")]
     if let Some(r) = mui::port(id, args) { return r; }
     // react-dnd's hooks and monitors over a drag and drop manager in Rust (adapters/dnd.rs; egui: dnd_egui.rs)
-    // (dnd, dates and colour by name only with "by-name": translated code names them through dnd_port, dates_port and
-    // color_port, so an app whose code names none leaves them out)
+    // (dnd and colour by name only with "by-name": translated code names them through dnd_port and color_port, so an
+    // app whose code names none leaves them out)
     #[cfg(all(feature = "ui-native", feature = "by-name"))]
     if let Some(r) = dnd::port(id, args) { return r; }
-    // Luxon and Material UI's date pickers over the Rust date engine (adapters/dates.rs, pickers.rs)
-    #[cfg(all(feature = "ui-native", feature = "by-name"))]
-    if let Some(r) = dates::port(id, args) { return r; }
+    // Material UI's date pickers drawn (pickers.rs; their adapter and its date library come translated: --libraries)
     #[cfg(feature = "ui-native")]
     if let Some(r) = pickers::port(id, args) { return r; }
     #[cfg(all(feature = "ui-native", feature = "by-name"))]
     if let Some(r) = color::port(id, args) { return r; }
-    // a library the pipeline translated with the package (a dependency decided "convert", package/library-ports.mjs): the
-    // model lists its exports by port id
-    if let Some((f, _)) = crate::model::process(id) { return f(&[], args); }
     // a library no Rust adapter fills (framework, react ...): the host's own adapter answers the port (in a JavaScript host,
     // the JavaScript rebuild's adapters; a host without it answers the TypeError naming the port)
     let mut a = vec![s(id)]; a.extend(args.iter().cloned());
@@ -393,6 +412,79 @@ pub fn live_ctor(v: &V) -> Option<String> {
     if let Some(k) = page_dom::ctor_name(v) { return Some(k); }
     let _ = v;
     None
+}
+/// Object.defineProperty(value, k, {get, set}) / delete value[k] / Class.prototype[k] = x on an adapter's live values,
+/// honoured by every caller (None: not an adapter's value)
+pub fn live_define(v: &V, k: &str, get: V, set: V) -> Option<()> {
+    #[cfg(feature = "ui-page")]
+    if page_dom::define_accessor(v, k, get.clone(), set.clone()) { return Some(()); }
+    let _ = (v, k, get, set);
+    None
+}
+/// Object.defineProperty(value, k, {value}) on an adapter's live value: an own value that shadows the built-in member
+pub fn live_define_value(v: &V, k: &str, x: V) -> Option<()> {
+    #[cfg(feature = "ui-page")]
+    if page_dom::define_value(v, k, x.clone()) { return Some(()); }
+    let _ = (v, k, x);
+    None
+}
+/// whether something put its own value or accessor for k on an adapter's live value
+/// read a live DOM list afresh
+pub fn refresh_list(v: &V) {
+    #[cfg(feature = "ui-page")]
+    page_dom::refresh_list(v);
+    #[cfg(not(feature = "ui-page"))]
+    let _ = v;
+}
+/// whether a list is one an adapter made as a DOM list (it has item(i))
+pub fn is_node_list(v: &V) -> bool {
+    #[cfg(feature = "ui-page")]
+    { return page_dom::is_collection(v); }
+    #[allow(unreachable_code)]
+    { let _ = v; false }
+}
+pub fn live_has_own(v: &V, k: &str) -> bool {
+    #[cfg(feature = "ui-page")]
+    { return page_dom::has_own_override(v, k); }
+    #[allow(unreachable_code)]
+    { let _ = (v, k); false }
+}
+/// an adapter's live value's own method, whatever a host put in its place
+pub fn live_builtin(v: &V, k: &str, args: &[V]) -> Option<R> {
+    // "\0get:k" / "\0set:k": the page's own accessor k (a spied accessor's original)
+    #[cfg(feature = "ui-page")]
+    if let Some(m) = k.strip_prefix("\0get:") { return page_dom::builtin_member(v, m); }
+    #[cfg(feature = "ui-page")]
+    if let Some(m) = k.strip_prefix("\0set:") { return page_dom::builtin_put(v, m, args.first().cloned().unwrap_or(V::Undef)).map(|r| r.map(|_| V::Undef)); }
+    #[cfg(feature = "ui-page")]
+    { return page_dom::builtin_method(v, k, args); }
+    #[allow(unreachable_code)]
+    { let _ = (v, k, args); None }
+}
+pub fn live_delete(v: &V, k: &str) -> Option<()> {
+    #[cfg(feature = "ui-page")]
+    if page_dom::delete_own(v, k) { return Some(()); }
+    let _ = (v, k);
+    None
+}
+pub fn live_patch(class: &str, k: &str, x: Option<V>) {
+    #[cfg(feature = "ui-page")]
+    page_dom::patch_class(class, k, x.clone());
+    let _ = (class, k, x);
+}
+/// the class in such a value's chain whose prototype holds method k (None: its base class)
+pub fn live_method_home(v: &V, k: &str) -> Option<&'static str> {
+    #[cfg(feature = "ui-page")]
+    { return page_dom::method_home(v, k); }
+    #[allow(unreachable_code)]
+    { let _ = (v, k); None }
+}
+/// whether such a class itself declares accessor k (where a host's spy finds it)
+pub fn live_declares(class: &str, k: &str) -> bool {
+    #[cfg(feature = "ui-page")]
+    { return page_dom::class_declares(class, k); }
+    #[allow(unreachable_code)]
+    { let _ = (class, k); false }
 }
 /// new on such a class, by name
 pub fn live_new(name: &str, args: &[V]) -> Option<R> {

@@ -98,10 +98,10 @@ pub fn parse_json(t: &str) -> Result<J, String> {
 // ---- values <-> JSON ----------------------------------------------------------------------------------------------
 thread_local! {
     static OURS: RefCell<Vec<V>> = RefCell::new(Vec::new());
-    static FN_NUMBERS: RefCell<std::collections::HashMap<usize, u32>> = RefCell::new(std::collections::HashMap::new());
+    static FN_NUMBERS: RefCell<std::collections::HashMap<usize, u32, crate::rt::KeyHash>> = RefCell::new(Default::default());
     // objects and arrays made in Rust that crossed to the host, by number for good: when one comes back, or crosses
     // again, it is the same object on both sides (identity holds, and either side's changes reach the other)
-    static KEEP: RefCell<(Vec<V>, std::collections::HashMap<usize, u32>)> = RefCell::new((Vec::new(), std::collections::HashMap::new()));
+    static KEEP: RefCell<(Vec<V>, std::collections::HashMap<usize, u32, crate::rt::KeyHash>)> = RefCell::new((Vec::new(), Default::default()));
     // in one message: the kept objects already written (a later mention is the number alone, so cycles end)
     static SEEN: RefCell<std::collections::HashSet<u32>> = RefCell::new(std::collections::HashSet::new());
     // in one call: the kept objects the host sent, whose state goes back with the answer
@@ -110,7 +110,7 @@ thread_local! {
     // the host gets its own object again (identity kept, as a JavaScript library returns what it was given). Held
     // (not just their addresses) until the outermost call ends, so no address is reused meanwhile.
     // per host call (calls nest through callbacks): the values the host handed in, by address, with the host's number
-    static ORIGIN: RefCell<Vec<(Vec<(V, u32)>, std::collections::HashMap<usize, u32>)>> = RefCell::new(Vec::new());
+    static ORIGIN: RefCell<Vec<(Vec<(V, u32)>, std::collections::HashMap<usize, u32, crate::rt::KeyHash>)>> = RefCell::new(Vec::new());
 }
 fn addr(v: &V) -> Option<usize> { match v { V::Arr(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Obj(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Host(x) => Some(Rc::as_ptr(x) as *const u8 as usize), _ => None } }
 fn remember(j: &J, v: V) -> V { if let (Some(J::Num(h)), Some(a)) = (j.field("h"), addr(&v)) { ORIGIN.with(|o| { if let Some(top) = o.borrow_mut().last_mut() { if !top.1.contains_key(&a) { top.0.push((v.clone(), *h as u32)); top.1.insert(a, *h as u32); } } }); } v }
@@ -232,6 +232,14 @@ fn builtin_proto_name(v: &V) -> Option<&'static str> {
 #[derive(Clone)]
 enum Seen { Keys(Vec<(String, V)>), Items(Vec<V>) }
 thread_local! { static ADOPTED: RefCell<Vec<(u32, V, Seen)>> = RefCell::new(Vec::new()); }
+/// whether v still holds what was recorded, without making a new record
+fn seen_same(v: &V, was: &Seen) -> bool {
+    match (v, was) {
+        (V::Obj(o), Seen::Keys(a)) => { let o = o.borrow(); o.keys.len() == a.len() && o.keys.iter().zip(o.vals.iter()).zip(a.iter()).all(|((k, x), (k0, x0))| &**k == k0.as_str() && same_value(x0, x)) }
+        (V::Arr(xs), Seen::Items(a)) => { let xs = xs.borrow(); xs.len() == a.len() && xs.iter().zip(a.iter()).all(|(x, y)| same_value(y, x)) }
+        _ => true,
+    }
+}
 fn seen_now(v: &V) -> Option<Seen> {
     match v {
         V::Obj(o) => { let o = o.borrow(); Some(Seen::Keys(o.keys.iter().map(|k| k.to_string()).zip(o.vals.iter().cloned()).collect())) }
@@ -245,7 +253,7 @@ fn adopt_retained() -> Vec<J> {
     ORIGIN.with(|o| {
         let o = o.borrow();
         let Some(top) = o.last() else { return vec![] };
-        let mut from_parents: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
+        let mut from_parents: std::collections::HashMap<usize, usize, crate::rt::KeyHash> = Default::default();
         let mut count = |x: &V| { if let Some(a) = addr(x) { if top.1.contains_key(&a) { *from_parents.entry(a).or_insert(0) += 1; } } };
         for (v, _) in &top.0 {
             match v { V::Obj(ob) => for x in ob.borrow().vals.iter() { count(x) }, V::Arr(xs) => for x in xs.borrow().iter() { count(x) }, _ => {} }
@@ -264,11 +272,19 @@ fn adopt_retained() -> Vec<J> {
     })
 }
 /// an adopted object's contents as the host now has them (it sent them in): nothing to send back for them
+/// a kept object of ours whose contents the host now has (its copy stands for ours): Rust's later writes to it go back
+/// with each answer (kd) as an adopted object's do
+fn watch_sent(id: u32, v: &V) {
+    let Some(now) = seen_now(v) else { return };
+    ADOPTED.with(|m| { let mut m = m.borrow_mut(); if let Some(e) = m.iter_mut().find(|e| e.0 == id) { e.2 = now; } else { m.push((id, v.clone(), now)); } });
+}
 fn adopted_seen(n: u32, v: &V) { ADOPTED.with(|m| { if let Some(e) = m.borrow_mut().iter_mut().find(|e| e.0 == n) { if let Some(s) = seen_now(v) { e.2 = s; } } }); }
 /// each adopted object Rust changed since the host last saw it: [rid, [[key, value]...], [deleted keys]] for an object,
 /// [rid, {"a": items}] for an array; adopted objects nothing in Rust holds any more are let go of here
 fn adopted_changes() -> Vec<J> {
-    let list: Vec<(u32, V, Seen)> = ADOPTED.with(|m| { let mut m = m.borrow_mut(); m.retain(|(_, v, _)| match v { V::Obj(o) => Rc::strong_count(o) > 2, V::Arr(x) => Rc::strong_count(x) > 2, _ => false }); m.clone() });
+    let list: Vec<(u32, V, Seen)> = ADOPTED.with(|m| { let mut m = m.borrow_mut(); m.retain(|(_, v, _)| match v { V::Obj(o) => Rc::strong_count(o) > 2, V::Arr(x) => Rc::strong_count(x) > 2, _ => false });
+        // only the ones whose contents moved since last seen (compared in place: most calls change none)
+        m.iter().filter(|(_, v, was)| !seen_same(v, was)).map(|(id, v, was)| (*id, v.clone(), was.clone())).collect() });
     let mut out = vec![];
     for (id, v, was) in list {
         let now = seen_now(&v).unwrap();
@@ -297,6 +313,8 @@ pub fn to_json(v: &V) -> J {
             if SEEN.with(|s| !s.borrow_mut().insert(id)) { return tag("rid", J::Num(id as f64)); }
             let mut fs = vec![("a".into(), J::Arr(xs.borrow().iter().map(to_json).collect())), ("rid".into(), J::Num(id as f64))];
             let ps = crate::rt::arr_props(v); if !ps.is_empty() { fs.push(("ap".into(), J::Arr(ps.iter().map(|(k, x)| J::Arr(vec![J::Str(k.clone()), to_json(x)])).collect()))); }
+            // a DOM list an adapter made: the host gives it item(i)
+            if crate::adapters::is_node_list(v) { fs.push(("nl".into(), J::Bool(true))); }
             J::Obj(fs)
         }
         // a built-in prototype: the host's own of that name
@@ -337,6 +355,8 @@ pub fn to_json(v: &V) -> J {
                 let name = match other { Func::Proc { name, .. } => name.clone(), _ => String::new() };
                 // one number per Rust function for good (the host keeps one JavaScript function for it)
                 let a = Rc::as_ptr(f) as *const u8 as usize;
+                // sent now: its properties go with this answer (the host may have let its copy go)
+                crate::rt::fn_props_touched(a);
                 let r = OURS.with(|o| { let mut o = o.borrow_mut(); if let Some(n) = FN_NUMBERS.with(|m| m.borrow().get(&a).copied()) { return n; } o.push(v.clone()); let n = (o.len() - 1) as u32; FN_NUMBERS.with(|m| m.borrow_mut().insert(a, n)); n });
                 let mut es = vec![("r".into(), J::Num(r as f64)), ("name".into(), J::Str(name))];
                 // a function that reads this: the host calls it with its this ("this:<n>")
@@ -377,7 +397,9 @@ pub fn to_json(v: &V) -> J {
             // written and called through the host's stand-in (pk: its class name, pm: the methods it answers)
             if let Some(k) = crate::adapters::live_kind(v) {
                 let chain = J::Arr(crate::adapters::live_chain(&k).into_iter().map(J::Str).collect());
-                return J::Obj(vec![("ho".into(), J::Num(keep(v) as f64)), ("p".into(), J::Null), ("pk".into(), J::Str(k)), ("pc".into(), chain), ("pm".into(), J::Arr(crate::adapters::live_methods(v).iter().map(|m| J::Str((*m).into())).collect()))]);
+                return J::Obj(vec![("ho".into(), J::Num(keep(v) as f64)), ("p".into(), J::Null), ("pk".into(), J::Str(k)), ("pc".into(), chain), ("pm".into(), J::Arr(crate::adapters::live_methods(v).iter().map(|m| J::Str((*m).into())).collect())),
+                    // pmc: the class whose prototype holds each method (Node, Element, Document ...), as a browser's
+                    ("pmc".into(), J::Arr(crate::adapters::live_methods(v).iter().map(|m| crate::adapters::live_method_home(v, m).map_or(J::Null, |c| J::Str(c.into()))).collect()))]);
             }
             // a JavaScript Map or Set made in Rust: kept for good like objects (rid), so the host's copy stays the same Map
             if let V::Host(h) = v { let is_map = h.as_any().downcast_ref::<crate::adapters::js::MapV>().is_some(); if is_map || h.as_any().downcast_ref::<crate::adapters::js::SetV>().is_some() {
@@ -406,7 +428,7 @@ fn answer_from(j: &J) -> R {
 
 /// one call by a host: a process of the model by id, or a function of ours it holds ({"r": n}), with JSON arguments
 pub fn call_json(target: &str, args: &str) -> String {
-    ORIGIN.with(|o| o.borrow_mut().push((Vec::new(), std::collections::HashMap::new())));
+    ORIGIN.with(|o| o.borrow_mut().push((Vec::new(), Default::default())));
     TOUCHED.with(|t| t.borrow_mut().push(Vec::new()));
     let r = call_json_inner(target, args);
     new_message();
@@ -419,9 +441,10 @@ pub fn call_json(target: &str, args: &str) -> String {
     if !imm.is_empty() { es.push(("imm".into(), J::Arr(imm))); }
     // in a model leaning on the object model, the plain objects and arrays the host handed in are kept here for good
     // under a number, the host's own object its twin: handed again unchanged it is the same Rust object (a WeakMap key,
-    // a hash), and Rust handing it back gives the host its own object (===)
+    // a hash), and Rust handing it back gives the host its own object (===); each is watched as an adopted object is,
+    // so a write Rust makes to it in a later call (group.locked = ... in a setter) reaches the host's object (kd)
     if crate::model::live_objects() {
-        let adopt: Vec<J> = handed.iter().filter(|(v, _)| matches!(v, V::Arr(_)) || matches!(v, V::Obj(o) if { let o = o.borrow(); o.class.is_none() && o.proto.is_none() && o.class_of.is_none() && o.proto_of.is_none() })).map(|(v, h)| J::Arr(vec![J::Num(*h as f64), J::Num(keep(v) as f64)])).collect();
+        let adopt: Vec<J> = handed.iter().filter(|(v, _)| matches!(v, V::Arr(_)) || matches!(v, V::Obj(o) if { let o = o.borrow(); o.class.is_none() && o.proto.is_none() && o.class_of.is_none() && o.proto_of.is_none() })).map(|(v, h)| { let id = keep(v); watch_sent(id, v); J::Arr(vec![J::Num(*h as f64), J::Num(id as f64)]) }).collect();
         if !adopt.is_empty() { es.push(("adopt".into(), J::Arr(adopt))); }
     }
     let sync: Vec<J> = handed.iter().filter_map(|(v, h)| {
@@ -447,7 +470,8 @@ pub fn call_json(target: &str, args: &str) -> String {
     let kd = adopted_changes();
     if !kd.is_empty() { es.push(("kd".into(), J::Arr(kd))); }
     // properties of Rust functions the host holds, as they are now
-    let fnp: Vec<J> = FN_NUMBERS.with(|m| m.borrow().iter().map(|(a, n)| (*a, *n)).collect::<Vec<_>>()).into_iter().filter_map(|(_, n)| {
+    // only those touched since the last answer (written, or sent again), never every function the host holds
+    let fnp: Vec<J> = crate::rt::fn_props_take().into_iter().filter_map(|a| FN_NUMBERS.with(|m| m.borrow().get(&a).copied())).filter_map(|n| {
         let f = OURS.with(|o| o.borrow().get(n as usize).cloned())?; let ps = fn_props(&f)?;
         Some(J::Arr(vec![J::Num(n as f64), J::Arr(ps.iter().map(|(k, x)| J::Arr(vec![J::Str(k.clone()), to_json(x)])).collect())]))
     }).collect();
@@ -488,9 +512,19 @@ fn call_json_inner(target: &str, args: &str) -> R {
         let w = crate::adapters::page_dom::window_value(p);
         return if name == "window" { Ok(w) } else { member(&w, &s(&name)) };
     }
+    // page:ax(page): the page's accessibility tree as rows {role, name, value?, level?, checked?, selected?, expanded?,
+    // disabled?, focused?, depth}, in tree order, to compare with a browser's accessibility snapshot
+    #[cfg(feature = "ui-page")]
+    if target == "page:ax" { return Ok(crate::adapters::page_ax::rows(to_num(&arg(&args, 0)).unwrap_or(0.0) as usize)); }
     // page:dump(page): what the page paints, element by element (page_dom::dump)
     #[cfg(feature = "ui-page")]
     if target == "page:dump" { return Ok(crate::adapters::page_dom::dump(to_num(&arg(&args, 0)).unwrap_or(0.0) as usize)); }
+    // page:layout("none" | "flow"): whether pages lay out ("none": the page a test environment without layout gives)
+    #[cfg(feature = "ui-page")]
+    if target == "page:layout" { let m = to_str(&arg(&args, 0))?; if m != "none" && m != "flow" { return Err(type_error(&format!("page:layout: {m} is not none or flow"))); } crate::adapters::page_dom::set_layout(m == "flow"); return Ok(V::Undef); }
+    // page:url(url): the address pages start at (a test environment's url, as jsdom's http://localhost/), kept across resets
+    #[cfg(feature = "ui-page")]
+    if target == "page:url" { let u = to_str(&arg(&args, 0))?; crate::adapters::page_dom::set_page_url(&u); return Ok(V::Undef); }
     // page:reset(): a fresh page, no listeners or observers
     #[cfg(feature = "ui-page")]
     if target == "page:reset" { crate::adapters::page_dom::reset(); return Ok(V::Undef); }
@@ -498,6 +532,9 @@ fn call_json_inner(target: &str, args: &str) -> R {
     // pictures (meshes and textures a host paints)
     #[cfg(all(feature = "ui-page", feature = "ui-egui"))]
     if target == "page:picture" { return crate::adapters::page_egui::picture(to_num(&arg(&args, 0))? as f32, to_num(&arg(&args, 1))? as f32, match arg(&args, 2) { V::Num(p) => Some(p as usize), _ => None }); }
+    // page:font-face(family, weight, style, base64 bytes): an app font file, as @font-face gives a browser (ui-page + ui-egui)
+    #[cfg(all(feature = "ui-page", feature = "ui-egui"))]
+    if target == "page:font-face" { crate::adapters::page_egui::add_font_face(&to_str(&arg(&args, 0))?, to_num(&arg(&args, 1))?, to_str(&arg(&args, 2))? == "italic", crate::adapters::page_egui::from_base64(&to_str(&arg(&args, 3))?)); return Ok(V::Undef); }
     // render:markup(type, props): the element rendered by the Rust runtime, as react-dom/server writes it (ui-native builds)
     #[cfg(feature = "ui-native")]
     if target == "render:markup" { let el = crate::adapters::react::element(&args)?; return crate::adapters::react::render_markup(&el); }
@@ -620,8 +657,13 @@ fn random() -> f64 {
 /// the browser globals an app on its own has (no JavaScript host): the timers, and a window (also globalThis and self)
 /// holding them with a location at "/", an empty document, a navigator and a localStorage kept in memory for the run
 /// (UI Schema's schema cache, a debounced value's layout effect and drag and drop's merge timer read these)
+thread_local! { static DEFINED: RefCell<Vec<(String, V)>> = const { RefCell::new(Vec::new()) }; }
+/// a global the program's surroundings give it by name, read before any other (a test runner's own object, `jest`,
+/// that the original's test classes name)
+pub fn define_global(g: &str, v: V) { DEFINED.with(|d| { let mut d = d.borrow_mut(); d.retain(|(k, _)| k != g); d.push((g.to_string(), v)); }); }
 fn hostless_global(g: &str) -> Option<V> {
     thread_local! { static MADE: RefCell<Vec<(String, V)>> = const { RefCell::new(Vec::new()) }; }
+    if let Some(v) = DEFINED.with(|d| d.borrow().iter().find(|(k, _)| k == g).map(|(_, v)| v.clone())) { return Some(v); }
     if let Some(v) = MADE.with(|m| m.borrow().iter().find(|(k, _)| k == g).map(|(_, v)| v.clone())) { return Some(v); }
     let v = match g {
         "setTimeout" | "setImmediate" | "queueMicrotask" | "requestAnimationFrame" => native(|a| set_timer(a, false)),
@@ -639,8 +681,10 @@ fn hostless_global(g: &str) -> Option<V> {
         }
         // the language's own globals read as values (options.now ?? Date.now, JSON, Math ...): the runtime's own, as
         // a host would hand over its own; performance.now is the same clock as Date.now
-        "Date" | "Math" | "Number" | "Object" | "Symbol" | "Array" | "JSON" | "String" | "Boolean" | "BigInt"
-        | "isNaN" | "parseFloat" => crate::adapters::js::global_value(g),
+        "Date" | "Math" | "Number" | "Object" | "Symbol" | "Array" | "JSON" | "String" | "Boolean" | "BigInt" | "RegExp"
+        | "isNaN" | "parseFloat" | "parseInt" => crate::adapters::js::global_value(g),
+        // the language's Intl, answered from the language table (adapters/intl.rs)
+        "Intl" => crate::adapters::intl::intl(),
         // the global constants (isFloating() ? Infinity : 8)
         "Infinity" => n(f64::INFINITY),
         "NaN" => n(f64::NAN),
@@ -698,6 +742,9 @@ fn hostless(args: &[V]) -> R {
         "__global.typeof" => Ok(s(match found { Some(V::Func(_)) => "function", Some(_) => "object", None => "undefined" })),
         "console.warn" | "console.log" | "console.error" | "console.info" | "console.debug" => { console_line(&name[8..], &a.iter().map(|x| to_str(x).unwrap_or_default()).collect::<Vec<_>>().join(" ")); Ok(V::Undef) }
         // a JavaScript global called as a port (js.clearTimeout): the hostless global's own function, when there is one
+        // v instanceof String (Number, Boolean, Symbol, BigInt) on a value no host made (a page node, a Rust object):
+        // never a primitive's wrapper object, so false, as a browser answers for anything but new String(...)
+        "port" if matches!(g.as_str(), "js.instanceof.String" | "js.instanceof.Number" | "js.instanceof.Boolean" | "js.instanceof.Symbol" | "js.instanceof.BigInt") => Ok(V::Bool(false)),
         "port" => match g.strip_prefix("js.").and_then(hostless_global) {
             Some(f @ V::Func(_)) => crate::rt::call(&f, a.get(1..).unwrap_or(&[])),
             _ => { unanswered(&format!("port {g}")); Err(type_error(&format!("{g} has no Rust adapter, and this app runs without a JavaScript host to answer it"))) }
@@ -780,18 +827,31 @@ fn live_target(target: &str, args: &[V]) -> Option<R> {
         "__get" => member(&o, &k),
         "__set" => put(&o, &k, arg(args, 2)).map(|_| V::Undef),
         "__has" => has_property(&o, &k),
-        "__del" => crate::adapters::js::port("deleteProperty", &[o, k]).unwrap_or(Ok(V::Undef)),
-        "__keys" => crate::adapters::js::port("Object.keys", &[o]).unwrap_or(Ok(arr(vec![]))),
         "__own" => (|| { let has = matches!(has_own(&o, &k)?, V::Bool(true)); Ok(obj(vec![("has", V::Bool(has)), ("v", if has { member(&o, &k)? } else { V::Undef })])) })(),
         // a property found on the object or on its Rust prototypes (short of Object.prototype): {has, v}
         // a live host value: its members as the adapter answers them (a method is the stand-in's own, from pm)
         "__find" if crate::adapters::live_kind(&o).is_some() => (|| {
             let key = to_str(&k)?;
+            // a method is its class's (the stand-in's prototype has it), unless something put its own in its place
+            if crate::adapters::live_methods(&o).contains(&key.as_str()) && !crate::adapters::live_has_own(&o, &key) { return Ok(obj(vec![("has", V::Bool(false))])); }
             let x = match &o { V::Host(h) => crate::adapters::host_member(h, &key)?, _ => V::Undef };
             Ok(if matches!(x, V::Undef) { obj(vec![("has", V::Bool(false))]) } else { obj(vec![("has", V::Bool(true)), ("v", x)]) })
         })(),
         "__keys" if crate::adapters::live_kind(&o).is_some() => Ok(arr(vec![])),
+        "__del" if crate::adapters::live_kind(&o).is_some() => (|| { crate::adapters::live_delete(&o, &to_str(&k)?); Ok(V::Bool(true)) })(),
+        // an accessor the host defines on a live value (jest.spyOn(el, "offsetWidth", "get")): every caller reads through it
+        "__define" => (|| { crate::adapters::live_define(&o, &to_str(&k)?, arg(args, 2), arg(args, 3)); Ok(V::Undef) })(),
+        // Class.prototype[k] = x on a live class (o: its name; x undefined: taken away)
+        "__page_patch" => (|| { let x = arg(args, 2); crate::adapters::live_patch(&to_str(&o)?, &to_str(&k)?, if matches!(x, V::Undef) { None } else { Some(x) }); Ok(V::Undef) })(),
+        // the page's own method of a live value (the function its class's prototype has: a spy's original)
+        "__page_builtin" => (|| { let key = to_str(&k)?; crate::adapters::live_builtin(&o, &key, args.get(2..).unwrap_or(&[])).unwrap_or_else(|| Err(type_error(&format!("{key} is not a function")))) })(),
+        // whether a page class declares accessor k (the host puts it on that class's prototype for spies to find)
+        "__page_declares" => (|| Ok(V::Bool(crate::adapters::live_declares(&to_str(&o)?, &to_str(&k)?))))(),
+        // a live DOM list the host is about to read: its items now (the answer sends its state back)
+        "__page_list" => { crate::adapters::refresh_list(&o); Ok(V::Undef) }
         "__page_new" => (|| { let name = to_str(&o)?; crate::adapters::live_new(&name, args.get(1..).unwrap_or(&[])).unwrap_or_else(|| Err(type_error(&format!("{name} is not a constructor")))) })(),
+        "__del" => crate::adapters::js::port("deleteProperty", &[o, k]).unwrap_or(Ok(V::Undef)),
+        "__keys" => crate::adapters::js::port("Object.keys", &[o]).unwrap_or(Ok(arr(vec![]))),
         "__find" => (|| {
             let key = key_of(&k)?; let mut cur = o.clone();
             for _ in 0..10_000 {
@@ -814,8 +874,8 @@ fn live_target(target: &str, args: &[V]) -> Option<R> {
 mod hostless_tests {
     use super::*;
     /// the language's and the platform's globals a translated library reads as values (port js.global.X / js.value.X)
-    const STANDARD_GLOBALS: &[&str] = &["Date", "Math", "Number", "Object", "Symbol", "Array", "JSON", "String", "Boolean", "BigInt",
-        "isNaN", "parseFloat", "Infinity", "NaN", "performance",
+    const STANDARD_GLOBALS: &[&str] = &["Date", "Math", "Number", "Object", "Symbol", "Array", "JSON", "String", "Boolean", "BigInt", "RegExp",
+        "isNaN", "parseFloat", "parseInt", "Intl", "Infinity", "NaN", "performance",
         "setTimeout", "clearTimeout", "setInterval", "clearInterval", "queueMicrotask", "requestAnimationFrame", "cancelAnimationFrame",
         "localStorage", "sessionStorage", "location", "navigator", "window", "globalThis", "self"];
     #[test]

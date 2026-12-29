@@ -1,12 +1,15 @@
 // Written from the step model by convert/src/steps/writers/rust-js.mjs: do not edit by hand.
 // Native UI interactions
 #![allow(unused_mut, unused_variables, unused_assignments, unreachable_code, non_snake_case, dead_code, unused_parens, unused_braces)]
+//! @name= "Native UI interactions"
+//! @language= "typescript"
 use crate::rt::*;
 use crate::adapters;
 
 
 
 /// Decide when to deliver sortable mutations
+/// @p abstractTypes= {"params":{"cancelled":{"kind":"boolean"},"released":{"kind":"boolean"},"sortable":{"kind":"boolean"}},"result":{"kind":"text"}}
 pub fn p_dragPhase(bound: &[V], args: &[V]) -> R {
     let mut v_cancelled = arg(args, 0);
     let mut v_released = arg(args, 1);
@@ -25,6 +28,7 @@ pub fn p_dragPhase(bound: &[V], args: &[V]) -> R {
 }
 
 /// Reuse an unchanged mounted tree
+/// @p abstractTypes= {"params":{"newRoot":{"kind":"boolean"},"dirty":{"kind":"boolean"},"dragChanged":{"kind":"boolean"}},"result":{"kind":"text"}}
 pub fn p_renderPhase(bound: &[V], args: &[V]) -> R {
     let mut v_newRoot = arg(args, 0);
     let mut v_dirty = arg(args, 1);
@@ -91,4 +95,12 @@ pub fn class(id: &str) -> Option<std::rc::Rc<Class>> {
 
         _ => None,
     }
+}
+
+/// a translated library's class by the port names the package calls it by ("luxon.DateTime": package/library-ports.mjs):
+/// the class's model id and what the port reads of it ("" the class itself, else a static: "fromMillis")
+#[allow(unused_variables)]
+pub fn library_class(port: &str) -> Option<(&'static str, &str)> {
+
+    None
 }

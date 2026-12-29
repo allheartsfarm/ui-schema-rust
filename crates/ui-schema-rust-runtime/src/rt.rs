@@ -17,7 +17,53 @@ pub type ProcFn = fn(&[V], &[V]) -> R; // (bound values, arguments)
 #[derive(Clone, Default)]
 pub struct Keys(Option<Rc<Vec<Rc<str>>>>);
 impl std::ops::Deref for Keys { type Target = Vec<Rc<str>>; #[inline] fn deref(&self) -> &Vec<Rc<str>> { thread_local! { static NONE: &'static Vec<Rc<str>> = Box::leak(Box::new(Vec::new())); } match &self.0 { Some(k) => k, None => NONE.with(|n| *n) } } }
-impl std::ops::DerefMut for Keys { #[inline] fn deref_mut(&mut self) -> &mut Vec<Rc<str>> { Rc::make_mut(self.0.get_or_insert_with(|| Rc::new(Vec::new()))) } }
+impl std::ops::DerefMut for Keys { #[inline] fn deref_mut(&mut self) -> &mut Vec<Rc<str>> {
+    // a long key list changed in place: the index of its places goes (Keys::pos makes it again when next asked)
+    if let Some(k) = &self.0 { if k.len() >= KEY_INDEX_FROM && Rc::strong_count(k) == 1 { key_index_drop(Rc::as_ptr(k) as usize); } }
+    Rc::make_mut(self.0.get_or_insert_with(|| Rc::new(Vec::new()))) } }
+/// objects used as tables (one key per panel, per row): past this many keys a read finds its key's place through an
+/// index kept beside the key list, not by walking every key, so reads cost the same however many keys there are
+const KEY_INDEX_FROM: usize = 24;
+thread_local! {
+    // by the key list's address: the list itself (weak, so the address stays its own while the index lives) and places
+    static KEY_INDEX: RefCell<std::collections::HashMap<usize, (std::rc::Weak<Vec<Rc<str>>>, std::collections::HashMap<Rc<str>, u32, KeyHash>), KeyHash>> = RefCell::new(Default::default());
+    // reads of long lists not indexed yet, by address: a list read only a few times (a copy made for one change and
+    // dropped) is walked, and only one read often enough to pay for its index gets one
+    static KEY_PROBES: RefCell<std::collections::HashMap<usize, (std::rc::Weak<Vec<Rc<str>>>, u32), KeyHash>> = RefCell::new(Default::default());
+}
+#[inline(never)] fn key_index_drop(a: usize) { KEY_INDEX.with(|m| { m.borrow_mut().remove(&a); }); }
+#[inline(never)]
+fn key_index_pos(k: &Rc<Vec<Rc<str>>>, key: &str) -> Option<usize> {
+    let a = Rc::as_ptr(k) as usize;
+    KEY_INDEX.with(|m| {
+        let mut m = m.borrow_mut();
+        let fresh = match m.get(&a) { Some((w, ix)) => w.strong_count() > 0 && ix.len() == k.len(), None => false };
+        if !fresh {
+            // not indexed: walked until it has been read len/8 times (an index costs about that many walks to make)
+            let walk = KEY_PROBES.with(|p| {
+                let mut p = p.borrow_mut();
+                let e = p.entry(a).or_insert_with(|| (Rc::downgrade(k), 0));
+                if e.0.as_ptr() != Rc::as_ptr(k) || e.0.strong_count() == 0 { *e = (Rc::downgrade(k), 0); }
+                e.1 += 1;
+                if (e.1 as usize) * 8 < k.len() { if p.len() >= 4096 { p.retain(|_, (w, _)| w.strong_count() > 0); } true } else { p.remove(&a); false }
+            });
+            if walk { return k.iter().position(|x| &**x == key); }
+            // (lists gone since: their entries go before the table grows)
+            if m.len() >= 4096 { m.retain(|_, (w, _)| w.strong_count() > 0); }
+            let mut ix: std::collections::HashMap<Rc<str>, u32, KeyHash> = Default::default(); ix.reserve(k.len());
+            for (i, x) in k.iter().enumerate() { ix.entry(x.clone()).or_insert(i as u32); }
+            m.insert(a, (Rc::downgrade(k), ix));
+        }
+        m.get(&a).and_then(|(_, ix)| ix.get(key)).map(|i| *i as usize)
+    })
+}
+impl Keys {
+    /// where key k is in the list
+    #[inline]
+    pub fn pos(&self, key: &str) -> Option<usize> {
+        match &self.0 { Some(k) if k.len() >= KEY_INDEX_FROM => key_index_pos(k, key), Some(k) => k.iter().position(|x| &**x == key), None => None }
+    }
+}
 impl Keys {
     #[inline] pub fn shared(k: &Rc<Vec<Rc<str>>>) -> Keys { Keys(Some(k.clone())) }
     #[inline] pub fn rc(&self) -> Option<&Rc<Vec<Rc<str>>>> { self.0.as_ref() }
@@ -40,13 +86,14 @@ pub struct ObjMore {
     pub pobj: Option<V>,                 // its [[Prototype]] when given (Object.create, setPrototypeOf): V::Null for none
     pub class_of: Option<Rc<Class>>,     // this object is a class itself (class_value): callable, its prototype, statics
     pub proto_of: Option<Rc<Class>>,     // this object is a class's prototype object (proto_object): its methods read here
+    pub integrity: u8,                   // 0 extensible, 1 not extensible, 2 sealed, 3 frozen (Object.preventExtensions/seal/freeze)
     pub getters: Vec<(String, V, V)>,    // accessor properties (defineProperty get/set): key, getter, setter
     pub enum_acc: Vec<(usize, String)>,  // accessors written in an object literal (enumerable): where among the keys, its name
 }
 struct NoMore(ObjMore);
 // the shared empty set is only ever read, and holds no value that counts its holders
 unsafe impl Sync for NoMore {}
-static NO_MORE: NoMore = NoMore(ObjMore { class: None, proto: None, pobj: None, class_of: None, proto_of: None, getters: Vec::new(), enum_acc: Vec::new() });
+static NO_MORE: NoMore = NoMore(ObjMore { integrity: 0, class: None, proto: None, pobj: None, class_of: None, proto_of: None, getters: Vec::new(), enum_acc: Vec::new() });
 impl std::ops::Deref for Obj { type Target = ObjMore; #[inline] fn deref(&self) -> &ObjMore { match &self.more { Some(m) => m, None => &NO_MORE.0 } } }
 impl std::ops::DerefMut for Obj { #[inline] fn deref_mut(&mut self) -> &mut ObjMore { self.more.get_or_insert_with(Default::default) } }
 impl Obj {
@@ -55,6 +102,11 @@ impl Obj {
     pub fn with_more(m: ObjMore) -> Obj { Obj { more: Some(Box::new(m)), ..Default::default() } }
 }
 
+const METHOD_MEMO_CAP: usize = 512;
+thread_local! {
+    // per class (by its id's address): each name looked up, and the method it names there or on a base (None: none)
+    static METHOD_MEMO: RefCell<std::collections::HashMap<(usize, usize, usize), std::collections::HashMap<Box<str>, Option<ProcFn>, KeyHash>, KeyHash>> = RefCell::new(Default::default());
+}
 /// a class of the model (biz:class): its constructor's parts and its methods, each a process taking `this` first
 pub struct Class {
     pub id: &'static str, pub name: &'static str,
@@ -68,10 +120,45 @@ pub struct Class {
     pub statics: &'static [(&'static str, ProcFn, bool)], // static methods; true: takes the class it was called on first
 }
 impl Class {
-    pub fn method(&self, k: &str) -> Option<ProcFn> { self.methods.iter().find(|(m, _)| *m == k).map(|(_, f)| *f).or_else(|| self.parent.and_then(|p| p().method(k))) }
+    /// the method named k on this class or its bases; a class's answers are kept once looked up (a class never
+    /// changes), up to METHOD_MEMO_CAP names a class
+    pub fn method(&self, k: &str) -> Option<ProcFn> {
+        if self.methods.len() < 8 && self.parent.is_none() { return self.methods.iter().find(|(m, _)| *m == k).map(|(_, f)| *f); }
+        // (one id may name classes of two crates: the methods list and base tell them apart)
+        let id = (self.id.as_ptr() as usize, self.methods.as_ptr() as usize, self.parent.map(|p| p as usize).unwrap_or(0));
+        if let Some(f) = METHOD_MEMO.with(|m| m.borrow().get(&id).and_then(|t| t.get(k).copied())) { return f; }
+        let f = self.method_walk(k);
+        METHOD_MEMO.with(|m| { let mut m = m.borrow_mut(); let t = m.entry(id).or_default(); if t.len() < METHOD_MEMO_CAP { t.insert(k.into(), f); } });
+        f
+    }
+    fn method_walk(&self, k: &str) -> Option<ProcFn> { self.methods.iter().find(|(m, _)| *m == k).map(|(_, f)| *f).or_else(|| self.parent.and_then(|p| p().method_walk(k))) }
+    /// a member of the class's instances, nearest class first: a method, or an accessor (`get k` / `set k`, written as
+    /// methods named so), as JavaScript's prototype chain finds it
+    pub fn member_of(&self, k: &str) -> Option<Member> {
+        let (g, st) = (format!("get {k}"), format!("set {k}"));
+        for (m, f) in self.methods { if *m == k { return Some(Member::Method(*f)); } }
+        let get = self.methods.iter().find(|(m, _)| *m == g).map(|(_, f)| *f);
+        let set = self.methods.iter().find(|(m, _)| *m == st).map(|(_, f)| *f);
+        if get.is_some() || set.is_some() { return Some(Member::Accessor(get, set)); }
+        self.parent.and_then(|p| p().member_of(k))
+    }
+    /// a static member: a method (true: takes the class first) or an accessor (`static get k` / `static set k`)
+    pub fn static_of(&self, k: &str) -> Option<(Option<(ProcFn, bool)>, Option<(ProcFn, bool)>, bool)> {
+        if let Some((_, f, t)) = self.statics.iter().find(|(m, _, _)| *m == k) { return Some((Some((*f, *t)), None, false)); }
+        let (g, st) = (format!("get {k}"), format!("set {k}"));
+        let get = self.statics.iter().find(|(m, _, _)| *m == g).map(|(_, f, t)| (*f, *t));
+        let set = self.statics.iter().find(|(m, _, _)| *m == st).map(|(_, f, t)| (*f, *t));
+        if get.is_some() || set.is_some() { return Some((get, set, true)); }
+        None
+    }
     pub fn is_a(&self, id: &str) -> bool { self.id == id || self.parent.map(|p| p().is_a(id)).unwrap_or(false) }
     pub fn base(&self) -> Option<&'static str> { self.extends.or_else(|| self.parent.and_then(|p| p().base())) }
 }
+/// what a class's instances find under a key: a method, or an accessor's getter and setter (either may be missing)
+#[derive(Clone, Copy)]
+pub enum Member { Method(ProcFn), Accessor(Option<ProcFn>, Option<ProcFn>) }
+/// a class static called on its class value: with the class first when it takes it
+fn call_static(f: ProcFn, takes_this: bool, class: &V, args: &[V]) -> R { if takes_this { let mut a = vec![class.clone()]; a.extend(args.iter().cloned()); f(&[], &a) } else { f(&[], args) } }
 /// new C(...args): the base made first (an Error's message from the arguments super gets), then the fields
 /// the record type a class extending a record type makes its instances of (class X extends Record({...}))
 pub fn class_record_type(c: &Rc<Class>) -> Option<Rc<crate::adapters::immutable::RecordType>> {
@@ -104,6 +191,17 @@ fn construct(c: &Rc<Class>, this: &V, args: &[V]) -> Result<Option<V>, V> {
     if let Some(f) = c.init { let mut a = vec![this.clone()]; a.extend(args.iter().cloned()); let r = f(&[], &a)?; if is_object(&r) { return Ok(Some(r)); } }
     Ok(None)
 }
+/// super.name(...args) in a method of class home: the method found from home's base (the class it extends), run on
+/// this same object; a base that has no such method is JavaScript's TypeError
+pub fn super_call(home: Rc<Class>, this: &V, name: &V, args: &[V]) -> R {
+    let key = to_str(name)?;
+    match home.parent.and_then(|p| p().method(&key)) {
+        Some(f) => { let mut a = Vec::with_capacity(args.len() + 1); a.push(this.clone()); a.extend(args.iter().cloned()); f(&[], &a) }
+        None => Err(type_error(&format!("(intermediate value).{} is not a function", key))),
+    }
+}
+/// super_call from an arrow inside the method: the method's own super (via) isn't needed, home and this name the base
+pub fn super_call_via(home: Rc<Class>, this: &V, name: &V, args: &[V], _via: &V) -> R { super_call(home, this, name, args) }
 pub fn is_instance(v: &V, id: &str) -> bool {
     if let V::Obj(o) = v { if o.borrow().proto.as_ref().map(|c| c.is_a(id)).unwrap_or(false) { return true; } }
     match crate::model::class(id) { Some(c) => in_chain(v, &proto_object(&c)), None => false }
@@ -121,15 +219,15 @@ impl Obj {
         out
     }
     #[inline]
-    pub fn get(&self, k: &str) -> Option<V> { self.keys.iter().position(|x| &**x == k).map(|i| self.vals[i].clone()) }
+    pub fn get(&self, k: &str) -> Option<V> { self.keys.pos(k).map(|i| self.vals[i].clone()) }
     pub fn set(&mut self, k: &str, v: V) {
-        if let Some(i) = self.keys.iter().position(|x| &**x == k) { self.vals[i] = v; return; }
+        if let Some(i) = self.keys.pos(k) { self.vals[i] = v; return; }
         self.add(key_text(k), v);
     }
     /// set with a key already shared (copying keys from another object makes no new text)
     #[inline]
     pub fn set_key(&mut self, k: &Rc<str>, v: V) {
-        if let Some(i) = self.keys.iter().position(|x| Rc::ptr_eq(x, k) || x == k) { self.vals[i] = v; return; }
+        if let Some(i) = self.keys.pos(k) { self.vals[i] = v; return; }
         self.add(k.clone(), v);
     }
     fn add(&mut self, k: Rc<str>, v: V) {
@@ -138,9 +236,21 @@ impl Obj {
             let at = self.keys.iter().position(|x| !is_index_key(x) || x.parse::<u64>().unwrap() > n).unwrap_or(self.keys.len());
             self.keys.insert(at, k); self.vals.insert(at, v);
         } else {
-            // objects grow to 4 keys at once, not one by one (most objects the code makes hold a few keys)
-            if self.keys.capacity() == 0 { self.keys.reserve(4); self.vals.reserve(4); }
-            self.keys.push(k); self.vals.push(v);
+            // objects that gain the same keys in the same order share one key list (a shape), so a read of a key
+            // written in the code finds its place once per shape (shape_slot), not by a walk of each object's keys
+            if self.vals.capacity() == 0 { self.vals.reserve(4); }
+            match shape_next(&self.keys, &k) {
+                Some(next) => self.keys = Keys(Some(next)),
+                // objects grow to 4 keys at once, not one by one (most objects the code makes hold a few keys)
+                None => {
+                    if self.keys.capacity() == 0 { self.keys.reserve(4); }
+                    // a long table gaining one key: its index gains the one place (not made again from every key)
+                    let held = match &self.keys.0 { Some(r) if r.len() >= KEY_INDEX_FROM && Rc::strong_count(r) == 1 => { let a = Rc::as_ptr(r) as usize; KEY_INDEX.with(|m| m.borrow_mut().remove(&a)).filter(|(_, ix)| ix.len() == r.len()).map(|e| (a, e)) } _ => None };
+                    self.keys.push(k.clone());
+                    if let (Some((a, (w, mut ix))), Some(r)) = (held, &self.keys.0) { if Rc::as_ptr(r) as usize == a { ix.entry(k).or_insert((r.len() - 1) as u32); KEY_INDEX.with(|m| m.borrow_mut().insert(a, (w, ix))); } }
+                }
+            }
+            self.vals.push(v);
         }
     }
     /// delete o[k]: the key leaves; set again later, it goes to the end (or its index place), as in JavaScript
@@ -157,6 +267,37 @@ pub fn key_text(k: &str) -> Rc<str> {
         let mut m = m.borrow_mut();
         if m.len() < 8192 { m.insert(Box::from(k), r.clone()); }
         r
+    })
+}
+/// shapes: a key list the shape table made, reached from the empty list by adding keys one at a time; (the list,
+/// the key added) answers the list with that key after it. A list is only ever shared, never written in place (an
+/// object that changes its keys otherwise copies it first), and the table holds every list and key it names, so an
+/// address there is never reused. Objects past SHAPE_KEYS_MAX keys, and every object once the table holds
+/// SHAPES_MAX lists, keep lists of their own.
+const SHAPE_KEYS_MAX: usize = 64;
+const SHAPES_MAX: usize = 1 << 16;
+type KeyList = Rc<Vec<Rc<str>>>;
+thread_local! {
+    static SHAPES: RefCell<(std::collections::HashMap<(usize, usize), (Option<KeyList>, Rc<str>, KeyList), KeyHash>, std::collections::HashSet<usize, KeyHash>)> = RefCell::new(Default::default());
+}
+fn shape_next(keys: &Keys, k: &Rc<str>) -> Option<KeyList> {
+    let parent = keys.0.as_ref().filter(|p| !p.is_empty());
+    let n = parent.map_or(0, |p| p.len());
+    if n >= SHAPE_KEYS_MAX { return None; }
+    let pp = parent.map_or(0, |p| Rc::as_ptr(p) as usize);
+    SHAPES.with(|t| {
+        let mut t = t.borrow_mut();
+        if pp != 0 && !t.1.contains(&pp) { return None; }
+        let at = (pp, Rc::as_ptr(k) as *const u8 as usize);
+        if let Some((_, _, next)) = t.0.get(&at) { return Some(next.clone()); }
+        if t.0.len() >= SHAPES_MAX { return None; }
+        let mut v: Vec<Rc<str>> = Vec::with_capacity(n + 1);
+        if let Some(p) = parent { v.extend(p.iter().cloned()); }
+        v.push(k.clone());
+        let next = Rc::new(v);
+        t.1.insert(Rc::as_ptr(&next) as usize);
+        t.0.insert(at, (parent.cloned(), k.clone(), next.clone()));
+        Some(next)
     })
 }
 /// FxHash (rustc's own): fast on short keys; the runtime's maps hash small texts and addresses, never untrusted input
@@ -201,6 +342,12 @@ pub trait Host {
     fn trace(&self, _f: &mut dyn FnMut(&V)) {}
     /// drop every value it holds: only called on a value nothing outside can reach any more
     fn clear(&self) {}
+    /// references to this value that the adapter's own tables hold only to find it again (a page's element handles):
+    /// they don't keep it alive, so the collector doesn't count them as outside holders
+    fn registry_refs(&self) -> isize { 0 }
+    /// values that live and die together (the elements of one removed tree: any of them held keeps all): a key for
+    /// the group and how many values it has now; when the collection sees fewer, the group lives
+    fn group(&self) -> Option<(usize, usize)> { None }
 }
 
 #[derive(Clone)]
@@ -251,6 +398,10 @@ macro_rules! by_name { ($on:expr, $off:expr) => { $on } }
 #[macro_export]
 macro_rules! by_name { ($on:expr, $off:expr) => { $off } }
 
+/// a library concept read as a value (React's Fragment), not called: the answer as it is. Marks the read in the written
+/// code so the Rust reads back to the model (readers/rust-js.mjs).
+#[inline(always)]
+pub fn concept_value(v: R) -> R { v }
 /// a constant text value, made once per place in the written code (the writer's constant-text pattern)
 #[macro_export]
 macro_rules! lit { ($t:literal) => {{ thread_local! { static L: $crate::rt::V = $crate::rt::s_shared($t); } L.with(|v| v.clone()) }} }
@@ -427,6 +578,47 @@ impl<'a> SkipFirst<'a> {
         skips(keys, std::slice::from_ref(self.first))
     }
 }
+/// A list of function values walked inside a closed copy (variants.mjs listPlans), worked out once per list: each
+/// item with its typed entry in the copy's table and its skip keys' slots. Kept while the list is the same object and
+/// no held container has been written since (the list is held, so a write to it counts); the analysis proves the
+/// copy's lists of handlers are not written after they are made, so a walk never sees its list change under it.
+pub struct PlanItem { pub v: V, e: usize, bits: Option<(u128, u8)> }
+impl PlanItem {
+    /// the item's typed entry (as typed_entry_in answers it) and its bound values
+    #[inline] pub fn entry(&self) -> Option<(usize, &[V])> {
+        if self.e == 0 || TRACE.with(|t| t.get()) { return None; }
+        if let V::Func(f) = &self.v { if let Func::Proc { bound, .. } = &**f { return Some((self.e, bound.as_slice())); } }
+        None
+    }
+}
+type PlanSlot = (usize, u32, u64, std::rc::Weak<Marked<Vec<V>>>, Option<Rc<[PlanItem]>>);
+thread_local! { static LIST_PLANS: RefCell<Vec<PlanSlot>> = RefCell::new(Vec::new()); }
+pub fn list_plan(list: &V, table: &[(usize, u32, usize)], sig: u32) -> Option<Rc<[PlanItem]>> {
+    let V::Arr(xs) = list else { return None };
+    if TRACE.with(|t| t.get()) { return None; }
+    let (at, w) = (Rc::as_ptr(xs) as usize, held_writes());
+    let hit = LIST_PLANS.with(|p| p.borrow().iter().find(|s| s.0 == at && s.1 == sig && s.2 == w && s.3.strong_count() > 0 && std::ptr::eq(s.3.as_ptr(), Rc::as_ptr(xs))).and_then(|s| s.4.clone()));
+    if hit.is_some() { return hit; }
+    xs.hold();
+    let items: Vec<PlanItem> = xs.borrow().iter().map(|v| {
+        let e = typed_entry_in(table, v, sig).map_or(0, |(e, _)| e);
+        let bits = if let V::Func(f) = v { if let Func::Proc { skip_unless: Some(keys), .. } = &**f { Some(skip_set(keys)) } else { None } } else { None };
+        PlanItem { v: v.clone(), e, bits }
+    }).collect();
+    let items: Rc<[PlanItem]> = Rc::from(items);
+    let w = held_writes();
+    LIST_PLANS.with(|p| { let mut p = p.borrow_mut(); p.retain(|s| s.3.strong_count() > 0 && !(s.0 == at && s.1 == sig)); if p.len() >= 64 { p.remove(0); } p.push((at, sig, w, Rc::downgrade(xs), Some(items.clone()))); });
+    Some(items)
+}
+impl<'a> SkipFirst<'a> {
+    /// skips for an item of a list plan (its skip keys' slots worked out with the plan)
+    #[inline]
+    pub fn skips_item(&self, it: &PlanItem) -> bool {
+        let Some((bits, top)) = it.bits else { return false };
+        if let Some((held, known)) = self.held { if top < known { return held & bits == 0; } }
+        self.skips(&it.v)
+    }
+}
 /// a typed call of a function value with skip_unless (the writer's guardedCalls) answered undefined without entering it,
 /// as its general call would be
 #[inline]
@@ -440,6 +632,18 @@ pub fn typed_skips(v: &V, first: &V) -> bool {
 #[inline]
 // a key list as one set of slots (worked out once per key list); top 255 when a key has no slot
 fn skip_set(keys: &[V]) -> (u128, u8) {
+    // one place per key list in a table read without a borrow (asked for once per function value per checked node)
+    thread_local! { static NEAR: [std::cell::Cell<(usize, u128, u8)>; 256] = const { [const { std::cell::Cell::new((0, 0, 0)) }; 256] }; }
+    let id = keys.as_ptr() as usize;
+    let at = (id >> 4) & 255;
+    let (k, b, t) = NEAR.with(|n| n[at].get());
+    if k == id { return (b, t); }
+    let x = skip_set_slow(keys);
+    NEAR.with(|n| n[at].set((id, x.0, x.1)));
+    x
+}
+#[inline(never)]
+fn skip_set_slow(keys: &[V]) -> (u128, u8) {
     thread_local! { static SETS: RefCell<std::collections::HashMap<usize, (u128, u8), KeyHash>> = RefCell::new(Default::default()); }
     let id = keys.as_ptr() as usize;
     SETS.with(|m| { if let Some(x) = m.borrow().get(&id) { return *x; }
@@ -459,13 +663,17 @@ fn skips(keys: &[V], args: &[V]) -> bool {
 }
 /// one function value for good per declared function: the first made is the one every later reference gets
 pub fn declared_value(made: V, f: ProcFn) -> V {
-    thread_local! { static SAME: RefCell<std::collections::HashMap<usize, V>> = RefCell::new(std::collections::HashMap::new()); }
+    thread_local! { static SAME: RefCell<std::collections::HashMap<usize, V, KeyHash>> = RefCell::new(Default::default()); }
     SAME.with(|m| m.borrow_mut().entry(f as usize).or_insert(made).clone())
 }
 pub fn native(f: impl Fn(&[V]) -> R + 'static) -> V { V::Func(Rc::new(Func::Native(Rc::new(f)))) }
 impl Default for V { fn default() -> V { V::Undef } }
 /// an empty list only read (the items of `...(x || [])`): one per thread, shared, never written
 #[inline]
+/// a list the writer keeps as a local Vec (localLists) is a list, with forEach: answered without looking (the call names
+/// the test, so the model read back has it)
+#[inline(always)] pub fn vec_is_list(_: &[V]) -> bool { true }
+#[inline(always)] pub fn vec_has_for_each(_: &[V]) -> bool { true }
 pub fn no_items() -> V { thread_local! { static NONE: V = arr(vec![]); } NONE.with(|v| v.clone()) }
 #[inline]
 pub fn arg(args: &[V], i: usize) -> V { args.get(i).cloned().unwrap_or(V::Undef) }
@@ -488,8 +696,19 @@ pub fn num_text(x: f64) -> String {
     if x.is_nan() { return "NaN".into(); }
     if x.is_infinite() { return if x > 0.0 { "Infinity".into() } else { "-Infinity".into() }; }
     // a whole number below 2^53 is its digits (-0 is "0", as JavaScript writes it)
-    if x.fract() == 0.0 && x.abs() < 9007199254740992.0 { return (x as i64).to_string(); }
+    if x.fract() == 0.0 && x.abs() < 9007199254740992.0 { let mut b = String::new(); push_int(&mut b, x as i64); return b; }
     ryu_js::Buffer::new().format(x).to_string()
+}
+/// a whole number's digits pushed onto b (no formatting machinery)
+pub fn push_int(b: &mut String, n: i64) {
+    if n < 0 { b.push('-'); }
+    let mut u = n.unsigned_abs(); let mut d = [0u8; 20]; let mut i = d.len();
+    loop { i -= 1; d[i] = b'0' + (u % 10) as u8; u /= 10; if u == 0 { break; } }
+    b.push_str(unsafe { std::str::from_utf8_unchecked(&d[i..]) });
+}
+/// Number::toString(10) pushed onto b
+pub fn push_num(b: &mut String, x: f64) {
+    if x.is_finite() && x.fract() == 0.0 && x.abs() < 9007199254740992.0 { push_int(b, x as i64) } else { b.push_str(&num_text(x)) }
 }
 /// Number::exponentiate: as powf but for what ECMAScript sets apart (a NaN exponent, or 1 or -1 to an infinite power, is
 /// NaN; IEEE pow answers 1)
@@ -519,6 +738,8 @@ pub fn to_num(v: &V) -> Result<f64, V> {
     Ok(match v {
         V::Undef => f64::NAN, V::Null => 0.0, V::Bool(b) => if *b { 1.0 } else { 0.0 }, V::Num(x) => *x,
         V::Str(t) => str_to_num(t),
+        // a Date's valueOf is its time value
+        V::Host(_) if crate::adapters::intl::date_of(v).is_some() => crate::adapters::intl::date_of(v).map(|d| d.0.get()).unwrap_or(f64::NAN),
         V::Arr(_) | V::Obj(_) | V::Host(_) => { let t = to_str(v)?; str_to_num(&t) }
         V::Func(_) => f64::NAN,
     })
@@ -632,11 +853,13 @@ pub fn loose_eq(a: &V, b: &V) -> Result<bool, V> {
 pub fn same_value(a: &V, b: &V) -> bool {
     match (a, b) { (V::Num(x), V::Num(y)) => (x.is_nan() && y.is_nan()) || (x == y && x.is_sign_negative() == y.is_sign_negative()), _ => strict_eq(a, b) }
 }
-fn prim(v: &V) -> Result<V, V> { if crate::adapters::js::is_bigint(v) { return Ok(v.clone()); } Ok(match v { V::Arr(_) | V::Obj(_) | V::Host(_) | V::Func(_) => s(&to_str(v)?), _ => v.clone() }) }
+// (ToPrimitive with the number hint: a Date gives its time value; a + b asks with no hint, which a Date answers as text)
+fn prim(v: &V) -> Result<V, V> { if let Some(d) = crate::adapters::intl::date_of(v) { return Ok(n(d.0.get())); } prim_text(v) }
+fn prim_text(v: &V) -> Result<V, V> { if crate::adapters::js::is_bigint(v) { return Ok(v.clone()); } Ok(match v { V::Arr(_) | V::Obj(_) | V::Host(_) | V::Func(_) => s(&to_str(v)?), _ => v.clone() }) }
 /// a + b
 pub fn add(a: &V, b: &V) -> R {
     if let (V::Num(x), V::Num(y)) = (a, b) { return Ok(n(*x + *y)); }
-    let (pa, pb) = (prim(a)?, prim(b)?);
+    let (pa, pb) = (prim_text(a)?, prim_text(b)?);
     if let Some(r) = crate::adapters::js::bigint_op("add", &pa, &pb) { return r; }
     if matches!(pa, V::Str(_)) || matches!(pb, V::Str(_)) { return Ok(s(&(to_str(&pa)? + &to_str(&pb)?))); }
     Ok(n(to_num(&pa)? + to_num(&pb)?))
@@ -671,8 +894,8 @@ pub fn compare(op: &str, a: &V, b: &V) -> R {
 // ---- reading values -----------------------------------------------------------------------------------------------
 const ARRAY_METHODS: &[&str] = &["map", "filter", "forEach", "reduce", "some", "every", "find", "findIndex", "indexOf", "includes", "join", "slice", "concat", "push", "pop", "shift", "unshift", "splice", "sort", "reverse", "flat", "flatMap", "keys", "values", "entries", "at", "fill", "lastIndexOf", "reduceRight", "toString", "findLast", "findLastIndex", "toSorted", "toReversed", "toSpliced", "with"];
 /// an Array method name (as ARRAY_METHODS lists them), by a match the compiler makes a jump table of, not a scan
-fn is_array_method(k: &str) -> bool { matches!(k, "map" | "filter" | "forEach" | "reduce" | "some" | "every" | "find" | "findIndex" | "indexOf" | "includes" | "join" | "slice" | "concat" | "push" | "pop" | "shift" | "unshift" | "splice" | "sort" | "reverse" | "flat" | "flatMap" | "keys" | "values" | "entries" | "at" | "fill" | "lastIndexOf" | "reduceRight" | "toString" | "findLast" | "findLastIndex" | "toSorted" | "toReversed" | "toSpliced" | "with") }
-const STRING_METHODS: &[&str] = &["charAt", "charCodeAt", "codePointAt", "concat", "endsWith", "includes", "indexOf", "lastIndexOf", "match", "matchAll", "padEnd", "padStart", "repeat", "replace", "replaceAll", "slice", "split", "startsWith", "substring", "toLowerCase", "toUpperCase", "trim", "trimEnd", "trimStart", "at", "toString", "normalize", "search", "localeCompare", "valueOf"];
+fn is_array_method(k: &str) -> bool { matches!(k, "copyWithin" | "map" | "filter" | "forEach" | "reduce" | "some" | "every" | "find" | "findIndex" | "indexOf" | "includes" | "join" | "slice" | "concat" | "push" | "pop" | "shift" | "unshift" | "splice" | "sort" | "reverse" | "flat" | "flatMap" | "keys" | "values" | "entries" | "at" | "fill" | "lastIndexOf" | "reduceRight" | "toString" | "findLast" | "findLastIndex" | "toSorted" | "toReversed" | "toSpliced" | "with") }
+const STRING_METHODS: &[&str] = &["substr", "charAt", "charCodeAt", "codePointAt", "concat", "endsWith", "includes", "indexOf", "lastIndexOf", "match", "matchAll", "padEnd", "padStart", "repeat", "replace", "replaceAll", "slice", "split", "startsWith", "substring", "toLowerCase", "toUpperCase", "trim", "trimEnd", "trimStart", "at", "toString", "normalize", "search", "localeCompare", "valueOf"];
 /// v[k] where v is no null or undefined
 /// Symbol.iterator as a property key
 pub const SYM_ITERATOR: &str = "\u{0}sym:Symbol.iterator";
@@ -685,6 +908,22 @@ fn read(v: &V, k: &V) -> R {
     let r = read_inner(v, k)?;
     if crate::adapters::reads::active() { crate::adapters::reads::on_read(v, std::slice::from_ref(k), &r); }
     Ok(r)
+}
+/// an object's member past its own keys (it has none named key): a host subclass's, its class's method, a built-in
+/// error's name and constructor, then its accessors and prototype chain
+fn obj_past_own(v: &V, o: &Rc<Marked<Obj>>, key: &str) -> R {
+    let ob = o.borrow();
+    if let Some(c) = ob.proto.clone() {
+        if let Some(f) = c.method(key) { return Ok(bound_method(f, v.clone(), key)); }
+        // a class accessor (`get k`): its getter runs with the object as this
+        if let Some(Member::Accessor(get, _)) = c.member_of(key) { drop(ob); return match get { Some(f) => f(&[], &[v.clone()]), None => Ok(V::Undef) }; }
+    }
+    if ob.class.is_some() && key == "name" { return Ok(s(ob.class.as_ref().unwrap())); }
+    // an error of a built-in class made in Rust: its constructor is the host's own (TypeError, RangeError ...), so
+    // e.constructor.name and e.constructor === TypeError answer as in JavaScript
+    if key == "constructor" && ob.proto.is_none() && ob.pobj.is_none() { if let Some(c) = ob.class.clone() { if crate::adapters::js::ERROR_CLASSES.contains(&c.as_str()) { drop(ob); return crate::bridge::host_global("__global.get", &[s(&c)]); } } }
+    drop(ob);
+    match find_member(v, key)? { Some(x) => Ok(x), None if key == "constructor" && reaches_object_proto(v) => Ok(crate::adapters::js::global_value("Object")), None => Ok(V::Undef) }
 }
 fn read_inner(v: &V, k: &V) -> R {
     match v {
@@ -708,15 +947,9 @@ fn read_inner(v: &V, k: &V) -> R {
             Ok(if STRING_METHODS.contains(&&*key) { V::Func(Rc::new(Func::Builtin(format!("String.prototype.{}", key)))) } else { V::Undef })
         }
         V::Obj(o) => {
-            let key = key_of(k)?; let ob = o.borrow();
-            if let Some(x) = ob.get(&key) { return Ok(x); }
-            if let Some(c) = &ob.proto { if let Some(f) = c.method(&key) { return Ok(bound_method(f, v.clone(), &key)); } }
-            if ob.class.is_some() && key == "name" { return Ok(s(ob.class.as_ref().unwrap())); }
-            // an error of a built-in class made in Rust: its constructor is the host's own (TypeError, RangeError ...), so
-            // e.constructor.name and e.constructor === TypeError answer as in JavaScript
-            if key == "constructor" && ob.proto.is_none() && ob.pobj.is_none() { if let Some(c) = ob.class.clone() { if crate::adapters::js::ERROR_CLASSES.contains(&c.as_str()) { drop(ob); return crate::bridge::host_global("__global.get", &[s(&c)]); } } }
-            drop(ob);
-            match find_member(v, &key)? { Some(x) => Ok(x), None if key == "constructor" && reaches_object_proto(v) => Ok(crate::adapters::js::global_value("Object")), None => Ok(V::Undef) }
+            let key = key_of(k)?;
+            { let ob = o.borrow(); if let Some(x) = ob.get(&key) { return Ok(x); } }
+            obj_past_own(v, o, &key)
         }
         V::Host(h) => {
             let key = key_of(k)?;
@@ -760,7 +993,14 @@ pub fn track_reads(on: bool) { READS_TRACKED.with(|c| c.set(on)) }
 #[inline] pub fn reads_tracked() -> bool { READS_TRACKED.with(|c| c.get()) }
 #[inline]
 pub fn member_lit(v: &V, k: &'static str) -> R {
-    if let V::Obj(o) = v { if !reads_tracked() { let o = o.borrow(); if let Some(i) = shape_slot(&o.keys, k) { return Ok(o.vals[i].clone()); } if let Some(x) = o.get(k) { return Ok(x); } } }
+    if let V::Obj(o) = v { if !reads_tracked() {
+        let ob = o.borrow();
+        match shape_place(&ob.keys, k) {
+            Some(Some(i)) => return Ok(ob.vals[i].clone()),
+            Some(None) => { drop(ob); return obj_past_own(v, o, k); }
+            None => if let Some(x) = ob.get(k) { return Ok(x); },
+        }
+    } }
     member(v, &V::Str(lit_key(k)))
 }
 /// property(v, k): v?.[k]
@@ -1091,6 +1331,35 @@ pub fn has_own(v: &V, k: &V) -> R {
 }
 /// concatenate(lists...): the lists' items in order, null unless every argument is a list
 /// [...a, x, y] with the items written in the code: a's items, then these (no list made for them alone)
+/// A location list kept as its parent and the keys added ([...parent, ...keys]), made into a list only when read (then
+/// kept, so every read is the same list). Written by a closed copy (variants.mjs lazyLocations) for a record field
+/// that is only ever built from the same field of the record it was given; the parent is a list made earlier and not
+/// written after (the analysis's list facts), so the list made late holds what the early one would have held.
+#[derive(Clone)]
+pub enum Loc { V(V), Push(Rc<LocPush>) }
+pub struct LocPush { parent: Loc, keys: [V; 2], n: u8, made: std::cell::OnceCell<V> }
+impl From<V> for Loc { #[inline] fn from(v: V) -> Loc { Loc::V(v) } }
+impl Loc {
+    /// the list itself
+    pub fn v(&self) -> V {
+        match self {
+            Loc::V(v) => v.clone(),
+            Loc::Push(p) => p.made.get_or_init(|| concat_then(&[p.parent.v()], p.keys[..p.n as usize].to_vec())).clone(),
+        }
+    }
+    fn listy(&self) -> bool { matches!(self, Loc::Push(_) | Loc::V(V::Arr(_))) }
+    /// [...parent, ...keys]: kept as the two while the parent is a list, else made now from read() as the original does
+    #[inline]
+    pub fn then<const N: usize>(parent: Option<&Loc>, read: impl FnOnce() -> R, keys: [V; N]) -> Result<Loc, V> {
+        match parent {
+            Some(l) if l.listy() && N <= 2 => { let mut ks = [V::Undef, V::Undef]; for (i, k) in keys.into_iter().enumerate() { ks[i] = k; } // a parent list that is a value (the app's own list at the root, which the app may change after the call): its items
+                // as they stand now, in a list of our own
+                let parent = match l { Loc::V(V::Arr(xs)) => Loc::V(arr(xs.borrow().clone())), _ => l.clone() };
+                Ok(Loc::Push(Rc::new(LocPush { parent, keys: ks, n: N as u8, made: std::cell::OnceCell::new() }))) }
+            _ => Ok(Loc::V(concat_then(&[read()?], keys))),
+        }
+    }
+}
 pub fn concat_then<T: IntoIterator<Item = V>>(lists: &[V], tail: T) -> V where T::IntoIter: ExactSizeIterator {
     let tail = tail.into_iter();
     let room = tail.len() + lists.iter().map(|l| if let V::Arr(xs) = l { xs.borrow().len() } else { 0 }).sum::<usize>();
@@ -1133,7 +1402,11 @@ pub fn merge_list(items: &[V]) -> R { merge_room(items, 0) }
 /// where key `k` sits in a shared key list (objects of one shape share theirs, Keys): found once by name and kept with
 /// the list held, so the same list (which, held twice, is never changed in place) answers by place after
 #[inline]
-fn shape_slot(keys: &Keys, k: &'static str) -> Option<usize> {
+fn shape_slot(keys: &Keys, k: &'static str) -> Option<usize> { shape_place(keys, k).flatten() }
+/// as shape_slot, and Some(None) when the shared list lacks k (kept too: a list held twice never changes, so a key
+/// it lacks stays lacking); None when there is no shared list to go by
+#[inline]
+fn shape_place(keys: &Keys, k: &'static str) -> Option<Option<usize>> {
     let rc = keys.rc()?;
     // (key text's address, key list's address, place): a plain table with nothing to drop, so reaching it is one
     // thread-local address; each list it names is kept alive by one count it holds (given back when replaced), so
@@ -1142,10 +1415,10 @@ fn shape_slot(keys: &Keys, k: &'static str) -> Option<usize> {
     let (pk, pl) = (k.as_ptr() as usize, Rc::as_ptr(rc));
     let at = ((pk >> 3) ^ (pl as usize >> 4)) & 1023;
     let hit = SLOTS.with(|t| { let slot = unsafe { &(*t.get())[at] }; if slot.0 == pk && slot.1 == pl { Some(slot.2) } else { None } });
-    if hit.is_some() { return hit; }
-    let i = rc.iter().position(|x| &**x == k)?;
+    if let Some(i) = hit { return Some(if i == usize::MAX { None } else { Some(i) }); }
+    let i = rc.iter().position(|x| &**x == k);
     unsafe { Rc::increment_strong_count(pl); }
-    let old = SLOTS.with(|t| { let slot = unsafe { &mut (*t.get())[at] }; std::mem::replace(slot, (pk, pl, i)).1 });
+    let old = SLOTS.with(|t| { let slot = unsafe { &mut (*t.get())[at] }; std::mem::replace(slot, (pk, pl, i.unwrap_or(usize::MAX))).1 });
     if !old.is_null() { unsafe { Rc::decrement_strong_count(old); } }
     Some(i)
 }
@@ -1240,11 +1513,28 @@ pub fn has_property(v: &V, k: &V) -> R {
     if matches!(has_own(v, k)?, V::Bool(true)) || OBJECT_PROTO.contains(&&*key) { return Ok(V::Bool(true)); }
     Ok(V::Bool(match v {
         V::Arr(_) => is_array_method(&key),
-        V::Obj(o) => o.borrow().class.is_some() && (key == "name" || key == "message" || key == "stack"),
+        V::Obj(o) => (o.borrow().class.is_some() && (key == "name" || key == "message" || key == "stack")) || on_chain(v, &key),
         V::Func(_) => ["apply", "bind", "call"].contains(&&*key),
         V::Host(_) => match crate::adapters::immutable::has_member(v, &key) { Some(b) => b, None => key == "size" || !matches!(read(v, k)?, V::Undef) },
         _ => false,
     }))
+}
+/// whether key is on an object's prototype chain past its own keys: its class's methods and accessors (a getter is
+/// not called to tell), a class value's statics and prototype, a prototype object's keys and accessors
+fn on_chain(v: &V, key: &str) -> bool {
+    let mut cur = v.clone();
+    for _ in 0..10_000 {
+        let V::Obj(r) = &cur else { return false };
+        {
+            let ob = r.borrow();
+            if ob.keys.iter().any(|k| &**k == key) || ob.getters.iter().any(|(k, _, _)| k == key) { return true; }
+            if let Some(c) = &ob.proto { if c.member_of(key).is_some() { return true; } }
+            if let Some(c) = &ob.proto_of { if c.member_of(key).is_some() || key == "constructor" { return true; } }
+            if let Some(c) = &ob.class_of { if c.static_of(key).is_some() || key == "prototype" || key == "name" { return true; } }
+        }
+        cur = proto_of_value(&cur);
+    }
+    false
 }
 /// remainder(a, b): JavaScript's % (the sign follows a), BigInts too
 pub fn remainder(a: &V, b: &V) -> R {
@@ -1330,6 +1620,16 @@ pub fn put(o: &V, k: &V, x: V) -> Result<(), V> {
             if is_app(ob) { unsteady(); }
             // an accessor (own or on the prototype chain) set through its setter
             if let Some(set) = setter_of(o, &key) { return call_with_this(&set, o, &[x], "", &key).map(|_| ()); }
+            // a class accessor's setter (an instance's class, or a class value's static set), unless the object holds the key
+            if !ob.borrow().keys.iter().any(|k| &**k == &*key) {
+                let (proto, class_of) = { let b = ob.borrow(); (b.proto.clone(), b.class_of.clone()) };
+                if let Some(c) = proto { if let Some(Member::Accessor(_, set)) = c.member_of(&key) { return match set { Some(f) => f(&[], &[o.clone(), x]).map(|_| ()), None => Ok(()) }; } }
+                if let Some(c) = class_of { if let Some((_, set, true)) = c.static_of(&key) { return match set { Some((f, t)) => call_static(f, t, o, &[x]).map(|_| ()), None => Ok(()) }; } }
+            }
+            // a frozen object's keys can't change, and one that isn't extensible gains none (strict code: TypeError)
+            { let b = ob.borrow(); if b.integrity > 0 { let has = b.keys.iter().any(|k| **k == *key);
+                if b.integrity >= 3 && has { return Err(type_error(&format!("Cannot assign to read only property '{}' of object", shown_key(k)))); }
+                if !has { return Err(type_error(&format!("Cannot add property {}, object is not extensible", shown_key(k)))); } } }
             if gc_container(&x) { gc_suspect(o); }
             ob.borrow_mut().set(&key, x); Ok(())
         }
@@ -1344,7 +1644,7 @@ pub fn put(o: &V, k: &V, x: V) -> Result<(), V> {
         V::Host(_) => crate::adapters::host_put(o, &key_of(k)?, x),
         // a host function's property is written there, so the host's own code sees it (Component.muiName = ...)
         V::Func(f) if matches!(&**f, Func::Host(_)) => crate::bridge::host_global("__fn.set", &[o.clone(), s(&key_of(k)?), x]).map(|_| ()),
-        V::Func(f) => { let key = key_of(k)?; let a = Rc::as_ptr(f) as *const u8 as usize; FN_PROPS.with(|m| { let mut m = m.borrow_mut(); held_entry(&mut m, a, o).1.set(&key, x); }); Ok(()) }
+        V::Func(f) => { let key = key_of(k)?; let a = Rc::as_ptr(f) as *const u8 as usize; FN_PROPS.with(|m| { let mut m = m.borrow_mut(); held_entry(&mut m, a, o).1.set(&key, x); }); fn_props_touched(a); Ok(()) }
         // a primitive: strict code (modules, classes: library code) throws where non-strict code would drop the write
         V::Str(t) => Err(type_error(&format!("Cannot create property '{}' on string '{}'", shown_key(k), t))),
         V::Num(_) | V::Bool(_) => Err(type_error(&format!("Cannot create property '{}' on {} '{}'", shown_key(k), if matches!(o, V::Num(_)) { "number" } else { "boolean" }, to_str(o)?))),
@@ -1366,7 +1666,7 @@ pub fn method_call(v: &V, name: &V, args: &[V], link: bool, opt_call: bool, text
     if let V::Obj(o) = v {
         let (own, proto) = { let ob = o.borrow(); (ob.get(&key), ob.proto.clone()) };
         if let Some(f) = own { if matches!(f, V::Undef | V::Null) && opt_call { return Ok(V::Undef); } return call_with_this(&f, v, args, text, &key); }
-        if let Some(c) = proto { if let Some(f) = c.method(&key) { let mut a = vec![v.clone()]; a.extend(args.iter().cloned()); return f(&[], &a); } }
+        if let Some(c) = proto { match c.member_of(&key) { Some(Member::Method(f)) => { let mut a = vec![v.clone()]; a.extend(args.iter().cloned()); return f(&[], &a); } Some(Member::Accessor(get, _)) => { let g = match get { Some(f) => f(&[], &[v.clone()])?, None => V::Undef }; return call_with_this(&g, v, args, text, &key); } None => {} } }
         if o.borrow().class.is_some() && key == "toString" && find_member(v, &key)?.map_or(true, |f| matches!(&f, V::Func(x) if matches!(&**x, Func::Builtin(_)))) { return Ok(s(&to_str(v)?)); }
         if let Some(f) = find_member(v, &key)? { if !(matches!(f, V::Undef | V::Null) && opt_call) { return call_with_this(&f, v, args, text, &key); } }
         if key == "hasOwnProperty" { return Ok(V::Bool(own_key(v, &key_of(&arg(args, 0))?))); }
@@ -1450,6 +1750,7 @@ pub fn object_tag(v: &V) -> String {
         V::Obj(o) if o.borrow().class_of.is_some() => "[object Function]".into(),
         V::Obj(o) if o.borrow().class.is_some() => "[object Error]".into(),
         V::Obj(_) => match find_member(v, "\u{0}sym:Symbol.toStringTag") { Ok(Some(V::Str(t))) => format!("[object {}]", t), _ => "[object Object]".into() },
+        V::Host(_) if crate::adapters::intl::date_of(v).is_some() => "[object Date]".into(),
         V::Host(_) => match crate::adapters::js::text_of(v) { Some(t) if t.starts_with("[object ") => t, _ => if crate::adapters::js::is_bigint(v) { "[object BigInt]".into() } else { "[object Object]".into() } },
     }
 }
@@ -1475,6 +1776,8 @@ pub fn array_method(v: &V, key: &str, args: &[V], text: &str) -> R {
         "slice" => { let b = xs.borrow(); let st = rel_index(&a(0), b.len(), 0.0)?; let en = rel_index(&a(1), b.len(), b.len() as f64)?; Ok(arr(if st < en { b[st..en].to_vec() } else { vec![] })) }
         "splice" => { let mut b = xs.borrow_mut(); let st = rel_index(&a(0), b.len(), 0.0)?; let del = if args.len() < 2 { b.len() - st } else { (to_num(&a(1))?.max(0.0) as usize).min(b.len() - st) }; let out: Vec<V> = b.splice(st..st + del, args.iter().skip(2).cloned()).collect(); Ok(arr(out)) }
         "reverse" => { xs.borrow_mut().reverse(); Ok(v.clone()) }
+        // copyWithin(target, start, end?): the items of [start, end) copied to target, as if copied out first
+        "copyWithin" => { let mut b = xs.borrow_mut(); let len = b.len(); let to = rel_index(&a(0), len, 0.0)?; let st = rel_index(&a(1), len, 0.0)?; let en = rel_index(&a(2), len, len as f64)?; let part: Vec<V> = b[st..en.max(st)].to_vec(); for (i, x) in part.into_iter().enumerate() { if to + i >= len { break; } b[to + i] = x; } drop(b); Ok(v.clone()) }
         "fill" => { let mut b = xs.borrow_mut(); let st = rel_index(&a(1), b.len(), 0.0)?; let en = rel_index(&a(2), b.len(), b.len() as f64)?; for i in st..en.max(st) { b[i] = a(0); } drop(b); Ok(v.clone()) }
         "concat" => { let mut out = items(); for x in args { match x { V::Arr(ys) => out.extend(ys.borrow().iter().cloned()), _ => out.push(x.clone()) } } Ok(arr(out)) }
         "join" => string_join(v, &match a(0) { V::Undef => s(","), x => x }),
@@ -1542,13 +1845,16 @@ pub fn string_method(t: &str, key: &str, args: &[V], text: &str) -> R {
     let u = || u16s(t);
     match key {
         "substring" => { let len = len16(t) as f64; let cl = |x: &V, d: f64| -> Result<f64, V> { Ok(match x { V::Undef => d, _ => { let v = to_num(x)?; if v.is_nan() { 0.0 } else { v.trunc().max(0.0).min(len) } } }) }; let (mut st, mut en) = (cl(&a(0), 0.0)?, cl(&a(1), len)?); if st > en { std::mem::swap(&mut st, &mut en); } Ok(s(&from_u16(&u()[st as usize..en as usize]))) }
+        // String.prototype.substr (Annex B): from start (negative = from the end), length code units
+        "substr" => { let len = len16(t) as f64; let int = |x: &V, d: f64| -> Result<f64, V> { Ok(match x { V::Undef => d, _ => { let v = to_num(x)?; if v.is_nan() { 0.0 } else { v.trunc() } } }) }; let st = int(&a(0), 0.0)?; let st = if st < 0.0 { (len + st).max(0.0) } else { st.min(len) }; let en = (st + int(&a(1), len)?.max(0.0)).min(len); Ok(s(&if st >= en { String::new() } else { from_u16(&u()[st as usize..en as usize]) })) }
         "slice" => Ok(s(&slice16(t, match a(0) { V::Undef => 0.0, x => to_num(&x)? }, match a(1) { V::Undef => None, x => Some(to_num(&x)?) }))),
         "indexOf" => { let h = u(); let nd = u16s(&to_str(&a(0))?); let st = match a(1) { V::Undef => 0, x => (to_num(&x)?.max(0.0) as usize).min(h.len()) }; Ok(n((st..=h.len().saturating_sub(nd.len())).find(|&i| h.len() >= nd.len() && h[i..i + nd.len()] == nd[..]).map(|i| i as f64).unwrap_or(-1.0))) }
         "lastIndexOf" => { let h = u(); let nd = u16s(&to_str(&a(0))?); Ok(n((0..=h.len().saturating_sub(nd.len())).rev().find(|&i| h.len() >= nd.len() && h[i..i + nd.len()] == nd[..]).map(|i| i as f64).unwrap_or(-1.0))) }
         "startsWith" => starts_with(&s(t), &a(0)), "endsWith" => ends_with(&s(t), &a(0)), "includes" => contains(&s(t), &a(0)),
         "toLowerCase" => Ok(s(&t.to_lowercase())), "toUpperCase" => Ok(s(&t.to_uppercase())),
         "trim" => Ok(s(t.trim())), "trimStart" => Ok(s(t.trim_start())), "trimEnd" => Ok(s(t.trim_end())),
-        "split" => split(&s(t), &a(0)),
+        // split(sep, limit?): at most ToUint32(limit) pieces
+        "split" => { let r = split(&s(t), &a(0))?; match a(1) { V::Undef => Ok(r), l => { let l = to_num(&l)?; let l = if l.is_finite() { l.trunc().rem_euclid(4294967296.0) as usize } else { 0 }; if let V::Arr(xs) = &r { xs.borrow_mut().truncate(l); } Ok(r) } } }
         "match" => crate::adapters::js::string_match(t, &a(0)),
         "charAt" => { let h = u(); let i = to_num(&a(0)).unwrap_or(0.0); Ok(s(&if i >= 0.0 && (i as usize) < h.len() { from_u16(&h[i as usize..i as usize + 1]) } else { String::new() })) }
         "charCodeAt" => { let h = u(); let i = match a(0) { V::Undef => 0.0, x => to_num(&x)? }; Ok(n(if i >= 0.0 && (i as usize) < h.len() { h[i as usize] as f64 } else { f64::NAN })) }
@@ -1580,20 +1886,38 @@ pub fn string_method(t: &str, key: &str, args: &[V], text: &str) -> R {
 /// JSON.stringify(value, replacer?, space?), as JavaScript writes it (toJSON first, undefined and functions left out)
 pub fn json_stringify(v: &V, space: &V) -> R {
     let indent = match space { V::Num(x) => " ".repeat((*x).max(0.0).min(10.0) as usize), V::Str(t) => t.chars().take(10).collect(), _ => String::new() };
-    // the objects being written, outermost first: (address, constructor name, the key that led into it)
-    let mut seen: Vec<(usize, String, String)> = vec![];
+    // the text is written into one buffer as the value is walked (no text per part, joined afterwards); the objects
+    // being written, outermost first, with the step that led into each, worked out as words only for a cycle's message
+    #[derive(Clone)]
+    enum Edge { Root, Index(usize), Prop(Rc<str>) }
+    fn edge_text(e: &Edge) -> String { match e { Edge::Root => String::new(), Edge::Index(i) => format!("index {}", i), Edge::Prop(k) => format!("property '{}'", k) } }
+    fn ctor_of(v: &V) -> String { match v { V::Obj(o) => { let ob = o.borrow(); ob.proto.as_ref().map(|c| c.name.to_string()).or_else(|| ob.class.clone()).unwrap_or_else(|| "Object".into()) } _ => "Array".into() } }
     // V8's message for a cycle: where it starts, each step inside it (past three: the first two, ..., the last), and the
     // key that closes it
-    fn circular(seen: &[(usize, String, String)], at: usize, key: &str) -> V {
-        let mut m = format!("Converting circular structure to JSON\n    --> starting at object with constructor '{}'", seen[at].1);
+    fn circular(seen: &[(usize, V, Edge)], at: usize, key: &str) -> V {
+        let mut m = format!("Converting circular structure to JSON\n    --> starting at object with constructor '{}'", ctor_of(&seen[at].1));
         let inner = &seen[at + 1..];
-        let line = |e: &(usize, String, String)| format!("\n    |     {} -> object with constructor '{}'", e.2, e.1);
+        let line = |e: &(usize, V, Edge)| format!("\n    |     {} -> object with constructor '{}'", edge_text(&e.2), ctor_of(&e.1));
         if inner.len() > 3 { m.push_str(&line(&inner[0])); m.push_str(&line(&inner[1])); m.push_str("\n    |     ..."); m.push_str(&line(&inner[inner.len() - 1])); } else { for e in inner { m.push_str(&line(e)); } }
         m.push_str(&format!("\n    --- {} closes the circle", key));
         type_error(&m)
     }
-    fn quote(t: &str) -> String {
-        let mut b = String::from("\"");
+    // a JSON string: text with nothing to escape is copied whole; text without stand-ins for lone surrogates is
+    // escaped character by character; only text holding a stand-in is read as UTF-16 units
+    fn quote(t: &str, b: &mut String) {
+        b.push('"');
+        let bytes = t.as_bytes();
+        if !bytes.iter().any(|&c| c < 0x20 || c == b'"' || c == b'\\' || c == 0xF4) { b.push_str(t); b.push('"'); return; }
+        if !bytes.contains(&0xF4) {
+            for c in t.chars() {
+                match c {
+                    '"' => b.push_str("\\\""), '\\' => b.push_str("\\\\"), '\u{8}' => b.push_str("\\b"), '\u{c}' => b.push_str("\\f"), '\n' => b.push_str("\\n"), '\r' => b.push_str("\\r"), '\t' => b.push_str("\\t"),
+                    c if (c as u32) < 0x20 => { use std::fmt::Write; let _ = write!(b, "\\u{:04x}", c as u32); }
+                    c => b.push(c),
+                }
+            }
+            b.push('"'); return;
+        }
         let u: Vec<u16> = u16s(t); let mut i = 0;
         while i < u.len() {
             let c = u[i];
@@ -1606,41 +1930,56 @@ pub fn json_stringify(v: &V, space: &V) -> R {
             }
             i += 1;
         }
-        b.push('"'); b
+        b.push('"');
     }
-    fn go(v: &V, ind: &str, cur: &str, seen: &mut Vec<(usize, String, String)>, edge: &str) -> Result<Option<String>, V> {
-        let mut v = v.clone();
-        if crate::adapters::immutable::is_imm(&v) { v = crate::adapters::immutable::method(&v, "toJSON", &[], "")?; }
-        else if let V::Obj(o) = &v { let f = o.borrow().get("toJSON"); if let Some(f @ V::Func(_)) = f { v = call_with_this(&f, &v, &[], "toJSON", "toJSON")?; } }
-        let nl = if ind.is_empty() { String::new() } else { format!("\n{}{}", cur, ind) };
-        let end = if ind.is_empty() { String::new() } else { format!("\n{}", cur) };
-        let deeper = format!("{}{}", cur, ind);
-        Ok(Some(match &v {
-            V::Undef | V::Func(_) => return Ok(None),
-            V::Null => "null".into(), V::Bool(b) => b.to_string(),
-            V::Num(x) => if x.is_finite() { num_text(*x) } else { "null".into() },
-            V::Str(t) => quote(t),
+    fn nl(b: &mut String, ind: &str, depth: usize) { if !ind.is_empty() { b.push('\n'); for _ in 0..depth { b.push_str(ind); } } }
+    // writes v at the given depth; false (nothing written) for undefined and functions
+    fn go(v: &V, ind: &str, depth: usize, seen: &mut Vec<(usize, V, Edge)>, edge: Edge, b: &mut String) -> Result<bool, V> {
+        let made;
+        let v = if crate::adapters::immutable::is_imm(v) { made = crate::adapters::immutable::method(v, "toJSON", &[], "")?; &made }
+            else if let V::Obj(o) = v { let f = o.borrow().get("toJSON"); if let Some(f @ V::Func(_)) = f { made = call_with_this(&f, v, &[], "toJSON", "toJSON")?; &made } else { v } }
+            else { v };
+        match v {
+            V::Undef | V::Func(_) => return Ok(false),
+            V::Null => b.push_str("null"), V::Bool(x) => b.push_str(if *x { "true" } else { "false" }),
+            V::Num(x) => if x.is_finite() { push_num(b, *x) } else { b.push_str("null") },
+            V::Str(t) => quote(t, b),
             V::Arr(xs) => {
-                let p = Rc::as_ptr(xs) as usize; if let Some(i) = seen.iter().position(|e| e.0 == p) { return Err(circular(seen, i, edge)); } seen.push((p, "Array".into(), edge.to_string()));
-                let mut parts = vec![]; for (i, x) in xs.borrow().iter().enumerate() { parts.push(go(x, ind, &deeper, seen, &format!("index {}", i))?.unwrap_or_else(|| "null".into())); }
+                let p = Rc::as_ptr(xs) as usize; if let Some(i) = seen.iter().position(|e| e.0 == p) { return Err(circular(seen, i, &edge_text(&edge))); } seen.push((p, v.clone(), edge));
+                // (the length read once, each item read as it is reached, as JavaScript does)
+                let n = xs.borrow().len();
+                if n == 0 { b.push_str("[]"); } else {
+                    b.push('[');
+                    for i in 0..n { if i > 0 { b.push(','); } nl(b, ind, depth + 1); let x = xs.borrow().get(i).cloned().unwrap_or(V::Undef); if !go(&x, ind, depth + 1, seen, Edge::Index(i), b)? { b.push_str("null"); } }
+                    nl(b, ind, depth); b.push(']');
+                }
                 seen.pop();
-                if parts.is_empty() { "[]".into() } else { format!("[{}{}{}]", nl, parts.join(&format!(",{}", nl)), end) }
             }
             V::Obj(o) => {
-                let p = Rc::as_ptr(o) as usize; if let Some(i) = seen.iter().position(|e| e.0 == p) { return Err(circular(seen, i, edge)); }
-                let ctor = { let ob = o.borrow(); ob.proto.as_ref().map(|c| c.name.to_string()).or_else(|| ob.class.clone()).unwrap_or_else(|| "Object".into()) };
-                seen.push((p, ctor, edge.to_string()));
+                let p = Rc::as_ptr(o) as usize; if let Some(i) = seen.iter().position(|e| e.0 == p) { return Err(circular(seen, i, &edge_text(&edge))); }
+                seen.push((p, v.clone(), edge));
                 let (keys, vals) = { let ob = o.borrow(); (ob.keys.clone(), ob.vals.clone()) };
-                let mut parts = vec![];
-                for (k, x) in keys.iter().zip(vals.iter()) { if k.starts_with(crate::adapters::js::SYM_KEY) { continue; } if let Some(t) = go(x, ind, &deeper, seen, &format!("property '{}'", k))? { parts.push(format!("{}:{}{}", quote(k), if ind.is_empty() { "" } else { " " }, t)); } }
+                b.push('{');
+                let mut any = false;
+                for (k, x) in keys.iter().zip(vals.iter()) {
+                    if k.starts_with(crate::adapters::js::SYM_KEY) { continue; }
+                    let at = b.len();
+                    if any { b.push(','); }
+                    nl(b, ind, depth + 1); quote(k, b); b.push(':'); if !ind.is_empty() { b.push(' '); }
+                    if go(x, ind, depth + 1, seen, Edge::Prop(k.clone()), b)? { any = true; } else { b.truncate(at); }
+                }
+                if any { nl(b, ind, depth); }
+                b.push('}');
                 seen.pop();
-                if parts.is_empty() { "{}".into() } else { format!("{{{}{}{}}}", nl, parts.join(&format!(",{}", nl)), end) }
             }
-            V::Host(_) if crate::adapters::js::is_bigint(&v) => return Err(type_error("Do not know how to serialize a BigInt")),
-            V::Host(_) => { match crate::adapters::js::host_json(&v) { Some(t) => t, None => "{}".into() } }
-        }))
+            V::Host(_) if crate::adapters::js::is_bigint(v) => return Err(type_error("Do not know how to serialize a BigInt")),
+            V::Host(_) => { match crate::adapters::js::host_json(v) { Some(t) => b.push_str(&t), None => b.push_str("{}") } }
+        }
+        Ok(true)
     }
-    Ok(match go(v, &indent, "", &mut seen, "")? { Some(t) => s(&t), None => V::Undef })
+    let mut seen: Vec<(usize, V, Edge)> = vec![];
+    let mut b = String::new();
+    Ok(if go(v, &indent, 0, &mut seen, Edge::Root, &mut b)? { s(&b) } else { V::Undef })
 }
 
 /// encodeURIComponent: every character but letters, digits and -_.!~*'() as %XX of its UTF-8 bytes (URIError on a lone surrogate)
@@ -1718,17 +2057,21 @@ impl Held {
     pub fn alive(&self) -> bool { match self { Held::A(w) => w.strong_count() > 0, Held::F(w) => w.strong_count() > 0, Held::V(_) => true } }
 }
 /// a side table's new entry, after sweeping out the entries of values dropped since (every 256 new entries)
-fn held_entry<'a>(m: &'a mut std::collections::HashMap<usize, (Held, Obj)>, a: usize, v: &V) -> &'a mut (Held, Obj) {
+fn held_entry<'a>(m: &'a mut std::collections::HashMap<usize, (Held, Obj), KeyHash>, a: usize, v: &V) -> &'a mut (Held, Obj) {
     if !m.contains_key(&a) && m.len() % 256 == 255 { m.retain(|_, (h, _)| h.alive()); }
     m.entry(a).or_insert_with(|| (Held::of(v), Obj::default()))
 }
-thread_local! { pub static ARR_PROPS: RefCell<std::collections::HashMap<usize, (Held, Obj)>> = RefCell::new(std::collections::HashMap::new()); }
+thread_local! { pub static ARR_PROPS: RefCell<std::collections::HashMap<usize, (Held, Obj), KeyHash>> = RefCell::new(Default::default()); }
 fn arr_addr(v: &V) -> Option<usize> { if let V::Arr(r) = v { Some(Rc::as_ptr(r) as *const u8 as usize) } else { None } }
 /// a named (not index) property of a list, as JavaScript arrays carry them
 pub fn arr_prop(v: &V, k: &str) -> Option<V> { let a = arr_addr(v)?; ARR_PROPS.with(|m| m.borrow().get(&a).and_then(|(_, o)| o.get(k))) }
 pub fn set_arr_prop(v: &V, k: &str, x: V) { if let Some(a) = arr_addr(v) { ARR_PROPS.with(|m| { let mut m = m.borrow_mut(); held_entry(&mut m, a, v).1.set(k, x); }); } }
 pub fn arr_props(v: &V) -> Vec<(String, V)> { let Some(a) = arr_addr(v) else { return vec![] }; ARR_PROPS.with(|m| m.borrow().get(&a).map(|(_, o)| o.keys.iter().map(|k| k.to_string()).zip(o.vals.iter().cloned()).collect()).unwrap_or_default()) }
-thread_local! { pub static FN_PROPS: RefCell<std::collections::HashMap<usize, (Held, Obj)>> = RefCell::new(std::collections::HashMap::new()); }
+// functions whose properties changed since the bridge last looked (by address), so a call sends only those
+thread_local! { static FN_PROPS_TOUCHED: RefCell<Vec<usize>> = RefCell::new(Vec::new()); }
+#[inline] pub fn fn_props_touched(a: usize) { FN_PROPS_TOUCHED.with(|t| t.borrow_mut().push(a)); }
+pub fn fn_props_take() -> Vec<usize> { FN_PROPS_TOUCHED.with(|t| { let mut t = t.borrow_mut(); t.sort_unstable(); t.dedup(); std::mem::take(&mut *t) }) }
+thread_local! { pub static FN_PROPS: RefCell<std::collections::HashMap<usize, (Held, Obj), KeyHash>> = RefCell::new(Default::default()); }
 pub fn fn_prop(f: &V, k: &str) -> Option<V> { if let V::Func(r) = f { let a = Rc::as_ptr(r) as *const u8 as usize; FN_PROPS.with(|m| m.borrow().get(&a).and_then(|(_, o)| o.get(k))) } else { None } }
 pub fn fn_props(f: &V) -> Option<Vec<(String, V)>> { if let V::Func(r) = f { let a = Rc::as_ptr(r) as *const u8 as usize; FN_PROPS.with(|m| m.borrow().get(&a).map(|(_, o)| o.keys.iter().map(|k| k.to_string()).zip(o.vals.iter().cloned()).collect())) } else { None } }
 
@@ -1908,8 +2251,8 @@ pub fn loose_equal(a: &V, b: &V) -> R {
         (4, 2) | (2, 4) => { let (bi, x) = if ka == 4 { (a, b) } else { (b, a) }; let x = to_num(x)?; if !x.is_finite() || x.fract() != 0.0 { return Ok(V::Bool(false)); } return Ok(V::Bool(parse_bigint(&format!("{:.0}", x)).as_ref() == big(bi))); }
         _ => {}
     }
-    if is_obj(a) && !is_obj(b) { return loose_equal(&prim(a)?, b); }
-    if is_obj(b) && !is_obj(a) { return loose_equal(a, &prim(b)?); }
+    if is_obj(a) && !is_obj(b) { return loose_equal(&prim_text(a)?, b); }
+    if is_obj(b) && !is_obj(a) { return loose_equal(a, &prim_text(b)?); }
     Ok(V::Bool(false))
 }
 /// sublist(list, start from 1 (negative from the end), length?) = the items from there, as many as length (or to the end)
@@ -1952,7 +2295,7 @@ pub fn format_time(ms: &V, layout: &V) -> R {
 }
 pub fn property_key(k: &V) -> R {
     if crate::adapters::js::is_symbol(k) { return Ok(k.clone()); }
-    match k { V::Str(_) => Ok(k.clone()), _ => Ok(s(&to_str(&prim(k)?)?)) }
+    match k { V::Str(_) => Ok(k.clone()), _ => Ok(s(&to_str(&prim_text(k)?)?)) }
 }
 /// text position(a, b) = a.indexOf(b): in a text, where b first comes in UTF-16 units (-1 when it doesn't); in a list,
 /// the first item strictly equal to b; any other object's own indexOf
@@ -1973,8 +2316,8 @@ pub fn text_position(a: &V, b: &V) -> R {
 // object per class (proto_object) holding what the model writes onto it (a mixin's methods) besides the class's own
 // methods, and its statics. Every object reads through its prototype chain: its own keys, then each prototype's.
 thread_local! {
-    static CLASS_VALUES: RefCell<Vec<(&'static str, V)>> = RefCell::new(Vec::new());
-    static PROTO_OBJS: RefCell<Vec<(&'static str, V)>> = RefCell::new(Vec::new());
+    static CLASS_VALUES: RefCell<std::collections::HashMap<&'static str, V, KeyHash>> = RefCell::new(Default::default());
+    static PROTO_OBJS: RefCell<std::collections::HashMap<&'static str, V, KeyHash>> = RefCell::new(Default::default());
     static OBJECT_PROTO_V: V = V::Obj(Rc::new(Marked::new(Obj::with_more(ObjMore { pobj: Some(V::Null), ..Default::default() }))));
     static FUNCTION_PROTO: V = V::Obj(Rc::new(Marked::new(Obj::default())));
     static ARRAY_PROTO: V = V::Obj(Rc::new(Marked::new(Obj::default())));
@@ -1994,9 +2337,9 @@ pub fn function_proto() -> V { FUNCTION_PROTO.with(|v| builtin_proto(v, "Functio
 pub fn array_proto() -> V { ARRAY_PROTO.with(|v| builtin_proto(v, "Array", ARRAY_METHODS)) }
 /// the class itself as a value, one per class
 pub fn class_value(c: &Rc<Class>) -> V {
-    if let Some(v) = CLASS_VALUES.with(|m| m.borrow().iter().find(|(id, _)| *id == c.id).map(|(_, v)| v.clone())) { return v; }
+    if let Some(v) = CLASS_VALUES.with(|m| m.borrow().get(c.id).cloned()) { return v; }
     let v = V::Obj(Rc::new(Marked::new(Obj::with_more(ObjMore { class_of: Some(c.clone()), ..Default::default() }))));
-    CLASS_VALUES.with(|m| m.borrow_mut().push((c.id, v.clone())));
+    CLASS_VALUES.with(|m| m.borrow_mut().insert(c.id, v.clone()));
     v
 }
 /// a class by its model id as a value ({"@type": "class", class} in the model)
@@ -2006,10 +2349,10 @@ pub fn class_value_of(id: &V) -> V {
 }
 /// a class's prototype object, one per class: its [[Prototype]] its base's prototype object, else Object.prototype
 pub fn proto_object(c: &Rc<Class>) -> V {
-    if let Some(v) = PROTO_OBJS.with(|m| m.borrow().iter().find(|(id, _)| *id == c.id).map(|(_, v)| v.clone())) { return v; }
+    if let Some(v) = PROTO_OBJS.with(|m| m.borrow().get(c.id).cloned()) { return v; }
     let up = match c.parent { Some(p) => proto_object(&p()), None => object_proto() };
     let v = V::Obj(Rc::new(Marked::new(Obj::with_more(ObjMore { proto_of: Some(c.clone()), pobj: Some(up), ..Default::default() }))));
-    PROTO_OBJS.with(|m| m.borrow_mut().push((c.id, v.clone())));
+    PROTO_OBJS.with(|m| m.borrow_mut().insert(c.id, v.clone()));
     v
 }
 /// Object.getPrototypeOf(v)
@@ -2055,11 +2398,18 @@ pub fn own_virtual(o: &V, key: &str, this: &V) -> Result<Option<V>, V> {
     if let Some(c) = class_of {
         if key == "prototype" { return Ok(Some(proto_object(&c))); }
         if key == "name" { return Ok(Some(s(c.name))); }
-        if let Some((_, f, takes_this)) = c.statics.iter().find(|(m, _, _)| *m == key) { return Ok(Some(if *takes_this { method_value(*f, vec![], key) } else { proc_value(*f, vec![], key) })); }
+        match c.static_of(key) {
+            Some((Some((f, takes_this)), _, false)) => return Ok(Some(if takes_this { method_value(f, vec![], key) } else { proc_value(f, vec![], key) })),
+            Some((get, _, true)) => return match get { Some((f, t)) => call_static(f, t, this, &[]).map(Some), None => Ok(Some(V::Undef)) },
+            _ => {}
+        }
     }
     if let Some(c) = proto_of {
         if key == "constructor" { return Ok(Some(class_value(&c))); }
-        if let Some((_, f)) = c.methods.iter().find(|(m, _)| *m == key) { return Ok(Some(method_value(*f, vec![], key))); }
+        match c.methods.iter().find(|(m, _)| *m == key) {
+            Some((_, f)) => return Ok(Some(method_value(*f, vec![], key))),
+            None => if let Some((_, f)) = c.methods.iter().find(|(m, _)| m.strip_prefix("get ") == Some(key)) { return f(&[], &[this.clone()]).map(Some); } else if c.methods.iter().any(|(m, _)| m.strip_prefix("set ") == Some(key)) { return Ok(Some(V::Undef)); },
+        }
     }
     Ok(None)
 }
@@ -2104,6 +2454,11 @@ pub fn define_property(o: &V, k: &V, d: &V) -> R {
             else { let mut ob = r.borrow_mut(); if !ob.getters.is_empty() { ob.getters.retain(|(x, _, _)| *x != key); } ob.set(&key, value); }
         }
         V::Func(_) => { put(o, &s(&key), value)?; }
+        // an adapter's live value (a page element) takes an own value or accessor, as a browser's object does
+        V::Host(_) if is_object(o) => {
+            let done = if !matches!(get, V::Undef) || !matches!(set, V::Undef) { crate::adapters::live_define(o, &key, get, set) } else { crate::adapters::live_define_value(o, &key, value) };
+            if done.is_none() { return Err(type_error(&format!("Cannot redefine property: {key}"))); }
+        }
         _ => return Err(type_error("Object.defineProperty called on non-object")),
     }
     Ok(o.clone())
@@ -2413,7 +2768,7 @@ fn kept_put(site: usize, h: u64, fp: Box<[Fp]>, r: Reused) {
         }
     });
 }
-struct Reused { weight: usize, span: u64, pins: Vec<Pin>, answer: V, shape: Vec<Fp>, nums: Vec<(Rc<str>, f64)>, items: Vec<(Rc<str>, Vec<V>)>, held: u64, links: Vec<(Rc<str>, Rc<str>)>, module: Vec<(Rc<str>, V, u64)> }
+struct Reused { weight: usize, span: u64, pins: Vec<Pin>, answer: Kept, shape: Vec<Fp>, nums: Vec<(Rc<str>, f64)>, items: Vec<(Rc<str>, Vec<V>)>, held: u64, links: Vec<(Rc<str>, Rc<str>)>, module: Vec<(Rc<str>, V, u64)> }
 thread_local! { static UNSTEADY: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }; }
 /// a read of something outside the call's arguments that may answer differently next time (the clock, random
 /// numbers, any host global): a call that made one keeps no answer
@@ -2518,16 +2873,153 @@ fn held_cached(bound: &[V]) -> Option<u64> {
 }
 /// reuse_call for a typed entry: its arguments as general values are made only when the answer may be reused (not
 /// while reuse is off, nor on the calls a place with no reuse for a long run skips), the typed body runs otherwise
-pub fn reuse_call_with<const N: usize>(site: usize, bound: &[V], args: impl FnOnce() -> [V; N], out_arg: usize, out: &'static str, lent: impl Fn() -> bool, f: impl Fn(&[V], &[V]) -> R) -> R {
+/// reuse_call_with for a typed entry answering a record (a closed copy's typed answers): the answer is written down as
+/// the record's view and read back as the record (the view knows its record, so reading it back makes nothing); with
+/// reuse off, or skipped at this place, the record is answered as it is made
+pub fn reuse_call_rec<T: 'static, const N: usize>(site: usize, bound: &[V], args: impl FnOnce() -> [V; N], out_arg: usize, out: &'static str, lent: impl Fn() -> bool, run: impl Fn() -> Result<Rc<T>, V>, back: fn(&V) -> Option<Rc<T>>, to: fn(&Rc<T>) -> V) -> Result<Rc<T>, V> {
+    if reads_tracked() || !REUSE_ON.with(|c| c.get()) || reuse_skipped(site) { return run(); }
+    let a = args();
+    let v = reuse_tried_x::<V, _>(site, bound, &a[..], out_arg, out, &lent, &(), || run().map(|r| to(&r)))?;
+    back(&v).ok_or_else(|| error("TypeError", "a reused answer is not its record"))
+}
+/// How a typed record answer is kept and given again as the record itself (a closed copy's typed answers), with no
+/// general view made and none read back: `lists` walks the fields that hold a general value (the report's lists an
+/// answer names are found among them); `fresh` makes a new record like this one, each general value through `each`
+/// (with its key at the record's own level; None for one inside a nested record)
+/// (None: not copied, and the answer is not kept or given again), numbers, texts, booleans and nested records as
+/// the record type copies them. The record kept is a copy only the reuse store holds, so it is never changed.
+pub struct RecordWays<T> {
+    pub lists: fn(&T, &mut dyn FnMut(&str, &V)),
+    pub fresh: fn(&T, &mut dyn FnMut(Option<&str>, &V) -> Option<V>) -> Option<Rc<T>>,
+}
+/// An argument of a reused call: a general value, or a record read in place (ReuseArg): its fields are walked as its
+/// view's would be, with no view made and no location list made (a record only this call holds: the wrappers pass one
+/// only when it is lent; any other record goes as its view)
+pub enum Arg<'a> { V(V), Rec(&'a dyn ReuseArg) }
+/// a record field's key: one written in the code, or an extra key the record keeps
+pub enum Key<'a> { Lit(&'static str), Rc(&'a Rc<str>) }
+/// a record field's value: a general value, or a location list kept as its parent and keys (Loc)
+pub enum Field<'a> { V(&'a V), Loc(&'a Loc) }
+impl<'a> From<&'a V> for Field<'a> { #[inline] fn from(v: &'a V) -> Self { Field::V(v) } }
+impl<'a> From<&'a Loc> for Field<'a> { #[inline] fn from(v: &'a Loc) -> Self { Field::Loc(v) } }
+impl Key<'_> {
+    #[inline] fn text(&self) -> &str { match self { Key::Lit(k) => k, Key::Rc(k) => k } }
+    #[inline] fn rc(&self) -> Rc<str> { match self { Key::Lit(k) => lit_key(k), Key::Rc(k) => (*k).clone() } }
+}
+/// A record a reused call reads in place (written for each record by the typed writer)
+pub trait ReuseArg {
+    /// each field present with its key, in the order its view lists them (the order they were set); `each` answering
+    /// false stops the walk, which then answers false
+    fn fields(&self, each: &mut dyn FnMut(Key<'_>, Field<'_>) -> bool) -> bool;
+    /// the value at a key, as the view reads it (undefined when absent)
+    fn member(&self, key: &str) -> V;
+}
+// a reused call's argument list: general values, or Args (records read in place)
+trait Args {
+    fn n(&self) -> usize;
+    // the argument's fingerprint parts (as fingerprint gives them for the value it stands for)
+    fn fp(&self, i: usize, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>, skip: Option<&str>) -> bool;
+    // what its caller can still see of it (as shared_parts_x)
+    fn parts(&self, i: usize, sink: &mut Vec<Fp>, skip: Option<&str>, lent: bool) -> bool;
+    fn member(&self, i: usize, key: &'static str) -> R;
+}
+impl Args for [V] {
+    #[inline] fn n(&self) -> usize { self.len() }
+    #[inline] fn fp(&self, i: usize, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>, skip: Option<&str>) -> bool { fingerprint(&self[i], fp, pins, 0, skip) }
+    #[inline] fn parts(&self, i: usize, sink: &mut Vec<Fp>, skip: Option<&str>, lent: bool) -> bool { shared_parts_x(&self[i], sink, 0, false, skip, 0, lent) }
+    #[inline] fn member(&self, i: usize, key: &'static str) -> R { member_lit(&self[i], key) }
+}
+impl Args for [Arg<'_>] {
+    #[inline] fn n(&self) -> usize { self.len() }
+    fn fp(&self, i: usize, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>, skip: Option<&str>) -> bool {
+        match &self[i] { Arg::V(v) => fingerprint(v, fp, pins, 0, skip), Arg::Rec(r) => rec_fingerprint(*r, fp, pins, skip) }
+    }
+    fn parts(&self, i: usize, sink: &mut Vec<Fp>, skip: Option<&str>, lent: bool) -> bool {
+        match &self[i] { Arg::V(v) => shared_parts_x(v, sink, 0, false, skip, 0, lent), Arg::Rec(r) => rec_parts(*r, sink, skip, lent) }
+    }
+    fn member(&self, i: usize, key: &'static str) -> R {
+        match &self[i] { Arg::V(v) => member_lit(v, key), Arg::Rec(r) => Ok(r.member(key)) }
+    }
+}
+// a record's fingerprint, the same parts as its view's: O(fields present), then each key and its value (none for skip)
+fn rec_fingerprint(r: &dyn ReuseArg, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>, skip: Option<&str>) -> bool {
+    let at = fp.len(); fp.push(Fp::O(0));
+    let mut n = 0usize;
+    let ok = r.fields(&mut |k, x| {
+        n += 1; fp.push(Fp::K(k.rc()));
+        if Some(k.text()) == skip { return true; }
+        match x { Field::V(v) => fingerprint(v, fp, pins, 1, None), Field::Loc(l) => loc_fingerprint(l, fp, pins, 1) }
+    });
+    fp[at] = Fp::O(n);
+    ok
+}
+// what a caller can see of a record lent to the call, as shared_parts_x sees its fresh view (U, then each value but
+// skip's): the view would hold each value once more, so a value only the record holds is the call's own when lent;
+// a location list is the call's own whether made or not (loc_parts)
+fn rec_parts(r: &dyn ReuseArg, sink: &mut Vec<Fp>, skip: Option<&str>, lent: bool) -> bool {
+    if sink.len() > 512 { return false; }
+    sink.push(Fp::U);
+    r.fields(&mut |k, x| {
+        if Some(k.text()) == skip { return true; }
+        match x {
+            Field::V(V::Host(h)) if lent && Rc::strong_count(h) <= 1 => true,
+            Field::V(v) => if lent { shared_parts_x(v, sink, 1, false, None, 0, false) } else { shared_parts(v, sink, 1, true, None) },
+            Field::Loc(l) => loc_parts(l, sink, 1, lent),
+        }
+    })
+}
+// a location's length and items, from its root list (a made list stands for its chain)
+fn loc_len(l: &Loc) -> Option<usize> {
+    match l { Loc::V(V::Arr(xs)) => Some(xs.borrow().len()), Loc::V(_) => None,
+        Loc::Push(p) => match p.made.get() { Some(V::Arr(m)) => Some(m.borrow().len()), Some(_) => None, None => Some(loc_len(&p.parent)? + p.n as usize) } }
+}
+fn loc_items(l: &Loc, f: &mut dyn FnMut(&V) -> bool) -> bool {
+    match l { Loc::V(V::Arr(xs)) => xs.borrow().iter().all(|x| f(x)), Loc::V(_) => false,
+        Loc::Push(p) => match p.made.get() { Some(V::Arr(m)) => m.borrow().iter().all(|x| f(x)), Some(_) => false, None => loc_items(&p.parent, f) && p.keys[..p.n as usize].iter().all(|x| f(x)) } }
+}
+/// a location's fingerprint, the same parts as the list it stands for (A(len), then each item), with no list made
+pub(crate) fn loc_fingerprint(l: &Loc, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>, depth: usize) -> bool {
+    match l {
+        Loc::V(v) => fingerprint(v, fp, pins, depth, None),
+        Loc::Push(_) => {
+            if fp.len() > 512 || depth > 6 { return false; }
+            let Some(n) = loc_len(l) else { return false };
+            fp.push(Fp::A(n));
+            loc_items(l, &mut |x| fingerprint(x, fp, pins, depth + 1, None))
+        }
+    }
+}
+/// what a caller can see of a location: a list given as itself as any value; a location kept as its parent and keys
+/// is the call's own (U), made or not, as no one writes a location list or tells two apart (the closed copy's list
+/// facts: written after made, identity seen, both false), then its items as held by others (its root list holds them)
+pub(crate) fn loc_parts(l: &Loc, sink: &mut Vec<Fp>, depth: usize, lent: bool) -> bool {
+    match l {
+        Loc::V(v) => if lent { shared_parts_x(v, sink, depth, false, None, 0, false) } else { shared_parts(v, sink, depth, true, None) },
+        Loc::Push(_) => {
+            if sink.len() > 512 || depth > 6 { return false; }
+            sink.push(Fp::U);
+            loc_items(l, &mut |x| shared_parts(x, sink, depth + 1, true, None))
+        }
+    }
+}
+/// reuse_call_rec, the record kept and given again as itself (RecordWays): same place, fingerprint, held walk, report
+/// replay and account as every reused call
+pub fn reuse_call_record<'a, T: 'static, const N: usize>(site: usize, bound: &[V], args: impl FnOnce() -> [Arg<'a>; N], out_arg: usize, out: &'static str, lent: impl Fn() -> bool, run: impl Fn() -> Result<Rc<T>, V>, ways: &'static RecordWays<T>) -> Result<Rc<T>, V> {
+    if reads_tracked() || !REUSE_ON.with(|c| c.get()) || reuse_skipped(site) { return run(); }
+    let a = args();
+    reuse_tried_x::<RecAnswer<T>, _>(site, bound, &a[..], out_arg, out, &lent, &ways, || run().map(RecAnswer)).map(|r| r.0)
+}
+pub fn reuse_call_with<'a, const N: usize>(site: usize, bound: &[V], args: impl FnOnce() -> [Arg<'a>; N], out_arg: usize, out: &'static str, lent: impl Fn() -> bool, f: impl Fn(&[V], &[V]) -> R) -> R {
     if reads_tracked() || !REUSE_ON.with(|c| c.get()) || reuse_skipped(site) { return f(bound, &[]); }
-    reuse_tried_x(site, bound, &args(), out_arg, out, &lent, f)
+    let a = args();
+    reuse_tried_x::<V, _>(site, bound, &a[..], out_arg, out, &lent, &(), || f(bound, &[]))
 }
 // Each place in the code keeps an account of what reuse costs and what it saves there, in units of work counted, not
 // timed (so which calls reuse never depends on how busy the machine is, and the same run makes the same choices):
 // - saved: a reused answer saves the calls the run it stands for made (counted when it was written down), each worth
 //   SPAN_UNITS
 // - cost: every try fingerprints its inputs; a reused answer is copied out; a run written down walks what its caller
-//   can see before and after, and copies its answer in (one unit per value or fingerprint part)
+//   can see before and after, and copies its answer in (one unit per value or fingerprint part; COPY_UNITS per value copied out)
 // - every 256 tries the account is judged: where reuse cost more than it saved, the place runs plainly for its next
 //   `rest` calls (4,096, doubling each time it is judged the same way, up to about a million), then tries again
 // - a place with no reused answer in 1,024 tries in a row is tried on one call in 32 only, until one is reused
@@ -2537,6 +3029,10 @@ pub fn reuse_call_with<const N: usize>(site: usize, bound: &[V], args: impl FnOn
 #[derive(Default)]
 struct Run { hit_cost: u64, hit_once: bool, missed_in_row: u32, calls: u32, off_until: u32, rest: u32, tries: u32, saved: u64, cost: u64 }
 const SPAN_UNITS: u64 = 64;
+// a value copied out of a kept answer: a new allocation, read from memory the kept answers spread over (with many
+// rows, or one keep per thread, mostly not in the cache), so it costs several units; at 1 unit a place
+// whose reused answers only copy out small sub-answers (rows, a complex schema's first check) was judged to win
+const COPY_UNITS: u64 = 4;
 thread_local! { static REUSE_RUN: RefCell<std::collections::HashMap<usize, Run, KeyHash>> = RefCell::new(Default::default()); }
 thread_local! { static ENTRIES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }; }
 thread_local! { static SELF_CHECK: std::cell::Cell<bool> = const { std::cell::Cell::new(true) }; }
@@ -2567,7 +3063,7 @@ fn reuse_account(site: usize, saved: u64, cost: u64) {
 }
 pub fn reuse_call(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'static str, f: impl Fn(&[V], &[V]) -> R) -> R {
     if reads_tracked() || !REUSE_ON.with(|c| c.get()) || reuse_skipped(site) { return f(bound, args); }
-    reuse_tried_x(site, bound, args, out_arg, out, &|| false, f)
+    reuse_tried_x::<V, _>(site, bound, args, out_arg, out, &|| false, &(), || f(bound, args))
 }
 // lent(): args[out_arg] is the fresh view of a record only this call holds, which holds the view's parts once more
 // (asked before the call and again after it, so a record the call hands on is the caller's to see again)
@@ -2582,26 +3078,74 @@ fn seen_before(site: usize, h: u64) -> bool {
     if KEEP_FIRST.with(|c| c.get()) { return true; }
     MET.with(|m| { let mut m = m.borrow_mut(); let s = m.entry(site).or_default(); if s.contains(&h) { return true; } if s.len() >= SEEN_PER_SITE { s.clear(); } s.insert(h); false })
 }
-fn reuse_tried_x(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'static str, lent: &dyn Fn() -> bool, f: impl Fn(&[V], &[V]) -> R) -> R {
+// an answer as the reuse store keeps it: a general value (a copy only the store holds) or a typed record (likewise)
+enum Kept { V(V), Rec(Rc<dyn std::any::Any>) }
+struct RecAnswer<T>(Rc<T>);
+// what a reused call answers: how its copy is kept and given again
+trait Answer: Sized {
+    type Ways: ?Sized;
+    // a plain value (text, number, boolean): the only answers kept for a call with no report
+    fn plain(&self) -> bool;
+    // the copy kept, its own fields' shape (checked before it is given again; none for a record copy, which only the
+    // store holds) and the fields that were the report's lists (answer key, report key), with `budget` for copying
+    fn keep(&self, ways: &Self::Ways, after: &[(Rc<str>, V, usize)], budget: &mut u32) -> Option<(Kept, Vec<Fp>, Vec<(Rc<str>, Rc<str>)>)>;
+    // a fresh copy of what was kept, its fields that were the report's lists this call's report lists (`link`)
+    fn again(kept: &Kept, ways: &Self::Ways, links: &[(Rc<str>, Rc<str>)], link: &dyn Fn(&str) -> Option<V>, budget: &mut u32) -> Option<Self>;
+}
+impl Answer for V {
+    type Ways = ();
+    fn plain(&self) -> bool { matches!(self, V::Undef | V::Null | V::Bool(_) | V::Num(_) | V::Str(_)) }
+    fn keep(&self, _: &(), after: &[(Rc<str>, V, usize)], budget: &mut u32) -> Option<(Kept, Vec<Fp>, Vec<(Rc<str>, Rc<str>)>)> {
+        let links: Vec<(Rc<str>, Rc<str>)> = match self { V::Obj(a) => a.borrow().keys.iter().zip(&a.borrow().vals).filter_map(|(k, x)| {
+            let V::Arr(x) = x else { return None }; after.iter().find(|(_, r, _)| matches!(r, V::Arr(y) if Rc::ptr_eq(x, y))).map(|(rk, _, _)| (k.clone(), rk.clone())) }).collect(), _ => vec![] };
+        let kept = fresh(self, 0, budget)?;
+        let shape = shallow(&kept)?;
+        Some((Kept::V(kept), shape, links))
+    }
+    fn again(kept: &Kept, _: &(), links: &[(Rc<str>, Rc<str>)], link: &dyn Fn(&str) -> Option<V>, budget: &mut u32) -> Option<V> {
+        let Kept::V(k) = kept else { return None };
+        let answer = fresh(k, 0, budget)?;
+        if !links.is_empty() { if let V::Obj(a) = &answer { let mut a = a.borrow_mut();
+            for (ak, _) in links { if let (Some(i), Some(r)) = (a.keys.iter().position(|x| x == ak), link(ak)) { a.vals[i] = r; } } } }
+        Some(answer)
+    }
+}
+impl<T: 'static> Answer for RecAnswer<T> {
+    type Ways = &'static RecordWays<T>;
+    fn plain(&self) -> bool { false }
+    fn keep(&self, ways: &Self::Ways, after: &[(Rc<str>, V, usize)], budget: &mut u32) -> Option<(Kept, Vec<Fp>, Vec<(Rc<str>, Rc<str>)>)> {
+        let mut links = vec![];
+        (ways.lists)(&self.0, &mut |k, x| { if let V::Arr(x) = x { if let Some((rk, _, _)) = after.iter().find(|(_, r, _)| matches!(r, V::Arr(y) if Rc::ptr_eq(x, y))) { links.push((key_text(k), rk.clone())); } } });
+        let kept = (ways.fresh)(&self.0, &mut |_, x| fresh(x, 0, budget))?;
+        Some((Kept::Rec(kept), vec![], links))
+    }
+    fn again(kept: &Kept, ways: &Self::Ways, links: &[(Rc<str>, Rc<str>)], link: &dyn Fn(&str) -> Option<V>, budget: &mut u32) -> Option<Self> {
+        let Kept::Rec(k) = kept else { return None };
+        let k = k.clone().downcast::<T>().ok()?;
+        if links.is_empty() { return (ways.fresh)(&*k, &mut |_, x| fresh(x, 0, budget)).map(RecAnswer); }
+        (ways.fresh)(&*k, &mut |key, x| match key.and_then(link) { Some(r) => Some(r), None => fresh(x, 0, budget) }).map(RecAnswer)
+    }
+}
+fn reuse_tried_x<A: Answer, L: Args + ?Sized>(site: usize, bound: &[V], args: &L, out_arg: usize, out: &'static str, lent: &dyn Fn() -> bool, ways: &A::Ways, f: impl FnOnce() -> Result<A, V>) -> Result<A, V> {
     let missed = |hit: bool| REUSE_RUN.with(|r| { if let Some(e) = r.borrow_mut().get_mut(&site) { e.missed_in_row = if hit { 0 } else { e.missed_in_row.saturating_add(1) }; } });
     let (mut fp, mut pins) = fp_lists();
     // the place in the code, then what the function holds (each bound value by identity)
     fp.push(Fp::P(site)); fp.push(Fp::A(bound.len()));
     let mut ok = true;
     for x in bound { if !identity(x, &mut fp, &mut pins) { ok = false; break; } }
-    if ok { for (i, a) in args.iter().enumerate() { if !fingerprint(a, &mut fp, &mut pins, 0, if i == out_arg { Some(out) } else { None }) { ok = false; break; } } }
-    if !ok { fp_return(fp, pins); return f(bound, args); }
+    if ok { for i in 0..args.n() { if !args.fp(i, &mut fp, &mut pins, if i == out_arg { Some(out) } else { None }) { ok = false; break; } } }
+    if !ok { fp_return(fp, pins); return f(); }
     // what the function holds now (its handler lists, records, closures): none when it holds a function whose code isn't
     // translated, as an app's closure may read state no argument shows and have effects a reused answer would skip
-    let Some(held) = held_cached(bound) else { fp_return(fp, pins); return f(bound, args) };
-    let report = match args.get(out_arg).map(|p| member_lit(p, out)).transpose() { Ok(r) => r.unwrap_or(V::Undef), Err(e) => { fp_return(fp, pins); return Err(e); } };
+    let Some(held) = held_cached(bound) else { fp_return(fp, pins); return f() };
+    let report = match if out_arg < args.n() { args.member(out_arg, out) } else { Ok(V::Undef) } { Ok(r) => r, Err(e) => { fp_return(fp, pins); return Err(e); } };
     // a kept answer whose own fields a caller has set since is not given again (its fields are compared by identity:
     // a list in it may be the report's own, which grows); the report's growth is replayed in place
     let fp_h = fp_hash(&fp);
     let hit = KEPT.with(|m| {
         let m = m.borrow();
         let Some(e) = m.get(&site).and_then(|s| s.map.get(&fp_h)).and_then(|(k, e)| (**k == *fp).then_some(e)) else { return None };
-        if !e.pins.iter().all(Pin::alive) || !same_shape(&e.answer, &e.shape) || e.held != held { return None; }
+        if !e.pins.iter().all(Pin::alive) || matches!(&e.answer, Kept::V(a) if !same_shape(a, &e.shape)) || e.held != held { return None; }
         // the module state it read, as it is now
         if !module_same(&e.module) { return None; }
         // (a call not reused that this one runs inside depends on that state too)
@@ -2609,45 +3153,45 @@ fn reuse_tried_x(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'st
         // the answer handed out is a fresh copy (JavaScript makes it anew each call); its fields that were the report's
         // lists are this call's report lists, as the answer names them
         let mut budget = 4096u32;
-        let answer = fresh(&e.answer, 0, &mut budget)?;
-        let spent = (4096 - budget) as u64;
         let span = e.span;
         match &report {
             V::Obj(o) => {
                 let items: Vec<(Rc<str>, Vec<V>)> = e.items.iter().map(|(k, xs)| xs.iter().map(fresh_of).collect::<Option<Vec<V>>>().map(|xs| (k.clone(), xs))).collect::<Option<_>>()?;
-                let mut o = o.borrow_mut();
-                for (k, d) in &e.nums { if let Some(i) = o.keys.iter().position(|x| x == k) { if let V::Num(n) = o.vals[i] { o.vals[i] = V::Num(n + d); } } }
-                for (k, xs) in items { if let Some(i) = o.keys.iter().position(|x| *x == k) { if let V::Arr(l) = &o.vals[i] { l.borrow_mut().extend(xs); } } }
-                if let V::Obj(a) = &answer { let mut a = a.borrow_mut();
-                    for (ak, rk) in &e.links { if let (Some(i), Some(j)) = (a.keys.iter().position(|x| x == ak), o.keys.iter().position(|x| x == rk)) { a.vals[i] = o.vals[j].clone(); } } }
-                Some((answer, spent, span))
+                let answer = {
+                    let mut o = o.borrow_mut();
+                    for (k, d) in &e.nums { if let Some(i) = o.keys.iter().position(|x| x == k) { if let V::Num(n) = o.vals[i] { o.vals[i] = V::Num(n + d); } } }
+                    for (k, xs) in items { if let Some(i) = o.keys.iter().position(|x| *x == k) { if let V::Arr(l) = &o.vals[i] { l.borrow_mut().extend(xs); } } }
+                    let link = |ak: &str| e.links.iter().find(|(k, _)| &**k == ak).and_then(|(_, rk)| o.keys.iter().position(|x| x == rk).map(|j| o.vals[j].clone()));
+                    A::again(&e.answer, ways, &e.links, &link, &mut budget)?
+                };
+                Some((answer, (4096 - budget) as u64, span))
             }
-            V::Undef => Some((answer, spent, span)),
+            V::Undef => { let answer = A::again(&e.answer, ways, &[], &|_| None, &mut budget)?; Some((answer, (4096 - budget) as u64, span)) }
             _ => None,
         }
     });
     missed(hit.is_some());
-    if let Some((answer, spent, span)) = hit { reuse_account(site, span * SPAN_UNITS, fp.len() as u64 + spent); fp_return(fp, pins); return Ok(answer); }
+    if let Some((answer, spent, span)) = hit { reuse_account(site, span * SPAN_UNITS, fp.len() as u64 + COPY_UNITS * spent); fp_return(fp, pins); return Ok(answer); }
     // inputs met here for the first time are only noted (their hash): most never come back (a new schema's first check,
     // the path an edit changed), so writing their run down would be all cost; met again, the run is written down, and
     // from the third time on its answer is reused
-    if !seen_before(site, fp_h) { fp_return(fp, pins); return f(bound, args); }
+    if !seen_before(site, fp_h) { fp_return(fp, pins); return f(); }
     let cost = std::cell::Cell::new(fp.len() as u64);
-    let r = reuse_miss(site, fp_h, fp, pins, bound, args, out_arg, out, lent, report, &cost, f);
+    let r = reuse_miss(site, fp_h, fp, pins, bound, args, out_arg, out, lent, ways, report, &cost, f);
     reuse_account(site, 0, cost.get());
     r
 }
 #[allow(clippy::too_many_arguments)]
-fn reuse_miss(site: usize, fp_h: u64, fp: Vec<Fp>, pins: Vec<Pin>, bound: &[V], args: &[V], out_arg: usize, out: &'static str, lent: &dyn Fn() -> bool, report: V, cost: &std::cell::Cell<u64>, f: impl Fn(&[V], &[V]) -> R) -> R {
+fn reuse_miss<A: Answer, L: Args + ?Sized>(site: usize, fp_h: u64, fp: Vec<Fp>, pins: Vec<Pin>, bound: &[V], args: &L, out_arg: usize, out: &'static str, lent: &dyn Fn() -> bool, ways: &A::Ways, report: V, cost: &std::cell::Cell<u64>, f: impl FnOnce() -> Result<A, V>) -> Result<A, V> {
     // each way out that keeps nothing gives the lists back
     macro_rules! give { ($e:expr) => {{ fp_return(fp, pins); return $e; }} }
-    let seen_before = { let mut s = scratch(); for (i, a) in args.iter().enumerate() { if !shared_parts_x(a, &mut s.0, 0, false, if i == out_arg { Some(out) } else { None }, 0, i == out_arg && lent()) { give!(f(bound, args)) } } s };
+    let seen_before = { let mut s = scratch(); for i in 0..args.n() { if !args.parts(i, &mut s.0, if i == out_arg { Some(out) } else { None }, i == out_arg && lent()) { give!(f()) } } s };
     let before = if matches!(report, V::Undef) { Some(vec![]) } else { report_state(&report) };
     let steady = unsteady_count();
     let from = MODULE_READS.with(|m| { let mut m = m.borrow_mut(); m.0 += 1; m.1.len() });
     cost.set(cost.get() + 2 * seen_before.0.len() as u64);
     let entries = ENTRIES.with(|c| c.get());
-    let ran = f(bound, args);
+    let ran = f();
     let span = ENTRIES.with(|c| c.get()) - entries + 1;
     let module: Vec<(Rc<str>, V, u64)> = MODULE_READS.with(|m| { let mut m = m.borrow_mut(); m.0 -= 1; let r = m.1[from.min(m.1.len())..].to_vec(); if m.0 == 0 { m.1.clear(); } r });
     let answer = match ran { Ok(a) => a, Err(e) => give!(Err(e)) };
@@ -2656,7 +3200,7 @@ fn reuse_miss(site: usize, fp_h: u64, fp: Vec<Fp>, pins: Vec<Pin>, bound: &[V], 
     if !module_same(&module) { give!(Ok(answer)) }
     // with no report (a pure function's answers) only a plain answer (text, number, boolean) is kept: a value made
     // fresh each time stays fresh, as code may tell two of them apart
-    if out_arg == usize::MAX && !matches!(answer, V::Undef | V::Null | V::Bool(_) | V::Num(_) | V::Str(_)) { give!(Ok(answer)) }
+    if out_arg == usize::MAX && !answer.plain() { give!(Ok(answer)) }
     let Some(before) = before else { give!(Ok(answer)) };
     let after = if matches!(report, V::Undef) { Some(vec![]) } else { report_state(&report) };
     let Some(after) = after else { give!(Ok(answer)) };
@@ -2672,17 +3216,14 @@ fn reuse_miss(site: usize, fp_h: u64, fp: Vec<Fp>, pins: Vec<Pin>, bound: &[V], 
     }
     // the call left what its caller can still see of its arguments as it was (apart from what it reported)
     let mut a2 = scratch();
-    for (i, a) in args.iter().enumerate() { if !shared_parts_x(a, &mut a2.0, 0, false, if i == out_arg { Some(out) } else { None }, 0, i == out_arg && lent()) { give!(Ok(answer)) } }
+    for i in 0..args.n() { if !args.parts(i, &mut a2.0, if i == out_arg { Some(out) } else { None }, i == out_arg && lent()) { give!(Ok(answer)) } }
     if a2.0 != seen_before.0 { give!(Ok(answer)) }
 
     // (what the function holds now; the answer kept is a copy only this store sees, its report lists named by key)
     let Some(held) = held_cached(bound) else { give!(Ok(answer)) };
-    let links: Vec<(Rc<str>, Rc<str>)> = match &answer { V::Obj(a) => a.borrow().keys.iter().zip(&a.borrow().vals).filter_map(|(k, x)| {
-        let V::Arr(x) = x else { return None }; after.iter().find(|(_, r, _)| matches!(r, V::Arr(y) if Rc::ptr_eq(x, y))).map(|(rk, _, _)| (k.clone(), rk.clone())) }).collect(), _ => vec![] };
     let mut budget = 4096u32;
-    let Some(kept) = fresh(&answer, 0, &mut budget) else { give!(Ok(answer)) };
+    let Some((kept, shape, links)) = answer.keep(ways, &after, &mut budget) else { give!(Ok(answer)) };
     let Some(items) = items.iter().map(|(k, xs)| xs.iter().map(|x| fresh(x, 0, &mut budget)).collect::<Option<Vec<V>>>().map(|xs| (k.clone(), xs))).collect::<Option<Vec<_>>>() else { give!(Ok(answer)) };
-    let Some(shape) = shallow(&kept) else { give!(Ok(answer)) };
     let weight = 8 + fp.len() + shape.len() + module.len() + (4096 - budget) as usize;
     cost.set(cost.get() + weight as u64);
     let key: Box<[Fp]> = fp.as_slice().into(); fp_return(fp, Vec::new());
@@ -2944,16 +3485,23 @@ pub fn collect_cycles() -> usize {
         i += 1;
     }
     // outside references: the count less this pass's own copy and the references the looked-at values hold
-    let mut refs: Vec<isize> = nodes.iter().map(|v| gc_count(v) - 1).collect();
+    let mut refs: Vec<isize> = nodes.iter().map(|v| gc_count(v) - 1 - match v { V::Host(h) => h.registry_refs(), _ => 0 }).collect();
     let mut opaque = vec![false; nodes.len()];
     for (i, v) in nodes.iter().enumerate() {
         if !gc_trace(v, &mut |x| if let Some(j) = gc_addr(x).and_then(|a| index.get(&a)) { refs[*j] -= 1; }) { opaque[i] = true; }
     }
     let mut reach = vec![false; nodes.len()];
+    // groups: a group some of whose values this collection doesn't see is held from outside; one value reached
+    // reaches the whole group
+    let mut groups: std::collections::HashMap<usize, (usize, Vec<usize>), KeyHash> = Default::default();
+    for (i, v) in nodes.iter().enumerate() { if let V::Host(h) = v { if let Some((g, size)) = h.group() { let e = groups.entry(g).or_insert((size, Vec::new())); e.1.push(i); } } }
+    let mut group_of: std::collections::HashMap<usize, usize, KeyHash> = Default::default();
+    for (g, (size, members)) in &groups { for &i in members { group_of.insert(i, *g); if members.len() < *size { refs[i] = refs[i].max(1); } } }
     let mut stack: Vec<usize> = (0..nodes.len()).filter(|&i| refs[i] > 0 || opaque[i]).collect();
     for &i in &stack { reach[i] = true; }
     while let Some(i) = stack.pop() {
         gc_trace(&nodes[i], &mut |x| if let Some(&j) = gc_addr(x).and_then(|a| index.get(&a)) { if !reach[j] { reach[j] = true; stack.push(j); } });
+        if let Some(g) = group_of.get(&i) { for &j in &groups[g].1 { if !reach[j] { reach[j] = true; stack.push(j); } } }
     }
     let mut freed = 0; let mut junk: Vec<V> = Vec::new(); let mut junk_objs: Vec<Obj> = Vec::new();
     for (i, v) in nodes.iter().enumerate() {
@@ -3008,6 +3556,43 @@ mod cycles {
         collect_cycles();
         assert!(p.upgrade().is_none() && c.upgrade().is_none(), "the collection frees it");
     }
+    // an element of a removed tree, as the page layer gives it: a table holds every one (not counted as holding it),
+    // the elements of one tree live together, and each holds what was hung on it (a listener closing over its owner)
+    struct Elem { tree: usize, size: usize, held: RefCell<V> }
+    impl Host for Elem {
+        fn kind(&self) -> &'static str { "elem" } fn as_any(&self) -> &dyn std::any::Any { self }
+        fn trace(&self, f: &mut dyn FnMut(&V)) { f(&self.held.borrow()); }
+        fn clear(&self) { let x = std::mem::replace(&mut *self.held.borrow_mut(), V::Undef); drop(x); }
+        fn registry_refs(&self) -> isize { 1 }
+        fn group(&self) -> Option<(usize, usize)> { Some((self.tree, self.size)) }
+    }
+    fn tree(id: usize) -> (V, V, Vec<V>) {
+        let a = tracked_host(Rc::new(Elem { tree: id, size: 2, held: RefCell::new(V::Undef) }));
+        let b = tracked_host(Rc::new(Elem { tree: id, size: 2, held: RefCell::new(V::Undef) }));
+        // an owner object holding both elements; each element holds the owner (its listener's closure)
+        let owner = obj(vec![("a", a.clone()), ("b", b.clone())]); gc_suspect(&owner);
+        for e in [&a, &b] { if let V::Host(h) = e { *h.as_any().downcast_ref::<Elem>().unwrap().held.borrow_mut() = owner.clone(); } }
+        let table = vec![a.clone(), b.clone()];
+        (a, b, table)
+    }
+    fn holds(e: &V) -> bool { if let V::Host(h) = e { !matches!(*h.as_any().downcast_ref::<Elem>().unwrap().held.borrow(), V::Undef) } else { false } }
+    #[test]
+    fn element_trees_live_and_die_together() {
+        // nothing but the table: both emptied
+        let (a, b, table) = tree(1);
+        drop(a); drop(b); collect_cycles();
+        assert!(!holds(&table[0]) && !holds(&table[1]), "a removed tree nothing reaches lets go of its listeners");
+        // one element held from outside: the other keeps what it holds too
+        let (a, b, table) = tree(2);
+        drop(b); collect_cycles();
+        assert!(holds(&table[0]) && holds(&table[1]), "an element held keeps its whole tree");
+        drop(a);
+        // one element of the tree the collection doesn't see (size 2, one looked at): the tree lives
+        let lone = tracked_host(Rc::new(Elem { tree: 3, size: 2, held: RefCell::new(obj(vec![])) }));
+        let keep = vec![lone.clone()]; drop(lone); collect_cycles();
+        assert!(holds(&keep[0]), "a tree with elements out of sight is held");
+        drop(table);
+    }
     #[test]
     fn held_cycle_is_kept_whole() {
         let (parent, _, c) = family();
@@ -3051,3 +3636,58 @@ pub fn lent_call<T>(at: *const u8, f: impl FnOnce() -> T) -> T {
 /// whether the record at `at` is the one its caller lent from the stack
 #[inline(always)]
 pub fn lent_is(at: *const u8) -> bool { LENT_AT.with(|c| c.get() == at as usize) }
+
+/// Whether a value has exactly the shape of a constant a factory knows (the closed copies of a known world,
+/// rust-js/variants.mjs): the same lists, object keys in order, texts, numbers, booleans and the same functions
+/// (closing over nothing) as a fresh copy made by the constant's own maker (made once per maker), compared item by
+/// item. Anything else, or anything changed since, is not the constant.
+pub fn known_same(v: &V, maker: ProcFn) -> bool {
+    fn same(a: &V, b: &V, depth: u32) -> bool {
+        if depth > 24 { return false; }
+        match (a, b) {
+            (V::Undef, V::Undef) | (V::Null, V::Null) => true,
+            (V::Bool(x), V::Bool(y)) => x == y,
+            (V::Num(x), V::Num(y)) => x.to_bits() == y.to_bits(),
+            (V::Str(x), V::Str(y)) => x == y,
+            (V::Arr(x), V::Arr(y)) => { let (Ok(x), Ok(y)) = (x.try_borrow(), y.try_borrow()) else { return false }; x.len() == y.len() && x.iter().zip(y.iter()).all(|(p, q)| same(p, q, depth + 1)) }
+            (V::Obj(x), V::Obj(y)) => { let (Ok(x), Ok(y)) = (x.try_borrow(), y.try_borrow()) else { return false };
+                x.more.is_none() && y.more.is_none() && x.keys.len() == y.keys.len() && x.keys.iter().zip(y.keys.iter()).all(|(p, q)| p == q) && x.vals.iter().zip(y.vals.iter()).all(|(p, q)| same(p, q, depth + 1)) }
+            (V::Func(x), V::Func(y)) => match (&**x, &**y) {
+                (Func::Proc { f: f1, bound: b1, method: m1, .. }, Func::Proc { f: f2, bound: b2, method: m2, .. }) => b1.is_empty() && b2.is_empty() && m1 == m2 && *f1 as usize == *f2 as usize,
+                _ => false },
+            _ => false,
+        }
+    }
+    thread_local! { static KNOWN: RefCell<Vec<(usize, Option<V>)>> = const { RefCell::new(Vec::new()) }; }
+    let key = maker as usize;
+    let known = KNOWN.with(|k| k.borrow().iter().find(|(m, _)| *m == key).map(|(_, c)| c.clone()));
+    let known = match known { Some(c) => c, None => { let c = maker(&[], &[]).ok(); KNOWN.with(|k| k.borrow_mut().push((key, c.clone()))); c } };
+    match known { Some(c) => same(v, &c, 0), None => false }
+}
+/// A typed entry inside a closed copy (rust-js/variants.mjs): a function value of the general code whose general entry
+/// is in the copy's table is called through the copy's typed entry of the same process (same signature number);
+/// any other value by its own mark, as typed_entry
+#[inline]
+/// a closed copy's table of typed entries (general entry's address, the copy's signature number, its typed entry),
+/// laid out for typed_entry_in: open addressing by the general entry's address, twice as many places as entries
+pub fn entry_table(raw: Vec<(usize, u32, usize)>) -> Vec<(usize, u32, usize)> {
+    let n = (raw.len() * 2).max(2).next_power_of_two();
+    let mut t = vec![(0usize, 0u32, 0usize); n];
+    for e in raw { let mut i = (e.0 >> 4) & (n - 1); while t[i].0 != 0 && t[i].0 != e.0 { i = (i + 1) & (n - 1); } t[i] = e; }
+    t
+}
+/// a function value's typed entry in a closed copy: the copy's own entry for a general function of the constant (by
+/// the table entry_table made), else the value's own typed mark
+#[inline]
+pub fn typed_entry_in<'a>(table: &[(usize, u32, usize)], v: &'a V, sig: u32) -> Option<(usize, &'a [V])> {
+    if let V::Func(f) = v { if let Func::Proc { f: g, bound, method: false, .. } = &**f {
+        let g = *g as usize; let n = table.len() - 1; let mut i = (g >> 4) & n;
+        loop {
+            let (p, s, e) = table[i];
+            if p == g { if s == sig && !TRACE.with(|t| t.get()) { return Some((e, bound.as_slice())); } break; }
+            if p == 0 { break; }
+            i = (i + 1) & n;
+        }
+    } }
+    typed_entry(v, sig)
+}

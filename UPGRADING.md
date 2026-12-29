@@ -1,4 +1,19 @@
-# Upgrading from 0.3 to 0.4
+# Upgrading from 0.4 to 0.5
+
+Apps that use only `Form` and the translated packages' typed functions need no changes: their APIs are the same.
+The semver check's breaking changes (listed at the end of this file) are all in the runtime crate's internal parts,
+which the docs hide:
+
+- **`ObjMore` gains `integrity`** (not extensible, sealed or frozen). Code that builds an `ObjMore` with a struct
+  literal must set it.
+- **The hand-written date code is gone.** `adapters::dates` (and its helpers such as `days_from_civil`) is removed:
+  dates now come from Luxon and `@mui/x-date-pickers`, translated with the package. Date locale tables (`Loc`) gain
+  `weekend` and `intl`.
+- **`Model` (the registry each translated crate joins) gains `library_class`.** Only generated code builds it.
+- **Style values (`adapters::style::Computed`) are no longer `Send` or `Sync`.** They now share their CSS variables and other properties through `Rc`,
+  like the rest of the runtime, which was already single-threaded per form.
+
+## Upgrading from 0.3 to 0.4
 
 0.4.0 is a beta. Most apps that use only `Form` need no changes. Code that calls the translated functions directly
 needs the changes below. Every changed signature is listed by crate in CHANGELOG.md. The semver check's own list
@@ -48,7 +63,15 @@ Code that builds runtime values itself (the `rt` module is internal and hidden f
 `V::Obj(Rc::new(RefCell::new(o)))` to `V::Obj(Rc::new(rt::Marked::new(o)))`, and the same for `V::Arr`. Values from
 `Value::from_json` and the typed API need no change.
 
-## What the semver check found (0.4.0 to 0.4.1)
+## What the semver check found (0.4.1 to 0.5.0)
 
-cargo-semver-checks found no breaking change in the public API.
+cargo-semver-checks lists 6 breaking changes in the public API:
 
+### ui-schema-rust-runtime
+
+- auto trait no longer implemented: `type Computed is no longer Send`, `type Computed is no longer Sync`
+- struct exhaustively constructible through public API adds field: `field Loc.weekend`, `field Loc.intl`, `field Model.library_class`, `field ObjMore.integrity`
+- pub fn removed or renamed: `function ui_schema_rust_runtime::adapters::dates::days_from_civil`, `function ui_schema_rust_runtime::adapters::dates::parse_value_in`, `function ui_schema_rust_runtime::adapters::dates::days_in_month`, `function ui_schema_rust_runtime::adapters::dates::parse_in`, `function ui_schema_rust_runtime::adapters::dates::of`, `function ui_schema_rust_runtime::adapters::dates::now_value`, `function ui_schema_rust_runtime::adapters::dates::loc_of`, `function ui_schema_rust_runtime::adapters::dates::civil_from_days`, `function ui_schema_rust_runtime::adapters::dates_port`, `function ui_schema_rust_runtime::adapters::dates::format_dt`, `function ui_schema_rust_runtime::adapters::dates::parse`, `function ui_schema_rust_runtime::adapters::color::tiny`, and 7 more
+- pub module removed or renamed: `mod ui_schema_rust_runtime::adapters::dates`
+- pub module-level const is missing: `LIBRARIES`, `NAMES`
+- pub struct removed or renamed: `struct ui_schema_rust_runtime::adapters::color::Tc`, `struct ui_schema_rust_runtime::adapters::dates::Parts`, `struct ui_schema_rust_runtime::adapters::dates::Dt`, `struct ui_schema_rust_runtime::adapters::dates::Token`

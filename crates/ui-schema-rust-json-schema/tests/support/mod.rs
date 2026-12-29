@@ -11,10 +11,10 @@ pub mod helpers;
 /// The crate's translated values and calls, the test helpers joined to the registry before the first call.
 mod t {
     pub use ui_schema_rust_json_schema::__translated::*;
-    pub fn call_process(id: &str, args: &[V]) -> Result<V, V> { super::helpers::register(); ui_schema_rust_json_schema::__translated::call_process(id, args) }
-    pub fn export_value(id: &str, name: &str) -> Result<V, V> { super::helpers::register(); ui_schema_rust_json_schema::__translated::export_value(id, name) }
-    pub fn class_value(id: &str) -> Result<V, V> { super::helpers::register(); ui_schema_rust_json_schema::__translated::class_value(id) }
-    pub fn class_new(id: &str, args: &[V]) -> Result<V, V> { super::helpers::register(); ui_schema_rust_json_schema::__translated::class_new(id, args) }
+    pub fn call_process(id: &str, args: &[V]) -> Result<V, V> { super::helpers::register(); super::runner_globals(); ui_schema_rust_json_schema::__translated::call_process(id, args) }
+    pub fn export_value(id: &str, name: &str) -> Result<V, V> { super::helpers::register(); super::runner_globals(); ui_schema_rust_json_schema::__translated::export_value(id, name) }
+    pub fn class_value(id: &str) -> Result<V, V> { super::helpers::register(); super::runner_globals(); ui_schema_rust_json_schema::__translated::class_value(id) }
+    pub fn class_new(id: &str, args: &[V]) -> Result<V, V> { super::helpers::register(); super::runner_globals(); ui_schema_rust_json_schema::__translated::class_new(id, args) }
 }
 
 /// `undefined`
@@ -139,6 +139,72 @@ pub fn instance_of(v: &V, k: &V) -> bool {
 }
 /// a library function, JavaScript global or Node module the test calls; Node's path, url and fs are the test's own
 /// machinery (reading the fixture files copied beside the tests), the same on every side
+thread_local! {
+    // every spy the test made, with the implementation it answers as now (test.spy-answer changes it)
+    static SPIES: std::cell::RefCell<Vec<(V, std::rc::Rc<std::cell::RefCell<V>>)>> = std::cell::RefCell::new(Vec::new());
+    // how to put back each member test.spy-on replaced, latest last (test.spies.restore, spy.mockRestore())
+    static RESTORES: std::cell::RefCell<Vec<(V, V)>> = std::cell::RefCell::new(Vec::new());
+}
+/// a function the test makes that keeps its calls and answers as its implementation, else as the member it stands in
+/// for (called on its object), else undefined. It is jest's mock function as a value: `mock.calls`, `mock.results`,
+/// and the methods a test calls on it (mockClear, mockReset, mockRestore, mockReturnValue(Once),
+/// mockImplementation(Once), mockResolvedValue), each answering the spy so calls chain
+fn spy(imp: V, own: V, this: V) -> V {
+    use std::{cell::RefCell, rc::Rc};
+    let (calls, results) = (arr(vec![]), arr(vec![]));
+    let imp = Rc::new(RefCell::new(imp));
+    let once: Rc<RefCell<std::collections::VecDeque<V>>> = Rc::default();
+    let (cur, queue, c2, r2) = (imp.clone(), once.clone(), calls.clone(), results.clone());
+    let f = rt::native(move |xs: &[V]| {
+        if let V::Arr(c) = &c2 { c.borrow_mut().push(arr(xs.to_vec())); }
+        let next = queue.borrow_mut().pop_front();
+        let now = next.unwrap_or_else(|| cur.borrow().clone());
+        let out = if matches!(now, V::Func(_)) { rt::call(&now, xs) } else if matches!(own, V::Func(_)) { rt::call_this(&own, &this, xs) } else { Ok(V::Undef) };
+        if let V::Arr(r) = &r2 { r.borrow_mut().push(match &out { Ok(v) => obj(vec![("type", s("return")), ("value", v.clone())]), Err(e) => obj(vec![("type", s("throw")), ("value", e.clone())]) }); }
+        out
+    });
+    let _ = rt::put(&f, &s("mock"), obj(vec![("calls", calls.clone()), ("results", results.clone())]));
+    // a value as an implementation answering it (mockReturnValue(v) = mockImplementation(() => v))
+    let answering = |v: V| rt::native(move |_: &[V]| Ok(v.clone()));
+    let clear = { let (c, r) = (calls.clone(), results.clone()); move || { for x in [&c, &r] { if let V::Arr(x) = x { x.borrow_mut().clear(); } } } };
+    let me = f.clone();
+    let method = |name: &str, body: Rc<dyn Fn(&[V]) -> R>| { let _ = rt::put(&me, &s(name), rt::native(move |xs: &[V]| body(xs))); };
+    let back = |f: &V| { let f = f.clone(); move || f.clone() };
+    { let (clear, back) = (clear.clone(), back(&f)); method("mockClear", Rc::new(move |_| { clear(); Ok(back()) })); }
+    { let (clear, back, imp, once) = (clear.clone(), back(&f), imp.clone(), once.clone()); method("mockReset", Rc::new(move |_| { clear(); *imp.borrow_mut() = V::Undef; once.borrow_mut().clear(); Ok(back()) })); }
+    { let (clear, back) = (clear.clone(), back(&f)); let me = f.clone(); method("mockRestore", Rc::new(move |_| { clear(); restore_spy(&me)?; Ok(back()) })); }
+    { let (imp, back) = (imp.clone(), back(&f)); method("mockImplementation", Rc::new(move |xs| { *imp.borrow_mut() = xs.first().cloned().unwrap_or(V::Undef); Ok(back()) })); }
+    { let (once, back) = (once.clone(), back(&f)); method("mockImplementationOnce", Rc::new(move |xs| { once.borrow_mut().push_back(xs.first().cloned().unwrap_or(V::Undef)); Ok(back()) })); }
+    { let (imp, back) = (imp.clone(), back(&f)); method("mockReturnValue", Rc::new(move |xs| { *imp.borrow_mut() = answering(xs.first().cloned().unwrap_or(V::Undef)); Ok(back()) })); }
+    { let (once, back) = (once.clone(), back(&f)); method("mockReturnValueOnce", Rc::new(move |xs| { once.borrow_mut().push_back(answering(xs.first().cloned().unwrap_or(V::Undef))); Ok(back()) })); }
+    { let (imp, back) = (imp.clone(), back(&f)); method("mockResolvedValue", Rc::new(move |xs| { *imp.borrow_mut() = answering(settled(xs.first().cloned().unwrap_or(V::Undef))); Ok(back()) })); }
+    SPIES.with(|sp| sp.borrow_mut().push((f.clone(), imp)));
+    f
+}
+/// the test runner's own object as a value (`jest`, `vi`), for the original's test code the case reader doesn't read
+/// as test concepts (a class in a test's locals with a field `update = jest.fn()`): its members are the same concepts
+/// (cases.mjs: fn = test.spy, spyOn = test.spy-on, RUNNER_CONCEPTS for the rest)
+fn runner_globals() {
+    thread_local! { static DONE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+    if DONE.with(|d| d.replace(true)) { return; }
+    let concept = |id: &'static str| rt::native(move |xs: &[V]| port_call(id, xs));
+    let runner = obj(vec![
+        ("fn", rt::native(|xs: &[V]| Ok(spy(rt::arg(xs, 0), V::Undef, V::Undef)))),
+        ("spyOn", rt::native(|xs: &[V]| port_call("test.spy-on", &[rt::arg(xs, 0), rt::arg(xs, 1), rt::arg(xs, 2), V::Undef]))),
+        ("useFakeTimers", concept("test.timers.fake")), ("useRealTimers", concept("test.timers.real")),
+        ("runAllTimers", concept("test.timers.run-all")), ("runOnlyPendingTimers", concept("test.timers.run-pending")),
+        ("advanceTimersByTime", concept("test.timers.advance")),
+        ("restoreAllMocks", concept("test.spies.restore")), ("clearAllMocks", concept("test.spies.clear")),
+    ]);
+    t::define_global("jest", runner.clone());
+    t::define_global("vi", runner);
+}
+/// put back the member a spy stands in for (test.spy-on made it), once
+fn restore_spy(spy: &V) -> R {
+    let undo = RESTORES.with(|r| { let mut r = r.borrow_mut(); r.iter().position(|(x, _)| rt::strict_eq(x, spy)).map(|i| r.remove(i).1) });
+    if let Some(undo) = undo { rt::call(&undo, &[])?; }
+    Ok(V::Undef)
+}
 pub fn port_call(id: &str, args: &[V]) -> R {
     let a = |i: usize| args.get(i).cloned().unwrap_or(V::Undef);
     let text = |i: usize| rt::to_str(&a(i));
@@ -182,6 +248,79 @@ pub fn port_call(id: &str, args: &[V]) -> R {
             let el = rt::property(&a(0), &s("$element"))?;
             let found = t::ui_find(&el, &a(1))?;
             Ok(if rt::truthy(&a(2)) { arr(found) } else { found.into_iter().next().unwrap_or(V::Null) })
+        }
+        // test.spy (package cases reads jest.fn / vi.fn as it): a function the test makes that keeps its calls and answers
+        // as its implementation does (undefined without one)
+        "test.spy" => Ok(spy(a(0), V::Undef, V::Undef)),
+        // test.spy-answer (spy.mockReturnValue(v) later): the spy answers as this implementation from then on
+        "test.spy-answer" => {
+            let f = a(0);
+            SPIES.with(|sp| sp.borrow().iter().find(|(x, _)| rt::strict_eq(x, &f)).map(|(_, imp)| *imp.borrow_mut() = a(1))).ok_or_else(|| s("test.spy-answer: not a spy"))?;
+            Ok(f)
+        }
+        // test.spy-on (jest.spyOn): the object's member, or its getter or setter, replaced by a spy answering as the
+        // implementation given, else as the member's own (called on the object)
+        // test.event (cases.mjs: fireEvent.<name>(el, init)): the event @testing-library/dom's createEvent makes, its
+        // init the name's defaults and the test's, a target's values set on the element first, made by the page's own
+        // constructor of that kind (its Event when the page has none), the data transfer kept on it
+        "test.event" => {
+            let (node, kind) = (a(0), rt::to_str(&a(2))?);
+            let all = t::port("js.Object.assign", &[obj(vec![]), a(3), if matches!(a(4), V::Undef | V::Null) { obj(vec![]) } else { a(4) }])?;
+            let target = rt::property(&all, &s("target"))?;
+            if let V::Obj(o) = &target { let es: Vec<(String, V)> = { let o = o.borrow(); o.keys.iter().map(|k| k.to_string()).zip(o.vals.iter().cloned()).collect() }; for (k, v) in es { rt::put(&node, &s(&k), v)?; } }
+            t::port("js.deleteProperty", &[all.clone(), s("target")])?;
+            let ev = match port_call(&format!("js.new.{kind}"), &[a(1), all.clone()]) { Ok(e) => e, Err(_) => port_call("js.new.Event", &[a(1), all.clone()])? };
+            for k in ["dataTransfer", "clipboardData"] { let v = rt::property(&all, &s(k))?; if !matches!(v, V::Undef) && matches!(rt::property(&ev, &s(k)), Ok(V::Undef)) { rt::put(&ev, &s(k), v)?; } }
+            Ok(ev)
+        }
+        // test.spies.clear (jest.clearAllMocks): every spy's calls forgotten; test.spies.restore (jest.restoreAllMocks):
+        // every member a spy stands in for put back, latest first
+        "test.spies.clear" => {
+            let all: Vec<V> = SPIES.with(|sp| sp.borrow().iter().map(|(f, _)| f.clone()).collect());
+            for f in all { if let Ok(m @ V::Func(_)) = rt::property(&f, &s("mockClear")) { rt::call(&m, &[])?; } }
+            Ok(V::Undef)
+        }
+        "test.spies.restore" => {
+            while let Some((_, undo)) = RESTORES.with(|r| r.borrow_mut().pop()) { rt::call(&undo, &[])?; }
+            Ok(V::Undef)
+        }
+        "test.spy-on" => {
+            let (o, name, access, imp) = (a(0), a(1), a(2), a(3));
+            let own = if matches!(access, V::Undef) { rt::property(&o, &name)? } else { V::Undef };
+            let spy = spy(imp, own.clone(), o.clone());
+            // how to put it back: the member it was, an own one set again, else the own one the spy is removed
+            let had = rt::truthy(&rt::has_own(&o, &name)?);
+            let (o2, n2) = (o.clone(), name.clone());
+            let undo = rt::native(move |_: &[V]| { if had && matches!(own, V::Func(_)) { rt::put(&o2, &n2, own.clone())?; } else { t::port("js.deleteProperty", &[o2.clone(), n2.clone()])?; } Ok(V::Undef) });
+            RESTORES.with(|r| r.borrow_mut().push((spy.clone(), undo)));
+            match rt::to_str(&access).ok().as_deref() {
+                Some(k @ ("get" | "set")) => { rt::define_property(&o, &name, &rt::obj(vec![(k, spy.clone())]))?; }
+                _ => { rt::put(&o, &name, spy.clone())?; }
+            }
+            Ok(spy)
+        }
+        // test.expect (an assertion inside a function the test builds): checked where it runs, as the test's own are
+        "test.expect" => {
+            let matcher = rt::to_str(&a(0))?;
+            expect(&matcher, Ok(a(1)), if args.len() > 3 { Some(a(3)) } else { None }, rt::truthy(&a(2)), "an assertion inside a function the test builds");
+            Ok(V::Undef)
+        }
+        // test.find-text (convert/src/package/test-lowering.mjs): what a check finds by its text on the screen the
+        // element draws, as testing-library's getByText ... ask: how = {all, missing: "throw" | "null", wait}
+        "test.find-text" => {
+            let el = rt::property(&a(0), &s("$element"))?;
+            let how = a(2);
+            let flag = |k: &str| rt::property(&how, &s(k)).map(|v| rt::truthy(&v)).unwrap_or(false);
+            let (all, wait) = (flag("all"), flag("wait"));
+            let quiet = rt::property(&how, &s("missing")).ok().and_then(|v| rt::to_str(&v).ok()).as_deref() == Some("null");
+            let found = t::ui_find_text(&el, &a(1))?;
+            let said = t::show(&a(1));
+            let answer: R = if found.is_empty() {
+                if quiet { Ok(if all { arr(vec![]) } else { V::Null }) } else { Err(rt::error("Error", &format!("Unable to find an element with the text: {said}"))) }
+            } else if !all && found.len() > 1 {
+                Err(rt::error("Error", &format!("Found multiple elements with the text: {said}")))
+            } else if all { Ok(arr(found)) } else { Ok(found[0].clone()) };
+            Ok(if wait { match answer { Ok(v) => settled(v), Err(e) => rejected(e) } } else { answer? })
         }
         _ => t::port(id, args),
     }
@@ -227,6 +366,15 @@ fn element(n: &V) -> V {
 }
 /// a library function or global used as a value (`xs.every(List.isList)`, `instanceof Function`)
 pub fn port_value(id: &str) -> V {
+    // Promise as the test names it (await Promise.resolve(), new Promise(...) aside): its statics over the settled
+    // values the test support awaits
+    if id == "js.Promise" {
+        return obj(vec![
+            ("resolve", rt::native(|xs: &[V]| { let v = rt::arg(xs, 0); Ok(if is_promise(&v) { v } else { settled(v) }) })),
+            ("reject", rt::native(|xs: &[V]| Ok(rejected(rt::arg(xs, 0))))),
+            ("all", rt::native(|xs: &[V]| { let mut out = vec![]; for x in items(&rt::arg(xs, 0))? { match await_v(x) { Ok(v) => out.push(v), Err(e) => return Ok(rejected(e)) } } Ok(settled(arr(out))) })),
+        ]);
+    }
     if let Some(g) = id.strip_prefix("js.") { if ["Function", "Array", "Object", "Error", "TypeError", "RangeError", "Map", "Set", "Date", "RegExp"].contains(&g) { return obj(vec![("$global", s(g))]); } }
     let id = id.to_string();
     rt::native(move |args: &[V]| port_call(&id, args))
@@ -256,6 +404,7 @@ pub fn rejected(e: V) -> V {
     V::Obj(std::rc::Rc::new(rt::Marked::new(o)))
 }
 /// `await x`: a settled promise's value (a rejected one's reason thrown), any other value itself
+fn is_promise(v: &V) -> bool { matches!(v, V::Obj(o) if o.borrow().class.as_deref() == Some("Promise")) }
 pub fn await_v(v: V) -> R { if let V::Obj(o) = &v { let o = o.borrow(); if o.class.as_deref() == Some("Promise") { if let Some(e) = o.get("$reason") { return Err(e); } return Ok(o.get("$value").unwrap_or(V::Undef)); } } Ok(v) }
 /// testing-library's getByText: the one element with the text, an Error for none or more
 fn one_by_text(root: &V, q: &[V]) -> R { let hits = by_text(root, &rt::arg(q, 0))?; if hits.len() != 1 { return Err(rt::error("Error", &format!("Unable to find one element with the text: {}", t::show(&rt::arg(q, 0))))); } Ok(element(&hits[0])) }

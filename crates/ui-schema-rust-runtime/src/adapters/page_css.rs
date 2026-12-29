@@ -17,12 +17,15 @@ pub trait Tree {
     fn attr(&self, n: usize, name: &str) -> Option<&str>;
     /// a state the shell holds for the element: hover, active, focus, focus-visible, focus-within, disabled, checked
     fn state(&self, n: usize, state: &str) -> bool;
+    /// :scope: the element a query was asked on (querySelector, matches, closest), else the root element as in a sheet
+    fn is_scope(&self, n: usize) -> bool { self.parent(n).is_none() }
 }
 
 /// how the screen is, for @media
 #[derive(Clone, Debug)]
-pub struct Media { pub width: f64, pub height: f64, pub dark: bool, pub reduced_motion: bool, pub forced_colors: bool }
-impl Default for Media { fn default() -> Self { Media { width: 1024.0, height: 768.0, dark: false, reduced_motion: false, forced_colors: false } } }
+/// `coarse`: the primary pointer is a finger (pointer: coarse, hover: none), as when the shell sees touch input
+pub struct Media { pub width: f64, pub height: f64, pub dark: bool, pub reduced_motion: bool, pub forced_colors: bool, pub coarse: bool }
+impl Default for Media { fn default() -> Self { Media { width: 1024.0, height: 768.0, dark: false, reduced_motion: false, forced_colors: false, coarse: false } } }
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Comb { Descendant, Child, Next, Subsequent }
@@ -167,8 +170,10 @@ fn compound(chars: &[char], mut i: usize) -> Option<(Vec<Simple>, Option<String>
             ':' if i + 1 < chars.len() && chars[i + 1] == ':' => {
                 let (n, j) = read_ident(chars, i + 2);
                 let n = n.to_ascii_lowercase();
-                if j < chars.len() && chars[j] == '(' { let (_, k) = read_group(chars, j, '(', ')')?; out.push(Simple::Unknown(format!("::{n}()"))); i = k; continue; }
-                if n == "before" || n == "after" { element = Some(n); } else { out.push(Simple::Unknown(format!("::{n}"))); }
+                // every pseudo-element weighs as a type (Selectors 4); one the shell doesn't draw (::placeholder,
+                // ::-webkit-*, ::part()) is still the subject's pseudo-element, so it never matches the element itself
+                if j < chars.len() && chars[j] == '(' { let (_, k) = read_group(chars, j, '(', ')')?; element = Some(format!("{n}()")); i = k; continue; }
+                element = Some(n);
                 i = j;
             }
             ':' => {
@@ -180,7 +185,7 @@ fn compound(chars: &[char], mut i: usize) -> Option<(Vec<Simple>, Option<String>
                     i = k;
                 } else {
                     // the CSS2 pseudo-elements may be written with one colon
-                    if n == "before" || n == "after" { element = Some(n); } else { out.push(Simple::Pseudo(n)); }
+                    if matches!(n.as_str(), "before" | "after" | "first-line" | "first-letter") { element = Some(n); } else { out.push(Simple::Pseudo(n)); }
                     i = j;
                 }
             }
@@ -292,7 +297,7 @@ fn simple_matches<T: Tree + ?Sized>(t: &T, n: usize, x: &Simple) -> bool {
             }
             "empty" => t.element_children(n).is_empty() && t.state(n, "empty"),
             "enabled" => !t.state(n, "disabled"),
-            "scope" => t.parent(n).is_none(),
+            "scope" => t.is_scope(n),
             "link" | "any-link" => t.tag(n) == "a" && t.attr(n, "href").is_some(),
             "focus-within" => t.state(n, "focus-within"),
             s => t.state(n, s),
@@ -367,7 +372,212 @@ fn related<T: Tree + ?Sized>(t: &T, anchor: usize, y: usize, comb: &Comb) -> boo
 pub struct Rule { pub selectors: Vec<Complex>, pub decls: Vec<(String, String, bool)>, pub media: Vec<String>, pub order: usize }
 
 #[derive(Clone, Debug, Default)]
-pub struct Sheet { pub rules: Vec<Rule>, pub dropped: usize, pub at_rules: Vec<String> }
+/// (rules and their index are shared: a sheet read once is handed to every page that holds its text, page_sheets.rs)
+pub struct Sheet { pub rules: std::rc::Rc<Vec<Rule>>, pub dropped: usize, pub at_rules: Vec<String>, pub font_faces: Vec<FontFace>, pub index: std::rc::Rc<std::cell::RefCell<Option<RuleIndex>>> }
+
+/// rules by the key of each selector's subject compound (an id, else a class, else a tag, else none), as a browser's
+/// rule hash: an element is tested only against the rules that could reach it
+#[derive(Clone, Debug, Default)]
+pub struct RuleIndex { pub built_for: usize, pub by_key: std::collections::HashMap<String, Vec<usize>>, pub any: Vec<usize>,
+    /// per rule, per selector: the hashed keys its ancestor compounds need (see ancestor_keys)
+    pub anc: Vec<Vec<Vec<u64>>> }
+/// a short hash of a compound key ("#id", ".class", "<tag")
+fn key_hash(kind: u8, t: &str) -> u64 { let mut h: u64 = 0xcbf29ce484222325 ^ kind as u64; for b in t.bytes() { h = (h ^ b as u64).wrapping_mul(0x100000001b3); } h }
+/// the keys a selector's ancestor compounds must find among the element's ancestors (as Blink's ancestor filter): the
+/// compounds reached from the subject through child and descendant combinators only, each by its most selective key
+fn ancestor_keys(c: &Complex) -> Vec<u64> {
+    let mut out = vec![];
+    let mut k = c.parts.len();
+    while k > 1 {
+        if !matches!(c.parts[k - 1].0, Comb::Child | Comb::Descendant) { break; }
+        k -= 1;
+        if let Some(key) = compound_key(&c.parts[k - 1].1) { out.push(key_hash(key.as_bytes()[0], &key[1..])); }
+    }
+    out
+}
+thread_local! {
+    /// (pass, element, its ancestor set): one element's rule matching runs once per sheet and per pseudo-element
+    static ANC_CACHE: std::cell::RefCell<(u64, usize, std::rc::Rc<Vec<u64>>)> = std::cell::RefCell::new((0, usize::MAX, Default::default()));
+    static PASS: std::cell::Cell<u64> = const { std::cell::Cell::new(1) };
+}
+/// the ancestor set of n's children: n's own set plus n's tag, id and classes (sorted, no repeats)
+pub fn ancestors_below<T: Tree + ?Sized>(set: &[u64], t: &T, n: usize) -> Vec<u64> {
+    let mut out = Vec::with_capacity(set.len() + 4);
+    out.extend_from_slice(set);
+    let tag = t.tag(n);
+    out.push(if tag.bytes().any(|b| b.is_ascii_uppercase()) { key_hash(b'<', &tag.to_ascii_lowercase()) } else { key_hash(b'<', tag) });
+    if let Some(id) = t.attr(n, "id") { out.push(key_hash(b'#', id)); }
+    if let Some(cl) = t.attr(n, "class") { for w in cl.split_ascii_whitespace() { out.push(key_hash(b'.', w)); } }
+    out.sort_unstable(); out.dedup();
+    out
+}
+/// n's ancestor set, known to the caller (a walk down the tree), for this pass's rule matching
+pub fn set_ancestors(n: usize, set: std::rc::Rc<Vec<u64>>) { let pass = PASS.with(|p| p.get()); ANC_CACHE.with(|c| *c.borrow_mut() = (pass, n, set)); }
+/// a new style pass: the tree may have changed since the last one (the ancestor sets kept so far are dropped)
+pub fn begin_pass() { PASS.with(|p| p.set(p.get() + 1)); }
+fn ancestor_set_cached<T: Tree + ?Sized>(t: &T, n: usize) -> std::rc::Rc<Vec<u64>> {
+    let pass = PASS.with(|p| p.get());
+    ANC_CACHE.with(|c| {
+        let mut c = c.borrow_mut();
+        if c.0 == pass && c.1 == n { return c.2.clone(); }
+        let s = std::rc::Rc::new(ancestor_set(t, n));
+        *c = (pass, n, s.clone());
+        s
+    })
+}
+/// the hashed keys of every ancestor of n: tag, id and each class
+pub fn ancestor_set<T: Tree + ?Sized>(t: &T, n: usize) -> Vec<u64> {
+    let mut out = Vec::with_capacity(64);
+    let mut p = t.parent(n);
+    while let Some(a) = p {
+        let tag = t.tag(a);
+        out.push(if tag.bytes().any(|b| b.is_ascii_uppercase()) { key_hash(b'<', &tag.to_ascii_lowercase()) } else { key_hash(b'<', tag) });
+        if let Some(id) = t.attr(a, "id") { out.push(key_hash(b'#', id)); }
+        if let Some(cl) = t.attr(a, "class") { for w in cl.split_ascii_whitespace() { out.push(key_hash(b'.', w)); } }
+        p = t.parent(a);
+    }
+    out.sort_unstable(); out.dedup();
+    out
+}
+/// the attribute names and ids a selector looks at (style sharing compares only these between two elements)
+pub fn selector_names(c: &Complex, attrs: &mut std::collections::HashSet<String>, ids: &mut std::collections::HashSet<String>) {
+    for (_, comp) in &c.parts { for x in comp { match x {
+        Simple::Id(i) => { ids.insert(i.clone()); }
+        Simple::Attr(a, ..) => { attrs.insert(a.to_ascii_lowercase()); }
+        Simple::Not(cs) | Simple::Is(cs) | Simple::Where(cs) => for c in cs { selector_names(c, attrs, ids) },
+        Simple::Has(cs) => for (_, c) in cs { selector_names(c, attrs, ids) },
+        _ => {}
+    } } }
+}
+/// what a selector can depend on beyond the element and its ancestors: (siblings or child position, descendants via :has)
+pub fn selector_reach(c: &Complex) -> (bool, bool) {
+    let mut r = (false, false);
+    fn simple(x: &Simple, r: &mut (bool, bool)) {
+        match x {
+            Simple::Nth(..) => r.0 = true,
+            Simple::Pseudo(p) if matches!(p.as_str(), "first-child" | "last-child" | "only-child" | "first-of-type" | "last-of-type" | "only-of-type" | "empty") => r.0 = true,
+            Simple::Not(cs) | Simple::Is(cs) | Simple::Where(cs) => for c in cs { let (a, b) = selector_reach(c); r.0 |= a; r.1 |= b; },
+            Simple::Has(_) => r.1 = true,
+            _ => {}
+        }
+    }
+    for (comb, comp) in &c.parts {
+        if matches!(comb, Comb::Next | Comb::Subsequent) { r.0 = true; }
+        for x in comp { simple(x, &mut r); }
+    }
+    r
+}
+/// the keys of the compounds holding a :has() (an element whose descendants decide its match): Some(key) for a
+/// keyed compound, None for one any element could be (or a :has() reaching siblings), which the caller can't scope
+pub fn has_anchors(c: &Complex, out: &mut Vec<Option<String>>) {
+    for (_, comp) in &c.parts {
+        for x in comp {
+            match x {
+                Simple::Has(rel) => { let sib = rel.iter().any(|(cb, _)| matches!(cb, Comb::Next | Comb::Subsequent)) || rel.iter().any(|(_, c)| selector_reach(c).0 || selector_reach(c).1); out.push(if sib { None } else { compound_key(comp) }); }
+                Simple::Not(cs) | Simple::Is(cs) | Simple::Where(cs) => for c in cs { if selector_reach(c).1 { out.push(None); } },
+                _ => {}
+            }
+        }
+    }
+}
+/// what a :has() argument can see change below its anchor: ".class", "#id", "[attr" and "<tag" of every compound in
+/// it (its invalidation set, as browsers keep one); a change naming none of them can't flip the :has()
+pub fn has_names(c: &Complex, inside: bool, out: &mut Vec<String>) {
+    for (_, comp) in &c.parts {
+        for x in comp {
+            match x {
+                Simple::Class(v) if inside => out.push(format!(".{v}")),
+                Simple::Id(v) if inside => out.push(format!("#{v}")),
+                Simple::Attr(v, ..) if inside => out.push(format!("[{v}")),
+                Simple::Tag(v) if inside => out.push(format!("<{}", v.to_ascii_lowercase())),
+                Simple::Pseudo(v) if inside => out.push(format!(":{v}")),
+                Simple::Has(rel) => for (_, c) in rel { has_names(c, true, out); },
+                Simple::Not(cs) | Simple::Is(cs) | Simple::Where(cs) => for c in cs { has_names(c, inside, out); },
+                _ => {}
+            }
+        }
+    }
+}
+/// what a change on an element must name to reach its later siblings: the names (".class", "#id", "[attr", "<tag") of
+/// every compound followed by + or ~ (a change naming none can't flip whether it matches there; child positions move
+/// only with the tree)
+/// the marker sibling_names gives when a compound before + or ~ can flip with its element's children
+pub const KIDS_REACH_SIBLINGS: &str = ":kids";
+/// whether a compound's match on an element can change when only that element's children change (:empty, :has(),
+/// also inside :not()/:is()/:where())
+fn compound_sees_children(comp: &[Simple]) -> bool {
+    comp.iter().any(|x| match x {
+        Simple::Pseudo(p) => p == "empty",
+        Simple::Has(_) => true,
+        Simple::Not(cs) | Simple::Is(cs) | Simple::Where(cs) => cs.iter().any(|c| c.parts.last().is_some_and(|(_, comp)| compound_sees_children(comp))),
+        _ => false,
+    })
+}
+pub fn sibling_names(c: &Complex, out: &mut Vec<String>) {
+    for i in 1..c.parts.len() {
+        if matches!(c.parts[i].0, Comb::Next | Comb::Subsequent) {
+            let one = Complex { parts: vec![(Comb::Descendant, c.parts[i - 1].1.clone())], ..c.clone() };
+            has_names(&one, true, out);
+            // the compound can flip with the element's own children (:empty, :has()): a child-list change reaches the
+            // element's later siblings, so it restyles from the parent (page.rs cascade_some, concept style.child-change-scope)
+            if compound_sees_children(&c.parts[i - 1].1) { out.push(KIDS_REACH_SIBLINGS.into()); }
+        }
+    }
+    for (_, comp) in &c.parts { for x in comp { match x {
+        Simple::Not(cs) | Simple::Is(cs) | Simple::Where(cs) => for c in cs { sibling_names(c, out); },
+        Simple::Has(rel) => for (_, c) in rel { sibling_names(c, out); },
+        _ => {}
+    } } }
+}
+impl Sheet {
+    /// sibling_names over every rule
+    pub fn sibling_names(&self) -> Vec<String> { let mut out = vec![]; for r in self.rules.iter() { for c in &r.selectors { sibling_names(c, &mut out); } } out.sort(); out.dedup(); out }
+    /// has_names over every rule
+    pub fn has_names(&self) -> Vec<String> { let mut out = vec![]; for r in self.rules.iter() { for c in &r.selectors { has_names(c, false, &mut out); } } out.sort(); out.dedup(); out }
+    /// has_anchors over every rule
+    pub fn has_keys(&self) -> Vec<Option<String>> { let mut out = vec![]; for r in self.rules.iter() { for c in &r.selectors { has_anchors(c, &mut out); } } out.sort(); out.dedup(); out }
+    /// selector_reach over every rule
+    pub fn reach(&self) -> (bool, bool) {
+        let mut r = (false, false);
+        for rule in self.rules.iter() { for c in &rule.selectors { let (a, b) = selector_reach(c); r.0 |= a; r.1 |= b; } }
+        r
+    }
+}
+fn subject_key(c: &Complex) -> Option<String> { compound_key(&c.parts.last()?.1) }
+/// a compound's most selective plain part: "#id", ".class" or "<tag" (None: none of them)
+pub fn compound_key(comp: &[Simple]) -> Option<String> {
+    if let Some(Simple::Id(x)) = comp.iter().find(|x| matches!(x, Simple::Id(_))) { return Some(format!("#{x}")); }
+    if let Some(Simple::Class(x)) = comp.iter().find(|x| matches!(x, Simple::Class(_))) { return Some(format!(".{x}")); }
+    if let Some(Simple::Tag(x)) = comp.iter().find(|x| matches!(x, Simple::Tag(_))) { return Some(format!("<{}", x.to_ascii_lowercase())); }
+    None
+}
+
+/// an @font-face rule: the family name it defines, its weight range and style, and its sources in order (url(...) as
+/// written, local(...) as "local:<name>")
+#[derive(Clone, Debug, PartialEq)]
+pub struct FontFace { pub family: String, pub weight: (f64, f64), pub italic: bool, pub srcs: Vec<String> }
+
+/// a CSS font-family list: each name unquoted, in order
+pub fn family_list(t: &str) -> Vec<String> {
+    split_top(t, ',').iter().map(|x| x.trim().trim_matches(|c| c == '"' || c == '\'').trim().to_string()).filter(|x| !x.is_empty()).collect()
+}
+fn font_face(body: &str) -> Option<FontFace> {
+    let decls = crate::adapters::style::declarations(body);
+    let get = |k: &str| decls.iter().rev().find(|d| d.0 == k).map(|d| d.1.clone());
+    let family = family_list(&get("font-family")?).into_iter().next()?;
+    let weight = get("font-weight").map(|w| {
+        let ns: Vec<f64> = w.split_whitespace().filter_map(|x| match x { "normal" => Some(400.0), "bold" => Some(700.0), x => x.parse().ok() }).collect();
+        match ns.as_slice() { [a] => (*a, *a), [a, b, ..] => (*a, *b), _ => (400.0, 400.0) }
+    }).unwrap_or((400.0, 400.0));
+    let italic = get("font-style").is_some_and(|x| x.starts_with("italic") || x.starts_with("oblique"));
+    let mut srcs = vec![];
+    for part in split_top(&get("src").unwrap_or_default(), ',') {
+        let part = part.trim();
+        let inner = |f: &str| part.strip_prefix(f).and_then(|r| r.split_once(')')).map(|(x, _)| x.trim().trim_matches(|c| c == '"' || c == '\'').to_string());
+        if let Some(u) = inner("url(") { srcs.push(u); } else if let Some(l) = inner("local(") { srcs.push(format!("local:{l}")); }
+    }
+    Some(FontFace { family, weight, italic, srcs })
+}
 
 fn strip_comments(t: &str) -> String {
     let mut out = String::with_capacity(t.len());
@@ -442,8 +652,8 @@ fn feature_holds(f: &str, m: &Media) -> bool {
             "prefers-color-scheme" => (v == "dark") == m.dark,
             "prefers-reduced-motion" => (v == "reduce") == m.reduced_motion,
             "forced-colors" => (v == "active") == m.forced_colors,
-            "hover" => v == "hover", "any-hover" => v == "hover",
-            "pointer" | "any-pointer" => v == "fine",
+            "hover" | "any-hover" => v == if m.coarse { "none" } else { "hover" },
+            "pointer" | "any-pointer" => v == if m.coarse { "coarse" } else { "fine" },
             "orientation" => (v == "landscape") == (m.width >= m.height),
             _ => false,
         };
@@ -459,12 +669,12 @@ fn feature_holds(f: &str, m: &Media) -> bool {
             return match f { 0 => have >= x, 1 => have <= x, 2 => have > x, _ => have < x };
         }
     }
-    matches!(inner.trim(), "hover" | "pointer" | "color" | "grid") && inner.trim() != "grid"
+    match inner.trim() { "hover" | "any-hover" => !m.coarse, "pointer" | "any-pointer" | "color" => true, _ => false }
 }
 
 impl Sheet {
     /// add a style sheet's text (rules nested in @media/@supports/@layer/@container are read with their condition)
-    pub fn insert(&mut self, text: &str) { let t = strip_comments(text); self.insert_blocks(&t, &[]); }
+    pub fn insert(&mut self, text: &str) { self.index = Default::default(); let t = strip_comments(text); self.insert_blocks(&t, &[]); }
     fn insert_blocks(&mut self, t: &str, media: &[String]) {
         for (pre, body) in blocks(t) {
             if let Some(at) = pre.strip_prefix('@') {
@@ -473,6 +683,7 @@ impl Sheet {
                 match name.as_str() {
                     "media" => { let mut m = media.to_vec(); m.push(cond); self.insert_blocks(&body, &m); }
                     "supports" | "layer" | "container" | "scope" | "document" | "-moz-document" => self.insert_blocks(&body, media),
+                    "font-face" => { if let Some(f) = font_face(&body) { self.font_faces.push(f); } }
                     _ => self.at_rules.push(name),
                 }
                 continue;
@@ -481,7 +692,7 @@ impl Sheet {
             // nested rules (CSS nesting): `&` stands for the parent, a bare nested selector is its descendant
             let (decl_text, nested) = split_nested(&body);
             let order = self.rules.len();
-            self.rules.push(Rule { selectors: selectors.clone(), decls: crate::adapters::style::declarations(&decl_text), media: media.to_vec(), order });
+            std::rc::Rc::make_mut(&mut self.rules).push(Rule { selectors: selectors.clone(), decls: crate::adapters::style::declarations(&decl_text), media: media.to_vec(), order });
             for (npre, nbody) in nested {
                 let joined: Vec<String> = split_top(&pre, ',').iter().flat_map(|p| split_top(&npre, ',').into_iter().map(move |n| if n.contains('&') { n.replace('&', p) } else { format!("{p} {n}") })).collect();
                 self.insert_blocks(&format!("{} {{{}}}", joined.join(", "), nbody), media);
@@ -491,9 +702,40 @@ impl Sheet {
     /// every rule that reaches the element (or its ::before/::after when `pseudo` names one), lowest first
     pub fn matching<'a, T: Tree + ?Sized>(&'a self, t: &T, n: usize, pseudo: Option<&str>, m: &Media) -> Vec<(&'a Rule, (u32, u32, u32))> {
         let mut out = vec![];
-        for r in &self.rules {
+        let candidates = {
+            let mut ix = self.index.borrow_mut();
+            if ix.as_ref().is_none_or(|x| x.built_for != self.rules.len()) {
+                let mut x = RuleIndex { built_for: self.rules.len(), ..RuleIndex::default() };
+                x.anc = self.rules.iter().map(|r| r.selectors.iter().map(ancestor_keys).collect()).collect();
+                for (i, r) in self.rules.iter().enumerate() {
+                    let mut keys: Vec<Option<String>> = r.selectors.iter().map(subject_key).collect();
+                    keys.sort(); keys.dedup();
+                    for k in keys { match k { Some(k) => x.by_key.entry(k).or_default().push(i), None => x.any.push(i) } }
+                }
+                *ix = Some(x);
+            }
+            let x = ix.as_ref().unwrap();
+            let mut c: Vec<usize> = x.any.clone();
+            // (one key buffer for every lookup: this runs for every element restyled)
+            let mut key = String::with_capacity(32);
+            let mut look = |pre: char, name: &str, lower: bool, c: &mut Vec<usize>| { key.clear(); key.push(pre); if lower { key.extend(name.chars().map(|ch| ch.to_ascii_lowercase())); } else { key.push_str(name); } if let Some(v) = x.by_key.get(key.as_str()) { c.extend(v); } };
+            if let Some(id) = t.attr(n, "id") { look('#', &id, false, &mut c); }
+            if let Some(cl) = t.attr(n, "class") { for w in cl.split_ascii_whitespace() { look('.', w, false, &mut c); } }
+            look('<', &t.tag(n), true, &mut c);
+            c.sort_unstable(); c.dedup();
+            c
+        };
+        let ix = self.index.borrow();
+        let anc = &ix.as_ref().unwrap().anc;
+        let mut set: Option<std::rc::Rc<Vec<u64>>> = None;
+        for i in candidates {
+            let r = &self.rules[i];
             if !r.media.iter().all(|q| media_holds(q, m)) { continue; }
-            let best = r.selectors.iter().filter(|c| c.element.as_deref() == pseudo && matches(t, c, n)).map(specificity).max();
+            let best = r.selectors.iter().enumerate().filter(|(si, c)| c.element.as_deref() == pseudo && {
+                // a key an ancestor compound needs that no ancestor has: it can't match (no walk up the tree)
+                let need = &anc[i][*si];
+                need.is_empty() || { let s = set.get_or_insert_with(|| ancestor_set_cached(t, n)); need.iter().all(|h| s.binary_search(h).is_ok()) }
+            } && matches(t, c, n)).map(|(_, c)| specificity(c)).max();
             if let Some(s) = best { out.push((r, s)); }
         }
         out.sort_by(|a, b| a.1.cmp(&b.1).then(a.0.order.cmp(&b.0.order)));
