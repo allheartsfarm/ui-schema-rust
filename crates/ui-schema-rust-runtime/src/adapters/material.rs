@@ -56,6 +56,8 @@ pub fn setup(ctx: &eg::Context) {
     if ctx.data(|d| d.get_temp::<bool>(key)).is_some() { install_fonts(ctx, false); return; }
     ctx.data_mut(|d| d.insert_temp(key, true));
     install_fonts(ctx, true);
+    // an app that set its own theme (set_app_theme) keeps it: its light or dark choice and its Material roles
+    if ctx.data(|d| d.get_temp::<bool>(Id::new(APP_THEME))).is_some() { ctx.all_styles_mut(|s| s.spacing.item_spacing.y = 0.0); return; }
     ctx.set_theme(eg::Theme::Light);
     // blocks follow each other with no space between, as CSS lays them: a gap is the parts' own margins and padding
     // (the grid's cells, a field's supporting text), never egui's item spacing added after every widget
@@ -77,17 +79,27 @@ pub fn look_theme() -> m3::MaterialTheme {
     theme.colors.set(m3::ColorRole::OnSurface, eg::Color32::from_gray(0x21));
     theme
 }
-thread_local! { static LOOK: m3::MaterialTheme = look_theme(); }
+thread_local! { static LOOK: std::cell::RefCell<m3::MaterialTheme> = std::cell::RefCell::new(look_theme()); }
+const APP_THEME: &str = "ao-material3-app-theme";
+/// the theme types an app builds its own theme with (set_app_theme), so it needs no egui-material3 of its own
+pub use egui_material3::{ColorRole, MaterialTheme};
+/// The app's own theme in place of the look theme, for `ctx` and for every colour a component names (role_color: a
+/// slider's or a button's primary, the text greys): setup leaves it as it is, before or after the first form draws.
+pub fn set_app_theme(ctx: &eg::Context, theme: m3::MaterialTheme) {
+    ctx.data_mut(|d| d.insert_temp(Id::new(APP_THEME), true));
+    LOOK.with(|t| *t.borrow_mut() = theme.clone());
+    m3::MaterialTheme::set(ctx, theme);
+}
 // a Material UI palette name as its Material 3 role in the look theme (None: no role stands for it)
 pub fn role_color(name: &str) -> Option<eg::Color32> {
     use m3::ColorRole as C;
     let role = match name {
         "primary" | "primary.main" => C::Primary, "secondary" | "secondary.main" => C::Secondary, "error" | "error.main" => C::Error,
         "text.primary" | "textPrimary" => C::OnSurface, "text.secondary" | "textSecondary" => C::OnSurfaceVariant,
-        "text.disabled" => return LOOK.with(|t| Some(t.color(C::OnSurface).gamma_multiply(0.38))),
+        "text.disabled" => return LOOK.with(|t| Some(t.borrow().color(C::OnSurface).gamma_multiply(0.38))),
         _ => return None,
     };
-    LOOK.with(|t| Some(t.color(role)))
+    LOOK.with(|t| Some(t.borrow().color(role)))
 }
 // the design's font at `size` in `weight` (egui-material3's Roboto of that weight; the proportional font when it has none)
 pub fn weight_font(ctx: &eg::Context, size: f32, weight: u16) -> eg::FontId { eg::FontId::new(size, m3::tokens::typography::font_family(ctx, weight)) }

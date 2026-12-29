@@ -12,7 +12,7 @@
 [package]
 edition = "2021"
 name = "ui-schema-rust-egui-material3"
-version = "0.37.3"
+version = "0.37.4"
 authors = ["Woojae Park <nikescar@gmail.com>"]
 build = "build.rs"
 exclude = [
@@ -26,7 +26,7 @@ autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
-description = "Temporary copy of egui-material3 0.37.1 with 5 fixes (pull request 90 at github.com/nikescar/egui-material3), used by ui-schema-rust until egui-material3 releases them"
+description = "Temporary copy of egui-material3 0.37.1 with 8 fixes (pull request 90 at github.com/nikescar/egui-material3), used by ui-schema-rust until egui-material3 releases them"
 readme = "README.md"
 keywords = [
     "egui",
@@ -51,10 +51,13 @@ rustdoc-args = [
 ]
 
 [features]
-default = []
+default = ["egui-0-37"]
 # ao patch (material-fonts-as-files): leave Roboto and Material Symbols Outlined (2.6 MB) out of the binary; the app fetches them
 # as cached files (a web app) and hands them to fonts::install_files
 fonts-as-files = []
+# ao patch (material-icon-subset): build the Material Symbols faces with only the symbols named in EGUI_MATERIAL3_ICONS
+# (comma separated) and those the crate's own widgets draw: 1.6 MB of Outlined faces become a few KB. Off by default
+icon-subset = []
 # decode JPEG and WebP pictures in image lists (PNG is always in); off unless the app shows such pictures
 images = [
     "image/jpeg",
@@ -77,7 +80,16 @@ spreadsheet = [
     "dep:wasm-bindgen-futures",
     "dep:rusqlite",
 ]
+# ao patch (material-svg-shapes): `svg-shapes` draws SVG paths and shapes only (resvg without its text shaper, system
+# fonts and embedded raster images: 1.4 MB of a web form); `svg` keeps everything as before
 svg = [
+    "svg-shapes",
+    "resvg/text",
+    "resvg/system-fonts",
+    "resvg/memmap-fonts",
+    "resvg/raster-images",
+]
+svg-shapes = [
     "dep:resvg",
     "dep:tiny-skia",
 ]
@@ -105,6 +117,10 @@ x11 = [
     "dep:eframe",
     "eframe/x11",
 ]
+# the egui line (egui-versions.json): with several on, the newest wins
+since-egui-0-38 = []
+egui-0-37 = ["dep:egui_0_37"]
+egui-0-38 = ["dep:egui_0_38", "since-egui-0-38"]
 
 [lib]
 name = "egui_material3"
@@ -348,8 +364,15 @@ features = [
 optional = true
 default-features = false
 
-[dependencies.egui]
+[dependencies.egui_0_37]
+package = "egui"
 version = "0.37"
+optional = true
+
+[dependencies.egui_0_38]
+package = "egui"
+version = "0.38"
+optional = true
 
 [dependencies.hex]
 version = "0.4"
@@ -368,6 +391,7 @@ version = "1.21"
 [dependencies.resvg]
 version = "0.47"
 optional = true
+default-features = false
 
 [dependencies.serde]
 version = "1.0"

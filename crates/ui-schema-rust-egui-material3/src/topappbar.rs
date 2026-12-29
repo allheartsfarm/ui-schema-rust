@@ -40,6 +40,11 @@
 //! [`crate::scroll_area_id`].
 //!
 //! ```
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! # egui::__run_test_ui(|ui| {
 //! use egui_material3::{scroll_area_id, MaterialTopAppBar, TopAppBarScrollBehavior};
 //!
@@ -201,6 +206,11 @@ struct Action<'a> {
 /// # Examples
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::MaterialTopAppBar;
 ///
@@ -215,6 +225,11 @@ struct Action<'a> {
 ///
 /// Using material symbol constants:
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::material_symbol::{ICON_MENU, ICON_SEARCH};
 /// use egui_material3::MaterialTopAppBar;

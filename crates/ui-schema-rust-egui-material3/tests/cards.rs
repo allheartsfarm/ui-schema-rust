@@ -10,6 +10,12 @@
 //! elevation from the Compose card tokens, hover elevation only for
 //! interactive cards, the selected (checked) state, keyboard activation,
 //! the focus ring, AccessKit roles and state, and snapshots.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+
 
 mod support;
 

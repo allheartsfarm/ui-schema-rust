@@ -1,6 +1,7 @@
+
 [package]
 name = "ui-schema-rust-form"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2021"
 description = "Unofficial: UI Schema forms (bemit) drawn with egui and Material 3, translated to Rust by a pipeline"
 license = "MIT"
@@ -14,31 +15,41 @@ categories = ["gui"]
 path = "src/lib.rs"
 
 [dependencies]
-ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.4.0", features = ["material3"] }
-ui-schema-rust = { path = "../ui-schema-rust", version = "0.4.0" }
-ui-schema-rust-dictionary = { path = "../ui-schema-rust-dictionary", version = "0.4.0" }
-ui-schema-rust-ds-bootstrap = { path = "../ui-schema-rust-ds-bootstrap", version = "0.4.0", optional = true }
-ui-schema-rust-ds-material = { path = "../ui-schema-rust-ds-material", version = "0.4.0" }
-ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "0.4.0" }
-ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer", version = "0.4.0" }
-ui-schema-rust-json-schema = { path = "../ui-schema-rust-json-schema", version = "0.4.0" }
-ui-schema-rust-kit-dnd = { path = "../ui-schema-rust-kit-dnd", version = "0.4.0", optional = true }
-ui-schema-rust-material-dnd = { path = "../ui-schema-rust-material-dnd", version = "0.4.0", optional = true }
-ui-schema-rust-material-pickers = { path = "../ui-schema-rust-material-pickers", version = "0.4.0", optional = true }
-ui-schema-rust-pro = { path = "../ui-schema-rust-pro", version = "0.4.0" }
-egui = { version = "0.37", default-features = false, features = ["default_fonts"] }
+ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.4.1", features = ["material3"] }
+ui-schema-rust = { path = "../ui-schema-rust", version = "0.4.1" }
+ui-schema-rust-dictionary = { path = "../ui-schema-rust-dictionary", version = "0.4.1" }
+ui-schema-rust-ds-bootstrap = { path = "../ui-schema-rust-ds-bootstrap", version = "0.4.1", optional = true }
+ui-schema-rust-ds-material = { path = "../ui-schema-rust-ds-material", version = "0.4.1" }
+ui-schema-rust-engine = { path = "../ui-schema-rust-engine", version = "0.4.1" }
+ui-schema-rust-json-pointer = { path = "../ui-schema-rust-json-pointer", version = "0.4.1" }
+ui-schema-rust-json-schema = { path = "../ui-schema-rust-json-schema", version = "0.4.1" }
+ui-schema-rust-kit-dnd = { path = "../ui-schema-rust-kit-dnd", version = "0.4.1", optional = true }
+ui-schema-rust-material-dnd = { path = "../ui-schema-rust-material-dnd", version = "0.4.1", optional = true }
+ui-schema-rust-material-pickers = { path = "../ui-schema-rust-material-pickers", version = "0.4.1", optional = true }
+ui-schema-rust-pro = { path = "../ui-schema-rust-pro", version = "0.4.1" }
+egui_0_37 = { package = "egui", version = "0.37", default-features = false, features = ["default_fonts"], optional = true }
+egui_0_38 = { package = "egui", version = "0.38", default-features = false, features = ["default_fonts"], optional = true }
 
 [dev-dependencies]
-eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+eframe_0_37 = { package = "eframe", version = "0.37", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+eframe_0_38 = { package = "eframe", version = "0.38", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
 mimalloc = "0.1"
 # the tests, the demo and the examples draw every screen, so they build with every choice on
 ui-schema-rust-form = { path = ".", features = ["all"] }
 
 [features]
-default = []
+default = ["egui-0-37"]
 bootstrap = ["dep:ui-schema-rust-ds-bootstrap"]
 drag = ["dep:ui-schema-rust-kit-dnd", "dep:ui-schema-rust-material-dnd"]
 pickers = ["dep:ui-schema-rust-material-pickers"]
 all = ["bootstrap", "drag", "pickers"]
 # the Material fonts as files the app loads and hands to provide_fonts, not inside the binary (a web app)
 fonts-as-files = ["ui-schema-rust-runtime/fonts-as-files"]
+# SVG with text and embedded pictures (icons need only shapes): for an app drawing such SVG data that arrives at run time
+svg-full = ["ui-schema-rust-runtime/svg-full"]
+# only the Material Symbols the app draws, named in its build variable EGUI_MATERIAL3_ICONS (reach.mjs --release prints it)
+icon-subset = ["ui-schema-rust-runtime/icon-subset"]
+# the egui line (egui-versions.json): with several on, the newest wins
+since-egui-0-38 = []
+egui-0-37 = ["dep:egui_0_37", "ui-schema-rust-runtime/egui-0-37"]
+egui-0-38 = ["dep:egui_0_38", "since-egui-0-38", "ui-schema-rust-runtime/egui-0-38"]

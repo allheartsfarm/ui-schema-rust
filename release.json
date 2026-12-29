@@ -1239,7 +1239,7 @@
   ],
   "cargoTest": {
     "lib": {
-      "passed": 48,
+      "passed": 50,
       "failed": 0,
       "ignored": 3
     },
@@ -1299,8 +1299,8 @@
       "ignored": 0
     },
     "button_text_color": {
-      "passed": 2,
-      "failed": 1,
+      "passed": 3,
+      "failed": 0,
       "ignored": 0
     },
     "buttons": {
@@ -1534,7 +1534,7 @@
       "ignored": 0
     },
     "typography": {
-      "passed": 15,
+      "passed": 14,
       "failed": 0,
       "ignored": 0
     },
@@ -1620,6 +1620,25 @@
     }
   },
   "writerGaps": 0,
+  "egui": {
+    "crates": [
+      "ui-schema-rust-code-editor",
+      "ui-schema-rust-egui-material3",
+      "ui-schema-rust-form",
+      "ui-schema-rust-runtime"
+    ],
+    "lines": [
+      "0.37",
+      "0.38"
+    ],
+    "default": "0.37",
+    "built": {
+      "0.38": {
+        "built": true,
+        "drawn": true
+      }
+    }
+  },
   "realTypes": {
     "ui-schema-rust-json-pointer": 5,
     "ui-schema-rust": 54,
@@ -1667,7 +1686,7 @@
         "case": "JSON nested 100,000 deep",
         "ok": true,
         "answered": false,
-        "threw": "parse value: SyntaxError: JSON nested deeper than 7902 levels (the most this thread's stack holds)"
+        "threw": "parse value: SyntaxError: JSON nested deeper than 7903 levels (the most this thread's stack holds)"
       }
     ],
     "forms": {
@@ -1698,15 +1717,15 @@
     "failed": [],
     "allFeatures": true,
     "ports": {
-      "ids": 207,
+      "ids": 206,
       "unanswered": [],
       "ended": null
     }
   },
   "semver": {
-    "baseline": "0.3.1",
-    "version": "0.4.0",
-    "bumped": true,
-    "breaking": 50
+    "baseline": "0.4.0",
+    "version": "0.4.1",
+    "bumped": false,
+    "breaking": 0
   }
 }

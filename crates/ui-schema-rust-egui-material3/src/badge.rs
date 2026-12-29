@@ -132,6 +132,11 @@ pub enum BadgePosition {
 /// Material Design 3 badge.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::*;
 /// # egui::__run_test_ui(|ui| {
 /// // On an anchor: placed at its top-right corner, and read as part of
@@ -351,6 +356,11 @@ impl Widget for MaterialBadge {
 /// Creates a large badge showing `content`.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::*;
 /// # egui::__run_test_ui(|ui| {
 /// ui.add(badge("5"));
@@ -363,6 +373,11 @@ pub fn badge(content: impl Into<String>) -> MaterialBadge {
 /// Creates a small (dot) badge.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::*;
 /// # egui::__run_test_ui(|ui| {
 /// ui.add(badge_dot());

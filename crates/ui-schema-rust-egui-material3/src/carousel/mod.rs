@@ -341,6 +341,11 @@ struct CarouselState {
 /// A Material Design 3 carousel.
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::{CarouselStrategy, MaterialCarousel};
 /// let mut offset = 0.0f32;
@@ -803,6 +808,11 @@ impl egui::Widget for MaterialCarousel<'_> {
 /// A new multi-browse carousel scrolled to `scroll_offset`.
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// let mut offset = 0.0f32;
 /// ui.add(egui_material3::carousel(&mut offset)

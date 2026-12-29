@@ -9,6 +9,12 @@
 //! Time pickers (WP-15): dragging on the dial selects the hour and moves on
 //! to minutes, the 24-hour inner ring, the arrow keys, the AM/PM selector,
 //! the input fields, the dialog, and every theme in both layouts.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+
 
 mod support;
 

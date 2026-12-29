@@ -28,6 +28,11 @@
 //!
 //! ### Local Images
 //! ```rust,no_run
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! use egui_material3::image_list;
 //! # egui::__run_test_ui(|ui| {
 //! ui.add(image_list()
@@ -46,6 +51,11 @@
 //! ```
 //!
 //! ```rust,no_run
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! use egui_material3::image_list;
 //! # egui::__run_test_ui(|ui| {
 //! ui.add(image_list()
@@ -60,6 +70,11 @@
 //!
 //! ### Embedded Images
 //! ```rust,ignore
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! use egui_material3::image_list;
 //! # egui::__run_test_ui(|ui| {
 //! ui.add(image_list()
@@ -116,6 +131,11 @@ pub enum ImageListVariant {
 /// They're commonly used to display a collection of photos or other images.
 ///
 /// ```rust,no_run
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::MaterialImageList;
 /// # egui::__run_test_ui(|ui| {
 /// let image_list = MaterialImageList::standard()

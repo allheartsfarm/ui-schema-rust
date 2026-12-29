@@ -41,6 +41,11 @@ pub trait Widget {
 /// For instance: `ui.add(slider_vec2(&mut vec2));` with:
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// pub fn slider_vec2(value: &mut egui::Vec2) -> impl egui::Widget + '_ {
 ///    move |ui: &mut egui::Ui| {
 ///        ui.horizontal(|ui| {

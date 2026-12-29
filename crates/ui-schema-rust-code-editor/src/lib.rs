@@ -18,6 +18,14 @@
 //! (tests/stories.rs) and needs the same log; tests/languages.rs holds the parser to CodeMirror's trees and
 //! highlighting; tests/keys.rs holds the keys to CodeMirror's answers in Chromium. Not drawn or bound (see README):
 //! search, folding, completion and lint panels, multiple selections.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+#[cfg(not(any(feature = "egui-0-38", feature = "egui-0-37")))]
+compile_error!("choose an egui line: turn on one of the features egui-0-37, egui-0-38");
+
 
 pub mod commands;
 pub mod css;

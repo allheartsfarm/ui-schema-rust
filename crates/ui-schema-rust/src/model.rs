@@ -6,8 +6,11 @@ use crate::adapters;
 #[allow(unused_imports)]
 pub use ui_schema_rust_json_pointer::model::*;
 
+// typed record R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation {
 /// the library's own record ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation {
     pub f_error: Option<V>,
@@ -128,8 +131,12 @@ impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation }
+// typed record R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
 /// the library's own record ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
     pub f_keywordLocation: Option<V>,
@@ -262,8 +269,12 @@ impl R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey }
+// typed record R_CanonicalmakeCanonical_ParentLocationRetrievalUri {
 /// the library's own record CanonicalmakeCanonical_ParentLocationRetrievalUri (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_CanonicalmakeCanonical_ParentLocationRetrievalUri {
     pub f_parent: Option<V>,
@@ -376,8 +387,12 @@ impl R_CanonicalmakeCanonical_ParentLocationRetrievalUri {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_CanonicalmakeCanonical_ParentLocationRetrievalUri }
+// typed record R_CanonicalmakeCanonical_IdParentRetrievalUri {
 /// the library's own record CanonicalmakeCanonical_IdParentRetrievalUri (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_CanonicalmakeCanonical_IdParentRetrievalUri {
     pub f_id: Option<V>,
@@ -490,8 +505,12 @@ impl R_CanonicalmakeCanonical_IdParentRetrievalUri {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_CanonicalmakeCanonical_IdParentRetrievalUri }
+// typed record R_SchemaResourceresourceFromSchema_LocationAncestorCanonicalAncestorLocation {
 /// the library's own record SchemaResourceresourceFromSchema_LocationAncestorCanonicalAncestorLocation (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_SchemaResourceresourceFromSchema_LocationAncestorCanonicalAncestorLocation {
     pub f_location: Option<V>,
@@ -612,8 +631,12 @@ impl R_SchemaResourceresourceFromSchema_LocationAncestorCanonicalAncestorLocatio
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_SchemaResourceresourceFromSchema_LocationAncestorCanonicalAncestorLocation }
+// typed record R_SchemaResourceresourceFromSchema_Dialect {
 /// the library's own record SchemaResourceresourceFromSchema_Dialect (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_SchemaResourceresourceFromSchema_Dialect {
     pub f_dialect: Option<V>,
@@ -718,8 +741,12 @@ impl R_SchemaResourceresourceFromSchema_Dialect {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_SchemaResourceresourceFromSchema_Dialect }
+// typed record R_SchemaResourceresourceFromSchema_OnSchemaOnRef {
 /// the library's own record SchemaResourceresourceFromSchema_OnSchemaOnRef (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_SchemaResourceresourceFromSchema_OnSchemaOnRef {
     pub f_onSchema: Option<V>,
@@ -828,6 +855,7 @@ impl R_SchemaResourceresourceFromSchema_OnSchemaOnRef {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_SchemaResourceresourceFromSchema_OnSchemaOnRef }
 
 /// typed entry of CommonTypings_isSomeSchema (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
@@ -1725,7 +1753,7 @@ pub fn t_schemaTypeToDistinct_schemaTypeToDistinct(bound: &[V], a_0: &V, a_1: &V
                     crate::rt::put_v(&mut *v_t_5, (if (truthy(&*v_port_4)) { member_lit(v_schemaType, "size")? } else { v_port_4.clone() }));
                 }
                 if (truthy(&*v_t_5)) {
-                    crate::rt::put_v(&mut *v_distinctInputType, (adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.sort", &[((adapters::lib_method("immutable.reduce", &[(*v_schemaType).clone(), proc_value(p_schemaTypeToDistinct_schemaTypeToDistinct_lambda_9, vec![v_noInputTypes.clone()], ""), arr(vec![])], "")?))], "reducedTypes.sort")?), crate::lit!("+")], "")?));
+                    crate::rt::put_v(&mut *v_distinctInputType, (adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.sort", &[((adapters::walk_direct("immutable.reduce", &(*v_schemaType).clone(), p_schemaTypeToDistinct_schemaTypeToDistinct_lambda_9, &[v_noInputTypes.clone()], &[arr(vec![])], "")?))], "reducedTypes.sort")?), crate::lit!("+")], "")?));
                 }
             }
         }
@@ -1764,7 +1792,7 @@ pub fn p_schemaTypeToDistinct_schemaTypeToDistinct(bound: &[V], args: &[V]) -> R
                     crate::rt::put_v(&mut *v_t_5, (if (truthy(&*v_port_4)) { member_lit(v_schemaType, "size")? } else { v_port_4.clone() }));
                 }
                 if (truthy(&*v_t_5)) {
-                    crate::rt::put_v(&mut *v_distinctInputType, (adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.sort", &[((adapters::lib_method("immutable.reduce", &[(*v_schemaType).clone(), proc_value(p_schemaTypeToDistinct_schemaTypeToDistinct_lambda_9, vec![v_noInputTypes.clone()], ""), arr(vec![])], "")?))], "reducedTypes.sort")?), crate::lit!("+")], "")?));
+                    crate::rt::put_v(&mut *v_distinctInputType, (adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.sort", &[((adapters::walk_direct("immutable.reduce", &(*v_schemaType).clone(), p_schemaTypeToDistinct_schemaTypeToDistinct_lambda_9, &[v_noInputTypes.clone()], &[arr(vec![])], "")?))], "reducedTypes.sort")?), crate::lit!("+")], "")?));
                 }
             }
         }
@@ -2024,13 +2052,13 @@ pub fn t_isImmutableDeep_isImmutableDeep(bound: &[V], a_0: &V, a_1: bool) -> R {
         }
     } else {
         if (truthy(&(adapters::is_list_of(&(*v_maybeImmutable))?))) {
-            crate::rt::put_v(&mut *v_port_6, adapters::lib_method("immutable.forEach", &[(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), proc_value(p_isImmutableDeep_isImmutableDeep_lambda_11, vec![v_scope_1.clone()], "")], "")?);
+            crate::rt::put_v(&mut *v_port_6, adapters::walk_direct("immutable.forEach", &(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), p_isImmutableDeep_isImmutableDeep_lambda_11, &[v_scope_1.clone()], &[], "")?);
         } else {
             if (truthy(&(adapters::is_map_of(&(*v_maybeImmutable))?))) {
-                crate::rt::put_v(&mut *v_port_9, adapters::lib_method("immutable.forEach", &[(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), proc_value(p_isImmutableDeep_isImmutableDeep_lambda_12, vec![v_scope_1.clone()], "")], "")?);
+                crate::rt::put_v(&mut *v_port_9, adapters::walk_direct("immutable.forEach", &(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), p_isImmutableDeep_isImmutableDeep_lambda_12, &[v_scope_1.clone()], &[], "")?);
             } else {
                 if (truthy(&(adapters::is_record_of(&(*v_maybeImmutable))?))) {
-                    crate::rt::put_v(&mut *v_port_12, adapters::lib_method("immutable.forEach", &[(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), proc_value(p_isImmutableDeep_isImmutableDeep_lambda_13, vec![v_scope_1.clone()], "")], "")?);
+                    crate::rt::put_v(&mut *v_port_12, adapters::walk_direct("immutable.forEach", &(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), p_isImmutableDeep_isImmutableDeep_lambda_13, &[v_scope_1.clone()], &[], "")?);
                 } else {
                     if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                         crate::rt::put_v(&mut *v_port_14, adapters::port("js.console.warn", &[crate::lit!("is immutable, not converted found"), (*v_maybeImmutable).clone()], "console.warn")?);
@@ -2068,13 +2096,13 @@ pub fn p_isImmutableDeep_isImmutableDeep(bound: &[V], args: &[V]) -> R {
         }
     } else {
         if (truthy(&(adapters::is_list_of(&(*v_maybeImmutable))?))) {
-            crate::rt::put_v(&mut *v_port_6, adapters::lib_method("immutable.forEach", &[(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), proc_value(p_isImmutableDeep_isImmutableDeep_lambda_11, vec![v_scope_1.clone()], "")], "")?);
+            crate::rt::put_v(&mut *v_port_6, adapters::walk_direct("immutable.forEach", &(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), p_isImmutableDeep_isImmutableDeep_lambda_11, &[v_scope_1.clone()], &[], "")?);
         } else {
             if (truthy(&(adapters::is_map_of(&(*v_maybeImmutable))?))) {
-                crate::rt::put_v(&mut *v_port_9, adapters::lib_method("immutable.forEach", &[(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), proc_value(p_isImmutableDeep_isImmutableDeep_lambda_12, vec![v_scope_1.clone()], "")], "")?);
+                crate::rt::put_v(&mut *v_port_9, adapters::walk_direct("immutable.forEach", &(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), p_isImmutableDeep_isImmutableDeep_lambda_12, &[v_scope_1.clone()], &[], "")?);
             } else {
                 if (truthy(&(adapters::is_record_of(&(*v_maybeImmutable))?))) {
-                    crate::rt::put_v(&mut *v_port_12, adapters::lib_method("immutable.forEach", &[(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), proc_value(p_isImmutableDeep_isImmutableDeep_lambda_13, vec![v_scope_1.clone()], "")], "")?);
+                    crate::rt::put_v(&mut *v_port_12, adapters::walk_direct("immutable.forEach", &(adapters::port("immutable.Seq", &[(*v_maybeImmutable).clone()], "Seq")?), p_isImmutableDeep_isImmutableDeep_lambda_13, &[v_scope_1.clone()], &[], "")?);
                 } else {
                     if (strict_eq(&(crate::bridge::host_global("process.env", &[crate::lit!("NODE_ENV")])?), &crate::lit!("development"))) {
                         crate::rt::put_v(&mut *v_port_14, adapters::port("js.console.warn", &[crate::lit!("is immutable, not converted found"), (*v_maybeImmutable).clone()], "console.warn")?);
@@ -3165,7 +3193,7 @@ pub fn p_getFields_resolveSchema(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_port_4, adapters::lib_method("immutable.delete", &[member_lit(&*v_scope_1, "schema")?, crate::lit!("allOf")], "schema.delete")?);
         let _ = put(&*v_scope_1, &crate::lit!("schema"), v_port_4.clone()).map(|_| V::Null)?;
         if (truthy(&(adapters::is_list_of(&*v_allOfSchemas)?))) {
-            crate::rt::put_v(&mut *v_port_6, adapters::lib_method("immutable.forEach", &[v_allOfSchemas.clone(), proc_value(p_getFields_resolveSchema_lambda_22, vec![(*v_options).clone(), v_scope_1.clone()], "")], "allOfSchemas.forEach")?);
+            crate::rt::put_v(&mut *v_port_6, adapters::walk_direct("immutable.forEach", &v_allOfSchemas.clone(), p_getFields_resolveSchema_lambda_22, &[(*v_options).clone(), v_scope_1.clone()], &[], "allOfSchemas.forEach")?);
         }
     }
     if (truthy(&(adapters::im_has_slot(&(member_lit(&*v_scope_1, "schema")?), crate::slot!("$ref"), &crate::lit!("$ref"), "schema.has")?))) {
@@ -3216,7 +3244,7 @@ pub fn t_getFields_combineSchema(bound: &[V], a_0: &V, a_1: &V, a_2: &V, a_3: &V
     let mut v_scope_2 = crate::rt::Lv::of(obj(vec![]));
     let _ = put(&*v_scope_2, &crate::lit!("mergedSchema"), (*v_baseSchema).clone()).map(|_| V::Null)?;
     let mut v_allOfPart = crate::rt::Lv::of((adapters::lib_method("immutable.asMutable", &[(adapters::port("immutable.OrderedMap", &[], "OrderedMap")?)], "")?));
-    let mut v_port_5 = crate::rt::Lv::of(adapters::lib_method("immutable.forEach", &[(*v_subSchema).clone(), proc_value(p_getFields_combineSchema_lambda_23, vec![v_allOfPart.clone(), v_hoistKeywords.clone(), v_fallback.clone(), v_scope_2.clone()], "")], "subSchema.forEach")?);
+    let mut v_port_5 = crate::rt::Lv::of(adapters::walk_direct("immutable.forEach", &(*v_subSchema).clone(), p_getFields_combineSchema_lambda_23, &[v_allOfPart.clone(), v_hoistKeywords.clone(), v_fallback.clone(), v_scope_2.clone()], &[], "subSchema.forEach")?);
     if (truthy(&(adapters::port("immutable.size", &[v_allOfPart.clone()], "")?))) {
         crate::rt::put_v(&mut *v_port_7, adapters::lib_method("immutable.update", &[member_lit(&*v_scope_2, "mergedSchema")?, crate::lit!("allOf"), proc_value(p_getFields_combineSchema_lambda_24, vec![v_allOfPart.clone()], "")], "mergedSchema.update")?);
         let _ = put(&*v_scope_2, &crate::lit!("mergedSchema"), v_port_7.clone()).map(|_| V::Null)?;
@@ -3242,7 +3270,7 @@ pub fn p_getFields_combineSchema(bound: &[V], args: &[V]) -> R {
     let mut v_scope_2 = crate::rt::Lv::of(obj(vec![]));
     let _ = put(&*v_scope_2, &crate::lit!("mergedSchema"), (*v_baseSchema).clone()).map(|_| V::Null)?;
     let mut v_allOfPart = crate::rt::Lv::of((adapters::lib_method("immutable.asMutable", &[(adapters::port("immutable.OrderedMap", &[], "OrderedMap")?)], "")?));
-    let mut v_port_5 = crate::rt::Lv::of(adapters::lib_method("immutable.forEach", &[(*v_subSchema).clone(), proc_value(p_getFields_combineSchema_lambda_23, vec![v_allOfPart.clone(), v_hoistKeywords.clone(), v_fallback.clone(), v_scope_2.clone()], "")], "subSchema.forEach")?);
+    let mut v_port_5 = crate::rt::Lv::of(adapters::walk_direct("immutable.forEach", &(*v_subSchema).clone(), p_getFields_combineSchema_lambda_23, &[v_allOfPart.clone(), v_hoistKeywords.clone(), v_fallback.clone(), v_scope_2.clone()], &[], "subSchema.forEach")?);
     if (truthy(&(adapters::port("immutable.size", &[v_allOfPart.clone()], "")?))) {
         crate::rt::put_v(&mut *v_port_7, adapters::lib_method("immutable.update", &[member_lit(&*v_scope_2, "mergedSchema")?, crate::lit!("allOf"), proc_value(p_getFields_combineSchema_lambda_24, vec![v_allOfPart.clone()], "")], "mergedSchema.update")?);
         let _ = put(&*v_scope_2, &crate::lit!("mergedSchema"), v_port_7.clone()).map(|_| V::Null)?;
@@ -4848,7 +4876,7 @@ pub fn t_getFields_getFields_lambda_20(bound: &[V]) -> R {
     let mut v_opt_1 = crate::rt::Lv::of(member_lit(&v_scope_1, "prefixItems")?);
     if (truthy(&(if ((strict_eq(&*v_opt_1, &V::Null)) || matches!(*v_opt_1, V::Undef)) { V::Undef } else { member_lit(&*v_opt_1, "size")? }))) {
         crate::rt::put_v(&mut *v_port_2, adapters::port("immutable.List", &[], "List")?);
-        crate::rt::put_v(&mut *v_port_3, adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "prefixItems")?, proc_value(p_getFields_getFields_lambda_20_lambda_32, vec![v_options.clone()], ""), v_port_2.clone()], "prefixItems.reduce")?);
+        crate::rt::put_v(&mut *v_port_3, adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "prefixItems")?, p_getFields_getFields_lambda_20_lambda_32, &[v_options.clone()], &[v_port_2.clone()], "prefixItems.reduce")?);
         *v_newSchema = (adapters::lib_method("immutable.set", &[v_newSchema.clone(), crate::lit!("prefixItems"), v_port_3.clone()], "newSchema.set")?);
     } else {
         *v_newSchema = (adapters::lib_method("immutable.delete", &[v_newSchema.clone(), crate::lit!("prefixItems")], "newSchema.delete")?);
@@ -4871,7 +4899,7 @@ pub fn t_getFields_getFields_lambda_20(bound: &[V]) -> R {
     let mut v_opt_12 = crate::rt::Lv::of(member_lit(&v_scope_1, "properties")?);
     if (truthy(&(if ((strict_eq(&*v_opt_12, &V::Null)) || matches!(*v_opt_12, V::Undef)) { V::Undef } else { member_lit(&*v_opt_12, "size")? }))) {
         crate::rt::put_v(&mut *v_port_13, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-        crate::rt::put_v(&mut *v_port_14, adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "properties")?, proc_value(p_getFields_getFields_lambda_20_lambda_33, vec![v_options.clone()], ""), v_port_13.clone()], "properties.reduce")?);
+        crate::rt::put_v(&mut *v_port_14, adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "properties")?, p_getFields_getFields_lambda_20_lambda_33, &[v_options.clone()], &[v_port_13.clone()], "properties.reduce")?);
         *v_newSchema = (adapters::lib_method("immutable.set", &[v_newSchema.clone(), crate::lit!("properties"), v_port_14.clone()], "newSchema.set")?);
     } else {
         *v_newSchema = (adapters::lib_method("immutable.delete", &[v_newSchema.clone(), crate::lit!("properties")], "newSchema.delete")?);
@@ -4891,7 +4919,7 @@ pub fn t_getFields_getFields_lambda_20(bound: &[V]) -> R {
     let mut v_opt_21 = crate::rt::Lv::of(member_lit(&v_scope_1, "patternProperties")?);
     if (truthy(&(if ((strict_eq(&*v_opt_21, &V::Null)) || matches!(*v_opt_21, V::Undef)) { V::Undef } else { member_lit(&*v_opt_21, "size")? }))) {
         crate::rt::put_v(&mut *v_port_22, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-        crate::rt::put_v(&mut *v_port_23, adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "patternProperties")?, proc_value(p_getFields_getFields_lambda_20_lambda_34, vec![v_options.clone()], ""), v_port_22.clone()], "patternProperties.reduce")?);
+        crate::rt::put_v(&mut *v_port_23, adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "patternProperties")?, p_getFields_getFields_lambda_20_lambda_34, &[v_options.clone()], &[v_port_22.clone()], "patternProperties.reduce")?);
         *v_newSchema = (adapters::lib_method("immutable.set", &[v_newSchema.clone(), crate::lit!("patternProperties"), v_port_23.clone()], "newSchema.set")?);
     } else {
         *v_newSchema = (adapters::lib_method("immutable.delete", &[v_newSchema.clone(), crate::lit!("patternProperties")], "newSchema.delete")?);
@@ -4933,7 +4961,7 @@ pub fn p_getFields_getFields_lambda_20(bound: &[V], args: &[V]) -> R {
     let mut v_opt_1 = crate::rt::Lv::of(member_lit(&v_scope_1, "prefixItems")?);
     if (truthy(&(if ((strict_eq(&*v_opt_1, &V::Null)) || matches!(*v_opt_1, V::Undef)) { V::Undef } else { member_lit(&*v_opt_1, "size")? }))) {
         crate::rt::put_v(&mut *v_port_2, adapters::port("immutable.List", &[], "List")?);
-        crate::rt::put_v(&mut *v_port_3, adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "prefixItems")?, proc_value(p_getFields_getFields_lambda_20_lambda_32, vec![v_options.clone()], ""), v_port_2.clone()], "prefixItems.reduce")?);
+        crate::rt::put_v(&mut *v_port_3, adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "prefixItems")?, p_getFields_getFields_lambda_20_lambda_32, &[v_options.clone()], &[v_port_2.clone()], "prefixItems.reduce")?);
         *v_newSchema = (adapters::lib_method("immutable.set", &[v_newSchema.clone(), crate::lit!("prefixItems"), v_port_3.clone()], "newSchema.set")?);
     } else {
         *v_newSchema = (adapters::lib_method("immutable.delete", &[v_newSchema.clone(), crate::lit!("prefixItems")], "newSchema.delete")?);
@@ -4956,7 +4984,7 @@ pub fn p_getFields_getFields_lambda_20(bound: &[V], args: &[V]) -> R {
     let mut v_opt_12 = crate::rt::Lv::of(member_lit(&v_scope_1, "properties")?);
     if (truthy(&(if ((strict_eq(&*v_opt_12, &V::Null)) || matches!(*v_opt_12, V::Undef)) { V::Undef } else { member_lit(&*v_opt_12, "size")? }))) {
         crate::rt::put_v(&mut *v_port_13, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-        crate::rt::put_v(&mut *v_port_14, adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "properties")?, proc_value(p_getFields_getFields_lambda_20_lambda_33, vec![v_options.clone()], ""), v_port_13.clone()], "properties.reduce")?);
+        crate::rt::put_v(&mut *v_port_14, adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "properties")?, p_getFields_getFields_lambda_20_lambda_33, &[v_options.clone()], &[v_port_13.clone()], "properties.reduce")?);
         *v_newSchema = (adapters::lib_method("immutable.set", &[v_newSchema.clone(), crate::lit!("properties"), v_port_14.clone()], "newSchema.set")?);
     } else {
         *v_newSchema = (adapters::lib_method("immutable.delete", &[v_newSchema.clone(), crate::lit!("properties")], "newSchema.delete")?);
@@ -4976,7 +5004,7 @@ pub fn p_getFields_getFields_lambda_20(bound: &[V], args: &[V]) -> R {
     let mut v_opt_21 = crate::rt::Lv::of(member_lit(&v_scope_1, "patternProperties")?);
     if (truthy(&(if ((strict_eq(&*v_opt_21, &V::Null)) || matches!(*v_opt_21, V::Undef)) { V::Undef } else { member_lit(&*v_opt_21, "size")? }))) {
         crate::rt::put_v(&mut *v_port_22, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-        crate::rt::put_v(&mut *v_port_23, adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "patternProperties")?, proc_value(p_getFields_getFields_lambda_20_lambda_34, vec![v_options.clone()], ""), v_port_22.clone()], "patternProperties.reduce")?);
+        crate::rt::put_v(&mut *v_port_23, adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "patternProperties")?, p_getFields_getFields_lambda_20_lambda_34, &[v_options.clone()], &[v_port_22.clone()], "patternProperties.reduce")?);
         *v_newSchema = (adapters::lib_method("immutable.set", &[v_newSchema.clone(), crate::lit!("patternProperties"), v_port_23.clone()], "newSchema.set")?);
     } else {
         *v_newSchema = (adapters::lib_method("immutable.delete", &[v_newSchema.clone(), crate::lit!("patternProperties")], "newSchema.delete")?);
@@ -5037,7 +5065,7 @@ pub fn t_getFields_getFields_lambda_21(bound: &[V], a_0: &std::rc::Rc<R_ArrayVal
         crate::rt::put_v(&mut *v_opt_5, member_lit(&v_scope_1, "prefixItems")?);
         if (truthy(&(if ((strict_eq(&*v_opt_5, &V::Null)) || matches!(*v_opt_5, V::Undef)) { V::Undef } else { member_lit(&*v_opt_5, "size")? }))) {
             crate::rt::put_v(&mut *v_port_6, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-            crate::rt::put_v(&mut *v_t_8, (adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "prefixItems")?, proc_value(p_getFields_getFields_lambda_21_lambda_35, vec![v_options.clone()], ""), v_port_6.clone()], "prefixItems.reduce")?));
+            crate::rt::put_v(&mut *v_t_8, (adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "prefixItems")?, p_getFields_getFields_lambda_21_lambda_35, &[v_options.clone()], &[v_port_6.clone()], "prefixItems.reduce")?));
         } else {
             crate::rt::put_v(&mut *v_t_8, V::Null);
         }
@@ -5058,7 +5086,7 @@ pub fn t_getFields_getFields_lambda_21(bound: &[V], a_0: &std::rc::Rc<R_ArrayVal
             crate::rt::put_v(&mut *v_opt_13, member_lit(&v_scope_1, "properties")?);
             if (truthy(&(if ((strict_eq(&*v_opt_13, &V::Null)) || matches!(*v_opt_13, V::Undef)) { V::Undef } else { member_lit(&*v_opt_13, "size")? }))) {
                 crate::rt::put_v(&mut *v_port_14, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-                crate::rt::put_v(&mut *v_t_16, (adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "properties")?, proc_value(p_getFields_getFields_lambda_21_lambda_36, vec![v_options.clone()], ""), v_port_14.clone()], "properties.reduce")?));
+                crate::rt::put_v(&mut *v_t_16, (adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "properties")?, p_getFields_getFields_lambda_21_lambda_36, &[v_options.clone()], &[v_port_14.clone()], "properties.reduce")?));
             } else {
                 crate::rt::put_v(&mut *v_t_16, V::Null);
             }
@@ -5116,7 +5144,7 @@ pub fn p_getFields_getFields_lambda_21(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_opt_5, member_lit(&v_scope_1, "prefixItems")?);
         if (truthy(&(if ((strict_eq(&*v_opt_5, &V::Null)) || matches!(*v_opt_5, V::Undef)) { V::Undef } else { member_lit(&*v_opt_5, "size")? }))) {
             crate::rt::put_v(&mut *v_port_6, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-            crate::rt::put_v(&mut *v_t_8, (adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "prefixItems")?, proc_value(p_getFields_getFields_lambda_21_lambda_35, vec![v_options.clone()], ""), v_port_6.clone()], "prefixItems.reduce")?));
+            crate::rt::put_v(&mut *v_t_8, (adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "prefixItems")?, p_getFields_getFields_lambda_21_lambda_35, &[v_options.clone()], &[v_port_6.clone()], "prefixItems.reduce")?));
         } else {
             crate::rt::put_v(&mut *v_t_8, V::Null);
         }
@@ -5137,7 +5165,7 @@ pub fn p_getFields_getFields_lambda_21(bound: &[V], args: &[V]) -> R {
             crate::rt::put_v(&mut *v_opt_13, member_lit(&v_scope_1, "properties")?);
             if (truthy(&(if ((strict_eq(&*v_opt_13, &V::Null)) || matches!(*v_opt_13, V::Undef)) { V::Undef } else { member_lit(&*v_opt_13, "size")? }))) {
                 crate::rt::put_v(&mut *v_port_14, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-                crate::rt::put_v(&mut *v_t_16, (adapters::lib_method("immutable.reduce", &[member_lit(&v_scope_1, "properties")?, proc_value(p_getFields_getFields_lambda_21_lambda_36, vec![v_options.clone()], ""), v_port_14.clone()], "properties.reduce")?));
+                crate::rt::put_v(&mut *v_t_16, (adapters::walk_direct("immutable.reduce", &member_lit(&v_scope_1, "properties")?, p_getFields_getFields_lambda_21_lambda_36, &[v_options.clone()], &[v_port_14.clone()], "properties.reduce")?));
             } else {
                 crate::rt::put_v(&mut *v_t_16, V::Null);
             }
@@ -5321,7 +5349,7 @@ pub fn t_getFields_combineSchema_lambda_23(bound: &[V], a_0: &V, a_1: &V) -> R {
         }
         if (truthy(&*v_t_13)) {
             crate::rt::put_v(&mut *v_allOfPartItems, (adapters::lib_method("immutable.asMutable", &[(adapters::port("immutable.OrderedMap", &[], "OrderedMap")?)], "")?));
-            crate::rt::put_v(&mut *v_port_16, adapters::lib_method("immutable.forEach", &[v_value.clone(), proc_value(p_getFields_combineSchema_lambda_23_lambda_38, vec![v_baseItems.clone(), v_allOfPartItems.clone(), v_scope_2.clone()], "")], "value.forEach")?);
+            crate::rt::put_v(&mut *v_port_16, adapters::walk_direct("immutable.forEach", &v_value.clone(), p_getFields_combineSchema_lambda_23_lambda_38, &[v_baseItems.clone(), v_allOfPartItems.clone(), v_scope_2.clone()], &[], "value.forEach")?);
             if (truthy(&(adapters::port("immutable.size", &[v_allOfPartItems.clone()], "")?))) {
                 crate::rt::put_v(&mut *v_port_18, adapters::lib_method("immutable.set", &[v_allOfPart.clone(), v_key.clone(), v_allOfPartItems.clone()], "allOfPart.set")?);
             }
@@ -5550,7 +5578,7 @@ pub fn p_getFields_combineSchema_lambda_23(bound: &[V], args: &[V]) -> R {
         }
         if (truthy(&*v_t_13)) {
             crate::rt::put_v(&mut *v_allOfPartItems, (adapters::lib_method("immutable.asMutable", &[(adapters::port("immutable.OrderedMap", &[], "OrderedMap")?)], "")?));
-            crate::rt::put_v(&mut *v_port_16, adapters::lib_method("immutable.forEach", &[v_value.clone(), proc_value(p_getFields_combineSchema_lambda_23_lambda_38, vec![v_baseItems.clone(), v_allOfPartItems.clone(), v_scope_2.clone()], "")], "value.forEach")?);
+            crate::rt::put_v(&mut *v_port_16, adapters::walk_direct("immutable.forEach", &v_value.clone(), p_getFields_combineSchema_lambda_23_lambda_38, &[v_baseItems.clone(), v_allOfPartItems.clone(), v_scope_2.clone()], &[], "value.forEach")?);
             if (truthy(&(adapters::port("immutable.size", &[v_allOfPartItems.clone()], "")?))) {
                 crate::rt::put_v(&mut *v_port_18, adapters::lib_method("immutable.set", &[v_allOfPart.clone(), v_key.clone(), v_allOfPartItems.clone()], "allOfPart.set")?);
             }
@@ -6004,7 +6032,7 @@ pub fn t_getFields_combineSchema_lambda_23_lambda_37(bound: &[V], a_0: &V) -> R 
     let v_key: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_key) };
     let mut ao_h_allOfPart = V::Undef;
     let v_allOfPart: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_allOfPart) };
-    let mut v_port_1 = crate::rt::Lv::of(adapters::lib_method("immutable.forEach", &[v_value.clone(), proc_value(p_getFields_combineSchema_lambda_23_lambda_37_lambda_40, vec![v_mutableProperties.clone(), v_key.clone(), v_allOfPart.clone()], "")], "value.forEach")?);
+    let mut v_port_1 = crate::rt::Lv::of(adapters::walk_direct("immutable.forEach", &v_value.clone(), p_getFields_combineSchema_lambda_23_lambda_37_lambda_40, &[v_mutableProperties.clone(), v_key.clone(), v_allOfPart.clone()], &[], "value.forEach")?);
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6020,7 +6048,7 @@ pub fn p_getFields_combineSchema_lambda_23_lambda_37(bound: &[V], args: &[V]) ->
     let v_key: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_key) };
     let mut ao_h_allOfPart = V::Undef;
     let v_allOfPart: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_allOfPart) };
-    let mut v_port_1 = crate::rt::Lv::of(adapters::lib_method("immutable.forEach", &[v_value.clone(), proc_value(p_getFields_combineSchema_lambda_23_lambda_37_lambda_40, vec![v_mutableProperties.clone(), v_key.clone(), v_allOfPart.clone()], "")], "value.forEach")?);
+    let mut v_port_1 = crate::rt::Lv::of(adapters::walk_direct("immutable.forEach", &v_value.clone(), p_getFields_combineSchema_lambda_23_lambda_37_lambda_40, &[v_mutableProperties.clone(), v_key.clone(), v_allOfPart.clone()], &[], "value.forEach")?);
     return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -6134,7 +6162,7 @@ pub fn t_getFields_combineSchema_lambda_23_lambda_37_lambda_40(bound: &[V], a_0:
         if (truthy(&*v_t_4)) {
             crate::rt::put_v(&mut *v_port_5, adapters::lib_method("immutable.set", &[v_mutableProperties.clone(), v_propKey.clone(), v_propValue.clone()], "mutableProperties.set")?);
         } else {
-            if !(truthy(&(adapters::lib_method("immutable.some", &[(adapters::lib_method("immutable.keySeq", &[v_propValue.clone()], "propValue.keySeq")?), proc_value(p_getFields_combineSchema_lambda_23_lambda_37_lambda_40_lambda_41, vec![v_existingProp.clone()], "")], "")?))) {
+            if !(truthy(&(adapters::walk_direct("immutable.some", &(adapters::lib_method("immutable.keySeq", &[v_propValue.clone()], "propValue.keySeq")?), p_getFields_combineSchema_lambda_23_lambda_37_lambda_40_lambda_41, &[v_existingProp.clone()], &[], "")?))) {
                 crate::rt::put_v(&mut *v_port_8, adapters::lib_method("immutable.merge", &[v_existingProp.clone(), v_propValue.clone()], "existingProp.merge")?);
                 crate::rt::put_v(&mut *v_port_9, adapters::lib_method("immutable.set", &[v_mutableProperties.clone(), v_propKey.clone(), v_port_8.clone()], "mutableProperties.set")?);
             } else {
@@ -6175,7 +6203,7 @@ pub fn p_getFields_combineSchema_lambda_23_lambda_37_lambda_40(bound: &[V], args
         if (truthy(&*v_t_4)) {
             crate::rt::put_v(&mut *v_port_5, adapters::lib_method("immutable.set", &[v_mutableProperties.clone(), v_propKey.clone(), v_propValue.clone()], "mutableProperties.set")?);
         } else {
-            if !(truthy(&(adapters::lib_method("immutable.some", &[(adapters::lib_method("immutable.keySeq", &[v_propValue.clone()], "propValue.keySeq")?), proc_value(p_getFields_combineSchema_lambda_23_lambda_37_lambda_40_lambda_41, vec![v_existingProp.clone()], "")], "")?))) {
+            if !(truthy(&(adapters::walk_direct("immutable.some", &(adapters::lib_method("immutable.keySeq", &[v_propValue.clone()], "propValue.keySeq")?), p_getFields_combineSchema_lambda_23_lambda_37_lambda_40_lambda_41, &[v_existingProp.clone()], &[], "")?))) {
                 crate::rt::put_v(&mut *v_port_8, adapters::lib_method("immutable.merge", &[v_existingProp.clone(), v_propValue.clone()], "existingProp.merge")?);
                 crate::rt::put_v(&mut *v_port_9, adapters::lib_method("immutable.set", &[v_mutableProperties.clone(), v_propKey.clone(), v_port_8.clone()], "mutableProperties.set")?);
             } else {

@@ -147,6 +147,11 @@ impl SnackbarDuration {
 /// icon is clicked, and marks the response changed on that frame.
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::*;
 /// # egui::__run_test_ui(|ui| {
 /// let mut snackbar_visible = true;
@@ -187,6 +192,11 @@ impl<'a> MaterialSnackbar<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::*;
     /// # egui::__run_test_ui(|ui| {
     /// let snackbar = MaterialSnackbar::new("File saved successfully");
@@ -220,6 +230,11 @@ impl<'a> MaterialSnackbar<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::*;
     /// # egui::__run_test_ui(|ui| {
     /// let snackbar = MaterialSnackbar::new("File deleted")
@@ -239,6 +254,11 @@ impl<'a> MaterialSnackbar<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::*;
     /// use std::time::Duration;
     /// # egui::__run_test_ui(|ui| {
@@ -266,6 +286,11 @@ impl<'a> MaterialSnackbar<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::*;
     /// # egui::__run_test_ui(|ui| {
     /// let snackbar = MaterialSnackbar::new("Top notification")
@@ -282,6 +307,11 @@ impl<'a> MaterialSnackbar<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::*;
     /// # egui::__run_test_ui(|ui| {
     /// let snackbar = MaterialSnackbar::new("Rounded snackbar")
@@ -297,6 +327,11 @@ impl<'a> MaterialSnackbar<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::*;
     /// # egui::__run_test_ui(|ui| {
     /// use egui::epaint::Shadow;
@@ -387,6 +422,11 @@ impl<'a> MaterialSnackbar<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::*;
     /// # egui::__run_test_ui(|ui| {
     /// let mut show_notification = true;
@@ -1038,6 +1078,11 @@ struct HostState {
 /// (Compose's `SnackbarHostState` plus `SnackbarHost`).
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::*;
 /// # egui::__run_test_ui(|ui| {
 /// let host = SnackbarHost::new();

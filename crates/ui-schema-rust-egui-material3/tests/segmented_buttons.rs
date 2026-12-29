@@ -9,6 +9,12 @@
 //! selection by pointer and keyboard (arrows rove; in a single-select group
 //! they move the selection and only the selected segment is a Tab stop),
 //! disabled segments, icon-only segments, the AccessKit tree, and snapshots.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+
 
 mod support;
 

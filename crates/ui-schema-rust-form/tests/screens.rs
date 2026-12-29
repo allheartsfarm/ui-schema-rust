@@ -1,5 +1,15 @@
 //! Draws every demo screen headlessly for a few frames: each must draw without an error and put shapes on screen.
 //! Hand-written template (the same for every translated form library); the screen list is generated.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+#[cfg(feature = "egui-0-38")]
+extern crate eframe_0_38 as eframe;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate eframe_0_37 as eframe;
+
 
 #[path = "../examples/demo/screens.rs"]
 mod screens;

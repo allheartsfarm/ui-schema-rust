@@ -9,8 +9,11 @@ use ui_schema_rust_engine::model::*;
 use ui_schema_rust::model::*;
 use ui_schema_rust_json_schema::model::*;
 
+// typed record R_UIEngineIntegrationlocals_TypePropertiesIf {
 /// the library's own record UIEngineIntegrationlocals_TypePropertiesIf (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_UIEngineIntegrationlocals_TypePropertiesIf {
     pub f_type: Option<V>,
@@ -127,8 +130,12 @@ impl R_UIEngineIntegrationlocals_TypePropertiesIf {
         { let r = std::rc::Rc::new(r); ui_schema_rust_engine::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_UIEngineIntegrationlocals_TypePropertiesIf }
+// typed record R_UIEngineIntegrationlocals_DemostringDemonumberDemoarray {
 /// the library's own record UIEngineIntegrationlocals_DemostringDemonumberDemoarray (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_UIEngineIntegrationlocals_DemostringDemonumberDemoarray {
     pub f_demo_string: Option<V>,
@@ -249,8 +256,12 @@ impl R_UIEngineIntegrationlocals_DemostringDemonumberDemoarray {
         { let r = std::rc::Rc::new(r); ui_schema_rust_engine::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_UIEngineIntegrationlocals_DemostringDemonumberDemoarray }
+// typed record R_WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets {
 /// the library's own record WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets {
     pub f_widgetName: Option<V>,
@@ -363,6 +374,7 @@ impl R_WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets {
         { let r = std::rc::Rc::new(r); ui_schema_rust_engine::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets }
 
 /// typed entry of ValidatorState_newMockStateNested () -> R (typed regions)
 #[allow(unused_variables, unused_mut)]

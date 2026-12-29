@@ -9,7 +9,7 @@ original test and its file and line).
 
 | Test target | Passed | Failed |
 | --- | --- | --- |
-| lib | 48 | 0 |
+| lib | 50 | 0 |
 | ui_schema | 334 | 0 |
 | ui_schema_recorded | 201 | 0 |
 | dictionary | 0 | 0 |
@@ -21,7 +21,7 @@ original test and its file and line).
 | a11y | 3 | 0 |
 | app_bars | 16 | 0 |
 | badges | 9 | 0 |
-| button_text_color | 2 | 1 |
+| button_text_color | 3 | 0 |
 | buttons | 17 | 0 |
 | cards | 13 | 0 |
 | carousel | 12 | 0 |
@@ -68,7 +68,7 @@ original test and its file and line).
 | time_picker | 8 | 0 |
 | tokens | 10 | 0 |
 | tree_breadcrumbs_divider | 4 | 0 |
-| typography | 15 | 0 |
+| typography | 14 | 0 |
 | engine | 254 | 0 |
 | engine_recorded | 150 | 0 |
 | screens | 2 | 0 |
@@ -85,10 +85,6 @@ original test and its file and line).
 | pro | 0 | 0 |
 | pro_recorded | 40 | 0 |
 | doc | 0 | 0 |
-
-Failing tests:
-
-- `test_theme_dark_mode_detection`: thread 'test_theme_dark_mode_detection' (11413) panicked at crates/ui-schema-rust-egui-material3/tests/button_text_color.rs:68:9:
 
 ## Not translated to Rust tests yet
 

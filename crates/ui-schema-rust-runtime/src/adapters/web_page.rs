@@ -75,7 +75,7 @@ mod web {
     }
 
     /// This layer's version, on its root element as `data-build`; raised with every change a person could notice.
-    pub const BUILD: &str = "7";
+    pub const BUILD: &str = "8";
 
     struct Mirror {
         ctx: Context,
@@ -110,6 +110,8 @@ mod web {
         log_last: String,
         // a finger's scroll still moving after the lift, as a page's does: (points per ms, last frame's time, where)
         fling: Option<(Vec2, f64, Pos2)>,
+        // the field and keyboard height the focused field was last lifted above the keyboard for
+        lifted: Option<(u64, i64)>,
         // each node's parent in the last tree
         parents: HashMap<u64, NodeId>,
         _listeners: Vec<Closure<dyn FnMut(web_sys::Event)>>,
@@ -148,7 +150,7 @@ mod web {
         let mut mirror = Mirror {
             ctx: ctx.clone(), canvas: canvas.clone(), root: root.clone(), items: HashMap::new(), order: Vec::new(),
             nodes: HashMap::new(), tree_root: None, queue: Vec::new(), active: None, composing: false, left: None, pull_selection: None,
-            touching: Touching::default(), fingers: Vec::new(), pinch: None, pinching: false, page_pinch: false, pressed: None, log_on: false, log_el: None, log_last: String::new(), fling: None, parents: HashMap::new(), _listeners: Vec::new(),
+            touching: Touching::default(), fingers: Vec::new(), pinch: None, pinching: false, page_pinch: false, pressed: None, log_on: false, log_el: None, log_last: String::new(), fling: None, lifted: None, parents: HashMap::new(), _listeners: Vec::new(),
         };
         mirror._listeners = listen(&doc, &root);
         mirror.log_on = web_sys::window().and_then(|w| w.location().search().ok()).is_some_and(|q| q.contains("ao-log"));
@@ -926,7 +928,14 @@ mod web {
             // only while a keyboard covers part of the page (the visible part, at its zoom, is shorter than the window):
             // a zoomed-in page is the browser's to pan, as any web page's is
             let inner = web_sys::window().and_then(|w| w.inner_height().ok()).and_then(|h| h.as_f64()).unwrap_or(0.0);
-            if inner - vv.height() * vv.scale() < 80.0 { return; }
+            let keyboard = inner - vv.height() * vv.scale();
+            if keyboard < 80.0 { self.lifted = None; return; }
+            // once for each field and keyboard, as a browser does when a field takes focus or the keyboard opens: after
+            // that the form is the person's to scroll, and the field may go under the keyboard (pinning it there would
+            // undo every swipe, and the next tap would land on it)
+            let key = (id, keyboard.round() as i64);
+            if self.lifted == Some(key) { return; }
+            self.lifted = Some(key);
             let r = item.el.get_bounding_client_rect();
             let bottom = (vv.offset_top() + vv.height()) as f32;
             let covered = r.bottom() as f32 + 8.0 - bottom;

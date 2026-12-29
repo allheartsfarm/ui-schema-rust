@@ -10,8 +10,11 @@ use ui_schema_rust::model::*;
 use ui_schema_rust_engine::model::*;
 use ui_schema_rust_json_schema::model::*;
 
+// typed record R_WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets {
 /// the library's own record WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets {
     pub f_widgetName: Option<V>,
@@ -124,6 +127,7 @@ impl R_WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets {
         { let r = std::rc::Rc::new(r); ui_schema_rust_ds_material::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_WidgetRendererWidgetRenderer_WidgetNameSchemaTypeWidgets }
 
 /// MockWidgets (made once)
 /// @origin @ui-schema/ds-material@0.0.0/tests/MockSchemaProvider.mock.tsx:19#MockWidgets (made once)

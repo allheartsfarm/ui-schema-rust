@@ -19,8 +19,6 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | byteorder-lite | 0.1.0 | Unlicense OR MIT |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 |
 | color | 0.3.3 | Apache-2.0 OR MIT |
-| color_quant | 1.1.0 | MIT |
-| core_maths | 0.1.1 | MIT |
 | crc32fast | 1.5.6 | MIT OR Apache-2.0 |
 | crunchy | 0.2.4 | MIT |
 | data-url | 0.3.2 | MIT OR Apache-2.0 |
@@ -40,13 +38,10 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | float-cmp | 0.9.0 | MIT |
 | foldhash | 0.2.0 | Zlib |
 | font-types | 0.12.7 | MIT OR Apache-2.0 |
-| fontconfig-parser | 0.5.9 | MIT |
-| fontdb | 0.23.0 | MIT |
 | futures-core | 0.3.34 | MIT OR Apache-2.0 |
 | futures-task | 0.3.34 | MIT OR Apache-2.0 |
 | futures-util | 0.3.34 | MIT OR Apache-2.0 |
 | getrandom | 0.4.4 | MIT OR Apache-2.0 |
-| gif | 0.14.2 | MIT OR Apache-2.0 |
 | glifo | 0.3.0 | Apache-2.0 OR MIT |
 | guillotiere | 0.7.0 | MIT/Apache-2.0 |
 | half | 2.7.1 | MIT OR Apache-2.0 |
@@ -54,7 +49,6 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | hashbrown | 0.17.2 | MIT OR Apache-2.0 |
 | hex | 0.4.3 | MIT OR Apache-2.0 |
 | image | 0.25.10 | MIT OR Apache-2.0 |
-| image-webp | 0.2.5 | MIT OR Apache-2.0 |
 | imagesize | 0.14.0 | MIT |
 | imbl | 7.1.0 | MPL-2.0+ |
 | imbl-sized-chunks | 0.2.0 | MPL-2.0+ |
@@ -69,7 +63,6 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | lock_api | 0.4.14 | MIT OR Apache-2.0 |
 | log | 0.4.35 | MIT OR Apache-2.0 |
 | memchr | 2.8.4 | Unlicense OR MIT |
-| memmap2 | 0.9.12 | MIT OR Apache-2.0 |
 | miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 |
 | miniz_oxide | 0.9.1 | MIT OR Zlib OR Apache-2.0 |
 | moxcms | 0.8.2 | BSD-3-Clause OR Apache-2.0 |
@@ -100,7 +93,6 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | resvg | 0.47.0 | Apache-2.0 OR MIT |
 | rgb | 0.8.53 | MIT |
 | roxmltree | 0.21.3 | MIT OR Apache-2.0 |
-| rustybuzz | 0.20.1 | MIT |
 | ryu-js | 1.0.4 | Apache-2.0 OR BSL-1.0 |
 | safe_arch | 0.7.4 | Zlib OR Apache-2.0 OR MIT |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 |
@@ -115,7 +107,6 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | sirocco | 0.4.3 | MIT OR Apache-2.0 |
 | skrifa | 0.44.0 | MIT OR Apache-2.0 |
 | slab | 0.4.12 | MIT |
-| slotmap | 1.1.1 | Zlib |
 | smallvec | 1.16.7 | MIT OR Apache-2.0 |
 | stacker | 0.1.25 | MIT OR Apache-2.0 |
 | strict-num | 0.1.1 | MIT |
@@ -127,18 +118,11 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | tiff | 0.11.3 | MIT |
 | tiny-skia | 0.12.0 | BSD-3-Clause |
 | tiny-skia-path | 0.12.0 | BSD-3-Clause |
-| tinyvec | 1.13.3 | Zlib OR Apache-2.0 OR MIT |
 | tokio | 1.55.1 | MIT |
-| ttf-parser | 0.25.1 | MIT OR Apache-2.0 |
-| unicode-bidi | 0.3.18 | MIT OR Apache-2.0 |
-| unicode-bidi-mirroring | 0.4.0 | MIT/Apache-2.0 |
-| unicode-ccc | 0.4.0 | MIT/Apache-2.0 |
 | unicode-general-category | 1.1.0 | Apache-2.0 |
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | unicode-properties | 0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 |
-| unicode-script | 0.5.9 | MIT OR Apache-2.0 |
 | unicode-segmentation | 1.14.0 | MIT OR Apache-2.0 |
-| unicode-vo | 0.1.0 | MIT/Apache-2.0 |
 | usvg | 0.47.0 | Apache-2.0 OR MIT |
 | uuid | 1.30.0 | Apache-2.0 OR MIT |
 | vello_common | 0.2.0 | Apache-2.0 OR MIT |

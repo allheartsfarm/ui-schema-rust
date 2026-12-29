@@ -71,6 +71,11 @@ const PREFIX_SUFFIX_PADDING: f32 = 2.0;
 ///
 /// ## Usage Examples
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::MaterialInput;
 /// # egui::__run_test_ui(|ui| {
 /// let mut text = String::new();

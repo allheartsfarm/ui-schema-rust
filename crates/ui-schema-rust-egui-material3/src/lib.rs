@@ -22,6 +22,11 @@
 //! ### Basic Usage
 //!
 //! ```rust,ignore
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! use eframe::egui;
 //! use egui_material3::{
 //!     MaterialButton, MaterialCheckbox, MaterialSlider,
@@ -109,6 +114,11 @@
 //! Support for multiple theme modes and contrast levels:
 //!
 //! ```rust,no_run
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! use egui_material3::theme::{get_global_theme, update_window_background, ThemeMode, ContrastLevel};
 //!
 //! // Change theme mode at runtime
@@ -232,6 +242,16 @@
 //!
 //! This crate follows the Material Design 3 specifications and guidelines for consistent,
 //! accessible, and beautiful user interfaces.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+#[cfg(not(any(feature = "egui-0-38", feature = "egui-0-37")))]
+compile_error!("choose an egui line: turn on one of the features egui-0-37, egui-0-38");
+#[cfg(all(any(feature = "egui-0-38"), any(feature = "glow", feature = "spreadsheet", feature = "wayland", feature = "wgpu", feature = "x11")))]
+compile_error!("the features glow, spreadsheet, wayland, wgpu, x11 use egui 0.37 only; turn them off to choose a newer egui line");
+
 
 pub mod a11y;
 pub mod actionsheet;

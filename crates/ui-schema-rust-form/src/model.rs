@@ -42,8 +42,11 @@ pub use crate::off_ui_schema_rust_material_pickers::*;
 #[allow(unused_imports)]
 pub use ui_schema_rust_pro::model::*;
 
+// typed record R_aoscreen_StringNumberInteger {
 /// the library's own record aoscreen_StringNumberInteger (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_aoscreen_StringNumberInteger {
     pub f_string: Option<V>,
@@ -160,8 +163,12 @@ impl R_aoscreen_StringNumberInteger {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_aoscreen_StringNumberInteger }
+// typed record R_useOnDirectedMoveuseOnDirectedMove_OnMove {
 /// the library's own record useOnDirectedMoveuseOnDirectedMove_OnMove (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOnDirectedMoveuseOnDirectedMove_OnMove {
     pub f_onMove: Option<V>,
@@ -266,8 +273,12 @@ impl R_useOnDirectedMoveuseOnDirectedMove_OnMove {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOnDirectedMoveuseOnDirectedMove_OnMove }
+// typed record R_useOnIntentuseOnIntent_OnIntent {
 /// the library's own record useOnIntentuseOnIntent_OnIntent (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOnIntentuseOnIntent_OnIntent {
     pub f_onIntent: Option<V>,
@@ -372,6 +383,7 @@ impl R_useOnIntentuseOnIntent_OnIntent {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOnIntentuseOnIntent_OnIntent }
 
 /// Screen (packages/ao-screen-host/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host@0.0.0/index.tsx:109#Screen

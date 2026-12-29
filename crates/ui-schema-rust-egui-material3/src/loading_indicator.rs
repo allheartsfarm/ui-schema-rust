@@ -21,6 +21,11 @@
 //! a given time is reproducible ([`LoadingIndicator::frame_at`]).
 //!
 //! ```
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! # egui::__run_test_ui(|ui| {
 //! use egui_material3::LoadingIndicator;
 //! ui.add(LoadingIndicator::new());

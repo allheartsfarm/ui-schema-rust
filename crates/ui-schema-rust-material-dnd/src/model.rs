@@ -4,6 +4,8 @@
 use crate::rt::*;
 use crate::adapters;
 #[allow(unused_imports)]
+pub use ui_schema_rust_kit_dnd::model::R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue;
+#[allow(unused_imports)]
 pub use ui_schema_rust_ds_material::model::*;
 #[allow(unused_imports)]
 pub use ui_schema_rust_kit_dnd::model::*;
@@ -12,8 +14,11 @@ pub use ui_schema_rust_engine::model::*;
 #[allow(unused_imports)]
 pub use ui_schema_rust::model::*;
 
+// typed record R_AreaRendererAreaRendererBase_PaddingDisplayAlignItems {
 /// the library's own record AreaRendererAreaRendererBase_PaddingDisplayAlignItems (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_AreaRendererAreaRendererBase_PaddingDisplayAlignItems {
     pub f_padding: Option<V>,
@@ -138,8 +143,12 @@ impl R_AreaRendererAreaRendererBase_PaddingDisplayAlignItems {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_AreaRendererAreaRendererBase_PaddingDisplayAlignItems }
+// typed record R_DragDropAreaDragDropAreaBase {
 /// the library's own record DragDropAreaDragDropAreaBase (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_DragDropAreaDragDropAreaBase {
 
@@ -244,122 +253,12 @@ impl R_DragDropAreaDragDropAreaBase {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
-/// the library's own record DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue (typed regions): declared keys as fields, the rest in extra
-#[derive(Clone)]
-#[repr(C)]
-pub struct R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-    pub f_storeKeys: Option<V>,
-    pub f_type: Option<V>,
-    pub f_itemValue: Option<V>,
-    pub extra: Vec<(std::rc::Rc<str>, V)>,
-    /// the keys in the order they were set: a declared key by its place (below 3), an extra key by 3 + its place
-    pub order: std::rc::Rc<[u16]>,
-    /// the plain object this record answers as, made the first time something general asks for it (a record is never
-    /// changed after it is made and its identity is never seen, so one object serves every asker)
-    pub view: std::cell::OnceCell<V>,
-}
-impl Default for R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-    // (the empty key order is one shared list: a record made empty allocates nothing for it)
-    fn default() -> Self { R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue { f_storeKeys: None, f_type: None, f_itemValue: None, extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() } }
-}
-impl R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-    pub const KEYS: [&'static str; 3] = ["storeKeys", "type", "itemValue"];
-    /// a fresh view of this record holds its parts once more than the record does, and nothing else holds them through
-    /// it: false when a field holds another record, whose own view (kept in that record) the caller may still reach
-    pub const LENDS: bool = true;
-    fn field_v(&self, i: usize) -> Option<V> {
-        match i {
-            0 => self.f_storeKeys.as_ref().map(|x| (*x).clone()),
-            1 => self.f_type.as_ref().map(|x| (*x).clone()),
-            2 => self.f_itemValue.as_ref().map(|x| (*x).clone()),
-            _ => None,
-        }
-    }
-    /// a key read by its text (a key the code computes, or one the types don't declare)
-    pub fn get_dyn(&self, k: &str) -> V {
-        if let Some(i) = Self::KEYS.iter().position(|x| *x == k) { return self.field_v(i).unwrap_or(V::Undef); }
-        self.extra.iter().find(|(x, _)| &**x == k).map_or(V::Undef, |(_, v)| v.clone())
-    }
-    pub fn set_extra(&mut self, k: &str, v: V) {
-        if let Some(i) = self.extra.iter().position(|(x, _)| &**x == k) { self.extra[i].1 = v; return; }
-        self.extra.push((crate::rt::key_text(k), v));
-        self.order = crate::rt::order_add(&self.order, &[(3 + self.extra.len() - 1) as u16]);
-    }
-    /// the record as a plain object, its keys in the order they were set (a new object each time: the model proved
-    /// its identity is never seen)
-    pub fn to_v(self: &std::rc::Rc<Self>) -> V {
-        if let Some(v) = self.view.get() { return v.clone(); }
-        let v = self.view.get_or_init(|| self.make_view()).clone();
-        crate::rt::view_back_put(&v, self.clone());
-        v
-    }
-    pub fn make_view(&self) -> V {
-        // the keys of one order are one shared list (objects of one shape share their keys, as the runtime's spreads do)
-        if self.extra.is_empty() {
-            thread_local! { static K: std::cell::RefCell<Option<(std::rc::Rc<[u16]>, Vec<u16>, std::rc::Rc<Vec<std::rc::Rc<str>>>)>> = std::cell::RefCell::new(None); }
-            let mut vals: Vec<V> = Vec::with_capacity(self.order.len()); let mut have: Vec<u16> = Vec::with_capacity(self.order.len());
-            for &c in self.order.iter() { if let Some(v) = self.field_v(c as usize) { vals.push(v); have.push(c); } }
-            let keys = K.with(|k| {
-                let mut k = k.borrow_mut();
-                if let Some((o, h, ks)) = &*k { if std::rc::Rc::ptr_eq(o, &self.order) && *h == have { return ks.clone(); } }
-                let ks: std::rc::Rc<Vec<std::rc::Rc<str>>> = std::rc::Rc::new(have.iter().map(|&c| crate::rt::lit_key(Self::KEYS[c as usize])).collect());
-                *k = Some((self.order.clone(), have.clone(), ks.clone()));
-                ks
-            });
-            return crate::rt::obj_shared(&keys, vals);
-        }
-        let mut kv: Vec<(std::rc::Rc<str>, V)> = Vec::with_capacity(self.order.len());
-        for &c in self.order.iter() {
-            let c = c as usize;
-            if c < 3 { if let Some(v) = self.field_v(c) { kv.push((crate::rt::lit_key(Self::KEYS[c]), v)); } }
-            else if let Some((k, v)) = self.extra.get(c - 3) { kv.push((k.clone(), v.clone())); }
-        }
-        crate::rt::obj_of(kv)
-    }
-    /// a plain object read as this record: None for anything else (a class instance, an object with accessors or a
-    /// prototype, a declared key holding a value of another kind), which takes the general path
-    pub fn from_v(v: &V) -> Option<std::rc::Rc<Self>> {
-        // a view this record (or one like it) made, read back: the record itself
-        if let Some(r) = crate::rt::view_back_get::<Self>(v) { return Some(r); }
-        let V::Obj(o) = v else { return None };
-        let o = o.try_borrow().ok()?;
-        if o.class.is_some() || o.proto.is_some() || o.pobj.is_some() || !o.getters.is_empty() || o.class_of.is_some() || o.proto_of.is_some() { return None; }
-        let mut r = Self::default();
-        // one key list read before: its field codes and order are kept (objects of one shape share their key list)
-        thread_local! { static LAST: std::cell::RefCell<Vec<Option<(std::rc::Rc<Vec<std::rc::Rc<str>>>, std::rc::Rc<[u16]>, std::rc::Rc<[u16]>)>>> = std::cell::RefCell::new(vec![None; 64]); }
-        let slot = |kr: &std::rc::Rc<Vec<std::rc::Rc<str>>>| (std::rc::Rc::as_ptr(kr) as usize >> 4) & 63;
-        let known = o.keys.rc().and_then(|kr| LAST.with(|l| l.borrow()[slot(kr)].as_ref().filter(|(k, _, _)| std::rc::Rc::ptr_eq(k, kr)).map(|(_, c, ord)| (c.clone(), ord.clone()))));
-        if let Some((codes, ord)) = known {
-            for (&c, x) in codes.iter().zip(&o.vals) {
-                match c {
-                    0 => { r.f_storeKeys = Some(x.clone()); }
-                    1 => { r.f_type = Some(x.clone()); }
-                    2 => { r.f_itemValue = Some(x.clone()); }
-                    _ => {}
-                }
-            }
-            r.order = ord;
-            let _ = r.view.set(v.clone());
-            let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone());
-            return Some(r);
-        }
-        let mut order: Vec<u16> = Vec::with_capacity(o.keys.len());
-        for (k, x) in o.keys.iter().zip(&o.vals) {
-            match Self::KEYS.iter().position(|y| *y == &**k) {
-                Some(0) => { r.f_storeKeys = Some(x.clone()); order.push(0); }
-                Some(1) => { r.f_type = Some(x.clone()); order.push(1); }
-                Some(2) => { r.f_itemValue = Some(x.clone()); order.push(2); }
-                _ => { r.extra.push((k.clone(), x.clone())); order.push((3 + r.extra.len() - 1) as u16); }
-            }
-        }
-        r.order = crate::rt::order_shared(order);
-        let _ = r.view.set(v.clone());
-        if r.extra.is_empty() { if let Some(kr) = o.keys.rc() { LAST.with(|l| l.borrow_mut()[slot(kr)] = Some((kr.clone(), o.keys.iter().map(|k| Self::KEYS.iter().position(|y| *y == &**k).unwrap_or(0) as u16).collect(), r.order.clone()))); } }
-        { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
-    }
-}
+// typed record R_DragDropAreaDragDropAreaBase }
+// typed record R_DropAreaDropAreaBase {
 /// the library's own record DropAreaDropAreaBase (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_DropAreaDropAreaBase {
 
@@ -464,8 +363,12 @@ impl R_DropAreaDropAreaBase {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_DropAreaDropAreaBase }
+// typed record R_DropAreaDropAreaBase_StoreKeysTypeItemValue {
 /// the library's own record DropAreaDropAreaBase_StoreKeysTypeItemValue (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_DropAreaDropAreaBase_StoreKeysTypeItemValue {
     pub f_storeKeys: Option<V>,
@@ -578,8 +481,12 @@ impl R_DropAreaDropAreaBase_StoreKeysTypeItemValue {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_DropAreaDropAreaBase_StoreKeysTypeItemValue }
+// typed record R_SortableListItemSortableListItemBase_PaddingDisplayAlignItems {
 /// the library's own record SortableListItemSortableListItemBase_PaddingDisplayAlignItems (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_SortableListItemSortableListItemBase_PaddingDisplayAlignItems {
     pub f_padding: Option<V>,
@@ -704,8 +611,12 @@ impl R_SortableListItemSortableListItemBase_PaddingDisplayAlignItems {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_SortableListItemSortableListItemBase_PaddingDisplayAlignItems }
+// typed record R_SortableListSortableListBase {
 /// the library's own record SortableListSortableListBase (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_SortableListSortableListBase {
 
@@ -810,8 +721,12 @@ impl R_SortableListSortableListBase {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_SortableListSortableListBase }
+// typed record R_SortableListSortableListBase_StoreKeysTypeItemValue {
 /// the library's own record SortableListSortableListBase_StoreKeysTypeItemValue (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_SortableListSortableListBase_StoreKeysTypeItemValue {
     pub f_storeKeys: Option<V>,
@@ -924,8 +839,12 @@ impl R_SortableListSortableListBase_StoreKeysTypeItemValue {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_SortableListSortableListBase_StoreKeysTypeItemValue }
+// typed record R_useDraggableuseDraggable_IsOverCanDropDrop {
 /// the library's own record useDraggableuseDraggable_IsOverCanDropDrop (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useDraggableuseDraggable_IsOverCanDropDrop {
     pub f_isOver: Option<V>,
@@ -1058,8 +977,12 @@ impl R_useDraggableuseDraggable_IsOverCanDropDrop {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useDraggableuseDraggable_IsOverCanDropDrop }
+// typed record R_useOnDirectedMoveuseOnDirectedMove_LevelContainerIsParent {
 /// the library's own record useOnDirectedMoveuseOnDirectedMove_LevelContainerIsParent (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOnDirectedMoveuseOnDirectedMove_LevelContainerIsParent {
     pub f_level: Option<V>,
@@ -1172,8 +1095,12 @@ impl R_useOnDirectedMoveuseOnDirectedMove_LevelContainerIsParent {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOnDirectedMoveuseOnDirectedMove_LevelContainerIsParent }
+// typed record R_useOnDirectedMoveuseOnDirectedMove_StoreKeysScopesType_2 {
 /// the library's own record useOnDirectedMoveuseOnDirectedMove_StoreKeysScopesType_2 (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOnDirectedMoveuseOnDirectedMove_StoreKeysScopesType_2 {
     pub f_storeKeys: Option<V>,
@@ -1290,6 +1217,7 @@ impl R_useOnDirectedMoveuseOnDirectedMove_StoreKeysScopesType_2 {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOnDirectedMoveuseOnDirectedMove_StoreKeysScopesType_2 }
 
 /// typed entry of DndBlocksRenderer_DndBlocksRendererBase (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]

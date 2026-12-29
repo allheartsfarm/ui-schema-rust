@@ -24,7 +24,7 @@ lazy_static::lazy_static! {
 /// # Errors
 /// When the markup does not parse or the image cannot be encoded, and
 /// always without the `svg` feature.
-#[cfg(feature = "svg")]
+#[cfg(feature = "svg-shapes")]
 pub fn svg_to_png_bytes(svg_data: &str) -> Result<Vec<u8>, String> {
     use resvg::{
         tiny_skia::Pixmap,
@@ -69,7 +69,7 @@ pub fn svg_to_png_bytes(svg_data: &str) -> Result<Vec<u8>, String> {
 /// # Errors
 /// Always: this build has no SVG rasteriser. Enable the `svg` feature of
 /// egui-material3 to render SVG.
-#[cfg(not(feature = "svg"))]
+#[cfg(not(feature = "svg-shapes"))]
 pub fn svg_to_png_bytes(_svg_data: &str) -> Result<Vec<u8>, String> {
     Err("SVG rendering needs the `svg` feature of egui-material3".to_string())
 }
@@ -167,7 +167,7 @@ fn decode_png_limited(png_bytes: &[u8]) -> Result<image::DynamicImage, String> {
         .map_err(|e| format!("Failed to decode PNG: {}", e))
 }
 
-#[cfg(all(test, feature = "svg"))]
+#[cfg(all(test, feature = "svg-shapes"))]
 mod tests {
     use super::*;
 

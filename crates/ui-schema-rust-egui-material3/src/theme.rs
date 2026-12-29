@@ -17,6 +17,11 @@
 //! # Basic Usage
 //!
 //! ```rust,no_run
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! use egui_material3::theme::{
 //!     setup_google_fonts, setup_local_fonts, setup_local_theme,
 //!     load_fonts, load_themes, update_window_background
@@ -1513,6 +1518,11 @@ pub fn load_fonts<C: ContextRef>(ctx: C) {
 ///
 /// # Example
 /// ```rust,ignore
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// // During app initialization in eframe::run_native
 /// setup_local_theme(Some("my-theme.json"));
 /// load_themes();
@@ -1675,6 +1685,11 @@ pub fn detect_os_theme() -> ThemeMode {
 ///
 /// # Example
 /// ```rust,no_run
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// use egui_material3::theme::{apply_theme, ThemeMode};
 /// # let egui_ctx = egui::Context::default();
 ///
@@ -1803,7 +1818,15 @@ where
     visuals.panel_fill = surface;
     visuals.faint_bg_color = surface_container_low;
     visuals.extreme_bg_color = surface_container_lowest;
-    visuals.code_bg_color = surface_container_highest;
+    // ao patch (egui-0-38): egui 0.38 moved code_bg_color into Visuals::code
+    #[cfg(feature = "since-egui-0-38")]
+    {
+        visuals.code.bg_color = surface_container_highest;
+    }
+    #[cfg(not(feature = "since-egui-0-38"))]
+    {
+        visuals.code_bg_color = surface_container_highest;
+    }
 
     // === Text colors ===
     visuals.override_text_color = Some(on_surface);

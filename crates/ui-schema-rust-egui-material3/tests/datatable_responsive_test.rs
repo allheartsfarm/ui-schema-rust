@@ -6,6 +6,12 @@
     clippy::assertions_on_constants,
     clippy::field_reassign_with_default
 )]
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+
 /// Test: DataTable responsive design for small screens
 ///
 /// Verifies that tables automatically scale fonts and padding based on width:

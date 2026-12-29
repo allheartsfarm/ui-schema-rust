@@ -471,6 +471,28 @@ pub fn element(ty: V, lit: &[(&'static str, V)], kids: &[V], text: &str) -> R {
 }
 /// [...list] where the copy is only read and copied again (a list proven never written after it is made): the list
 /// itself, shared; anything else is copied as loop_port does
+/// A walk (reduce, some, every, find, forEach) given a function made at the call, `xs.reduce((a, t) => ..., init)`: over
+/// a plain array, a loop that calls the function's code straight with its captured values, as Array.prototype does (the
+/// length taken at the start, an item gone since ends the walk, the array handed as the last argument), so no function
+/// value is made and no method looked up by name; any other receiver gets the function value and the general call
+pub fn walk_direct(id: &str, recv: &V, f: crate::rt::ProcFn, bound: &[V], rest: &[V], text: &str) -> R {
+    if let (V::Arr(l), false) = (recv, crate::rt::reads_tracked()) {
+        let len = l.borrow().len();
+        let item = |i: usize| l.borrow().get(i).cloned();
+        let idx = |i: usize| V::Num(i as f64);
+        match (id, rest.len()) {
+            ("immutable.reduce", 1) => { let mut acc = rest[0].clone(); for i in 0..len { let Some(x) = item(i) else { break }; acc = f(bound, &[acc, x, idx(i), recv.clone()])?; } return Ok(acc); }
+            ("immutable.some", 0) => { for i in 0..len { let Some(x) = item(i) else { break }; if crate::rt::truthy(&f(bound, &[x, idx(i), recv.clone()])?) { return Ok(V::Bool(true)); } } return Ok(V::Bool(false)); }
+            ("immutable.every", 0) => { for i in 0..len { let Some(x) = item(i) else { break }; if !crate::rt::truthy(&f(bound, &[x, idx(i), recv.clone()])?) { return Ok(V::Bool(false)); } } return Ok(V::Bool(true)); }
+            ("immutable.find", 0) => { for i in 0..len { let x = item(i).unwrap_or(V::Undef); if crate::rt::truthy(&f(bound, &[x.clone(), idx(i), recv.clone()])?) { return Ok(x); } } return Ok(V::Undef); }
+            ("immutable.forEach", 0) => { for i in 0..len { let Some(x) = item(i) else { break }; f(bound, &[x, idx(i), recv.clone()])?; } return Ok(V::Undef); }
+            _ => {}
+        }
+    }
+    let mut args = Vec::with_capacity(2 + rest.len());
+    args.push(recv.clone()); args.push(crate::rt::proc_value(f, bound.to_vec(), "")); args.extend(rest.iter().cloned());
+    lib_method(id, &args, text)
+}
 pub fn items_shared(args: &[V], text: &str) -> R { if let [x @ V::Arr(_)] = args { return Ok(x.clone()); } loop_port("items", args, text) }
 /// if (!m.has(k)) m.set(k, []); m.get(k).push(x): one look-up in a JavaScript Map (the key's list made with x in it,
 /// or x pushed onto the list there); anything else the three steps as written. Answers push's answer, the new length

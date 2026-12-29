@@ -1,5 +1,11 @@
 //! State layers show on transparent containers: a hovered text button
 //! paints a translucent layer where it used to paint nothing (#18).
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+
 
 use egui::{epaint::Shape as PaintShape, Color32, Pos2};
 use egui_material3::{MaterialButton, MaterialTheme};

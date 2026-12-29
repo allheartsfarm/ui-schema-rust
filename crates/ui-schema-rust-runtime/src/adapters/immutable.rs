@@ -279,6 +279,10 @@ fn prep_of(c: &Coll) -> Option<&Prep> {
 }
 /// the written keys a map holds, when every slot up to `top` was known as it was prepared
 #[inline]
+/// the prepared form's held slots and how many slots it knows (rt::SkipFirst)
+pub fn held_and_known(c: &Coll) -> Option<(u128, u8)> { let p = prep_of(c)?; Some((p.held, p.known)) }
+/// whether reads are being recorded (rt::SkipFirst asks once per loop)
+pub fn reads_active_any() -> bool { crate::adapters::reads::active() }
 pub fn slots_held(c: &Coll, top: u8) -> Option<u128> { let p = prep_of(c)?; if top < p.known { Some(p.held) } else { None } }
 /// a read by a written key's slot: Some(the value or None) when the prepared form answers it
 #[inline]

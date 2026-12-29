@@ -113,11 +113,25 @@ impl SymbolStyle {
     }
 }
 
+// ao patch (material-icon-subset): with `icon-subset` the faces come from the build's subset copies
+#[cfg(feature = "icon-subset")]
+macro_rules! symbol_face {
+    ($f:literal) => {
+        include_bytes!(concat!(env!("OUT_DIR"), "/icon_subset/", $f))
+    };
+}
+#[cfg(not(feature = "icon-subset"))]
+macro_rules! symbol_face {
+    ($f:literal) => {
+        include_bytes!(concat!("../resources/fonts/", $f))
+    };
+}
+
 #[cfg(not(feature = "fonts-as-files"))]
 fn outlined_faces() -> Option<[&'static [u8]; 2]> {
     Some([
-        include_bytes!("../resources/fonts/MaterialSymbolsOutlined-Fill0.ttf"),
-        include_bytes!("../resources/fonts/MaterialSymbolsOutlined-Fill1.ttf"),
+        symbol_face!("MaterialSymbolsOutlined-Fill0.ttf"),
+        symbol_face!("MaterialSymbolsOutlined-Fill1.ttf"),
     ])
 }
 
@@ -129,8 +143,8 @@ fn outlined_faces() -> Option<[&'static [u8]; 2]> {
 #[cfg(feature = "symbols_rounded")]
 fn rounded_faces() -> Option<[&'static [u8]; 2]> {
     Some([
-        include_bytes!("../resources/fonts/MaterialSymbolsRounded-Fill0.ttf"),
-        include_bytes!("../resources/fonts/MaterialSymbolsRounded-Fill1.ttf"),
+        symbol_face!("MaterialSymbolsRounded-Fill0.ttf"),
+        symbol_face!("MaterialSymbolsRounded-Fill1.ttf"),
     ])
 }
 
@@ -142,8 +156,8 @@ fn rounded_faces() -> Option<[&'static [u8]; 2]> {
 #[cfg(feature = "symbols_sharp")]
 fn sharp_faces() -> Option<[&'static [u8]; 2]> {
     Some([
-        include_bytes!("../resources/fonts/MaterialSymbolsSharp-Fill0.ttf"),
-        include_bytes!("../resources/fonts/MaterialSymbolsSharp-Fill1.ttf"),
+        symbol_face!("MaterialSymbolsSharp-Fill0.ttf"),
+        symbol_face!("MaterialSymbolsSharp-Fill1.ttf"),
     ])
 }
 

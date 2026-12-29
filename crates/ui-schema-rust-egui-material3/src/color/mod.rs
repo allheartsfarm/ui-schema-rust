@@ -18,6 +18,11 @@
 //!    level (-1..1, continuous) and kept apart from its partner role.
 //!
 //! ```
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! use egui::Color32;
 //! use egui_material3::color::Variant;
 //! use egui_material3::tokens::{ColorRole, ColorScheme};
@@ -30,6 +35,11 @@
 //! To draw with it, put it in the context's [`MaterialTheme`]:
 //!
 //! ```
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! # let ctx = egui::Context::default();
 //! use egui_material3::color::Variant;
 //! use egui_material3::MaterialTheme;

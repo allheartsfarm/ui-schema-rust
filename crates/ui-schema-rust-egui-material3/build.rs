@@ -6,6 +6,9 @@ use std::path::{Path, PathBuf};
 
 type BuildResult<T = ()> = Result<T, Box<dyn Error>>;
 
+#[path = "build_icon_subset.rs"]
+mod icon_subset;
+
 /// Set to `1` to let the build download missing SVG assets from GitHub.
 /// Without it the build never touches the network.
 const DOWNLOAD_ENV: &str = "EGUI_MATERIAL3_DOWNLOAD_SVG";
@@ -81,6 +84,9 @@ fn main() -> BuildResult {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-env-changed={DOWNLOAD_ENV}");
     println!("cargo:rerun-if-env-changed=DOCS_RS");
+    if env::var("CARGO_FEATURE_ICON_SUBSET").is_ok() {
+        icon_subset::run(&manifest_dir, &out_dir)?;
+    }
 
     for collection in &COLLECTIONS {
         let feature = format!("CARGO_FEATURE_SVG_{}", collection.name.to_uppercase());

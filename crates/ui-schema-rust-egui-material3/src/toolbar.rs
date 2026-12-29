@@ -318,6 +318,11 @@ pub fn scroll_area_offset(ctx: &egui::Context, id: Id) -> f32 {
 /// shown in `ui`, for the app bars' and toolbars' `scroll_area` hooks.
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::{scroll_area_id, MaterialTopAppBar, TopAppBarScrollBehavior};
 ///
@@ -367,6 +372,11 @@ pub enum ToolbarElevation {
 ///
 /// # Example
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::{toolbar, MaterialButton, icon_button_standard};
 ///
@@ -426,6 +436,11 @@ impl<'a> MaterialToolbar<'a> {
     /// Adds a widget.
     ///
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # egui::__run_test_ui(|ui| {
     /// use egui_material3::{toolbar, MaterialButton};
     ///
@@ -446,6 +461,11 @@ impl<'a> MaterialToolbar<'a> {
     /// Adds a closure that draws an item.
     ///
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # egui::__run_test_ui(|ui| {
     /// use egui_material3::{toolbar, icon_button_standard};
     ///
@@ -465,6 +485,11 @@ impl<'a> MaterialToolbar<'a> {
     /// Lays out the items after this one from the end of the toolbar.
     ///
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # egui::__run_test_ui(|ui| {
     /// use egui_material3::{toolbar, MaterialButton};
     ///
@@ -520,6 +545,11 @@ impl<'a> MaterialToolbar<'a> {
     /// Picks the container's surface role (default `surfaceContainer`).
     ///
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # egui::__run_test_ui(|ui| {
     /// use egui_material3::{toolbar, ToolbarElevation};
     ///
@@ -650,6 +680,11 @@ impl Widget for MaterialToolbar<'_> {
 /// [`MaterialToolbar::new`].
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::{toolbar, MaterialButton, icon_button_standard};
 ///

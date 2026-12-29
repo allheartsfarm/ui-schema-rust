@@ -637,6 +637,15 @@ fn hostless_global(g: &str) -> Option<V> {
                 ("clear", native(move |_| { d.borrow_mut().clear(); Ok(V::Undef) })),
             ])
         }
+        // the language's own globals read as values (options.now ?? Date.now, JSON, Math ...): the runtime's own, as
+        // a host would hand over its own; performance.now is the same clock as Date.now
+        "Date" | "Math" | "Number" | "Object" | "Symbol" | "Array" | "JSON" | "String" | "Boolean" | "BigInt"
+        | "isNaN" | "parseFloat" => crate::adapters::js::global_value(g),
+        // the global constants (isFloating() ? Infinity : 8)
+        "Infinity" => n(f64::INFINITY),
+        "NaN" => n(f64::NAN),
+        "undefined" => return Some(V::Undef),
+        "performance" => obj(vec![("now", native(|_| Ok(n(clock_ms())))), ("timeOrigin", n(0.0))]),
         "location" => obj(vec![("href", s("app:/")), ("origin", s("app:")), ("protocol", s("app:")), ("host", s("")), ("hostname", s("")), ("pathname", s("/")), ("search", s("")), ("hash", s(""))]),
         "navigator" => obj(vec![("language", s("en-US")), ("languages", arr(vec![s("en-US")])), ("userAgent", s("ui-schema-rust")), ("onLine", V::Bool(true))]),
         "document" => obj(vec![]),
@@ -804,6 +813,11 @@ fn live_target(target: &str, args: &[V]) -> Option<R> {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod hostless_tests {
     use super::*;
+    /// the language's and the platform's globals a translated library reads as values (port js.global.X / js.value.X)
+    const STANDARD_GLOBALS: &[&str] = &["Date", "Math", "Number", "Object", "Symbol", "Array", "JSON", "String", "Boolean", "BigInt",
+        "isNaN", "parseFloat", "Infinity", "NaN", "performance",
+        "setTimeout", "clearTimeout", "setInterval", "clearInterval", "queueMicrotask", "requestAnimationFrame", "cancelAnimationFrame",
+        "localStorage", "sessionStorage", "location", "navigator", "window", "globalThis", "self"];
     #[test]
     fn clock_and_timers_without_a_host() {
         let now = match host_global("Date.now", &[]) { Ok(V::Num(x)) => x, _ => panic!("Date.now gave no number") };
@@ -831,6 +845,18 @@ mod hostless_tests {
         assert!(matches!(host_global("__global.typeof", &[s("setTimeout")]), Ok(V::Str(t)) if &*t == "function"));
         assert!(matches!(host_global("Math.random", &[]), Ok(V::Num(x)) if (0.0..1.0).contains(&x)));
         assert!(host_global("port", &[s("some-lib.fn")]).is_err());
+        // the language's globals read as values, never undefined: Dockview's dismissable layer reads options.now ?? Date.now
+        let date_now = property(&get("Date"), &s("now")).unwrap_or(V::Undef);
+        assert!(matches!(call(&date_now, &[]), Ok(V::Num(x)) if (x - clock_ms()).abs() < 5_000.0));
+        assert!(matches!(call(&property(&get("performance"), &s("now")).unwrap_or(V::Undef), &[]), Ok(V::Num(_))));
+        assert!(matches!(call(&property(&get("Math"), &s("floor")).unwrap_or(V::Undef), &[n(2.5)]), Ok(V::Num(x)) if x == 2.0));
+        // every standard global a library may read as a value is there without a host (a silent undefined turns
+        // `a ?? Date.now` into a throw and `x > Infinity` into false)
+        for g in STANDARD_GLOBALS {
+            assert!(!matches!(host_global("__global.get", &[s(g)]), Ok(V::Undef) | Err(_)), "{g} reads as undefined without a host");
+        }
+        assert!(matches!(get("Infinity"), V::Num(x) if x == f64::INFINITY));
+        assert!(matches!(get("NaN"), V::Num(x) if x.is_nan()));
         // a window holding the timers, a location and a localStorage kept for the run
         let w = get("window");
         assert!(matches!(host_global("__global.typeof", &[s("window")]), Ok(V::Str(t)) if &*t == "object"));

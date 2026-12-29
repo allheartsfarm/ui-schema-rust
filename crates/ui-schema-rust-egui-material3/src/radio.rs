@@ -57,6 +57,11 @@ const DENSE_REDUCTION: f32 = 8.0;
 /// Material Design 3 radio button.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::MaterialRadio;
 /// # egui::__run_test_ui(|ui| {
 /// let mut selected = Some(0);
@@ -88,6 +93,11 @@ pub struct MaterialRadio<'a, T: PartialEq + Clone> {
 /// A set of radio buttons, one selected, with a single tab stop.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::MaterialRadioGroup;
 /// # egui::__run_test_ui(|ui| {
 /// let mut selected = Some(0);
@@ -442,6 +452,11 @@ pub enum ListTileControlAffinity {
 /// A list item with a radio button; the whole tile selects.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::RadioListTile;
 /// # egui::__run_test_ui(|ui| {
 /// let mut selected = Some(0);

@@ -9,6 +9,12 @@
 //! auto-dismiss (WP-13): timing under simulated time, write-back of the
 //! visibility flag, token geometry and colours, AccessKit roles, hover
 //! delay, persistence, and snapshots in light and dark.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+
 
 mod support;
 

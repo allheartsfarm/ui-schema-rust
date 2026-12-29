@@ -14,6 +14,11 @@ impl<'a> MaterialList<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let list = MaterialList::new();
@@ -44,6 +49,11 @@ impl<'a> MaterialList<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// # egui::__run_test_ui(|ui| {
@@ -63,6 +73,11 @@ impl<'a> MaterialList<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let list = MaterialList::new().dividers(false); // No dividers
@@ -81,6 +96,11 @@ impl<'a> MaterialList<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let list = MaterialList::new()
@@ -105,6 +125,11 @@ impl<'a> MaterialList<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let list = MaterialList::new()
@@ -128,6 +153,11 @@ impl<'a> MaterialList<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let list = MaterialList::new()
@@ -148,6 +178,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("My List Item");
@@ -248,6 +283,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -267,6 +307,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -287,6 +332,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -307,6 +357,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -327,6 +382,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -346,6 +406,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -366,6 +431,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -393,6 +463,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -413,6 +488,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -432,6 +512,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -449,6 +534,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -466,6 +556,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -483,6 +578,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -500,6 +600,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -517,6 +622,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -534,6 +644,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -551,6 +666,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -568,6 +688,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -588,6 +713,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -608,6 +738,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -628,6 +763,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -648,6 +788,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -669,6 +814,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -686,6 +836,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item")
@@ -714,6 +869,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let item = ListItem::new("Item with drawer")
@@ -741,6 +901,11 @@ impl<'a> ListItem<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{ListItem, MaterialList, ListTileStyle, ListTileTitleAlignment, VisualDensity};
     /// # use egui::Color32;
     /// let has_details = true;

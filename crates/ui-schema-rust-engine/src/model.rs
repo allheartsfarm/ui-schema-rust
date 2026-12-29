@@ -6,8 +6,11 @@ use crate::adapters;
 #[allow(unused_imports)]
 pub use ui_schema_rust::model::*;
 
+// typed record R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
 /// the library's own record ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
     pub f_keywordLocation: Option<V>,
@@ -128,8 +131,12 @@ impl R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey }
+// typed record R_ConditionalHandlerConditionalHandler_Validate {
 /// the library's own record ConditionalHandlerConditionalHandler_Validate (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ConditionalHandlerConditionalHandler_Validate {
     pub f_validate: Option<V>,
@@ -234,8 +241,12 @@ impl R_ConditionalHandlerConditionalHandler_Validate {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ConditionalHandlerConditionalHandler_Validate }
+// typed record R_NextPluginmakeNext_IndexNamePlugin {
 /// the library's own record NextPluginmakeNext_IndexNamePlugin (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_NextPluginmakeNext_IndexNamePlugin {
     pub f_index: Option<V>,
@@ -352,8 +363,12 @@ impl R_NextPluginmakeNext_IndexNamePlugin {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_NextPluginmakeNext_IndexNamePlugin }
+// typed record R_NextPluginmakeNext {
 /// the library's own record NextPluginmakeNext (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_NextPluginmakeNext {
 
@@ -458,8 +473,12 @@ impl R_NextPluginmakeNext {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_NextPluginmakeNext }
+// typed record R_RequiredPluginrequiredPlugin_RequiredValidErrors {
 /// the library's own record RequiredPluginrequiredPlugin_RequiredValidErrors (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_RequiredPluginrequiredPlugin_RequiredValidErrors {
     pub f_required: Option<V>,
@@ -580,8 +599,12 @@ impl R_RequiredPluginrequiredPlugin_RequiredValidErrors {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_RequiredPluginrequiredPlugin_RequiredValidErrors }
+// typed record R_SchemaPluginsAdapterschemaPluginsAdapterBuilder_ResourceBindingNext {
 /// the library's own record SchemaPluginsAdapterschemaPluginsAdapterBuilder_ResourceBindingNext (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_SchemaPluginsAdapterschemaPluginsAdapterBuilder_ResourceBindingNext {
     pub f_resource: Option<V>,
@@ -694,8 +717,12 @@ impl R_SchemaPluginsAdapterschemaPluginsAdapterBuilder_ResourceBindingNext {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_SchemaPluginsAdapterschemaPluginsAdapterBuilder_ResourceBindingNext }
+// typed record R_UIApischemasLoaded {
 /// the library's own record UIApischemasLoaded (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_UIApischemasLoaded {
 
@@ -800,8 +827,12 @@ impl R_UIApischemasLoaded {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_UIApischemasLoaded }
+// typed record R_buildScopeTreebuildScopeTree_RootIncomplete {
 /// the library's own record buildScopeTreebuildScopeTree_RootIncomplete (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_buildScopeTreebuildScopeTree_RootIncomplete {
     pub f_root: Option<V>,
@@ -910,8 +941,12 @@ impl R_buildScopeTreebuildScopeTree_RootIncomplete {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_buildScopeTreebuildScopeTree_RootIncomplete }
+// typed record R_getValuesgetValues_ValueInternalValue {
 /// the library's own record getValuesgetValues_ValueInternalValue (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_getValuesgetValues_ValueInternalValue {
     pub f_value: Option<V>,
@@ -1020,8 +1055,12 @@ impl R_getValuesgetValues_ValueInternalValue {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_getValuesgetValues_ValueInternalValue }
+// typed record R_storeBuildScopeTreestoreBuildScopeTree_IncompleteStore {
 /// the library's own record storeBuildScopeTreestoreBuildScopeTree_IncompleteStore (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_storeBuildScopeTreestoreBuildScopeTree_IncompleteStore {
     pub f_incomplete: Option<V>,
@@ -1130,8 +1169,12 @@ impl R_storeBuildScopeTreestoreBuildScopeTree_IncompleteStore {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_storeBuildScopeTreestoreBuildScopeTree_IncompleteStore }
+// typed record R_useSchemaNetworkRefuseSchemaNetworkRef_GetSchemaLoadSchema {
 /// the library's own record useSchemaNetworkRefuseSchemaNetworkRef_GetSchemaLoadSchema (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useSchemaNetworkRefuseSchemaNetworkRef_GetSchemaLoadSchema {
     pub f_getSchema: Option<V>,
@@ -1240,8 +1283,12 @@ impl R_useSchemaNetworkRefuseSchemaNetworkRef_GetSchemaLoadSchema {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useSchemaNetworkRefuseSchemaNetworkRef_GetSchemaLoadSchema }
+// typed record R_useSchemaRefuseSchemaRef_SchemaRefsPending {
 /// the library's own record useSchemaRefuseSchemaRef_SchemaRefsPending (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useSchemaRefuseSchemaRef_SchemaRefsPending {
     pub f_schema: Option<V>,
@@ -1350,6 +1397,7 @@ impl R_useSchemaRefuseSchemaRef_SchemaRefsPending {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useSchemaRefuseSchemaRef_SchemaRefsPending }
 
 /// typed entry of UIMeta_UIMetaProvider (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
@@ -3628,7 +3676,7 @@ pub fn t_UIStore_addNestKey(bound: &[V], a_0: &std::rc::Rc<str>, a_1: &V) -> R {
     }
     let mut v_maxI = crate::rt::Lv::of((match (&*v_t_2,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", &*v_t_2, &n(1.0_f64))? }));
     let mut v_port_3 = crate::rt::Lv::of(adapters::port("immutable.List", &[arr(vec![(*v_storeKeysNestedKey).clone()])], "List")?);
-    return Ok((adapters::lib_method("immutable.reduce", &[(*v_storeKeys).clone(), proc_value(p_UIStore_addNestKey_lambda_59, vec![v_maxI.clone(), (*v_storeKeysNestedKey).clone()], ""), v_port_3.clone()], "")?));
+    return Ok((adapters::walk_direct("immutable.reduce", &(*v_storeKeys).clone(), p_UIStore_addNestKey_lambda_59, &[v_maxI.clone(), (*v_storeKeysNestedKey).clone()], &[v_port_3.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -3645,7 +3693,7 @@ pub fn p_UIStore_addNestKey(bound: &[V], args: &[V]) -> R {
     }
     let mut v_maxI = crate::rt::Lv::of((match (&*v_t_2,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) - 1.0_f64)), _ => arith("sub", &*v_t_2, &n(1.0_f64))? }));
     let mut v_port_3 = crate::rt::Lv::of(adapters::port("immutable.List", &[arr(vec![(*v_storeKeysNestedKey).clone()])], "List")?);
-    return Ok((adapters::lib_method("immutable.reduce", &[(*v_storeKeys).clone(), proc_value(p_UIStore_addNestKey_lambda_59, vec![v_maxI.clone(), (*v_storeKeysNestedKey).clone()], ""), v_port_3.clone()], "")?));
+    return Ok((adapters::walk_direct("immutable.reduce", &(*v_storeKeys).clone(), p_UIStore_addNestKey_lambda_59, &[v_maxI.clone(), (*v_storeKeysNestedKey).clone()], &[v_port_3.clone()], "")?));
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -4550,7 +4598,7 @@ pub fn p_useSchemaCombine_handleSchemaCombine(bound: &[V], args: &[V]) -> R {
     let _ = put(&*v_scope_1, &crate::lit!("schema"), (*v_schema).clone()).map(|_| V::Null)?;
     let mut v_allOf = crate::rt::Lv::of((adapters::im_get_slot(&(member_lit(&*v_scope_1, "schema")?), crate::slot!("allOf"), &crate::lit!("allOf"), "schema.get")?));
     if (truthy(&*v_allOf)) {
-        crate::rt::put_v(&mut *v_port_3, adapters::lib_method("immutable.forEach", &[v_allOf.clone(), proc_value(p_useSchemaCombine_handleSchemaCombine_lambda_74, vec![(*v_value).clone(), (*v_validate).clone(), v_scope_1.clone()], "")], "allOf.forEach")?);
+        crate::rt::put_v(&mut *v_port_3, adapters::walk_direct("immutable.forEach", &v_allOf.clone(), p_useSchemaCombine_handleSchemaCombine_lambda_74, &[(*v_value).clone(), (*v_validate).clone(), v_scope_1.clone()], &[], "allOf.forEach")?);
     }
     return Ok(member_lit(&*v_scope_1, "schema")?);
     #[allow(unreachable_code)]
@@ -7738,7 +7786,7 @@ pub fn t_useSchemaCombine_handleSchemaCombine_lambda_74(bound: &[V], a_0: &V) ->
     let _ = put(&v_scope_1, &crate::lit!("schema"), v_r_7.clone()).map(|_| V::Null)?;
     let mut v_allOf1 = crate::rt::Lv::of((adapters::im_get_slot(&v_subSchema, crate::slot!("allOf"), &crate::lit!("allOf"), "subSchema.get")?));
     if (truthy(&*v_allOf1)) {
-        crate::rt::put_v(&mut *v_port_9, adapters::lib_method("immutable.forEach", &[v_allOf1.clone(), proc_value(p_useSchemaCombine_handleSchemaCombine_lambda_74_lambda_243, vec![v_value.clone(), v_validate.clone(), v_scope_1.clone()], "")], "allOf1.forEach")?);
+        crate::rt::put_v(&mut *v_port_9, adapters::walk_direct("immutable.forEach", &v_allOf1.clone(), p_useSchemaCombine_handleSchemaCombine_lambda_74_lambda_243, &[v_value.clone(), v_validate.clone(), v_scope_1.clone()], &[], "allOf1.forEach")?);
     }
     return Ok(V::Undef);
     #[allow(unreachable_code)]
@@ -7764,7 +7812,7 @@ pub fn p_useSchemaCombine_handleSchemaCombine_lambda_74(bound: &[V], args: &[V])
     let _ = put(&v_scope_1, &crate::lit!("schema"), v_r_7.clone()).map(|_| V::Null)?;
     let mut v_allOf1 = crate::rt::Lv::of((adapters::im_get_slot(&v_subSchema, crate::slot!("allOf"), &crate::lit!("allOf"), "subSchema.get")?));
     if (truthy(&*v_allOf1)) {
-        crate::rt::put_v(&mut *v_port_9, adapters::lib_method("immutable.forEach", &[v_allOf1.clone(), proc_value(p_useSchemaCombine_handleSchemaCombine_lambda_74_lambda_243, vec![v_value.clone(), v_validate.clone(), v_scope_1.clone()], "")], "allOf1.forEach")?);
+        crate::rt::put_v(&mut *v_port_9, adapters::walk_direct("immutable.forEach", &v_allOf1.clone(), p_useSchemaCombine_handleSchemaCombine_lambda_74_lambda_243, &[v_value.clone(), v_validate.clone(), v_scope_1.clone()], &[], "allOf1.forEach")?);
     }
     return Ok(V::Undef);
     #[allow(unreachable_code)]
@@ -10157,7 +10205,7 @@ pub fn t_DependentHandler_DependentRenderer_lambda_247(bound: &[V]) -> R {
     if !(truthy(&v_currentValues)) {
         return Ok(member_lit(&*v_scope_2, "parsedSchema")?);
     } else {
-        crate::rt::put_v(&mut *v_port_4, adapters::lib_method("immutable.forEach", &[(adapters::lib_method("immutable.keySeq", &[v_currentValues.clone()], "currentValues.keySeq")?), proc_value(p_DependentHandler_DependentRenderer_lambda_247_lambda_332, vec![v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_currentValues.clone(), v_scope_2.clone()], "")], "")?);
+        crate::rt::put_v(&mut *v_port_4, adapters::walk_direct("immutable.forEach", &(adapters::lib_method("immutable.keySeq", &[v_currentValues.clone()], "currentValues.keySeq")?), p_DependentHandler_DependentRenderer_lambda_247_lambda_332, &[v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_currentValues.clone(), v_scope_2.clone()], &[], "")?);
         return Ok(member_lit(&*v_scope_2, "parsedSchema")?);
     }
     #[allow(unreachable_code)]
@@ -10185,7 +10233,7 @@ pub fn p_DependentHandler_DependentRenderer_lambda_247(bound: &[V], args: &[V]) 
     if !(truthy(&v_currentValues)) {
         return Ok(member_lit(&*v_scope_2, "parsedSchema")?);
     } else {
-        crate::rt::put_v(&mut *v_port_4, adapters::lib_method("immutable.forEach", &[(adapters::lib_method("immutable.keySeq", &[v_currentValues.clone()], "currentValues.keySeq")?), proc_value(p_DependentHandler_DependentRenderer_lambda_247_lambda_332, vec![v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_currentValues.clone(), v_scope_2.clone()], "")], "")?);
+        crate::rt::put_v(&mut *v_port_4, adapters::walk_direct("immutable.forEach", &(adapters::lib_method("immutable.keySeq", &[v_currentValues.clone()], "currentValues.keySeq")?), p_DependentHandler_DependentRenderer_lambda_247_lambda_332, &[v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_currentValues.clone(), v_scope_2.clone()], &[], "")?);
         return Ok(member_lit(&*v_scope_2, "parsedSchema")?);
     }
     #[allow(unreachable_code)]

@@ -166,6 +166,11 @@ enum ChipImage {
 /// Chips are compact elements that represent an input, attribute, or action.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::*;
 /// # egui::__run_test_ui(|ui| {
 /// // Assist chip: a contextual action.
@@ -911,6 +916,11 @@ impl Widget for MaterialChip<'_> {
 /// them and between rows.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::*;
 /// # egui::__run_test_ui(|ui| {
 /// let mut tags = [true, false, true];

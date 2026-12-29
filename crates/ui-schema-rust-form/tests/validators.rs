@@ -1,6 +1,16 @@
 //! An app's own validators after the standard set (Form::with_validators): UI Schema's optional email validator
 //! gives `email-invalid` on a `format: "email"` field, and without it formats are not checked, as in the original.
 //! Hand-written template for the form crate (convert/src/steps/writers/rust-api/).
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+#[cfg(feature = "egui-0-38")]
+extern crate eframe_0_38 as eframe;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate eframe_0_37 as eframe;
+
 
 use ui_schema_rust_form::{Form, Value};
 

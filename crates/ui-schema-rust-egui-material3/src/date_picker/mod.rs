@@ -31,6 +31,11 @@
 //! role, a label and its selected state to AccessKit.
 //!
 //! ```
+//! # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+//! # #[cfg(feature = "egui-0-38")]
+//! # extern crate egui_0_38 as egui;
+//! # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+//! # extern crate egui_0_37 as egui;
 //! # egui::__run_test_ui(|ui| {
 //! use egui_material3::date_picker::{Date, DatePicker, DateRange};
 //! let mut date: Option<Date> = Date::new(2024, 3, 5);
@@ -570,6 +575,11 @@ fn forget(ctx: &egui::Context, id: Id) {
 /// [`DialogAction::Dismissed`]. The value is written only on confirm.
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::date_picker::{Date, DatePicker, DatePickerDialog, DialogAction};
 /// # let mut open = true;

@@ -20,6 +20,11 @@ use egui::{epaint::CornerRadius, Color32, Rect, Response, Sense, Ui, Vec2, Widge
 /// They help create consistent layouts following Material Design principles.
 ///
 /// ```rust,no_run
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::MaterialLayoutGrid;
 /// # egui::__run_test_ui(|ui| {
 /// let grid = MaterialLayoutGrid::new()
@@ -289,6 +294,11 @@ pub fn debug_layout_grid() -> MaterialLayoutGrid<'static> {
 /// Contains optional leading/trailing icons and title/subtitle text.
 ///
 /// ```rust,no_run
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::GridTileBar;
 /// # egui::__run_test_ui(|ui| {
 /// let tile_bar = GridTileBar::new()
@@ -452,6 +462,11 @@ impl Widget for GridTileBar<'_> {
 /// Based on Flutter's GridTile component.
 ///
 /// ```rust,no_run
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::{GridTile, GridTileBar};
 /// # egui::__run_test_ui(|ui| {
 /// let tile = GridTile::new(|ui| {

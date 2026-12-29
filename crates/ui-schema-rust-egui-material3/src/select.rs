@@ -61,6 +61,11 @@ const MENU_SCREEN_MARGIN: f32 = 8.0;
 ///
 /// # Example
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::{MaterialSelect, SelectVariant};
 /// # egui::__run_test_ui(|ui| {
 /// let mut selected = Some(1);
@@ -982,6 +987,11 @@ fn paint_drop_down_arrow(painter: &egui::Painter, center: Pos2, turn: f32, color
 ///
 /// # Example
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::select;
 /// # egui::__run_test_ui(|ui| {
 /// let mut selection = Some(1);

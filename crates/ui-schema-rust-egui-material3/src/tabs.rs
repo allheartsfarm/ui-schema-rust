@@ -79,6 +79,11 @@ const ICON_LABEL_SPACE: f32 = 2.0;
 ///
 /// # Example
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
 /// # egui::__run_test_ui(|ui| {
 /// let mut selected_tab = 0;
@@ -129,6 +134,11 @@ enum Container {
 /// One tab.
 ///
 /// ```
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::{MaterialTabs, NavigationBadge, TabItem};
 /// let mut selected = 0;
@@ -224,6 +234,11 @@ impl<'a> MaterialTabs<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
     /// # egui::__run_test_ui(|ui| {
     /// let mut tab_index = 0;
@@ -255,6 +270,11 @@ impl<'a> MaterialTabs<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
     /// # egui::__run_test_ui(|ui| {
     /// let mut tab_index = 0;
@@ -274,6 +294,11 @@ impl<'a> MaterialTabs<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
     /// # egui::__run_test_ui(|ui| {
     /// let mut tab_index = 0;
@@ -291,6 +316,11 @@ impl<'a> MaterialTabs<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
     /// # egui::__run_test_ui(|ui| {
     /// let mut tab_index = 0;
@@ -312,6 +342,11 @@ impl<'a> MaterialTabs<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
     /// # egui::__run_test_ui(|ui| {
     /// let mut tab_index = 0;
@@ -334,6 +369,11 @@ impl<'a> MaterialTabs<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
     /// # egui::__run_test_ui(|ui| {
     /// let mut tab_index = 0;
@@ -361,6 +401,11 @@ impl<'a> MaterialTabs<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
     /// # egui::__run_test_ui(|ui| {
     /// let mut tab_index = 0;
@@ -385,6 +430,11 @@ impl<'a> MaterialTabs<'a> {
     ///
     /// # Example
     /// ```rust
+    /// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+    /// # #[cfg(feature = "egui-0-38")]
+    /// # extern crate egui_0_38 as egui;
+    /// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+    /// # extern crate egui_0_37 as egui;
     /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
     /// # egui::__run_test_ui(|ui| {
     /// let mut tab_index = 0;
@@ -768,6 +818,11 @@ impl MaterialTabs<'_> {
 ///
 /// # Example
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
 /// # egui::__run_test_ui(|ui| {
 /// let mut tab_index = 0;
@@ -789,6 +844,11 @@ pub fn tabs_primary<'a>(selected: &'a mut usize) -> MaterialTabs<'a> {
 ///
 /// # Example
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # use egui_material3::{MaterialTabs, TabVariant, tabs_primary, tabs_secondary};
 /// # egui::__run_test_ui(|ui| {
 /// let mut tab_index = 0;

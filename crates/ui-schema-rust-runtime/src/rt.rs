@@ -405,6 +405,28 @@ pub fn typed_counts() -> String {
         out.push('}'); c.clear(); out
     })
 }
+/// A loop that calls function values with one first argument it never changes (a register's handlers, each given the
+/// schema): what that argument holds, its key slots, is worked out once before the loop, so each handler's "none of my
+/// keys" test is one mask (skips answers as typed_skips does; anything the slots can't answer asks typed_skips)
+pub struct SkipFirst<'a> { first: &'a V, held: Option<(u128, u8)> }
+impl<'a> SkipFirst<'a> {
+    pub fn of(first: &'a V) -> SkipFirst<'a> {
+        let held = (|| {
+            if !matches!(first, V::Host(_)) || TRACE.with(|t| t.get()) || reads_tracked() || crate::adapters::immutable::reads_active_any() { return None; }
+            let c = crate::adapters::immutable::coll_ready(first)?;
+            if c.kind == crate::adapters::immutable::Kind::Record { return None; }
+            crate::adapters::immutable::held_and_known(c)
+        })();
+        SkipFirst { first, held }
+    }
+    #[inline]
+    pub fn skips(&self, v: &V) -> bool {
+        let V::Func(f) = v else { return false };
+        let Func::Proc { skip_unless: Some(keys), .. } = &**f else { return false };
+        if let Some((held, known)) = self.held { let (bits, top) = skip_set(keys); if top < known { return held & bits == 0; } }
+        skips(keys, std::slice::from_ref(self.first))
+    }
+}
 /// a typed call of a function value with skip_unless (the writer's guardedCalls) answered undefined without entering it,
 /// as its general call would be
 #[inline]
@@ -416,18 +438,22 @@ pub fn typed_skips(v: &V, first: &V) -> bool {
 /// a collection (not a record) holding none of the keys, read as the process's own test reads it (no reads being tracked, no
 /// call being traced)
 #[inline]
+// a key list as one set of slots (worked out once per key list); top 255 when a key has no slot
+fn skip_set(keys: &[V]) -> (u128, u8) {
+    thread_local! { static SETS: RefCell<std::collections::HashMap<usize, (u128, u8), KeyHash>> = RefCell::new(Default::default()); }
+    let id = keys.as_ptr() as usize;
+    SETS.with(|m| { if let Some(x) = m.borrow().get(&id) { return *x; }
+        let mut bits = 0u128; let mut top = 0u8;
+        for k in keys { match k { V::Str(t) => { let i = key_slot(t); if i == 255 { top = 255; break; } bits |= 1u128 << i; top = top.max(i); } _ => { top = 255; break; } } }
+        let mut m = m.borrow_mut(); if m.len() < 4096 { m.insert(id, (bits, top)); } (bits, top) })
+}
 fn skips(keys: &[V], args: &[V]) -> bool {
     let Some(a @ V::Host(_)) = args.first() else { return false };
     if TRACE.with(|t| t.get()) || reads_tracked() || crate::adapters::reads::active() { return false; }
     let Some(c) = crate::adapters::immutable::coll_ready(a) else { return false };
     if c.kind == crate::adapters::immutable::Kind::Record { return false; }
     // the keys as one set of slots (worked out once per key list): none of them held is one test
-    thread_local! { static SETS: RefCell<std::collections::HashMap<usize, (u128, u8), KeyHash>> = RefCell::new(Default::default()); }
-    let id = keys.as_ptr() as usize;
-    let set = SETS.with(|m| { if let Some(x) = m.borrow().get(&id) { return *x; }
-        let mut bits = 0u128; let mut top = 0u8;
-        for k in keys { match k { V::Str(t) => { let i = key_slot(t); if i == 255 { top = 255; break; } bits |= 1u128 << i; top = top.max(i); } _ => { top = 255; break; } } }
-        let mut m = m.borrow_mut(); if m.len() < 4096 { m.insert(id, (bits, top)); } (bits, top) });
+    let set = skip_set(keys);
     if set.1 != 255 { if let Some(held) = crate::adapters::immutable::slots_held(c, set.1) { return held & set.0 == 0; } }
     !keys.iter().any(|k| crate::adapters::immutable::has(a, k))
 }
@@ -461,6 +487,8 @@ pub fn num_text(x: f64) -> String {
     // Number::toString(10) by the ECMAScript algorithm: ryu-js (Boa's crate) matches V8 on every finite value
     if x.is_nan() { return "NaN".into(); }
     if x.is_infinite() { return if x > 0.0 { "Infinity".into() } else { "-Infinity".into() }; }
+    // a whole number below 2^53 is its digits (-0 is "0", as JavaScript writes it)
+    if x.fract() == 0.0 && x.abs() < 9007199254740992.0 { return (x as i64).to_string(); }
     ryu_js::Buffer::new().format(x).to_string()
 }
 /// Number::exponentiate: as powf but for what ECMAScript sets apart (a NaN exponent, or 1 or -1 to an infinite power, is
@@ -793,13 +821,24 @@ pub fn substring(t: &V, start: &V, len: &V) -> R {
 pub fn upper(a: &V) -> R { Ok(s(&text_of(a, "toUpperCase")?.to_uppercase())) }
 pub fn lower(a: &V) -> R { Ok(s(&text_of(a, "toLowerCase")?.to_lowercase())) }
 pub fn trim(a: &V) -> R { Ok(s(text_of(a, "trim")?.trim())) }
-fn regex(pattern: &str, flags: &str) -> Result<regress::Regex, V> {
-    regress::Regex::with_flags(pattern, flags).map_err(|e| error("SyntaxError", &format!("Invalid regular expression: /{}/{}: {}", pattern, flags, e)))
+// a pattern is compiled once per (pattern, flags) and kept (as adapters::js keeps a RegExp's): split(t, "\\."), a
+// pointer's escape replace and a pattern keyword's test made it anew on every call
+thread_local! { static RT_REGEX: RefCell<std::collections::HashMap<u64, (Box<str>, Box<str>, Rc<regress::Regex>), KeyHash>> = RefCell::new(Default::default()); }
+fn regex(pattern: &str, flags: &str) -> Result<Rc<regress::Regex>, V> {
+    use std::hash::{BuildHasher, Hash, Hasher};
+    let mut h = KeyHash.build_hasher(); pattern.hash(&mut h); flags.hash(&mut h); let h = h.finish();
+    if let Some(re) = RT_REGEX.with(|c| c.borrow().get(&h).filter(|(p, f, _)| &**p == pattern && &**f == flags).map(|(_, _, r)| r.clone())) { return Ok(re); }
+    let re = Rc::new(regress::Regex::with_flags(pattern, flags).map_err(|e| error("SyntaxError", &format!("Invalid regular expression: /{}/{}: {}", pattern, flags, e)))?);
+    RT_REGEX.with(|c| { let mut c = c.borrow_mut(); if c.len() > 512 { c.clear(); } c.insert(h, (pattern.into(), flags.into(), re.clone())); });
+    Ok(re)
 }
 /// split(text, separator): a separator with no regular-expression signs splits on the text, else on the pattern
 pub fn split(a: &V, d: &V) -> R {
-    let t = text_of(a, "split")?; let sep = to_str(d)?;
-    let plain = !sep.chars().any(|c| "\\^$.*+?()[]{}|".contains(c));
+    let t = text_of(a, "split")?; let mut sep = to_str(d)?;
+    // a pattern of one escaped sign (\. \/ \-) matches that sign alone: split on the text
+    let mut one = false;
+    { let mut c = sep.chars(); if let (Some('\\'), Some(x), None) = (c.next(), c.next(), c.next()) { if x.is_ascii_punctuation() { sep = x.to_string(); one = true; } } }
+    let plain = one || !sep.chars().any(|c| "\\^$.*+?()[]{}|".contains(c));
     if plain {
         if sep.is_empty() { return Ok(arr(u16s(&t).iter().map(|c| s(&from_u16(&[*c]))).collect())); }
         return Ok(arr(t.split(sep.as_str()).map(s).collect()));
@@ -2496,12 +2535,12 @@ pub fn reuse_call_with<const N: usize>(site: usize, bound: &[V], args: impl FnOn
 // first validation of misses and doubled the chain's work. Which calls
 // reuse changes only how fast an answer comes, never the answer.
 #[derive(Default)]
-struct Run { missed_in_row: u32, calls: u32, off_until: u32, rest: u32, tries: u32, saved: u64, cost: u64 }
+struct Run { hit_cost: u64, hit_once: bool, missed_in_row: u32, calls: u32, off_until: u32, rest: u32, tries: u32, saved: u64, cost: u64 }
 const SPAN_UNITS: u64 = 64;
 thread_local! { static REUSE_RUN: RefCell<std::collections::HashMap<usize, Run, KeyHash>> = RefCell::new(Default::default()); }
 thread_local! { static ENTRIES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }; }
-thread_local! { static SELF_CHECK: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
-/// whether places that reuse judge their account and stop trying where reuse costs more than it saves (off by default)
+thread_local! { static SELF_CHECK: std::cell::Cell<bool> = const { std::cell::Cell::new(true) }; }
+/// whether places that reuse judge their account and stop trying where reuse costs more than it saves (on by default: first sightings cost nothing, so a cold start no longer reads as a loss)
 pub fn reuse_self_check(on: bool) { SELF_CHECK.with(|c| c.set(on)); }
 /// whether this call at its place tries reuse (counts the call, and every call at any place)
 fn reuse_skipped(site: usize) -> bool {
@@ -2516,10 +2555,14 @@ fn reuse_account(site: usize, saved: u64, cost: u64) {
     REUSE_RUN.with(|r| {
         let mut r = r.borrow_mut(); let Some(e) = r.get_mut(&site) else { return };
         e.saved += saved; e.cost += cost; e.tries += 1;
+        if saved > 0 { e.hit_cost += cost; e.hit_once = true; }
         if e.tries < 256 { return; }
-        if SELF_CHECK.with(|c| c.get()) && e.cost > e.saved { e.rest = (e.rest.max(2048) * 2).min(1 << 20); e.off_until = e.calls.saturating_add(e.rest); } else { e.rest = 0; }
+        // judged on its reused answers: a place stops trying when they cost more than they save, or when, having reused
+        // before, in a whole window it reused nothing (a place that never reused is still on its first checks). Writing down inputs is what later reuse pays back, so a window of mostly first
+        // checks (a cold start: new schema, edits to come) with some answers reused that pay is not a loss
+        if SELF_CHECK.with(|c| c.get()) && ((e.saved == 0 && e.hit_once) || e.hit_cost > e.saved) { e.rest = (e.rest.max(2048) * 2).min(1 << 20); e.off_until = e.calls.saturating_add(e.rest); } else { e.rest = 0; }
         if std::env::var_os("AO_REUSE_ACCOUNT").is_some() { eprintln!("reuse site {site:x}: saved {} cost {} -> rest {}", e.saved, e.cost, e.rest); }
-        e.tries = 0; e.saved = 0; e.cost = 0;
+        e.tries = 0; e.saved = 0; e.cost = 0; e.hit_cost = 0;
     });
 }
 pub fn reuse_call(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'static str, f: impl Fn(&[V], &[V]) -> R) -> R {
@@ -2528,6 +2571,17 @@ pub fn reuse_call(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'s
 }
 // lent(): args[out_arg] is the fresh view of a record only this call holds, which holds the view's parts once more
 // (asked before the call and again after it, so a record the call hands on is the caller's to see again)
+// the input hashes each place has met (up to SEEN_PER_SITE, then started afresh): an input is written down with its
+// answer only when it comes a second time. reuse_keep_first(true) writes every input down at once (checks that count runs)
+const SEEN_PER_SITE: usize = 4096;
+thread_local! { static MET: RefCell<std::collections::HashMap<usize, std::collections::HashSet<u64, KeyHash>, KeyHash>> = RefCell::new(Default::default()); }
+thread_local! { static KEEP_FIRST: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+/// whether an answer is written down the first time its inputs are met (false, the default: the second time)
+pub fn reuse_keep_first(on: bool) { KEEP_FIRST.with(|c| c.set(on)); }
+fn seen_before(site: usize, h: u64) -> bool {
+    if KEEP_FIRST.with(|c| c.get()) { return true; }
+    MET.with(|m| { let mut m = m.borrow_mut(); let s = m.entry(site).or_default(); if s.contains(&h) { return true; } if s.len() >= SEEN_PER_SITE { s.clear(); } s.insert(h); false })
+}
 fn reuse_tried_x(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'static str, lent: &dyn Fn() -> bool, f: impl Fn(&[V], &[V]) -> R) -> R {
     let missed = |hit: bool| REUSE_RUN.with(|r| { if let Some(e) = r.borrow_mut().get_mut(&site) { e.missed_in_row = if hit { 0 } else { e.missed_in_row.saturating_add(1) }; } });
     let (mut fp, mut pins) = fp_lists();
@@ -2574,6 +2628,10 @@ fn reuse_tried_x(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'st
     });
     missed(hit.is_some());
     if let Some((answer, spent, span)) = hit { reuse_account(site, span * SPAN_UNITS, fp.len() as u64 + spent); fp_return(fp, pins); return Ok(answer); }
+    // inputs met here for the first time are only noted (their hash): most never come back (a new schema's first check,
+    // the path an edit changed), so writing their run down would be all cost; met again, the run is written down, and
+    // from the third time on its answer is reused
+    if !seen_before(site, fp_h) { fp_return(fp, pins); return f(bound, args); }
     let cost = std::cell::Cell::new(fp.len() as u64);
     let r = reuse_miss(site, fp_h, fp, pins, bound, args, out_arg, out, lent, report, &cost, f);
     reuse_account(site, 0, cost.get());
@@ -2654,7 +2712,8 @@ mod reuse_in_place {
             } } }
         Ok(obj(vec![("valid", V::Bool(to_num(&member_lit(&out, "errCount")?)? == 0.0)), ("errors", member_lit(&out, "errors")?)]))
     }
-    fn site(i: usize) -> usize { 0x5e7e_0000 + i }
+    // (these checks count runs from the first call on, so every input is written down the first time it is met)
+    fn site(i: usize) -> usize { reuse_keep_first(true); 0x5e7e_0000 + i }
     fn params() -> V { obj(vec![("output", obj(vec![("errors", arr(vec![])), ("errCount", n(0.0))]))]) }
     fn run(i: usize, list: &V, value: &V) -> V { reuse_call(site(i), &[list.clone()], &[value.clone(), params()], 1, "output", checks).unwrap_or_else(|_| panic!("threw")) }
     fn errs(a: &V) -> usize { if let Ok(V::Arr(es)) = member_lit(a, "errors") { es.borrow().len() } else { 99 } }
@@ -2796,6 +2855,17 @@ mod reuse_in_place {
         for _ in 0..2000 { big_call(site(91), 1.0, 300); }
         assert_eq!(BIG_RUNS.with(|c| c.get()) - r1, 1, "with the judging off, every call after the first is reused");
     }
+    #[test]
+    fn an_input_is_written_down_the_second_time_and_reused_the_third() {
+        let list = arr(vec![proc_of(never, vec![])]);
+        let at = site(30); reuse_keep_first(false);
+        let call = || reuse_call(at, &[list.clone()], &[s("q"), params()], 1, "output", checks).unwrap_or_else(|_| panic!("threw"));
+        let r0 = runs(); call(); call();
+        assert_eq!(runs() - r0, 2, "met once, then written down");
+        call(); call();
+        assert_eq!(runs() - r0, 2, "reused from the third time");
+        reuse_keep_first(true);
+    }
 }
 /// x = v, with the old value's drop skipped where it holds nothing to free (no call for undefined, null, booleans, numbers)
 #[inline(always)]
@@ -2815,12 +2885,24 @@ thread_local! {
     static GC_OFF: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 const GC_FIRST: usize = 4_096;
+// how far past the mark notes may pile up while the collection waits for a quiet moment
+const GC_WAIT_MAX: usize = 4;
+thread_local! { static GC_DUE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+/// a collection is waiting for a quiet moment
+pub fn cycle_collection_due() -> bool { GC_DUE.with(|c| c.get()) }
+/// run the waiting collection, if one waits (a host calls it between frames or when idle); answers how many were freed
+pub fn collect_cycles_when_quiet() -> usize { if cycle_collection_due() && !GC_OFF.with(|c| c.get()) { collect_cycles() } else { 0 } }
 fn gc_same(a: &GcNode, b: &GcNode) -> bool { match (a, b) { (GcNode::Arr(x), GcNode::Arr(y)) => x.ptr_eq(y), (GcNode::Obj(x), GcNode::Obj(y)) => x.ptr_eq(y), (GcNode::Host(x), GcNode::Host(y)) => std::ptr::addr_eq(x.as_ptr(), y.as_ptr()), (GcNode::Func(x), GcNode::Func(y)) => x.ptr_eq(y), _ => false } }
 /// a value that can hold others (the only kind a cycle runs through)
 #[inline] pub fn gc_container(v: &V) -> bool { matches!(v, V::Obj(_) | V::Arr(_) | V::Func(_) | V::Host(_)) }
 fn gc_note(n: GcNode) {
     let len = GC_NOTED.with(|g| { let mut g = g.borrow_mut(); if g.last().is_some_and(|l| gc_same(l, &n)) { return 0; } g.push(n); g.len() });
-    if len > 0 && len >= GC_NEXT.with(|c| c.get()) && !GC_OFF.with(|c| c.get()) { collect_cycles(); }
+    if len == 0 || GC_OFF.with(|c| c.get()) { return; }
+    // past the mark the collection waits for a quiet moment (collect_cycles_when_quiet, which egui's draw calls on a
+    // frame with no input), so a keystroke never pays for it; far past it (a host that never has a quiet frame, a
+    // long script) it runs now, so memory stays bounded either way
+    let next = GC_NEXT.with(|c| c.get());
+    if len >= next.saturating_mul(GC_WAIT_MAX) { collect_cycles(); } else if len >= next { GC_DUE.with(|c| c.set(true)); }
 }
 /// note a value that may now close a cycle
 pub fn gc_suspect(v: &V) {
@@ -2844,11 +2926,12 @@ fn gc_trace(v: &V, f: &mut dyn FnMut(&V)) -> bool {
 }
 /// free every value only unreachable values hold, among those the noted values reach; answers how many were freed
 pub fn collect_cycles() -> usize {
+    GC_DUE.with(|c| c.set(false));
     let noted = GC_NOTED.with(|g| std::mem::take(&mut *g.borrow_mut()));
     // the values to look at: the noted ones still alive, and everything they reach
     let mut nodes: Vec<V> = Vec::new();
-    let mut index: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
-    let mut add = |v: V, nodes: &mut Vec<V>, index: &mut std::collections::HashMap<usize, usize>| { if let Some(a) = gc_addr(&v) { if !index.contains_key(&a) { index.insert(a, nodes.len()); nodes.push(v); } } };
+    let mut index: std::collections::HashMap<usize, usize, KeyHash> = std::collections::HashMap::with_capacity_and_hasher(noted.len() * 2, KeyHash);
+    let mut add = |v: V, nodes: &mut Vec<V>, index: &mut std::collections::HashMap<usize, usize, KeyHash>| { if let Some(a) = gc_addr(&v) { if !index.contains_key(&a) { index.insert(a, nodes.len()); nodes.push(v); } } };
     for n in &noted {
         let v = match n { GcNode::Arr(w) => w.upgrade().map(V::Arr), GcNode::Obj(w) => w.upgrade().map(V::Obj), GcNode::Host(w) => w.upgrade().map(V::Host), GcNode::Func(w) => w.upgrade().map(V::Func) };
         if let Some(v) = v { add(v, &mut nodes, &mut index); }
@@ -2908,6 +2991,16 @@ mod cycles {
         (parent.clone(), Rc::downgrade(p), Rc::downgrade(c))
     }
     #[test]
+    fn a_due_collection_waits_for_a_quiet_moment() {
+        set_cycle_collection_off(false);
+        collect_cycles();
+        let gone: Vec<_> = (0..GC_FIRST / 2).map(|_| { let (p, _, c) = family(); drop(p); c }).collect();
+        assert!(cycle_collection_due(), "enough notes make a collection due");
+        assert!(gone.iter().all(|c| c.upgrade().is_some()), "a due collection doesn't run in the middle of work");
+        assert!(collect_cycles_when_quiet() >= GC_FIRST / 2);
+        assert!(!cycle_collection_due() && gone.iter().all(|c| c.upgrade().is_none()), "the quiet moment frees them");
+    }
+    #[test]
     fn unreachable_cycle_is_freed() {
         let (parent, p, c) = family();
         drop(parent);
@@ -2944,3 +3037,17 @@ impl Lv { #[inline(always)] pub fn undef() -> Lv { Lv(std::mem::ManuallyDrop::ne
 impl std::ops::Deref for Lv { type Target = V; #[inline(always)] fn deref(&self) -> &V { &self.0 } }
 impl std::ops::DerefMut for Lv { #[inline(always)] fn deref_mut(&mut self) -> &mut V { &mut self.0 } }
 impl Drop for Lv { #[inline(always)] fn drop(&mut self) { if !matches!(*self.0, V::Undef | V::Null | V::Bool(_) | V::Num(_)) { unsafe { std::mem::ManuallyDrop::drop(&mut self.0) } } } }
+// a record lent for one call from the caller's stack: the caller marks its address around the call, so the callee's
+// answer reuse can count the record's parts as the call's own (no one else can hold a record that lives on the stack)
+thread_local! { static LENT_AT: std::cell::Cell<usize> = const { std::cell::Cell::new(0) }; }
+/// run `f` with the record at `at` marked as lent from the stack (the mark before it is put back after)
+#[inline(always)]
+pub fn lent_call<T>(at: *const u8, f: impl FnOnce() -> T) -> T {
+    let before = LENT_AT.with(|c| c.replace(at as usize));
+    let r = f();
+    LENT_AT.with(|c| c.set(before));
+    r
+}
+/// whether the record at `at` is the one its caller lent from the stack
+#[inline(always)]
+pub fn lent_is(at: *const u8) -> bool { LENT_AT.with(|c| c.get() == at as usize) }

@@ -8,8 +8,11 @@ pub use ui_schema_rust_engine::model::*;
 #[allow(unused_imports)]
 pub use ui_schema_rust::model::*;
 
+// typed record R_GridItemPluginSchemaGridItem_XsSmMd {
 /// the library's own record GridItemPluginSchemaGridItem_XsSmMd (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_GridItemPluginSchemaGridItem_XsSmMd {
     pub f_xs: Option<V>,
@@ -130,8 +133,12 @@ impl R_GridItemPluginSchemaGridItem_XsSmMd {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_GridItemPluginSchemaGridItem_XsSmMd }
+// typed record R_TablePaginationActionsTablePaginationActions_Padding {
 /// the library's own record TablePaginationActionsTablePaginationActions_Padding (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_TablePaginationActionsTablePaginationActions_Padding {
     pub f_padding: Option<V>,
@@ -236,8 +243,12 @@ impl R_TablePaginationActionsTablePaginationActions_Padding {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_TablePaginationActionsTablePaginationActions_Padding }
+// typed record R_TableRowRendererTableRowRenderer_Dense {
 /// the library's own record TableRowRendererTableRowRenderer_Dense (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_TableRowRendererTableRowRenderer_Dense {
     pub f_dense: Option<V>,
@@ -342,8 +353,12 @@ impl R_TableRowRendererTableRowRenderer_Dense {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_TableRowRendererTableRowRenderer_Dense }
+// typed record R_TableRowRendererTableRowRenderer_WidthPaddingOverflow {
 /// the library's own record TableRowRendererTableRowRenderer_WidthPaddingOverflow (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_TableRowRendererTableRowRenderer_WidthPaddingOverflow {
     pub f_width: Option<V>,
@@ -456,8 +471,12 @@ impl R_TableRowRendererTableRowRenderer_WidthPaddingOverflow {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_TableRowRendererTableRowRenderer_WidthPaddingOverflow }
+// typed record R_dsmaterial_MuiSwitchswitchBaseMuiSwitchtrack {
 /// the library's own record dsmaterial_MuiSwitchswitchBaseMuiSwitchtrack (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_dsmaterial_MuiSwitchswitchBaseMuiSwitchtrack {
     pub f____MuiSwitch_switchBase: Option<V>,
@@ -566,8 +585,12 @@ impl R_dsmaterial_MuiSwitchswitchBaseMuiSwitchtrack {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_dsmaterial_MuiSwitchswitchBaseMuiSwitchtrack }
+// typed record R_dsmaterial_SxCheckedInputProps {
 /// the library's own record dsmaterial_SxCheckedInputProps (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_dsmaterial_SxCheckedInputProps {
     pub f_sx: Option<V>,
@@ -716,8 +739,12 @@ impl R_dsmaterial_SxCheckedInputProps {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_dsmaterial_SxCheckedInputProps }
+// typed record R_getFieldsgetFields_ItemsPrefixItemsAdditionalItems {
 /// the library's own record getFieldsgetFields_ItemsPrefixItemsAdditionalItems (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_getFieldsgetFields_ItemsPrefixItemsAdditionalItems {
     pub f_items: Option<V>,
@@ -858,8 +885,12 @@ impl R_getFieldsgetFields_ItemsPrefixItemsAdditionalItems {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_getFieldsgetFields_ItemsPrefixItemsAdditionalItems }
+// typed record R_useDebounceValueuseDebounceValue_BubbleBounceBounceValSetBounceVal {
 /// the library's own record useDebounceValueuseDebounceValue_BubbleBounceBounceValSetBounceVal (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useDebounceValueuseDebounceValue_BubbleBounceBounceValSetBounceVal {
     pub f_bubbleBounce: Option<V>,
@@ -976,8 +1007,12 @@ impl R_useDebounceValueuseDebounceValue_BubbleBounceBounceValSetBounceVal {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useDebounceValueuseDebounceValue_BubbleBounceBounceValSetBounceVal }
+// typed record R_useOptionsFromSchemagetOptionsFromSchema_EnumValuesValueSchemas {
 /// the library's own record useOptionsFromSchemagetOptionsFromSchema_EnumValuesValueSchemas (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOptionsFromSchemagetOptionsFromSchema_EnumValuesValueSchemas {
     pub f_enumValues: Option<V>,
@@ -1086,6 +1121,7 @@ impl R_useOptionsFromSchemagetOptionsFromSchema_EnumValuesValueSchemas {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOptionsFromSchemagetOptionsFromSchema_EnumValuesValueSchemas }
 
 /// typed entry of ds_material_src_GridContainer_GridContainer_GridContainer (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
@@ -10603,7 +10639,7 @@ pub fn t_NumberSlider_NumberSliderRenderer(bound: &[V], a_0: &V) -> R {
             crate::rt::put_v(&mut *v_called_34, method_call(&*v_marks, &crate::lit!("push"), &[obj_lit(vec![("value", v_marksValues.clone()), ("label", v_called_35.clone())])], false, false, "marks.push")?);
         } else {
             if (truthy(&(adapters::is_list_of(&*v_marksValues)?))) {
-                crate::rt::put_v(&mut *v_port_37, adapters::lib_method("immutable.forEach", &[v_marksValues.clone(), proc_value(p_NumberSlider_NumberSliderRenderer_lambda_263, vec![v_marks.clone(), v_valuetext.clone()], "")], "marksValues.forEach")?);
+                crate::rt::put_v(&mut *v_port_37, adapters::walk_direct("immutable.forEach", &v_marksValues.clone(), p_NumberSlider_NumberSliderRenderer_lambda_263, &[v_marks.clone(), v_valuetext.clone()], &[], "marksValues.forEach")?);
             }
         }
     }
@@ -10782,7 +10818,7 @@ pub fn p_NumberSlider_NumberSliderRenderer(bound: &[V], args: &[V]) -> R {
             crate::rt::put_v(&mut *v_called_34, method_call(&*v_marks, &crate::lit!("push"), &[obj_lit(vec![("value", v_marksValues.clone()), ("label", v_called_35.clone())])], false, false, "marks.push")?);
         } else {
             if (truthy(&(adapters::is_list_of(&*v_marksValues)?))) {
-                crate::rt::put_v(&mut *v_port_37, adapters::lib_method("immutable.forEach", &[v_marksValues.clone(), proc_value(p_NumberSlider_NumberSliderRenderer_lambda_263, vec![v_marks.clone(), v_valuetext.clone()], "")], "marksValues.forEach")?);
+                crate::rt::put_v(&mut *v_port_37, adapters::walk_direct("immutable.forEach", &v_marksValues.clone(), p_NumberSlider_NumberSliderRenderer_lambda_263, &[v_marks.clone(), v_valuetext.clone()], &[], "marksValues.forEach")?);
             }
         }
     }
@@ -12182,7 +12218,7 @@ pub fn t_WidgetOptionsRead_SingleOptionItem(bound: &[V], a_0: &V) -> R {
         if ((strict_eq(&*v_valueSchemas, &V::Null)) || matches!(*v_valueSchemas, V::Undef)) {
             crate::rt::put_v(&mut *v_opt_6, V::Undef);
         } else {
-            crate::rt::put_v(&mut *v_opt_6, (adapters::lib_method("immutable.find", &[v_valueSchemas.clone(), proc_value(p_WidgetOptionsRead_SingleOptionItem_lambda_273, vec![v_value.clone()], "")], "valueSchemas?.find")?));
+            crate::rt::put_v(&mut *v_opt_6, (adapters::walk_direct("immutable.find", &v_valueSchemas.clone(), p_WidgetOptionsRead_SingleOptionItem_lambda_273, &[v_value.clone()], &[], "valueSchemas?.find")?));
         }
         crate::rt::put_v(&mut *v_t_7, v_opt_6.clone());
     }
@@ -12227,7 +12263,7 @@ pub fn p_WidgetOptionsRead_SingleOptionItem(bound: &[V], args: &[V]) -> R {
         if ((strict_eq(&*v_valueSchemas, &V::Null)) || matches!(*v_valueSchemas, V::Undef)) {
             crate::rt::put_v(&mut *v_opt_6, V::Undef);
         } else {
-            crate::rt::put_v(&mut *v_opt_6, (adapters::lib_method("immutable.find", &[v_valueSchemas.clone(), proc_value(p_WidgetOptionsRead_SingleOptionItem_lambda_273, vec![v_value.clone()], "")], "valueSchemas?.find")?));
+            crate::rt::put_v(&mut *v_opt_6, (adapters::walk_direct("immutable.find", &v_valueSchemas.clone(), p_WidgetOptionsRead_SingleOptionItem_lambda_273, &[v_value.clone()], &[], "valueSchemas?.find")?));
         }
         crate::rt::put_v(&mut *v_t_7, v_opt_6.clone());
     }
@@ -13091,7 +13127,7 @@ pub fn t_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131_l
     if ((strict_eq(&v_valueSchemas, &V::Null)) || matches!(v_valueSchemas, V::Undef)) {
         crate::rt::put_v(&mut *v_opt_2, V::Undef);
     } else {
-        crate::rt::put_v(&mut *v_opt_2, (adapters::lib_method("immutable.find", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131_lambda_270_lambda_348, vec![v_s.clone()], "")], "valueSchemas?.find")?));
+        crate::rt::put_v(&mut *v_opt_2, (adapters::walk_direct("immutable.find", &v_valueSchemas.clone(), p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131_lambda_270_lambda_348, &[v_s.clone()], &[], "valueSchemas?.find")?));
     }
     let mut v_valueSchema = crate::rt::Lv::of(v_opt_2.clone());
     if ((strict_eq(&*v_valueSchema, &V::Null)) || matches!(*v_valueSchema, V::Undef)) {
@@ -13119,7 +13155,7 @@ pub fn p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131_l
     if ((strict_eq(&v_valueSchemas, &V::Null)) || matches!(v_valueSchemas, V::Undef)) {
         crate::rt::put_v(&mut *v_opt_2, V::Undef);
     } else {
-        crate::rt::put_v(&mut *v_opt_2, (adapters::lib_method("immutable.find", &[v_valueSchemas.clone(), proc_value(p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131_lambda_270_lambda_348, vec![v_s.clone()], "")], "valueSchemas?.find")?));
+        crate::rt::put_v(&mut *v_opt_2, (adapters::walk_direct("immutable.find", &v_valueSchemas.clone(), p_ds_material_src_Widgets_Select_SelectMulti_SelectMultiBase_lambda_131_lambda_270_lambda_348, &[v_s.clone()], &[], "valueSchemas?.find")?));
     }
     let mut v_valueSchema = crate::rt::Lv::of(v_opt_2.clone());
     if ((strict_eq(&*v_valueSchema, &V::Null)) || matches!(*v_valueSchema, V::Undef)) {

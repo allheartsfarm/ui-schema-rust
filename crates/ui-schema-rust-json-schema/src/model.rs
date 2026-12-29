@@ -4,12 +4,19 @@
 use crate::rt::*;
 use crate::adapters;
 #[allow(unused_imports)]
+pub use ui_schema_rust::model::R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation;
+#[allow(unused_imports)]
+pub use ui_schema_rust::model::R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey;
+#[allow(unused_imports)]
 pub use ui_schema_rust_json_pointer::model::*;
 #[allow(unused_imports)]
 pub use ui_schema_rust::model::*;
 
+// typed record R_ArrayValidatornormalizeArraySchema_PrefixItemsItemsAdditionalItemsAllowed {
 /// the library's own record ArrayValidatornormalizeArraySchema_PrefixItemsItemsAdditionalItemsAllowed (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ArrayValidatornormalizeArraySchema_PrefixItemsItemsAdditionalItemsAllowed {
     pub f_prefixItems: Option<V>,
@@ -122,264 +129,12 @@ impl R_ArrayValidatornormalizeArraySchema_PrefixItemsItemsAdditionalItemsAllowed
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
-/// the library's own record ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation (typed regions): declared keys as fields, the rest in extra
-#[derive(Clone)]
-#[repr(C)]
-pub struct R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation {
-    pub f_error: Option<V>,
-    pub f_keywordLocation: Option<V>,
-    pub f_instanceLocation: Option<V>,
-    pub f_context: Option<V>,
-    pub f_output: Option<V>,
-    pub extra: Vec<(std::rc::Rc<str>, V)>,
-    /// the keys in the order they were set: a declared key by its place (below 5), an extra key by 5 + its place
-    pub order: std::rc::Rc<[u16]>,
-    /// the plain object this record answers as, made the first time something general asks for it (a record is never
-    /// changed after it is made and its identity is never seen, so one object serves every asker)
-    pub view: std::cell::OnceCell<V>,
-}
-impl Default for R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation {
-    // (the empty key order is one shared list: a record made empty allocates nothing for it)
-    fn default() -> Self { R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation { f_error: None, f_keywordLocation: None, f_instanceLocation: None, f_context: None, f_output: None, extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() } }
-}
-impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation {
-    pub const KEYS: [&'static str; 5] = ["error", "keywordLocation", "instanceLocation", "context", "output"];
-    /// a fresh view of this record holds its parts once more than the record does, and nothing else holds them through
-    /// it: false when a field holds another record, whose own view (kept in that record) the caller may still reach
-    pub const LENDS: bool = true;
-    fn field_v(&self, i: usize) -> Option<V> {
-        match i {
-            0 => self.f_error.as_ref().map(|x| (*x).clone()),
-            1 => self.f_keywordLocation.as_ref().map(|x| (*x).clone()),
-            2 => self.f_instanceLocation.as_ref().map(|x| (*x).clone()),
-            3 => self.f_context.as_ref().map(|x| (*x).clone()),
-            4 => self.f_output.as_ref().map(|x| (*x).clone()),
-            _ => None,
-        }
-    }
-    /// a key read by its text (a key the code computes, or one the types don't declare)
-    pub fn get_dyn(&self, k: &str) -> V {
-        if let Some(i) = Self::KEYS.iter().position(|x| *x == k) { return self.field_v(i).unwrap_or(V::Undef); }
-        self.extra.iter().find(|(x, _)| &**x == k).map_or(V::Undef, |(_, v)| v.clone())
-    }
-    pub fn set_extra(&mut self, k: &str, v: V) {
-        if let Some(i) = self.extra.iter().position(|(x, _)| &**x == k) { self.extra[i].1 = v; return; }
-        self.extra.push((crate::rt::key_text(k), v));
-        self.order = crate::rt::order_add(&self.order, &[(5 + self.extra.len() - 1) as u16]);
-    }
-    /// the record as a plain object, its keys in the order they were set (a new object each time: the model proved
-    /// its identity is never seen)
-    pub fn to_v(self: &std::rc::Rc<Self>) -> V {
-        if let Some(v) = self.view.get() { return v.clone(); }
-        let v = self.view.get_or_init(|| self.make_view()).clone();
-        crate::rt::view_back_put(&v, self.clone());
-        v
-    }
-    pub fn make_view(&self) -> V {
-        // the keys of one order are one shared list (objects of one shape share their keys, as the runtime's spreads do)
-        if self.extra.is_empty() {
-            thread_local! { static K: std::cell::RefCell<Option<(std::rc::Rc<[u16]>, Vec<u16>, std::rc::Rc<Vec<std::rc::Rc<str>>>)>> = std::cell::RefCell::new(None); }
-            let mut vals: Vec<V> = Vec::with_capacity(self.order.len()); let mut have: Vec<u16> = Vec::with_capacity(self.order.len());
-            for &c in self.order.iter() { if let Some(v) = self.field_v(c as usize) { vals.push(v); have.push(c); } }
-            let keys = K.with(|k| {
-                let mut k = k.borrow_mut();
-                if let Some((o, h, ks)) = &*k { if std::rc::Rc::ptr_eq(o, &self.order) && *h == have { return ks.clone(); } }
-                let ks: std::rc::Rc<Vec<std::rc::Rc<str>>> = std::rc::Rc::new(have.iter().map(|&c| crate::rt::lit_key(Self::KEYS[c as usize])).collect());
-                *k = Some((self.order.clone(), have.clone(), ks.clone()));
-                ks
-            });
-            return crate::rt::obj_shared(&keys, vals);
-        }
-        let mut kv: Vec<(std::rc::Rc<str>, V)> = Vec::with_capacity(self.order.len());
-        for &c in self.order.iter() {
-            let c = c as usize;
-            if c < 5 { if let Some(v) = self.field_v(c) { kv.push((crate::rt::lit_key(Self::KEYS[c]), v)); } }
-            else if let Some((k, v)) = self.extra.get(c - 5) { kv.push((k.clone(), v.clone())); }
-        }
-        crate::rt::obj_of(kv)
-    }
-    /// a plain object read as this record: None for anything else (a class instance, an object with accessors or a
-    /// prototype, a declared key holding a value of another kind), which takes the general path
-    pub fn from_v(v: &V) -> Option<std::rc::Rc<Self>> {
-        // a view this record (or one like it) made, read back: the record itself
-        if let Some(r) = crate::rt::view_back_get::<Self>(v) { return Some(r); }
-        let V::Obj(o) = v else { return None };
-        let o = o.try_borrow().ok()?;
-        if o.class.is_some() || o.proto.is_some() || o.pobj.is_some() || !o.getters.is_empty() || o.class_of.is_some() || o.proto_of.is_some() { return None; }
-        let mut r = Self::default();
-        // one key list read before: its field codes and order are kept (objects of one shape share their key list)
-        thread_local! { static LAST: std::cell::RefCell<Vec<Option<(std::rc::Rc<Vec<std::rc::Rc<str>>>, std::rc::Rc<[u16]>, std::rc::Rc<[u16]>)>>> = std::cell::RefCell::new(vec![None; 64]); }
-        let slot = |kr: &std::rc::Rc<Vec<std::rc::Rc<str>>>| (std::rc::Rc::as_ptr(kr) as usize >> 4) & 63;
-        let known = o.keys.rc().and_then(|kr| LAST.with(|l| l.borrow()[slot(kr)].as_ref().filter(|(k, _, _)| std::rc::Rc::ptr_eq(k, kr)).map(|(_, c, ord)| (c.clone(), ord.clone()))));
-        if let Some((codes, ord)) = known {
-            for (&c, x) in codes.iter().zip(&o.vals) {
-                match c {
-                    0 => { r.f_error = Some(x.clone()); }
-                    1 => { r.f_keywordLocation = Some(x.clone()); }
-                    2 => { r.f_instanceLocation = Some(x.clone()); }
-                    3 => { r.f_context = Some(x.clone()); }
-                    4 => { r.f_output = Some(x.clone()); }
-                    _ => {}
-                }
-            }
-            r.order = ord;
-            let _ = r.view.set(v.clone());
-            let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone());
-            return Some(r);
-        }
-        let mut order: Vec<u16> = Vec::with_capacity(o.keys.len());
-        for (k, x) in o.keys.iter().zip(&o.vals) {
-            match Self::KEYS.iter().position(|y| *y == &**k) {
-                Some(0) => { r.f_error = Some(x.clone()); order.push(0); }
-                Some(1) => { r.f_keywordLocation = Some(x.clone()); order.push(1); }
-                Some(2) => { r.f_instanceLocation = Some(x.clone()); order.push(2); }
-                Some(3) => { r.f_context = Some(x.clone()); order.push(3); }
-                Some(4) => { r.f_output = Some(x.clone()); order.push(4); }
-                _ => { r.extra.push((k.clone(), x.clone())); order.push((5 + r.extra.len() - 1) as u16); }
-            }
-        }
-        r.order = crate::rt::order_shared(order);
-        let _ = r.view.set(v.clone());
-        if r.extra.is_empty() { if let Some(kr) = o.keys.rc() { LAST.with(|l| l.borrow_mut()[slot(kr)] = Some((kr.clone(), o.keys.iter().map(|k| Self::KEYS.iter().position(|y| *y == &**k).unwrap_or(0) as u16).collect(), r.order.clone()))); } }
-        { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
-    }
-}
-/// the library's own record ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey (typed regions): declared keys as fields, the rest in extra
-#[derive(Clone)]
-#[repr(C)]
-pub struct R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
-    pub f_keywordLocation: Option<V>,
-    pub f_instanceLocation: Option<V>,
-    pub f_instanceKey: Option<V>,
-    pub f_output: Option<V>,
-    pub f_context: Option<V>,
-    pub f_validate: Option<V>,
-    pub f_recursive: Option<V>,
-    pub f_parentSchema: Option<V>,
-    pub extra: Vec<(std::rc::Rc<str>, V)>,
-    /// the keys in the order they were set: a declared key by its place (below 8), an extra key by 8 + its place
-    pub order: std::rc::Rc<[u16]>,
-    /// the plain object this record answers as, made the first time something general asks for it (a record is never
-    /// changed after it is made and its identity is never seen, so one object serves every asker)
-    pub view: std::cell::OnceCell<V>,
-}
-impl Default for R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
-    // (the empty key order is one shared list: a record made empty allocates nothing for it)
-    fn default() -> Self { R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: None, f_instanceLocation: None, f_instanceKey: None, f_output: None, f_context: None, f_validate: None, f_recursive: None, f_parentSchema: None, extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() } }
-}
-impl R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey {
-    pub const KEYS: [&'static str; 8] = ["keywordLocation", "instanceLocation", "instanceKey", "output", "context", "validate", "recursive", "parentSchema"];
-    /// a fresh view of this record holds its parts once more than the record does, and nothing else holds them through
-    /// it: false when a field holds another record, whose own view (kept in that record) the caller may still reach
-    pub const LENDS: bool = true;
-    fn field_v(&self, i: usize) -> Option<V> {
-        match i {
-            0 => self.f_keywordLocation.as_ref().map(|x| (*x).clone()),
-            1 => self.f_instanceLocation.as_ref().map(|x| (*x).clone()),
-            2 => self.f_instanceKey.as_ref().map(|x| (*x).clone()),
-            3 => self.f_output.as_ref().map(|x| (*x).clone()),
-            4 => self.f_context.as_ref().map(|x| (*x).clone()),
-            5 => self.f_validate.as_ref().map(|x| (*x).clone()),
-            6 => self.f_recursive.as_ref().map(|x| (*x).clone()),
-            7 => self.f_parentSchema.as_ref().map(|x| (*x).clone()),
-            _ => None,
-        }
-    }
-    /// a key read by its text (a key the code computes, or one the types don't declare)
-    pub fn get_dyn(&self, k: &str) -> V {
-        if let Some(i) = Self::KEYS.iter().position(|x| *x == k) { return self.field_v(i).unwrap_or(V::Undef); }
-        self.extra.iter().find(|(x, _)| &**x == k).map_or(V::Undef, |(_, v)| v.clone())
-    }
-    pub fn set_extra(&mut self, k: &str, v: V) {
-        if let Some(i) = self.extra.iter().position(|(x, _)| &**x == k) { self.extra[i].1 = v; return; }
-        self.extra.push((crate::rt::key_text(k), v));
-        self.order = crate::rt::order_add(&self.order, &[(8 + self.extra.len() - 1) as u16]);
-    }
-    /// the record as a plain object, its keys in the order they were set (a new object each time: the model proved
-    /// its identity is never seen)
-    pub fn to_v(self: &std::rc::Rc<Self>) -> V {
-        if let Some(v) = self.view.get() { return v.clone(); }
-        let v = self.view.get_or_init(|| self.make_view()).clone();
-        crate::rt::view_back_put(&v, self.clone());
-        v
-    }
-    pub fn make_view(&self) -> V {
-        // the keys of one order are one shared list (objects of one shape share their keys, as the runtime's spreads do)
-        if self.extra.is_empty() {
-            thread_local! { static K: std::cell::RefCell<Option<(std::rc::Rc<[u16]>, Vec<u16>, std::rc::Rc<Vec<std::rc::Rc<str>>>)>> = std::cell::RefCell::new(None); }
-            let mut vals: Vec<V> = Vec::with_capacity(self.order.len()); let mut have: Vec<u16> = Vec::with_capacity(self.order.len());
-            for &c in self.order.iter() { if let Some(v) = self.field_v(c as usize) { vals.push(v); have.push(c); } }
-            let keys = K.with(|k| {
-                let mut k = k.borrow_mut();
-                if let Some((o, h, ks)) = &*k { if std::rc::Rc::ptr_eq(o, &self.order) && *h == have { return ks.clone(); } }
-                let ks: std::rc::Rc<Vec<std::rc::Rc<str>>> = std::rc::Rc::new(have.iter().map(|&c| crate::rt::lit_key(Self::KEYS[c as usize])).collect());
-                *k = Some((self.order.clone(), have.clone(), ks.clone()));
-                ks
-            });
-            return crate::rt::obj_shared(&keys, vals);
-        }
-        let mut kv: Vec<(std::rc::Rc<str>, V)> = Vec::with_capacity(self.order.len());
-        for &c in self.order.iter() {
-            let c = c as usize;
-            if c < 8 { if let Some(v) = self.field_v(c) { kv.push((crate::rt::lit_key(Self::KEYS[c]), v)); } }
-            else if let Some((k, v)) = self.extra.get(c - 8) { kv.push((k.clone(), v.clone())); }
-        }
-        crate::rt::obj_of(kv)
-    }
-    /// a plain object read as this record: None for anything else (a class instance, an object with accessors or a
-    /// prototype, a declared key holding a value of another kind), which takes the general path
-    pub fn from_v(v: &V) -> Option<std::rc::Rc<Self>> {
-        // a view this record (or one like it) made, read back: the record itself
-        if let Some(r) = crate::rt::view_back_get::<Self>(v) { return Some(r); }
-        let V::Obj(o) = v else { return None };
-        let o = o.try_borrow().ok()?;
-        if o.class.is_some() || o.proto.is_some() || o.pobj.is_some() || !o.getters.is_empty() || o.class_of.is_some() || o.proto_of.is_some() { return None; }
-        let mut r = Self::default();
-        // one key list read before: its field codes and order are kept (objects of one shape share their key list)
-        thread_local! { static LAST: std::cell::RefCell<Vec<Option<(std::rc::Rc<Vec<std::rc::Rc<str>>>, std::rc::Rc<[u16]>, std::rc::Rc<[u16]>)>>> = std::cell::RefCell::new(vec![None; 64]); }
-        let slot = |kr: &std::rc::Rc<Vec<std::rc::Rc<str>>>| (std::rc::Rc::as_ptr(kr) as usize >> 4) & 63;
-        let known = o.keys.rc().and_then(|kr| LAST.with(|l| l.borrow()[slot(kr)].as_ref().filter(|(k, _, _)| std::rc::Rc::ptr_eq(k, kr)).map(|(_, c, ord)| (c.clone(), ord.clone()))));
-        if let Some((codes, ord)) = known {
-            for (&c, x) in codes.iter().zip(&o.vals) {
-                match c {
-                    0 => { r.f_keywordLocation = Some(x.clone()); }
-                    1 => { r.f_instanceLocation = Some(x.clone()); }
-                    2 => { r.f_instanceKey = Some(x.clone()); }
-                    3 => { r.f_output = Some(x.clone()); }
-                    4 => { r.f_context = Some(x.clone()); }
-                    5 => { r.f_validate = Some(x.clone()); }
-                    6 => { r.f_recursive = Some(x.clone()); }
-                    7 => { r.f_parentSchema = Some(x.clone()); }
-                    _ => {}
-                }
-            }
-            r.order = ord;
-            let _ = r.view.set(v.clone());
-            let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone());
-            return Some(r);
-        }
-        let mut order: Vec<u16> = Vec::with_capacity(o.keys.len());
-        for (k, x) in o.keys.iter().zip(&o.vals) {
-            match Self::KEYS.iter().position(|y| *y == &**k) {
-                Some(0) => { r.f_keywordLocation = Some(x.clone()); order.push(0); }
-                Some(1) => { r.f_instanceLocation = Some(x.clone()); order.push(1); }
-                Some(2) => { r.f_instanceKey = Some(x.clone()); order.push(2); }
-                Some(3) => { r.f_output = Some(x.clone()); order.push(3); }
-                Some(4) => { r.f_context = Some(x.clone()); order.push(4); }
-                Some(5) => { r.f_validate = Some(x.clone()); order.push(5); }
-                Some(6) => { r.f_recursive = Some(x.clone()); order.push(6); }
-                Some(7) => { r.f_parentSchema = Some(x.clone()); order.push(7); }
-                _ => { r.extra.push((k.clone(), x.clone())); order.push((8 + r.extra.len() - 1) as u16); }
-            }
-        }
-        r.order = crate::rt::order_shared(order);
-        let _ = r.view.set(v.clone());
-        if r.extra.is_empty() { if let Some(kr) = o.keys.rc() { LAST.with(|l| l.borrow_mut()[slot(kr)] = Some((kr.clone(), o.keys.iter().map(|k| Self::KEYS.iter().position(|y| *y == &**k).unwrap_or(0) as u16).collect(), r.order.clone()))); } }
-        { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
-    }
-}
+// typed record R_ArrayValidatornormalizeArraySchema_PrefixItemsItemsAdditionalItemsAllowed }
+// typed record R_ArrayValidatorvalidateItemsAgainstSchema_Found {
 /// the library's own record ArrayValidatorvalidateItemsAgainstSchema_Found (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ArrayValidatorvalidateItemsAgainstSchema_Found {
     pub f_found: Option<V>,
@@ -484,8 +239,12 @@ impl R_ArrayValidatorvalidateItemsAgainstSchema_Found {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ArrayValidatorvalidateItemsAgainstSchema_Found }
+// typed record R_OneOfValidatorvalidateOneOf_ErrorCount {
 /// the library's own record OneOfValidatorvalidateOneOf_ErrorCount (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_OneOfValidatorvalidateOneOf_ErrorCount {
     pub f_errorCount: Option<V>,
@@ -590,8 +349,12 @@ impl R_OneOfValidatorvalidateOneOf_ErrorCount {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_OneOfValidatorvalidateOneOf_ErrorCount }
+// typed record R_ValidatorValidator_ValidErrorsApplied {
 /// the library's own record ValidatorValidator_ValidErrorsApplied (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ValidatorValidator_ValidErrorsApplied {
     pub f_valid: Option<V>,
@@ -708,8 +471,12 @@ impl R_ValidatorValidator_ValidErrorsApplied {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ValidatorValidator_ValidErrorsApplied }
+// typed record R_ValidatorcreateRegister {
 /// the library's own record ValidatorcreateRegister (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ValidatorcreateRegister {
 
@@ -814,8 +581,12 @@ impl R_ValidatorcreateRegister {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ValidatorcreateRegister }
+// typed record R_ValidatormapToObject {
 /// the library's own record ValidatormapToObject (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ValidatormapToObject {
 
@@ -920,8 +691,12 @@ impl R_ValidatormapToObject {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ValidatormapToObject }
+// typed record R_ValidatorregisterToJSON_ValueHandlersHandlers {
 /// the library's own record ValidatorregisterToJSON_ValueHandlersHandlers (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_ValidatorregisterToJSON_ValueHandlersHandlers {
     pub f_valueHandlers: Option<V>,
@@ -1030,6 +805,7 @@ impl R_ValidatorregisterToJSON_ValueHandlersHandlers {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_ValidatorregisterToJSON_ValueHandlersHandlers }
 
 /// InheritKeywords (packages/json-schema/src/InheritKeywords/InheritKeywords.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/InheritKeywords/InheritKeywords.ts:5#InheritKeywords
@@ -1117,17 +893,17 @@ pub fn p_StandardValidators_standardValidators_value(bound: &[V], args: &[V]) ->
         crate::rt::put_v(&mut *v_value_3, p_ArrayValidator_arrayContainsValidator_value(&[], &[])?);
         crate::rt::put_v(&mut *v_value_4, p_ArrayValidator_arrayUniqueValidator_value(&[], &[])?);
         crate::rt::put_v(&mut *v_value_5, p_OneOfValidator_oneOfValidator_value(&[], &[])?);
-        crate::rt::put_v(&mut *v_item_6, obj_lit(vec![("id", crate::lit!("ref")), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_4, "validate", "StandardValidators_standardValidators_value_lambda_4"), 3009818340, t_StandardValidators_standardValidators_value_lambda_4 as usize))]));
+        crate::rt::put_v(&mut *v_item_6, obj_lit(vec![("id", crate::lit!("ref")), ("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_4, "validate", "StandardValidators_standardValidators_value_lambda_4", &[crate::lit!("$ref")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_4 as usize))]));
         crate::rt::put_v(&mut *v_item_7, obj_lit(vec![("id", crate::lit!("type")), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_5, "validate", "StandardValidators_standardValidators_value_lambda_5"), 3009818340, t_StandardValidators_standardValidators_value_lambda_5 as usize))]));
         crate::rt::put_v(&mut *v_item_8, obj_lit(vec![("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_6, "validate", "StandardValidators_standardValidators_value_lambda_6"), 3009818340, t_StandardValidators_standardValidators_value_lambda_6 as usize))]));
-        crate::rt::put_v(&mut *v_item_9, obj_lit(vec![("types", arr(vec![crate::lit!("string")])), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_7, "validate", "StandardValidators_standardValidators_value_lambda_7"), 3009818340, t_StandardValidators_standardValidators_value_lambda_7 as usize))]));
-        crate::rt::put_v(&mut *v_item_10, obj_lit(vec![("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_8, "validate", "StandardValidators_standardValidators_value_lambda_8"), 3009818340, t_StandardValidators_standardValidators_value_lambda_8 as usize))]));
-        crate::rt::put_v(&mut *v_item_11, obj_lit(vec![("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_9, "validate", "StandardValidators_standardValidators_value_lambda_9"), 3009818340, t_StandardValidators_standardValidators_value_lambda_9 as usize))]));
-        crate::rt::put_v(&mut *v_item_12, obj_lit(vec![("types", arr(vec![crate::lit!("number")])), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_10, "validate", "StandardValidators_standardValidators_value_lambda_10"), 3009818340, t_StandardValidators_standardValidators_value_lambda_10 as usize))]));
-        crate::rt::put_v(&mut *v_item_13, obj_lit(vec![("types", arr(vec![crate::lit!("string")])), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_11, "validate", "StandardValidators_standardValidators_value_lambda_11"), 3009818340, t_StandardValidators_standardValidators_value_lambda_11 as usize))]));
-        crate::rt::put_v(&mut *v_item_14, obj_lit(vec![("types", arr(vec![crate::lit!("number")])), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_12, "validate", "StandardValidators_standardValidators_value_lambda_12"), 3009818340, t_StandardValidators_standardValidators_value_lambda_12 as usize))]));
-        crate::rt::put_v(&mut *v_item_15, obj_lit(vec![("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_13, "validate", "StandardValidators_standardValidators_value_lambda_13"), 3009818340, t_StandardValidators_standardValidators_value_lambda_13 as usize))]));
-        crate::rt::put_v(&mut *v_item_16, obj_lit(vec![("types", arr(vec![crate::lit!("object")])), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_14, "validate", "StandardValidators_standardValidators_value_lambda_14"), 3009818340, t_StandardValidators_standardValidators_value_lambda_14 as usize))]));
+        crate::rt::put_v(&mut *v_item_9, obj_lit(vec![("types", arr(vec![crate::lit!("string")])), ("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_7, "validate", "StandardValidators_standardValidators_value_lambda_7", &[crate::lit!("pattern")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_7 as usize))]));
+        crate::rt::put_v(&mut *v_item_10, obj_lit(vec![("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_8, "validate", "StandardValidators_standardValidators_value_lambda_8", &[crate::lit!("const")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_8 as usize))]));
+        crate::rt::put_v(&mut *v_item_11, obj_lit(vec![("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_9, "validate", "StandardValidators_standardValidators_value_lambda_9", &[crate::lit!("enum")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_9 as usize))]));
+        crate::rt::put_v(&mut *v_item_12, obj_lit(vec![("types", arr(vec![crate::lit!("number")])), ("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_10, "validate", "StandardValidators_standardValidators_value_lambda_10", &[crate::lit!("multipleOf")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_10 as usize))]));
+        crate::rt::put_v(&mut *v_item_13, obj_lit(vec![("types", arr(vec![crate::lit!("string")])), ("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_11, "validate", "StandardValidators_standardValidators_value_lambda_11", &[crate::lit!("minLength"), crate::lit!("maxLength")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_11 as usize))]));
+        crate::rt::put_v(&mut *v_item_14, obj_lit(vec![("types", arr(vec![crate::lit!("number")])), ("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_12, "validate", "StandardValidators_standardValidators_value_lambda_12", &[crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_12 as usize))]));
+        crate::rt::put_v(&mut *v_item_15, obj_lit(vec![("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_13, "validate", "StandardValidators_standardValidators_value_lambda_13", &[crate::lit!("minItems"), crate::lit!("maxItems")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_13 as usize))]));
+        crate::rt::put_v(&mut *v_item_16, obj_lit(vec![("types", arr(vec![crate::lit!("object")])), ("validate", crate::rt::with_typed(export_value_if(p_StandardValidators_standardValidators_value_lambda_14, "validate", "StandardValidators_standardValidators_value_lambda_14", &[crate::lit!("minProperties"), crate::lit!("maxProperties")]), 3009818340, t_StandardValidators_standardValidators_value_lambda_14 as usize))]));
         crate::rt::put_v(&mut *v_item_17, obj_lit(vec![("id", crate::lit!("required")), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_15, "validate", "StandardValidators_standardValidators_value_lambda_15"), 3009818340, t_StandardValidators_standardValidators_value_lambda_15 as usize))]));
         crate::rt::put_v(&mut *v_item_18, obj_lit(vec![("id", crate::lit!("unevaluatedProperties")), ("types", arr(vec![crate::lit!("object")])), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_16, "validate", "StandardValidators_standardValidators_value_lambda_16"), 3009818340, t_StandardValidators_standardValidators_value_lambda_16 as usize))]));
         crate::rt::put_v(&mut *v_item_19, obj_lit(vec![("id", crate::lit!("if")), ("validate", crate::rt::with_typed(export_value(p_StandardValidators_standardValidators_value_lambda_17, "validate", "StandardValidators_standardValidators_value_lambda_17"), 3009818340, t_StandardValidators_standardValidators_value_lambda_17 as usize))]));
@@ -1503,7 +1279,7 @@ pub fn t_ValidatorPlugin_mergeSchemas(bound: &[V], a_0: &V, a_1: &V) -> R {
         if (truthy(&*v_t_9)) {
         } else {
             let _ = put(&*v_scope_1, &crate::lit!("tmpSchema"), v_mergedSchema.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_10, adapters::lib_method("immutable.forEach", &[v_appliedSchema.clone(), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26, vec![v_scope_1.clone()], "")], "appliedSchema.forEach")?);
+            crate::rt::put_v(&mut *v_port_10, adapters::walk_direct("immutable.forEach", &v_appliedSchema.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26, &[v_scope_1.clone()], &[], "appliedSchema.forEach")?);
             crate::rt::put_v(&mut *v_mergedSchema, member_lit(&*v_scope_1, "tmpSchema")?);
         }
         *v_i_7 = add(&*v_i_7, &n(1.0_f64))?;
@@ -1547,7 +1323,7 @@ pub fn p_ValidatorPlugin_mergeSchemas(bound: &[V], args: &[V]) -> R {
         if (truthy(&*v_t_9)) {
         } else {
             let _ = put(&*v_scope_1, &crate::lit!("tmpSchema"), v_mergedSchema.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_10, adapters::lib_method("immutable.forEach", &[v_appliedSchema.clone(), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26, vec![v_scope_1.clone()], "")], "appliedSchema.forEach")?);
+            crate::rt::put_v(&mut *v_port_10, adapters::walk_direct("immutable.forEach", &v_appliedSchema.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26, &[v_scope_1.clone()], &[], "appliedSchema.forEach")?);
             crate::rt::put_v(&mut *v_mergedSchema, member_lit(&*v_scope_1, "tmpSchema")?);
         }
         *v_i_7 = add(&*v_i_7, &n(1.0_f64))?;
@@ -2255,7 +2031,7 @@ fn p_ArrayValidator_arrayContainsValidator_value_made(bound: &[V], args: &[V]) -
     if truthy(&has_own(&v_app, &crate::lit!("ArrayValidator_arrayContainsValidator_value"))?) {
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_arrayContainsValidator_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("ArrayValidator_arrayContainsValidator_value"), obj_lit(vec![("id", crate::lit!("arrayContains")), ("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value(p_ArrayValidator_arrayContainsValidator_value_lambda_29, "validate", "ArrayValidator_arrayContainsValidator_value_lambda_29"), 3009818340, t_ArrayValidator_arrayContainsValidator_value_lambda_29 as usize))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("ArrayValidator_arrayContainsValidator_value"), obj_lit(vec![("id", crate::lit!("arrayContains")), ("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value_if(p_ArrayValidator_arrayContainsValidator_value_lambda_29, "validate", "ArrayValidator_arrayContainsValidator_value_lambda_29", &[crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), 3009818340, t_ArrayValidator_arrayContainsValidator_value_lambda_29 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_arrayContainsValidator_value"))?);
     }
     #[allow(unreachable_code)]
@@ -2276,7 +2052,7 @@ fn p_ArrayValidator_arrayUniqueValidator_value_made(bound: &[V], args: &[V]) -> 
     if truthy(&has_own(&v_app, &crate::lit!("ArrayValidator_arrayUniqueValidator_value"))?) {
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_arrayUniqueValidator_value"))?);
     } else {
-        let _ = put(&v_app, &crate::lit!("ArrayValidator_arrayUniqueValidator_value"), obj_lit(vec![("id", crate::lit!("arrayUnique")), ("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value(p_ArrayValidator_arrayUniqueValidator_value_lambda_30, "validate", "ArrayValidator_arrayUniqueValidator_value_lambda_30"), 3009818340, t_ArrayValidator_arrayUniqueValidator_value_lambda_30 as usize))])).map(|_| V::Null)?;
+        let _ = put(&v_app, &crate::lit!("ArrayValidator_arrayUniqueValidator_value"), obj_lit(vec![("id", crate::lit!("arrayUnique")), ("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value_if(p_ArrayValidator_arrayUniqueValidator_value_lambda_30, "validate", "ArrayValidator_arrayUniqueValidator_value_lambda_30", &[crate::lit!("uniqueItems")]), 3009818340, t_ArrayValidator_arrayUniqueValidator_value_lambda_30 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_arrayUniqueValidator_value"))?);
     }
     #[allow(unreachable_code)]
@@ -2723,7 +2499,7 @@ pub fn t_ObjectValidator_validateObject(bound: &[V], a_0: &V, a_1: &V, a_2: &std
         }
         crate::rt::put_v(&mut *v_valueProperties, v_t_18.clone());
         crate::rt::put_v(&mut *v_schemaProperties, (adapters::lib_method("immutable.keySeq", &[v_properties.clone()], "properties.keySeq")?));
-        crate::rt::put_v(&mut *v_port_20, adapters::lib_method("immutable.forEach", &[v_valueProperties.clone(), proc_value(p_ObjectValidator_validateObject_lambda_32, vec![v_schemaProperties.clone(), v_scope_1.clone()], "")], "valueProperties.forEach")?);
+        crate::rt::put_v(&mut *v_port_20, adapters::walk_direct("immutable.forEach", &v_valueProperties.clone(), p_ObjectValidator_validateObject_lambda_32, &[v_schemaProperties.clone(), v_scope_1.clone()], &[], "valueProperties.forEach")?);
         if (truthy(&member_lit(&*v_scope_1, "hasAdditional")?)) {
             crate::rt::put_v(&mut *v_r_23, traced("toPointer_toPointer", &[concat_then(&[(adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?)], [crate::lit!("additionalProperties")])], p_toPointer_toPointer)?);
             if (kind_is(&*v_r_23, "error")) {
@@ -2824,7 +2600,7 @@ pub fn p_ObjectValidator_validateObject(bound: &[V], args: &[V]) -> R {
         }
         crate::rt::put_v(&mut *v_valueProperties, v_t_18.clone());
         crate::rt::put_v(&mut *v_schemaProperties, (adapters::lib_method("immutable.keySeq", &[v_properties.clone()], "properties.keySeq")?));
-        crate::rt::put_v(&mut *v_port_20, adapters::lib_method("immutable.forEach", &[v_valueProperties.clone(), proc_value(p_ObjectValidator_validateObject_lambda_32, vec![v_schemaProperties.clone(), v_scope_1.clone()], "")], "valueProperties.forEach")?);
+        crate::rt::put_v(&mut *v_port_20, adapters::walk_direct("immutable.forEach", &v_valueProperties.clone(), p_ObjectValidator_validateObject_lambda_32, &[v_schemaProperties.clone(), v_scope_1.clone()], &[], "valueProperties.forEach")?);
         if (truthy(&member_lit(&*v_scope_1, "hasAdditional")?)) {
             crate::rt::put_v(&mut *v_r_23, traced("toPointer_toPointer", &[concat_then(&[(adapters::spread_src(&[member_lit(v_params, "keywordLocation")?], "params.keywordLocation")?)], [crate::lit!("additionalProperties")])], p_toPointer_toPointer)?);
             if (kind_is(&*v_r_23, "error")) {
@@ -2944,7 +2720,7 @@ pub fn t_OneOfValidator_validateOneOf(bound: &[V], a_0: &V, a_1: &V, a_2: &std::
                 crate::rt::put_v(&mut *v_errorCount, n(0.0_f64));
             } else {
                 *v_errorCount = increment(&to_numeric(&*v_errorCount)?)?;
-                crate::rt::put_v(&mut *v_port_8, adapters::lib_method("immutable.forEach", &[(match &t_result { Some(r) => r.f_errors.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "errors")? }), proc_value(p_OneOfValidator_validateOneOf_lambda_37, vec![v_output.clone()], "")], "result.errors.forEach")?);
+                crate::rt::put_v(&mut *v_port_8, adapters::walk_direct("immutable.forEach", &(match &t_result { Some(r) => r.f_errors.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "errors")? }), p_OneOfValidator_validateOneOf_lambda_37, &[v_output.clone()], &[], "result.errors.forEach")?);
                 *v_i_4 = add(&*v_i_4, &n(1.0_f64))?;
                 continue;
             }
@@ -3007,7 +2783,7 @@ pub fn p_OneOfValidator_validateOneOf(bound: &[V], args: &[V]) -> R {
                 crate::rt::put_v(&mut *v_errorCount, n(0.0_f64));
             } else {
                 *v_errorCount = increment(&to_numeric(&*v_errorCount)?)?;
-                crate::rt::put_v(&mut *v_port_8, adapters::lib_method("immutable.forEach", &[member_lit(&*v_result, "errors")?, proc_value(p_OneOfValidator_validateOneOf_lambda_37, vec![v_output.clone()], "")], "result.errors.forEach")?);
+                crate::rt::put_v(&mut *v_port_8, adapters::walk_direct("immutable.forEach", &member_lit(&*v_result, "errors")?, p_OneOfValidator_validateOneOf_lambda_37, &[v_output.clone()], &[], "result.errors.forEach")?);
                 *v_i_4 = add(&*v_i_4, &n(1.0_f64))?;
                 continue;
             }
@@ -3278,9 +3054,9 @@ fn p_TypeValidator_validateTypes_run(bound: &[V], args: &[V]) -> R {
         return Ok(V::Bool(true));
     } else {
         if (type_is(&v_type, "string")) {
-            v_type = (adapters::port("immutable.List", &[arr(vec![v_type.clone()])], "List")?);
+            v_type = arr(vec![v_type.clone()]);
         }
-        return Ok((adapters::lib_method("immutable.reduce", &[v_type.clone(), proc_value(p_TypeValidator_validateTypes_lambda_42, vec![(*v_value).clone()], ""), V::Bool(false)], "")?));
+        return Ok((adapters::walk_direct("immutable.reduce", &v_type.clone(), p_TypeValidator_validateTypes_lambda_42, &[(*v_value).clone()], &[V::Bool(false)], "")?));
     }
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -3709,7 +3485,7 @@ pub fn t_SortPlugin_SortPlugin_value_lambda_3(bound: &[V], a_0: &V) -> R {
             crate::rt::put_v(&mut *v_nonSortedProps, (adapters::lib_method("immutable.filter", &[v_keys.clone(), proc_value(p_SortPlugin_SortPlugin_value_lambda_3_lambda_55, vec![v_sortOrder.clone()], "")], "keys.filter")?));
             crate::rt::put_v(&mut *v_port_10, adapters::lib_method("immutable.concat", &[(adapters::lib_method("immutable.filter", &[v_sortOrder.clone(), proc_value(p_SortPlugin_SortPlugin_value_lambda_3_lambda_56, vec![v_keys.clone()], "")], "sortOrder.filter")?), v_nonSortedProps.clone()], "")?);
             crate::rt::put_v(&mut *v_port_11, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-            crate::rt::put_v(&mut *v_port_12, adapters::lib_method("immutable.reduce", &[v_port_10.clone(), proc_value(p_SortPlugin_SortPlugin_value_lambda_3_lambda_57, vec![v_schema.clone()], ""), v_port_11.clone()], "")?);
+            crate::rt::put_v(&mut *v_port_12, adapters::walk_direct("immutable.reduce", &v_port_10.clone(), p_SortPlugin_SortPlugin_value_lambda_3_lambda_57, &[v_schema.clone()], &[v_port_11.clone()], "")?);
             return Ok(obj_lit(vec![("schema", (adapters::lib_method("immutable.set", &[v_schema.clone(), crate::lit!("properties"), v_port_12.clone()], "schema.set")?))]));
         }
     }
@@ -3758,7 +3534,7 @@ pub fn p_SortPlugin_SortPlugin_value_lambda_3(bound: &[V], args: &[V]) -> R {
             crate::rt::put_v(&mut *v_nonSortedProps, (adapters::lib_method("immutable.filter", &[v_keys.clone(), proc_value(p_SortPlugin_SortPlugin_value_lambda_3_lambda_55, vec![v_sortOrder.clone()], "")], "keys.filter")?));
             crate::rt::put_v(&mut *v_port_10, adapters::lib_method("immutable.concat", &[(adapters::lib_method("immutable.filter", &[v_sortOrder.clone(), proc_value(p_SortPlugin_SortPlugin_value_lambda_3_lambda_56, vec![v_keys.clone()], "")], "sortOrder.filter")?), v_nonSortedProps.clone()], "")?);
             crate::rt::put_v(&mut *v_port_11, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-            crate::rt::put_v(&mut *v_port_12, adapters::lib_method("immutable.reduce", &[v_port_10.clone(), proc_value(p_SortPlugin_SortPlugin_value_lambda_3_lambda_57, vec![v_schema.clone()], ""), v_port_11.clone()], "")?);
+            crate::rt::put_v(&mut *v_port_12, adapters::walk_direct("immutable.reduce", &v_port_10.clone(), p_SortPlugin_SortPlugin_value_lambda_3_lambda_57, &[v_schema.clone()], &[v_port_11.clone()], "")?);
             return Ok(obj_lit(vec![("schema", (adapters::lib_method("immutable.set", &[v_schema.clone(), crate::lit!("properties"), v_port_12.clone()], "schema.set")?))]));
         }
     }
@@ -4380,7 +4156,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_11(bound: &[V], a_0:
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), proc_value(p_StandardValidators_standardValidators_value_lambda_11_lambda_58, vec![v_schema.clone()], "")], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), p_StandardValidators_standardValidators_value_lambda_11_lambda_58, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorString_validateMinMaxString", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? })], p_MinMaxValidatorString_validateMinMaxString)?);
@@ -4402,7 +4178,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_11(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2 = crate::rt::Lv::undef();
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), proc_value(p_StandardValidators_standardValidators_value_lambda_11_lambda_58, vec![(*v_schema).clone()], "")], "")?))) {
+    if !(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), p_StandardValidators_standardValidators_value_lambda_11_lambda_58, &[(*v_schema).clone()], &[], "")?))) {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorString_validateMinMaxString", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorString_validateMinMaxString)?);
@@ -4421,7 +4197,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_12(bound: &[V], a_0:
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), proc_value(p_StandardValidators_standardValidators_value_lambda_12_lambda_59, vec![v_schema.clone()], "")], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), p_StandardValidators_standardValidators_value_lambda_12_lambda_59, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorNumber_validateMinMaxNumber", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? })], p_MinMaxValidatorNumber_validateMinMaxNumber)?);
@@ -4443,7 +4219,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_12(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2 = crate::rt::Lv::undef();
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), proc_value(p_StandardValidators_standardValidators_value_lambda_12_lambda_59, vec![(*v_schema).clone()], "")], "")?))) {
+    if !(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), p_StandardValidators_standardValidators_value_lambda_12_lambda_59, &[(*v_schema).clone()], &[], "")?))) {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorNumber_validateMinMaxNumber", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorNumber_validateMinMaxNumber)?);
@@ -4462,7 +4238,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_13(bound: &[V], a_0:
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), proc_value(p_StandardValidators_standardValidators_value_lambda_13_lambda_60, vec![v_schema.clone()], "")], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), p_StandardValidators_standardValidators_value_lambda_13_lambda_60, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorArray_validateMinMaxArray", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? })], p_MinMaxValidatorArray_validateMinMaxArray)?);
@@ -4484,7 +4260,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_13(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2 = crate::rt::Lv::undef();
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), proc_value(p_StandardValidators_standardValidators_value_lambda_13_lambda_60, vec![(*v_schema).clone()], "")], "")?))) {
+    if !(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), p_StandardValidators_standardValidators_value_lambda_13_lambda_60, &[(*v_schema).clone()], &[], "")?))) {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorArray_validateMinMaxArray", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorArray_validateMinMaxArray)?);
@@ -4503,7 +4279,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_14(bound: &[V], a_0:
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), proc_value(p_StandardValidators_standardValidators_value_lambda_14_lambda_61, vec![v_schema.clone()], "")], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), p_StandardValidators_standardValidators_value_lambda_14_lambda_61, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorObject_validateMinMaxObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? })], p_MinMaxValidatorObject_validateMinMaxObject)?);
@@ -4525,7 +4301,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_14(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2 = crate::rt::Lv::undef();
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), proc_value(p_StandardValidators_standardValidators_value_lambda_14_lambda_61, vec![(*v_schema).clone()], "")], "")?))) {
+    if !(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), p_StandardValidators_standardValidators_value_lambda_14_lambda_61, &[(*v_schema).clone()], &[], "")?))) {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorObject_validateMinMaxObject", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorObject_validateMinMaxObject)?);
@@ -4921,7 +4697,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_19(bound: &[V], a_0:
                     crate::rt::put_v(&mut *v_appliedSchema, v_schema_4.clone());
                 } else {
                     *v_errorCount = increment(&to_numeric(&*v_errorCount)?)?;
-                    crate::rt::put_v(&mut *v_port_10, adapters::lib_method("immutable.forEach", &[(match &t_result { Some(r) => r.f_errors.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "errors")? }), proc_value(p_StandardValidators_standardValidators_value_lambda_19_lambda_66, vec![v_output.clone()], "")], "result.errors.forEach")?);
+                    crate::rt::put_v(&mut *v_port_10, adapters::walk_direct("immutable.forEach", &(match &t_result { Some(r) => r.f_errors.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "errors")? }), p_StandardValidators_standardValidators_value_lambda_19_lambda_66, &[v_output.clone()], &[], "result.errors.forEach")?);
                     *v_i_6 = add(&*v_i_6, &n(1.0_f64))?;
                     continue;
                 }
@@ -4996,7 +4772,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_19(bound: &[V], args
                     crate::rt::put_v(&mut *v_appliedSchema, v_schema_4.clone());
                 } else {
                     *v_errorCount = increment(&to_numeric(&*v_errorCount)?)?;
-                    crate::rt::put_v(&mut *v_port_10, adapters::lib_method("immutable.forEach", &[member_lit(&*v_result, "errors")?, proc_value(p_StandardValidators_standardValidators_value_lambda_19_lambda_66, vec![v_output.clone()], "")], "result.errors.forEach")?);
+                    crate::rt::put_v(&mut *v_port_10, adapters::walk_direct("immutable.forEach", &member_lit(&*v_result, "errors")?, p_StandardValidators_standardValidators_value_lambda_19_lambda_66, &[v_output.clone()], &[], "result.errors.forEach")?);
                     *v_i_6 = add(&*v_i_6, &n(1.0_f64))?;
                     continue;
                 }
@@ -5279,9 +5055,10 @@ fn t_Validator_Validator_lambda_23_run(bound: &[V], a_0: &V, a_1: &V, a_2: &std:
     match t_params.clone() { Some(b) => { t_scopedParams = Some({ let s0 = (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) }); let s1 = v_t_4.clone(); let s2 = (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: b.f_keywordLocation.clone(), f_instanceLocation: b.f_instanceLocation.clone(), f_instanceKey: b.f_instanceKey.clone(), f_output: Some(s1), f_context: Some(s0), f_validate: Some(s2), f_recursive: b.f_recursive.clone(), f_parentSchema: b.f_parentSchema.clone(), extra: b.extra.clone(), order: crate::rt::order_add(&b.order, &[4, 3, 5]), ..Default::default() }; std::rc::Rc::new(r) }); } None => { let x = merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(&x) { Some(r) => { t_scopedParams = Some(r); } None => { t_scopedParams = None; *g_scopedParams = x; } } } }
     let mut v_applied = crate::rt::Lv::of(arr(vec![]));
     let mut ao_it_port_6 = adapters::for_of(&[member_lit(&v_register, "handlers")?], "register.handlers")?;
+    let ao_skip_1 = crate::rt::SkipFirst::of(&v_schema);
     while let Some(ao_x) = ao_it_port_6.next_value()? {
         crate::rt::put_v(&mut *v_validator, ao_x);
-        crate::rt::put_v(&mut *v_result, ((match &t_scopedParams { Some(ra2) => (match crate::rt::typed_entry(&*v_validator, 3009818340) { Some((e, b)) => { let ao_a0: &V = &v_schema; if crate::rt::typed_skips(&*v_validator, ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, ra2) } } None => (match crate::rt::typed_entry(&*v_validator, 591552515) { Some((e, b)) => { let ao_a0: &V = &v_schema; if crate::rt::typed_skips(&*v_validator, ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V) -> R>(e) }; t(b, ao_a0, &v_value) } } None => (match crate::rt::typed_entry(&*v_validator, 2209869151) { Some((e, b)) => { let ao_a0: &V = &v_schema; if crate::rt::typed_skips(&*v_validator, ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V) -> R>(e) }; t(b, ao_a0) } } None => (match crate::rt::typed_entry(&*v_validator, 2876370679) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_validator, &[v_schema.clone(), v_value.clone(), (match &t_scopedParams { Some(r) => r.to_v(), None => g_scopedParams.clone() })], "validator") }) }) }) }), None => call_text(&*v_validator, &[v_schema.clone(), v_value.clone(), (match &t_scopedParams { Some(r) => r.to_v(), None => g_scopedParams.clone() })], "validator") })?));
+        crate::rt::put_v(&mut *v_result, ((match &t_scopedParams { Some(ra2) => (match crate::rt::typed_entry(&*v_validator, 3009818340) { Some((e, b)) => { let ao_a0: &V = &v_schema; if ao_skip_1.skips(&*v_validator) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, ra2) } } None => (match crate::rt::typed_entry(&*v_validator, 591552515) { Some((e, b)) => { let ao_a0: &V = &v_schema; if ao_skip_1.skips(&*v_validator) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V) -> R>(e) }; t(b, ao_a0, &v_value) } } None => (match crate::rt::typed_entry(&*v_validator, 2209869151) { Some((e, b)) => { let ao_a0: &V = &v_schema; if ao_skip_1.skips(&*v_validator) { Ok(V::Undef) } else { let t: fn(&[V], &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V) -> R>(e) }; t(b, ao_a0) } } None => (match crate::rt::typed_entry(&*v_validator, 2876370679) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_validator, &[v_schema.clone(), v_value.clone(), (match &t_scopedParams { Some(r) => r.to_v(), None => g_scopedParams.clone() })], "validator") }) }) }) }), None => call_text(&*v_validator, &[v_schema.clone(), v_value.clone(), (match &t_scopedParams { Some(r) => r.to_v(), None => g_scopedParams.clone() })], "validator") })?));
         crate::rt::put_v(&mut *v_t_10, (if ((strict_eq(&*v_result, &V::Null)) || matches!(*v_result, V::Undef)) { V::Undef } else { member_lit(&*v_result, "applied")? }));
         crate::rt::put_v(&mut *v_called_9, crate::rt::push_items_or(&*v_applied, &*v_t_10, "applied.push")?);
         if (truthy(&(if ((strict_eq(&*v_result, &V::Null)) || matches!(*v_result, V::Undef)) { V::Undef } else { member_lit(&*v_result, "afterAll")? }))) {
@@ -5294,9 +5071,10 @@ fn t_Validator_Validator_lambda_23_run(bound: &[V], a_0: &V, a_1: &V, a_2: &std:
         crate::rt::put_v(&mut *v_validators_14, (method_call(&member_lit(&v_register, "valueHandlers")?, &crate::lit!("get"), &[v_valueType.clone()], false, false, "register.valueHandlers.get")?));
         if (truthy(&*v_validators_14)) {
             let mut ao_it_port_16 = adapters::for_of(&[v_validators_14.clone()], "validators")?;
+            let ao_skip_2 = crate::rt::SkipFirst::of(&v_schema);
             while let Some(ao_x) = ao_it_port_16.next_value()? {
                 crate::rt::put_v(&mut *v_validator, ao_x);
-                crate::rt::put_v(&mut *v_result, ((match &t_scopedParams { Some(ra2) => (match crate::rt::typed_entry(&*v_validator, 3009818340) { Some((e, b)) => { let ao_a0: &V = &v_schema; if crate::rt::typed_skips(&*v_validator, ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, ra2) } } None => (match crate::rt::typed_entry(&*v_validator, 591552515) { Some((e, b)) => { let ao_a0: &V = &v_schema; if crate::rt::typed_skips(&*v_validator, ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V) -> R>(e) }; t(b, ao_a0, &v_value) } } None => (match crate::rt::typed_entry(&*v_validator, 2209869151) { Some((e, b)) => { let ao_a0: &V = &v_schema; if crate::rt::typed_skips(&*v_validator, ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V) -> R>(e) }; t(b, ao_a0) } } None => (match crate::rt::typed_entry(&*v_validator, 2876370679) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_validator, &[v_schema.clone(), v_value.clone(), (match &t_scopedParams { Some(r) => r.to_v(), None => g_scopedParams.clone() })], "validator") }) }) }) }), None => call_text(&*v_validator, &[v_schema.clone(), v_value.clone(), (match &t_scopedParams { Some(r) => r.to_v(), None => g_scopedParams.clone() })], "validator") })?));
+                crate::rt::put_v(&mut *v_result, ((match &t_scopedParams { Some(ra2) => (match crate::rt::typed_entry(&*v_validator, 3009818340) { Some((e, b)) => { let ao_a0: &V = &v_schema; if ao_skip_2.skips(&*v_validator) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, ra2) } } None => (match crate::rt::typed_entry(&*v_validator, 591552515) { Some((e, b)) => { let ao_a0: &V = &v_schema; if ao_skip_2.skips(&*v_validator) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V) -> R>(e) }; t(b, ao_a0, &v_value) } } None => (match crate::rt::typed_entry(&*v_validator, 2209869151) { Some((e, b)) => { let ao_a0: &V = &v_schema; if ao_skip_2.skips(&*v_validator) { Ok(V::Undef) } else { let t: fn(&[V], &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V) -> R>(e) }; t(b, ao_a0) } } None => (match crate::rt::typed_entry(&*v_validator, 2876370679) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_validator, &[v_schema.clone(), v_value.clone(), (match &t_scopedParams { Some(r) => r.to_v(), None => g_scopedParams.clone() })], "validator") }) }) }) }), None => call_text(&*v_validator, &[v_schema.clone(), v_value.clone(), (match &t_scopedParams { Some(r) => r.to_v(), None => g_scopedParams.clone() })], "validator") })?));
                 crate::rt::put_v(&mut *v_t_20, (if ((strict_eq(&*v_result, &V::Null)) || matches!(*v_result, V::Undef)) { V::Undef } else { member_lit(&*v_result, "applied")? }));
                 crate::rt::put_v(&mut *v_called_19, crate::rt::push_items_or(&*v_applied, &*v_t_20, "applied.push")?);
                 if (truthy(&(if ((strict_eq(&*v_result, &V::Null)) || matches!(*v_result, V::Undef)) { V::Undef } else { member_lit(&*v_result, "afterAll")? }))) {
@@ -5695,7 +5473,7 @@ pub fn t_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], a_0: &V, a_1: &V) -
             crate::rt::put_v(&mut *v_baseProperties, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_1, "tmpSchema")?, crate::lit!("properties"), v_port_46.clone()], "tmpSchema.get")?));
             crate::rt::put_v(&mut *v_appliedProperties, v_value.clone());
             let _ = put(&*v_scope_2, &crate::lit!("newProperties"), v_baseProperties.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_48, adapters::lib_method("immutable.forEach", &[v_appliedProperties.clone(), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68, vec![v_scope_2.clone()], "")], "appliedProperties.forEach")?);
+            crate::rt::put_v(&mut *v_port_48, adapters::walk_direct("immutable.forEach", &v_appliedProperties.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68, &[v_scope_2.clone()], &[], "appliedProperties.forEach")?);
             crate::rt::put_v(&mut *v_port_49, adapters::lib_method("immutable.set", &[member_lit(&v_scope_1, "tmpSchema")?, crate::lit!("properties"), member_lit(&*v_scope_2, "newProperties")?], "tmpSchema.set")?);
             let _ = put(&v_scope_1, &crate::lit!("tmpSchema"), v_port_49.clone()).map(|_| V::Null)?;
         } else if (strict_eq(&v_key, &crate::lit!("patternProperties"))) {
@@ -5703,7 +5481,7 @@ pub fn t_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], a_0: &V, a_1: &V) -
             crate::rt::put_v(&mut *v_basePatterns, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_1, "tmpSchema")?, crate::lit!("patternProperties"), v_port_50.clone()], "tmpSchema.get")?));
             crate::rt::put_v(&mut *v_appliedPatterns, v_value.clone());
             let _ = put(&*v_scope_2, &crate::lit!("newPatterns"), v_basePatterns.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_52, adapters::lib_method("immutable.forEach", &[v_appliedPatterns.clone(), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69, vec![v_scope_2.clone()], "")], "appliedPatterns.forEach")?);
+            crate::rt::put_v(&mut *v_port_52, adapters::walk_direct("immutable.forEach", &v_appliedPatterns.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69, &[v_scope_2.clone()], &[], "appliedPatterns.forEach")?);
             crate::rt::put_v(&mut *v_port_53, adapters::lib_method("immutable.set", &[member_lit(&v_scope_1, "tmpSchema")?, crate::lit!("patternProperties"), member_lit(&*v_scope_2, "newPatterns")?], "tmpSchema.set")?);
             let _ = put(&v_scope_1, &crate::lit!("tmpSchema"), v_port_53.clone()).map(|_| V::Null)?;
         } else if ((strict_eq(&v_key, &crate::lit!("items"))) || (strict_eq(&v_key, &crate::lit!("prefixItems")))) {
@@ -6026,7 +5804,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
             crate::rt::put_v(&mut *v_baseProperties, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_1, "tmpSchema")?, crate::lit!("properties"), v_port_46.clone()], "tmpSchema.get")?));
             crate::rt::put_v(&mut *v_appliedProperties, v_value.clone());
             let _ = put(&*v_scope_2, &crate::lit!("newProperties"), v_baseProperties.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_48, adapters::lib_method("immutable.forEach", &[v_appliedProperties.clone(), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68, vec![v_scope_2.clone()], "")], "appliedProperties.forEach")?);
+            crate::rt::put_v(&mut *v_port_48, adapters::walk_direct("immutable.forEach", &v_appliedProperties.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68, &[v_scope_2.clone()], &[], "appliedProperties.forEach")?);
             crate::rt::put_v(&mut *v_port_49, adapters::lib_method("immutable.set", &[member_lit(&v_scope_1, "tmpSchema")?, crate::lit!("properties"), member_lit(&*v_scope_2, "newProperties")?], "tmpSchema.set")?);
             let _ = put(&v_scope_1, &crate::lit!("tmpSchema"), v_port_49.clone()).map(|_| V::Null)?;
         } else if (strict_eq(&v_key, &crate::lit!("patternProperties"))) {
@@ -6034,7 +5812,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
             crate::rt::put_v(&mut *v_basePatterns, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_1, "tmpSchema")?, crate::lit!("patternProperties"), v_port_50.clone()], "tmpSchema.get")?));
             crate::rt::put_v(&mut *v_appliedPatterns, v_value.clone());
             let _ = put(&*v_scope_2, &crate::lit!("newPatterns"), v_basePatterns.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_52, adapters::lib_method("immutable.forEach", &[v_appliedPatterns.clone(), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69, vec![v_scope_2.clone()], "")], "appliedPatterns.forEach")?);
+            crate::rt::put_v(&mut *v_port_52, adapters::walk_direct("immutable.forEach", &v_appliedPatterns.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69, &[v_scope_2.clone()], &[], "appliedPatterns.forEach")?);
             crate::rt::put_v(&mut *v_port_53, adapters::lib_method("immutable.set", &[member_lit(&v_scope_1, "tmpSchema")?, crate::lit!("patternProperties"), member_lit(&*v_scope_2, "newPatterns")?], "tmpSchema.set")?);
             let _ = put(&v_scope_1, &crate::lit!("tmpSchema"), v_port_53.clone()).map(|_| V::Null)?;
         } else if ((strict_eq(&v_key, &crate::lit!("items"))) || (strict_eq(&v_key, &crate::lit!("prefixItems")))) {
@@ -6429,7 +6207,7 @@ pub fn t_ArrayValidator_arrayContainsValidator_value_lambda_29(bound: &[V], a_0:
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), proc_value(p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73, vec![v_schema.clone()], "")], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains) } else { t_ArrayValidator_validateContains(&[], &v_schema, &v_value, ra2) }), None => traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains) })?);
@@ -6455,7 +6233,7 @@ pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29(bound: &[V], args
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let v_params = args.get(2).unwrap_or(&V::Undef);
     let mut v_r_2 = crate::rt::Lv::undef();
-    if !(truthy(&(adapters::lib_method("immutable.some", &[arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), proc_value(p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73, vec![(*v_schema).clone()], "")], "")?))) {
+    if !(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73, &[(*v_schema).clone()], &[], "")?))) {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("ArrayValidator_validateContains", &[(*v_schema).clone(), (*v_value).clone(), (*v_params).clone()], p_ArrayValidator_validateContains)?);

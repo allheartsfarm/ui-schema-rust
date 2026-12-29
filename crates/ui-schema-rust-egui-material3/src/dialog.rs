@@ -129,6 +129,11 @@ type DialogContentFn<'a, R> = Box<dyn FnOnce(&mut Ui, &mut bool) -> R + 'a>;
 /// Dialogs interrupt users with overlaid content that requires a response.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::{dialog::DialogCloseReason, MaterialDialog};
 ///
@@ -725,6 +730,11 @@ pub const FULL_SCREEN_HEADER_HEIGHT: f32 = 56.0;
 /// action. Use it on compact windows for tasks that need the room.
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::dialog::FullScreenDialog;
 ///

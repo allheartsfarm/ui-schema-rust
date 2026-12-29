@@ -412,6 +412,11 @@ impl<'a> From<MenuItem<'a>> for MenuEntry<'a> {
 ///
 /// # Example
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::{menu_item, MaterialMenu};
 ///
@@ -1954,6 +1959,11 @@ impl<'a> MenuItem<'a> {
 /// Shorthand for [`MaterialMenu::new`].
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// let mut menu_open = false;
 /// egui_material3::menu(egui::Id::unique("context_menu"), &mut menu_open).show(ui.ctx());
@@ -1979,6 +1989,11 @@ pub fn menu_item<'a>(text: impl Into<String>) -> MenuItem<'a> {
 /// [`MaterialMenu::show_context`].
 ///
 /// ```rust
+/// # // The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+/// # #[cfg(feature = "egui-0-38")]
+/// # extern crate egui_0_38 as egui;
+/// # #[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+/// # extern crate egui_0_37 as egui;
 /// # egui::__run_test_ui(|ui| {
 /// use egui_material3::{context_menu, menu_item, MaterialMenu};
 ///

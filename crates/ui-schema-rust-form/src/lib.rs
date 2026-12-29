@@ -7,6 +7,14 @@
 //! It is not an official UI Schema release. Its exports keep the original's names in snake_case; see the repository's
 //! README.md for how it is made and what is proven to match.
 #![allow(clippy::all)]
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+#[cfg(not(any(feature = "egui-0-38", feature = "egui-0-37")))]
+compile_error!("choose an egui line: turn on one of the features egui-0-37, egui-0-38");
+
 
 #[doc(hidden)]
 pub use ui_schema_rust_runtime::{adapters, bridge, rt};

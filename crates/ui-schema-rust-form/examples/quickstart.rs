@@ -1,6 +1,16 @@
 //! The smallest complete app: one JSON Schema drawn as a form with egui and Material 3, its values read back each frame.
 //! Run: cargo run --example quickstart
 //! Hand-written template (convert/src/steps/writers/rust-api/ui-quickstart.rs), copied into the release unchanged.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+#[cfg(feature = "egui-0-38")]
+extern crate eframe_0_38 as eframe;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate eframe_0_37 as eframe;
+
 use ui_schema_rust_form::{Form, Value};
 
 const SCHEMA: &str = r#"{

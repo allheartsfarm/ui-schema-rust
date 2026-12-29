@@ -205,6 +205,23 @@ mod interactions {
         assert_eq!(read(r#"{"tags":["abc","x"]}"#), (false, vec![r#"/tags/0 max-length {"max":2}"#.to_string()]));
         assert_eq!(read(r#"{"tags":["x"]}"#), (true, vec![]));
     }
+    /// An app's own theme (adapters::material::set_app_theme) outlives the forms' setup on their first draw, and every
+    /// colour a component names (a slider's primary, the text greys) comes from it, not from the built-in look.
+    #[test]
+    fn an_app_theme_outlives_the_first_draw() {
+        use crate::adapters::material::{role_color, set_app_theme, ColorRole, MaterialTheme};
+        let red = egui::Color32::from_rgb(200, 0, 0);
+        let ctx = egui::Context::default();
+        let mut theme = MaterialTheme::baseline(false);
+        theme.colors.set(ColorRole::Primary, red);
+        set_app_theme(&ctx, theme);
+        let schema = Value::from_json(r#"{"type":"object","properties":{"count":{"type":"integer","title":"Count","minimum":1,"maximum":5,"widget":"NumberSlider"}}}"#).unwrap();
+        let mut form = Form::new(&schema).unwrap();
+        for _ in 0..3 { let mut out = ctx.run_ui(Default::default(), |ui| { form.show(ui).unwrap(); }); out.textures_delta.clear(); }
+        assert_eq!(MaterialTheme::of(&ctx).color(ColorRole::Primary), red, "the context keeps the app's theme");
+        assert_eq!(role_color("primary"), Some(red), "components' named colours come from the app's theme");
+    }
+
     /// A filled first field at the very top of a clipping panel: its raised label is drawn whole, inside the panel
     /// (a picture check over what the frame paints); with room above, the form is not moved.
     #[test]

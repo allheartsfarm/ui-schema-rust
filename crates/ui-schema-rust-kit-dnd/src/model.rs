@@ -4,8 +4,11 @@
 use crate::rt::*;
 use crate::adapters;
 
+// typed record R_AreaRendererAreaRendererBase_ItemAllowedTypesRefRoot {
 /// the library's own record AreaRendererAreaRendererBase_ItemAllowedTypesRefRoot (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_AreaRendererAreaRendererBase_ItemAllowedTypesRefRoot {
     pub f_item: Option<V>,
@@ -122,8 +125,12 @@ impl R_AreaRendererAreaRendererBase_ItemAllowedTypesRefRoot {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_AreaRendererAreaRendererBase_ItemAllowedTypesRefRoot }
+// typed record R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
 /// the library's own record DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
     pub f_storeKeys: Option<V>,
@@ -236,8 +243,12 @@ impl R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue }
+// typed record R_aoscreen_EdgeSize {
 /// the library's own record aoscreen_EdgeSize (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_aoscreen_EdgeSize {
     pub f_edgeSize: Option<V>,
@@ -342,8 +353,12 @@ impl R_aoscreen_EdgeSize {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_aoscreen_EdgeSize }
+// typed record R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex {
 /// the library's own record useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex {
     pub f_toIndex: Option<V>,
@@ -460,8 +475,12 @@ impl R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex }
+// typed record R_useOnIntentuseOnIntent_ColsEdgeSize {
 /// the library's own record useOnIntentuseOnIntent_ColsEdgeSize (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOnIntentuseOnIntent_ColsEdgeSize {
     pub f_cols: Option<V>,
@@ -570,8 +589,12 @@ impl R_useOnIntentuseOnIntent_ColsEdgeSize {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOnIntentuseOnIntent_ColsEdgeSize }
+// typed record R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys {
 /// the library's own record useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys {
     pub f_toIndex: Option<V>,
@@ -688,8 +711,12 @@ impl R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys }
+// typed record R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX {
 /// the library's own record useOnIntentuseOnIntent_InitialClientXInitialClientYClientX (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
+// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
+// read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
 pub struct R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX {
     pub f_initialClientX: Option<V>,
@@ -822,6 +849,7 @@ impl R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX {
         { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
     }
 }
+// typed record R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX }
 
 /// typed entry of calcIntentPos_calcIntentPos (&std::rc::Rc<R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX>, &std::rc::Rc<R_useOnIntentuseOnIntent_ColsEdgeSize>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
@@ -1558,7 +1586,7 @@ pub fn t_addNestKey_addNestKey(bound: &[V], a_0: &V, a_1: &V) -> R {
     let mut v_t_3 = crate::rt::Lv::undef();
     if (truthy(v_nestKey)) {
         crate::rt::put_v(&mut *v_port_1, adapters::port("immutable.List", &[arr(vec![])], "List")?);
-        crate::rt::put_v(&mut *v_t_3, (adapters::lib_method("immutable.reduce", &[(*v_keys).clone(), proc_value(p_addNestKey_addNestKey_lambda_160, vec![(*v_nestKey).clone()], ""), v_port_1.clone()], "keys.reduce")?));
+        crate::rt::put_v(&mut *v_t_3, (adapters::walk_direct("immutable.reduce", &(*v_keys).clone(), p_addNestKey_addNestKey_lambda_160, &[(*v_nestKey).clone()], &[v_port_1.clone()], "keys.reduce")?));
     } else {
         crate::rt::put_v(&mut *v_t_3, (*v_keys).clone());
     }
@@ -1581,7 +1609,7 @@ pub fn p_addNestKey_addNestKey(bound: &[V], args: &[V]) -> R {
     let mut v_t_3 = crate::rt::Lv::undef();
     if (truthy(v_nestKey)) {
         crate::rt::put_v(&mut *v_port_1, adapters::port("immutable.List", &[arr(vec![])], "List")?);
-        crate::rt::put_v(&mut *v_t_3, (adapters::lib_method("immutable.reduce", &[(*v_keys).clone(), proc_value(p_addNestKey_addNestKey_lambda_160, vec![(*v_nestKey).clone()], ""), v_port_1.clone()], "keys.reduce")?));
+        crate::rt::put_v(&mut *v_t_3, (adapters::walk_direct("immutable.reduce", &(*v_keys).clone(), p_addNestKey_addNestKey_lambda_160, &[(*v_nestKey).clone()], &[v_port_1.clone()], "keys.reduce")?));
     } else {
         crate::rt::put_v(&mut *v_t_3, (*v_keys).clone());
     }

@@ -9,6 +9,12 @@
 //! width, shapes and the pressed morph, toggle colour sets, elevation
 //! shadows, the extended FAB's collapse, AccessKit roles and states,
 //! keyboard activation, and snapshots in light and dark.
+// The egui line: Cargo features egui-0-37, egui-0-38 (with several on, the newest wins); `egui::` below names it.
+#[cfg(feature = "egui-0-38")]
+extern crate egui_0_38 as egui;
+#[cfg(all(feature = "egui-0-37", not(any(feature = "egui-0-38"))))]
+extern crate egui_0_37 as egui;
+
 
 mod support;
 

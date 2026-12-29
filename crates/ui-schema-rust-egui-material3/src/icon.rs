@@ -18,7 +18,7 @@
 
 use std::sync::Arc;
 
-#[cfg(feature = "svg")]
+#[cfg(feature = "svg-shapes")]
 use std::hash::{Hash, Hasher};
 
 use egui::epaint::text::VariationCoords;
@@ -28,7 +28,7 @@ use egui::text::LayoutJob;
 use egui::{
     self, Color32, FontId, Painter, Pos2, Rect, Response, Sense, TextFormat, Ui, Vec2, Widget,
 };
-#[cfg(feature = "svg")]
+#[cfg(feature = "svg-shapes")]
 use egui::{ColorImage, TextureHandle, TextureOptions};
 
 use crate::fonts::{resolve_symbol_family, SymbolStyle, SYMBOL_WEIGHT};
@@ -217,6 +217,10 @@ pub fn paint_symbol(
 
 /// Paints `galley` at `pos` flipped horizontally about `axis_x`.
 fn paint_mirrored(painter: &Painter, pos: Pos2, galley: &egui::Galley, axis_x: f32) {
+    // ao patch (egui-0-38): egui 0.38 renamed font_image_size to font_image_resolution
+    #[cfg(feature = "since-egui-0-38")]
+    let [tex_w, tex_h] = painter.ctx().fonts(|f| f.font_image_resolution());
+    #[cfg(not(feature = "since-egui-0-38"))]
     let [tex_w, tex_h] = painter.ctx().fonts(|f| f.font_image_size());
     let uv_scale = Vec2::new(1.0 / tex_w.max(1) as f32, 1.0 / tex_h.max(1) as f32);
     let mut mesh = Mesh::default();
@@ -239,7 +243,7 @@ fn paint_mirrored(painter: &Painter, pos: Pos2, galley: &egui::Galley, axis_x: f
 }
 
 /// A rasterised SVG, cached per document and pixel size.
-#[cfg(feature = "svg")]
+#[cfg(feature = "svg-shapes")]
 #[derive(Clone)]
 struct SvgTexture {
     texture: TextureHandle,
@@ -248,7 +252,7 @@ struct SvgTexture {
     tintable: bool,
 }
 
-#[cfg(feature = "svg")]
+#[cfg(feature = "svg-shapes")]
 fn rasterize_svg(bytes: &[u8], width: u32, height: u32) -> Option<(ColorImage, bool)> {
     use resvg::{tiny_skia, usvg};
     let tree = usvg::Tree::from_data(bytes, &usvg::Options::default()).ok()?;
@@ -286,7 +290,7 @@ fn rasterize_svg(bytes: &[u8], width: u32, height: u32) -> Option<(ColorImage, b
     Some((ColorImage::from_rgba_unmultiplied(size, &rgba), tintable))
 }
 
-#[cfg(feature = "svg")]
+#[cfg(feature = "svg-shapes")]
 fn svg_texture(ctx: &egui::Context, bytes: &[u8], rect: Rect) -> Option<SvgTexture> {
     let ppp = ctx.pixels_per_point();
     let width = (rect.width() * ppp).round().clamp(1.0, 1024.0) as u32;
@@ -329,12 +333,12 @@ pub fn paint_icon(
             }
         }
         Icon::Svg(bytes) => {
-            #[cfg(feature = "svg")]
+            #[cfg(feature = "svg-shapes")]
             if let Some(svg) = svg_texture(painter.ctx(), bytes, rect) {
                 let tint = if svg.tintable { tint } else { Color32::WHITE };
                 painter.image(svg.texture.id(), rect, FULL_UV, tint);
             }
-            #[cfg(not(feature = "svg"))]
+            #[cfg(not(feature = "svg-shapes"))]
             let _ = bytes;
         }
         Icon::Texture(texture) => {

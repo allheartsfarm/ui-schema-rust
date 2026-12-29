@@ -285,6 +285,12 @@ pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
     crate::adapters::events::frame_start();
     // what the pointer and keys did to drag and drop this frame (adapters/dnd_egui.rs); the next frame draws it
     let result = draw_nodes(ui, &nodes).and_then(|_| crate::adapters::dnd_egui::frame_end(ui));
+    // a reference-cycle collection that came due waits for a frame with no input (crate::rt::collect_cycles_when_quiet),
+    // so typing, clicks and drags never pay for it; a quiet frame is asked for shortly after
+    if crate::rt::cycle_collection_due() {
+        if ui.ctx().input(|i| i.events.is_empty() && !i.pointer.any_down()) { crate::rt::collect_cycles_when_quiet(); }
+        else { ui.ctx().request_repaint_after(std::time::Duration::from_millis(250)); }
+    }
     match result {
         Ok(changed) => {
             let moved = TREE.with(|t| t.borrow().as_ref().map_or(true, |m| m.version != crate::adapters::dnd::version()));
@@ -1769,7 +1775,7 @@ impl Picture {
                 match d.pos {
                     None => { self.textures.insert(*id, (**img).clone()); }
                     Some([x, y]) => if let Some(t) = self.textures.get_mut(id) {
-                        for row in 0..img.size[1] { for col in 0..img.size[0] { if x + col < t.size[0] && y + row < t.size[1] { t.pixels[(y + row) * t.size[0] + x + col] = img.pixels[row * img.size[0] + col]; } } }
+                        let (tw, th) = (t.width(), t.height()); for row in 0..img.height() { for col in 0..img.width() { if x + col < tw && y + row < th { t[(x + col, y + row)] = img[(col, row)]; } } }
                     },
                 }
                 self.changed.insert(*id);
@@ -1795,8 +1801,10 @@ impl Picture {
         let mut textures = Obj::default();
         for id in std::mem::take(&mut self.changed) {
             if let Some(t) = self.textures.get(&id) {
-                let bytes: Vec<u8> = t.pixels.iter().flat_map(|c| c.to_array()).collect();
-                textures.set(&texture_key(id), obj(vec![("w", n(t.size[0] as f64)), ("h", n(t.size[1] as f64)), ("rgba", s(&base64(&bytes)))]));
+                // width/height and (x, y) indexing read a ColorImage the same way in egui 0.37 and 0.38 (0.38 made its fields private)
+                let (w, h) = (t.width(), t.height());
+                let bytes: Vec<u8> = (0..h).flat_map(|y| (0..w).flat_map(move |x| t[(x, y)].to_array())).collect();
+                textures.set(&texture_key(id), obj(vec![("w", n(w as f64)), ("h", n(h as f64)), ("rgba", s(&base64(&bytes)))]));
             }
         }
         obj(vec![("w", n(self.size.x as f64)), ("h", n(self.size.y as f64)), ("ppp", n(self.ppp as f64)), ("meshes", arr(meshes)), ("textures", V::Obj(std::rc::Rc::new(crate::rt::Marked::new(textures))))])

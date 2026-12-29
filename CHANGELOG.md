@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.4.1: faster first checks, smaller web downloads
+
+No breaking changes. Still a plain translation of UI Schema.
+
+- **Faster.** A new schema's first check and a whole form's check take fewer steps (the translator's round six:
+  lists walked in place, plain locals, grouped pushes, records declared once across crates). Reference cycles are now
+  collected when the app is idle, not during a key press, so a key press is as fast as before 0.4.0's collector.
+- **Web typing on touch screens.** The keyboard lifts a focused field above it once, not on every frame, so you can
+  scroll away from a focused field and taps land on the field you touch.
+- Apps with no JavaScript host read the language's globals as values (`Date`, `Math`, `JSON`, `Number`, `Infinity`,
+  `NaN`, `performance.now` ...), as the original does.
+- New, opt-in: **`set_app_theme`** (`adapters::material`): an app that sets its own Material theme keeps it after the
+  forms' first draw.
+- **SVG drawn as shapes only, unless `svg-full` is on.** The Material UI icons are plain paths, so the SVG renderer
+  is linked without its text shaper, system fonts and embedded-picture decoders (web form 1,376 KB smaller, brotli
+  332 KB; drawn identically). An app that draws SVG text or pictures arriving at run time turns on
+  `ui-schema-rust-form`'s `svg-full` feature.
+- New, opt-in: **`icon-subset`** on `ui-schema-rust-egui-material3` (and the form crate): Material Symbols built with
+  only the symbols an app names in `EGUI_MATERIAL3_ICONS`, plus those the crate's own widgets draw.
+- New, opt-in: **egui 0.38.** Every crate that names egui builds on egui 0.37 (default) or 0.38 (feature `egui-0-38`).
+- `ui-schema-rust-egui-material3` 0.37.4 carries the SVG, icon-subset and egui 0.38 patches.
+
+Known issues (web forms on touch screens, iPad): a tap at the end of a field's text can put the cursor at the start,
+and the keyboard's up and down arrows stop at the last field on screen.
+
 ## 0.4.0: typed, faster, safer, smaller apps (beta, breaking)
 
 Still a plain translation of UI Schema: nothing a form user sees is added on top of the original. What changed:
@@ -55,7 +80,6 @@ Smaller apps: an app now carries only the parts it chooses, as an npm app does b
    fetches and caches them beside the wasm; they are in `ui-schema-rust-egui-material3`'s `resources/fonts/`) and hands
    them to `ui_schema_rust_form::provide_fonts`, before or after the first frame. Web form: 16,655 KB -> 14,597 KB
    (brotli 3,621 -> 3,078 KB), the fonts arriving as five cached files (880 KB brotli).
-
 Sizes (UI Schema validation, wasm32): 3,633 KB -> 2,244 KB, 1,991 KB after `wasm-opt -Oz` (a web build step, see
 docs/platform/notes/rust-wasm-size.md in the source repository).
 
