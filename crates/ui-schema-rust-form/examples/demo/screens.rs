@@ -30,4 +30,5 @@ pub const SCREENS: &[(&str, &str)] = &[
     ("demoTable.schemaDemoTableMapBig", include_str!("../../screens/demoTable.schemaDemoTableMapBig.json")),
     ("pickers", include_str!("../../screens/pickers.json")),
     ("sortableList", include_str!("../../screens/sortableList.json")),
+    ("startingValues", include_str!("../../screens/startingValues.json")),
 ];

@@ -9,6 +9,10 @@ use ui_schema_rust_form::{Form, Value};
 
 mod screens;
 
+// the allocator recommended for apps (README, "Recommended app settings"): an app's choice, not a dependency of the crates
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 struct Demo { picked: usize, form: Option<Form>, error: Option<String> }
 
 impl Demo {

@@ -15,7 +15,7 @@ fn recorded_match_block() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.Map", &[arr(vec![arr(vec![s("children"), port_call("immutable.Map", &[arr(vec![arr(vec![s("demo_string"), port_call("immutable.Map", &[arr(vec![arr(vec![s("valid"), V::Bool(true)]), arr(vec![s("errors"), V::Null])])])?])])])?])])])?, port_call("immutable.OrderedMap", &[arr(vec![])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -28,7 +28,7 @@ fn recorded_match_block__1() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.Map", &[arr(vec![arr(vec![s("children"), port_call("immutable.Map", &[arr(vec![arr(vec![s("demo_string"), port_call("immutable.Map", &[arr(vec![arr(vec![s("valid"), V::Bool(true)]), arr(vec![s("errors"), V::Null])])])?]), arr(vec![s("demo_number"), port_call("immutable.Map", &[arr(vec![arr(vec![s("valid"), V::Bool(true)]), arr(vec![s("errors"), V::Null])])])?])])])?])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("object")]), arr(vec![s("properties"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("string")]), arr(vec![s("allOf"), port_call("immutable.List", &[arr(vec![port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("maxLength"), n(10.0)])])])?])])?])])])?])])])?])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -67,7 +67,7 @@ fn recorded_match_block__4() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$ref"), s("#/$defs/string")]), arr(vec![s("title"), s("E-Mail")])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$ref"), s("#/$defs/string")]), arr(vec![s("title"), s("E-Mail")])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -80,7 +80,7 @@ fn recorded_match_block__5() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.List", &[arr(vec![obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("type", s("string"))]))]))]), obj(vec![("patternProperties", obj(vec![("^N_", obj(vec![("type", s("number"))]))]))])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("object")]), arr(vec![s("allOf"), arr(vec![obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("type", s("string"))]))]))]), obj(vec![("patternProperties", obj(vec![("^N_", obj(vec![("type", s("number"))]))]))])])])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is null.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -158,7 +158,7 @@ fn recorded_match_block__11() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.Map", &[arr(vec![arr(vec![s("children"), port_call("immutable.Map", &[arr(vec![arr(vec![s("demo_string"), port_call("immutable.Map", &[arr(vec![arr(vec![s("valid"), V::Bool(true)]), arr(vec![s("errors"), V::Null])])])?])])])?])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("minLength"), n(5.0)])])])?])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -210,7 +210,7 @@ fn recorded_match_block__15() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.Map", &[arr(vec![arr(vec![s("required"), port_call("immutable.List", &[arr(vec![s("demo_number")])])?])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), obj(vec![("minLength", n(5.0))])])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -223,7 +223,7 @@ fn recorded_match_block__16() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), obj(vec![("type", s("string"))])])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("properties"), s("&}")])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -236,7 +236,7 @@ fn recorded_match_block__17() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[obj(vec![("schema", port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$defs"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("string"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("string")])])])?]), arr(vec![s("email"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$ref"), s("#/$defs/string")]), arr(vec![s("title"), s("E-Mail")])])])?])])])?]), arr(vec![s("$ref"), s("#/$defs/email")]), arr(vec![s("format"), s("email")])])])?), ("location", arr(vec![])), ("ancestorCanonical", V::Undef), ("ancestorLocation", V::Undef), ("retrievalUri", V::Undef)]), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("items"), s("8")]), arr(vec![s("a"), s("7")]), arr(vec![s("widget"), s("QcHs")])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -262,7 +262,7 @@ fn recorded_match_block__19() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), obj(vec![("type", s("string"))])])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("properties"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("minLength"), n(5.0)])])])?]), arr(vec![s("age"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("number")])])])?])])])?])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -275,7 +275,7 @@ fn recorded_match_block__20() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("properties"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("string")])])])?])])])?])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("maxLength"), n(10.0)])])])?])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -288,7 +288,7 @@ fn recorded_match_block__21() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.Map", &[arr(vec![arr(vec![s("children"), port_call("immutable.Map", &[arr(vec![arr(vec![s("demo_string"), port_call("immutable.Map", &[arr(vec![arr(vec![s("valid"), V::Bool(true)]), arr(vec![s("errors"), V::Null])])])?]), arr(vec![s("demo_number"), port_call("immutable.Map", &[arr(vec![arr(vec![s("valid"), V::Bool(true)])])])?])])])?])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$defs"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("string"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("string")])])])?]), arr(vec![s("email"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$ref"), s("#/$defs/string")]), arr(vec![s("title"), s("E-Mail")])])])?])])])?]), arr(vec![s("$ref"), s("#/$defs/email")]), arr(vec![s("format"), s("email")])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -301,7 +301,7 @@ fn recorded_match_block__22() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.List", &[arr(vec![port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("required"), port_call("immutable.List", &[arr(vec![s("prop1")])])?])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("required"), port_call("immutable.List", &[arr(vec![s("prop2"), s("prop3")])])?])])])?])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("name"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("string")]), arr(vec![s("allOf"), port_call("immutable.List", &[arr(vec![port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("maxLength"), n(10.0)])])])?])])?])])])?])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is null.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -314,7 +314,7 @@ fn recorded_match_block__23() {
     let test = "recorded use of matchBlock (fill) (material-dnd#matchBlock@src/DndBlocksRenderer/matchBlock.ts:4)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("matchBlock_matchBlock", &[port_call("immutable.Map", &[arr(vec![arr(vec![s("children"), port_call("immutable.Map", &[arr(vec![arr(vec![s("demo_string"), port_call("immutable.Map", &[arr(vec![arr(vec![s("valid"), V::Bool(true)]), arr(vec![s("errors"), V::Null])])])?])])])?])])])?, port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("object")]), arr(vec![s("allOf"), arr(vec![obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("type", s("string"))]))]))]), obj(vec![("patternProperties", obj(vec![("^N_", obj(vec![("type", s("number"))]))]))])])])])])?])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is undefined.\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"Cannot destructure property 'idKey' of 'blocks[blockId]' as it is missing.\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);

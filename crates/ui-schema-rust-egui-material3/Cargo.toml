@@ -12,7 +12,7 @@
 [package]
 edition = "2021"
 name = "ui-schema-rust-egui-material3"
-version = "0.37.2"
+version = "0.37.3"
 authors = ["Woojae Park <nikescar@gmail.com>"]
 build = "build.rs"
 exclude = [
@@ -26,7 +26,7 @@ autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
-description = "Temporary copy of egui-material3 0.37.1 with two fixes (pull request 90 at github.com/nikescar/egui-material3), used by ui-schema-rust until egui-material3 releases them"
+description = "Temporary copy of egui-material3 0.37.1 with 5 fixes (pull request 90 at github.com/nikescar/egui-material3), used by ui-schema-rust until egui-material3 releases them"
 readme = "README.md"
 keywords = [
     "egui",
@@ -52,6 +52,14 @@ rustdoc-args = [
 
 [features]
 default = []
+# ao patch (material-fonts-as-files): leave Roboto and Material Symbols Outlined (2.6 MB) out of the binary; the app fetches them
+# as cached files (a web app) and hands them to fonts::install_files
+fonts-as-files = []
+# decode JPEG and WebP pictures in image lists (PNG is always in); off unless the app shows such pictures
+images = [
+    "image/jpeg",
+    "image/webp",
+]
 eframe-backend = []
 glow = [
     "eframe-backend",
@@ -348,11 +356,7 @@ version = "0.4"
 
 [dependencies.image]
 version = "0.25"
-features = [
-    "jpeg",
-    "png",
-    "webp",
-]
+features = ["png"]
 default-features = false
 
 [dependencies.lazy_static]

@@ -70,7 +70,11 @@ pub fn draw_date(ui: &mut egui::Ui, props: &[(String, V)], kids: &[Node]) -> Res
                     ("time", Some(_)) => format!(", selected time is {}", time_name(props)),
                     _ => format!(", selected date is {}", date_name(props)),
                 };
-                let b = ui.add_enabled(enabled && !read_only, egui::Button::new("📅"));
+                // Material UI's own icon on it (x-date-pickers' CalendarIcon or ClockIcon), painted as a shape: a
+                // text glyph would need a font that has it, and the bundled fonts have no calendar character
+                let b = ui.add_enabled(enabled && !read_only, egui::Button::new("").min_size(egui::vec2(28.0, 28.0)));
+                let tint = if enabled && !read_only { ui.visuals().text_color() } else { ui.visuals().weak_text_color() };
+                picker_icon(ui.painter(), egui::Rect::from_center_size(b.rect.center(), egui::vec2(20.0, 20.0)), kind == "time", tint);
                 let name = format!("Choose {what}{selected}");
                 ui.ctx().accesskit_node_builder(b.id, |n| n.set_label(name.clone()));
                 if b.clicked() { st.open = !st.open; }
@@ -317,4 +321,24 @@ pub fn draw_color(ui: &mut egui::Ui, props: &[(String, V)]) -> Result<Option<Res
     });
     if let Some(f @ V::Func(_)) = prop(props, "onPart") { for (i, t) in touches { call(f, &[n(i as f64), t])?; } }
     Ok(first)
+}
+
+// the picker button's icon: Material UI's own shape (adapters/mui_icons.rs) with Material on; else a plain drawing of
+// the same thing (a calendar page, a clock face), so no build depends on a font having the character
+fn picker_icon(p: &egui::Painter, rect: egui::Rect, time: bool, tint: egui::Color32) {
+    #[cfg(feature = "material3")]
+    { crate::adapters::material::paint_mui_icon(p, rect, if time { "ClockIcon" } else { "CalendarIcon" }, if time { "schedule" } else { "calendar_today" }, tint); }
+    #[cfg(not(feature = "material3"))]
+    {
+        let stroke = egui::Stroke::new(1.5, tint);
+        if time {
+            p.circle_stroke(rect.center(), rect.width() * 0.42, stroke);
+            p.line_segment([rect.center(), rect.center() - egui::vec2(0.0, rect.height() * 0.28)], stroke);
+            p.line_segment([rect.center(), rect.center() + egui::vec2(rect.width() * 0.22, 0.0)], stroke);
+        } else {
+            let page = rect.shrink2(egui::vec2(rect.width() * 0.1, rect.height() * 0.08));
+            p.rect_stroke(page, 1.5, stroke, egui::StrokeKind::Inside);
+            p.line_segment([egui::pos2(page.left(), page.top() + page.height() * 0.3), egui::pos2(page.right(), page.top() + page.height() * 0.3)], stroke);
+        }
+    }
 }

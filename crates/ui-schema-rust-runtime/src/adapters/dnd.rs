@@ -259,6 +259,16 @@ pub fn reset() {
     RECTS.with(|r| r.borrow_mut().clear());
     NEXT_ID.with(|c| c.set(0));
 }
+/// one tree's drag and drop handlers, drag, element rectangles and made values, parked while another tree is drawn
+#[derive(Default)]
+pub(crate) struct MountPart { next_id: u32, handlers: Vec<(String, Role, V)>, drag: Option<Drag>, rects: HashMap<String, (f64, f64, f64, f64)>, made: HashMap<String, V> }
+pub(crate) fn exchange_mount(m: &mut MountPart) {
+    NEXT_ID.with(|x| m.next_id = x.replace(m.next_id));
+    HANDLERS.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut m.handlers));
+    DRAG.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut m.drag));
+    RECTS.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut m.rects));
+    MADE.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut m.made));
+}
 pub fn set_rect(place: &str, rect: (f64, f64, f64, f64)) { RECTS.with(|r| r.borrow_mut().insert(place.to_string(), rect)); }
 /// a host element's getBoundingClientRect(): where it was last drawn (zeros before it is drawn)
 pub fn rect_of(place: &str) -> V {

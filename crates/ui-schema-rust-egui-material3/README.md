@@ -1,6 +1,6 @@
 # ui-schema-rust-egui-material3
 
-A temporary copy of [egui-material3](https://crates.io/crates/egui-material3) 0.37.1, unchanged except for two fixes that are offered upstream (pull request 90 at github.com/nikescar/egui-material3). ui-schema-rust's crates use it until egui-material3 releases those fixes, then go back to egui-material3 and this crate is no longer updated. Code in Rust still names it `egui_material3`.
+A temporary copy of [egui-material3](https://crates.io/crates/egui-material3) 0.37.1, unchanged except for 5 fixes that are offered upstream (pull request 90 at github.com/nikescar/egui-material3). ui-schema-rust's crates use it until egui-material3 releases those fixes, then go back to egui-material3 and this crate is no longer updated. Code in Rust still names it `egui_material3`.
 
 All credit for egui-material3 goes to its authors (see `CREDITS.md`); its licences are kept unchanged (`LICENSE-MIT`, `LICENSE-Apache-2.0`).
 
@@ -8,8 +8,12 @@ All credit for egui-material3 goes to its authors (see `CREDITS.md`); its licenc
 
 | Patch | Why |
 | --- | --- |
+| `container-click-focus.patch` | A click or tap on a text field's box outside its text row (the top and bottom of the 56-point box, the label, the padding) asked for focus before the text was laid out, so the text's own interaction that frame saw a click outside itself and gave the focus straight back: only a band about 20 points high in the middle of each field took a click. Moving from one field to another by clicking failed the same way on desktop (Wine/Windows, Linux) and on the iPad. The focus is now asked for after the text exists; the same for a search-as-you-type select's text. Test `input::tests::a_click_anywhere_in_the_box_focuses_the_text` (presses and releases on separate frames). |
 | `select-highlighted-option.patch` | With an open select menu and nothing chosen yet, egui-material3 highlights the first option but tells AccessKit nothing about it, so a screen reader can't hear where it is. Material Web (and Material UI) give that option as selected, the way a single-select list box's focused option is. Seen on UI Schema's demoMain screen, step 6. Material UI gives only the chosen option as selected (its highlighted option has focus only), so the patch reads the context's temporary bool `ao-select-highlight-selects` (unset: on, as Material Web); the Material UI look sets it off from the mapping's fact MenuItem `highlight-not-selected` (no new API, so the unpatched crate builds the same code). |
 | `text-area-line-height.patch` | egui-material3 sizes a text area's rows by the glyphs' height (about 19 at Body Large) instead of Body Large's 24px line height, so a two-row text area is 70 high where Material Web's is 80. Seen on UI Schema's demoMain Comment field. |
+| `image-decoders-feature.patch` | egui-material3 builds `image` with JPEG and WebP decoders always on (744 KB of a web form, 891 KB native) though UI Schema's forms show no pictures. The decoders move behind a new `images` feature, off by default; PNG stays in. An app that shows JPEG or WebP pictures in an image list turns on `images` (0.4.0 CHANGELOG). |
+| `material-fonts-as-files.patch` | egui-material3 builds Roboto (3 weights) and Material Symbols Outlined (2 fills) into every binary, 2.6 MB of a web form. A new `fonts-as-files` feature, off by default, leaves them out; `fonts::install_files` / `add_font_files` take the files the app loads (a web app fetches and caches them beside the wasm), named by `fonts::FONT_FILES`. Load-later plan step 2. The runtime's `provide_fonts` hands them over (`fonts-as-files` on the form crate). |
 | Patch | What to offer upstream |
 | --- | --- |
+| `container-click-focus.patch` | As is: a bug fix with its test, no API change. |
 | `select-highlighted-option.patch` | A builder option on `MaterialSelect` (say `highlight_selects(bool)`) choosing whether the option highlighted on open, with nothing chosen, is given to AccessKit as selected (Material Web) or only as focused (Material UI). Our copy reads a context bool instead so the crate's API stays upstream's. |

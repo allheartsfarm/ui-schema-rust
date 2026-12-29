@@ -8,6 +8,7 @@ const FACTS: &[(&str, &str)] = &[
     ("MenuItem", "selected-by-value"), // selected: @mui/material 7.3.11 esm/Select/SelectInput.js:383
     ("MenuItem", "highlight-not-selected"), // selected: @mui/material 7.3.11 esm/MenuList/MenuList.js (autoFocusItem moves focus only) + esm/Select/SelectInput.js:383
     ("SelectInput", "listbox-named-by-label"), // labelId: @mui/material 7.3.11 esm/Select/SelectInput.js:528
+    ("SelectInput", "named-by-label-and-shown-text"), // labelId: @mui/material 7.3.11 esm/Select/Select.js:129-131, esm/Select/SelectInput.js:442, 471
 ];
 /// whether Material UI's component does what the rule names (adapters/material.rs asks)
 pub fn holds(component: &str, rule: &str) -> bool { FACTS.iter().any(|(c, r)| *c == component && *r == rule) }

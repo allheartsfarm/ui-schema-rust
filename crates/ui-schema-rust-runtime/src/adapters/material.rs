@@ -19,13 +19,43 @@ use egui_material3 as m3;
 type Props = [(String, V)];
 type Drawn = Option<Result<Option<Response>, V>>;
 
+#[cfg(feature = "fonts-as-files")]
+thread_local! { static FONTS: std::cell::RefCell<(u64, Vec<(String, Vec<u8>)>)> = std::cell::RefCell::new((0, Vec::new())); }
+
+/// With the `fonts-as-files` feature: the font files the Material look draws with, by name (egui-material3's
+/// FONT_FILES). Such a build carries none of them: the app loads them (a web app fetches and caches them) and hands them
+/// to [`provide_fonts`], before or after the first frame. Text shows in egui's own fonts until they arrive.
+#[cfg(feature = "fonts-as-files")]
+pub const FONT_FILES: [&str; 5] = m3::fonts::FONT_FILES;
+
+/// With the `fonts-as-files` feature: hands the Material look its font files (name, TTF bytes), as [`FONT_FILES`]
+/// names them; every context drawing with it installs them on its next frame.
+#[cfg(feature = "fonts-as-files")]
+pub fn provide_fonts(files: Vec<(String, Vec<u8>)>) {
+    FONTS.with(|f| { let mut f = f.borrow_mut(); f.0 += 1; f.1.extend(files); });
+}
+
+// egui-material3's fonts in a context: the bundled ones, or (fonts-as-files) the files the app handed over, again
+// whenever more arrive
+#[cfg(not(feature = "fonts-as-files"))]
+fn install_fonts(ctx: &eg::Context, _first: bool) { if _first { m3::fonts::install(ctx); } }
+#[cfg(feature = "fonts-as-files")]
+fn install_fonts(ctx: &eg::Context, first: bool) {
+    let fonts_key = Id::unique("ao-material3-fonts");
+    let now = FONTS.with(|f| f.borrow().0);
+    if !first && ctx.data(|d| d.get_temp::<u64>(fonts_key)) == Some(now) { return; }
+    ctx.data_mut(|d| d.insert_temp(fonts_key, now));
+    FONTS.with(|f| m3::fonts::install_files(ctx, &f.borrow().1));
+    if !first { ctx.request_repaint(); }
+}
+
 /// once per context: egui-material3's fonts (Roboto and the Material Symbols the icons use) and type scale, a light
 /// theme, and the one theme both sides paint with (look_theme)
 pub fn setup(ctx: &eg::Context) {
     let key = Id::unique("ao-material3-setup");
-    if ctx.data(|d| d.get_temp::<bool>(key)).is_some() { return; }
+    if ctx.data(|d| d.get_temp::<bool>(key)).is_some() { install_fonts(ctx, false); return; }
     ctx.data_mut(|d| d.insert_temp(key, true));
-    m3::fonts::install(ctx);
+    install_fonts(ctx, true);
     ctx.set_theme(eg::Theme::Light);
     // blocks follow each other with no space between, as CSS lays them: a gap is the parts' own margins and padding
     // (the grid's cells, a field's supporting text), never egui's item spacing added after every widget
@@ -159,6 +189,14 @@ pub fn paint_mui_icon(p: &eg::Painter, rect: Rect, export: &str, symbol: &str, t
     m3::paint_icon(p, rect, &m3::Icon::Symbol(symbol.to_owned()), &m3::icon::SymbolOptions { filled, ..Default::default() }, tint);
 }
 // the fontSize of the first icon among `kids` ("" when it gives none)
+// the first icon's own margin (its style's margin, points), which widens the button around it as CSS does
+fn first_icon_margin(kids: &[Node]) -> f32 {
+    for k in kids { if let Node::Tag { tag, props, kids } = k {
+        if tag == "ao-icon" { return match prop(props, "style").map(|st| property(st, &s("margin"))) { Some(Ok(V::Num(x))) => x as f32, Some(Ok(V::Str(x))) => x.trim_end_matches("px").trim().parse().unwrap_or(0.0), _ => 0.0 }; }
+        let m = first_icon_margin(kids); if m > 0.0 { return m; }
+    } }
+    0.0
+}
 fn first_icon_size(kids: &[Node]) -> String {
     for k in kids { if let Node::Tag { tag, props, kids } = k { if tag == "ao-icon" { return text(props, "fontSize"); } let n = first_icon_size(kids); if !n.is_empty() { return n; } } }
     String::new()
@@ -303,10 +341,14 @@ fn icon_button(ui: &mut Ui, props: &Props, kids: &[Node]) -> Drawn {
     // the icon's own fontSize: small 20, large 35, inherit the button's (18 small, 28 large, 24), else 24
     let glyph = match first_icon_size(kids).as_str() { "small" => 20.0, "large" => 35.0, "inherit" => match size.as_str() { "small" => 18.0, "large" => 28.0, _ => 24.0 }, _ => 24.0 };
     let filled = first_icon_name(kids).map(|n| !["Outlined", "Rounded", "Sharp", "TwoTone"].iter().any(|x| n.ends_with(x))).unwrap_or(false);
-    let side = glyph + 2.0 * pad;
+    let side = glyph + 2.0 * (pad + first_icon_margin(kids));
     let (rect, r) = ui.allocate_exact_size(eg::vec2(side, side), if enabled { Sense::click() } else { Sense::hover() });
     if enabled && (r.hovered() || r.is_pointer_button_down_on()) { ui.painter().circle_filled(rect.center(), side / 2.0, eg::Color32::from_black_alpha(10)); }
-    let tint = eg::Color32::from_black_alpha(if enabled { 138 } else { 66 });
+    // its color: default the action grey, inherit the text's colour, a palette colour its main shade
+    let tint = if !enabled { eg::Color32::from_black_alpha(66) } else { match text(props, "color").as_str() {
+        "inherit" => eg::Color32::from_black_alpha(222), "primary" => eg::Color32::from_rgb(0x19, 0x76, 0xd2), "secondary" => eg::Color32::from_rgb(0x9c, 0x27, 0xb0),
+        "error" => eg::Color32::from_rgb(0xd3, 0x2f, 0x2f), "success" => eg::Color32::from_rgb(0x2e, 0x7d, 0x32), "info" => eg::Color32::from_rgb(0x02, 0x88, 0xd1), "warning" => eg::Color32::from_rgb(0xed, 0x6c, 0x02),
+        _ => eg::Color32::from_black_alpha(138) } };
     let _ = filled;
     paint_mui_icon(ui.painter(), Rect::from_center_size(rect.center(), eg::vec2(glyph, glyph)), &first_icon_name(kids).unwrap_or_default(), &sym, tint);
     r.widget_info(|| WidgetInfo::labeled(eg::WidgetType::Button, enabled, name.as_str()));
@@ -677,6 +719,15 @@ fn multi_select(ui: &mut Ui, field: &Props, cp: &Props, ck: &[Node], label: &str
         Ok(r)
     }).inner
 }
+// the name the shown text of a select gives where the look's facts say a select is labelled by its label and its shown
+// text (named-by-label-and-shown-text): the shown text's own aria-label, else the text itself; None where they don't
+// say so, the shown text has no id, or it names nothing
+fn shown_text_name(props: &Props, shown: &str) -> Option<String> {
+    if !facts::holds("SelectInput", "named-by-label-and-shown-text") || text(props, "display-id").is_empty() { return None; }
+    let own = text(props, "aria-label");
+    let part = if own.trim().is_empty() { shown.to_owned() } else { own };
+    (!part.trim().is_empty()).then_some(part)
+}
 fn squash_ws(t: &str) -> String { t.split_whitespace().collect::<Vec<_>>().join(" ") }
 // ---- select -----------------------------------------------------------------------------------------------------------
 // a select over raw values: MaterialSelect over the options' indices; a pick fires onChange with the option's own
@@ -741,6 +792,12 @@ fn select(ui: &mut Ui, props: &Props, kids: &[Node], field: Option<(&Props, Stri
             ui.ctx().accesskit_node_builder(menu, |n| { n.set_role(accesskit::Role::ListBox); if !name.is_empty() { n.set_label(name); } });
         }
         let shown = was.and_then(|i| options.get(i)).map(|(_, t)| t.clone()).unwrap_or_default();
+        // a select whose shown text has an id is labelled by its label and that text, where the look's facts
+        // say so: the name a screen reader hears is both ("Country Eu")
+        if let Some(part) = shown_text_name(props, &shown).filter(|_| !label.is_empty()) {
+            let both = squash_ws(&format!("{label} {part}"));
+            ui.ctx().accesskit_node_builder(r.id, |n| { n.clear_labelled_by(); n.set_label(both); });
+        }
         ui.ctx().accesskit_node_builder(r.id, |n| { n.set_value(shown.clone()); if error { n.set_invalid(accesskit::Invalid::True); } if !enabled { n.set_disabled(); } });
         if !helper.is_empty() { let below = Rect::from_min_size(r.rect.min, eg::vec2(r.rect.width(), 56.0)); announce_text(ui, helper_at(ui, below, &helper), "helper", &helper); }
         if picked != was { if let Some((v, _)) = picked.and_then(|i| options.get(i)) { fire(props, "onChange", control_event(props, vec![("value", v.clone())]))?; } }
@@ -781,6 +838,7 @@ fn bare_select(ui: &mut Ui, props: &Props, options: &[(V, String)], was: Option<
     // (a modal menu, as Material UI's select menu is: the page is hidden while it is open)
     if let Some(m) = &menu { crate::adapters::overlay::modal_open(); ui.ctx().accesskit_node_builder(m.response.id, |n| n.set_role(accesskit::Role::ListBox)); }
     let by = squash_ws(&labelled_name(props));
+    let by = match shown_text_name(props, &shown) { Some(part) if !by.is_empty() => squash_ws(&format!("{by} {part}")), _ => by };
     let open = menu.is_some();
     ui.ctx().accesskit_node_builder(r.id, |n| { n.set_role(accesskit::Role::ComboBox); if !by.trim().is_empty() { n.set_label(by.clone()); } n.set_value(shown.clone()); n.set_expanded(open); if !enabled { n.set_disabled(); } });
     if picked != was { if let Some((v, _)) = picked.and_then(|i| options.get(i)) { fire(props, "onChange", control_event(props, vec![("value", v.clone())]))?; } }
@@ -1048,7 +1106,7 @@ fn card(ui: &mut Ui, props: &Props, kids: &[Node]) -> Result<Option<Response>, V
     let row = is("display", &|x| x == "flex") && !is("flexDirection", &|x| x.starts_with("column"));
     let r = frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
-        out = if row { draw_node(ui, &Node::Tag { tag: "ao-flex".into(), props: vec![("alignItems".into(), property(&style, &s("alignItems")).unwrap_or(V::Undef))], kids: kids.to_vec() }) } else { ui.vertical(|ui| draw_nodes(ui, kids)).inner };
+        out = if row { crate::adapters::egui::flex_row(ui, &[("alignItems".into(), property(&style, &s("alignItems")).unwrap_or(V::Undef))], kids) } else { ui.vertical(|ui| draw_nodes(ui, kids)).inner };
     }).response;
     // a surface, not a control: a group with no name of its own (the DOM's Paper says none)
     let g = ui.interact(r.rect, ui.id().with(("ao-paper", r.id)), Sense::hover());

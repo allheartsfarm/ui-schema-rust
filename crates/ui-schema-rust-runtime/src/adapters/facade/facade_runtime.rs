@@ -59,7 +59,7 @@ type Entry<L> = Option<(VKey<L>, L)>;
 impl<L, List, Order, Index> Store<L, List, Order, Index>
 where L: Lang,
       List: Clone + Entries<usize, L> + Visit<usize, L> + FromEntries<usize, L> + Get<usize, L> + Put<usize, L> + Remove<usize> + Push<L> + Size,
-      Order: Clone + Entries<usize, Entry<L>> + Visit<usize, Entry<L>> + GetRef<usize, Entry<L>> + FromEntries<usize, Entry<L>> + Get<usize, Entry<L>> + Put<usize, Entry<L>> + Push<Entry<L>> + Size,
+      Order: Clone + super::recipes::FromValues<Entry<L>> + Entries<usize, Entry<L>> + Visit<usize, Entry<L>> + GetRef<usize, Entry<L>> + FromEntries<usize, Entry<L>> + Get<usize, Entry<L>> + Put<usize, Entry<L>> + Push<Entry<L>> + Size,
       Index: Clone + FromEntries<VKey<L>, usize> + Get<VKey<L>, usize> + Put<VKey<L>, usize> + Remove<VKey<L>>,
 {
     pub fn ordered(es: Vec<(L, L)>) -> Self { Store::Ordered(InsertionOrdered::from_entries(es.into_iter().map(|(k, v)| (VKey(k), v)).collect())) }

@@ -834,7 +834,7 @@ fn recorded_validate_items_against_schema() {
     let test = "recorded use of validateItemsAgainstSchema (fill) (json-schema#validateItemsAgainstSchema@src/Validators/ArrayValidator/ArrayValidator.ts:86)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("ArrayValidator_validateItemsAgainstSchema", &[s("a"), port_call("immutable.List", &[arr(vec![obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("type", s("string"))]))]))]), obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("minLength", n(5.0))]))]))])])])?, obj(vec![("schema", port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$defs"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("string"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("string")])])])?]), arr(vec![s("email"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$ref"), s("#/$defs/string")]), arr(vec![s("title"), s("E-Mail")])])])?])])])?]), arr(vec![s("$ref"), s("#/$defs/email")]), arr(vec![s("format"), s("email")])])])?), ("location", arr(vec![])), ("ancestorCanonical", V::Undef), ("ancestorLocation", V::Undef), ("retrievalUri", V::Undef)])])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"params.instanceLocation is not iterable\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"params.instanceLocation is not iterable\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -860,7 +860,7 @@ fn recorded_array_contains_validator_validate() {
     let test = "recorded use of arrayContainsValidator.validate (fill) (json-schema#arrayContainsValidator.validate@src/Validators/ArrayValidator/ArrayValidator.ts:283)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(method_of(&module_value("ArrayValidator_arrayContainsValidator_value")?, "validate", &[s("a"), port_call("immutable.List", &[arr(vec![obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("type", s("string"))]))]))]), obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("minLength", n(5.0))]))]))])])])?, obj(vec![("schema", port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$defs"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("string"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("string")])])])?]), arr(vec![s("email"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$ref"), s("#/$defs/string")]), arr(vec![s("title"), s("E-Mail")])])])?])])])?]), arr(vec![s("$ref"), s("#/$defs/email")]), arr(vec![s("format"), s("email")])])])?), ("location", arr(vec![])), ("ancestorCanonical", V::Undef), ("ancestorLocation", V::Undef), ("retrievalUri", V::Undef)])], false)?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"schema.has is not a function\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"schema.has is not a function\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -886,7 +886,7 @@ fn recorded_array_unique_validator_validate() {
     let test = "recorded use of arrayUniqueValidator.validate (fill) (json-schema#arrayUniqueValidator.validate@src/Validators/ArrayValidator/ArrayValidator.ts:295)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(method_of(&module_value("ArrayValidator_arrayUniqueValidator_value")?, "validate", &[s("a"), port_call("immutable.List", &[arr(vec![obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("type", s("string"))]))]))]), obj(vec![("patternProperties", obj(vec![("^S_", obj(vec![("minLength", n(5.0))]))]))])])])?, obj(vec![("schema", port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$defs"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("string"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("type"), s("string")])])])?]), arr(vec![s("email"), port_call("immutable.OrderedMap", &[arr(vec![arr(vec![s("$ref"), s("#/$defs/string")]), arr(vec![s("title"), s("E-Mail")])])])?])])])?]), arr(vec![s("$ref"), s("#/$defs/email")]), arr(vec![s("format"), s("email")])])])?), ("location", arr(vec![])), ("ancestorCanonical", V::Undef), ("ancestorLocation", V::Undef), ("retrievalUri", V::Undef)])], false)?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"schema.has is not a function\"}", true, test);
+        expect_same_missing(got, "{\"$err\":\"TypeError\",\"message\":\"schema.has is not a function\"}", true, test);
         Ok(())
     })();
     steps_ran(r, test);

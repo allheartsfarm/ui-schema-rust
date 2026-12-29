@@ -1,0 +1,96 @@
+{
+ "name": "startingValues",
+ "from": "written for the starting-value check: one field of each kind, with and without a schema default",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "flag_on": {
+    "type": "boolean",
+    "default": true
+   },
+   "flag_off": {
+    "type": "boolean"
+   },
+   "text": {
+    "type": "string",
+    "default": "hello"
+   },
+   "text_empty": {
+    "type": "string"
+   },
+   "count": {
+    "type": "integer",
+    "default": 3
+   },
+   "amount": {
+    "type": "number",
+    "default": 2.5
+   },
+   "choice": {
+    "type": "string",
+    "widget": "Select",
+    "enum": [
+     "a",
+     "b",
+     "c"
+    ],
+    "default": "b"
+   },
+   "choice_radio": {
+    "type": "string",
+    "widget": "OptionsRadio",
+    "enum": [
+     "x",
+     "y"
+    ],
+    "default": "y"
+   },
+   "picks": {
+    "type": "array",
+    "widget": "OptionsCheck",
+    "items": {
+     "oneOf": [
+      {
+       "const": "l"
+      },
+      {
+       "const": "r"
+      }
+     ]
+    },
+    "default": [
+     "r"
+    ]
+   },
+   "nested": {
+    "type": "object",
+    "properties": {
+     "inner_flag": {
+      "type": "boolean",
+      "default": true
+     },
+     "inner_text": {
+      "type": "string",
+      "default": "deep"
+     }
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "do": [
+    "click",
+    "switch",
+    "Flag On"
+   ]
+  },
+  {
+   "do": [
+    "click",
+    "switch",
+    "Inner Flag"
+   ]
+  }
+ ]
+}

@@ -277,7 +277,7 @@ fn render_kind(kind: &str, export: &str, props: &V) -> R {
         }
         "icon" => {
             let glyph = table::GLYPHS.iter().find(|(e, _)| *e == export).map(|(_, g)| *g).unwrap_or("•");
-            drawn(export, "ao-icon", vec![("name", s(export)), ("glyph", s(glyph)), ("color", p(props, "color")), ("fontSize", p(props, "fontSize"))], vec![])
+            drawn(export, "ao-icon", vec![("name", s(export)), ("glyph", s(glyph)), ("color", p(props, "color")), ("fontSize", p(props, "fontSize")), ("style", p(props, "style"))], vec![])
         }
         _ => Err(type_error(&format!("adapters/mui.json gives {} the kind {:?}, which adapters/mui.rs doesn't know", export, kind))),
     }
@@ -333,7 +333,11 @@ fn select(export: &str, props: &V, sel: &V, disabled: bool) -> R {
     child_list(&children(props), &mut kids);
     let user = p(props, "onChange");
     let change = native(move |args| { let ev = arg(args, 0); let v = target(&ev, "value")?; if let Some(set) = &set { call(set, &[v])?; } if let V::Func(_) = &user { call(&user, &[ev, V::Undef])?; } Ok(V::Undef) });
-    drawn(export, "ao-select", vec![("value", value), ("multiple", V::Bool(multiple)), ("disabled", V::Bool(disabled)), ("name", p(props, "name")), ("variant", p(props, "variant")), ("size", p(props, "size")), ("aria-label", p(props, "aria-label")), ("onChange", change)], kids)
+    // the id of the shown text (Select hands its own id on as SelectDisplayProps.id; else one made from its name): a
+    // select's name is read from it where the look's facts say so (material.rs, named-by-label-and-shown-text)
+    let display_id = first(&[p(&p(sel, "SelectDisplayProps"), "id"), p(&p(props, "SelectDisplayProps"), "id"), p(sel, "id"), p(props, "id")]);
+    let display_id = if given(&display_id) { display_id } else { match p(props, "name") { V::Str(n) if !n.is_empty() => s(&format!("mui-component-select-{n}")), _ => V::Undef } };
+    drawn(export, "ao-select", vec![("value", value), ("multiple", V::Bool(multiple)), ("disabled", V::Bool(disabled)), ("name", p(props, "name")), ("display-id", display_id), ("variant", p(props, "variant")), ("size", p(props, "size")), ("aria-label", first(&[p(props, "aria-label"), p(&p(props, "inputProps"), "aria-label"), p(&p(sel, "inputProps"), "aria-label")])), ("onChange", change)], kids)
 }
 
 // Checkbox, Switch, Radio: onChange(event, checked); a Radio in a RadioGroup is checked by the group's value and
@@ -370,7 +374,7 @@ fn control_label(export: &str, props: &V, fc: &V) -> R {
     let disabled = match (p(props, "disabled"), p(&cprops, "disabled")) { (V::Undef, V::Undef) => truthy(&p(fc, "disabled")), (V::Undef, c) => truthy(&c), (d, _) => truthy(&d) };
     if disabled { merged.set("disabled", V::Bool(true)); }
     let ty = p(&control, "type");
-    let cloned = if given(&ty) { react::element(&[ty, V::Obj(std::rc::Rc::new(RefCell::new(merged)))])? } else { V::Null };
+    let cloned = if given(&ty) { react::element(&[ty, V::Obj(std::rc::Rc::new(crate::rt::Marked::new(merged)))])? } else { V::Null };
     // required: its own, else its control's (Material UI's FormControlLabel doesn't take it from the FormControl)
     let required = match p(props, "required") { V::Undef => truthy(&p(&cprops, "required")), r => truthy(&r) };
     drawn(export, "ao-control-label", vec![("disabled", V::Bool(disabled)), ("required", V::Bool(required)), ("labelPlacement", p(props, "labelPlacement"))], vec![cloned, el("span", vec![], vec![p(props, "label")])?])
@@ -404,7 +408,12 @@ fn pagination(props: &V) -> R {
         let mut pick = vec![el("p", vec![("id", label_id.clone())], vec![first(&[p(props, "labelRowsPerPage"), s("Rows per page:")])])?];
         let opts: Vec<V> = options.iter().map(|o| { let (v, label) = match o { V::Obj(_) => (p(o, "value"), p(o, "label")), _ => (o.clone(), o.clone()) }; el("ao-option", vec![("value", v)], vec![label]) }).collect::<Result<_, _>>()?;
         let user = p(props, "onRowsPerPageChange");
-        pick.push(drawn("Select", "ao-select", vec![("value", n(per)), ("variant", s("standard")), ("aria-labelledby", label_id), ("onChange", native(move |args| if let V::Func(_) = &user { call(&user, args) } else { Ok(V::Undef) }))], opts)?);
+        // its own id (SelectProps.id, else useId) and the aria-label its inputProps give: Material UI names the select by
+        // the label and the shown text's own name (material.rs, named-by-label-and-shown-text)
+        let sp = first(&[p(&p(props, "slotProps"), "select"), p(props, "SelectProps")]);
+        let select_id = first(&[p(&sp, "id"), react::port("react.useId", &[]).and_then(|r| r.ok()).unwrap_or(V::Undef)]);
+        let aria = first(&[p(&p(&sp, "inputProps"), "aria-label"), p(&sp, "aria-label")]);
+        pick.push(drawn("Select", "ao-select", vec![("value", n(per)), ("variant", s("standard")), ("aria-labelledby", label_id), ("display-id", select_id), ("aria-label", aria), ("onChange", native(move |args| if let V::Func(_) = &user { call(&user, args) } else { Ok(V::Undef) }))], opts)?);
         // the label and its select 8px apart, the row's parts 16px apart with 8px at its sides (the Material 3 design's
         // table pages, adapters/design/material3)
         kids.push(el("ao-row", vec![("justify", s("start")), ("gap", n(8.0))], pick)?);

@@ -35,6 +35,7 @@ use std::sync::Arc;
 use crate::tokens::typography::{weight_family_name, WEIGHTS, WEIGHT_REGULAR};
 
 /// The Roboto faces: weight, font name and the TTF bytes.
+#[cfg(not(feature = "fonts-as-files"))]
 pub const ROBOTO: [(u16, &str, &[u8]); 3] = [
     (
         400,
@@ -51,6 +52,22 @@ pub const ROBOTO: [(u16, &str, &[u8]); 3] = [
         "Roboto-Bold",
         include_bytes!("../resources/fonts/Roboto-Bold.ttf"),
     ),
+];
+
+// ao patch (material-fonts-as-files): with `fonts-as-files` the crate carries no font bytes; the app hands the files to
+// [`add_font_files`] / [`install_files`] (a web app fetches and caches them, so they stay out of the wasm)
+/// The Roboto faces: none are bundled in this build (the `fonts-as-files` feature is on); see [`FONT_FILES`].
+#[cfg(feature = "fonts-as-files")]
+pub const ROBOTO: [(u16, &str, &[u8]); 0] = [];
+
+/// The font files [`install`] uses, by name (the file is `resources/fonts/<name>.ttf` in this crate's source):
+/// what an app built with `fonts-as-files` hands to [`install_files`].
+pub const FONT_FILES: [&str; 5] = [
+    "Roboto-Regular",
+    "Roboto-Medium",
+    "Roboto-Bold",
+    "MaterialSymbolsOutlined-Fill0",
+    "MaterialSymbolsOutlined-Fill1",
 ];
 
 /// The weight of the bundled Material Symbols instances.
@@ -89,14 +106,24 @@ impl SymbolStyle {
     /// bundles it.
     pub fn bundled(self) -> Option<[&'static [u8]; 2]> {
         match self {
-            SymbolStyle::Outlined => Some([
-                include_bytes!("../resources/fonts/MaterialSymbolsOutlined-Fill0.ttf"),
-                include_bytes!("../resources/fonts/MaterialSymbolsOutlined-Fill1.ttf"),
-            ]),
+            SymbolStyle::Outlined => outlined_faces(),
             SymbolStyle::Rounded => rounded_faces(),
             SymbolStyle::Sharp => sharp_faces(),
         }
     }
+}
+
+#[cfg(not(feature = "fonts-as-files"))]
+fn outlined_faces() -> Option<[&'static [u8]; 2]> {
+    Some([
+        include_bytes!("../resources/fonts/MaterialSymbolsOutlined-Fill0.ttf"),
+        include_bytes!("../resources/fonts/MaterialSymbolsOutlined-Fill1.ttf"),
+    ])
+}
+
+#[cfg(feature = "fonts-as-files")]
+fn outlined_faces() -> Option<[&'static [u8]; 2]> {
+    None
 }
 
 #[cfg(feature = "symbols_rounded")]
@@ -250,7 +277,64 @@ pub fn add_symbols(defs: &mut FontDefinitions) {
         }
     }
     let outlined = symbol_family_name(SymbolStyle::Outlined, false, SYMBOL_WEIGHT);
-    push_back(defs, FontFamily::Proportional, &outlined);
+    if defs.font_data.contains_key(&outlined) {
+        push_back(defs, FontFamily::Proportional, &outlined);
+    }
+}
+
+/// Adds font files by name (as [`FONT_FILES`] lists them, or any `MaterialSymbols<Style>-Fill<0|1>` face): each
+/// Roboto weight as [`add_roboto`] adds the bundled one, each symbol face as [`add_symbols`] does. A name it doesn't
+/// know is left out. Then the weight families are completed again.
+pub fn add_font_files(defs: &mut FontDefinitions, files: &[(String, Vec<u8>)]) {
+    for (name, bytes) in files {
+        let weight = match name.as_str() {
+            "Roboto-Regular" => Some(400),
+            "Roboto-Medium" => Some(500),
+            "Roboto-Bold" => Some(700),
+            _ => None,
+        };
+        if let Some(weight) = weight {
+            defs.font_data
+                .insert(name.clone(), Arc::new(FontData::from_owned(bytes.clone())));
+            insert_front(
+                defs,
+                FontFamily::Name(weight_family_name(weight).into()),
+                name,
+            );
+            if weight == WEIGHT_REGULAR {
+                insert_front(defs, FontFamily::Proportional, name);
+            }
+            continue;
+        }
+        let style = SymbolStyle::ALL
+            .into_iter()
+            .find(|s| name.starts_with(&format!("MaterialSymbols{}-Fill", s.name())));
+        if let Some(style) = style {
+            let filled = name.ends_with("Fill1");
+            add_symbol_font(
+                defs,
+                style,
+                filled,
+                SYMBOL_WEIGHT,
+                FontData::from_owned(bytes.clone()),
+            );
+            if style == SymbolStyle::Outlined && !filled {
+                let outlined = symbol_family_name(SymbolStyle::Outlined, false, SYMBOL_WEIGHT);
+                push_back(defs, FontFamily::Proportional, &outlined);
+            }
+        }
+    }
+    complete_weight_families(defs);
+}
+
+/// [`install`] with font files the app supplies (a build with `fonts-as-files`): egui's defaults, whatever this
+/// build bundles, then `files` ([`add_font_files`]).
+pub fn install_files(ctx: &egui::Context, files: &[(String, Vec<u8>)]) {
+    let mut defs = material_font_definitions();
+    add_font_files(&mut defs, files);
+    crate::tokens::typography::record_font_families(ctx, &defs);
+    crate::tokens::typography::apply_text_styles(ctx);
+    ctx.set_fonts(defs);
 }
 
 /// Makes sure every `plain-<weight>` family exists and falls back to the

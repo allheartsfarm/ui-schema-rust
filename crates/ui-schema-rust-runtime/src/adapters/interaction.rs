@@ -4,6 +4,8 @@
 use crate::rt::*;
 use crate::adapters;
 
+
+
 /// Decide when to deliver sortable mutations
 pub fn p_dragPhase(bound: &[V], args: &[V]) -> R {
     let mut v_cancelled = arg(args, 0);
@@ -42,6 +44,13 @@ pub fn p_renderPhase(bound: &[V], args: &[V]) -> R {
 
 /// every process by its model id, with its parameter names
 pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
+    match id {
+
+        _ => crate::by_name!(process_by_name(id), None),
+    }
+}
+/// every other process by its model id (the runtime's "by-name" feature)
+fn process_by_name(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
     match id {
         "dragPhase" => Some((p_dragPhase as ProcFn, &["cancelled", "released", "sortable"])),
         "renderPhase" => Some((p_renderPhase as ProcFn, &["newRoot", "dirty", "dragChanged"])),

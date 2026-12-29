@@ -8,199 +8,1505 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
-/// TypeScript `WidgetPropsBoolean` in the original.
+/// TypeScript `undefined` in the original: one of these.
 #[derive(Debug, Clone, PartialEq)]
-pub struct WidgetPropsBoolean {
+pub enum TextOrListOfText {
+    Text(String),
+    List(Vec<String>),
 }
-impl FromJs for WidgetPropsBoolean {
+impl FromJs for TextOrListOfText {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(WidgetPropsBoolean {  })
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrListOfText::Text(x)); }
+        if let Ok(x) = <Vec<String>>::from_js(v) { return Ok(TextOrListOfText::List(x)); }
+        Err(support::Error::wrong_type("one of Text, List", v))
     }
 }
-impl IntoJs for WidgetPropsBoolean {
-    fn into_js(self) -> V { support::object(false, vec![]) }
+impl IntoJs for TextOrListOfText {
+    fn into_js(self) -> V { match self { TextOrListOfText::Text(x) => x.into_js(), TextOrListOfText::List(x) => x.into_js() } }
+}
+impl support::SameJs for TextOrListOfText { fn same_js(&self, v: &V) -> bool { match self { TextOrListOfText::Text(x) => support::SameJs::same_js(x, v), TextOrListOfText::List(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `ErrorFallbackProps` in the original.
+#[derive(Debug, Clone)]
+pub struct ErrorFallbackProps {
+    pub error: Value,
+    pub store_keys: Vec<Key>,
+    pub type_: Option<TextOrListOfText>,
+    pub widget: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ErrorFallbackProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(error: Value, store_keys: Vec<Key>, type_: Option<TextOrListOfText>, widget: Option<String>) -> Self { ErrorFallbackProps { error, store_keys, type_, widget, _source: None } }
+}
+impl PartialEq for ErrorFallbackProps { fn eq(&self, other: &Self) -> bool { self.error == other.error && self.store_keys == other.store_keys && self.type_ == other.type_ && self.widget == other.widget } }
+impl FromJs for ErrorFallbackProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ErrorFallbackProps { error: <Value>::from_js(&support::field(v, "error"))?, store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, type_: <Option<TextOrListOfText>>::from_js(&support::field(v, "type"))?, widget: <Option<String>>::from_js(&support::field(v, "widget"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ErrorFallbackProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.error, &support::field(v, "error")) && support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.widget, &support::field(v, "widget")) } }
+impl IntoJs for ErrorFallbackProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.error, &support::field(&src.0, "error")) && support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.widget, &support::field(&src.0, "widget")), None => false };
+        support::object_from(&self._source, false, same, vec![("error", self.error.into_js()), ("storeKeys", self.store_keys.into_js()), ("type", self.type_.into_js()), ("widget", self.widget.into_js())])
+    }
+}
+
+/// TypeScript `WidgetRendererProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetRendererProps {
+    pub widget_override: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetRendererProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(widget_override: Option<Value>) -> Self { WidgetRendererProps { widget_override, _source: None } }
+}
+impl PartialEq for WidgetRendererProps { fn eq(&self, other: &Self) -> bool { self.widget_override == other.widget_override } }
+impl FromJs for WidgetRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetRendererProps { widget_override: <Option<Value>>::from_js(&support::field(v, "WidgetOverride"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetRendererProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.widget_override, &support::field(v, "WidgetOverride")) } }
+impl IntoJs for WidgetRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.widget_override, &support::field(&src.0, "WidgetOverride")), None => false };
+        support::object_from(&self._source, false, same, vec![("WidgetOverride", self.widget_override.into_js())])
+    }
+}
+
+/// TypeScript `WidgetRendererProps & record & record` in the original.
+#[derive(Debug, Clone)]
+pub struct BindingComponentsWidgetRendererArg1 {
+    pub widget_override: Option<Value>,
+    pub binding: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl BindingComponentsWidgetRendererArg1 {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(widget_override: Option<Value>, binding: Option<Value>) -> Self { BindingComponentsWidgetRendererArg1 { widget_override, binding, _source: None } }
+}
+impl PartialEq for BindingComponentsWidgetRendererArg1 { fn eq(&self, other: &Self) -> bool { self.widget_override == other.widget_override && self.binding == other.binding } }
+impl FromJs for BindingComponentsWidgetRendererArg1 {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(BindingComponentsWidgetRendererArg1 { widget_override: <Option<Value>>::from_js(&support::field(v, "WidgetOverride"))?, binding: <Option<Value>>::from_js(&support::field(v, "binding"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for BindingComponentsWidgetRendererArg1 { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.widget_override, &support::field(v, "WidgetOverride")) && support::SameJs::same_js(&self.binding, &support::field(v, "binding")) } }
+impl IntoJs for BindingComponentsWidgetRendererArg1 {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.widget_override, &support::field(&src.0, "WidgetOverride")) && support::SameJs::same_js(&self.binding, &support::field(&src.0, "binding")), None => false };
+        support::object_from(&self._source, false, same, vec![("WidgetOverride", self.widget_override.into_js()), ("binding", self.binding.into_js())])
+    }
+}
+
+/// TypeScript `BindingComponentsGroupRendererArg1` in the original.
+#[derive(Debug, Clone)]
+pub struct BindingComponentsGroupRendererArg1 {
+    pub children: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl BindingComponentsGroupRendererArg1 {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(children: Option<Value>) -> Self { BindingComponentsGroupRendererArg1 { children, _source: None } }
+}
+impl PartialEq for BindingComponentsGroupRendererArg1 { fn eq(&self, other: &Self) -> bool { self.children == other.children } }
+impl FromJs for BindingComponentsGroupRendererArg1 {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(BindingComponentsGroupRendererArg1 { children: <Option<Value>>::from_js(&support::field(v, "children"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for BindingComponentsGroupRendererArg1 { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.children, &support::field(v, "children")) } }
+impl IntoJs for BindingComponentsGroupRendererArg1 {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.children, &support::field(&src.0, "children")), None => false };
+        support::object_from(&self._source, false, same, vec![("children", self.children.into_js())])
+    }
+}
+
+/// TypeScript `BindingComponents` in the original.
+#[derive(Debug, Clone)]
+pub struct BindingComponents {
+    pub error_fallback: Value,
+    pub widget_renderer: Value,
+    pub group_renderer: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl BindingComponents {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(error_fallback: Value, widget_renderer: Value, group_renderer: Value) -> Self { BindingComponents { error_fallback, widget_renderer, group_renderer, _source: None } }
+}
+impl PartialEq for BindingComponents { fn eq(&self, other: &Self) -> bool { self.error_fallback == other.error_fallback && self.widget_renderer == other.widget_renderer && self.group_renderer == other.group_renderer } }
+impl FromJs for BindingComponents {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(BindingComponents { error_fallback: <Value>::from_js(&support::field(v, "ErrorFallback"))?, widget_renderer: <Value>::from_js(&support::field(v, "WidgetRenderer"))?, group_renderer: <Value>::from_js(&support::field(v, "GroupRenderer"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for BindingComponents { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.error_fallback, &support::field(v, "ErrorFallback")) && support::SameJs::same_js(&self.widget_renderer, &support::field(v, "WidgetRenderer")) && support::SameJs::same_js(&self.group_renderer, &support::field(v, "GroupRenderer")) } }
+impl IntoJs for BindingComponents {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.error_fallback, &support::field(&src.0, "ErrorFallback")) && support::SameJs::same_js(&self.widget_renderer, &support::field(&src.0, "WidgetRenderer")) && support::SameJs::same_js(&self.group_renderer, &support::field(&src.0, "GroupRenderer")), None => false };
+        support::object_from(&self._source, false, same, vec![("ErrorFallback", self.error_fallback.into_js()), ("WidgetRenderer", self.widget_renderer.into_js()), ("GroupRenderer", self.group_renderer.into_js())])
+    }
+}
+
+/// TypeScript `WidgetPropsBoolean` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPropsBoolean {
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl WidgetPropsBoolean {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new() -> Self { WidgetPropsBoolean { _source: None } }
+}
+impl PartialEq for WidgetPropsBoolean { fn eq(&self, other: &Self) -> bool { true } }
+impl FromJs for WidgetPropsBoolean {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPropsBoolean { _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPropsBoolean { fn same_js(&self, v: &V) -> bool { true } }
+impl IntoJs for WidgetPropsBoolean {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => true, None => false };
+        support::object_from(&self._source, false, same, vec![])
+    }
+}
+
+/// TypeScript `GridContainerProps` in the original.
+#[derive(Debug, Clone)]
+pub struct GridContainerProps {
+    pub class_name: Option<String>,
+    pub children: Option<Value>,
+    pub schema: Option<Value>,
+    pub store_keys: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl GridContainerProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(class_name: Option<String>, children: Option<Value>, schema: Option<Value>, store_keys: Option<Value>) -> Self { GridContainerProps { class_name, children, schema, store_keys, _source: None } }
+}
+impl PartialEq for GridContainerProps { fn eq(&self, other: &Self) -> bool { self.class_name == other.class_name && self.children == other.children && self.schema == other.schema && self.store_keys == other.store_keys } }
+impl FromJs for GridContainerProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GridContainerProps { class_name: <Option<String>>::from_js(&support::field(v, "className"))?, children: <Option<Value>>::from_js(&support::field(v, "children"))?, schema: <Option<Value>>::from_js(&support::field(v, "schema"))?, store_keys: <Option<Value>>::from_js(&support::field(v, "storeKeys"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for GridContainerProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.class_name, &support::field(v, "className")) && support::SameJs::same_js(&self.children, &support::field(v, "children")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) } }
+impl IntoJs for GridContainerProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.class_name, &support::field(&src.0, "className")) && support::SameJs::same_js(&self.children, &support::field(&src.0, "children")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")), None => false };
+        support::object_from(&self._source, false, same, vec![("className", self.class_name.into_js()), ("children", self.children.into_js()), ("schema", self.schema.into_js()), ("storeKeys", self.store_keys.into_js())])
+    }
 }
 
 /// TypeScript `GroupRendererProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct GroupRendererProps {
     pub children: Option<Value>,
-}
-impl FromJs for GroupRendererProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(GroupRendererProps { children: <Option<Value>>::from_js(&support::field(v, "children"))? })
-    }
-}
-impl IntoJs for GroupRendererProps {
-    fn into_js(self) -> V { support::object(false, vec![("children", self.children.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl GroupRendererProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(children: Option<Value>) -> Self { GroupRendererProps { children, _source: None } }
+}
+impl PartialEq for GroupRendererProps { fn eq(&self, other: &Self) -> bool { self.children == other.children } }
+impl FromJs for GroupRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GroupRendererProps { children: <Option<Value>>::from_js(&support::field(v, "children"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for GroupRendererProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.children, &support::field(v, "children")) } }
+impl IntoJs for GroupRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.children, &support::field(&src.0, "children")), None => false };
+        support::object_from(&self._source, false, same, vec![("children", self.children.into_js())])
+    }
 }
 
 /// TypeScript `IconMinusProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct IconMinusProps {
     pub on_click: Value,
     pub btn_size: String,
-}
-impl FromJs for IconMinusProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(IconMinusProps { on_click: <Value>::from_js(&support::field(v, "onClick"))?, btn_size: <String>::from_js(&support::field(v, "btnSize"))? })
-    }
-}
-impl IntoJs for IconMinusProps {
-    fn into_js(self) -> V { support::object(false, vec![("onClick", self.on_click.into_js()), ("btnSize", self.btn_size.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl IconMinusProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_click: Value, btn_size: String) -> Self { IconMinusProps { on_click, btn_size, _source: None } }
+}
+impl PartialEq for IconMinusProps { fn eq(&self, other: &Self) -> bool { self.on_click == other.on_click && self.btn_size == other.btn_size } }
+impl FromJs for IconMinusProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(IconMinusProps { on_click: <Value>::from_js(&support::field(v, "onClick"))?, btn_size: <String>::from_js(&support::field(v, "btnSize"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for IconMinusProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_click, &support::field(v, "onClick")) && support::SameJs::same_js(&self.btn_size, &support::field(v, "btnSize")) } }
+impl IntoJs for IconMinusProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_click, &support::field(&src.0, "onClick")) && support::SameJs::same_js(&self.btn_size, &support::field(&src.0, "btnSize")), None => false };
+        support::object_from(&self._source, false, same, vec![("onClick", self.on_click.into_js()), ("btnSize", self.btn_size.into_js())])
+    }
 }
 
 /// TypeScript `IconPlusProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct IconPlusProps {
     pub on_click: Value,
     pub btn_size: String,
-}
-impl FromJs for IconPlusProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(IconPlusProps { on_click: <Value>::from_js(&support::field(v, "onClick"))?, btn_size: <String>::from_js(&support::field(v, "btnSize"))? })
-    }
-}
-impl IntoJs for IconPlusProps {
-    fn into_js(self) -> V { support::object(false, vec![("onClick", self.on_click.into_js()), ("btnSize", self.btn_size.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl IconPlusProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_click: Value, btn_size: String) -> Self { IconPlusProps { on_click, btn_size, _source: None } }
+}
+impl PartialEq for IconPlusProps { fn eq(&self, other: &Self) -> bool { self.on_click == other.on_click && self.btn_size == other.btn_size } }
+impl FromJs for IconPlusProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(IconPlusProps { on_click: <Value>::from_js(&support::field(v, "onClick"))?, btn_size: <String>::from_js(&support::field(v, "btnSize"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for IconPlusProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_click, &support::field(v, "onClick")) && support::SameJs::same_js(&self.btn_size, &support::field(v, "btnSize")) } }
+impl IntoJs for IconPlusProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_click, &support::field(&src.0, "onClick")) && support::SameJs::same_js(&self.btn_size, &support::field(&src.0, "btnSize")), None => false };
+        support::object_from(&self._source, false, same, vec![("onClick", self.on_click.into_js()), ("btnSize", self.btn_size.into_js())])
+    }
 }
 
 /// TypeScript `LocaleHelperTextProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct LocaleHelperTextProps {
     pub text: String,
     pub schema: support::Map<Value>,
-    pub context: Option<Value>,
+    pub context: Option<support::KeyedMap<Value, Value>>,
     pub class_name: Option<String>,
-}
-impl FromJs for LocaleHelperTextProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(LocaleHelperTextProps { text: <String>::from_js(&support::field(v, "text"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, context: <Option<Value>>::from_js(&support::field(v, "context"))?, class_name: <Option<String>>::from_js(&support::field(v, "className"))? })
-    }
-}
-impl IntoJs for LocaleHelperTextProps {
-    fn into_js(self) -> V { support::object(false, vec![("text", self.text.into_js()), ("schema", self.schema.into_js()), ("context", self.context.into_js()), ("className", self.class_name.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl LocaleHelperTextProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(text: String, schema: support::Map<Value>, context: Option<support::KeyedMap<Value, Value>>, class_name: Option<String>) -> Self { LocaleHelperTextProps { text, schema, context, class_name, _source: None } }
+}
+impl PartialEq for LocaleHelperTextProps { fn eq(&self, other: &Self) -> bool { self.text == other.text && self.schema == other.schema && self.context == other.context && self.class_name == other.class_name } }
+impl FromJs for LocaleHelperTextProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(LocaleHelperTextProps { text: <String>::from_js(&support::field(v, "text"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, context: <Option<support::KeyedMap<Value, Value>>>::from_js(&support::field(v, "context"))?, class_name: <Option<String>>::from_js(&support::field(v, "className"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for LocaleHelperTextProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.text, &support::field(v, "text")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.context, &support::field(v, "context")) && support::SameJs::same_js(&self.class_name, &support::field(v, "className")) } }
+impl IntoJs for LocaleHelperTextProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.text, &support::field(&src.0, "text")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.context, &support::field(&src.0, "context")) && support::SameJs::same_js(&self.class_name, &support::field(&src.0, "className")), None => false };
+        support::object_from(&self._source, false, same, vec![("text", self.text.into_js()), ("schema", self.schema.into_js()), ("context", self.context.into_js()), ("className", self.class_name.into_js())])
+    }
 }
 
 /// TypeScript `NumberRendererProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct NumberRendererProps {
-}
-impl FromJs for NumberRendererProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(NumberRendererProps {  })
-    }
-}
-impl IntoJs for NumberRendererProps {
-    fn into_js(self) -> V { support::object(false, vec![]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl NumberRendererProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new() -> Self { NumberRendererProps { _source: None } }
+}
+impl PartialEq for NumberRendererProps { fn eq(&self, other: &Self) -> bool { true } }
+impl FromJs for NumberRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NumberRendererProps { _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for NumberRendererProps { fn same_js(&self, v: &V) -> bool { true } }
+impl IntoJs for NumberRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => true, None => false };
+        support::object_from(&self._source, false, same, vec![])
+    }
 }
 
 /// TypeScript `WidgetProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct WidgetProps {
     pub no_grid: Option<bool>,
     pub is_virtual: Option<bool>,
-}
-impl FromJs for WidgetProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(WidgetProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))? })
-    }
-}
-impl IntoJs for WidgetProps {
-    fn into_js(self) -> V { support::object(false, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl WidgetProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>) -> Self { WidgetProps { no_grid, is_virtual, _source: None } }
+}
+impl PartialEq for WidgetProps { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual } }
+impl FromJs for WidgetProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) } }
+impl IntoJs for WidgetProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js())])
+    }
+}
+
+/// TypeScript `RequiredProps` in the original.
+#[derive(Debug, Clone)]
+pub struct RequiredProps {
+    pub required: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl RequiredProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(required: Option<bool>) -> Self { RequiredProps { required, _source: None } }
+}
+impl PartialEq for RequiredProps { fn eq(&self, other: &Self) -> bool { self.required == other.required } }
+impl FromJs for RequiredProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(RequiredProps { required: <Option<bool>>::from_js(&support::field(v, "required"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for RequiredProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.required, &support::field(v, "required")) } }
+impl IntoJs for RequiredProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.required, &support::field(&src.0, "required")), None => false };
+        support::object_from(&self._source, false, same, vec![("required", self.required.into_js())])
+    }
 }
 
 /// TypeScript `SchemaGridItemProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct SchemaGridItemProps {
     pub schema: support::Map<Value>,
     pub children: Option<Value>,
-}
-impl FromJs for SchemaGridItemProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(SchemaGridItemProps { schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, children: <Option<Value>>::from_js(&support::field(v, "children"))? })
-    }
-}
-impl IntoJs for SchemaGridItemProps {
-    fn into_js(self) -> V { support::object(false, vec![("schema", self.schema.into_js()), ("children", self.children.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl SchemaGridItemProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(schema: support::Map<Value>, children: Option<Value>) -> Self { SchemaGridItemProps { schema, children, _source: None } }
+}
+impl PartialEq for SchemaGridItemProps { fn eq(&self, other: &Self) -> bool { self.schema == other.schema && self.children == other.children } }
+impl FromJs for SchemaGridItemProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SchemaGridItemProps { schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, children: <Option<Value>>::from_js(&support::field(v, "children"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for SchemaGridItemProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.children, &support::field(v, "children")) } }
+impl IntoJs for SchemaGridItemProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.children, &support::field(&src.0, "children")), None => false };
+        support::object_from(&self._source, false, same, vec![("schema", self.schema.into_js()), ("children", self.children.into_js())])
+    }
+}
+
+/// TypeScript `WithValuePlain` in the original.
+#[derive(Debug, Clone)]
+pub struct WithValuePlain {
+    pub value: Value,
+    pub internal_value: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WithValuePlain {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(value: Value, internal_value: Value) -> Self { WithValuePlain { value, internal_value, _source: None } }
+}
+impl PartialEq for WithValuePlain { fn eq(&self, other: &Self) -> bool { self.value == other.value && self.internal_value == other.internal_value } }
+impl FromJs for WithValuePlain {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WithValuePlain { value: <Value>::from_js(&support::field(v, "value"))?, internal_value: <Value>::from_js(&support::field(v, "internalValue"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WithValuePlain { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(v, "internalValue")) } }
+impl IntoJs for WithValuePlain {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(&src.0, "internalValue")), None => false };
+        support::object_from(&self._source, false, same, vec![("value", self.value.into_js()), ("internalValue", self.internal_value.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionListItemAddWithValue` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionListItemAddWithValue {
+    pub type_: String,
+    pub item_value: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionListItemAddWithValue {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, item_value: Value) -> Self { UIStoreActionListItemAddWithValue { type_, item_value, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemAddWithValue { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.item_value == other.item_value } }
+impl FromJs for UIStoreActionListItemAddWithValue {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemAddWithValue { type_: <String>::from_js(&support::field(v, "type"))?, item_value: <Value>::from_js(&support::field(v, "itemValue"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemAddWithValue { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.item_value, &support::field(v, "itemValue")) } }
+impl IntoJs for UIStoreActionListItemAddWithValue {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.item_value, &support::field(&src.0, "itemValue")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("itemValue", self.item_value.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionListItemAddWithSchema` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionListItemAddWithSchema {
+    pub type_: String,
+    pub schema: support::Map<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionListItemAddWithSchema {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, schema: support::Map<Value>) -> Self { UIStoreActionListItemAddWithSchema { type_, schema, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemAddWithSchema { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.schema == other.schema } }
+impl FromJs for UIStoreActionListItemAddWithSchema {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemAddWithSchema { type_: <String>::from_js(&support::field(v, "type"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemAddWithSchema { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) } }
+impl IntoJs for UIStoreActionListItemAddWithSchema {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("schema", self.schema.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionListItemDelete` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionListItemDelete {
+    pub type_: String,
+    pub index: f64,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionListItemDelete {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, index: f64) -> Self { UIStoreActionListItemDelete { type_, index, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemDelete { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.index == other.index } }
+impl FromJs for UIStoreActionListItemDelete {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemDelete { type_: <String>::from_js(&support::field(v, "type"))?, index: <f64>::from_js(&support::field(v, "index"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemDelete { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.index, &support::field(v, "index")) } }
+impl IntoJs for UIStoreActionListItemDelete {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.index, &support::field(&src.0, "index")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("index", self.index.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionListItemMove` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionListItemMove {
+    pub type_: String,
+    pub from_index: f64,
+    pub to_index: f64,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionListItemMove {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, from_index: f64, to_index: f64) -> Self { UIStoreActionListItemMove { type_, from_index, to_index, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemMove { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.from_index == other.from_index && self.to_index == other.to_index } }
+impl FromJs for UIStoreActionListItemMove {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemMove { type_: <String>::from_js(&support::field(v, "type"))?, from_index: <f64>::from_js(&support::field(v, "fromIndex"))?, to_index: <f64>::from_js(&support::field(v, "toIndex"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemMove { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.from_index, &support::field(v, "fromIndex")) && support::SameJs::same_js(&self.to_index, &support::field(v, "toIndex")) } }
+impl IntoJs for UIStoreActionListItemMove {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.from_index, &support::field(&src.0, "fromIndex")) && support::SameJs::same_js(&self.to_index, &support::field(&src.0, "toIndex")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("fromIndex", self.from_index.into_js()), ("toIndex", self.to_index.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreUpdaterData` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreUpdaterData {
+    pub value: Option<Value>,
+    pub internal: Option<Value>,
+    pub valid: Option<Value>,
+    pub meta: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreUpdaterData {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(value: Option<Value>, internal: Option<Value>, valid: Option<Value>, meta: Option<Value>) -> Self { UIStoreUpdaterData { value, internal, valid, meta, _source: None } }
+}
+impl PartialEq for UIStoreUpdaterData { fn eq(&self, other: &Self) -> bool { self.value == other.value && self.internal == other.internal && self.valid == other.valid && self.meta == other.meta } }
+impl FromJs for UIStoreUpdaterData {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreUpdaterData { value: <Option<Value>>::from_js(&support::field(v, "value"))?, internal: <Option<Value>>::from_js(&support::field(v, "internal"))?, valid: <Option<Value>>::from_js(&support::field(v, "valid"))?, meta: <Option<Value>>::from_js(&support::field(v, "meta"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreUpdaterData { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal, &support::field(v, "internal")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.meta, &support::field(v, "meta")) } }
+impl IntoJs for UIStoreUpdaterData {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal, &support::field(&src.0, "internal")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.meta, &support::field(&src.0, "meta")), None => false };
+        support::object_from(&self._source, false, same, vec![("value", self.value.into_js()), ("internal", self.internal.into_js()), ("valid", self.valid.into_js()), ("meta", self.meta.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionUpdate` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionUpdate {
+    pub type_: String,
+    pub updater: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionUpdate {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, updater: Value) -> Self { UIStoreActionUpdate { type_, updater, _source: None } }
+}
+impl PartialEq for UIStoreActionUpdate { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.updater == other.updater } }
+impl FromJs for UIStoreActionUpdate {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionUpdate { type_: <String>::from_js(&support::field(v, "type"))?, updater: <Value>::from_js(&support::field(v, "updater"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionUpdate { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.updater, &support::field(v, "updater")) } }
+impl IntoJs for UIStoreActionUpdate {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.updater, &support::field(&src.0, "updater")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("updater", self.updater.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionSet` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionSet {
+    pub type_: String,
+    pub data: UIStoreUpdaterData,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionSet {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, data: UIStoreUpdaterData) -> Self { UIStoreActionSet { type_, data, _source: None } }
+}
+impl PartialEq for UIStoreActionSet { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.data == other.data } }
+impl FromJs for UIStoreActionSet {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionSet { type_: <String>::from_js(&support::field(v, "type"))?, data: <UIStoreUpdaterData>::from_js(&support::field(v, "data"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionSet { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.data, &support::field(v, "data")) } }
+impl IntoJs for UIStoreActionSet {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.data, &support::field(&src.0, "data")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("data", self.data.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionDelete` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionDelete {
+    pub type_: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionDelete {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String) -> Self { UIStoreActionDelete { type_, _source: None } }
+}
+impl PartialEq for UIStoreActionDelete { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ } }
+impl FromJs for UIStoreActionDelete {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionDelete { type_: <String>::from_js(&support::field(v, "type"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionDelete { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) } }
+impl IntoJs for UIStoreActionDelete {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActions` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum UIStoreActions {
+    UIStoreActionListItemAddWithValue(UIStoreActionListItemAddWithValue),
+    UIStoreActionListItemAddWithSchema(UIStoreActionListItemAddWithSchema),
+    UIStoreActionListItemDelete(UIStoreActionListItemDelete),
+    UIStoreActionListItemMove(UIStoreActionListItemMove),
+    UIStoreActionUpdate(UIStoreActionUpdate),
+    UIStoreActionSet(UIStoreActionSet),
+    UIStoreActionDelete(UIStoreActionDelete),
+}
+impl FromJs for UIStoreActions {
+    fn from_js(v: &V) -> Result<Self> {
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-add") { return <UIStoreActionListItemAddWithValue>::from_js(v).map(UIStoreActions::UIStoreActionListItemAddWithValue); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-add") && !matches!(support::field(v, "schema"), V::Undef) { return <UIStoreActionListItemAddWithSchema>::from_js(v).map(UIStoreActions::UIStoreActionListItemAddWithSchema); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-delete") && !matches!(support::field(v, "index"), V::Undef) { return <UIStoreActionListItemDelete>::from_js(v).map(UIStoreActions::UIStoreActionListItemDelete); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-move") && !matches!(support::field(v, "fromIndex"), V::Undef) && !matches!(support::field(v, "toIndex"), V::Undef) { return <UIStoreActionListItemMove>::from_js(v).map(UIStoreActions::UIStoreActionListItemMove); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "update") && !matches!(support::field(v, "updater"), V::Undef) { return <UIStoreActionUpdate>::from_js(v).map(UIStoreActions::UIStoreActionUpdate); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "set") && !matches!(support::field(v, "data"), V::Undef) { return <UIStoreActionSet>::from_js(v).map(UIStoreActions::UIStoreActionSet); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "delete") { return <UIStoreActionDelete>::from_js(v).map(UIStoreActions::UIStoreActionDelete); }
+        Err(support::Error::wrong_type("one of UIStoreActionListItemAddWithValue, UIStoreActionListItemAddWithSchema, UIStoreActionListItemDelete, UIStoreActionListItemMove, UIStoreActionUpdate, UIStoreActionSet, UIStoreActionDelete", v))
+    }
+}
+impl IntoJs for UIStoreActions {
+    fn into_js(self) -> V { match self { UIStoreActions::UIStoreActionListItemAddWithValue(x) => x.into_js(), UIStoreActions::UIStoreActionListItemAddWithSchema(x) => x.into_js(), UIStoreActions::UIStoreActionListItemDelete(x) => x.into_js(), UIStoreActions::UIStoreActionListItemMove(x) => x.into_js(), UIStoreActions::UIStoreActionUpdate(x) => x.into_js(), UIStoreActions::UIStoreActionSet(x) => x.into_js(), UIStoreActions::UIStoreActionDelete(x) => x.into_js() } }
+}
+impl support::SameJs for UIStoreActions { fn same_js(&self, v: &V) -> bool { match self { UIStoreActions::UIStoreActionListItemAddWithValue(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemAddWithSchema(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemDelete(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemMove(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionUpdate(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionSet(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionDelete(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum UIStoreActionsOrListOfUIStoreActions {
+    UIStoreActions(UIStoreActions),
+    List(Vec<UIStoreActions>),
+}
+impl FromJs for UIStoreActionsOrListOfUIStoreActions {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <UIStoreActions>::from_js(v) { return Ok(UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x)); }
+        if let Ok(x) = <Vec<UIStoreActions>>::from_js(v) { return Ok(UIStoreActionsOrListOfUIStoreActions::List(x)); }
+        Err(support::Error::wrong_type("one of UIStoreActions, List", v))
+    }
+}
+impl IntoJs for UIStoreActionsOrListOfUIStoreActions {
+    fn into_js(self) -> V { match self { UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x) => x.into_js(), UIStoreActionsOrListOfUIStoreActions::List(x) => x.into_js() } }
+}
+impl support::SameJs for UIStoreActionsOrListOfUIStoreActions { fn same_js(&self, v: &V) -> bool { match self { UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x) => support::SameJs::same_js(x, v), UIStoreActionsOrListOfUIStoreActions::List(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `WithOnChange` in the original.
+#[derive(Debug, Clone)]
+pub struct WithOnChange {
+    pub on_change: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WithOnChange {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_change: Value) -> Self { WithOnChange { on_change, _source: None } }
+}
+impl PartialEq for WithOnChange { fn eq(&self, other: &Self) -> bool { self.on_change == other.on_change } }
+impl FromJs for WithOnChange {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WithOnChange { on_change: <Value>::from_js(&support::field(v, "onChange"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WithOnChange { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) } }
+impl IntoJs for WithOnChange {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")), None => false };
+        support::object_from(&self._source, false, same, vec![("onChange", self.on_change.into_js())])
+    }
+}
+
+/// TypeScript `WidgetProps & WithValuePlain & WithOnChange` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPropsAndWithValuePlainAndWithOnChange {
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub value: Value,
+    pub internal_value: Value,
+    pub on_change: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetPropsAndWithValuePlainAndWithOnChange {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>, value: Value, internal_value: Value, on_change: Value) -> Self { WidgetPropsAndWithValuePlainAndWithOnChange { no_grid, is_virtual, value, internal_value, on_change, _source: None } }
+}
+impl PartialEq for WidgetPropsAndWithValuePlainAndWithOnChange { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.value == other.value && self.internal_value == other.internal_value && self.on_change == other.on_change } }
+impl FromJs for WidgetPropsAndWithValuePlainAndWithOnChange {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPropsAndWithValuePlainAndWithOnChange { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, value: <Value>::from_js(&support::field(v, "value"))?, internal_value: <Value>::from_js(&support::field(v, "internalValue"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPropsAndWithValuePlainAndWithOnChange { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(v, "internalValue")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) } }
+impl IntoJs for WidgetPropsAndWithValuePlainAndWithOnChange {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(&src.0, "internalValue")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("value", self.value.into_js()), ("internalValue", self.internal_value.into_js()), ("onChange", self.on_change.into_js())])
+    }
+}
+
+/// TypeScript `WidgetPayload` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPayload {
+    pub required: Option<bool>,
+    pub errors: Option<Vec<Value>>,
+    pub valid: Option<bool>,
+    pub show_validity: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetPayload {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(required: Option<bool>, errors: Option<Vec<Value>>, valid: Option<bool>, show_validity: Option<bool>) -> Self { WidgetPayload { required, errors, valid, show_validity, _source: None } }
+}
+impl PartialEq for WidgetPayload { fn eq(&self, other: &Self) -> bool { self.required == other.required && self.errors == other.errors && self.valid == other.valid && self.show_validity == other.show_validity } }
+impl FromJs for WidgetPayload {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPayload { required: <Option<bool>>::from_js(&support::field(v, "required"))?, errors: <Option<Vec<Value>>>::from_js(&support::field(v, "errors"))?, valid: <Option<bool>>::from_js(&support::field(v, "valid"))?, show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPayload { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) } }
+impl IntoJs for WidgetPayload {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")), None => false };
+        support::object_from(&self._source, false, same, vec![("required", self.required.into_js()), ("errors", self.errors.into_js()), ("valid", self.valid.into_js()), ("showValidity", self.show_validity.into_js())])
+    }
+}
+
+/// TypeScript `ValidationError` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidationError {
+    pub context: Option<Value>,
+    pub error: String,
+    pub keyword_location: Option<String>,
+    pub instance_location: Option<String>,
+    pub absolute_keyword_location: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidationError {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(context: Option<Value>, error: String, keyword_location: Option<String>, instance_location: Option<String>, absolute_keyword_location: Option<String>) -> Self { ValidationError { context, error, keyword_location, instance_location, absolute_keyword_location, _source: None } }
+}
+impl PartialEq for ValidationError { fn eq(&self, other: &Self) -> bool { self.context == other.context && self.error == other.error && self.keyword_location == other.keyword_location && self.instance_location == other.instance_location && self.absolute_keyword_location == other.absolute_keyword_location } }
+impl FromJs for ValidationError {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidationError { context: <Option<Value>>::from_js(&support::field(v, "context"))?, error: <String>::from_js(&support::field(v, "error"))?, keyword_location: <Option<String>>::from_js(&support::field(v, "keywordLocation"))?, instance_location: <Option<String>>::from_js(&support::field(v, "instanceLocation"))?, absolute_keyword_location: <Option<String>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidationError { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.context, &support::field(v, "context")) && support::SameJs::same_js(&self.error, &support::field(v, "error")) && support::SameJs::same_js(&self.keyword_location, &support::field(v, "keywordLocation")) && support::SameJs::same_js(&self.instance_location, &support::field(v, "instanceLocation")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(v, "absoluteKeywordLocation")) } }
+impl IntoJs for ValidationError {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.context, &support::field(&src.0, "context")) && support::SameJs::same_js(&self.error, &support::field(&src.0, "error")) && support::SameJs::same_js(&self.keyword_location, &support::field(&src.0, "keywordLocation")) && support::SameJs::same_js(&self.instance_location, &support::field(&src.0, "instanceLocation")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(&src.0, "absoluteKeywordLocation")), None => false };
+        support::object_from(&self._source, false, same, vec![("context", self.context.into_js()), ("error", self.error.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceLocation", self.instance_location.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js())])
+    }
+}
+
+/// TypeScript `ValidationDetails` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidationDetails {
+    pub valid: bool,
+    pub errors: Vec<ValidationError>,
+    pub applied: Option<Vec<Value>>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidationDetails {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(valid: bool, errors: Vec<ValidationError>, applied: Option<Vec<Value>>) -> Self { ValidationDetails { valid, errors, applied, _source: None } }
+}
+impl PartialEq for ValidationDetails { fn eq(&self, other: &Self) -> bool { self.valid == other.valid && self.errors == other.errors && self.applied == other.applied } }
+impl FromJs for ValidationDetails {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidationDetails { valid: <bool>::from_js(&support::field(v, "valid"))?, errors: <Vec<ValidationError>>::from_js(&support::field(v, "errors"))?, applied: <Option<Vec<Value>>>::from_js(&support::field(v, "applied"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidationDetails { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.applied, &support::field(v, "applied")) } }
+impl IntoJs for ValidationDetails {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.applied, &support::field(&src.0, "applied")), None => false };
+        support::object_from(&self._source, false, same, vec![("valid", self.valid.into_js()), ("errors", self.errors.into_js()), ("applied", self.applied.into_js())])
+    }
+}
+
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextOrValidationError {
+    Text(String),
+    ValidationError(ValidationError),
+}
+impl FromJs for TextOrValidationError {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrValidationError::Text(x)); }
+        if let Ok(x) = <ValidationError>::from_js(v) { return Ok(TextOrValidationError::ValidationError(x)); }
+        Err(support::Error::wrong_type("one of Text, ValidationError", v))
+    }
+}
+impl IntoJs for TextOrValidationError {
+    fn into_js(self) -> V { match self { TextOrValidationError::Text(x) => x.into_js(), TextOrValidationError::ValidationError(x) => x.into_js() } }
+}
+impl support::SameJs for TextOrValidationError { fn same_js(&self, v: &V) -> bool { match self { TextOrValidationError::Text(x) => support::SameJs::same_js(x, v), TextOrValidationError::ValidationError(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `ValidatorOutput` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidatorOutput {
+    pub err_count: f64,
+    pub errors: Vec<ValidationError>,
+    pub annotations: Vec<Value>,
+    pub add_error: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidatorOutput {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(err_count: f64, errors: Vec<ValidationError>, annotations: Vec<Value>, add_error: Value) -> Self { ValidatorOutput { err_count, errors, annotations, add_error, _source: None } }
+}
+impl PartialEq for ValidatorOutput { fn eq(&self, other: &Self) -> bool { self.err_count == other.err_count && self.errors == other.errors && self.annotations == other.annotations && self.add_error == other.add_error } }
+impl FromJs for ValidatorOutput {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidatorOutput { err_count: <f64>::from_js(&support::field(v, "errCount"))?, errors: <Vec<ValidationError>>::from_js(&support::field(v, "errors"))?, annotations: <Vec<Value>>::from_js(&support::field(v, "annotations"))?, add_error: <Value>::from_js(&support::field(v, "addError"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidatorOutput { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.err_count, &support::field(v, "errCount")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.annotations, &support::field(v, "annotations")) && support::SameJs::same_js(&self.add_error, &support::field(v, "addError")) } }
+impl IntoJs for ValidatorOutput {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.err_count, &support::field(&src.0, "errCount")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.annotations, &support::field(&src.0, "annotations")) && support::SameJs::same_js(&self.add_error, &support::field(&src.0, "addError")), None => false };
+        support::object_from(&self._source, false, same, vec![("errCount", self.err_count.into_js()), ("errors", self.errors.into_js()), ("annotations", self.annotations.into_js()), ("addError", self.add_error.into_js())])
+    }
+}
+
+/// TypeScript `ValidateLocationParams` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidateLocationParams {
+    pub instance_location: Vec<Key>,
+    pub keyword_location: Vec<Key>,
+    pub instance_key: Option<Key>,
+    pub absolute_keyword_location: Option<Vec<Key>>,
+    pub canonical_uri: Option<String>,
+    pub parent_schema: Option<Value>,
+    pub fail_fast: Option<bool>,
+    pub recursive: Option<bool>,
+    pub validate: Option<Value>,
+    pub root: Option<Value>,
+    pub resource: Option<Value>,
+    pub output: Option<ValidatorOutput>,
+    pub context: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidateLocationParams {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(instance_location: Vec<Key>, keyword_location: Vec<Key>, instance_key: Option<Key>, absolute_keyword_location: Option<Vec<Key>>, canonical_uri: Option<String>, parent_schema: Option<Value>, fail_fast: Option<bool>, recursive: Option<bool>, validate: Option<Value>, root: Option<Value>, resource: Option<Value>, output: Option<ValidatorOutput>, context: Option<Value>) -> Self { ValidateLocationParams { instance_location, keyword_location, instance_key, absolute_keyword_location, canonical_uri, parent_schema, fail_fast, recursive, validate, root, resource, output, context, _source: None } }
+}
+impl PartialEq for ValidateLocationParams { fn eq(&self, other: &Self) -> bool { self.instance_location == other.instance_location && self.keyword_location == other.keyword_location && self.instance_key == other.instance_key && self.absolute_keyword_location == other.absolute_keyword_location && self.canonical_uri == other.canonical_uri && self.parent_schema == other.parent_schema && self.fail_fast == other.fail_fast && self.recursive == other.recursive && self.validate == other.validate && self.root == other.root && self.resource == other.resource && self.output == other.output && self.context == other.context } }
+impl FromJs for ValidateLocationParams {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidateLocationParams { instance_location: <Vec<Key>>::from_js(&support::field(v, "instanceLocation"))?, keyword_location: <Vec<Key>>::from_js(&support::field(v, "keywordLocation"))?, instance_key: <Option<Key>>::from_js(&support::field(v, "instanceKey"))?, absolute_keyword_location: <Option<Vec<Key>>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, canonical_uri: <Option<String>>::from_js(&support::field(v, "canonicalUri"))?, parent_schema: <Option<Value>>::from_js(&support::field(v, "parentSchema"))?, fail_fast: <Option<bool>>::from_js(&support::field(v, "failFast"))?, recursive: <Option<bool>>::from_js(&support::field(v, "recursive"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, root: <Option<Value>>::from_js(&support::field(v, "root"))?, resource: <Option<Value>>::from_js(&support::field(v, "resource"))?, output: <Option<ValidatorOutput>>::from_js(&support::field(v, "output"))?, context: <Option<Value>>::from_js(&support::field(v, "context"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidateLocationParams { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.instance_location, &support::field(v, "instanceLocation")) && support::SameJs::same_js(&self.keyword_location, &support::field(v, "keywordLocation")) && support::SameJs::same_js(&self.instance_key, &support::field(v, "instanceKey")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(v, "absoluteKeywordLocation")) && support::SameJs::same_js(&self.canonical_uri, &support::field(v, "canonicalUri")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.fail_fast, &support::field(v, "failFast")) && support::SameJs::same_js(&self.recursive, &support::field(v, "recursive")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.root, &support::field(v, "root")) && support::SameJs::same_js(&self.resource, &support::field(v, "resource")) && support::SameJs::same_js(&self.output, &support::field(v, "output")) && support::SameJs::same_js(&self.context, &support::field(v, "context")) } }
+impl IntoJs for ValidateLocationParams {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.instance_location, &support::field(&src.0, "instanceLocation")) && support::SameJs::same_js(&self.keyword_location, &support::field(&src.0, "keywordLocation")) && support::SameJs::same_js(&self.instance_key, &support::field(&src.0, "instanceKey")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(&src.0, "absoluteKeywordLocation")) && support::SameJs::same_js(&self.canonical_uri, &support::field(&src.0, "canonicalUri")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.fail_fast, &support::field(&src.0, "failFast")) && support::SameJs::same_js(&self.recursive, &support::field(&src.0, "recursive")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.root, &support::field(&src.0, "root")) && support::SameJs::same_js(&self.resource, &support::field(&src.0, "resource")) && support::SameJs::same_js(&self.output, &support::field(&src.0, "output")) && support::SameJs::same_js(&self.context, &support::field(&src.0, "context")), None => false };
+        support::object_from(&self._source, false, same, vec![("instanceLocation", self.instance_location.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceKey", self.instance_key.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js()), ("canonicalUri", self.canonical_uri.into_js()), ("parentSchema", self.parent_schema.into_js()), ("failFast", self.fail_fast.into_js()), ("recursive", self.recursive.into_js()), ("validate", self.validate.into_js()), ("root", self.root.into_js()), ("resource", self.resource.into_js()), ("output", self.output.into_js()), ("context", self.context.into_js())])
+    }
+}
+
+/// TypeScript `UIMetaContextBase` in the original.
+#[derive(Debug, Clone)]
+pub struct UIMetaContextBase {
+    pub t: Value,
+    pub validate: Option<Value>,
+    pub keys_to_name: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIMetaContextBase {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(t: Value, validate: Option<Value>, keys_to_name: Option<Value>) -> Self { UIMetaContextBase { t, validate, keys_to_name, _source: None } }
+}
+impl PartialEq for UIMetaContextBase { fn eq(&self, other: &Self) -> bool { self.t == other.t && self.validate == other.validate && self.keys_to_name == other.keys_to_name } }
+impl FromJs for UIMetaContextBase {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIMetaContextBase { t: <Value>::from_js(&support::field(v, "t"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, keys_to_name: <Option<Value>>::from_js(&support::field(v, "keysToName"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIMetaContextBase { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.t, &support::field(v, "t")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(v, "keysToName")) } }
+impl IntoJs for UIMetaContextBase {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.t, &support::field(&src.0, "t")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(&src.0, "keysToName")), None => false };
+        support::object_from(&self._source, false, same, vec![("t", self.t.into_js()), ("validate", self.validate.into_js()), ("keysToName", self.keys_to_name.into_js())])
+    }
+}
+
+/// TypeScript `WidgetPayload & UIMetaContextBase & WithOnChange & WithValuePlain` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPayloadAndUIMetaContextBaseAndWithOnChangeAndWithValuePlain {
+    pub required: Option<bool>,
+    pub errors: Option<Vec<Value>>,
+    pub valid: Option<bool>,
+    pub show_validity: Option<bool>,
+    pub t: Value,
+    pub validate: Option<Value>,
+    pub keys_to_name: Option<Value>,
+    pub on_change: Value,
+    pub value: Value,
+    pub internal_value: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetPayloadAndUIMetaContextBaseAndWithOnChangeAndWithValuePlain {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(required: Option<bool>, errors: Option<Vec<Value>>, valid: Option<bool>, show_validity: Option<bool>, t: Value, validate: Option<Value>, keys_to_name: Option<Value>, on_change: Value, value: Value, internal_value: Value) -> Self { WidgetPayloadAndUIMetaContextBaseAndWithOnChangeAndWithValuePlain { required, errors, valid, show_validity, t, validate, keys_to_name, on_change, value, internal_value, _source: None } }
+}
+impl PartialEq for WidgetPayloadAndUIMetaContextBaseAndWithOnChangeAndWithValuePlain { fn eq(&self, other: &Self) -> bool { self.required == other.required && self.errors == other.errors && self.valid == other.valid && self.show_validity == other.show_validity && self.t == other.t && self.validate == other.validate && self.keys_to_name == other.keys_to_name && self.on_change == other.on_change && self.value == other.value && self.internal_value == other.internal_value } }
+impl FromJs for WidgetPayloadAndUIMetaContextBaseAndWithOnChangeAndWithValuePlain {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPayloadAndUIMetaContextBaseAndWithOnChangeAndWithValuePlain { required: <Option<bool>>::from_js(&support::field(v, "required"))?, errors: <Option<Vec<Value>>>::from_js(&support::field(v, "errors"))?, valid: <Option<bool>>::from_js(&support::field(v, "valid"))?, show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, t: <Value>::from_js(&support::field(v, "t"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, keys_to_name: <Option<Value>>::from_js(&support::field(v, "keysToName"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, value: <Value>::from_js(&support::field(v, "value"))?, internal_value: <Value>::from_js(&support::field(v, "internalValue"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPayloadAndUIMetaContextBaseAndWithOnChangeAndWithValuePlain { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) && support::SameJs::same_js(&self.t, &support::field(v, "t")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(v, "keysToName")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) && support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(v, "internalValue")) } }
+impl IntoJs for WidgetPayloadAndUIMetaContextBaseAndWithOnChangeAndWithValuePlain {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")) && support::SameJs::same_js(&self.t, &support::field(&src.0, "t")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(&src.0, "keysToName")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")) && support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(&src.0, "internalValue")), None => false };
+        support::object_from(&self._source, false, same, vec![("required", self.required.into_js()), ("errors", self.errors.into_js()), ("valid", self.valid.into_js()), ("showValidity", self.show_validity.into_js()), ("t", self.t.into_js()), ("validate", self.validate.into_js()), ("keysToName", self.keys_to_name.into_js()), ("onChange", self.on_change.into_js()), ("value", self.value.into_js()), ("internalValue", self.internal_value.into_js())])
+    }
+}
+
+/// TypeScript `NoWidgetProps` in the original.
+#[derive(Debug, Clone)]
+pub struct NoWidgetProps {
+    pub store_keys: Vec<Key>,
+    pub scope: Option<String>,
+    pub widget_id: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl NoWidgetProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(store_keys: Vec<Key>, scope: Option<String>, widget_id: Option<String>) -> Self { NoWidgetProps { store_keys, scope, widget_id, _source: None } }
+}
+impl PartialEq for NoWidgetProps { fn eq(&self, other: &Self) -> bool { self.store_keys == other.store_keys && self.scope == other.scope && self.widget_id == other.widget_id } }
+impl FromJs for NoWidgetProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NoWidgetProps { store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, scope: <Option<String>>::from_js(&support::field(v, "scope"))?, widget_id: <Option<String>>::from_js(&support::field(v, "widgetId"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for NoWidgetProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.scope, &support::field(v, "scope")) && support::SameJs::same_js(&self.widget_id, &support::field(v, "widgetId")) } }
+impl IntoJs for NoWidgetProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.scope, &support::field(&src.0, "scope")) && support::SameJs::same_js(&self.widget_id, &support::field(&src.0, "widgetId")), None => false };
+        support::object_from(&self._source, false, same, vec![("storeKeys", self.store_keys.into_js()), ("scope", self.scope.into_js()), ("widgetId", self.widget_id.into_js())])
+    }
+}
+
+/// TypeScript `MinimalClassComponent` in the original.
+#[derive(Debug, Clone)]
+pub struct MinimalClassComponent {
+    pub display_name: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl MinimalClassComponent {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(display_name: Option<String>) -> Self { MinimalClassComponent { display_name, _source: None } }
+}
+impl PartialEq for MinimalClassComponent { fn eq(&self, other: &Self) -> bool { self.display_name == other.display_name } }
+impl FromJs for MinimalClassComponent {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MinimalClassComponent { display_name: <Option<String>>::from_js(&support::field(v, "displayName"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for MinimalClassComponent { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.display_name, &support::field(v, "displayName")) } }
+impl IntoJs for MinimalClassComponent {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.display_name, &support::field(&src.0, "displayName")), None => false };
+        support::object_from(&self._source, false, same, vec![("displayName", self.display_name.into_js())])
+    }
+}
+
+/// TypeScript `SchemaTypesType` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum SchemaTypesType {
+    Text(String),
+    List(Vec<String>),
+}
+impl FromJs for SchemaTypesType {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(SchemaTypesType::Text(x)); }
+        if let Ok(x) = <Vec<String>>::from_js(v) { return Ok(SchemaTypesType::List(x)); }
+        Err(support::Error::wrong_type("one of Text, List", v))
+    }
+}
+impl IntoJs for SchemaTypesType {
+    fn into_js(self) -> V { match self { SchemaTypesType::Text(x) => x.into_js(), SchemaTypesType::List(x) => x.into_js() } }
+}
+impl support::SameJs for SchemaTypesType { fn same_js(&self, v: &V) -> bool { match self { SchemaTypesType::Text(x) => support::SameJs::same_js(x, v), SchemaTypesType::List(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `WidgetMatchProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetMatchProps {
+    pub widget_name: Option<String>,
+    pub schema_type: Option<SchemaTypesType>,
+    pub widgets: Option<support::Map<Value>>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetMatchProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(widget_name: Option<String>, schema_type: Option<SchemaTypesType>, widgets: Option<support::Map<Value>>) -> Self { WidgetMatchProps { widget_name, schema_type, widgets, _source: None } }
+}
+impl PartialEq for WidgetMatchProps { fn eq(&self, other: &Self) -> bool { self.widget_name == other.widget_name && self.schema_type == other.schema_type && self.widgets == other.widgets } }
+impl FromJs for WidgetMatchProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetMatchProps { widget_name: <Option<String>>::from_js(&support::field(v, "widgetName"))?, schema_type: <Option<SchemaTypesType>>::from_js(&support::field(v, "schemaType"))?, widgets: <Option<support::Map<Value>>>::from_js(&support::field(v, "widgets"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetMatchProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.widget_name, &support::field(v, "widgetName")) && support::SameJs::same_js(&self.schema_type, &support::field(v, "schemaType")) && support::SameJs::same_js(&self.widgets, &support::field(v, "widgets")) } }
+impl IntoJs for WidgetMatchProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.widget_name, &support::field(&src.0, "widgetName")) && support::SameJs::same_js(&self.schema_type, &support::field(&src.0, "schemaType")) && support::SameJs::same_js(&self.widgets, &support::field(&src.0, "widgets")), None => false };
+        support::object_from(&self._source, false, same, vec![("widgetName", self.widget_name.into_js()), ("schemaType", self.schema_type.into_js()), ("widgets", self.widgets.into_js())])
+    }
+}
+
+/// TypeScript `WidgetMatch` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetMatch {
+    pub widget: Value,
+    pub scope: String,
+    pub id: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetMatch {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(widget: Value, scope: String, id: String) -> Self { WidgetMatch { widget, scope, id, _source: None } }
+}
+impl PartialEq for WidgetMatch { fn eq(&self, other: &Self) -> bool { self.widget == other.widget && self.scope == other.scope && self.id == other.id } }
+impl FromJs for WidgetMatch {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetMatch { widget: <Value>::from_js(&support::field(v, "Widget"))?, scope: <String>::from_js(&support::field(v, "scope"))?, id: <String>::from_js(&support::field(v, "id"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetMatch { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.widget, &support::field(v, "Widget")) && support::SameJs::same_js(&self.scope, &support::field(v, "scope")) && support::SameJs::same_js(&self.id, &support::field(v, "id")) } }
+impl IntoJs for WidgetMatch {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.widget, &support::field(&src.0, "Widget")) && support::SameJs::same_js(&self.scope, &support::field(&src.0, "scope")) && support::SameJs::same_js(&self.id, &support::field(&src.0, "id")), None => false };
+        support::object_from(&self._source, false, same, vec![("Widget", self.widget.into_js()), ("scope", self.scope.into_js()), ("id", self.id.into_js())])
+    }
+}
+
+/// TypeScript `BindingTypeGeneric` in the original.
+#[derive(Debug, Clone)]
+pub struct BindingTypeGeneric {
+    pub error_fallback: Option<Value>,
+    pub group_renderer: Option<Value>,
+    pub virtual_renderer: Option<Value>,
+    pub no_widget: Option<Value>,
+    pub widget_plugins: Option<Vec<Value>>,
+    pub widget_renderer: Option<Value>,
+    pub widgets: Option<Value>,
+    pub match_widget: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl BindingTypeGeneric {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(error_fallback: Option<Value>, group_renderer: Option<Value>, virtual_renderer: Option<Value>, no_widget: Option<Value>, widget_plugins: Option<Vec<Value>>, widget_renderer: Option<Value>, widgets: Option<Value>, match_widget: Option<Value>) -> Self { BindingTypeGeneric { error_fallback, group_renderer, virtual_renderer, no_widget, widget_plugins, widget_renderer, widgets, match_widget, _source: None } }
+}
+impl PartialEq for BindingTypeGeneric { fn eq(&self, other: &Self) -> bool { self.error_fallback == other.error_fallback && self.group_renderer == other.group_renderer && self.virtual_renderer == other.virtual_renderer && self.no_widget == other.no_widget && self.widget_plugins == other.widget_plugins && self.widget_renderer == other.widget_renderer && self.widgets == other.widgets && self.match_widget == other.match_widget } }
+impl FromJs for BindingTypeGeneric {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(BindingTypeGeneric { error_fallback: <Option<Value>>::from_js(&support::field(v, "ErrorFallback"))?, group_renderer: <Option<Value>>::from_js(&support::field(v, "GroupRenderer"))?, virtual_renderer: <Option<Value>>::from_js(&support::field(v, "VirtualRenderer"))?, no_widget: <Option<Value>>::from_js(&support::field(v, "NoWidget"))?, widget_plugins: <Option<Vec<Value>>>::from_js(&support::field(v, "widgetPlugins"))?, widget_renderer: <Option<Value>>::from_js(&support::field(v, "WidgetRenderer"))?, widgets: <Option<Value>>::from_js(&support::field(v, "widgets"))?, match_widget: <Option<Value>>::from_js(&support::field(v, "matchWidget"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for BindingTypeGeneric { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.error_fallback, &support::field(v, "ErrorFallback")) && support::SameJs::same_js(&self.group_renderer, &support::field(v, "GroupRenderer")) && support::SameJs::same_js(&self.virtual_renderer, &support::field(v, "VirtualRenderer")) && support::SameJs::same_js(&self.no_widget, &support::field(v, "NoWidget")) && support::SameJs::same_js(&self.widget_plugins, &support::field(v, "widgetPlugins")) && support::SameJs::same_js(&self.widget_renderer, &support::field(v, "WidgetRenderer")) && support::SameJs::same_js(&self.widgets, &support::field(v, "widgets")) && support::SameJs::same_js(&self.match_widget, &support::field(v, "matchWidget")) } }
+impl IntoJs for BindingTypeGeneric {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.error_fallback, &support::field(&src.0, "ErrorFallback")) && support::SameJs::same_js(&self.group_renderer, &support::field(&src.0, "GroupRenderer")) && support::SameJs::same_js(&self.virtual_renderer, &support::field(&src.0, "VirtualRenderer")) && support::SameJs::same_js(&self.no_widget, &support::field(&src.0, "NoWidget")) && support::SameJs::same_js(&self.widget_plugins, &support::field(&src.0, "widgetPlugins")) && support::SameJs::same_js(&self.widget_renderer, &support::field(&src.0, "WidgetRenderer")) && support::SameJs::same_js(&self.widgets, &support::field(&src.0, "widgets")) && support::SameJs::same_js(&self.match_widget, &support::field(&src.0, "matchWidget")), None => false };
+        support::object_from(&self._source, false, same, vec![("ErrorFallback", self.error_fallback.into_js()), ("GroupRenderer", self.group_renderer.into_js()), ("VirtualRenderer", self.virtual_renderer.into_js()), ("NoWidget", self.no_widget.into_js()), ("widgetPlugins", self.widget_plugins.into_js()), ("WidgetRenderer", self.widget_renderer.into_js()), ("widgets", self.widgets.into_js()), ("matchWidget", self.match_widget.into_js())])
+    }
+}
+
+/// TypeScript `ExtractValueOverwriteProps` in the original.
+#[derive(Debug, Clone)]
+pub struct ExtractValueOverwriteProps {
+    pub show_validity: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ExtractValueOverwriteProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(show_validity: Option<bool>) -> Self { ExtractValueOverwriteProps { show_validity, _source: None } }
+}
+impl PartialEq for ExtractValueOverwriteProps { fn eq(&self, other: &Self) -> bool { self.show_validity == other.show_validity } }
+impl FromJs for ExtractValueOverwriteProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ExtractValueOverwriteProps { show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ExtractValueOverwriteProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) } }
+impl IntoJs for ExtractValueOverwriteProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")), None => false };
+        support::object_from(&self._source, false, same, vec![("showValidity", self.show_validity.into_js())])
+    }
+}
+
+/// TypeScript `record & ExtractValueOverwriteProps` in the original.
+#[derive(Debug, Clone)]
+pub struct SelectMultiProps {
+    pub binding: Option<BindingTypeGeneric>,
+    pub t: Value,
+    pub validate: Option<Value>,
+    pub keys_to_name: Option<Value>,
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub required: Option<bool>,
+    pub errors: Option<Value>,
+    pub valid: Option<bool>,
+    pub store_keys: Vec<Key>,
+    pub schema: support::Map<Value>,
+    pub parent_schema: Option<support::Map<Value>>,
+    pub show_validity: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl SelectMultiProps {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(binding: Option<BindingTypeGeneric>, t: Value, validate: Option<Value>, keys_to_name: Option<Value>, no_grid: Option<bool>, is_virtual: Option<bool>, required: Option<bool>, errors: Option<Value>, valid: Option<bool>, store_keys: Vec<Key>, schema: support::Map<Value>, parent_schema: Option<support::Map<Value>>, show_validity: Option<bool>) -> Self { SelectMultiProps { binding, t, validate, keys_to_name, no_grid, is_virtual, required, errors, valid, store_keys, schema, parent_schema, show_validity, _source: None } }
+}
+impl PartialEq for SelectMultiProps { fn eq(&self, other: &Self) -> bool { self.binding == other.binding && self.t == other.t && self.validate == other.validate && self.keys_to_name == other.keys_to_name && self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.required == other.required && self.errors == other.errors && self.valid == other.valid && self.store_keys == other.store_keys && self.schema == other.schema && self.parent_schema == other.parent_schema && self.show_validity == other.show_validity } }
+impl FromJs for SelectMultiProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SelectMultiProps { binding: <Option<BindingTypeGeneric>>::from_js(&support::field(v, "binding"))?, t: <Value>::from_js(&support::field(v, "t"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, keys_to_name: <Option<Value>>::from_js(&support::field(v, "keysToName"))?, no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, required: <Option<bool>>::from_js(&support::field(v, "required"))?, errors: <Option<Value>>::from_js(&support::field(v, "errors"))?, valid: <Option<bool>>::from_js(&support::field(v, "valid"))?, store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, parent_schema: <Option<support::Map<Value>>>::from_js(&support::field(v, "parentSchema"))?, show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for SelectMultiProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.binding, &support::field(v, "binding")) && support::SameJs::same_js(&self.t, &support::field(v, "t")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(v, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) } }
+impl IntoJs for SelectMultiProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.binding, &support::field(&src.0, "binding")) && support::SameJs::same_js(&self.t, &support::field(&src.0, "t")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(&src.0, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")), None => false };
+        support::object_from(&self._source, false, same, vec![("binding", self.binding.into_js()), ("t", self.t.into_js()), ("validate", self.validate.into_js()), ("keysToName", self.keys_to_name.into_js()), ("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("required", self.required.into_js()), ("errors", self.errors.into_js()), ("valid", self.valid.into_js()), ("storeKeys", self.store_keys.into_js()), ("schema", self.schema.into_js()), ("parentSchema", self.parent_schema.into_js()), ("showValidity", self.show_validity.into_js())])
+    }
+}
+
+/// TypeScript `record & ExtractValueOverwriteProps` in the original.
+#[derive(Debug, Clone)]
+pub struct SimpleListProps {
+    pub binding: Option<BindingTypeGeneric>,
+    pub t: Value,
+    pub validate: Option<Value>,
+    pub keys_to_name: Option<Value>,
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub required: Option<bool>,
+    pub errors: Option<Value>,
+    pub valid: Option<bool>,
+    pub store_keys: Vec<Key>,
+    pub schema: support::Map<Value>,
+    pub parent_schema: Option<support::Map<Value>>,
+    pub show_validity: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl SimpleListProps {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(binding: Option<BindingTypeGeneric>, t: Value, validate: Option<Value>, keys_to_name: Option<Value>, no_grid: Option<bool>, is_virtual: Option<bool>, required: Option<bool>, errors: Option<Value>, valid: Option<bool>, store_keys: Vec<Key>, schema: support::Map<Value>, parent_schema: Option<support::Map<Value>>, show_validity: Option<bool>) -> Self { SimpleListProps { binding, t, validate, keys_to_name, no_grid, is_virtual, required, errors, valid, store_keys, schema, parent_schema, show_validity, _source: None } }
+}
+impl PartialEq for SimpleListProps { fn eq(&self, other: &Self) -> bool { self.binding == other.binding && self.t == other.t && self.validate == other.validate && self.keys_to_name == other.keys_to_name && self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.required == other.required && self.errors == other.errors && self.valid == other.valid && self.store_keys == other.store_keys && self.schema == other.schema && self.parent_schema == other.parent_schema && self.show_validity == other.show_validity } }
+impl FromJs for SimpleListProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SimpleListProps { binding: <Option<BindingTypeGeneric>>::from_js(&support::field(v, "binding"))?, t: <Value>::from_js(&support::field(v, "t"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, keys_to_name: <Option<Value>>::from_js(&support::field(v, "keysToName"))?, no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, required: <Option<bool>>::from_js(&support::field(v, "required"))?, errors: <Option<Value>>::from_js(&support::field(v, "errors"))?, valid: <Option<bool>>::from_js(&support::field(v, "valid"))?, store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, parent_schema: <Option<support::Map<Value>>>::from_js(&support::field(v, "parentSchema"))?, show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for SimpleListProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.binding, &support::field(v, "binding")) && support::SameJs::same_js(&self.t, &support::field(v, "t")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(v, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) } }
+impl IntoJs for SimpleListProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.binding, &support::field(&src.0, "binding")) && support::SameJs::same_js(&self.t, &support::field(&src.0, "t")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(&src.0, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")), None => false };
+        support::object_from(&self._source, false, same, vec![("binding", self.binding.into_js()), ("t", self.t.into_js()), ("validate", self.validate.into_js()), ("keysToName", self.keys_to_name.into_js()), ("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("required", self.required.into_js()), ("errors", self.errors.into_js()), ("valid", self.valid.into_js()), ("storeKeys", self.store_keys.into_js()), ("schema", self.schema.into_js()), ("parentSchema", self.parent_schema.into_js()), ("showValidity", self.show_validity.into_js())])
+    }
 }
 
 /// TypeScript `StringRendererProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct StringRendererProps {
     pub multiline: Option<bool>,
     pub type_: Option<String>,
     pub rows: Option<f64>,
-}
-impl FromJs for StringRendererProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(StringRendererProps { multiline: <Option<bool>>::from_js(&support::field(v, "multiline"))?, type_: <Option<String>>::from_js(&support::field(v, "type"))?, rows: <Option<f64>>::from_js(&support::field(v, "rows"))? })
-    }
-}
-impl IntoJs for StringRendererProps {
-    fn into_js(self) -> V { support::object(false, vec![("multiline", self.multiline.into_js()), ("type", self.type_.into_js()), ("rows", self.rows.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl StringRendererProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(multiline: Option<bool>, type_: Option<String>, rows: Option<f64>) -> Self { StringRendererProps { multiline, type_, rows, _source: None } }
+}
+impl PartialEq for StringRendererProps { fn eq(&self, other: &Self) -> bool { self.multiline == other.multiline && self.type_ == other.type_ && self.rows == other.rows } }
+impl FromJs for StringRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(StringRendererProps { multiline: <Option<bool>>::from_js(&support::field(v, "multiline"))?, type_: <Option<String>>::from_js(&support::field(v, "type"))?, rows: <Option<f64>>::from_js(&support::field(v, "rows"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for StringRendererProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.multiline, &support::field(v, "multiline")) && support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.rows, &support::field(v, "rows")) } }
+impl IntoJs for StringRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.multiline, &support::field(&src.0, "multiline")) && support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.rows, &support::field(&src.0, "rows")), None => false };
+        support::object_from(&self._source, false, same, vec![("multiline", self.multiline.into_js()), ("type", self.type_.into_js()), ("rows", self.rows.into_js())])
+    }
 }
 
 /// TypeScript `ValidityHelperTextProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ValidityHelperTextProps {
     pub show_validity: Option<bool>,
     pub errors: Value,
     pub schema: support::Map<Value>,
-}
-impl FromJs for ValidityHelperTextProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidityHelperTextProps { show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, errors: <Value>::from_js(&support::field(v, "errors"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))? })
-    }
-}
-impl IntoJs for ValidityHelperTextProps {
-    fn into_js(self) -> V { support::object(false, vec![("showValidity", self.show_validity.into_js()), ("errors", self.errors.into_js()), ("schema", self.schema.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ValidityHelperTextProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(show_validity: Option<bool>, errors: Value, schema: support::Map<Value>) -> Self { ValidityHelperTextProps { show_validity, errors, schema, _source: None } }
+}
+impl PartialEq for ValidityHelperTextProps { fn eq(&self, other: &Self) -> bool { self.show_validity == other.show_validity && self.errors == other.errors && self.schema == other.schema } }
+impl FromJs for ValidityHelperTextProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidityHelperTextProps { show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, errors: <Value>::from_js(&support::field(v, "errors"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidityHelperTextProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) } }
+impl IntoJs for ValidityHelperTextProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")), None => false };
+        support::object_from(&self._source, false, same, vec![("showValidity", self.show_validity.into_js()), ("errors", self.errors.into_js()), ("schema", self.schema.into_js())])
+    }
+}
+
+/// TypeScript `ObjectRendererProps` in the original.
+#[derive(Debug, Clone)]
+pub struct ObjectRendererProps {
+    pub no_grid: Option<bool>,
+    pub binding: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ObjectRendererProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, binding: Option<Value>) -> Self { ObjectRendererProps { no_grid, binding, _source: None } }
+}
+impl PartialEq for ObjectRendererProps { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.binding == other.binding } }
+impl FromJs for ObjectRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ObjectRendererProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, binding: <Option<Value>>::from_js(&support::field(v, "binding"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ObjectRendererProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.binding, &support::field(v, "binding")) } }
+impl IntoJs for ObjectRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.binding, &support::field(&src.0, "binding")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("binding", self.binding.into_js())])
+    }
+}
+
+/// TypeScript `WidgetsDefault` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetsDefault {
+    pub string: Value,
+    pub boolean: Value,
+    pub number: Value,
+    pub integer: Value,
+    pub integer_number: Value,
+    pub object: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetsDefault {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(string: Value, boolean: Value, number: Value, integer: Value, integer_number: Value, object: Value) -> Self { WidgetsDefault { string, boolean, number, integer, integer_number, object, _source: None } }
+}
+impl PartialEq for WidgetsDefault { fn eq(&self, other: &Self) -> bool { self.string == other.string && self.boolean == other.boolean && self.number == other.number && self.integer == other.integer && self.integer_number == other.integer_number && self.object == other.object } }
+impl FromJs for WidgetsDefault {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetsDefault { string: <Value>::from_js(&support::field(v, "string"))?, boolean: <Value>::from_js(&support::field(v, "boolean"))?, number: <Value>::from_js(&support::field(v, "number"))?, integer: <Value>::from_js(&support::field(v, "integer"))?, integer_number: <Value>::from_js(&support::field(v, "integer+number"))?, object: <Value>::from_js(&support::field(v, "object"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetsDefault { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.string, &support::field(v, "string")) && support::SameJs::same_js(&self.boolean, &support::field(v, "boolean")) && support::SameJs::same_js(&self.number, &support::field(v, "number")) && support::SameJs::same_js(&self.integer, &support::field(v, "integer")) && support::SameJs::same_js(&self.integer_number, &support::field(v, "integer+number")) && support::SameJs::same_js(&self.object, &support::field(v, "object")) } }
+impl IntoJs for WidgetsDefault {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.string, &support::field(&src.0, "string")) && support::SameJs::same_js(&self.boolean, &support::field(&src.0, "boolean")) && support::SameJs::same_js(&self.number, &support::field(&src.0, "number")) && support::SameJs::same_js(&self.integer, &support::field(&src.0, "integer")) && support::SameJs::same_js(&self.integer_number, &support::field(&src.0, "integer+number")) && support::SameJs::same_js(&self.object, &support::field(&src.0, "object")), None => false };
+        support::object_from(&self._source, false, same, vec![("string", self.string.into_js()), ("boolean", self.boolean.into_js()), ("number", self.number.into_js()), ("integer", self.integer.into_js()), ("integer+number", self.integer_number.into_js()), ("object", self.object.into_js())])
+    }
+}
+
+/// TypeScript `record & ExtractValueOverwriteProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetsExtendedSimpleListProps {
+    pub binding: Option<BindingTypeGeneric>,
+    pub t: Value,
+    pub validate: Option<Value>,
+    pub keys_to_name: Option<Value>,
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub required: Option<bool>,
+    pub errors: Option<Value>,
+    pub valid: Option<bool>,
+    pub store_keys: Vec<Key>,
+    pub schema: support::Map<Value>,
+    pub parent_schema: Option<support::Map<Value>>,
+    pub show_validity: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetsExtendedSimpleListProps {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(binding: Option<BindingTypeGeneric>, t: Value, validate: Option<Value>, keys_to_name: Option<Value>, no_grid: Option<bool>, is_virtual: Option<bool>, required: Option<bool>, errors: Option<Value>, valid: Option<bool>, store_keys: Vec<Key>, schema: support::Map<Value>, parent_schema: Option<support::Map<Value>>, show_validity: Option<bool>) -> Self { WidgetsExtendedSimpleListProps { binding, t, validate, keys_to_name, no_grid, is_virtual, required, errors, valid, store_keys, schema, parent_schema, show_validity, _source: None } }
+}
+impl PartialEq for WidgetsExtendedSimpleListProps { fn eq(&self, other: &Self) -> bool { self.binding == other.binding && self.t == other.t && self.validate == other.validate && self.keys_to_name == other.keys_to_name && self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.required == other.required && self.errors == other.errors && self.valid == other.valid && self.store_keys == other.store_keys && self.schema == other.schema && self.parent_schema == other.parent_schema && self.show_validity == other.show_validity } }
+impl FromJs for WidgetsExtendedSimpleListProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetsExtendedSimpleListProps { binding: <Option<BindingTypeGeneric>>::from_js(&support::field(v, "binding"))?, t: <Value>::from_js(&support::field(v, "t"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, keys_to_name: <Option<Value>>::from_js(&support::field(v, "keysToName"))?, no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, required: <Option<bool>>::from_js(&support::field(v, "required"))?, errors: <Option<Value>>::from_js(&support::field(v, "errors"))?, valid: <Option<bool>>::from_js(&support::field(v, "valid"))?, store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, parent_schema: <Option<support::Map<Value>>>::from_js(&support::field(v, "parentSchema"))?, show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetsExtendedSimpleListProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.binding, &support::field(v, "binding")) && support::SameJs::same_js(&self.t, &support::field(v, "t")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(v, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) } }
+impl IntoJs for WidgetsExtendedSimpleListProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.binding, &support::field(&src.0, "binding")) && support::SameJs::same_js(&self.t, &support::field(&src.0, "t")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(&src.0, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")), None => false };
+        support::object_from(&self._source, false, same, vec![("binding", self.binding.into_js()), ("t", self.t.into_js()), ("validate", self.validate.into_js()), ("keysToName", self.keys_to_name.into_js()), ("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("required", self.required.into_js()), ("errors", self.errors.into_js()), ("valid", self.valid.into_js()), ("storeKeys", self.store_keys.into_js()), ("schema", self.schema.into_js()), ("parentSchema", self.parent_schema.into_js()), ("showValidity", self.show_validity.into_js())])
+    }
+}
+
+/// TypeScript `record & ExtractValueOverwriteProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetsExtendedSelectMultiProps {
+    pub binding: Option<BindingTypeGeneric>,
+    pub t: Value,
+    pub validate: Option<Value>,
+    pub keys_to_name: Option<Value>,
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub required: Option<bool>,
+    pub errors: Option<Value>,
+    pub valid: Option<bool>,
+    pub store_keys: Vec<Key>,
+    pub schema: support::Map<Value>,
+    pub parent_schema: Option<support::Map<Value>>,
+    pub show_validity: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetsExtendedSelectMultiProps {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(binding: Option<BindingTypeGeneric>, t: Value, validate: Option<Value>, keys_to_name: Option<Value>, no_grid: Option<bool>, is_virtual: Option<bool>, required: Option<bool>, errors: Option<Value>, valid: Option<bool>, store_keys: Vec<Key>, schema: support::Map<Value>, parent_schema: Option<support::Map<Value>>, show_validity: Option<bool>) -> Self { WidgetsExtendedSelectMultiProps { binding, t, validate, keys_to_name, no_grid, is_virtual, required, errors, valid, store_keys, schema, parent_schema, show_validity, _source: None } }
+}
+impl PartialEq for WidgetsExtendedSelectMultiProps { fn eq(&self, other: &Self) -> bool { self.binding == other.binding && self.t == other.t && self.validate == other.validate && self.keys_to_name == other.keys_to_name && self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.required == other.required && self.errors == other.errors && self.valid == other.valid && self.store_keys == other.store_keys && self.schema == other.schema && self.parent_schema == other.parent_schema && self.show_validity == other.show_validity } }
+impl FromJs for WidgetsExtendedSelectMultiProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetsExtendedSelectMultiProps { binding: <Option<BindingTypeGeneric>>::from_js(&support::field(v, "binding"))?, t: <Value>::from_js(&support::field(v, "t"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, keys_to_name: <Option<Value>>::from_js(&support::field(v, "keysToName"))?, no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, required: <Option<bool>>::from_js(&support::field(v, "required"))?, errors: <Option<Value>>::from_js(&support::field(v, "errors"))?, valid: <Option<bool>>::from_js(&support::field(v, "valid"))?, store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, parent_schema: <Option<support::Map<Value>>>::from_js(&support::field(v, "parentSchema"))?, show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetsExtendedSelectMultiProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.binding, &support::field(v, "binding")) && support::SameJs::same_js(&self.t, &support::field(v, "t")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(v, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) } }
+impl IntoJs for WidgetsExtendedSelectMultiProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.binding, &support::field(&src.0, "binding")) && support::SameJs::same_js(&self.t, &support::field(&src.0, "t")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(&src.0, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")), None => false };
+        support::object_from(&self._source, false, same, vec![("binding", self.binding.into_js()), ("t", self.t.into_js()), ("validate", self.validate.into_js()), ("keysToName", self.keys_to_name.into_js()), ("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("required", self.required.into_js()), ("errors", self.errors.into_js()), ("valid", self.valid.into_js()), ("storeKeys", self.store_keys.into_js()), ("schema", self.schema.into_js()), ("parentSchema", self.parent_schema.into_js()), ("showValidity", self.show_validity.into_js())])
+    }
+}
+
+/// TypeScript `WidgetsExtended` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetsExtended {
+    pub text: Value,
+    pub simple_list: Value,
+    pub options_check: Value,
+    pub options_radio: Value,
+    pub select: Value,
+    pub select_multi: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetsExtended {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(text: Value, simple_list: Value, options_check: Value, options_radio: Value, select: Value, select_multi: Value) -> Self { WidgetsExtended { text, simple_list, options_check, options_radio, select, select_multi, _source: None } }
+}
+impl PartialEq for WidgetsExtended { fn eq(&self, other: &Self) -> bool { self.text == other.text && self.simple_list == other.simple_list && self.options_check == other.options_check && self.options_radio == other.options_radio && self.select == other.select && self.select_multi == other.select_multi } }
+impl FromJs for WidgetsExtended {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetsExtended { text: <Value>::from_js(&support::field(v, "Text"))?, simple_list: <Value>::from_js(&support::field(v, "SimpleList"))?, options_check: <Value>::from_js(&support::field(v, "OptionsCheck"))?, options_radio: <Value>::from_js(&support::field(v, "OptionsRadio"))?, select: <Value>::from_js(&support::field(v, "Select"))?, select_multi: <Value>::from_js(&support::field(v, "SelectMulti"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetsExtended { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.text, &support::field(v, "Text")) && support::SameJs::same_js(&self.simple_list, &support::field(v, "SimpleList")) && support::SameJs::same_js(&self.options_check, &support::field(v, "OptionsCheck")) && support::SameJs::same_js(&self.options_radio, &support::field(v, "OptionsRadio")) && support::SameJs::same_js(&self.select, &support::field(v, "Select")) && support::SameJs::same_js(&self.select_multi, &support::field(v, "SelectMulti")) } }
+impl IntoJs for WidgetsExtended {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.text, &support::field(&src.0, "Text")) && support::SameJs::same_js(&self.simple_list, &support::field(&src.0, "SimpleList")) && support::SameJs::same_js(&self.options_check, &support::field(&src.0, "OptionsCheck")) && support::SameJs::same_js(&self.options_radio, &support::field(&src.0, "OptionsRadio")) && support::SameJs::same_js(&self.select, &support::field(&src.0, "Select")) && support::SameJs::same_js(&self.select_multi, &support::field(&src.0, "SelectMulti")), None => false };
+        support::object_from(&self._source, false, same, vec![("Text", self.text.into_js()), ("SimpleList", self.simple_list.into_js()), ("OptionsCheck", self.options_check.into_js()), ("OptionsRadio", self.options_radio.into_js()), ("Select", self.select.into_js()), ("SelectMulti", self.select_multi.into_js())])
+    }
 }
 
 /// Original declaration: `export declare const bindingComponents: { ErrorFallback: ({ type, widget }: ErrorFallbackProps) => import("react/jsx-runtime").JSX.Element; WidgetRenderer: <A = import("@ui-schema/react/UIStoreActions").UIStoreActions, B = {}, WP extends import("@ui-schema/react/Widget").WidgetProps<B, A> = import("@ui-schema/react/Widget").WidgetProps<B, A>>({ value, internalValue, WidgetOverride, errors, onError`
 /// The module-level value `bindingComponents`.
-pub fn binding_components() -> Result<Value> {
-    support::value_of(model::p_ds_bootstrap_src_Binding_Components_Components_bindingComponents_value)
+pub fn binding_components() -> Result<BindingComponents> {
+    <BindingComponents>::from_js(&support::value_of(model::p_ds_bootstrap_src_Binding_Components_Components_bindingComponents_value)?.0)
 }
 
 /// Original declaration: `declare const BoolRenderer: ({ showValidity, required, errors, value, keysToName, storeKeys, onChange, schema }: WidgetPropsBoolean) => import("react/jsx-runtime").JSX.Element;`
@@ -219,8 +1525,8 @@ pub fn get_grid_classes(schema: &support::Map<Value>) -> Result<Vec<String>> {
 }
 
 /// Original declaration: `export declare const GridContainer: React.FC<GridContainerProps & Partial<WidgetEngineWrapperProps>>;`
-pub fn grid_container(props: &Value) -> Result<Value> {
-    support::call(model::p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer, vec![props.into_js()])
+pub fn grid_container(props: &GridContainerProps) -> Result<Value> {
+    support::call(model::p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer, vec![props.clone().into_js()])
 }
 
 /// Original declaration: `declare const GroupRenderer: ({ children }: React.PropsWithChildren) => import("react/jsx-runtime").JSX.Element;`
@@ -259,8 +1565,8 @@ pub fn options_radio(props: &WidgetProps) -> Result<Value> {
 }
 
 /// Original declaration: `export declare const Required: ({ required }: { required?: boolean; }) => import("react/jsx-runtime").JSX.Element | null;`
-pub fn required(options: &Value) -> Result<Value> {
-    support::call(model::p_Required_Required, vec![options.into_js()])
+pub fn required(options: &RequiredProps) -> Result<Value> {
+    support::call(model::p_Required_Required, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `declare const SchemaGridHandler: <P extends WidgetPluginProps>(props: P) => import("react/jsx-runtime").JSX.Element;`
@@ -274,20 +1580,20 @@ pub fn schema_grid_item(props: &SchemaGridItemProps) -> Result<Value> {
 }
 
 /// Original declaration: `export declare const Select: ({ schema, storeKeys, showValidity, keysToName, errors, value, onChange, required }: WidgetProps & WithValuePlain & WithOnChange) => import("react/jsx-runtime").JSX.Element | null;`
-pub fn select(options: &Value) -> Result<Value> {
-    support::call(model::p_ds_bootstrap_src_Widgets_Select_Select_Select, vec![options.into_js()])
+pub fn select(options: &WidgetPropsAndWithValuePlainAndWithOnChange) -> Result<Value> {
+    support::call(model::p_ds_bootstrap_src_Widgets_Select_Select_Select, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `export declare const SelectMulti: (props: Omit<WidgetProps<import("@ui-schema/react/Widget").BindingTypeGeneric, import("@ui-schema/react/UIStoreActions").UIStoreActions>, keyof import("@ui-schema/react/UIStore").WithValue<A>> & import("@ui-schema/react/UIStore").ExtractValueOverwriteProps) => React.ReactNode;`
 /// The module-level value `SelectMulti`.
 pub fn select_multi() -> Result<Value> {
-    support::value_of(model::p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value)
+    <Value>::from_js(&support::value_of(model::p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value)?.0)
 }
 
 /// Original declaration: `declare const SimpleList: (props: Omit<WidgetProps<import("@ui-schema/react/Widget").BindingTypeGeneric, import("@ui-schema/react/UIStoreActions").UIStoreActions>, keyof import("@ui-schema/react/UIStore").WithValue<A>> & import("@ui-schema/react/UIStore").ExtractValueOverwriteProps) => React.ReactNode;`
 /// The module-level value `SimpleList`.
 pub fn simple_list() -> Result<Value> {
-    support::value_of(model::p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value)
+    <Value>::from_js(&support::value_of(model::p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value)?.0)
 }
 
 /// Original declaration: `declare const StringRenderer: ({ schema, value, multiline, onChange, keysToName, storeKeys, showValidity, required, errors, type, rows }: StringRendererProps) => import("react/jsx-runtime").JSX.Element;`
@@ -307,12 +1613,12 @@ pub fn validity_helper_text(props: &ValidityHelperTextProps) -> Result<Value> {
 
 /// Original declaration: `export declare const widgetsDefault: { string: ({ schema, value, multiline, onChange, keysToName, storeKeys, showValidity, required, errors, type, rows }: import("@ui-schema/ds-bootstrap/Widgets/TextField").StringRendererProps) => import("react/jsx-runtime").JSX.Element; boolean: ({ showValidity, required, errors, value, keysToName, storeKeys, onChange, schema }: import("@ui-schema/ds-bootstrap/Wi`
 /// The module-level value `widgetsDefault`.
-pub fn widgets_default() -> Result<Value> {
-    support::value_of(model::p_ds_bootstrap_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value)
+pub fn widgets_default() -> Result<WidgetsDefault> {
+    <WidgetsDefault>::from_js(&support::value_of(model::p_ds_bootstrap_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value)?.0)
 }
 
 /// Original declaration: `export declare const widgetsExtended: { Text: ({ schema, ...props }: import("@ui-schema/ds-bootstrap/Widgets/TextField").StringRendererProps) => import("react/jsx-runtime").JSX.Element; SimpleList: (props: Omit<import("@ui-schema/react/Widget").WidgetProps<import("@ui-schema/react/Widget").BindingTypeGeneric, import("@ui-schema/react/UIStoreActions").UIStoreActions>, keyof import("@ui-schema/react`
 /// The module-level value `widgetsExtended`.
-pub fn widgets_extended() -> Result<Value> {
-    support::value_of(model::p_ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value)
+pub fn widgets_extended() -> Result<WidgetsExtended> {
+    <WidgetsExtended>::from_js(&support::value_of(model::p_ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value)?.0)
 }

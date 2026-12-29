@@ -1,5 +1,64 @@
 # Changelog
 
+## 0.4.0: typed, faster, safer, smaller apps (beta, breaking)
+
+Still a plain translation of UI Schema: nothing a form user sees is added on top of the original. What changed:
+
+- **Typed API.** Every export of the original has a Rust type (structs, enums for unions, `Option<impl Fn>` for optional
+  callbacks). See UPGRADING.md for the changes to code that calls the translated functions directly. `Form` is unchanged.
+- **Faster.** Measured natively against 0.3.1 and JavaScript (Chromium), milliseconds, 0.3.1 -> 0.4.0 (JavaScript):
+  draw a 200-field form 203 -> 160 (294); recheck after edits x20 12.6 -> 6.5 (12.4); a new schema x20 69 -> 31-39
+  (19.5); a key press 15.1 -> 10-11.6 (12.4); memory 56 -> 49.5 MB (171). A new schema's first check is still slower
+  than JavaScript's.
+- **Limits as JavaScript has them.** A looping or very deep schema or value throws `RangeError` instead of ending the
+  process, and native builds go on in more stack as deep as JavaScript does (`more-stack`, on by default). Reference
+  cycles are collected, so memory stays flat in long use. A kept answer cache has a size cap.
+- **Two forms in one window keep their own state** (0.3 shared it).
+- **Web.** The form builds for `wasm32-unknown-unknown` importing nothing but wasm-bindgen's own. In a browser, a layer
+  (`web-page` feature, on by default) puts real text fields and roles over egui's canvas, so the page's keyboard, copy
+  and paste, autocorrect, dictation, screen readers and pinch zoom work as on a web form. Enter keeps the field, as in
+  the original.
+- A form's first field label is no longer cut off at the top of a clipped panel.
+- `Form::with_validators` passes extra validators (such as UI Schema's optional email check) to UI Schema's own
+  `Validator([...])`, as a JavaScript app does; format checks stay off unless you pass one, as in the original.
+
+Known issues:
+
+- Web forms on touch screens: after scrolling, a tap can focus a different field. Typing on a real iPad (focus, paste,
+  dictation) is not confirmed yet. Both are being fixed for 0.4.1.
+- Android has only been compiled, never run, and the Windows test suite has not finished (see the README's platforms).
+
+Smaller apps: an app now carries only the parts it chooses, as an npm app does by importing them.
+
+1. **Design systems and widget groups are features of `ui-schema-rust-form`.** Material is always in. Turn on
+   `bootstrap` (ds-bootstrap's look), `drag` (kit-dnd, material-dnd), `pickers` (material-pickers), or `all` for 0.3's
+   behaviour: `ui-schema-rust-form = { version = "0.4", features = ["all"] }`. A screen that reaches a part whose feature
+   is off draws the error "… is not in this build: turn on ui-schema-rust-form's "<feature>" feature (or "all")";
+   a form that never reaches it draws as before (the binding still names every widget, so a part's widget value is
+   made either way and only says so when drawn).
+2. **Calling a process by its model id is the runtime's `by-name` feature, off by default.** The typed API calls
+   functions directly and needs none of it. Turn it on when a host calls in by name (the WebAssembly `ao_call` export,
+   `run_lines`, `__translated::call_process`/`export_value`): `ui-schema-rust-runtime = { version = "0.4", features =
+   ["by-name"] }`. Without it, every process the app never reaches can be dropped by the linker.
+3. Translated code names its adapter groups' libraries through their own entries (`adapters::styling_port` for Emotion,
+   stylis, dom-helpers and Popper; `dnd_port` for react-dnd; `dates_port` for Luxon; `color_port` for the colour
+   pickers), so each group is only in an app whose code names it (the colour add-on crates do), or that has `by-name`.
+4. **JPEG and WebP decoding in `ui-schema-rust-egui-material3` is its `images` feature, off by default** (PNG stays in).
+   An app that shows JPEG or WebP pictures in an image list turns it on:
+   `ui-schema-rust-egui-material3 = { version = "0.37", features = ["images"] }`.
+5. **Text fields: a click or tap anywhere in the field's box focuses it** (before, only the text's own row did, so
+   moving from one field to another often failed on touch screens). In `ui-schema-rust-egui-material3` 0.37.3, with
+   the filter select's same fix. No API change.
+
+6. New, opt-in: **`fonts-as-files` on `ui-schema-rust-form`** leaves the Material fonts (Roboto and Material Symbols
+   Outlined, 2 MB) out of the binary. The app loads the files `ui_schema_rust_form::FONT_FILES` names (a web app
+   fetches and caches them beside the wasm; they are in `ui-schema-rust-egui-material3`'s `resources/fonts/`) and hands
+   them to `ui_schema_rust_form::provide_fonts`, before or after the first frame. Web form: 16,655 KB -> 14,597 KB
+   (brotli 3,621 -> 3,078 KB), the fonts arriving as five cached files (880 KB brotli).
+
+Sizes (UI Schema validation, wasm32): 3,633 KB -> 2,244 KB, 1,991 KB after `wasm-opt -Oz` (a web build step, see
+docs/platform/notes/rust-wasm-size.md in the source repository).
+
 ## 0.3.1
 
 A fix for answer reuse, which came in 0.3.0. No public signature changes.

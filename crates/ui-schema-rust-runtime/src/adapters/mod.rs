@@ -13,6 +13,19 @@ pub mod style;
 pub mod sheet;
 pub mod popper;
 pub mod transition;
+// the page layer: a DOM library's page (elements, styles, layout, events) answered in Rust (page.rs, page_css.rs, page_dom.rs)
+#[cfg(feature = "ui-page")]
+pub mod page;
+#[cfg(feature = "ui-page")]
+pub mod page_css;
+#[cfg(feature = "ui-page")]
+pub mod page_dom;
+#[cfg(feature = "ui-page")]
+pub mod page_input;
+#[cfg(all(feature = "ui-page", feature = "ui-egui"))]
+pub mod page_egui;
+#[cfg(all(feature = "ui-page", feature = "ui-egui"))]
+pub mod page_windows;
 #[cfg(feature = "ui-native")]
 pub mod react;
 // CodeMirror 6, answered by the code editor crate (rust/egui-code-editor) and drawn with egui (adapters/codemirror.rs)
@@ -20,6 +33,13 @@ pub mod react;
 pub mod codemirror;
 #[cfg(feature = "ui-egui")]
 pub mod egui;
+// in a browser, real page elements over egui's canvas: text fields the keyboard, dictation and screen readers use,
+// words that can be selected and copied, two-finger zoom (web_page.rs; does nothing outside wasm32)
+#[cfg(feature = "ui-egui")]
+pub mod web_page;
+// React state cells kept in egui's Memory by the Id of their place (the react-egui pair's state slice)
+#[cfg(feature = "ui-egui")]
+pub mod state_egui;
 // when to render the mounted tree again and when a drag delivers a move, compiled from rust-js/interaction.bpmn
 pub mod interaction;
 // computed styles, popup places and transition amounts as egui values (for egui.rs to draw with)
@@ -93,6 +113,40 @@ pub mod widgets_egui;
 use crate::rt::*;
 use std::rc::Rc;
 
+/// abstract concepts as egui answers them (the library-map concept hub's egui@0.37.0 calls: state.cell, state.read ...):
+/// answered by adapters/react.rs when the build draws without a JavaScript host; with a host, handed to it under the
+/// source framework's port, as before
+macro_rules! lowered {
+    ($($f:ident => $port:literal, $text:literal;)*) => {$(
+        pub fn $f(args: &[V]) -> R {
+            #[cfg(feature = "ui-native")]
+            { return react::$f(args); }
+            #[allow(unreachable_code)]
+            port($port, args, $text)
+        }
+    )*};
+}
+lowered! {
+    state_cell => "react.useState", "React.useState";
+    context_read => "react.useContext", "React.useContext";
+    derived => "react.useMemo", "React.useMemo";
+    derived_fn => "react.useCallback", "React.useCallback";
+    ref_cell => "react.useRef", "React.useRef";
+    effect => "react.useEffect", "React.useEffect";
+    layout_effect => "react.useLayoutEffect", "React.useLayoutEffect";
+    reducer_cell => "react.useReducer", "React.useReducer";
+    state_id => "react.useId", "React.useId";
+    context_new => "react.createContext", "React.createContext";
+    reuse => "react.memo", "React.memo";
+    group => "react.value.Fragment", "React.Fragment";
+    imperative_handle => "react.useImperativeHandle", "React.useImperativeHandle";
+    forward_ref => "react.forwardRef", "React.forwardRef";
+    portal => "react-dom.createPortal", "ReactDOM.createPortal";
+    strict => "react.value.StrictMode", "React.StrictMode";
+    activity => "react.value.Activity", "React.Activity";
+    framework_version => "react.value.version", "React.version";
+    debug_label => "react.useDebugValue", "React.useDebugValue";
+}
 /// a loop's own ports (for...of and spread: js.items, js.iterator, js.next), called straight by the written code
 /// instead of looked up by name among every port: the same answers and errors as port("js.<name>", ...)
 /// the items of [...x] spread straight into a call's arguments (the writer's spread-once rule): a list's own items, read
@@ -103,15 +157,54 @@ pub fn items_vec(args: &[V], text: &str) -> Result<Vec<V>, V> {
 }
 /// <lib>.<method> for a method the library's adapter declares (the writer calls these straight): on the library's own
 /// value, its method; on anything else (a record's field of that name, a plain value), the port as before
+/// Immutable's kind tests with the value lent (the writer's direct calls; the same answers as the ports)
+pub fn is_map_of(v: &V) -> R { Ok(V::Bool(immutable::is_map(v))) }
+pub fn is_list_of(v: &V) -> R { Ok(V::Bool(immutable::is_list(v))) }
+pub fn is_record_of(v: &V) -> R { Ok(V::Bool(immutable::is_record(v))) }
+/// c.get(k) and c.has(k) with the collection and key lent: read in place when lib_method would read the collection
+/// itself (not a Record, reads not tracked), else lib_method as written
+pub fn im_get(c: &V, k: &V, text: &str) -> R {
+    if !crate::rt::reads_tracked() && !crate::adapters::reads::active() && immutable::coll_ready(c).map_or(false, |x| x.kind != immutable::Kind::Record) { return Ok(immutable::get(c, k, &V::Undef).unwrap_or(V::Undef)); }
+    // a JavaScript Map at a library get/has site answers by its own key index, without the name lookup
+    if !crate::rt::reads_tracked() { if let Some(m) = js::as_map(c) { return Ok(js::map_get(m, k)); } }
+    lib_method("immutable.get", &[c.clone(), k.clone()], text)
+}
+pub fn im_has(c: &V, k: &V, text: &str) -> R {
+    if !crate::rt::reads_tracked() && !crate::adapters::reads::active() && immutable::coll_ready(c).map_or(false, |x| x.kind != immutable::Kind::Record) { return Ok(V::Bool(immutable::has(c, k))); }
+    // a JavaScript Map at a library get/has site answers by its own key index, without the name lookup
+    if !crate::rt::reads_tracked() { if let Some(m) = js::as_map(c) { return Ok(js::map_has(m, k)); } }
+    lib_method("immutable.has", &[c.clone(), k.clone()], text)
+}
+/// map.get / map.has by a key written in the code, with the key's slot (rt::key_slot): answered from the map's
+/// prepared form when it has one, the general way otherwise
+#[inline]
+pub fn im_get_slot(c: &V, slot: u8, k: &V, text: &str) -> R {
+    if !crate::rt::reads_tracked() && !crate::adapters::reads::active() { if let Some(x) = immutable::coll_ready(c).and_then(|c| immutable::slot_get(c, slot)) { return Ok(x.cloned().unwrap_or(V::Undef)); } }
+    im_get(c, k, text)
+}
+#[inline]
+pub fn im_has_slot(c: &V, slot: u8, k: &V, text: &str) -> R {
+    if !crate::rt::reads_tracked() && !crate::adapters::reads::active() { if let Some(x) = immutable::coll_ready(c).and_then(|c| immutable::slot_get(c, slot)) { return Ok(V::Bool(x.is_some())); } }
+    im_has(c, k, text)
+}
 pub fn lib_method(id: &str, args: &[V], text: &str) -> R {
     if let (Some(name), Some(recv)) = (id.strip_prefix("immutable."), args.first()) {
-        if !crate::rt::reads_tracked() && immutable::as_coll(recv).map_or(false, |c| c.kind != immutable::Kind::Record) { return immutable::method(recv, name, &args[1..], text); }
+        if !crate::rt::reads_tracked() && immutable::kind_of(recv).map_or(false, |k| k != immutable::Kind::Record) { return immutable::method(recv, name, &args[1..], text); }
+        // the library's method name on a value that is not the library's: a module that imports the library writes
+        // arr.push(x) and new Map().get(k) as its ports, so an array or a JavaScript host value (Map, Set ...) calls
+        // its own method straight, not through the port's name lookup
+        if !crate::rt::reads_tracked() {
+            if let V::Arr(_) = recv { return crate::rt::array_method(recv, name, &args[1..], text); }
+            // m.set(k, v) on a JavaScript Map: in place, without the name lookup
+            if name == "set" && args.len() == 3 { if let Some(m) = js::as_map(recv) { js::map_set(m, &args[1], &args[2]); return Ok(recv.clone()); } }
+            if let V::Host(_) = recv { if immutable::kind_of(recv).is_none() { if let Some(r) = js::method_of(recv, name, &args[1..], text) { return r; } } }
+        }
     }
     port(id, args, text)
 }
 /// for (x of v): a list walked where it is, by place, so items added during the loop are visited (as JavaScript's
 /// array iterator does); anything else asked for its next value each time round, through its own iterator
-pub struct ForOf { list: Option<(std::rc::Rc<std::cell::RefCell<Vec<V>>>, usize)>, it: V }
+pub struct ForOf { list: Option<(std::rc::Rc<crate::rt::Marked<Vec<V>>>, usize)>, it: V }
 impl ForOf {
     pub fn next_value(&mut self) -> Result<Option<V>, V> {
         if let Some((xs, i)) = &mut self.list { let x = xs.borrow().get(*i).cloned(); *i += 1; return Ok(x); }
@@ -123,7 +216,12 @@ pub fn for_of(args: &[V], text: &str) -> Result<ForOf, V> {
     if let Some(V::Arr(xs)) = args.first() { return Ok(ForOf { list: Some((xs.clone(), 0)), it: V::Undef }); }
     Ok(ForOf { list: None, it: loop_port("iterator", args, text)? })
 }
+/// a list spread into a list literal ([...a, x], read by concat_then): a list is handed back as itself (the join copies
+/// its items as it reads them, so no copy of its own is made first); anything else iterable is copied as loop_port does
+pub fn spread_src(args: &[V], text: &str) -> R { if let [V::Arr(_)] = args { return Ok(args[0].clone()); } loop_port("items", args, text) }
 pub fn loop_port(name: &str, args: &[V], text: &str) -> R {
+    // [...list]: an array's items copied as they stand, before the name is looked up among the globals' ports
+    if let [V::Arr(xs)] = args { if name == "items" { return Ok(crate::rt::arr(xs.borrow().clone())); } }
     match js::port_globals(name, args) { Some(r) => not_iterable_named(name, r, text), None => port(&format!("js.{}", name), args, text) }
 }
 fn not_iterable_named(rest: &str, r: R, text: &str) -> R {
@@ -135,7 +233,35 @@ fn not_iterable_named(rest: &str, r: R, text: &str) -> R {
     }
     r
 }
+/// a styling library's port (Emotion, stylis, dom-helpers, Popper) as the writer names it in translated code: answered by
+/// adapters/styling.rs, so only a build whose code names one keeps those adapters
+pub fn styling_port(id: &str, args: &[V], text: &str) -> R {
+    if let Some(r) = styling::port(id, args) { return r; }
+    port(id, args, text)
+}
+/// a react-dnd port as the writer names it (dnd.rs LIBRARIES): only a build whose code names one keeps the dnd adapters
+pub fn dnd_port(id: &str, args: &[V], text: &str) -> R {
+    #[cfg(feature = "ui-native")]
+    if let Some(r) = dnd::port(id, args) { return r; }
+    port(id, args, text)
+}
+/// a Luxon port as the writer names it (dates.rs LIBRARIES): only a build whose code names one keeps the date engine
+pub fn dates_port(id: &str, args: &[V], text: &str) -> R {
+    #[cfg(feature = "ui-native")]
+    if let Some(r) = dates::port(id, args) { return r; }
+    port(id, args, text)
+}
+/// a colour picker library's port as the writer names it (color.rs LIBRARIES): only a build whose code names one keeps
+/// the colour adapters
+pub fn color_port(id: &str, args: &[V], text: &str) -> R {
+    #[cfg(feature = "ui-native")]
+    if let Some(r) = color::port(id, args) { return r; }
+    port(id, args, text)
+}
 pub fn port(id: &str, args: &[V], text: &str) -> R {
+    // the page's globals (document, window, getComputedStyle, ResizeObserver ...) when the page layer is built in
+    #[cfg(feature = "ui-page")]
+    if let Some(r) = page_dom::port(id, args) { return r; }
     if let Some(rest) = id.strip_prefix("js.") {
         if let Some(r) = js::port(rest, args) {
             // iterating a value that can't be iterated (for...of, spread): the original names the source
@@ -173,7 +299,7 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
             "Record.isRecord" => return Ok(V::Bool(im::is_record(&a(0)))),
             "Record" => return im::make_record_type(&a(0), &a(1)),
             // the name a record type was given (its records'), "Record" when none
-            "Record.getDescriptiveName" => return Ok(s(match (im::as_coll(&a(0)), im::record_type_of(&a(0))) { (Some(c), _) if c.kind == Kind::Record => c.name.clone(), (_, Some(rt)) => rt.name.clone(), _ => "Record".to_string() }.as_str())),
+            "Record.getDescriptiveName" => return Ok(s(match (im::coll_raw(&a(0)), im::record_type_of(&a(0))) { (Some(c), _) if c.kind == Kind::Record => c.name.clone(), (_, Some(rt)) => rt.name.clone(), _ => "Record".to_string() }.as_str())),
             "Seq.isSeq" => return Ok(V::Bool(im::is_seq(&a(0)))),
             "isImmutable" | "isCollection" => return Ok(V::Bool(im::is_imm(&a(0)))),
             "isKeyed" => return Ok(V::Bool(im::kind_of(&a(0)).map(|k| k.keyed()).unwrap_or(false))),
@@ -197,7 +323,7 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
             if name == "items" { return Ok(arr(im::items(&recv).unwrap_or_default())); }
             // size, a record's field, or a name no method has: a member; a method is called straight (reading it as a
             // member first would make a bound function only to drop it)
-            if name == "size" || !im::METHODS.contains(&name) || im::as_coll(&recv).map_or(false, |c| c.kind == im::Kind::Record) {
+            if name == "size" || !im::METHODS.contains(&name) || im::is_record(&recv) {
                 if let Some(m) = im::member(&recv, name) { if !matches!(m, Ok(V::Func(_))) { return m; } }
             }
             return im::method(&recv, name, rest, text);
@@ -212,7 +338,10 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
     // CodeMirror and @lezer/highlight (adapters/codemirror.rs)
     #[cfg(feature = "code-editor")]
     if let Some(r) = codemirror::port(id, args) { return r; }
-    // Emotion, stylis, dom-helpers and Popper, answered in Rust (adapters/styling.rs)
+    // Emotion, stylis, dom-helpers and Popper, answered in Rust (adapters/styling.rs). Translated code names these
+    // through styling_port; a host or test asking by name reaches them here (the "by-name" feature), so a build
+    // without it leaves the styling adapters out unless some crate names one.
+    #[cfg(feature = "by-name")]
     if let Some(r) = styling::port(id, args) { return r; }
     // drawing without a JavaScript host: the framework and react ports answered here (adapters/react.rs)
     #[cfg(feature = "ui-native")]
@@ -221,15 +350,20 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
     #[cfg(feature = "ui-native")]
     if let Some(r) = mui::port(id, args) { return r; }
     // react-dnd's hooks and monitors over a drag and drop manager in Rust (adapters/dnd.rs; egui: dnd_egui.rs)
-    #[cfg(feature = "ui-native")]
+    // (dnd, dates and colour by name only with "by-name": translated code names them through dnd_port, dates_port and
+    // color_port, so an app whose code names none leaves them out)
+    #[cfg(all(feature = "ui-native", feature = "by-name"))]
     if let Some(r) = dnd::port(id, args) { return r; }
     // Luxon and Material UI's date pickers over the Rust date engine (adapters/dates.rs, pickers.rs)
-    #[cfg(feature = "ui-native")]
+    #[cfg(all(feature = "ui-native", feature = "by-name"))]
     if let Some(r) = dates::port(id, args) { return r; }
     #[cfg(feature = "ui-native")]
     if let Some(r) = pickers::port(id, args) { return r; }
-    #[cfg(feature = "ui-native")]
+    #[cfg(all(feature = "ui-native", feature = "by-name"))]
     if let Some(r) = color::port(id, args) { return r; }
+    // a library the pipeline translated with the package (a dependency decided "convert", package/library-ports.mjs): the
+    // model lists its exports by port id
+    if let Some((f, _)) = crate::model::process(id) { return f(&[], args); }
     // a library no Rust adapter fills (framework, react ...): the host's own adapter answers the port (in a JavaScript host,
     // the JavaScript rebuild's adapters; a host without it answers the TypeError naming the port)
     let mut a = vec![s(id)]; a.extend(args.iter().cloned());
@@ -239,10 +373,55 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
 const JS_MEMBERS: &[&str] = &["origin", "pathname", "href", "search", "hash", "host", "hostname", "protocol", "size", "message", "name"];
 const JS_METHODS: &[&str] = &["get", "set", "has", "delete", "add", "toString", "test", "exec", "keys", "values", "entries", "forEach", "clear"];
 
+/// a host value an adapter hands to another engine live (by number, read and called through a stand-in): its class name
+pub fn live_kind(v: &V) -> Option<String> {
+    #[cfg(feature = "ui-page")]
+    if let Some(k) = page_dom::live_kind(v) { return Some(k); }
+    let _ = v;
+    None
+}
+/// a live class and the classes it extends, most specific first (a host makes them real classes, so instanceof holds)
+pub fn live_chain(name: &str) -> Vec<String> {
+    #[cfg(feature = "ui-page")]
+    { return page_dom::class_chain(name); }
+    #[allow(unreachable_code)]
+    { vec![name.to_string()] }
+}
+/// the class name of an adapter's constructor (the page window's MouseEvent ...), handed to a host as a real class
+pub fn live_ctor(v: &V) -> Option<String> {
+    #[cfg(feature = "ui-page")]
+    if let Some(k) = page_dom::ctor_name(v) { return Some(k); }
+    let _ = v;
+    None
+}
+/// new on such a class, by name
+pub fn live_new(name: &str, args: &[V]) -> Option<R> {
+    #[cfg(feature = "ui-page")]
+    if let Some(r) = page_dom::construct(name, args) { return Some(r); }
+    let _ = (name, args);
+    None
+}
+/// the methods such a live value answers
+pub fn live_methods(v: &V) -> &'static [&'static str] {
+    #[cfg(feature = "ui-page")]
+    { return page_dom::method_names(v); }
+    #[allow(unreachable_code)]
+    { let _ = v; &[] }
+}
+
+/// a method of a list one of the adapters made (None: a plain list's unknown method)
+pub fn list_method(v: &V, key: &str, args: &[V]) -> Option<R> {
+    #[cfg(feature = "ui-page")]
+    if let Some(r) = page_dom::list_method(v, key, args) { return Some(r); }
+    let _ = (v, key, args);
+    None
+}
 pub fn host_member(h: &Rc<dyn Host>, name: &str) -> R {
     #[cfg(feature = "code-editor")]
     if let Some(r) = codemirror::host_member(h, name) { return r; }
     let v = V::Host(h.clone());
+    #[cfg(feature = "ui-page")]
+    if let Some(r) = page_dom::member(&v, name) { return r; }
     if let Some(r) = js::member_of(&v, name) { return r; }
     immutable::member(&v, name).unwrap_or(Ok(V::Undef))
 }
@@ -250,12 +429,18 @@ pub fn host_method(v: &V, name: &str, args: &[V], text: &str) -> R {
     if immutable::is_imm(v) { return immutable::method(v, name, args, text); }
     #[cfg(feature = "code-editor")]
     if let Some(r) = codemirror::host_method(v, name) { return r; }
+    #[cfg(feature = "ui-page")]
+    if let Some(r) = page_dom::method(v, name, args) { return r; }
     if let Some(r) = js::method_of(v, name, args, text) { return r; }
     Err(type_error(&format!("{} is not a function", if text.is_empty() { name } else { text })))
 }
 pub fn host_put(v: &V, k: &str, x: V) -> Result<(), V> {
+    #[cfg(feature = "ui-page")]
+    if let Some(r) = page_dom::put_member(v, k, x.clone()) { return r; }
     if let Some(r) = js::js_ref_of(v) { let mut a = vec![n(r as f64), s(k), x]; let _ = &mut a; return crate::bridge::host_global("__ref.set", &a).map(|_| ()); }
     if immutable::is_record(v) { return Err(error("Error", "Cannot set on an immutable record.")); }
+    // a regular expression's lastIndex (ToLength of the value; UTF-16 units)
+    if k == "lastIndex" { if let V::Host(h) = v { if let Some(r) = h.as_any().downcast_ref::<js::RegExpV>() { let x = to_num(&x)?; r.last.set(if x.is_nan() || x <= 0.0 { 0 } else { x.min(9007199254740991.0) as usize }); return Ok(()); } } }
     Err(type_error(&format!("Cannot assign to read only property '{}' of object", k)))
 }
 pub fn host_text(h: &Rc<dyn Host>) -> Result<String, V> {
@@ -264,6 +449,8 @@ pub fn host_text(h: &Rc<dyn Host>) -> Result<String, V> {
     #[cfg(feature = "code-editor")]
     if let Some(t) = codemirror::host_text(h) { return Ok(t); }
     let v = V::Host(h.clone());
+    #[cfg(feature = "ui-page")]
+    if let Some(t) = page_dom::text_of(&v) { return Ok(t); }
     if let Some(t) = js::text_of(&v) { return Ok(t); }
     immutable::text(&v).unwrap_or(Ok("[object Object]".into()))
 }
@@ -281,4 +468,20 @@ pub fn element(ty: V, lit: &[(&'static str, V)], kids: &[V], text: &str) -> R {
         args.push(ty); args.push(props); args.extend_from_slice(kids);
         port("react.createElement", &args, text)
     }
+}
+/// [...list] where the copy is only read and copied again (a list proven never written after it is made): the list
+/// itself, shared; anything else is copied as loop_port does
+pub fn items_shared(args: &[V], text: &str) -> R { if let [x @ V::Arr(_)] = args { return Ok(x.clone()); } loop_port("items", args, text) }
+/// if (!m.has(k)) m.set(k, []); m.get(k).push(x): one look-up in a JavaScript Map (the key's list made with x in it,
+/// or x pushed onto the list there); anything else the three steps as written. Answers push's answer, the new length
+pub fn group_push(m: &V, k: &V, x: V, text: &str) -> R {
+    if !crate::rt::reads_tracked() { if let Some(mv) = js::as_map(m) {
+        let at = { let es = mv.entries.borrow(); mv.idx.find(es.len(), |i| &es[i].0, k) };
+        match at {
+            None => { let k = match k { V::Num(z) if *z == 0.0 => n(0.0), k => k.clone() }; mv.entries.borrow_mut().push((k, arr(vec![x]))); return Ok(n(1.0)); }
+            Some(i) => { let list = mv.entries.borrow()[i].1.clone(); if let V::Arr(xs) = &list { let mut b = xs.borrow_mut(); b.push(x); return Ok(n(b.len() as f64)); } }
+        }
+    } }
+    if !truthy(&im_has(m, k, &format!("{}.has", text))?) { lib_method("immutable.set", &[m.clone(), k.clone(), arr(vec![])], &format!("{}.set", text))?; }
+    lib_method("immutable.push", &[im_get(m, k, &format!("{}.get", text))?, x], "")
 }

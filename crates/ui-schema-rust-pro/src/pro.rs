@@ -8,179 +8,457 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
+/// TypeScript `UIStoreInternalsType` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreInternalsType {
+    pub size: f64,
+    pub set: Value,
+    pub delete: Value,
+    pub remove: Value,
+    pub delete_all: Value,
+    pub remove_all: Value,
+    pub clear: Value,
+    pub update: Value,
+    pub merge: Value,
+    pub concat: Value,
+    pub merge_with: Value,
+    pub merge_deep: Value,
+    pub merge_deep_with: Value,
+    pub set_in: Value,
+    pub delete_in: Value,
+    pub remove_in: Value,
+    pub update_in: Value,
+    pub merge_in: Value,
+    pub merge_deep_in: Value,
+    pub with_mutations: Value,
+    pub as_mutable: Value,
+    pub was_altered: Value,
+    pub as_immutable: Value,
+    pub map: Value,
+    pub map_keys: Value,
+    pub map_entries: Value,
+    pub flat_map: Value,
+    pub filter: Value,
+    pub partition: Value,
+    pub flip: Value,
+    pub sort: Value,
+    pub sort_by: Value,
+    pub to_js: Value,
+    pub to_json: Value,
+    pub to_array: Value,
+    pub to_seq: Value,
+    pub symbol_iterator: Value,
+    pub equals: Value,
+    pub hash_code: Value,
+    pub get: Value,
+    pub has: Value,
+    pub includes: Value,
+    pub contains: Value,
+    pub first: Value,
+    pub last: Value,
+    pub get_in: Value,
+    pub has_in: Value,
+    pub to_object: Value,
+    pub to_map: Value,
+    pub to_ordered_map: Value,
+    pub to_set: Value,
+    pub to_ordered_set: Value,
+    pub to_list: Value,
+    pub to_stack: Value,
+    pub to_keyed_seq: Value,
+    pub to_indexed_seq: Value,
+    pub to_set_seq: Value,
+    pub keys: Value,
+    pub values: Value,
+    pub entries: Value,
+    pub key_seq: Value,
+    pub value_seq: Value,
+    pub entry_seq: Value,
+    pub filter_not: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreInternalsType {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(size: f64, set: Value, delete: Value, remove: Value, delete_all: Value, remove_all: Value, clear: Value, update: Value, merge: Value, concat: Value, merge_with: Value, merge_deep: Value, merge_deep_with: Value, set_in: Value, delete_in: Value, remove_in: Value, update_in: Value, merge_in: Value, merge_deep_in: Value, with_mutations: Value, as_mutable: Value, was_altered: Value, as_immutable: Value, map: Value, map_keys: Value, map_entries: Value, flat_map: Value, filter: Value, partition: Value, flip: Value, sort: Value, sort_by: Value, to_js: Value, to_json: Value, to_array: Value, to_seq: Value, symbol_iterator: Value, equals: Value, hash_code: Value, get: Value, has: Value, includes: Value, contains: Value, first: Value, last: Value, get_in: Value, has_in: Value, to_object: Value, to_map: Value, to_ordered_map: Value, to_set: Value, to_ordered_set: Value, to_list: Value, to_stack: Value, to_keyed_seq: Value, to_indexed_seq: Value, to_set_seq: Value, keys: Value, values: Value, entries: Value, key_seq: Value, value_seq: Value, entry_seq: Value, filter_not: Value) -> Self { UIStoreInternalsType { size, set, delete, remove, delete_all, remove_all, clear, update, merge, concat, merge_with, merge_deep, merge_deep_with, set_in, delete_in, remove_in, update_in, merge_in, merge_deep_in, with_mutations, as_mutable, was_altered, as_immutable, map, map_keys, map_entries, flat_map, filter, partition, flip, sort, sort_by, to_js, to_json, to_array, to_seq, symbol_iterator, equals, hash_code, get, has, includes, contains, first, last, get_in, has_in, to_object, to_map, to_ordered_map, to_set, to_ordered_set, to_list, to_stack, to_keyed_seq, to_indexed_seq, to_set_seq, keys, values, entries, key_seq, value_seq, entry_seq, filter_not, _source: None } }
+}
+impl PartialEq for UIStoreInternalsType { fn eq(&self, other: &Self) -> bool { self.size == other.size && self.set == other.set && self.delete == other.delete && self.remove == other.remove && self.delete_all == other.delete_all && self.remove_all == other.remove_all && self.clear == other.clear && self.update == other.update && self.merge == other.merge && self.concat == other.concat && self.merge_with == other.merge_with && self.merge_deep == other.merge_deep && self.merge_deep_with == other.merge_deep_with && self.set_in == other.set_in && self.delete_in == other.delete_in && self.remove_in == other.remove_in && self.update_in == other.update_in && self.merge_in == other.merge_in && self.merge_deep_in == other.merge_deep_in && self.with_mutations == other.with_mutations && self.as_mutable == other.as_mutable && self.was_altered == other.was_altered && self.as_immutable == other.as_immutable && self.map == other.map && self.map_keys == other.map_keys && self.map_entries == other.map_entries && self.flat_map == other.flat_map && self.filter == other.filter && self.partition == other.partition && self.flip == other.flip && self.sort == other.sort && self.sort_by == other.sort_by && self.to_js == other.to_js && self.to_json == other.to_json && self.to_array == other.to_array && self.to_seq == other.to_seq && self.symbol_iterator == other.symbol_iterator && self.equals == other.equals && self.hash_code == other.hash_code && self.get == other.get && self.has == other.has && self.includes == other.includes && self.contains == other.contains && self.first == other.first && self.last == other.last && self.get_in == other.get_in && self.has_in == other.has_in && self.to_object == other.to_object && self.to_map == other.to_map && self.to_ordered_map == other.to_ordered_map && self.to_set == other.to_set && self.to_ordered_set == other.to_ordered_set && self.to_list == other.to_list && self.to_stack == other.to_stack && self.to_keyed_seq == other.to_keyed_seq && self.to_indexed_seq == other.to_indexed_seq && self.to_set_seq == other.to_set_seq && self.keys == other.keys && self.values == other.values && self.entries == other.entries && self.key_seq == other.key_seq && self.value_seq == other.value_seq && self.entry_seq == other.entry_seq && self.filter_not == other.filter_not } }
+impl FromJs for UIStoreInternalsType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreInternalsType { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, delete_all: <Value>::from_js(&support::field(v, "deleteAll"))?, remove_all: <Value>::from_js(&support::field(v, "removeAll"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, update: <Value>::from_js(&support::field(v, "update"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge_with: <Value>::from_js(&support::field(v, "mergeWith"))?, merge_deep: <Value>::from_js(&support::field(v, "mergeDeep"))?, merge_deep_with: <Value>::from_js(&support::field(v, "mergeDeepWith"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, map: <Value>::from_js(&support::field(v, "map"))?, map_keys: <Value>::from_js(&support::field(v, "mapKeys"))?, map_entries: <Value>::from_js(&support::field(v, "mapEntries"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, flip: <Value>::from_js(&support::field(v, "flip"))?, sort: <Value>::from_js(&support::field(v, "sort"))?, sort_by: <Value>::from_js(&support::field(v, "sortBy"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, symbol_iterator: <Value>::from_js(&support::field(v, "[Symbol.iterator]"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, get: <Value>::from_js(&support::field(v, "get"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, to_set_seq: <Value>::from_js(&support::field(v, "toSetSeq"))?, keys: <Value>::from_js(&support::field(v, "keys"))?, values: <Value>::from_js(&support::field(v, "values"))?, entries: <Value>::from_js(&support::field(v, "entries"))?, key_seq: <Value>::from_js(&support::field(v, "keySeq"))?, value_seq: <Value>::from_js(&support::field(v, "valueSeq"))?, entry_seq: <Value>::from_js(&support::field(v, "entrySeq"))?, filter_not: <Value>::from_js(&support::field(v, "filterNot"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreInternalsType { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.size, &support::field(v, "size")) && support::SameJs::same_js(&self.set, &support::field(v, "set")) && support::SameJs::same_js(&self.delete, &support::field(v, "delete")) && support::SameJs::same_js(&self.remove, &support::field(v, "remove")) && support::SameJs::same_js(&self.delete_all, &support::field(v, "deleteAll")) && support::SameJs::same_js(&self.remove_all, &support::field(v, "removeAll")) && support::SameJs::same_js(&self.clear, &support::field(v, "clear")) && support::SameJs::same_js(&self.update, &support::field(v, "update")) && support::SameJs::same_js(&self.merge, &support::field(v, "merge")) && support::SameJs::same_js(&self.concat, &support::field(v, "concat")) && support::SameJs::same_js(&self.merge_with, &support::field(v, "mergeWith")) && support::SameJs::same_js(&self.merge_deep, &support::field(v, "mergeDeep")) && support::SameJs::same_js(&self.merge_deep_with, &support::field(v, "mergeDeepWith")) && support::SameJs::same_js(&self.set_in, &support::field(v, "setIn")) && support::SameJs::same_js(&self.delete_in, &support::field(v, "deleteIn")) && support::SameJs::same_js(&self.remove_in, &support::field(v, "removeIn")) && support::SameJs::same_js(&self.update_in, &support::field(v, "updateIn")) && support::SameJs::same_js(&self.merge_in, &support::field(v, "mergeIn")) && support::SameJs::same_js(&self.merge_deep_in, &support::field(v, "mergeDeepIn")) && support::SameJs::same_js(&self.with_mutations, &support::field(v, "withMutations")) && support::SameJs::same_js(&self.as_mutable, &support::field(v, "asMutable")) && support::SameJs::same_js(&self.was_altered, &support::field(v, "wasAltered")) && support::SameJs::same_js(&self.as_immutable, &support::field(v, "asImmutable")) && support::SameJs::same_js(&self.map, &support::field(v, "map")) && support::SameJs::same_js(&self.map_keys, &support::field(v, "mapKeys")) && support::SameJs::same_js(&self.map_entries, &support::field(v, "mapEntries")) && support::SameJs::same_js(&self.flat_map, &support::field(v, "flatMap")) && support::SameJs::same_js(&self.filter, &support::field(v, "filter")) && support::SameJs::same_js(&self.partition, &support::field(v, "partition")) && support::SameJs::same_js(&self.flip, &support::field(v, "flip")) && support::SameJs::same_js(&self.sort, &support::field(v, "sort")) && support::SameJs::same_js(&self.sort_by, &support::field(v, "sortBy")) && support::SameJs::same_js(&self.to_js, &support::field(v, "toJS")) && support::SameJs::same_js(&self.to_json, &support::field(v, "toJSON")) && support::SameJs::same_js(&self.to_array, &support::field(v, "toArray")) && support::SameJs::same_js(&self.to_seq, &support::field(v, "toSeq")) && support::SameJs::same_js(&self.symbol_iterator, &support::field(v, "[Symbol.iterator]")) && support::SameJs::same_js(&self.equals, &support::field(v, "equals")) && support::SameJs::same_js(&self.hash_code, &support::field(v, "hashCode")) && support::SameJs::same_js(&self.get, &support::field(v, "get")) && support::SameJs::same_js(&self.has, &support::field(v, "has")) && support::SameJs::same_js(&self.includes, &support::field(v, "includes")) && support::SameJs::same_js(&self.contains, &support::field(v, "contains")) && support::SameJs::same_js(&self.first, &support::field(v, "first")) && support::SameJs::same_js(&self.last, &support::field(v, "last")) && support::SameJs::same_js(&self.get_in, &support::field(v, "getIn")) && support::SameJs::same_js(&self.has_in, &support::field(v, "hasIn")) && support::SameJs::same_js(&self.to_object, &support::field(v, "toObject")) && support::SameJs::same_js(&self.to_map, &support::field(v, "toMap")) && support::SameJs::same_js(&self.to_ordered_map, &support::field(v, "toOrderedMap")) && support::SameJs::same_js(&self.to_set, &support::field(v, "toSet")) && support::SameJs::same_js(&self.to_ordered_set, &support::field(v, "toOrderedSet")) && support::SameJs::same_js(&self.to_list, &support::field(v, "toList")) && support::SameJs::same_js(&self.to_stack, &support::field(v, "toStack")) && support::SameJs::same_js(&self.to_keyed_seq, &support::field(v, "toKeyedSeq")) && support::SameJs::same_js(&self.to_indexed_seq, &support::field(v, "toIndexedSeq")) && support::SameJs::same_js(&self.to_set_seq, &support::field(v, "toSetSeq")) && support::SameJs::same_js(&self.keys, &support::field(v, "keys")) && support::SameJs::same_js(&self.values, &support::field(v, "values")) && support::SameJs::same_js(&self.entries, &support::field(v, "entries")) && support::SameJs::same_js(&self.key_seq, &support::field(v, "keySeq")) && support::SameJs::same_js(&self.value_seq, &support::field(v, "valueSeq")) && support::SameJs::same_js(&self.entry_seq, &support::field(v, "entrySeq")) && support::SameJs::same_js(&self.filter_not, &support::field(v, "filterNot")) } }
+impl IntoJs for UIStoreInternalsType {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.size, &support::field(&src.0, "size")) && support::SameJs::same_js(&self.set, &support::field(&src.0, "set")) && support::SameJs::same_js(&self.delete, &support::field(&src.0, "delete")) && support::SameJs::same_js(&self.remove, &support::field(&src.0, "remove")) && support::SameJs::same_js(&self.delete_all, &support::field(&src.0, "deleteAll")) && support::SameJs::same_js(&self.remove_all, &support::field(&src.0, "removeAll")) && support::SameJs::same_js(&self.clear, &support::field(&src.0, "clear")) && support::SameJs::same_js(&self.update, &support::field(&src.0, "update")) && support::SameJs::same_js(&self.merge, &support::field(&src.0, "merge")) && support::SameJs::same_js(&self.concat, &support::field(&src.0, "concat")) && support::SameJs::same_js(&self.merge_with, &support::field(&src.0, "mergeWith")) && support::SameJs::same_js(&self.merge_deep, &support::field(&src.0, "mergeDeep")) && support::SameJs::same_js(&self.merge_deep_with, &support::field(&src.0, "mergeDeepWith")) && support::SameJs::same_js(&self.set_in, &support::field(&src.0, "setIn")) && support::SameJs::same_js(&self.delete_in, &support::field(&src.0, "deleteIn")) && support::SameJs::same_js(&self.remove_in, &support::field(&src.0, "removeIn")) && support::SameJs::same_js(&self.update_in, &support::field(&src.0, "updateIn")) && support::SameJs::same_js(&self.merge_in, &support::field(&src.0, "mergeIn")) && support::SameJs::same_js(&self.merge_deep_in, &support::field(&src.0, "mergeDeepIn")) && support::SameJs::same_js(&self.with_mutations, &support::field(&src.0, "withMutations")) && support::SameJs::same_js(&self.as_mutable, &support::field(&src.0, "asMutable")) && support::SameJs::same_js(&self.was_altered, &support::field(&src.0, "wasAltered")) && support::SameJs::same_js(&self.as_immutable, &support::field(&src.0, "asImmutable")) && support::SameJs::same_js(&self.map, &support::field(&src.0, "map")) && support::SameJs::same_js(&self.map_keys, &support::field(&src.0, "mapKeys")) && support::SameJs::same_js(&self.map_entries, &support::field(&src.0, "mapEntries")) && support::SameJs::same_js(&self.flat_map, &support::field(&src.0, "flatMap")) && support::SameJs::same_js(&self.filter, &support::field(&src.0, "filter")) && support::SameJs::same_js(&self.partition, &support::field(&src.0, "partition")) && support::SameJs::same_js(&self.flip, &support::field(&src.0, "flip")) && support::SameJs::same_js(&self.sort, &support::field(&src.0, "sort")) && support::SameJs::same_js(&self.sort_by, &support::field(&src.0, "sortBy")) && support::SameJs::same_js(&self.to_js, &support::field(&src.0, "toJS")) && support::SameJs::same_js(&self.to_json, &support::field(&src.0, "toJSON")) && support::SameJs::same_js(&self.to_array, &support::field(&src.0, "toArray")) && support::SameJs::same_js(&self.to_seq, &support::field(&src.0, "toSeq")) && support::SameJs::same_js(&self.symbol_iterator, &support::field(&src.0, "[Symbol.iterator]")) && support::SameJs::same_js(&self.equals, &support::field(&src.0, "equals")) && support::SameJs::same_js(&self.hash_code, &support::field(&src.0, "hashCode")) && support::SameJs::same_js(&self.get, &support::field(&src.0, "get")) && support::SameJs::same_js(&self.has, &support::field(&src.0, "has")) && support::SameJs::same_js(&self.includes, &support::field(&src.0, "includes")) && support::SameJs::same_js(&self.contains, &support::field(&src.0, "contains")) && support::SameJs::same_js(&self.first, &support::field(&src.0, "first")) && support::SameJs::same_js(&self.last, &support::field(&src.0, "last")) && support::SameJs::same_js(&self.get_in, &support::field(&src.0, "getIn")) && support::SameJs::same_js(&self.has_in, &support::field(&src.0, "hasIn")) && support::SameJs::same_js(&self.to_object, &support::field(&src.0, "toObject")) && support::SameJs::same_js(&self.to_map, &support::field(&src.0, "toMap")) && support::SameJs::same_js(&self.to_ordered_map, &support::field(&src.0, "toOrderedMap")) && support::SameJs::same_js(&self.to_set, &support::field(&src.0, "toSet")) && support::SameJs::same_js(&self.to_ordered_set, &support::field(&src.0, "toOrderedSet")) && support::SameJs::same_js(&self.to_list, &support::field(&src.0, "toList")) && support::SameJs::same_js(&self.to_stack, &support::field(&src.0, "toStack")) && support::SameJs::same_js(&self.to_keyed_seq, &support::field(&src.0, "toKeyedSeq")) && support::SameJs::same_js(&self.to_indexed_seq, &support::field(&src.0, "toIndexedSeq")) && support::SameJs::same_js(&self.to_set_seq, &support::field(&src.0, "toSetSeq")) && support::SameJs::same_js(&self.keys, &support::field(&src.0, "keys")) && support::SameJs::same_js(&self.values, &support::field(&src.0, "values")) && support::SameJs::same_js(&self.entries, &support::field(&src.0, "entries")) && support::SameJs::same_js(&self.key_seq, &support::field(&src.0, "keySeq")) && support::SameJs::same_js(&self.value_seq, &support::field(&src.0, "valueSeq")) && support::SameJs::same_js(&self.entry_seq, &support::field(&src.0, "entrySeq")) && support::SameJs::same_js(&self.filter_not, &support::field(&src.0, "filterNot")), None => false };
+        support::object_from(&self._source, false, same, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("deleteAll", self.delete_all.into_js()), ("removeAll", self.remove_all.into_js()), ("clear", self.clear.into_js()), ("update", self.update.into_js()), ("merge", self.merge.into_js()), ("concat", self.concat.into_js()), ("mergeWith", self.merge_with.into_js()), ("mergeDeep", self.merge_deep.into_js()), ("mergeDeepWith", self.merge_deep_with.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("map", self.map.into_js()), ("mapKeys", self.map_keys.into_js()), ("mapEntries", self.map_entries.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("flip", self.flip.into_js()), ("sort", self.sort.into_js()), ("sortBy", self.sort_by.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("toSeq", self.to_seq.into_js()), ("[Symbol.iterator]", self.symbol_iterator.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("get", self.get.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js()), ("toSetSeq", self.to_set_seq.into_js()), ("keys", self.keys.into_js()), ("values", self.values.into_js()), ("entries", self.entries.into_js()), ("keySeq", self.key_seq.into_js()), ("valueSeq", self.value_seq.into_js()), ("entrySeq", self.entry_seq.into_js()), ("filterNot", self.filter_not.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreType` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreType {
+    pub values_to_js: Value,
+    pub get_values: Value,
+    pub get_internals: Value,
+    pub get_validity: Value,
+    pub extract_values: Value,
+    pub extract_validity: Value,
+    pub values: Value,
+    pub internals: Value,
+    pub validity: Value,
+    pub meta: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreType {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(values_to_js: Value, get_values: Value, get_internals: Value, get_validity: Value, extract_values: Value, extract_validity: Value, values: Value, internals: Value, validity: Value, meta: Value) -> Self { UIStoreType { values_to_js, get_values, get_internals, get_validity, extract_values, extract_validity, values, internals, validity, meta, _source: None } }
+}
+impl PartialEq for UIStoreType { fn eq(&self, other: &Self) -> bool { self.values_to_js == other.values_to_js && self.get_values == other.get_values && self.get_internals == other.get_internals && self.get_validity == other.get_validity && self.extract_values == other.extract_values && self.extract_validity == other.extract_validity && self.values == other.values && self.internals == other.internals && self.validity == other.validity && self.meta == other.meta } }
+impl FromJs for UIStoreType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreType { values_to_js: <Value>::from_js(&support::field(v, "valuesToJS"))?, get_values: <Value>::from_js(&support::field(v, "getValues"))?, get_internals: <Value>::from_js(&support::field(v, "getInternals"))?, get_validity: <Value>::from_js(&support::field(v, "getValidity"))?, extract_values: <Value>::from_js(&support::field(v, "extractValues"))?, extract_validity: <Value>::from_js(&support::field(v, "extractValidity"))?, values: <Value>::from_js(&support::field(v, "values"))?, internals: <Value>::from_js(&support::field(v, "internals"))?, validity: <Value>::from_js(&support::field(v, "validity"))?, meta: <Value>::from_js(&support::field(v, "meta"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreType { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.values_to_js, &support::field(v, "valuesToJS")) && support::SameJs::same_js(&self.get_values, &support::field(v, "getValues")) && support::SameJs::same_js(&self.get_internals, &support::field(v, "getInternals")) && support::SameJs::same_js(&self.get_validity, &support::field(v, "getValidity")) && support::SameJs::same_js(&self.extract_values, &support::field(v, "extractValues")) && support::SameJs::same_js(&self.extract_validity, &support::field(v, "extractValidity")) && support::SameJs::same_js(&self.values, &support::field(v, "values")) && support::SameJs::same_js(&self.internals, &support::field(v, "internals")) && support::SameJs::same_js(&self.validity, &support::field(v, "validity")) && support::SameJs::same_js(&self.meta, &support::field(v, "meta")) } }
+impl IntoJs for UIStoreType {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.values_to_js, &support::field(&src.0, "valuesToJS")) && support::SameJs::same_js(&self.get_values, &support::field(&src.0, "getValues")) && support::SameJs::same_js(&self.get_internals, &support::field(&src.0, "getInternals")) && support::SameJs::same_js(&self.get_validity, &support::field(&src.0, "getValidity")) && support::SameJs::same_js(&self.extract_values, &support::field(&src.0, "extractValues")) && support::SameJs::same_js(&self.extract_validity, &support::field(&src.0, "extractValidity")) && support::SameJs::same_js(&self.values, &support::field(&src.0, "values")) && support::SameJs::same_js(&self.internals, &support::field(&src.0, "internals")) && support::SameJs::same_js(&self.validity, &support::field(&src.0, "validity")) && support::SameJs::same_js(&self.meta, &support::field(&src.0, "meta")), None => false };
+        support::object_from(&self._source, true, same, vec![("valuesToJS", self.values_to_js.into_js()), ("getValues", self.get_values.into_js()), ("getInternals", self.get_internals.into_js()), ("getValidity", self.get_validity.into_js()), ("extractValues", self.extract_values.into_js()), ("extractValidity", self.extract_validity.into_js()), ("values", self.values.into_js()), ("internals", self.internals.into_js()), ("validity", self.validity.into_js()), ("meta", self.meta.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreProType` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreProType {
+    pub active_index: f64,
+    pub current: UIStoreType,
+    pub list: Value,
+    pub opts: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreProType {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(active_index: f64, current: UIStoreType, list: Value, opts: Value) -> Self { UIStoreProType { active_index, current, list, opts, _source: None } }
+}
+impl PartialEq for UIStoreProType { fn eq(&self, other: &Self) -> bool { self.active_index == other.active_index && self.current == other.current && self.list == other.list && self.opts == other.opts } }
+impl FromJs for UIStoreProType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreProType { active_index: <f64>::from_js(&support::field(v, "activeIndex"))?, current: <UIStoreType>::from_js(&support::field(v, "current"))?, list: <Value>::from_js(&support::field(v, "list"))?, opts: <Value>::from_js(&support::field(v, "opts"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreProType { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.active_index, &support::field(v, "activeIndex")) && support::SameJs::same_js(&self.current, &support::field(v, "current")) && support::SameJs::same_js(&self.list, &support::field(v, "list")) && support::SameJs::same_js(&self.opts, &support::field(v, "opts")) } }
+impl IntoJs for UIStoreProType {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.active_index, &support::field(&src.0, "activeIndex")) && support::SameJs::same_js(&self.current, &support::field(&src.0, "current")) && support::SameJs::same_js(&self.list, &support::field(&src.0, "list")) && support::SameJs::same_js(&self.opts, &support::field(&src.0, "opts")), None => false };
+        support::object_from(&self._source, true, same, vec![("activeIndex", self.active_index.into_js()), ("current", self.current.into_js()), ("list", self.list.into_js()), ("opts", self.opts.into_js())])
+    }
+}
+
 /// TypeScript `UIStoreActionListItemAddWithValue` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UIStoreActionListItemAddWithValue {
     pub type_: String,
     pub item_value: Value,
-}
-impl FromJs for UIStoreActionListItemAddWithValue {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemAddWithValue { type_: <String>::from_js(&support::field(v, "type"))?, item_value: <Value>::from_js(&support::field(v, "itemValue"))? })
-    }
-}
-impl IntoJs for UIStoreActionListItemAddWithValue {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("itemValue", self.item_value.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UIStoreActionListItemAddWithValue {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, item_value: Value) -> Self { UIStoreActionListItemAddWithValue { type_, item_value, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemAddWithValue { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.item_value == other.item_value } }
+impl FromJs for UIStoreActionListItemAddWithValue {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemAddWithValue { type_: <String>::from_js(&support::field(v, "type"))?, item_value: <Value>::from_js(&support::field(v, "itemValue"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemAddWithValue { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.item_value, &support::field(v, "itemValue")) } }
+impl IntoJs for UIStoreActionListItemAddWithValue {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.item_value, &support::field(&src.0, "itemValue")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("itemValue", self.item_value.into_js())])
+    }
 }
 
 /// TypeScript `UIStoreActionListItemAddWithSchema` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UIStoreActionListItemAddWithSchema {
     pub type_: String,
     pub schema: support::Map<Value>,
-}
-impl FromJs for UIStoreActionListItemAddWithSchema {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemAddWithSchema { type_: <String>::from_js(&support::field(v, "type"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))? })
-    }
-}
-impl IntoJs for UIStoreActionListItemAddWithSchema {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("schema", self.schema.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UIStoreActionListItemAddWithSchema {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, schema: support::Map<Value>) -> Self { UIStoreActionListItemAddWithSchema { type_, schema, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemAddWithSchema { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.schema == other.schema } }
+impl FromJs for UIStoreActionListItemAddWithSchema {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemAddWithSchema { type_: <String>::from_js(&support::field(v, "type"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemAddWithSchema { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) } }
+impl IntoJs for UIStoreActionListItemAddWithSchema {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("schema", self.schema.into_js())])
+    }
 }
 
 /// TypeScript `UIStoreActionListItemDelete` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UIStoreActionListItemDelete {
     pub type_: String,
     pub index: f64,
-}
-impl FromJs for UIStoreActionListItemDelete {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemDelete { type_: <String>::from_js(&support::field(v, "type"))?, index: <f64>::from_js(&support::field(v, "index"))? })
-    }
-}
-impl IntoJs for UIStoreActionListItemDelete {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("index", self.index.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UIStoreActionListItemDelete {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, index: f64) -> Self { UIStoreActionListItemDelete { type_, index, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemDelete { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.index == other.index } }
+impl FromJs for UIStoreActionListItemDelete {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemDelete { type_: <String>::from_js(&support::field(v, "type"))?, index: <f64>::from_js(&support::field(v, "index"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemDelete { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.index, &support::field(v, "index")) } }
+impl IntoJs for UIStoreActionListItemDelete {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.index, &support::field(&src.0, "index")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("index", self.index.into_js())])
+    }
 }
 
 /// TypeScript `UIStoreActionListItemMove` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UIStoreActionListItemMove {
     pub type_: String,
     pub from_index: f64,
     pub to_index: f64,
-}
-impl FromJs for UIStoreActionListItemMove {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemMove { type_: <String>::from_js(&support::field(v, "type"))?, from_index: <f64>::from_js(&support::field(v, "fromIndex"))?, to_index: <f64>::from_js(&support::field(v, "toIndex"))? })
-    }
-}
-impl IntoJs for UIStoreActionListItemMove {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("fromIndex", self.from_index.into_js()), ("toIndex", self.to_index.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UIStoreActionListItemMove {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, from_index: f64, to_index: f64) -> Self { UIStoreActionListItemMove { type_, from_index, to_index, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemMove { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.from_index == other.from_index && self.to_index == other.to_index } }
+impl FromJs for UIStoreActionListItemMove {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemMove { type_: <String>::from_js(&support::field(v, "type"))?, from_index: <f64>::from_js(&support::field(v, "fromIndex"))?, to_index: <f64>::from_js(&support::field(v, "toIndex"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemMove { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.from_index, &support::field(v, "fromIndex")) && support::SameJs::same_js(&self.to_index, &support::field(v, "toIndex")) } }
+impl IntoJs for UIStoreActionListItemMove {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.from_index, &support::field(&src.0, "fromIndex")) && support::SameJs::same_js(&self.to_index, &support::field(&src.0, "toIndex")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("fromIndex", self.from_index.into_js()), ("toIndex", self.to_index.into_js())])
+    }
 }
 
 /// TypeScript `UIStoreUpdaterData` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UIStoreUpdaterData {
     pub value: Option<Value>,
     pub internal: Option<Value>,
     pub valid: Option<Value>,
     pub meta: Option<Value>,
-}
-impl FromJs for UIStoreUpdaterData {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreUpdaterData { value: <Option<Value>>::from_js(&support::field(v, "value"))?, internal: <Option<Value>>::from_js(&support::field(v, "internal"))?, valid: <Option<Value>>::from_js(&support::field(v, "valid"))?, meta: <Option<Value>>::from_js(&support::field(v, "meta"))? })
-    }
-}
-impl IntoJs for UIStoreUpdaterData {
-    fn into_js(self) -> V { support::object(false, vec![("value", self.value.into_js()), ("internal", self.internal.into_js()), ("valid", self.valid.into_js()), ("meta", self.meta.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UIStoreUpdaterData {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(value: Option<Value>, internal: Option<Value>, valid: Option<Value>, meta: Option<Value>) -> Self { UIStoreUpdaterData { value, internal, valid, meta, _source: None } }
+}
+impl PartialEq for UIStoreUpdaterData { fn eq(&self, other: &Self) -> bool { self.value == other.value && self.internal == other.internal && self.valid == other.valid && self.meta == other.meta } }
+impl FromJs for UIStoreUpdaterData {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreUpdaterData { value: <Option<Value>>::from_js(&support::field(v, "value"))?, internal: <Option<Value>>::from_js(&support::field(v, "internal"))?, valid: <Option<Value>>::from_js(&support::field(v, "valid"))?, meta: <Option<Value>>::from_js(&support::field(v, "meta"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreUpdaterData { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal, &support::field(v, "internal")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.meta, &support::field(v, "meta")) } }
+impl IntoJs for UIStoreUpdaterData {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal, &support::field(&src.0, "internal")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.meta, &support::field(&src.0, "meta")), None => false };
+        support::object_from(&self._source, false, same, vec![("value", self.value.into_js()), ("internal", self.internal.into_js()), ("valid", self.valid.into_js()), ("meta", self.meta.into_js())])
+    }
 }
 
 /// TypeScript `UIStoreActionUpdate` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UIStoreActionUpdate {
     pub type_: String,
     pub updater: Value,
-}
-impl FromJs for UIStoreActionUpdate {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionUpdate { type_: <String>::from_js(&support::field(v, "type"))?, updater: <Value>::from_js(&support::field(v, "updater"))? })
-    }
-}
-impl IntoJs for UIStoreActionUpdate {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("updater", self.updater.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UIStoreActionUpdate {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, updater: Value) -> Self { UIStoreActionUpdate { type_, updater, _source: None } }
+}
+impl PartialEq for UIStoreActionUpdate { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.updater == other.updater } }
+impl FromJs for UIStoreActionUpdate {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionUpdate { type_: <String>::from_js(&support::field(v, "type"))?, updater: <Value>::from_js(&support::field(v, "updater"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionUpdate { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.updater, &support::field(v, "updater")) } }
+impl IntoJs for UIStoreActionUpdate {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.updater, &support::field(&src.0, "updater")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("updater", self.updater.into_js())])
+    }
 }
 
 /// TypeScript `UIStoreActionSet` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UIStoreActionSet {
     pub type_: String,
     pub data: UIStoreUpdaterData,
-}
-impl FromJs for UIStoreActionSet {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionSet { type_: <String>::from_js(&support::field(v, "type"))?, data: <UIStoreUpdaterData>::from_js(&support::field(v, "data"))? })
-    }
-}
-impl IntoJs for UIStoreActionSet {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("data", self.data.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UIStoreActionSet {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, data: UIStoreUpdaterData) -> Self { UIStoreActionSet { type_, data, _source: None } }
+}
+impl PartialEq for UIStoreActionSet { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.data == other.data } }
+impl FromJs for UIStoreActionSet {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionSet { type_: <String>::from_js(&support::field(v, "type"))?, data: <UIStoreUpdaterData>::from_js(&support::field(v, "data"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionSet { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.data, &support::field(v, "data")) } }
+impl IntoJs for UIStoreActionSet {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.data, &support::field(&src.0, "data")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("data", self.data.into_js())])
+    }
 }
 
 /// TypeScript `UIStoreActionDelete` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UIStoreActionDelete {
     pub type_: String,
-}
-impl FromJs for UIStoreActionDelete {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionDelete { type_: <String>::from_js(&support::field(v, "type"))? })
-    }
-}
-impl IntoJs for UIStoreActionDelete {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UIStoreActionDelete {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String) -> Self { UIStoreActionDelete { type_, _source: None } }
 }
+impl PartialEq for UIStoreActionDelete { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ } }
+impl FromJs for UIStoreActionDelete {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionDelete { type_: <String>::from_js(&support::field(v, "type"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionDelete { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) } }
+impl IntoJs for UIStoreActionDelete {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActions` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum UIStoreActions {
+    UIStoreActionListItemAddWithValue(UIStoreActionListItemAddWithValue),
+    UIStoreActionListItemAddWithSchema(UIStoreActionListItemAddWithSchema),
+    UIStoreActionListItemDelete(UIStoreActionListItemDelete),
+    UIStoreActionListItemMove(UIStoreActionListItemMove),
+    UIStoreActionUpdate(UIStoreActionUpdate),
+    UIStoreActionSet(UIStoreActionSet),
+    UIStoreActionDelete(UIStoreActionDelete),
+}
+impl FromJs for UIStoreActions {
+    fn from_js(v: &V) -> Result<Self> {
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-add") { return <UIStoreActionListItemAddWithValue>::from_js(v).map(UIStoreActions::UIStoreActionListItemAddWithValue); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-add") && !matches!(support::field(v, "schema"), V::Undef) { return <UIStoreActionListItemAddWithSchema>::from_js(v).map(UIStoreActions::UIStoreActionListItemAddWithSchema); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-delete") && !matches!(support::field(v, "index"), V::Undef) { return <UIStoreActionListItemDelete>::from_js(v).map(UIStoreActions::UIStoreActionListItemDelete); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-move") && !matches!(support::field(v, "fromIndex"), V::Undef) && !matches!(support::field(v, "toIndex"), V::Undef) { return <UIStoreActionListItemMove>::from_js(v).map(UIStoreActions::UIStoreActionListItemMove); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "update") && !matches!(support::field(v, "updater"), V::Undef) { return <UIStoreActionUpdate>::from_js(v).map(UIStoreActions::UIStoreActionUpdate); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "set") && !matches!(support::field(v, "data"), V::Undef) { return <UIStoreActionSet>::from_js(v).map(UIStoreActions::UIStoreActionSet); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "delete") { return <UIStoreActionDelete>::from_js(v).map(UIStoreActions::UIStoreActionDelete); }
+        Err(support::Error::wrong_type("one of UIStoreActionListItemAddWithValue, UIStoreActionListItemAddWithSchema, UIStoreActionListItemDelete, UIStoreActionListItemMove, UIStoreActionUpdate, UIStoreActionSet, UIStoreActionDelete", v))
+    }
+}
+impl IntoJs for UIStoreActions {
+    fn into_js(self) -> V { match self { UIStoreActions::UIStoreActionListItemAddWithValue(x) => x.into_js(), UIStoreActions::UIStoreActionListItemAddWithSchema(x) => x.into_js(), UIStoreActions::UIStoreActionListItemDelete(x) => x.into_js(), UIStoreActions::UIStoreActionListItemMove(x) => x.into_js(), UIStoreActions::UIStoreActionUpdate(x) => x.into_js(), UIStoreActions::UIStoreActionSet(x) => x.into_js(), UIStoreActions::UIStoreActionDelete(x) => x.into_js() } }
+}
+impl support::SameJs for UIStoreActions { fn same_js(&self, v: &V) -> bool { match self { UIStoreActions::UIStoreActionListItemAddWithValue(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemAddWithSchema(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemDelete(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemMove(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionUpdate(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionSet(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionDelete(x) => support::SameJs::same_js(x, v) } } }
 
 /// TypeScript `undefined` in the original: one of these.
 #[derive(Debug, Clone, PartialEq)]
-pub enum UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue {
-    UIStoreActionListItemAddWithValue(UIStoreActionListItemAddWithValue),
-    List(Vec<UIStoreActionListItemAddWithValue>),
+pub enum UIStoreActionsOrListOfUIStoreActions {
+    UIStoreActions(UIStoreActions),
+    List(Vec<UIStoreActions>),
 }
-impl FromJs for UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue {
+impl FromJs for UIStoreActionsOrListOfUIStoreActions {
     fn from_js(v: &V) -> Result<Self> {
-        if let Ok(x) = <UIStoreActionListItemAddWithValue>::from_js(v) { return Ok(UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue::UIStoreActionListItemAddWithValue(x)); }
-        if let Ok(x) = <Vec<UIStoreActionListItemAddWithValue>>::from_js(v) { return Ok(UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue::List(x)); }
-        Err(support::Error::wrong_type("one of UIStoreActionListItemAddWithValue, List", v))
+        if let Ok(x) = <UIStoreActions>::from_js(v) { return Ok(UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x)); }
+        if let Ok(x) = <Vec<UIStoreActions>>::from_js(v) { return Ok(UIStoreActionsOrListOfUIStoreActions::List(x)); }
+        Err(support::Error::wrong_type("one of UIStoreActions, List", v))
     }
 }
-impl IntoJs for UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue {
-    fn into_js(self) -> V { match self { UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue::UIStoreActionListItemAddWithValue(x) => x.into_js(), UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue::List(x) => x.into_js() } }
+impl IntoJs for UIStoreActionsOrListOfUIStoreActions {
+    fn into_js(self) -> V { match self { UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x) => x.into_js(), UIStoreActionsOrListOfUIStoreActions::List(x) => x.into_js() } }
+}
+impl support::SameJs for UIStoreActionsOrListOfUIStoreActions { fn same_js(&self, v: &V) -> bool { match self { UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x) => support::SameJs::same_js(x, v), UIStoreActionsOrListOfUIStoreActions::List(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `UIStoreProOptions` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreProOptions {
+    pub debounce_time: Option<Value>,
+    pub update_rate: Option<Value>,
+    pub initial_store: Option<UIStoreType>,
+    pub type_: String,
+    pub store_updater: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreProOptions {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(debounce_time: Option<Value>, update_rate: Option<Value>, initial_store: Option<UIStoreType>, type_: String, store_updater: Value) -> Self { UIStoreProOptions { debounce_time, update_rate, initial_store, type_, store_updater, _source: None } }
+}
+impl PartialEq for UIStoreProOptions { fn eq(&self, other: &Self) -> bool { self.debounce_time == other.debounce_time && self.update_rate == other.update_rate && self.initial_store == other.initial_store && self.type_ == other.type_ && self.store_updater == other.store_updater } }
+impl FromJs for UIStoreProOptions {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreProOptions { debounce_time: <Option<Value>>::from_js(&support::field(v, "debounceTime"))?, update_rate: <Option<Value>>::from_js(&support::field(v, "updateRate"))?, initial_store: <Option<UIStoreType>>::from_js(&support::field(v, "initialStore"))?, type_: <String>::from_js(&support::field(v, "type"))?, store_updater: <Value>::from_js(&support::field(v, "storeUpdater"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreProOptions { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.debounce_time, &support::field(v, "debounceTime")) && support::SameJs::same_js(&self.update_rate, &support::field(v, "updateRate")) && support::SameJs::same_js(&self.initial_store, &support::field(v, "initialStore")) && support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.store_updater, &support::field(v, "storeUpdater")) } }
+impl IntoJs for UIStoreProOptions {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.debounce_time, &support::field(&src.0, "debounceTime")) && support::SameJs::same_js(&self.update_rate, &support::field(&src.0, "updateRate")) && support::SameJs::same_js(&self.initial_store, &support::field(&src.0, "initialStore")) && support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.store_updater, &support::field(&src.0, "storeUpdater")), None => false };
+        support::object_from(&self._source, false, same, vec![("debounceTime", self.debounce_time.into_js()), ("updateRate", self.update_rate.into_js()), ("initialStore", self.initial_store.into_js()), ("type", self.type_.into_js()), ("storeUpdater", self.store_updater.into_js())])
+    }
 }
 
 /// TypeScript `UseStoreProResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UseStoreProResult {
     pub reset: Value,
     pub on_change: Value,
@@ -188,38 +466,54 @@ pub struct UseStoreProResult {
     pub undo_history: Value,
     pub store: Value,
     pub set_store: Value,
-}
-impl FromJs for UseStoreProResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UseStoreProResult { reset: <Value>::from_js(&support::field(v, "reset"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, redo_history: <Value>::from_js(&support::field(v, "redoHistory"))?, undo_history: <Value>::from_js(&support::field(v, "undoHistory"))?, store: <Value>::from_js(&support::field(v, "store"))?, set_store: <Value>::from_js(&support::field(v, "setStore"))? })
-    }
-}
-impl IntoJs for UseStoreProResult {
-    fn into_js(self) -> V { support::object(false, vec![("reset", self.reset.into_js()), ("onChange", self.on_change.into_js()), ("redoHistory", self.redo_history.into_js()), ("undoHistory", self.undo_history.into_js()), ("store", self.store.into_js()), ("setStore", self.set_store.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UseStoreProResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(reset: Value, on_change: Value, redo_history: Value, undo_history: Value, store: Value, set_store: Value) -> Self { UseStoreProResult { reset, on_change, redo_history, undo_history, store, set_store, _source: None } }
+}
+impl PartialEq for UseStoreProResult { fn eq(&self, other: &Self) -> bool { self.reset == other.reset && self.on_change == other.on_change && self.redo_history == other.redo_history && self.undo_history == other.undo_history && self.store == other.store && self.set_store == other.set_store } }
+impl FromJs for UseStoreProResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UseStoreProResult { reset: <Value>::from_js(&support::field(v, "reset"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, redo_history: <Value>::from_js(&support::field(v, "redoHistory"))?, undo_history: <Value>::from_js(&support::field(v, "undoHistory"))?, store: <Value>::from_js(&support::field(v, "store"))?, set_store: <Value>::from_js(&support::field(v, "setStore"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UseStoreProResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.reset, &support::field(v, "reset")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) && support::SameJs::same_js(&self.redo_history, &support::field(v, "redoHistory")) && support::SameJs::same_js(&self.undo_history, &support::field(v, "undoHistory")) && support::SameJs::same_js(&self.store, &support::field(v, "store")) && support::SameJs::same_js(&self.set_store, &support::field(v, "setStore")) } }
+impl IntoJs for UseStoreProResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.reset, &support::field(&src.0, "reset")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")) && support::SameJs::same_js(&self.redo_history, &support::field(&src.0, "redoHistory")) && support::SameJs::same_js(&self.undo_history, &support::field(&src.0, "undoHistory")) && support::SameJs::same_js(&self.store, &support::field(&src.0, "store")) && support::SameJs::same_js(&self.set_store, &support::field(&src.0, "setStore")), None => false };
+        support::object_from(&self._source, false, same, vec![("reset", self.reset.into_js()), ("onChange", self.on_change.into_js()), ("redoHistory", self.redo_history.into_js()), ("undoHistory", self.undo_history.into_js()), ("store", self.store.into_js()), ("setStore", self.set_store.into_js())])
+    }
 }
 
 /// Original declaration: `export declare const makeStorePro: (type: string, initialStore?: UIStoreType | undefined) => UIStoreProType;`
-pub fn make_store_pro(type_: &str, initial_store: Option<&Value>) -> Result<Value> {
-    support::call(model::p_UIStorePro_makeStorePro, vec![type_.into_js(), initial_store.into_js()])
+pub fn make_store_pro(type_: &str, initial_store: Option<UIStoreType>) -> Result<UIStoreProType> {
+    support::call(model::p_UIStorePro_makeStorePro, vec![type_.into_js(), initial_store.into_js()]).and_then(|v| <UIStoreProType>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const toHistory: (prevStore: UIStoreProType, index: number) => UIStoreProType;`
-pub fn to_history(prev_store: &Value, index: f64) -> Result<Value> {
-    support::call(model::p_UIStorePro_toHistory, vec![prev_store.into_js(), index.into_js()])
+pub fn to_history(prev_store: &UIStoreProType, index: f64) -> Result<UIStoreProType> {
+    support::call(model::p_UIStorePro_toHistory, vec![prev_store.clone().into_js(), index.into_js()]).and_then(|v| <UIStoreProType>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare class UIStorePro extends UIStoreProRecord { }`
-/// Makes an instance (`new UIStorePro(...args)`).
-pub fn new_ui_store_pro(args: &[Value]) -> Result<Value> {
-    let class = model::class("UIStorePro_UIStorePro_init").expect("class in the model");
-    support::run(|| crate::rt::class_new(class, &args.iter().map(|a| a.0.clone()).collect::<Vec<_>>()))
+/// An instance of the original's class `UIStorePro` (`new UIStorePro(...)`), its methods called as the original calls them.
+#[derive(Clone, Debug, PartialEq)]
+pub struct UIStorePro(pub Value);
+impl FromJs for UIStorePro { fn from_js(v: &V) -> Result<Self> { if crate::rt::is_instance(v, "UIStorePro_UIStorePro_init") { Ok(UIStorePro(Value(v.clone()))) } else { Err(support::Error::wrong_type("an instance of UIStorePro", v)) } } }
+impl IntoJs for UIStorePro { fn into_js(self) -> V { self.0.0 } }
+impl support::SameJs for UIStorePro { fn same_js(&self, v: &V) -> bool { crate::rt::same_value(&self.0.0, v) } }
+impl UIStorePro {
+    /// `new UIStorePro(...)`
+    pub fn new() -> Result<Self> {
+        support::run(|| crate::rt::class_new(model::class("UIStorePro_UIStorePro_init").expect("class in the model"), &vec![]))
+            .and_then(|v| <UIStorePro>::from_js(&v.0))
+    }
 }
 
 /// Original declaration: `export declare const useStorePro: ({ debounceTime, updateRate, type, initialStore, storeUpdater, }: UIStoreProOptions) => { reset: (type: string, initialStore?: UIStoreType) => void; onChange: onChangeHandler; redoHistory: redoHistory; undoHistory: undoHistory; store: UIStoreProType; setStore: setStorePro; };`
-pub fn use_store_pro(options: &Value) -> Result<UseStoreProResult> {
-    support::call(model::p_UIStorePro_useStorePro, vec![options.into_js()]).and_then(|v| <UseStoreProResult>::from_js(&v.0))
+pub fn use_store_pro(options: &UIStoreProOptions) -> Result<UseStoreProResult> {
+    support::call(model::p_UIStorePro_useStorePro, vec![options.clone().into_js()]).and_then(|v| <UseStoreProResult>::from_js(&v.0))
 }

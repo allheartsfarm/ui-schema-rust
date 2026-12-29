@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-runtime"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 description = "Unofficial: the runtime of ui-schema-rust, the translated UI Schema crates"
 license = "MIT"
@@ -18,15 +18,37 @@ regress = "0.12"
 ryu-js = "1"
 num-bigint = "0.4"
 num-traits = "0.2"
+serde = { version = "1", default-features = false }
 imbl = { version = "=7.1.0", optional = true }
-egui = { version = "=0.37.0", optional = true, default-features = false, features = ["default_fonts"] }
-egui-material3 = { package = "ui-schema-rust-egui-material3", path = "../ui-schema-rust-egui-material3", version = "0.37.1", optional = true, default-features = false, features = ["svg"] }
-ui-schema-rust-code-editor = { path = "../ui-schema-rust-code-editor", version = "0.3.1", optional = true }
+egui = { version = "0.37", optional = true, default-features = false, features = ["default_fonts", "serde"] }
+egui-material3 = { package = "ui-schema-rust-egui-material3", path = "../ui-schema-rust-egui-material3", version = "0.37.3", optional = true, default-features = false, features = ["svg"] }
+taffy = { version = "=0.17.0", optional = true, default-features = false, features = ["std", "taffy_tree", "flexbox", "grid", "block_layout", "content_size"] }
+skrifa = { version = "=0.44.0", optional = true, default-features = false, features = ["std"] }
+ui-schema-rust-code-editor = { path = "../ui-schema-rust-code-editor", version = "0.4.0", optional = true }
 
 [features]
-default = ["imbl"]
+default = ["imbl", "more-stack", "web-page"]
 imbl = ["dep:imbl"]
+# every process callable by its model id: hosts, the bridge's ao_call and tests that call a process by name turn it on
+by-name = []
+# a call at the thread's stack limit goes on in more stack (stacker), as deep as JavaScript goes; off: it throws RangeError there
+more-stack = ["dep:stacker"]
 ui-native = []
 ui-egui = ["ui-native", "dep:egui"]
 material3 = ["ui-egui", "dep:egui-material3"]
+# the egui web page layer (adapters/web_page.rs): real inputs over the canvas in a browser; leave it out for a wasm that runs outside a browser
+web-page = ["dep:wasm-bindgen", "dep:web-sys"]
+# leave the Material fonts out of the binary: the app fetches them and hands them to provide_fonts (a web app)
+fonts-as-files = ["egui-material3?/fonts-as-files"]
 code-editor = ["ui-egui", "dep:ui-schema-rust-code-editor"]
+# the translator's proof harness host (a WebAssembly import named "ao"); never on in an app
+proof-bridge = []
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# a web page's clock (Date.now) when no proof host answers (the app's WebAssembly imports nothing of ours), and the web page layer's bindings
+js-sys = "0.3"
+wasm-bindgen = { version = "0.2", optional = true }
+web-sys = { version = "0.3", optional = true, features = ["Window", "Document", "HtmlCanvasElement", "HtmlElement", "HtmlHeadElement", "HtmlInputElement", "HtmlTextAreaElement", "Element", "Node", "NodeList", "HtmlCollection", "CssStyleDeclaration", "DomRect", "Event", "EventTarget", "AddEventListenerOptions", "FocusEvent", "FocusOptions", "KeyboardEvent", "InputEvent", "CompositionEvent", "PointerEvent", "MouseEvent", "WheelEvent", "Touch", "TouchEvent", "TouchList", "VisualViewport", "Location"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+stacker = { version = "0.1", optional = true }

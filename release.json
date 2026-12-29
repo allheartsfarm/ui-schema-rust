@@ -23,6 +23,34 @@
       "types": {
         "ours": 6,
         "of": 6,
+        "any": 2,
+        "observed": [
+          {
+            "export": "resolvePointer",
+            "calls": 21,
+            "at": [
+              {
+                "at": 1,
+                "seen": [
+                  "object",
+                  "string"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "walkPointer",
+            "calls": 5,
+            "at": [
+              {
+                "at": 1,
+                "seen": [
+                  "object"
+                ]
+              }
+            ]
+          }
+        ],
         "why": {},
         "answers": {
           "checked": 55,
@@ -65,25 +93,163 @@
         "of": 96
       },
       "types": {
-        "ours": 28,
+        "ours": 42,
         "of": 42,
-        "why": {
-          "a union of value | num": 1,
-          "a map with keys that are not text": 4,
-          " not read as a type yet": 2,
-          "a union of struct | list | map | value": 2,
-          "a class: instances are Values (no Rust struct yet)": 2,
-          "Object not read as a type yet": 1,
-          "a union of map | value": 1,
-          "the reader left no type for this position": 1
-        },
+        "any": 12,
+        "observed": [
+          {
+            "export": "createMap",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "createOrderedMap",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "getSchemaTranslationRelative",
+            "calls": 0,
+            "at": []
+          },
+          {
+            "export": "isEqual",
+            "calls": 16,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null",
+                  "undefined",
+                  "map",
+                  "list"
+                ]
+              },
+              {
+                "at": 1,
+                "seen": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null",
+                  "undefined",
+                  "map",
+                  "list"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "isEqualObject",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              },
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "isEqualObjectContents",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              },
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "isImmutableDeep",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "isSomeSchema",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "resourceFromSchema",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "schemaTypeToDistinct",
+            "calls": 14,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "null",
+                  "undefined",
+                  "number",
+                  "string",
+                  "list"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "translatorRelative",
+            "calls": 0,
+            "at": []
+          },
+          {
+            "export": "walkBranch",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              }
+            ]
+          }
+        ],
+        "why": {},
         "answers": {
-          "checked": 71,
+          "checked": 108,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 300,
+        "ours": 285,
         "of": 400
       },
       "moduleImports": {
@@ -118,22 +284,246 @@
         "of": 132
       },
       "types": {
-        "ours": 42,
+        "ours": 55,
         "of": 55,
-        "why": {
-          "the reader left no type for this position": 1,
-          "a module-level value of any (no Rust type yet)": 1,
-          "Partial not read as a type yet": 1,
-          "a union of struct | list | map | value": 10
-        },
+        "any": 17,
+        "observed": [
+          {
+            "export": "checkValueExists",
+            "calls": 22,
+            "at": [
+              {
+                "at": 1,
+                "seen": [
+                  "string",
+                  "undefined",
+                  "number",
+                  "boolean",
+                  "list",
+                  "object"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "createRegister",
+            "calls": 0,
+            "at": []
+          },
+          {
+            "export": "getValueType",
+            "calls": 9,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "object",
+                  "list",
+                  "map"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "mergeSchemas",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "validateConst",
+            "calls": 15,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null",
+                  "object",
+                  "list"
+                ]
+              },
+              {
+                "at": 1,
+                "seen": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null",
+                  "object",
+                  "list"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "validateEmail",
+            "calls": 15,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "string"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "validateEnum",
+            "calls": 42,
+            "at": [
+              {
+                "at": 1,
+                "seen": [
+                  "string",
+                  "null",
+                  "number",
+                  "boolean",
+                  "list",
+                  "object",
+                  "map"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "validateMinMaxArray",
+            "calls": 0,
+            "at": [
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "validateMinMaxNumber",
+            "calls": 0,
+            "at": [
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "validateMinMaxObject",
+            "calls": 0,
+            "at": [
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "validateMinMaxString",
+            "calls": 0,
+            "at": [
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "validateMultipleOf",
+            "calls": 0,
+            "at": [
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "validateObject",
+            "calls": 0,
+            "at": [
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "validateOneOf",
+            "calls": 0,
+            "at": [
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "validatePattern",
+            "calls": 9,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "string",
+                  "number",
+                  "list"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "validateType",
+            "calls": 30,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "string",
+                  "undefined",
+                  "number",
+                  "null",
+                  "boolean",
+                  "list",
+                  "object",
+                  "map"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "validateTypes",
+            "calls": 13,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "string",
+                  "number",
+                  "undefined",
+                  "boolean",
+                  "null"
+                ]
+              }
+            ]
+          }
+        ],
+        "why": {},
         "answers": {
           "checked": 155,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 367,
-        "of": 504
+        "ours": 366,
+        "of": 507
       },
       "moduleImports": {
         "ours": 23,
@@ -167,19 +557,18 @@
         "of": 43
       },
       "types": {
-        "ours": 1,
+        "ours": 13,
         "of": 13,
-        "why": {
-          "a module-level value of any (no Rust type yet)": 6,
-          "a module-level value (no Rust type yet)": 6
-        },
+        "any": 0,
+        "observed": [],
+        "why": {},
         "answers": {
           "checked": 0,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 26,
+        "ours": 38,
         "of": 76
       },
       "moduleImports": {
@@ -197,12 +586,12 @@
       "package": "@ui-schema/react",
       "crate": "ui-schema-rust-engine",
       "tests": {
-        "ours": 190,
-        "of": 190
+        "ours": 254,
+        "of": 254
       },
       "exports": {
-        "ours": 115,
-        "of": 115,
+        "ours": 167,
+        "of": 167,
         "missing": []
       },
       "imports": {
@@ -214,36 +603,94 @@
         "of": 216
       },
       "types": {
-        "ours": 59,
+        "ours": 94,
         "of": 94,
-        "why": {
-          "intersection has no Rust form yet": 8,
-          "a map with keys that are not text": 4,
-          "RecordOf not read as a type yet": 1,
-          "a module-level value (no Rust type yet)": 3,
-          "a module-level value of P, WidgetPluginProps, ReactNode (no Rust type yet)": 2,
-          "MapOf not read as a type yet": 1,
-          "an inline object type": 2,
-          "a union of value | struct": 2,
-          "a module-level value of ObjectRendererProps, ReactNode (no Rust type yet)": 1,
-          "a module-level value of PPlugin, Omit, WidgetProps, Partial, Pick, unknown (no Rust type yet)": 1,
-          "a class: instances are Values (no Rust struct yet)": 2,
-          "a module-level value of SchemaResourceProviderProps (no Rust type yet)": 1,
-          "a module-level value of C, any, SchemaRootContext (no Rust type yet)": 1,
-          "a module-level value of UIStoreActions, UIStoreType, UIStoreUpdaterData (no Rust type yet)": 1,
-          "a module-level value of UIApiContextType (no Rust type yet)": 1,
-          "a module-level value of UIStoreTypeFactory (no Rust type yet)": 1,
-          "the reader left no type for this position": 1,
-          "a tuple": 1,
-          "SchemaRootContext['definitions'] not read as a type yet": 1
-        },
+        "any": 8,
+        "observed": [
+          {
+            "export": "handleIfElseThen",
+            "calls": 0,
+            "at": [
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "scopeUpdaterInternals",
+            "calls": 0,
+            "at": [
+              {
+                "at": 2,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "scopeUpdaterValidity",
+            "calls": 0,
+            "at": [
+              {
+                "at": 2,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "scopeUpdaterValues",
+            "calls": 0,
+            "at": [
+              {
+                "at": 2,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "shouldDeleteOnEmpty",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "updateStoreScope",
+            "calls": 0,
+            "at": [
+              {
+                "at": 3,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "useMemoObject",
+            "calls": 0,
+            "at": []
+          },
+          {
+            "export": "useSchemaCombine",
+            "calls": 0,
+            "at": [
+              {
+                "at": 2,
+                "seen": []
+              }
+            ]
+          }
+        ],
+        "why": {},
         "answers": {
           "checked": 0,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 646,
+        "ours": 660,
         "of": 851
       },
       "moduleImports": {
@@ -261,7 +708,7 @@
       "package": "@ui-schema/ds-material",
       "crate": "ui-schema-rust-ds-material",
       "tests": {
-        "ours": 51,
+        "ours": 68,
         "of": 68
       },
       "exports": {
@@ -278,37 +725,37 @@
         "of": 206
       },
       "types": {
-        "ours": 67,
+        "ours": 88,
         "of": 88,
-        "why": {
-          "a module-level value of WidgetProps, BindingTypeGeneric, MuiBindingComponents (no Rust type yet)": 1,
-          "a module-level value of WidgetProps, Omit, any, MuiBindingComponents, AccordionStackBaseProps, Validity (no Rust type yet)": 1,
-          "a module-level value of A, B, WP, WidgetOverride, Next, Omit (no Rust type yet)": 1,
-          "KeyboardEvent not read as a type yet": 1,
-          "a module-level value of P, WidgetProps (no Rust type yet)": 1,
-          "a module-level value of ComponentItemMore, ComponentItemPos, ComponentItem, ComponentFooter, Omit, any (no Rust type yet)": 1,
-          "a module-level value of ComponentPos, ComponentMore, GenericListItemProps (no Rust type yet)": 1,
-          "a module-level value of Omit, WidgetProps, A (no Rust type yet)": 2,
-          "a module-level value of WidgetProps (no Rust type yet)": 1,
-          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, ListButtonOverwrites, A (no Rust type yet)": 1,
-          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, ListButtonOverwrites (no Rust type yet)": 1,
-          "a module-level value of Pick, WidgetProps, BindingTypeGeneric, IconButtonProps, WithOnChange (no Rust type yet)": 1,
-          "a module-level value of TableContextType (no Rust type yet)": 1,
-          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, TableRendererExtractorProps, A (no Rust type yet)": 1,
-          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, WithOnChange, TableRendererBaseProps (no Rust type yet)": 1,
-          "a module-level value of WidgetProps, Omit, any, MuiBindingComponents, TableRendererExtractorProps (no Rust type yet)": 1,
-          "a module-level value of Omit, WidgetProps, any, MuiBindingComponents, UIMetaReadContextType, A (no Rust type yet)": 1,
-          "a module-level value of InputProps, Omit, any, unknown (no Rust type yet)": 1,
-          "a module-level value of Omit, any, unknown, P (no Rust type yet)": 1,
-          "intersection has no Rust form yet": 1
-        },
+        "any": 2,
+        "observed": [
+          {
+            "export": "convertStringToNumber",
+            "calls": 15,
+            "at": [
+              {
+                "at": 0,
+                "seen": [
+                  "string",
+                  "number"
+                ]
+              }
+            ]
+          },
+          {
+            "export": "WidgetChipsReadBase",
+            "calls": 0,
+            "at": []
+          }
+        ],
+        "why": {},
         "answers": {
           "checked": 14,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 1042,
+        "ours": 1035,
         "of": 1302
       },
       "moduleImports": {
@@ -343,19 +790,18 @@
         "of": 20
       },
       "types": {
-        "ours": 1,
+        "ours": 4,
         "of": 4,
-        "why": {
-          "RecordOf not read as a type yet": 2,
-          "a class: instances are Values (no Rust struct yet)": 1
-        },
+        "any": 0,
+        "observed": [],
+        "why": {},
         "answers": {
           "checked": 0,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 61,
+        "ours": 58,
         "of": 91
       },
       "moduleImports": {
@@ -390,20 +836,18 @@
         "of": 27
       },
       "types": {
-        "ours": 9,
+        "ours": 12,
         "of": 12,
-        "why": {
-          "a module-level value of K, DndIntentTypeY, DndIntentTypeX (no Rust type yet)": 1,
-          "a module-level value of KitDndProviderContextType, HTMLElement, ItemSpec (no Rust type yet)": 1,
-          "the reader left no type for this position": 1
-        },
+        "any": 0,
+        "observed": [],
+        "why": {},
         "answers": {
           "checked": 10,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 138,
+        "ours": 137,
         "of": 165
       },
       "moduleImports": {
@@ -440,6 +884,8 @@
       "types": {
         "ours": 3,
         "of": 3,
+        "any": 0,
+        "observed": [],
         "why": {},
         "answers": {
           "checked": 0,
@@ -482,24 +928,18 @@
         "of": 54
       },
       "types": {
-        "ours": 15,
+        "ours": 22,
         "of": 22,
-        "why": {
-          "a module-level value of C, HTMLElement, S, DragDropSpec, Omit, DraggableRendererProps (no Rust type yet)": 1,
-          "a module-level value of Omit, WidgetProps, any, DragDropBlockComponentsBinding, WithDndBlock (no Rust type yet)": 1,
-          "a module-level value of DragDropBlockContextType (no Rust type yet)": 1,
-          "a module-level value of WidgetProps, BindingTypeGeneric, DragDropBlockComponentsBinding (no Rust type yet)": 1,
-          "Omit not read as a type yet": 1,
-          "a module-level value of WidgetProps, WithOnChange, SortableListProps (no Rust type yet)": 1,
-          "a module-level value of C, HTMLElement, S, DragDropSpec, DndListItemComponentProps, DraggableRendererProps (no Rust type yet)": 1
-        },
+        "any": 0,
+        "observed": [],
+        "why": {},
         "answers": {
           "checked": 0,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 224,
+        "ours": 226,
         "of": 316
       },
       "moduleImports": {
@@ -534,22 +974,53 @@
         "of": 55
       },
       "types": {
-        "ours": 17,
+        "ours": 23,
         "of": 23,
-        "why": {
-          "a module-level value of ErrorFallbackProps, A, B, WP, WidgetOverride, Next (no Rust type yet)": 1,
-          "the reader left no type for this position": 1,
-          "a module-level value of Omit, WidgetProps, A (no Rust type yet)": 2,
-          "a module-level value (no Rust type yet)": 1,
-          "a module-level value of Omit, A (no Rust type yet)": 1
-        },
+        "any": 5,
+        "observed": [
+          {
+            "export": "convertStringToNumber",
+            "calls": 0,
+            "at": [
+              {
+                "at": 0,
+                "seen": []
+              },
+              {
+                "at": 1,
+                "seen": []
+              }
+            ]
+          },
+          {
+            "export": "OptionsCheck",
+            "calls": 0,
+            "at": []
+          },
+          {
+            "export": "OptionsRadio",
+            "calls": 0,
+            "at": []
+          },
+          {
+            "export": "Required",
+            "calls": 0,
+            "at": []
+          },
+          {
+            "export": "Select",
+            "calls": 0,
+            "at": []
+          }
+        ],
+        "why": {},
         "answers": {
           "checked": 0,
           "mismatch": []
         }
       },
       "modelTypes": {
-        "ours": 204,
+        "ours": 205,
         "of": 288
       },
       "moduleImports": {
@@ -584,8 +1055,8 @@
   ],
   "built": true,
   "packageCheck": "matches package.json",
-  "exports": 371,
-  "typed": 248,
+  "exports": 394,
+  "typed": 362,
   "tests": [
     {
       "package": "@ui-schema/json-pointer",
@@ -652,8 +1123,8 @@
     },
     {
       "package": "@ui-schema/react",
-      "cases": 190,
-      "tests": 190,
+      "cases": 254,
+      "tests": 254,
       "skipped": {},
       "recorded": {
         "calls": 1594,
@@ -768,7 +1239,7 @@
   ],
   "cargoTest": {
     "lib": {
-      "passed": 30,
+      "passed": 48,
       "failed": 0,
       "ignored": 3
     },
@@ -798,18 +1269,18 @@
       "ignored": 0
     },
     "ds_bootstrap_recorded": {
-      "passed": 321,
-      "failed": 16,
+      "passed": 337,
+      "failed": 0,
       "ignored": 0
     },
     "ds_material": {
-      "passed": 51,
-      "failed": 17,
+      "passed": 68,
+      "failed": 0,
       "ignored": 0
     },
     "ds_material_recorded": {
-      "passed": 258,
-      "failed": 65,
+      "passed": 323,
+      "failed": 0,
       "ignored": 0
     },
     "a11y": {
@@ -828,8 +1299,8 @@
       "ignored": 0
     },
     "button_text_color": {
-      "passed": 3,
-      "failed": 0,
+      "passed": 2,
+      "failed": 1,
       "ignored": 0
     },
     "buttons": {
@@ -1068,17 +1539,22 @@
       "ignored": 0
     },
     "engine": {
-      "passed": 190,
+      "passed": 254,
       "failed": 0,
       "ignored": 0
     },
     "engine_recorded": {
-      "passed": 148,
-      "failed": 2,
+      "passed": 150,
+      "failed": 0,
       "ignored": 0
     },
     "screens": {
       "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "validators": {
+      "passed": 1,
       "failed": 0,
       "ignored": 0
     },
@@ -1103,8 +1579,8 @@
       "ignored": 0
     },
     "kit_dnd_recorded": {
-      "passed": 64,
-      "failed": 29,
+      "passed": 93,
+      "failed": 0,
       "ignored": 0
     },
     "material_dnd": {
@@ -1113,8 +1589,8 @@
       "ignored": 0
     },
     "material_dnd_recorded": {
-      "passed": 39,
-      "failed": 2,
+      "passed": 41,
+      "failed": 0,
       "ignored": 0
     },
     "material_pickers": {
@@ -1143,5 +1619,94 @@
       "ignored": 0
     }
   },
-  "writerGaps": 0
+  "writerGaps": 0,
+  "realTypes": {
+    "ui-schema-rust-json-pointer": 5,
+    "ui-schema-rust": 54,
+    "ui-schema-rust-json-schema": 78,
+    "ui-schema-rust-dictionary": 31,
+    "ui-schema-rust-engine": 162,
+    "ui-schema-rust-ds-material": 173,
+    "ui-schema-rust-pro": 15,
+    "ui-schema-rust-kit-dnd": 24,
+    "ui-schema-rust-material-pickers": 12,
+    "ui-schema-rust-material-dnd": 44,
+    "ui-schema-rust-ds-bootstrap": 49
+  },
+  "limits": {
+    "web": {
+      "built": true,
+      "imports": {}
+    },
+    "recursion": [
+      {
+        "case": "plain schema answers",
+        "ok": true,
+        "answered": true,
+        "valid": true
+      },
+      {
+        "case": "schema refers to itself",
+        "ok": true,
+        "answered": false,
+        "threw": "validate: RangeError: Maximum call stack size exceeded"
+      },
+      {
+        "case": "two definitions refer to each other",
+        "ok": true,
+        "answered": false,
+        "threw": "validate: RangeError: Maximum call stack size exceeded"
+      },
+      {
+        "case": "data nested 1,000 deep",
+        "ok": true,
+        "answered": false,
+        "threw": "validate: RangeError: Maximum call stack size exceeded"
+      },
+      {
+        "case": "JSON nested 100,000 deep",
+        "ok": true,
+        "answered": false,
+        "threw": "parse value: SyntaxError: JSON nested deeper than 7902 levels (the most this thread's stack holds)"
+      }
+    ],
+    "forms": {
+      "left": {
+        "values": {
+          "name": "Annie"
+        },
+        "errors": [],
+        "shown": [
+          "Annie"
+        ]
+      },
+      "right": {
+        "values": {
+          "city": "Romex",
+          "zip": "12"
+        },
+        "errors": [
+          "/zip pattern-not-matching"
+        ],
+        "shown": [
+          "Romex",
+          "12"
+        ]
+      },
+      "problems": []
+    },
+    "failed": [],
+    "allFeatures": true,
+    "ports": {
+      "ids": 207,
+      "unanswered": [],
+      "ended": null
+    }
+  },
+  "semver": {
+    "baseline": "0.3.1",
+    "version": "0.4.0",
+    "bumped": true,
+    "breaking": 50
+  }
 }

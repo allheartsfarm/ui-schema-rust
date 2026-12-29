@@ -37,7 +37,12 @@ pub struct Computed {
     pub root_font_size: f64,
     /// custom properties (--name: value), inherited, in declaration order
     pub vars: Vec<(String, String)>,
+    /// the properties read as text only (box-sizing, transform, pointer-events, cursor, content, user-select ...), in
+    /// declaration order; the inherited ones (`INHERITED_OTHER`) pass to children
+    pub other: Vec<(String, String)>,
 }
+/// the text-only properties a child inherits
+pub const INHERITED_OTHER: &[&str] = &["cursor", "pointer-events", "user-select", "-webkit-user-select", "writing-mode", "direction", "font-family", "word-break", "overflow-wrap", "text-overflow", "list-style-type"];
 #[derive(Clone, Debug, PartialEq)]
 pub enum LineHeight { Normal, Factor(f64), Px(f64) }
 
@@ -56,7 +61,7 @@ impl Computed {
             radius: [Len::Px(0.0), Len::Px(0.0), Len::Px(0.0), Len::Px(0.0)],
             font_size: root, font_weight: 400.0, font_style: s("normal"), line_height: LineHeight::Normal, letter_spacing: Len::Normal,
             text_align: s("start"), text_transform: s("none"), text_decoration_line: s("none"), white_space: s("normal"), overflow_x: s("visible"), overflow_y: s("visible"),
-            root_font_size: root, vars: vec![],
+            root_font_size: root, vars: vec![], other: vec![],
         }
     }
     /// a child's starting values: the inherited properties from this one, the rest initial
@@ -64,6 +69,7 @@ impl Computed {
         let mut c = Computed::root(self.root_font_size);
         c.visibility = self.visibility.clone(); c.color = self.color; c.font_size = self.font_size; c.font_weight = self.font_weight; c.font_style = self.font_style.clone();
         c.vars = self.vars.clone();
+        c.other = self.other.iter().filter(|(k, _)| INHERITED_OTHER.contains(&k.as_str())).cloned().collect();
         c.line_height = self.line_height.clone(); c.letter_spacing = self.letter_spacing.clone(); c.text_align = self.text_align.clone(); c.text_transform = self.text_transform.clone(); c.white_space = self.white_space.clone();
         c
     }
@@ -126,6 +132,23 @@ fn top_level_commas(v: &str) -> Vec<String> {
     for c in v.chars() { match c { '(' => { depth += 1; cur.push(c); } ')' => { depth -= 1; cur.push(c); } ',' if depth == 0 => out.push(std::mem::take(&mut cur)), _ => cur.push(c) } }
     out.push(cur);
     out
+}
+/// a unitless calc() (z-index: calc(var(--layer) - 2) once its var() is in): + - * / and brackets, the usual precedence
+pub fn calc_number(t: &str) -> Option<f64> {
+    let t = t.trim();
+    let inner = t.strip_prefix("calc(")?.strip_suffix(')')?;
+    let toks: Vec<char> = inner.chars().filter(|c| !c.is_whitespace()).collect();
+    fn sum(t: &[char], i: &mut usize) -> Option<f64> { let mut v = prod(t, i)?; while *i < t.len() && (t[*i] == '+' || t[*i] == '-') { let op = t[*i]; *i += 1; let r = prod(t, i)?; v = if op == '+' { v + r } else { v - r }; } Some(v) }
+    fn prod(t: &[char], i: &mut usize) -> Option<f64> { let mut v = atom(t, i)?; while *i < t.len() && (t[*i] == '*' || t[*i] == '/') { let op = t[*i]; *i += 1; let r = atom(t, i)?; v = if op == '*' { v * r } else { v / r }; } Some(v) }
+    fn atom(t: &[char], i: &mut usize) -> Option<f64> {
+        if *i < t.len() && t[*i] == '(' { *i += 1; let v = sum(t, i)?; if *i < t.len() && t[*i] == ')' { *i += 1; } return Some(v); }
+        if t[*i..].starts_with(&['c', 'a', 'l', 'c', '(']) { *i += 4; return atom(t, i); }
+        let st = *i; if *i < t.len() && t[*i] == '-' { *i += 1; }
+        while *i < t.len() && (t[*i].is_ascii_digit() || t[*i] == '.') { *i += 1; }
+        t[st..*i].iter().collect::<String>().parse().ok()
+    }
+    let mut i = 0; let v = sum(&toks, &mut i)?;
+    (i == toks.len() && v.is_finite()).then_some(v)
 }
 fn num(t: &str) -> Option<f64> { let t = t.trim(); if t.is_empty() { return None; } t.parse::<f64>().ok().filter(|x| x.is_finite()) }
 fn split_unit(t: &str) -> Option<(f64, String)> {
@@ -268,7 +291,27 @@ pub fn substitute(v: &str, vars: &[(String, String)], depth: usize) -> Option<St
     substitute(&format!("{}{}{}", &v[..at], value, &v[end + 1..]), vars, depth + 1)
 }
 
+/// a flow-relative property as its physical one in horizontal left-to-right writing (margin-inline-end -> margin-right);
+/// the two-value logical shorthands (margin-inline: a b) are split by `apply`
+fn physical(p: &str) -> String {
+    for (logical, a, b) in [("-inline-start", "-left", ""), ("-inline-end", "-right", ""), ("-block-start", "-top", ""), ("-block-end", "-bottom", "")] {
+        let _ = b;
+        if let Some(head) = p.strip_suffix(logical) { return format!("{head}{a}"); }
+        // border-inline-start-width -> border-left-width
+        if let Some(at) = p.find(logical) { return format!("{}{}{}", &p[..at], a, &p[at + logical.len()..]); }
+    }
+    match p { "inset-inline-start" => "left".into(), "inset-inline-end" => "right".into(), "inset-block-start" => "top".into(), "inset-block-end" => "bottom".into(),
+        "inline-size" => "width".into(), "block-size" => "height".into(), "min-inline-size" => "min-width".into(), "min-block-size" => "min-height".into(), "max-inline-size" => "max-width".into(), "max-block-size" => "max-height".into(), _ => p.to_string() }
+}
+
 fn apply(c: &mut Computed, parent: &Computed, p: &str, v: &str) {
+    let physical_name = physical(p);
+    let p = physical_name.as_str();
+    let p = match p { "inset-left" => "left", "inset-right" => "right", "inset-top" => "top", "inset-bottom" => "bottom", x => x };
+    // the logical pair shorthands: margin-inline: start end, padding-block: start end, inset-inline ...
+    for (short, a, b) in [("margin-inline", "margin-left", "margin-right"), ("margin-block", "margin-top", "margin-bottom"), ("padding-inline", "padding-left", "padding-right"), ("padding-block", "padding-top", "padding-bottom"), ("inset-inline", "left", "right"), ("inset-block", "top", "bottom")] {
+        if p == short { let w = words(v); let (x, y) = match w.as_slice() { [x] => (x.clone(), x.clone()), [x, y, ..] => (x.clone(), y.clone()), _ => return }; apply(c, parent, a, &x); apply(c, parent, b, &y); return; }
+    }
     let (em, rem) = (c.font_size, c.root_font_size);
     let lv = v.trim().to_ascii_lowercase();
     let kw = lv.as_str();
@@ -290,6 +333,19 @@ fn apply(c: &mut Computed, parent: &Computed, p: &str, v: &str) {
             *c = fresh;
         },
         "display" => c.display = kw.to_string(),
+        // font: [style] [variant] [weight] size[/line-height] family (a system font keyword leaves the values as they are)
+        "font" => {
+            let w = words(v.trim());
+            if let Some(at) = w.iter().position(|t| { let t = t.split('/').next().unwrap_or(""); length(t, parent.font_size, rem).is_some() || matches!(t.to_ascii_lowercase().as_str(), "small" | "medium" | "large" | "x-small" | "x-large" | "xx-small" | "xx-large" | "smaller" | "larger") }) {
+                c.font_style = "normal".into(); c.font_weight = 400.0; c.line_height = LineHeight::Normal;
+                for t in &w[..at] { let t = t.to_ascii_lowercase(); match t.as_str() { "italic" | "oblique" => c.font_style = t, "normal" | "small-caps" => {} _ => apply(c, parent, "font-weight", &t) } }
+                let (size, lh) = match w[at].split_once('/') { Some((a, b)) => (a.to_string(), Some(b.to_string())), None => (w[at].clone(), None) };
+                apply(c, parent, "font-size", &size);
+                if let Some(lh) = lh { apply(c, parent, "line-height", &lh); }
+                let family = w[at + 1..].join(" ");
+                if !family.is_empty() { c.other.retain(|(k, _)| k != "font-family"); c.other.push(("font-family".into(), family)); }
+            }
+        }
         "visibility" => c.visibility = kw.to_string(),
         "position" => c.position = kw.to_string(),
         "flex-direction" => c.flex_direction = kw.to_string(),
@@ -324,7 +380,7 @@ fn apply(c: &mut Computed, parent: &Computed, p: &str, v: &str) {
         "min-height" => if let Some(l) = len(kw) { c.min_height = l },
         "max-width" => if let Some(l) = len(kw) { c.max_width = l },
         "max-height" => if let Some(l) = len(kw) { c.max_height = l },
-        "z-index" => c.z_index = if kw == "auto" { None } else { num(kw).map(|n| n as i64) },
+        "z-index" => c.z_index = if kw == "auto" { None } else { num(kw).or_else(|| calc_number(kw)).map(|n| n.round() as i64) },
         "color" => if let Some(x) = colour(kw, parent.color) { c.color = x },
         "background-color" => if let Some(x) = colour(kw, c.color) { c.background = x },
         "background" => {
@@ -382,6 +438,7 @@ fn apply(c: &mut Computed, parent: &Computed, p: &str, v: &str) {
             else if let Some(rest) = p.strip_prefix("border-").and_then(|r| r.strip_suffix("-width")) { if let Some(i) = side(rest) { w(c, i); } }
             else if let Some(rest) = p.strip_prefix("border-").and_then(|r| r.strip_suffix("-style")) { if let Some(i) = side(rest) { c.border_style[i] = kw.to_string(); } }
             else if let Some(rest) = p.strip_prefix("border-").and_then(|r| r.strip_suffix("-color")) { if let Some(i) = side(rest) { c.border_color[i] = if kw == "currentcolor" { None } else { colour(kw, c.color) }; } }
+            else { c.other.retain(|(k, _)| k != p); c.other.push((p.to_string(), v.trim().to_string())); }
         }
     }
 }

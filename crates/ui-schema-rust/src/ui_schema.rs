@@ -8,27 +8,28 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
-/// TypeScript `undefined` in the original: one of these.
+/// TypeScript `tt` in the original: one of these.
 #[derive(Debug, Clone, PartialEq)]
-pub enum TextOrNumberOrBool {
+pub enum Tt {
     Text(String),
-    Number(f64),
     Bool(bool),
+    Number(f64),
 }
-impl FromJs for TextOrNumberOrBool {
+impl FromJs for Tt {
     fn from_js(v: &V) -> Result<Self> {
-        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrNumberOrBool::Text(x)); }
-        if let Ok(x) = <f64>::from_js(v) { return Ok(TextOrNumberOrBool::Number(x)); }
-        if let Ok(x) = <bool>::from_js(v) { return Ok(TextOrNumberOrBool::Bool(x)); }
-        Err(support::Error::wrong_type("one of Text, Number, Bool", v))
+        if let Ok(x) = <String>::from_js(v) { return Ok(Tt::Text(x)); }
+        if let Ok(x) = <bool>::from_js(v) { return Ok(Tt::Bool(x)); }
+        if let Ok(x) = <f64>::from_js(v) { return Ok(Tt::Number(x)); }
+        Err(support::Error::wrong_type("one of Text, Bool, Number", v))
     }
 }
-impl IntoJs for TextOrNumberOrBool {
-    fn into_js(self) -> V { match self { TextOrNumberOrBool::Text(x) => x.into_js(), TextOrNumberOrBool::Number(x) => x.into_js(), TextOrNumberOrBool::Bool(x) => x.into_js() } }
+impl IntoJs for Tt {
+    fn into_js(self) -> V { match self { Tt::Text(x) => x.into_js(), Tt::Bool(x) => x.into_js(), Tt::Number(x) => x.into_js() } }
 }
+impl support::SameJs for Tt { fn same_js(&self, v: &V) -> bool { match self { Tt::Text(x) => support::SameJs::same_js(x, v), Tt::Bool(x) => support::SameJs::same_js(x, v), Tt::Number(x) => support::SameJs::same_js(x, v) } } }
 
 /// TypeScript `BranchType` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct BranchType {
     pub type_: Option<String>,
     pub value: Option<Value>,
@@ -40,58 +41,109 @@ pub struct BranchType {
     pub canonical: Option<Value>,
     pub children: Option<support::Map<Value>>,
     pub reference: Option<Value>,
-}
-impl FromJs for BranchType {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(BranchType { type_: <Option<String>>::from_js(&support::field(v, "type"))?, value: <Option<Value>>::from_js(&support::field(v, "value"))?, ancestor: <Option<Value>>::from_js(&support::field(v, "ancestor"))?, dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, location: <Vec<Key>>::from_js(&support::field(v, "location"))?, instance_location: <Vec<Value>>::from_js(&support::field(v, "instanceLocation"))?, root: <Value>::from_js(&support::field(v, "root"))?, canonical: <Option<Value>>::from_js(&support::field(v, "canonical"))?, children: <Option<support::Map<Value>>>::from_js(&support::field(v, "children"))?, reference: <Option<Value>>::from_js(&support::field(v, "reference"))? })
-    }
-}
-impl IntoJs for BranchType {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("value", self.value.into_js()), ("ancestor", self.ancestor.into_js()), ("dialect", self.dialect.into_js()), ("location", self.location.into_js()), ("instanceLocation", self.instance_location.into_js()), ("root", self.root.into_js()), ("canonical", self.canonical.into_js()), ("children", self.children.into_js()), ("reference", self.reference.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl BranchType {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(type_: Option<String>, value: Option<Value>, ancestor: Option<Value>, dialect: Option<String>, location: Vec<Key>, instance_location: Vec<Value>, root: Value, canonical: Option<Value>, children: Option<support::Map<Value>>, reference: Option<Value>) -> Self { BranchType { type_, value, ancestor, dialect, location, instance_location, root, canonical, children, reference, _source: None } }
+}
+impl PartialEq for BranchType { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.value == other.value && self.ancestor == other.ancestor && self.dialect == other.dialect && self.location == other.location && self.instance_location == other.instance_location && self.root == other.root && self.canonical == other.canonical && self.children == other.children && self.reference == other.reference } }
+impl FromJs for BranchType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(BranchType { type_: <Option<String>>::from_js(&support::field(v, "type"))?, value: <Option<Value>>::from_js(&support::field(v, "value"))?, ancestor: <Option<Value>>::from_js(&support::field(v, "ancestor"))?, dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, location: <Vec<Key>>::from_js(&support::field(v, "location"))?, instance_location: <Vec<Value>>::from_js(&support::field(v, "instanceLocation"))?, root: <Value>::from_js(&support::field(v, "root"))?, canonical: <Option<Value>>::from_js(&support::field(v, "canonical"))?, children: <Option<support::Map<Value>>>::from_js(&support::field(v, "children"))?, reference: <Option<Value>>::from_js(&support::field(v, "reference"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for BranchType { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.ancestor, &support::field(v, "ancestor")) && support::SameJs::same_js(&self.dialect, &support::field(v, "dialect")) && support::SameJs::same_js(&self.location, &support::field(v, "location")) && support::SameJs::same_js(&self.instance_location, &support::field(v, "instanceLocation")) && support::SameJs::same_js(&self.root, &support::field(v, "root")) && support::SameJs::same_js(&self.canonical, &support::field(v, "canonical")) && support::SameJs::same_js(&self.children, &support::field(v, "children")) && support::SameJs::same_js(&self.reference, &support::field(v, "reference")) } }
+impl IntoJs for BranchType {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.ancestor, &support::field(&src.0, "ancestor")) && support::SameJs::same_js(&self.dialect, &support::field(&src.0, "dialect")) && support::SameJs::same_js(&self.location, &support::field(&src.0, "location")) && support::SameJs::same_js(&self.instance_location, &support::field(&src.0, "instanceLocation")) && support::SameJs::same_js(&self.root, &support::field(&src.0, "root")) && support::SameJs::same_js(&self.canonical, &support::field(&src.0, "canonical")) && support::SameJs::same_js(&self.children, &support::field(&src.0, "children")) && support::SameJs::same_js(&self.reference, &support::field(&src.0, "reference")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("value", self.value.into_js()), ("ancestor", self.ancestor.into_js()), ("dialect", self.dialect.into_js()), ("location", self.location.into_js()), ("instanceLocation", self.instance_location.into_js()), ("root", self.root.into_js()), ("canonical", self.canonical.into_js()), ("children", self.children.into_js()), ("reference", self.reference.into_js())])
+    }
+}
+
+/// TypeScript `GetFieldsOptionsResourceFindRefResult` in the original.
+#[derive(Debug, Clone)]
+pub struct GetFieldsOptionsResourceFindRefResult {
+    pub value: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl GetFieldsOptionsResourceFindRefResult {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(value: Value) -> Self { GetFieldsOptionsResourceFindRefResult { value, _source: None } }
+}
+impl PartialEq for GetFieldsOptionsResourceFindRefResult { fn eq(&self, other: &Self) -> bool { self.value == other.value } }
+impl FromJs for GetFieldsOptionsResourceFindRefResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GetFieldsOptionsResourceFindRefResult { value: <Value>::from_js(&support::field(v, "value"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for GetFieldsOptionsResourceFindRefResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.value, &support::field(v, "value")) } }
+impl IntoJs for GetFieldsOptionsResourceFindRefResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.value, &support::field(&src.0, "value")), None => false };
+        support::object_from(&self._source, false, same, vec![("value", self.value.into_js())])
+    }
 }
 
 /// TypeScript `GetFieldsOptionsResource` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct GetFieldsOptionsResource {
     pub find_ref: Value,
-}
-impl FromJs for GetFieldsOptionsResource {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(GetFieldsOptionsResource { find_ref: <Value>::from_js(&support::field(v, "findRef"))? })
-    }
-}
-impl IntoJs for GetFieldsOptionsResource {
-    fn into_js(self) -> V { support::object(false, vec![("findRef", self.find_ref.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl GetFieldsOptionsResource {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(find_ref: Value) -> Self { GetFieldsOptionsResource { find_ref, _source: None } }
+}
+impl PartialEq for GetFieldsOptionsResource { fn eq(&self, other: &Self) -> bool { self.find_ref == other.find_ref } }
+impl FromJs for GetFieldsOptionsResource {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GetFieldsOptionsResource { find_ref: <Value>::from_js(&support::field(v, "findRef"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for GetFieldsOptionsResource { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.find_ref, &support::field(v, "findRef")) } }
+impl IntoJs for GetFieldsOptionsResource {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.find_ref, &support::field(&src.0, "findRef")), None => false };
+        support::object_from(&self._source, false, same, vec![("findRef", self.find_ref.into_js())])
+    }
 }
 
 /// TypeScript `GetFieldsOptions` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct GetFieldsOptions {
     pub resource: Option<GetFieldsOptionsResource>,
-}
-impl FromJs for GetFieldsOptions {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(GetFieldsOptions { resource: <Option<GetFieldsOptionsResource>>::from_js(&support::field(v, "resource"))? })
-    }
-}
-impl IntoJs for GetFieldsOptions {
-    fn into_js(self) -> V { support::object(false, vec![("resource", self.resource.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl GetFieldsOptions {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(resource: Option<GetFieldsOptionsResource>) -> Self { GetFieldsOptions { resource, _source: None } }
+}
+impl PartialEq for GetFieldsOptions { fn eq(&self, other: &Self) -> bool { self.resource == other.resource } }
+impl FromJs for GetFieldsOptions {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GetFieldsOptions { resource: <Option<GetFieldsOptionsResource>>::from_js(&support::field(v, "resource"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for GetFieldsOptions { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.resource, &support::field(v, "resource")) } }
+impl IntoJs for GetFieldsOptions {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.resource, &support::field(&src.0, "resource")), None => false };
+        support::object_from(&self._source, false, same, vec![("resource", self.resource.into_js())])
+    }
 }
 
 /// TypeScript `SomeSchema` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct SomeSchema {
     pub size: f64,
     pub set: Value,
@@ -129,7 +181,7 @@ pub struct SomeSchema {
     pub to_json: Value,
     pub to_array: Value,
     pub to_seq: Value,
-    pub ___iterator_162: Value,
+    pub symbol_iterator: Value,
     pub equals: Value,
     pub hash_code: Value,
     pub get: Value,
@@ -157,310 +209,495 @@ pub struct SomeSchema {
     pub value_seq: Value,
     pub entry_seq: Value,
     pub filter_not: Value,
-}
-impl FromJs for SomeSchema {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(SomeSchema { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge_with: <Value>::from_js(&support::field(v, "mergeWith"))?, merge_deep: <Value>::from_js(&support::field(v, "mergeDeep"))?, map: <Value>::from_js(&support::field(v, "map"))?, map_keys: <Value>::from_js(&support::field(v, "mapKeys"))?, map_entries: <Value>::from_js(&support::field(v, "mapEntries"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, flip: <Value>::from_js(&support::field(v, "flip"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, delete_all: <Value>::from_js(&support::field(v, "deleteAll"))?, remove_all: <Value>::from_js(&support::field(v, "removeAll"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, update: <Value>::from_js(&support::field(v, "update"))?, merge_deep_with: <Value>::from_js(&support::field(v, "mergeDeepWith"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, sort: <Value>::from_js(&support::field(v, "sort"))?, sort_by: <Value>::from_js(&support::field(v, "sortBy"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, ___iterator_162: <Value>::from_js(&support::field(v, "__@iterator@162"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, get: <Value>::from_js(&support::field(v, "get"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, to_set_seq: <Value>::from_js(&support::field(v, "toSetSeq"))?, keys: <Value>::from_js(&support::field(v, "keys"))?, values: <Value>::from_js(&support::field(v, "values"))?, entries: <Value>::from_js(&support::field(v, "entries"))?, key_seq: <Value>::from_js(&support::field(v, "keySeq"))?, value_seq: <Value>::from_js(&support::field(v, "valueSeq"))?, entry_seq: <Value>::from_js(&support::field(v, "entrySeq"))?, filter_not: <Value>::from_js(&support::field(v, "filterNot"))? })
-    }
-}
-impl IntoJs for SomeSchema {
-    fn into_js(self) -> V { support::object(false, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("merge", self.merge.into_js()), ("concat", self.concat.into_js()), ("mergeWith", self.merge_with.into_js()), ("mergeDeep", self.merge_deep.into_js()), ("map", self.map.into_js()), ("mapKeys", self.map_keys.into_js()), ("mapEntries", self.map_entries.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("flip", self.flip.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("deleteAll", self.delete_all.into_js()), ("removeAll", self.remove_all.into_js()), ("clear", self.clear.into_js()), ("update", self.update.into_js()), ("mergeDeepWith", self.merge_deep_with.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("sort", self.sort.into_js()), ("sortBy", self.sort_by.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("toSeq", self.to_seq.into_js()), ("__@iterator@162", self.___iterator_162.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("get", self.get.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js()), ("toSetSeq", self.to_set_seq.into_js()), ("keys", self.keys.into_js()), ("values", self.values.into_js()), ("entries", self.entries.into_js()), ("keySeq", self.key_seq.into_js()), ("valueSeq", self.value_seq.into_js()), ("entrySeq", self.entry_seq.into_js()), ("filterNot", self.filter_not.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl SomeSchema {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(size: f64, set: Value, merge: Value, concat: Value, merge_with: Value, merge_deep: Value, map: Value, map_keys: Value, map_entries: Value, flat_map: Value, filter: Value, partition: Value, flip: Value, delete: Value, remove: Value, delete_all: Value, remove_all: Value, clear: Value, update: Value, merge_deep_with: Value, set_in: Value, delete_in: Value, remove_in: Value, update_in: Value, merge_in: Value, merge_deep_in: Value, with_mutations: Value, as_mutable: Value, was_altered: Value, as_immutable: Value, sort: Value, sort_by: Value, to_js: Value, to_json: Value, to_array: Value, to_seq: Value, symbol_iterator: Value, equals: Value, hash_code: Value, get: Value, has: Value, includes: Value, contains: Value, first: Value, last: Value, get_in: Value, has_in: Value, to_object: Value, to_map: Value, to_ordered_map: Value, to_set: Value, to_ordered_set: Value, to_list: Value, to_stack: Value, to_keyed_seq: Value, to_indexed_seq: Value, to_set_seq: Value, keys: Value, values: Value, entries: Value, key_seq: Value, value_seq: Value, entry_seq: Value, filter_not: Value) -> Self { SomeSchema { size, set, merge, concat, merge_with, merge_deep, map, map_keys, map_entries, flat_map, filter, partition, flip, delete, remove, delete_all, remove_all, clear, update, merge_deep_with, set_in, delete_in, remove_in, update_in, merge_in, merge_deep_in, with_mutations, as_mutable, was_altered, as_immutable, sort, sort_by, to_js, to_json, to_array, to_seq, symbol_iterator, equals, hash_code, get, has, includes, contains, first, last, get_in, has_in, to_object, to_map, to_ordered_map, to_set, to_ordered_set, to_list, to_stack, to_keyed_seq, to_indexed_seq, to_set_seq, keys, values, entries, key_seq, value_seq, entry_seq, filter_not, _source: None } }
+}
+impl PartialEq for SomeSchema { fn eq(&self, other: &Self) -> bool { self.size == other.size && self.set == other.set && self.merge == other.merge && self.concat == other.concat && self.merge_with == other.merge_with && self.merge_deep == other.merge_deep && self.map == other.map && self.map_keys == other.map_keys && self.map_entries == other.map_entries && self.flat_map == other.flat_map && self.filter == other.filter && self.partition == other.partition && self.flip == other.flip && self.delete == other.delete && self.remove == other.remove && self.delete_all == other.delete_all && self.remove_all == other.remove_all && self.clear == other.clear && self.update == other.update && self.merge_deep_with == other.merge_deep_with && self.set_in == other.set_in && self.delete_in == other.delete_in && self.remove_in == other.remove_in && self.update_in == other.update_in && self.merge_in == other.merge_in && self.merge_deep_in == other.merge_deep_in && self.with_mutations == other.with_mutations && self.as_mutable == other.as_mutable && self.was_altered == other.was_altered && self.as_immutable == other.as_immutable && self.sort == other.sort && self.sort_by == other.sort_by && self.to_js == other.to_js && self.to_json == other.to_json && self.to_array == other.to_array && self.to_seq == other.to_seq && self.symbol_iterator == other.symbol_iterator && self.equals == other.equals && self.hash_code == other.hash_code && self.get == other.get && self.has == other.has && self.includes == other.includes && self.contains == other.contains && self.first == other.first && self.last == other.last && self.get_in == other.get_in && self.has_in == other.has_in && self.to_object == other.to_object && self.to_map == other.to_map && self.to_ordered_map == other.to_ordered_map && self.to_set == other.to_set && self.to_ordered_set == other.to_ordered_set && self.to_list == other.to_list && self.to_stack == other.to_stack && self.to_keyed_seq == other.to_keyed_seq && self.to_indexed_seq == other.to_indexed_seq && self.to_set_seq == other.to_set_seq && self.keys == other.keys && self.values == other.values && self.entries == other.entries && self.key_seq == other.key_seq && self.value_seq == other.value_seq && self.entry_seq == other.entry_seq && self.filter_not == other.filter_not } }
+impl FromJs for SomeSchema {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SomeSchema { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge_with: <Value>::from_js(&support::field(v, "mergeWith"))?, merge_deep: <Value>::from_js(&support::field(v, "mergeDeep"))?, map: <Value>::from_js(&support::field(v, "map"))?, map_keys: <Value>::from_js(&support::field(v, "mapKeys"))?, map_entries: <Value>::from_js(&support::field(v, "mapEntries"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, flip: <Value>::from_js(&support::field(v, "flip"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, delete_all: <Value>::from_js(&support::field(v, "deleteAll"))?, remove_all: <Value>::from_js(&support::field(v, "removeAll"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, update: <Value>::from_js(&support::field(v, "update"))?, merge_deep_with: <Value>::from_js(&support::field(v, "mergeDeepWith"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, sort: <Value>::from_js(&support::field(v, "sort"))?, sort_by: <Value>::from_js(&support::field(v, "sortBy"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, symbol_iterator: <Value>::from_js(&support::field(v, "[Symbol.iterator]"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, get: <Value>::from_js(&support::field(v, "get"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, to_set_seq: <Value>::from_js(&support::field(v, "toSetSeq"))?, keys: <Value>::from_js(&support::field(v, "keys"))?, values: <Value>::from_js(&support::field(v, "values"))?, entries: <Value>::from_js(&support::field(v, "entries"))?, key_seq: <Value>::from_js(&support::field(v, "keySeq"))?, value_seq: <Value>::from_js(&support::field(v, "valueSeq"))?, entry_seq: <Value>::from_js(&support::field(v, "entrySeq"))?, filter_not: <Value>::from_js(&support::field(v, "filterNot"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for SomeSchema { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.size, &support::field(v, "size")) && support::SameJs::same_js(&self.set, &support::field(v, "set")) && support::SameJs::same_js(&self.merge, &support::field(v, "merge")) && support::SameJs::same_js(&self.concat, &support::field(v, "concat")) && support::SameJs::same_js(&self.merge_with, &support::field(v, "mergeWith")) && support::SameJs::same_js(&self.merge_deep, &support::field(v, "mergeDeep")) && support::SameJs::same_js(&self.map, &support::field(v, "map")) && support::SameJs::same_js(&self.map_keys, &support::field(v, "mapKeys")) && support::SameJs::same_js(&self.map_entries, &support::field(v, "mapEntries")) && support::SameJs::same_js(&self.flat_map, &support::field(v, "flatMap")) && support::SameJs::same_js(&self.filter, &support::field(v, "filter")) && support::SameJs::same_js(&self.partition, &support::field(v, "partition")) && support::SameJs::same_js(&self.flip, &support::field(v, "flip")) && support::SameJs::same_js(&self.delete, &support::field(v, "delete")) && support::SameJs::same_js(&self.remove, &support::field(v, "remove")) && support::SameJs::same_js(&self.delete_all, &support::field(v, "deleteAll")) && support::SameJs::same_js(&self.remove_all, &support::field(v, "removeAll")) && support::SameJs::same_js(&self.clear, &support::field(v, "clear")) && support::SameJs::same_js(&self.update, &support::field(v, "update")) && support::SameJs::same_js(&self.merge_deep_with, &support::field(v, "mergeDeepWith")) && support::SameJs::same_js(&self.set_in, &support::field(v, "setIn")) && support::SameJs::same_js(&self.delete_in, &support::field(v, "deleteIn")) && support::SameJs::same_js(&self.remove_in, &support::field(v, "removeIn")) && support::SameJs::same_js(&self.update_in, &support::field(v, "updateIn")) && support::SameJs::same_js(&self.merge_in, &support::field(v, "mergeIn")) && support::SameJs::same_js(&self.merge_deep_in, &support::field(v, "mergeDeepIn")) && support::SameJs::same_js(&self.with_mutations, &support::field(v, "withMutations")) && support::SameJs::same_js(&self.as_mutable, &support::field(v, "asMutable")) && support::SameJs::same_js(&self.was_altered, &support::field(v, "wasAltered")) && support::SameJs::same_js(&self.as_immutable, &support::field(v, "asImmutable")) && support::SameJs::same_js(&self.sort, &support::field(v, "sort")) && support::SameJs::same_js(&self.sort_by, &support::field(v, "sortBy")) && support::SameJs::same_js(&self.to_js, &support::field(v, "toJS")) && support::SameJs::same_js(&self.to_json, &support::field(v, "toJSON")) && support::SameJs::same_js(&self.to_array, &support::field(v, "toArray")) && support::SameJs::same_js(&self.to_seq, &support::field(v, "toSeq")) && support::SameJs::same_js(&self.symbol_iterator, &support::field(v, "[Symbol.iterator]")) && support::SameJs::same_js(&self.equals, &support::field(v, "equals")) && support::SameJs::same_js(&self.hash_code, &support::field(v, "hashCode")) && support::SameJs::same_js(&self.get, &support::field(v, "get")) && support::SameJs::same_js(&self.has, &support::field(v, "has")) && support::SameJs::same_js(&self.includes, &support::field(v, "includes")) && support::SameJs::same_js(&self.contains, &support::field(v, "contains")) && support::SameJs::same_js(&self.first, &support::field(v, "first")) && support::SameJs::same_js(&self.last, &support::field(v, "last")) && support::SameJs::same_js(&self.get_in, &support::field(v, "getIn")) && support::SameJs::same_js(&self.has_in, &support::field(v, "hasIn")) && support::SameJs::same_js(&self.to_object, &support::field(v, "toObject")) && support::SameJs::same_js(&self.to_map, &support::field(v, "toMap")) && support::SameJs::same_js(&self.to_ordered_map, &support::field(v, "toOrderedMap")) && support::SameJs::same_js(&self.to_set, &support::field(v, "toSet")) && support::SameJs::same_js(&self.to_ordered_set, &support::field(v, "toOrderedSet")) && support::SameJs::same_js(&self.to_list, &support::field(v, "toList")) && support::SameJs::same_js(&self.to_stack, &support::field(v, "toStack")) && support::SameJs::same_js(&self.to_keyed_seq, &support::field(v, "toKeyedSeq")) && support::SameJs::same_js(&self.to_indexed_seq, &support::field(v, "toIndexedSeq")) && support::SameJs::same_js(&self.to_set_seq, &support::field(v, "toSetSeq")) && support::SameJs::same_js(&self.keys, &support::field(v, "keys")) && support::SameJs::same_js(&self.values, &support::field(v, "values")) && support::SameJs::same_js(&self.entries, &support::field(v, "entries")) && support::SameJs::same_js(&self.key_seq, &support::field(v, "keySeq")) && support::SameJs::same_js(&self.value_seq, &support::field(v, "valueSeq")) && support::SameJs::same_js(&self.entry_seq, &support::field(v, "entrySeq")) && support::SameJs::same_js(&self.filter_not, &support::field(v, "filterNot")) } }
+impl IntoJs for SomeSchema {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.size, &support::field(&src.0, "size")) && support::SameJs::same_js(&self.set, &support::field(&src.0, "set")) && support::SameJs::same_js(&self.merge, &support::field(&src.0, "merge")) && support::SameJs::same_js(&self.concat, &support::field(&src.0, "concat")) && support::SameJs::same_js(&self.merge_with, &support::field(&src.0, "mergeWith")) && support::SameJs::same_js(&self.merge_deep, &support::field(&src.0, "mergeDeep")) && support::SameJs::same_js(&self.map, &support::field(&src.0, "map")) && support::SameJs::same_js(&self.map_keys, &support::field(&src.0, "mapKeys")) && support::SameJs::same_js(&self.map_entries, &support::field(&src.0, "mapEntries")) && support::SameJs::same_js(&self.flat_map, &support::field(&src.0, "flatMap")) && support::SameJs::same_js(&self.filter, &support::field(&src.0, "filter")) && support::SameJs::same_js(&self.partition, &support::field(&src.0, "partition")) && support::SameJs::same_js(&self.flip, &support::field(&src.0, "flip")) && support::SameJs::same_js(&self.delete, &support::field(&src.0, "delete")) && support::SameJs::same_js(&self.remove, &support::field(&src.0, "remove")) && support::SameJs::same_js(&self.delete_all, &support::field(&src.0, "deleteAll")) && support::SameJs::same_js(&self.remove_all, &support::field(&src.0, "removeAll")) && support::SameJs::same_js(&self.clear, &support::field(&src.0, "clear")) && support::SameJs::same_js(&self.update, &support::field(&src.0, "update")) && support::SameJs::same_js(&self.merge_deep_with, &support::field(&src.0, "mergeDeepWith")) && support::SameJs::same_js(&self.set_in, &support::field(&src.0, "setIn")) && support::SameJs::same_js(&self.delete_in, &support::field(&src.0, "deleteIn")) && support::SameJs::same_js(&self.remove_in, &support::field(&src.0, "removeIn")) && support::SameJs::same_js(&self.update_in, &support::field(&src.0, "updateIn")) && support::SameJs::same_js(&self.merge_in, &support::field(&src.0, "mergeIn")) && support::SameJs::same_js(&self.merge_deep_in, &support::field(&src.0, "mergeDeepIn")) && support::SameJs::same_js(&self.with_mutations, &support::field(&src.0, "withMutations")) && support::SameJs::same_js(&self.as_mutable, &support::field(&src.0, "asMutable")) && support::SameJs::same_js(&self.was_altered, &support::field(&src.0, "wasAltered")) && support::SameJs::same_js(&self.as_immutable, &support::field(&src.0, "asImmutable")) && support::SameJs::same_js(&self.sort, &support::field(&src.0, "sort")) && support::SameJs::same_js(&self.sort_by, &support::field(&src.0, "sortBy")) && support::SameJs::same_js(&self.to_js, &support::field(&src.0, "toJS")) && support::SameJs::same_js(&self.to_json, &support::field(&src.0, "toJSON")) && support::SameJs::same_js(&self.to_array, &support::field(&src.0, "toArray")) && support::SameJs::same_js(&self.to_seq, &support::field(&src.0, "toSeq")) && support::SameJs::same_js(&self.symbol_iterator, &support::field(&src.0, "[Symbol.iterator]")) && support::SameJs::same_js(&self.equals, &support::field(&src.0, "equals")) && support::SameJs::same_js(&self.hash_code, &support::field(&src.0, "hashCode")) && support::SameJs::same_js(&self.get, &support::field(&src.0, "get")) && support::SameJs::same_js(&self.has, &support::field(&src.0, "has")) && support::SameJs::same_js(&self.includes, &support::field(&src.0, "includes")) && support::SameJs::same_js(&self.contains, &support::field(&src.0, "contains")) && support::SameJs::same_js(&self.first, &support::field(&src.0, "first")) && support::SameJs::same_js(&self.last, &support::field(&src.0, "last")) && support::SameJs::same_js(&self.get_in, &support::field(&src.0, "getIn")) && support::SameJs::same_js(&self.has_in, &support::field(&src.0, "hasIn")) && support::SameJs::same_js(&self.to_object, &support::field(&src.0, "toObject")) && support::SameJs::same_js(&self.to_map, &support::field(&src.0, "toMap")) && support::SameJs::same_js(&self.to_ordered_map, &support::field(&src.0, "toOrderedMap")) && support::SameJs::same_js(&self.to_set, &support::field(&src.0, "toSet")) && support::SameJs::same_js(&self.to_ordered_set, &support::field(&src.0, "toOrderedSet")) && support::SameJs::same_js(&self.to_list, &support::field(&src.0, "toList")) && support::SameJs::same_js(&self.to_stack, &support::field(&src.0, "toStack")) && support::SameJs::same_js(&self.to_keyed_seq, &support::field(&src.0, "toKeyedSeq")) && support::SameJs::same_js(&self.to_indexed_seq, &support::field(&src.0, "toIndexedSeq")) && support::SameJs::same_js(&self.to_set_seq, &support::field(&src.0, "toSetSeq")) && support::SameJs::same_js(&self.keys, &support::field(&src.0, "keys")) && support::SameJs::same_js(&self.values, &support::field(&src.0, "values")) && support::SameJs::same_js(&self.entries, &support::field(&src.0, "entries")) && support::SameJs::same_js(&self.key_seq, &support::field(&src.0, "keySeq")) && support::SameJs::same_js(&self.value_seq, &support::field(&src.0, "valueSeq")) && support::SameJs::same_js(&self.entry_seq, &support::field(&src.0, "entrySeq")) && support::SameJs::same_js(&self.filter_not, &support::field(&src.0, "filterNot")), None => false };
+        support::object_from(&self._source, false, same, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("merge", self.merge.into_js()), ("concat", self.concat.into_js()), ("mergeWith", self.merge_with.into_js()), ("mergeDeep", self.merge_deep.into_js()), ("map", self.map.into_js()), ("mapKeys", self.map_keys.into_js()), ("mapEntries", self.map_entries.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("flip", self.flip.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("deleteAll", self.delete_all.into_js()), ("removeAll", self.remove_all.into_js()), ("clear", self.clear.into_js()), ("update", self.update.into_js()), ("mergeDeepWith", self.merge_deep_with.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("sort", self.sort.into_js()), ("sortBy", self.sort_by.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("toSeq", self.to_seq.into_js()), ("[Symbol.iterator]", self.symbol_iterator.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("get", self.get.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js()), ("toSetSeq", self.to_set_seq.into_js()), ("keys", self.keys.into_js()), ("values", self.values.into_js()), ("entries", self.entries.into_js()), ("keySeq", self.key_seq.into_js()), ("valueSeq", self.value_seq.into_js()), ("entrySeq", self.entry_seq.into_js()), ("filterNot", self.filter_not.into_js())])
+    }
 }
 
 /// TypeScript `GetFieldsResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct GetFieldsResult {
-    pub items: Value,
-    pub prefix_items: Value,
+    pub items: Option<support::KeyedMap<Value, Value>>,
+    pub prefix_items: Option<Vec<Value>>,
     pub additional_items: bool,
-    pub properties: Value,
-    pub pattern_properties: Value,
+    pub properties: Option<support::KeyedMap<Value, Value>>,
+    pub pattern_properties: Option<support::KeyedMap<Value, Value>>,
     pub additional_properties: bool,
-    pub additional_properties_schema: Value,
-    pub property_names: Value,
+    pub additional_properties_schema: Option<support::KeyedMap<Value, Value>>,
+    pub property_names: Option<support::KeyedMap<Value, Value>>,
     pub get_static_schema: Value,
     pub get_static_children: Value,
-}
-impl FromJs for GetFieldsResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(GetFieldsResult { items: <Value>::from_js(&support::field(v, "items"))?, prefix_items: <Value>::from_js(&support::field(v, "prefixItems"))?, additional_items: <bool>::from_js(&support::field(v, "additionalItems"))?, properties: <Value>::from_js(&support::field(v, "properties"))?, pattern_properties: <Value>::from_js(&support::field(v, "patternProperties"))?, additional_properties: <bool>::from_js(&support::field(v, "additionalProperties"))?, additional_properties_schema: <Value>::from_js(&support::field(v, "additionalPropertiesSchema"))?, property_names: <Value>::from_js(&support::field(v, "propertyNames"))?, get_static_schema: <Value>::from_js(&support::field(v, "getStaticSchema"))?, get_static_children: <Value>::from_js(&support::field(v, "getStaticChildren"))? })
-    }
-}
-impl IntoJs for GetFieldsResult {
-    fn into_js(self) -> V { support::object(false, vec![("items", self.items.into_js()), ("prefixItems", self.prefix_items.into_js()), ("additionalItems", self.additional_items.into_js()), ("properties", self.properties.into_js()), ("patternProperties", self.pattern_properties.into_js()), ("additionalProperties", self.additional_properties.into_js()), ("additionalPropertiesSchema", self.additional_properties_schema.into_js()), ("propertyNames", self.property_names.into_js()), ("getStaticSchema", self.get_static_schema.into_js()), ("getStaticChildren", self.get_static_children.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl GetFieldsResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(items: Option<support::KeyedMap<Value, Value>>, prefix_items: Option<Vec<Value>>, additional_items: bool, properties: Option<support::KeyedMap<Value, Value>>, pattern_properties: Option<support::KeyedMap<Value, Value>>, additional_properties: bool, additional_properties_schema: Option<support::KeyedMap<Value, Value>>, property_names: Option<support::KeyedMap<Value, Value>>, get_static_schema: Value, get_static_children: Value) -> Self { GetFieldsResult { items, prefix_items, additional_items, properties, pattern_properties, additional_properties, additional_properties_schema, property_names, get_static_schema, get_static_children, _source: None } }
+}
+impl PartialEq for GetFieldsResult { fn eq(&self, other: &Self) -> bool { self.items == other.items && self.prefix_items == other.prefix_items && self.additional_items == other.additional_items && self.properties == other.properties && self.pattern_properties == other.pattern_properties && self.additional_properties == other.additional_properties && self.additional_properties_schema == other.additional_properties_schema && self.property_names == other.property_names && self.get_static_schema == other.get_static_schema && self.get_static_children == other.get_static_children } }
+impl FromJs for GetFieldsResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(GetFieldsResult { items: <Option<support::KeyedMap<Value, Value>>>::from_js(&support::field(v, "items"))?, prefix_items: <Option<Vec<Value>>>::from_js(&support::field(v, "prefixItems"))?, additional_items: <bool>::from_js(&support::field(v, "additionalItems"))?, properties: <Option<support::KeyedMap<Value, Value>>>::from_js(&support::field(v, "properties"))?, pattern_properties: <Option<support::KeyedMap<Value, Value>>>::from_js(&support::field(v, "patternProperties"))?, additional_properties: <bool>::from_js(&support::field(v, "additionalProperties"))?, additional_properties_schema: <Option<support::KeyedMap<Value, Value>>>::from_js(&support::field(v, "additionalPropertiesSchema"))?, property_names: <Option<support::KeyedMap<Value, Value>>>::from_js(&support::field(v, "propertyNames"))?, get_static_schema: <Value>::from_js(&support::field(v, "getStaticSchema"))?, get_static_children: <Value>::from_js(&support::field(v, "getStaticChildren"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for GetFieldsResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.items, &support::field(v, "items")) && support::SameJs::same_js(&self.prefix_items, &support::field(v, "prefixItems")) && support::SameJs::same_js(&self.additional_items, &support::field(v, "additionalItems")) && support::SameJs::same_js(&self.properties, &support::field(v, "properties")) && support::SameJs::same_js(&self.pattern_properties, &support::field(v, "patternProperties")) && support::SameJs::same_js(&self.additional_properties, &support::field(v, "additionalProperties")) && support::SameJs::same_js(&self.additional_properties_schema, &support::field(v, "additionalPropertiesSchema")) && support::SameJs::same_js(&self.property_names, &support::field(v, "propertyNames")) && support::SameJs::same_js(&self.get_static_schema, &support::field(v, "getStaticSchema")) && support::SameJs::same_js(&self.get_static_children, &support::field(v, "getStaticChildren")) } }
+impl IntoJs for GetFieldsResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.items, &support::field(&src.0, "items")) && support::SameJs::same_js(&self.prefix_items, &support::field(&src.0, "prefixItems")) && support::SameJs::same_js(&self.additional_items, &support::field(&src.0, "additionalItems")) && support::SameJs::same_js(&self.properties, &support::field(&src.0, "properties")) && support::SameJs::same_js(&self.pattern_properties, &support::field(&src.0, "patternProperties")) && support::SameJs::same_js(&self.additional_properties, &support::field(&src.0, "additionalProperties")) && support::SameJs::same_js(&self.additional_properties_schema, &support::field(&src.0, "additionalPropertiesSchema")) && support::SameJs::same_js(&self.property_names, &support::field(&src.0, "propertyNames")) && support::SameJs::same_js(&self.get_static_schema, &support::field(&src.0, "getStaticSchema")) && support::SameJs::same_js(&self.get_static_children, &support::field(&src.0, "getStaticChildren")), None => false };
+        support::object_from(&self._source, false, same, vec![("items", self.items.into_js()), ("prefixItems", self.prefix_items.into_js()), ("additionalItems", self.additional_items.into_js()), ("properties", self.properties.into_js()), ("patternProperties", self.pattern_properties.into_js()), ("additionalProperties", self.additional_properties.into_js()), ("additionalPropertiesSchema", self.additional_properties_schema.into_js()), ("propertyNames", self.property_names.into_js()), ("getStaticSchema", self.get_static_schema.into_js()), ("getStaticChildren", self.get_static_children.into_js())])
+    }
+}
+
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextOrNumberOrBool {
+    Text(String),
+    Number(f64),
+    Bool(bool),
+}
+impl FromJs for TextOrNumberOrBool {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrNumberOrBool::Text(x)); }
+        if let Ok(x) = <f64>::from_js(v) { return Ok(TextOrNumberOrBool::Number(x)); }
+        if let Ok(x) = <bool>::from_js(v) { return Ok(TextOrNumberOrBool::Bool(x)); }
+        Err(support::Error::wrong_type("one of Text, Number, Bool", v))
+    }
+}
+impl IntoJs for TextOrNumberOrBool {
+    fn into_js(self) -> V { match self { TextOrNumberOrBool::Text(x) => x.into_js(), TextOrNumberOrBool::Number(x) => x.into_js(), TextOrNumberOrBool::Bool(x) => x.into_js() } }
+}
+impl support::SameJs for TextOrNumberOrBool { fn same_js(&self, v: &V) -> bool { match self { TextOrNumberOrBool::Text(x) => support::SameJs::same_js(x, v), TextOrNumberOrBool::Number(x) => support::SameJs::same_js(x, v), TextOrNumberOrBool::Bool(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `MakeCanonicalPropsAncestorCanonical` in the original.
+#[derive(Debug, Clone)]
+pub struct MakeCanonicalPropsAncestorCanonical {
+    pub canonical: String,
+    pub canonical_location: String,
+    pub anchor: Option<String>,
+    pub is_root: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl MakeCanonicalPropsAncestorCanonical {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(canonical: String, canonical_location: String, anchor: Option<String>, is_root: Option<bool>) -> Self { MakeCanonicalPropsAncestorCanonical { canonical, canonical_location, anchor, is_root, _source: None } }
+}
+impl PartialEq for MakeCanonicalPropsAncestorCanonical { fn eq(&self, other: &Self) -> bool { self.canonical == other.canonical && self.canonical_location == other.canonical_location && self.anchor == other.anchor && self.is_root == other.is_root } }
+impl FromJs for MakeCanonicalPropsAncestorCanonical {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MakeCanonicalPropsAncestorCanonical { canonical: <String>::from_js(&support::field(v, "canonical"))?, canonical_location: <String>::from_js(&support::field(v, "canonicalLocation"))?, anchor: <Option<String>>::from_js(&support::field(v, "anchor"))?, is_root: <Option<bool>>::from_js(&support::field(v, "isRoot"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for MakeCanonicalPropsAncestorCanonical { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.canonical, &support::field(v, "canonical")) && support::SameJs::same_js(&self.canonical_location, &support::field(v, "canonicalLocation")) && support::SameJs::same_js(&self.anchor, &support::field(v, "anchor")) && support::SameJs::same_js(&self.is_root, &support::field(v, "isRoot")) } }
+impl IntoJs for MakeCanonicalPropsAncestorCanonical {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.canonical, &support::field(&src.0, "canonical")) && support::SameJs::same_js(&self.canonical_location, &support::field(&src.0, "canonicalLocation")) && support::SameJs::same_js(&self.anchor, &support::field(&src.0, "anchor")) && support::SameJs::same_js(&self.is_root, &support::field(&src.0, "isRoot")), None => false };
+        support::object_from(&self._source, false, same, vec![("canonical", self.canonical.into_js()), ("canonicalLocation", self.canonical_location.into_js()), ("anchor", self.anchor.into_js()), ("isRoot", self.is_root.into_js())])
+    }
+}
+
+/// TypeScript `MakeCanonicalProps` in the original.
+#[derive(Debug, Clone)]
+pub struct MakeCanonicalProps {
+    pub schema: Value,
+    pub ancestor_canonical: Option<MakeCanonicalPropsAncestorCanonical>,
+    pub ancestor_location: Option<Vec<Key>>,
+    pub location: Vec<Key>,
+    pub retrieval_uri: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl MakeCanonicalProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(schema: Value, ancestor_canonical: Option<MakeCanonicalPropsAncestorCanonical>, ancestor_location: Option<Vec<Key>>, location: Vec<Key>, retrieval_uri: Option<String>) -> Self { MakeCanonicalProps { schema, ancestor_canonical, ancestor_location, location, retrieval_uri, _source: None } }
+}
+impl PartialEq for MakeCanonicalProps { fn eq(&self, other: &Self) -> bool { self.schema == other.schema && self.ancestor_canonical == other.ancestor_canonical && self.ancestor_location == other.ancestor_location && self.location == other.location && self.retrieval_uri == other.retrieval_uri } }
+impl FromJs for MakeCanonicalProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MakeCanonicalProps { schema: <Value>::from_js(&support::field(v, "schema"))?, ancestor_canonical: <Option<MakeCanonicalPropsAncestorCanonical>>::from_js(&support::field(v, "ancestorCanonical"))?, ancestor_location: <Option<Vec<Key>>>::from_js(&support::field(v, "ancestorLocation"))?, location: <Vec<Key>>::from_js(&support::field(v, "location"))?, retrieval_uri: <Option<String>>::from_js(&support::field(v, "retrievalUri"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for MakeCanonicalProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.ancestor_canonical, &support::field(v, "ancestorCanonical")) && support::SameJs::same_js(&self.ancestor_location, &support::field(v, "ancestorLocation")) && support::SameJs::same_js(&self.location, &support::field(v, "location")) && support::SameJs::same_js(&self.retrieval_uri, &support::field(v, "retrievalUri")) } }
+impl IntoJs for MakeCanonicalProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.ancestor_canonical, &support::field(&src.0, "ancestorCanonical")) && support::SameJs::same_js(&self.ancestor_location, &support::field(&src.0, "ancestorLocation")) && support::SameJs::same_js(&self.location, &support::field(&src.0, "location")) && support::SameJs::same_js(&self.retrieval_uri, &support::field(&src.0, "retrievalUri")), None => false };
+        support::object_from(&self._source, false, same, vec![("schema", self.schema.into_js()), ("ancestorCanonical", self.ancestor_canonical.into_js()), ("ancestorLocation", self.ancestor_location.into_js()), ("location", self.location.into_js()), ("retrievalUri", self.retrieval_uri.into_js())])
+    }
 }
 
 /// TypeScript `MakeCanonicalResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct MakeCanonicalResult {
     pub canonical: String,
     pub canonical_location: String,
     pub anchor: Option<String>,
     pub is_root: Option<bool>,
-}
-impl FromJs for MakeCanonicalResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(MakeCanonicalResult { canonical: <String>::from_js(&support::field(v, "canonical"))?, canonical_location: <String>::from_js(&support::field(v, "canonicalLocation"))?, anchor: <Option<String>>::from_js(&support::field(v, "anchor"))?, is_root: <Option<bool>>::from_js(&support::field(v, "isRoot"))? })
-    }
-}
-impl IntoJs for MakeCanonicalResult {
-    fn into_js(self) -> V { support::object(false, vec![("canonical", self.canonical.into_js()), ("canonicalLocation", self.canonical_location.into_js()), ("anchor", self.anchor.into_js()), ("isRoot", self.is_root.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl MakeCanonicalResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(canonical: String, canonical_location: String, anchor: Option<String>, is_root: Option<bool>) -> Self { MakeCanonicalResult { canonical, canonical_location, anchor, is_root, _source: None } }
+}
+impl PartialEq for MakeCanonicalResult { fn eq(&self, other: &Self) -> bool { self.canonical == other.canonical && self.canonical_location == other.canonical_location && self.anchor == other.anchor && self.is_root == other.is_root } }
+impl FromJs for MakeCanonicalResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MakeCanonicalResult { canonical: <String>::from_js(&support::field(v, "canonical"))?, canonical_location: <String>::from_js(&support::field(v, "canonicalLocation"))?, anchor: <Option<String>>::from_js(&support::field(v, "anchor"))?, is_root: <Option<bool>>::from_js(&support::field(v, "isRoot"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for MakeCanonicalResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.canonical, &support::field(v, "canonical")) && support::SameJs::same_js(&self.canonical_location, &support::field(v, "canonicalLocation")) && support::SameJs::same_js(&self.anchor, &support::field(v, "anchor")) && support::SameJs::same_js(&self.is_root, &support::field(v, "isRoot")) } }
+impl IntoJs for MakeCanonicalResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.canonical, &support::field(&src.0, "canonical")) && support::SameJs::same_js(&self.canonical_location, &support::field(&src.0, "canonicalLocation")) && support::SameJs::same_js(&self.anchor, &support::field(&src.0, "anchor")) && support::SameJs::same_js(&self.is_root, &support::field(&src.0, "isRoot")), None => false };
+        support::object_from(&self._source, false, same, vec![("canonical", self.canonical.into_js()), ("canonicalLocation", self.canonical_location.into_js()), ("anchor", self.anchor.into_js()), ("isRoot", self.is_root.into_js())])
+    }
+}
+
+/// TypeScript `SchemaTypesType` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum SchemaTypesType {
+    Text(String),
+    List(Vec<String>),
+}
+impl FromJs for SchemaTypesType {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(SchemaTypesType::Text(x)); }
+        if let Ok(x) = <Vec<String>>::from_js(v) { return Ok(SchemaTypesType::List(x)); }
+        Err(support::Error::wrong_type("one of Text, List", v))
+    }
+}
+impl IntoJs for SchemaTypesType {
+    fn into_js(self) -> V { match self { SchemaTypesType::Text(x) => x.into_js(), SchemaTypesType::List(x) => x.into_js() } }
+}
+impl support::SameJs for SchemaTypesType { fn same_js(&self, v: &V) -> bool { match self { SchemaTypesType::Text(x) => support::SameJs::same_js(x, v), SchemaTypesType::List(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `MatchWidgetProps` in the original.
+#[derive(Debug, Clone)]
+pub struct MatchWidgetProps {
+    pub widget_name: Option<String>,
+    pub schema_type: Option<SchemaTypesType>,
+    pub widgets: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl MatchWidgetProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(widget_name: Option<String>, schema_type: Option<SchemaTypesType>, widgets: Option<Value>) -> Self { MatchWidgetProps { widget_name, schema_type, widgets, _source: None } }
+}
+impl PartialEq for MatchWidgetProps { fn eq(&self, other: &Self) -> bool { self.widget_name == other.widget_name && self.schema_type == other.schema_type && self.widgets == other.widgets } }
+impl FromJs for MatchWidgetProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MatchWidgetProps { widget_name: <Option<String>>::from_js(&support::field(v, "widgetName"))?, schema_type: <Option<SchemaTypesType>>::from_js(&support::field(v, "schemaType"))?, widgets: <Option<Value>>::from_js(&support::field(v, "widgets"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for MatchWidgetProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.widget_name, &support::field(v, "widgetName")) && support::SameJs::same_js(&self.schema_type, &support::field(v, "schemaType")) && support::SameJs::same_js(&self.widgets, &support::field(v, "widgets")) } }
+impl IntoJs for MatchWidgetProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.widget_name, &support::field(&src.0, "widgetName")) && support::SameJs::same_js(&self.schema_type, &support::field(&src.0, "schemaType")) && support::SameJs::same_js(&self.widgets, &support::field(&src.0, "widgets")), None => false };
+        support::object_from(&self._source, false, same, vec![("widgetName", self.widget_name.into_js()), ("schemaType", self.schema_type.into_js()), ("widgets", self.widgets.into_js())])
+    }
 }
 
 /// TypeScript `WidgetMatch` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct WidgetMatch {
     pub widget: Value,
     pub scope: String,
     pub id: String,
-}
-impl FromJs for WidgetMatch {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(WidgetMatch { widget: <Value>::from_js(&support::field(v, "Widget"))?, scope: <String>::from_js(&support::field(v, "scope"))?, id: <String>::from_js(&support::field(v, "id"))? })
-    }
-}
-impl IntoJs for WidgetMatch {
-    fn into_js(self) -> V { support::object(false, vec![("Widget", self.widget.into_js()), ("scope", self.scope.into_js()), ("id", self.id.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl WidgetMatch {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(widget: Value, scope: String, id: String) -> Self { WidgetMatch { widget, scope, id, _source: None } }
+}
+impl PartialEq for WidgetMatch { fn eq(&self, other: &Self) -> bool { self.widget == other.widget && self.scope == other.scope && self.id == other.id } }
+impl FromJs for WidgetMatch {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetMatch { widget: <Value>::from_js(&support::field(v, "Widget"))?, scope: <String>::from_js(&support::field(v, "scope"))?, id: <String>::from_js(&support::field(v, "id"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetMatch { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.widget, &support::field(v, "Widget")) && support::SameJs::same_js(&self.scope, &support::field(v, "scope")) && support::SameJs::same_js(&self.id, &support::field(v, "id")) } }
+impl IntoJs for WidgetMatch {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.widget, &support::field(&src.0, "Widget")) && support::SameJs::same_js(&self.scope, &support::field(&src.0, "scope")) && support::SameJs::same_js(&self.id, &support::field(&src.0, "id")), None => false };
+        support::object_from(&self._source, false, same, vec![("Widget", self.widget.into_js()), ("scope", self.scope.into_js()), ("id", self.id.into_js())])
+    }
+}
+
+/// TypeScript `ResolveCanonicalIdPropsParent` in the original.
+#[derive(Debug, Clone)]
+pub struct ResolveCanonicalIdPropsParent {
+    pub canonical: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ResolveCanonicalIdPropsParent {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(canonical: Option<String>) -> Self { ResolveCanonicalIdPropsParent { canonical, _source: None } }
+}
+impl PartialEq for ResolveCanonicalIdPropsParent { fn eq(&self, other: &Self) -> bool { self.canonical == other.canonical } }
+impl FromJs for ResolveCanonicalIdPropsParent {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResolveCanonicalIdPropsParent { canonical: <Option<String>>::from_js(&support::field(v, "canonical"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ResolveCanonicalIdPropsParent { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.canonical, &support::field(v, "canonical")) } }
+impl IntoJs for ResolveCanonicalIdPropsParent {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.canonical, &support::field(&src.0, "canonical")), None => false };
+        support::object_from(&self._source, false, same, vec![("canonical", self.canonical.into_js())])
+    }
+}
+
+/// TypeScript `ResolveCanonicalIdProps` in the original.
+#[derive(Debug, Clone)]
+pub struct ResolveCanonicalIdProps {
+    pub id: String,
+    pub parent: Option<ResolveCanonicalIdPropsParent>,
+    pub retrieval_uri: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ResolveCanonicalIdProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(id: String, parent: Option<ResolveCanonicalIdPropsParent>, retrieval_uri: Option<String>) -> Self { ResolveCanonicalIdProps { id, parent, retrieval_uri, _source: None } }
+}
+impl PartialEq for ResolveCanonicalIdProps { fn eq(&self, other: &Self) -> bool { self.id == other.id && self.parent == other.parent && self.retrieval_uri == other.retrieval_uri } }
+impl FromJs for ResolveCanonicalIdProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResolveCanonicalIdProps { id: <String>::from_js(&support::field(v, "id"))?, parent: <Option<ResolveCanonicalIdPropsParent>>::from_js(&support::field(v, "parent"))?, retrieval_uri: <Option<String>>::from_js(&support::field(v, "retrievalUri"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ResolveCanonicalIdProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.id, &support::field(v, "id")) && support::SameJs::same_js(&self.parent, &support::field(v, "parent")) && support::SameJs::same_js(&self.retrieval_uri, &support::field(v, "retrievalUri")) } }
+impl IntoJs for ResolveCanonicalIdProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.id, &support::field(&src.0, "id")) && support::SameJs::same_js(&self.parent, &support::field(&src.0, "parent")) && support::SameJs::same_js(&self.retrieval_uri, &support::field(&src.0, "retrievalUri")), None => false };
+        support::object_from(&self._source, false, same, vec![("id", self.id.into_js()), ("parent", self.parent.into_js()), ("retrievalUri", self.retrieval_uri.into_js())])
+    }
+}
+
+/// TypeScript `ResolveSchemaOptionsResourceFindRefResult` in the original.
+#[derive(Debug, Clone)]
+pub struct ResolveSchemaOptionsResourceFindRefResult {
+    pub value: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ResolveSchemaOptionsResourceFindRefResult {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(value: Value) -> Self { ResolveSchemaOptionsResourceFindRefResult { value, _source: None } }
+}
+impl PartialEq for ResolveSchemaOptionsResourceFindRefResult { fn eq(&self, other: &Self) -> bool { self.value == other.value } }
+impl FromJs for ResolveSchemaOptionsResourceFindRefResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResolveSchemaOptionsResourceFindRefResult { value: <Value>::from_js(&support::field(v, "value"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ResolveSchemaOptionsResourceFindRefResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.value, &support::field(v, "value")) } }
+impl IntoJs for ResolveSchemaOptionsResourceFindRefResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.value, &support::field(&src.0, "value")), None => false };
+        support::object_from(&self._source, false, same, vec![("value", self.value.into_js())])
+    }
 }
 
 /// TypeScript `ResolveSchemaOptionsResource` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ResolveSchemaOptionsResource {
     pub find_ref: Value,
-}
-impl FromJs for ResolveSchemaOptionsResource {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ResolveSchemaOptionsResource { find_ref: <Value>::from_js(&support::field(v, "findRef"))? })
-    }
-}
-impl IntoJs for ResolveSchemaOptionsResource {
-    fn into_js(self) -> V { support::object(false, vec![("findRef", self.find_ref.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ResolveSchemaOptionsResource {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(find_ref: Value) -> Self { ResolveSchemaOptionsResource { find_ref, _source: None } }
+}
+impl PartialEq for ResolveSchemaOptionsResource { fn eq(&self, other: &Self) -> bool { self.find_ref == other.find_ref } }
+impl FromJs for ResolveSchemaOptionsResource {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResolveSchemaOptionsResource { find_ref: <Value>::from_js(&support::field(v, "findRef"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ResolveSchemaOptionsResource { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.find_ref, &support::field(v, "findRef")) } }
+impl IntoJs for ResolveSchemaOptionsResource {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.find_ref, &support::field(&src.0, "findRef")), None => false };
+        support::object_from(&self._source, false, same, vec![("findRef", self.find_ref.into_js())])
+    }
 }
 
 /// TypeScript `ResolveSchemaOptions` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ResolveSchemaOptions {
     pub resource: Option<ResolveSchemaOptionsResource>,
-}
-impl FromJs for ResolveSchemaOptions {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ResolveSchemaOptions { resource: <Option<ResolveSchemaOptionsResource>>::from_js(&support::field(v, "resource"))? })
-    }
-}
-impl IntoJs for ResolveSchemaOptions {
-    fn into_js(self) -> V { support::object(false, vec![("resource", self.resource.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ResolveSchemaOptions {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(resource: Option<ResolveSchemaOptionsResource>) -> Self { ResolveSchemaOptions { resource, _source: None } }
+}
+impl PartialEq for ResolveSchemaOptions { fn eq(&self, other: &Self) -> bool { self.resource == other.resource } }
+impl FromJs for ResolveSchemaOptions {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResolveSchemaOptions { resource: <Option<ResolveSchemaOptionsResource>>::from_js(&support::field(v, "resource"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ResolveSchemaOptions { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.resource, &support::field(v, "resource")) } }
+impl IntoJs for ResolveSchemaOptions {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.resource, &support::field(&src.0, "resource")), None => false };
+        support::object_from(&self._source, false, same, vec![("resource", self.resource.into_js())])
+    }
 }
 
 /// TypeScript `SchemaBranchType` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct SchemaBranchType {
     pub type_: String,
     pub value: Value,
     pub canonical: Value,
-}
-impl FromJs for SchemaBranchType {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(SchemaBranchType { type_: <String>::from_js(&support::field(v, "type"))?, value: <Value>::from_js(&support::field(v, "value"))?, canonical: <Value>::from_js(&support::field(v, "canonical"))? })
-    }
-}
-impl IntoJs for SchemaBranchType {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("value", self.value.into_js()), ("canonical", self.canonical.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl SchemaBranchType {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, value: Value, canonical: Value) -> Self { SchemaBranchType { type_, value, canonical, _source: None } }
+}
+impl PartialEq for SchemaBranchType { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.value == other.value && self.canonical == other.canonical } }
+impl FromJs for SchemaBranchType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SchemaBranchType { type_: <String>::from_js(&support::field(v, "type"))?, value: <Value>::from_js(&support::field(v, "value"))?, canonical: <Value>::from_js(&support::field(v, "canonical"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for SchemaBranchType { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.canonical, &support::field(v, "canonical")) } }
+impl IntoJs for SchemaBranchType {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.canonical, &support::field(&src.0, "canonical")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("value", self.value.into_js()), ("canonical", self.canonical.into_js())])
+    }
 }
 
 /// TypeScript `SchemaResource` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct SchemaResource {
     pub branch: SchemaBranchType,
     pub schemas: support::Map<SchemaBranchType>,
     pub refs: support::Map<Vec<SchemaBranchType>>,
     pub unresolved: Option<support::Map<Vec<SchemaBranchType>>>,
     pub find_ref: Value,
-}
-impl FromJs for SchemaResource {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(SchemaResource { branch: <SchemaBranchType>::from_js(&support::field(v, "branch"))?, schemas: <support::Map<SchemaBranchType>>::from_js(&support::field(v, "schemas"))?, refs: <support::Map<Vec<SchemaBranchType>>>::from_js(&support::field(v, "refs"))?, unresolved: <Option<support::Map<Vec<SchemaBranchType>>>>::from_js(&support::field(v, "unresolved"))?, find_ref: <Value>::from_js(&support::field(v, "findRef"))? })
-    }
-}
-impl IntoJs for SchemaResource {
-    fn into_js(self) -> V { support::object(false, vec![("branch", self.branch.into_js()), ("schemas", self.schemas.into_js()), ("refs", self.refs.into_js()), ("unresolved", self.unresolved.into_js()), ("findRef", self.find_ref.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl SchemaResource {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(branch: SchemaBranchType, schemas: support::Map<SchemaBranchType>, refs: support::Map<Vec<SchemaBranchType>>, unresolved: Option<support::Map<Vec<SchemaBranchType>>>, find_ref: Value) -> Self { SchemaResource { branch, schemas, refs, unresolved, find_ref, _source: None } }
+}
+impl PartialEq for SchemaResource { fn eq(&self, other: &Self) -> bool { self.branch == other.branch && self.schemas == other.schemas && self.refs == other.refs && self.unresolved == other.unresolved && self.find_ref == other.find_ref } }
+impl FromJs for SchemaResource {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SchemaResource { branch: <SchemaBranchType>::from_js(&support::field(v, "branch"))?, schemas: <support::Map<SchemaBranchType>>::from_js(&support::field(v, "schemas"))?, refs: <support::Map<Vec<SchemaBranchType>>>::from_js(&support::field(v, "refs"))?, unresolved: <Option<support::Map<Vec<SchemaBranchType>>>>::from_js(&support::field(v, "unresolved"))?, find_ref: <Value>::from_js(&support::field(v, "findRef"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for SchemaResource { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.branch, &support::field(v, "branch")) && support::SameJs::same_js(&self.schemas, &support::field(v, "schemas")) && support::SameJs::same_js(&self.refs, &support::field(v, "refs")) && support::SameJs::same_js(&self.unresolved, &support::field(v, "unresolved")) && support::SameJs::same_js(&self.find_ref, &support::field(v, "findRef")) } }
+impl IntoJs for SchemaResource {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.branch, &support::field(&src.0, "branch")) && support::SameJs::same_js(&self.schemas, &support::field(&src.0, "schemas")) && support::SameJs::same_js(&self.refs, &support::field(&src.0, "refs")) && support::SameJs::same_js(&self.unresolved, &support::field(&src.0, "unresolved")) && support::SameJs::same_js(&self.find_ref, &support::field(&src.0, "findRef")), None => false };
+        support::object_from(&self._source, false, same, vec![("branch", self.branch.into_js()), ("schemas", self.schemas.into_js()), ("refs", self.refs.into_js()), ("unresolved", self.unresolved.into_js()), ("findRef", self.find_ref.into_js())])
+    }
 }
 
 /// TypeScript `ResourceFromSchemaContext` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ResourceFromSchemaContext {
     pub dialect: Option<String>,
     pub retrieval_uri: Option<String>,
     pub resources: Option<support::Map<SchemaResource>>,
-}
-impl FromJs for ResourceFromSchemaContext {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ResourceFromSchemaContext { dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, retrieval_uri: <Option<String>>::from_js(&support::field(v, "retrievalUri"))?, resources: <Option<support::Map<SchemaResource>>>::from_js(&support::field(v, "resources"))? })
-    }
-}
-impl IntoJs for ResourceFromSchemaContext {
-    fn into_js(self) -> V { support::object(false, vec![("dialect", self.dialect.into_js()), ("retrievalUri", self.retrieval_uri.into_js()), ("resources", self.resources.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ResourceFromSchemaContext {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(dialect: Option<String>, retrieval_uri: Option<String>, resources: Option<support::Map<SchemaResource>>) -> Self { ResourceFromSchemaContext { dialect, retrieval_uri, resources, _source: None } }
+}
+impl PartialEq for ResourceFromSchemaContext { fn eq(&self, other: &Self) -> bool { self.dialect == other.dialect && self.retrieval_uri == other.retrieval_uri && self.resources == other.resources } }
+impl FromJs for ResourceFromSchemaContext {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ResourceFromSchemaContext { dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, retrieval_uri: <Option<String>>::from_js(&support::field(v, "retrievalUri"))?, resources: <Option<support::Map<SchemaResource>>>::from_js(&support::field(v, "resources"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ResourceFromSchemaContext { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.dialect, &support::field(v, "dialect")) && support::SameJs::same_js(&self.retrieval_uri, &support::field(v, "retrievalUri")) && support::SameJs::same_js(&self.resources, &support::field(v, "resources")) } }
+impl IntoJs for ResourceFromSchemaContext {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.dialect, &support::field(&src.0, "dialect")) && support::SameJs::same_js(&self.retrieval_uri, &support::field(&src.0, "retrievalUri")) && support::SameJs::same_js(&self.resources, &support::field(&src.0, "resources")), None => false };
+        support::object_from(&self._source, false, same, vec![("dialect", self.dialect.into_js()), ("retrievalUri", self.retrieval_uri.into_js()), ("resources", self.resources.into_js())])
+    }
 }
 
 /// TypeScript `SchemaPlugin` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct SchemaPlugin {
     pub handle: Value,
     pub no_handle: Option<Value>,
     pub should: Option<Value>,
-}
-impl FromJs for SchemaPlugin {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(SchemaPlugin { handle: <Value>::from_js(&support::field(v, "handle"))?, no_handle: <Option<Value>>::from_js(&support::field(v, "noHandle"))?, should: <Option<Value>>::from_js(&support::field(v, "should"))? })
-    }
-}
-impl IntoJs for SchemaPlugin {
-    fn into_js(self) -> V { support::object(false, vec![("handle", self.handle.into_js()), ("noHandle", self.no_handle.into_js()), ("should", self.should.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl SchemaPlugin {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(handle: Value, no_handle: Option<Value>, should: Option<Value>) -> Self { SchemaPlugin { handle, no_handle, should, _source: None } }
 }
-
-/// TypeScript `StoreKeys` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct StoreKeys {
-    pub size: f64,
-    pub set: Value,
-    pub delete: Value,
-    pub remove: Value,
-    pub insert: Value,
-    pub clear: Value,
-    pub push: Value,
-    pub pop: Value,
-    pub unshift: Value,
-    pub shift: Value,
-    pub update: Value,
-    pub set_size: Value,
-    pub set_in: Value,
-    pub delete_in: Value,
-    pub remove_in: Value,
-    pub update_in: Value,
-    pub merge_in: Value,
-    pub merge_deep_in: Value,
-    pub with_mutations: Value,
-    pub as_mutable: Value,
-    pub was_altered: Value,
-    pub as_immutable: Value,
-    pub concat: Value,
-    pub merge: Value,
-    pub map: Value,
-    pub flat_map: Value,
-    pub filter: Value,
-    pub partition: Value,
-    pub zip: Value,
-    pub zip_all: Value,
-    pub zip_with: Value,
-    pub shuffle: Value,
-    pub to_js: Value,
-    pub to_json: Value,
-    pub to_array: Value,
-    pub get: Value,
-    pub to_seq: Value,
-    pub from_entry_seq: Value,
-    pub interpose: Value,
-    pub interleave: Value,
-    pub splice: Value,
-    pub index_of: Value,
-    pub last_index_of: Value,
-    pub find_index: Value,
-    pub find_last_index: Value,
-    pub ___iterator_162: Value,
-    pub equals: Value,
-    pub hash_code: Value,
-    pub has: Value,
-    pub includes: Value,
-    pub contains: Value,
-    pub first: Value,
-    pub last: Value,
-    pub get_in: Value,
-    pub has_in: Value,
-    pub to_object: Value,
-    pub to_map: Value,
-    pub to_ordered_map: Value,
-    pub to_set: Value,
-    pub to_ordered_set: Value,
-    pub to_list: Value,
-    pub to_stack: Value,
-    pub to_keyed_seq: Value,
-    pub to_indexed_seq: Value,
-}
-impl FromJs for StoreKeys {
+impl PartialEq for SchemaPlugin { fn eq(&self, other: &Self) -> bool { self.handle == other.handle && self.no_handle == other.no_handle && self.should == other.should } }
+impl FromJs for SchemaPlugin {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(StoreKeys { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, insert: <Value>::from_js(&support::field(v, "insert"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, push: <Value>::from_js(&support::field(v, "push"))?, pop: <Value>::from_js(&support::field(v, "pop"))?, unshift: <Value>::from_js(&support::field(v, "unshift"))?, shift: <Value>::from_js(&support::field(v, "shift"))?, update: <Value>::from_js(&support::field(v, "update"))?, set_size: <Value>::from_js(&support::field(v, "setSize"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, map: <Value>::from_js(&support::field(v, "map"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, zip: <Value>::from_js(&support::field(v, "zip"))?, zip_all: <Value>::from_js(&support::field(v, "zipAll"))?, zip_with: <Value>::from_js(&support::field(v, "zipWith"))?, shuffle: <Value>::from_js(&support::field(v, "shuffle"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, get: <Value>::from_js(&support::field(v, "get"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, from_entry_seq: <Value>::from_js(&support::field(v, "fromEntrySeq"))?, interpose: <Value>::from_js(&support::field(v, "interpose"))?, interleave: <Value>::from_js(&support::field(v, "interleave"))?, splice: <Value>::from_js(&support::field(v, "splice"))?, index_of: <Value>::from_js(&support::field(v, "indexOf"))?, last_index_of: <Value>::from_js(&support::field(v, "lastIndexOf"))?, find_index: <Value>::from_js(&support::field(v, "findIndex"))?, find_last_index: <Value>::from_js(&support::field(v, "findLastIndex"))?, ___iterator_162: <Value>::from_js(&support::field(v, "__@iterator@162"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))? })
+        Ok(SchemaPlugin { handle: <Value>::from_js(&support::field(v, "handle"))?, no_handle: <Option<Value>>::from_js(&support::field(v, "noHandle"))?, should: <Option<Value>>::from_js(&support::field(v, "should"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for StoreKeys {
-    fn into_js(self) -> V { support::object(false, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("insert", self.insert.into_js()), ("clear", self.clear.into_js()), ("push", self.push.into_js()), ("pop", self.pop.into_js()), ("unshift", self.unshift.into_js()), ("shift", self.shift.into_js()), ("update", self.update.into_js()), ("setSize", self.set_size.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("concat", self.concat.into_js()), ("merge", self.merge.into_js()), ("map", self.map.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("zip", self.zip.into_js()), ("zipAll", self.zip_all.into_js()), ("zipWith", self.zip_with.into_js()), ("shuffle", self.shuffle.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("get", self.get.into_js()), ("toSeq", self.to_seq.into_js()), ("fromEntrySeq", self.from_entry_seq.into_js()), ("interpose", self.interpose.into_js()), ("interleave", self.interleave.into_js()), ("splice", self.splice.into_js()), ("indexOf", self.index_of.into_js()), ("lastIndexOf", self.last_index_of.into_js()), ("findIndex", self.find_index.into_js()), ("findLastIndex", self.find_last_index.into_js()), ("__@iterator@162", self.___iterator_162.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js())]) }
-}
-impl StoreKeys {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `SchemaPluginProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct SchemaPluginProps {
-    pub store_keys: StoreKeys,
-    pub schema: Value,
-    pub parent_schema: Option<Value>,
-    pub errors: Option<Value>,
-}
-impl FromJs for SchemaPluginProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(SchemaPluginProps { store_keys: <StoreKeys>::from_js(&support::field(v, "storeKeys"))?, schema: <Value>::from_js(&support::field(v, "schema"))?, parent_schema: <Option<Value>>::from_js(&support::field(v, "parentSchema"))?, errors: <Option<Value>>::from_js(&support::field(v, "errors"))? })
+impl support::SameJs for SchemaPlugin { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.handle, &support::field(v, "handle")) && support::SameJs::same_js(&self.no_handle, &support::field(v, "noHandle")) && support::SameJs::same_js(&self.should, &support::field(v, "should")) } }
+impl IntoJs for SchemaPlugin {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.handle, &support::field(&src.0, "handle")) && support::SameJs::same_js(&self.no_handle, &support::field(&src.0, "noHandle")) && support::SameJs::same_js(&self.should, &support::field(&src.0, "should")), None => false };
+        support::object_from(&self._source, false, same, vec![("handle", self.handle.into_js()), ("noHandle", self.no_handle.into_js()), ("should", self.should.into_js())])
     }
-}
-impl IntoJs for SchemaPluginProps {
-    fn into_js(self) -> V { support::object(false, vec![("storeKeys", self.store_keys.into_js()), ("schema", self.schema.into_js()), ("parentSchema", self.parent_schema.into_js()), ("errors", self.errors.into_js())]) }
-}
-impl SchemaPluginProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
 /// TypeScript `InputProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct InputProps {
     pub min_length: Option<f64>,
     pub max_length: Option<f64>,
@@ -469,39 +706,30 @@ pub struct InputProps {
     pub step: Option<Key>,
     pub pattern: Option<String>,
     pub type_: Option<String>,
-}
-impl FromJs for InputProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(InputProps { min_length: <Option<f64>>::from_js(&support::field(v, "minLength"))?, max_length: <Option<f64>>::from_js(&support::field(v, "maxLength"))?, min: <Option<Key>>::from_js(&support::field(v, "min"))?, max: <Option<Key>>::from_js(&support::field(v, "max"))?, step: <Option<Key>>::from_js(&support::field(v, "step"))?, pattern: <Option<String>>::from_js(&support::field(v, "pattern"))?, type_: <Option<String>>::from_js(&support::field(v, "type"))? })
-    }
-}
-impl IntoJs for InputProps {
-    fn into_js(self) -> V { support::object(false, vec![("minLength", self.min_length.into_js()), ("maxLength", self.max_length.into_js()), ("min", self.min.into_js()), ("max", self.max.into_js()), ("step", self.step.into_js()), ("pattern", self.pattern.into_js()), ("type", self.type_.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl InputProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(min_length: Option<f64>, max_length: Option<f64>, min: Option<Key>, max: Option<Key>, step: Option<Key>, pattern: Option<String>, type_: Option<String>) -> Self { InputProps { min_length, max_length, min, max, step, pattern, type_, _source: None } }
 }
-
-/// TypeScript `undefined` in the original: one of these.
-#[derive(Debug, Clone, PartialEq)]
-pub enum TextOrListOfText {
-    Text(String),
-    List(Vec<String>),
-}
-impl FromJs for TextOrListOfText {
+impl PartialEq for InputProps { fn eq(&self, other: &Self) -> bool { self.min_length == other.min_length && self.max_length == other.max_length && self.min == other.min && self.max == other.max && self.step == other.step && self.pattern == other.pattern && self.type_ == other.type_ } }
+impl FromJs for InputProps {
     fn from_js(v: &V) -> Result<Self> {
-        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrListOfText::Text(x)); }
-        if let Ok(x) = <Vec<String>>::from_js(v) { return Ok(TextOrListOfText::List(x)); }
-        Err(support::Error::wrong_type("one of Text, List", v))
+        Ok(InputProps { min_length: <Option<f64>>::from_js(&support::field(v, "minLength"))?, max_length: <Option<f64>>::from_js(&support::field(v, "maxLength"))?, min: <Option<Key>>::from_js(&support::field(v, "min"))?, max: <Option<Key>>::from_js(&support::field(v, "max"))?, step: <Option<Key>>::from_js(&support::field(v, "step"))?, pattern: <Option<String>>::from_js(&support::field(v, "pattern"))?, type_: <Option<String>>::from_js(&support::field(v, "type"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for TextOrListOfText {
-    fn into_js(self) -> V { match self { TextOrListOfText::Text(x) => x.into_js(), TextOrListOfText::List(x) => x.into_js() } }
+impl support::SameJs for InputProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.min_length, &support::field(v, "minLength")) && support::SameJs::same_js(&self.max_length, &support::field(v, "maxLength")) && support::SameJs::same_js(&self.min, &support::field(v, "min")) && support::SameJs::same_js(&self.max, &support::field(v, "max")) && support::SameJs::same_js(&self.step, &support::field(v, "step")) && support::SameJs::same_js(&self.pattern, &support::field(v, "pattern")) && support::SameJs::same_js(&self.type_, &support::field(v, "type")) } }
+impl IntoJs for InputProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.min_length, &support::field(&src.0, "minLength")) && support::SameJs::same_js(&self.max_length, &support::field(&src.0, "maxLength")) && support::SameJs::same_js(&self.min, &support::field(&src.0, "min")) && support::SameJs::same_js(&self.max, &support::field(&src.0, "max")) && support::SameJs::same_js(&self.step, &support::field(&src.0, "step")) && support::SameJs::same_js(&self.pattern, &support::field(&src.0, "pattern")) && support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")), None => false };
+        support::object_from(&self._source, false, same, vec![("minLength", self.min_length.into_js()), ("maxLength", self.max_length.into_js()), ("min", self.min.into_js()), ("max", self.max.into_js()), ("step", self.step.into_js()), ("pattern", self.pattern.into_js()), ("type", self.type_.into_js())])
+    }
 }
 
 /// TypeScript `TranslatorContext` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct TranslatorContext {
     pub size: f64,
     pub set: Value,
@@ -539,7 +767,7 @@ pub struct TranslatorContext {
     pub to_json: Value,
     pub to_array: Value,
     pub to_seq: Value,
-    pub ___iterator_162: Value,
+    pub symbol_iterator: Value,
     pub equals: Value,
     pub hash_code: Value,
     pub get: Value,
@@ -567,44 +795,133 @@ pub struct TranslatorContext {
     pub value_seq: Value,
     pub entry_seq: Value,
     pub filter_not: Value,
-}
-impl FromJs for TranslatorContext {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(TranslatorContext { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, delete_all: <Value>::from_js(&support::field(v, "deleteAll"))?, remove_all: <Value>::from_js(&support::field(v, "removeAll"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, update: <Value>::from_js(&support::field(v, "update"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge_with: <Value>::from_js(&support::field(v, "mergeWith"))?, merge_deep: <Value>::from_js(&support::field(v, "mergeDeep"))?, merge_deep_with: <Value>::from_js(&support::field(v, "mergeDeepWith"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, map: <Value>::from_js(&support::field(v, "map"))?, map_keys: <Value>::from_js(&support::field(v, "mapKeys"))?, map_entries: <Value>::from_js(&support::field(v, "mapEntries"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, flip: <Value>::from_js(&support::field(v, "flip"))?, sort: <Value>::from_js(&support::field(v, "sort"))?, sort_by: <Value>::from_js(&support::field(v, "sortBy"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, ___iterator_162: <Value>::from_js(&support::field(v, "__@iterator@162"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, get: <Value>::from_js(&support::field(v, "get"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, to_set_seq: <Value>::from_js(&support::field(v, "toSetSeq"))?, keys: <Value>::from_js(&support::field(v, "keys"))?, values: <Value>::from_js(&support::field(v, "values"))?, entries: <Value>::from_js(&support::field(v, "entries"))?, key_seq: <Value>::from_js(&support::field(v, "keySeq"))?, value_seq: <Value>::from_js(&support::field(v, "valueSeq"))?, entry_seq: <Value>::from_js(&support::field(v, "entrySeq"))?, filter_not: <Value>::from_js(&support::field(v, "filterNot"))? })
-    }
-}
-impl IntoJs for TranslatorContext {
-    fn into_js(self) -> V { support::object(false, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("deleteAll", self.delete_all.into_js()), ("removeAll", self.remove_all.into_js()), ("clear", self.clear.into_js()), ("update", self.update.into_js()), ("merge", self.merge.into_js()), ("concat", self.concat.into_js()), ("mergeWith", self.merge_with.into_js()), ("mergeDeep", self.merge_deep.into_js()), ("mergeDeepWith", self.merge_deep_with.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("map", self.map.into_js()), ("mapKeys", self.map_keys.into_js()), ("mapEntries", self.map_entries.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("flip", self.flip.into_js()), ("sort", self.sort.into_js()), ("sortBy", self.sort_by.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("toSeq", self.to_seq.into_js()), ("__@iterator@162", self.___iterator_162.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("get", self.get.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js()), ("toSetSeq", self.to_set_seq.into_js()), ("keys", self.keys.into_js()), ("values", self.values.into_js()), ("entries", self.entries.into_js()), ("keySeq", self.key_seq.into_js()), ("valueSeq", self.value_seq.into_js()), ("entrySeq", self.entry_seq.into_js()), ("filterNot", self.filter_not.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl TranslatorContext {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(size: f64, set: Value, delete: Value, remove: Value, delete_all: Value, remove_all: Value, clear: Value, update: Value, merge: Value, concat: Value, merge_with: Value, merge_deep: Value, merge_deep_with: Value, set_in: Value, delete_in: Value, remove_in: Value, update_in: Value, merge_in: Value, merge_deep_in: Value, with_mutations: Value, as_mutable: Value, was_altered: Value, as_immutable: Value, map: Value, map_keys: Value, map_entries: Value, flat_map: Value, filter: Value, partition: Value, flip: Value, sort: Value, sort_by: Value, to_js: Value, to_json: Value, to_array: Value, to_seq: Value, symbol_iterator: Value, equals: Value, hash_code: Value, get: Value, has: Value, includes: Value, contains: Value, first: Value, last: Value, get_in: Value, has_in: Value, to_object: Value, to_map: Value, to_ordered_map: Value, to_set: Value, to_ordered_set: Value, to_list: Value, to_stack: Value, to_keyed_seq: Value, to_indexed_seq: Value, to_set_seq: Value, keys: Value, values: Value, entries: Value, key_seq: Value, value_seq: Value, entry_seq: Value, filter_not: Value) -> Self { TranslatorContext { size, set, delete, remove, delete_all, remove_all, clear, update, merge, concat, merge_with, merge_deep, merge_deep_with, set_in, delete_in, remove_in, update_in, merge_in, merge_deep_in, with_mutations, as_mutable, was_altered, as_immutable, map, map_keys, map_entries, flat_map, filter, partition, flip, sort, sort_by, to_js, to_json, to_array, to_seq, symbol_iterator, equals, hash_code, get, has, includes, contains, first, last, get_in, has_in, to_object, to_map, to_ordered_map, to_set, to_ordered_set, to_list, to_stack, to_keyed_seq, to_indexed_seq, to_set_seq, keys, values, entries, key_seq, value_seq, entry_seq, filter_not, _source: None } }
+}
+impl PartialEq for TranslatorContext { fn eq(&self, other: &Self) -> bool { self.size == other.size && self.set == other.set && self.delete == other.delete && self.remove == other.remove && self.delete_all == other.delete_all && self.remove_all == other.remove_all && self.clear == other.clear && self.update == other.update && self.merge == other.merge && self.concat == other.concat && self.merge_with == other.merge_with && self.merge_deep == other.merge_deep && self.merge_deep_with == other.merge_deep_with && self.set_in == other.set_in && self.delete_in == other.delete_in && self.remove_in == other.remove_in && self.update_in == other.update_in && self.merge_in == other.merge_in && self.merge_deep_in == other.merge_deep_in && self.with_mutations == other.with_mutations && self.as_mutable == other.as_mutable && self.was_altered == other.was_altered && self.as_immutable == other.as_immutable && self.map == other.map && self.map_keys == other.map_keys && self.map_entries == other.map_entries && self.flat_map == other.flat_map && self.filter == other.filter && self.partition == other.partition && self.flip == other.flip && self.sort == other.sort && self.sort_by == other.sort_by && self.to_js == other.to_js && self.to_json == other.to_json && self.to_array == other.to_array && self.to_seq == other.to_seq && self.symbol_iterator == other.symbol_iterator && self.equals == other.equals && self.hash_code == other.hash_code && self.get == other.get && self.has == other.has && self.includes == other.includes && self.contains == other.contains && self.first == other.first && self.last == other.last && self.get_in == other.get_in && self.has_in == other.has_in && self.to_object == other.to_object && self.to_map == other.to_map && self.to_ordered_map == other.to_ordered_map && self.to_set == other.to_set && self.to_ordered_set == other.to_ordered_set && self.to_list == other.to_list && self.to_stack == other.to_stack && self.to_keyed_seq == other.to_keyed_seq && self.to_indexed_seq == other.to_indexed_seq && self.to_set_seq == other.to_set_seq && self.keys == other.keys && self.values == other.values && self.entries == other.entries && self.key_seq == other.key_seq && self.value_seq == other.value_seq && self.entry_seq == other.entry_seq && self.filter_not == other.filter_not } }
+impl FromJs for TranslatorContext {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(TranslatorContext { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, delete_all: <Value>::from_js(&support::field(v, "deleteAll"))?, remove_all: <Value>::from_js(&support::field(v, "removeAll"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, update: <Value>::from_js(&support::field(v, "update"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge_with: <Value>::from_js(&support::field(v, "mergeWith"))?, merge_deep: <Value>::from_js(&support::field(v, "mergeDeep"))?, merge_deep_with: <Value>::from_js(&support::field(v, "mergeDeepWith"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, map: <Value>::from_js(&support::field(v, "map"))?, map_keys: <Value>::from_js(&support::field(v, "mapKeys"))?, map_entries: <Value>::from_js(&support::field(v, "mapEntries"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, flip: <Value>::from_js(&support::field(v, "flip"))?, sort: <Value>::from_js(&support::field(v, "sort"))?, sort_by: <Value>::from_js(&support::field(v, "sortBy"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, symbol_iterator: <Value>::from_js(&support::field(v, "[Symbol.iterator]"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, get: <Value>::from_js(&support::field(v, "get"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, to_set_seq: <Value>::from_js(&support::field(v, "toSetSeq"))?, keys: <Value>::from_js(&support::field(v, "keys"))?, values: <Value>::from_js(&support::field(v, "values"))?, entries: <Value>::from_js(&support::field(v, "entries"))?, key_seq: <Value>::from_js(&support::field(v, "keySeq"))?, value_seq: <Value>::from_js(&support::field(v, "valueSeq"))?, entry_seq: <Value>::from_js(&support::field(v, "entrySeq"))?, filter_not: <Value>::from_js(&support::field(v, "filterNot"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for TranslatorContext { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.size, &support::field(v, "size")) && support::SameJs::same_js(&self.set, &support::field(v, "set")) && support::SameJs::same_js(&self.delete, &support::field(v, "delete")) && support::SameJs::same_js(&self.remove, &support::field(v, "remove")) && support::SameJs::same_js(&self.delete_all, &support::field(v, "deleteAll")) && support::SameJs::same_js(&self.remove_all, &support::field(v, "removeAll")) && support::SameJs::same_js(&self.clear, &support::field(v, "clear")) && support::SameJs::same_js(&self.update, &support::field(v, "update")) && support::SameJs::same_js(&self.merge, &support::field(v, "merge")) && support::SameJs::same_js(&self.concat, &support::field(v, "concat")) && support::SameJs::same_js(&self.merge_with, &support::field(v, "mergeWith")) && support::SameJs::same_js(&self.merge_deep, &support::field(v, "mergeDeep")) && support::SameJs::same_js(&self.merge_deep_with, &support::field(v, "mergeDeepWith")) && support::SameJs::same_js(&self.set_in, &support::field(v, "setIn")) && support::SameJs::same_js(&self.delete_in, &support::field(v, "deleteIn")) && support::SameJs::same_js(&self.remove_in, &support::field(v, "removeIn")) && support::SameJs::same_js(&self.update_in, &support::field(v, "updateIn")) && support::SameJs::same_js(&self.merge_in, &support::field(v, "mergeIn")) && support::SameJs::same_js(&self.merge_deep_in, &support::field(v, "mergeDeepIn")) && support::SameJs::same_js(&self.with_mutations, &support::field(v, "withMutations")) && support::SameJs::same_js(&self.as_mutable, &support::field(v, "asMutable")) && support::SameJs::same_js(&self.was_altered, &support::field(v, "wasAltered")) && support::SameJs::same_js(&self.as_immutable, &support::field(v, "asImmutable")) && support::SameJs::same_js(&self.map, &support::field(v, "map")) && support::SameJs::same_js(&self.map_keys, &support::field(v, "mapKeys")) && support::SameJs::same_js(&self.map_entries, &support::field(v, "mapEntries")) && support::SameJs::same_js(&self.flat_map, &support::field(v, "flatMap")) && support::SameJs::same_js(&self.filter, &support::field(v, "filter")) && support::SameJs::same_js(&self.partition, &support::field(v, "partition")) && support::SameJs::same_js(&self.flip, &support::field(v, "flip")) && support::SameJs::same_js(&self.sort, &support::field(v, "sort")) && support::SameJs::same_js(&self.sort_by, &support::field(v, "sortBy")) && support::SameJs::same_js(&self.to_js, &support::field(v, "toJS")) && support::SameJs::same_js(&self.to_json, &support::field(v, "toJSON")) && support::SameJs::same_js(&self.to_array, &support::field(v, "toArray")) && support::SameJs::same_js(&self.to_seq, &support::field(v, "toSeq")) && support::SameJs::same_js(&self.symbol_iterator, &support::field(v, "[Symbol.iterator]")) && support::SameJs::same_js(&self.equals, &support::field(v, "equals")) && support::SameJs::same_js(&self.hash_code, &support::field(v, "hashCode")) && support::SameJs::same_js(&self.get, &support::field(v, "get")) && support::SameJs::same_js(&self.has, &support::field(v, "has")) && support::SameJs::same_js(&self.includes, &support::field(v, "includes")) && support::SameJs::same_js(&self.contains, &support::field(v, "contains")) && support::SameJs::same_js(&self.first, &support::field(v, "first")) && support::SameJs::same_js(&self.last, &support::field(v, "last")) && support::SameJs::same_js(&self.get_in, &support::field(v, "getIn")) && support::SameJs::same_js(&self.has_in, &support::field(v, "hasIn")) && support::SameJs::same_js(&self.to_object, &support::field(v, "toObject")) && support::SameJs::same_js(&self.to_map, &support::field(v, "toMap")) && support::SameJs::same_js(&self.to_ordered_map, &support::field(v, "toOrderedMap")) && support::SameJs::same_js(&self.to_set, &support::field(v, "toSet")) && support::SameJs::same_js(&self.to_ordered_set, &support::field(v, "toOrderedSet")) && support::SameJs::same_js(&self.to_list, &support::field(v, "toList")) && support::SameJs::same_js(&self.to_stack, &support::field(v, "toStack")) && support::SameJs::same_js(&self.to_keyed_seq, &support::field(v, "toKeyedSeq")) && support::SameJs::same_js(&self.to_indexed_seq, &support::field(v, "toIndexedSeq")) && support::SameJs::same_js(&self.to_set_seq, &support::field(v, "toSetSeq")) && support::SameJs::same_js(&self.keys, &support::field(v, "keys")) && support::SameJs::same_js(&self.values, &support::field(v, "values")) && support::SameJs::same_js(&self.entries, &support::field(v, "entries")) && support::SameJs::same_js(&self.key_seq, &support::field(v, "keySeq")) && support::SameJs::same_js(&self.value_seq, &support::field(v, "valueSeq")) && support::SameJs::same_js(&self.entry_seq, &support::field(v, "entrySeq")) && support::SameJs::same_js(&self.filter_not, &support::field(v, "filterNot")) } }
+impl IntoJs for TranslatorContext {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.size, &support::field(&src.0, "size")) && support::SameJs::same_js(&self.set, &support::field(&src.0, "set")) && support::SameJs::same_js(&self.delete, &support::field(&src.0, "delete")) && support::SameJs::same_js(&self.remove, &support::field(&src.0, "remove")) && support::SameJs::same_js(&self.delete_all, &support::field(&src.0, "deleteAll")) && support::SameJs::same_js(&self.remove_all, &support::field(&src.0, "removeAll")) && support::SameJs::same_js(&self.clear, &support::field(&src.0, "clear")) && support::SameJs::same_js(&self.update, &support::field(&src.0, "update")) && support::SameJs::same_js(&self.merge, &support::field(&src.0, "merge")) && support::SameJs::same_js(&self.concat, &support::field(&src.0, "concat")) && support::SameJs::same_js(&self.merge_with, &support::field(&src.0, "mergeWith")) && support::SameJs::same_js(&self.merge_deep, &support::field(&src.0, "mergeDeep")) && support::SameJs::same_js(&self.merge_deep_with, &support::field(&src.0, "mergeDeepWith")) && support::SameJs::same_js(&self.set_in, &support::field(&src.0, "setIn")) && support::SameJs::same_js(&self.delete_in, &support::field(&src.0, "deleteIn")) && support::SameJs::same_js(&self.remove_in, &support::field(&src.0, "removeIn")) && support::SameJs::same_js(&self.update_in, &support::field(&src.0, "updateIn")) && support::SameJs::same_js(&self.merge_in, &support::field(&src.0, "mergeIn")) && support::SameJs::same_js(&self.merge_deep_in, &support::field(&src.0, "mergeDeepIn")) && support::SameJs::same_js(&self.with_mutations, &support::field(&src.0, "withMutations")) && support::SameJs::same_js(&self.as_mutable, &support::field(&src.0, "asMutable")) && support::SameJs::same_js(&self.was_altered, &support::field(&src.0, "wasAltered")) && support::SameJs::same_js(&self.as_immutable, &support::field(&src.0, "asImmutable")) && support::SameJs::same_js(&self.map, &support::field(&src.0, "map")) && support::SameJs::same_js(&self.map_keys, &support::field(&src.0, "mapKeys")) && support::SameJs::same_js(&self.map_entries, &support::field(&src.0, "mapEntries")) && support::SameJs::same_js(&self.flat_map, &support::field(&src.0, "flatMap")) && support::SameJs::same_js(&self.filter, &support::field(&src.0, "filter")) && support::SameJs::same_js(&self.partition, &support::field(&src.0, "partition")) && support::SameJs::same_js(&self.flip, &support::field(&src.0, "flip")) && support::SameJs::same_js(&self.sort, &support::field(&src.0, "sort")) && support::SameJs::same_js(&self.sort_by, &support::field(&src.0, "sortBy")) && support::SameJs::same_js(&self.to_js, &support::field(&src.0, "toJS")) && support::SameJs::same_js(&self.to_json, &support::field(&src.0, "toJSON")) && support::SameJs::same_js(&self.to_array, &support::field(&src.0, "toArray")) && support::SameJs::same_js(&self.to_seq, &support::field(&src.0, "toSeq")) && support::SameJs::same_js(&self.symbol_iterator, &support::field(&src.0, "[Symbol.iterator]")) && support::SameJs::same_js(&self.equals, &support::field(&src.0, "equals")) && support::SameJs::same_js(&self.hash_code, &support::field(&src.0, "hashCode")) && support::SameJs::same_js(&self.get, &support::field(&src.0, "get")) && support::SameJs::same_js(&self.has, &support::field(&src.0, "has")) && support::SameJs::same_js(&self.includes, &support::field(&src.0, "includes")) && support::SameJs::same_js(&self.contains, &support::field(&src.0, "contains")) && support::SameJs::same_js(&self.first, &support::field(&src.0, "first")) && support::SameJs::same_js(&self.last, &support::field(&src.0, "last")) && support::SameJs::same_js(&self.get_in, &support::field(&src.0, "getIn")) && support::SameJs::same_js(&self.has_in, &support::field(&src.0, "hasIn")) && support::SameJs::same_js(&self.to_object, &support::field(&src.0, "toObject")) && support::SameJs::same_js(&self.to_map, &support::field(&src.0, "toMap")) && support::SameJs::same_js(&self.to_ordered_map, &support::field(&src.0, "toOrderedMap")) && support::SameJs::same_js(&self.to_set, &support::field(&src.0, "toSet")) && support::SameJs::same_js(&self.to_ordered_set, &support::field(&src.0, "toOrderedSet")) && support::SameJs::same_js(&self.to_list, &support::field(&src.0, "toList")) && support::SameJs::same_js(&self.to_stack, &support::field(&src.0, "toStack")) && support::SameJs::same_js(&self.to_keyed_seq, &support::field(&src.0, "toKeyedSeq")) && support::SameJs::same_js(&self.to_indexed_seq, &support::field(&src.0, "toIndexedSeq")) && support::SameJs::same_js(&self.to_set_seq, &support::field(&src.0, "toSetSeq")) && support::SameJs::same_js(&self.keys, &support::field(&src.0, "keys")) && support::SameJs::same_js(&self.values, &support::field(&src.0, "values")) && support::SameJs::same_js(&self.entries, &support::field(&src.0, "entries")) && support::SameJs::same_js(&self.key_seq, &support::field(&src.0, "keySeq")) && support::SameJs::same_js(&self.value_seq, &support::field(&src.0, "valueSeq")) && support::SameJs::same_js(&self.entry_seq, &support::field(&src.0, "entrySeq")) && support::SameJs::same_js(&self.filter_not, &support::field(&src.0, "filterNot")), None => false };
+        support::object_from(&self._source, false, same, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("deleteAll", self.delete_all.into_js()), ("removeAll", self.remove_all.into_js()), ("clear", self.clear.into_js()), ("update", self.update.into_js()), ("merge", self.merge.into_js()), ("concat", self.concat.into_js()), ("mergeWith", self.merge_with.into_js()), ("mergeDeep", self.merge_deep.into_js()), ("mergeDeepWith", self.merge_deep_with.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("map", self.map.into_js()), ("mapKeys", self.map_keys.into_js()), ("mapEntries", self.map_entries.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("flip", self.flip.into_js()), ("sort", self.sort.into_js()), ("sortBy", self.sort_by.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("toSeq", self.to_seq.into_js()), ("[Symbol.iterator]", self.symbol_iterator.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("get", self.get.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js()), ("toSetSeq", self.to_set_seq.into_js()), ("keys", self.keys.into_js()), ("values", self.values.into_js()), ("entries", self.entries.into_js()), ("keySeq", self.key_seq.into_js()), ("valueSeq", self.value_seq.into_js()), ("entrySeq", self.entry_seq.into_js()), ("filterNot", self.filter_not.into_js())])
+    }
 }
 
-/// TypeScript `WalkBranchContext` in the original.
+/// TypeScript `ValidationError` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidationError {
+    pub context: Option<Value>,
+    pub error: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidationError {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(context: Option<Value>, error: String) -> Self { ValidationError { context, error, _source: None } }
+}
+impl PartialEq for ValidationError { fn eq(&self, other: &Self) -> bool { self.context == other.context && self.error == other.error } }
+impl FromJs for ValidationError {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidationError { context: <Option<Value>>::from_js(&support::field(v, "context"))?, error: <String>::from_js(&support::field(v, "error"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidationError { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.context, &support::field(v, "context")) && support::SameJs::same_js(&self.error, &support::field(v, "error")) } }
+impl IntoJs for ValidationError {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.context, &support::field(&src.0, "context")) && support::SameJs::same_js(&self.error, &support::field(&src.0, "error")), None => false };
+        support::object_from(&self._source, false, same, vec![("context", self.context.into_js()), ("error", self.error.into_js())])
+    }
+}
+
+/// TypeScript `undefined` in the original: one of these.
 #[derive(Debug, Clone, PartialEq)]
+pub enum ValidationErrorOrText {
+    ValidationError(ValidationError),
+    Text(String),
+}
+impl FromJs for ValidationErrorOrText {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <ValidationError>::from_js(v) { return Ok(ValidationErrorOrText::ValidationError(x)); }
+        if let Ok(x) = <String>::from_js(v) { return Ok(ValidationErrorOrText::Text(x)); }
+        Err(support::Error::wrong_type("one of ValidationError, Text", v))
+    }
+}
+impl IntoJs for ValidationErrorOrText {
+    fn into_js(self) -> V { match self { ValidationErrorOrText::ValidationError(x) => x.into_js(), ValidationErrorOrText::Text(x) => x.into_js() } }
+}
+impl support::SameJs for ValidationErrorOrText { fn same_js(&self, v: &V) -> bool { match self { ValidationErrorOrText::ValidationError(x) => support::SameJs::same_js(x, v), ValidationErrorOrText::Text(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `WalkBranchContext` in the original.
+#[derive(Debug, Clone)]
 pub struct WalkBranchContext {
     pub dialect: Option<String>,
     pub retrieval_uri: Option<String>,
     pub resources: Option<Value>,
-}
-impl FromJs for WalkBranchContext {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(WalkBranchContext { dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, retrieval_uri: <Option<String>>::from_js(&support::field(v, "retrievalUri"))?, resources: <Option<Value>>::from_js(&support::field(v, "resources"))? })
-    }
-}
-impl IntoJs for WalkBranchContext {
-    fn into_js(self) -> V { support::object(false, vec![("dialect", self.dialect.into_js()), ("retrievalUri", self.retrieval_uri.into_js()), ("resources", self.resources.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl WalkBranchContext {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(dialect: Option<String>, retrieval_uri: Option<String>, resources: Option<Value>) -> Self { WalkBranchContext { dialect, retrieval_uri, resources, _source: None } }
+}
+impl PartialEq for WalkBranchContext { fn eq(&self, other: &Self) -> bool { self.dialect == other.dialect && self.retrieval_uri == other.retrieval_uri && self.resources == other.resources } }
+impl FromJs for WalkBranchContext {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WalkBranchContext { dialect: <Option<String>>::from_js(&support::field(v, "dialect"))?, retrieval_uri: <Option<String>>::from_js(&support::field(v, "retrievalUri"))?, resources: <Option<Value>>::from_js(&support::field(v, "resources"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WalkBranchContext { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.dialect, &support::field(v, "dialect")) && support::SameJs::same_js(&self.retrieval_uri, &support::field(v, "retrievalUri")) && support::SameJs::same_js(&self.resources, &support::field(v, "resources")) } }
+impl IntoJs for WalkBranchContext {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.dialect, &support::field(&src.0, "dialect")) && support::SameJs::same_js(&self.retrieval_uri, &support::field(&src.0, "retrievalUri")) && support::SameJs::same_js(&self.resources, &support::field(&src.0, "resources")), None => false };
+        support::object_from(&self._source, false, same, vec![("dialect", self.dialect.into_js()), ("retrievalUri", self.retrieval_uri.into_js()), ("resources", self.resources.into_js())])
+    }
+}
+
+/// TypeScript `WalkBranchProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WalkBranchProps {
+    pub on_schema: Value,
+    pub on_ref: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WalkBranchProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_schema: Value, on_ref: Value) -> Self { WalkBranchProps { on_schema, on_ref, _source: None } }
+}
+impl PartialEq for WalkBranchProps { fn eq(&self, other: &Self) -> bool { self.on_schema == other.on_schema && self.on_ref == other.on_ref } }
+impl FromJs for WalkBranchProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WalkBranchProps { on_schema: <Value>::from_js(&support::field(v, "onSchema"))?, on_ref: <Value>::from_js(&support::field(v, "onRef"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WalkBranchProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_schema, &support::field(v, "onSchema")) && support::SameJs::same_js(&self.on_ref, &support::field(v, "onRef")) } }
+impl IntoJs for WalkBranchProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_schema, &support::field(&src.0, "onSchema")) && support::SameJs::same_js(&self.on_ref, &support::field(&src.0, "onRef")), None => false };
+        support::object_from(&self._source, false, same, vec![("onSchema", self.on_schema.into_js()), ("onRef", self.on_ref.into_js())])
+    }
 }
 
 /// Original declaration: `export declare const beautifyKey: (name: string | number, tt?: tt) => string;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/beautify/beautify.ts#L62))
-pub fn beautify_key(name: impl Into<Key>, tt: Option<&Value>) -> Result<String> {
-    support::call(model::p_beautify_beautifyKey, vec![name.into().into_js(), tt.into_js()]).and_then(|v| <String>::from_js(&v.0))
+pub fn beautify_key(name: impl Into<Key>, tt: Option<Tt>) -> Result<Key> {
+    support::call(model::p_beautify_beautifyKey, vec![name.into().into_js(), tt.into_js()]).and_then(|v| <Key>::from_js(&v.0))
 }
 
 /// Basic hoisting of some keywords and combining the sub-schema otherwise with the `allOf` strategy.
@@ -617,14 +934,14 @@ pub fn beautify_key(name: impl Into<Key>, tt: Option<&Value>) -> Result<String> 
 ///
 /// Original declaration: `export declare function combineSchema(baseSchema: Map<any, any>, subSchema: Map<any, any>, hoistKeywords?: string[], fallback?: boolean): Map<any, any>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/getFields/getFields.ts#L308))
-pub fn combine_schema(base_schema: &Value, sub_schema: &Value, hoist_keywords: Option<&[&str]>, fallback: Option<bool>) -> Result<Value> {
-    support::call(model::p_getFields_combineSchema, vec![base_schema.into_js(), sub_schema.into_js(), hoist_keywords.into_js(), fallback.into_js()])
+pub fn combine_schema(base_schema: &support::KeyedMap<Value, Value>, sub_schema: &support::KeyedMap<Value, Value>, hoist_keywords: Option<&[&str]>, fallback: Option<bool>) -> Result<support::KeyedMap<Value, Value>> {
+    support::call(model::p_getFields_combineSchema, vec![base_schema.clone().into_js(), sub_schema.clone().into_js(), hoist_keywords.into_js(), fallback.into_js()]).and_then(|v| <support::KeyedMap<Value, Value>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const createMap: (data?: object) => Map<any, any>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L76))
-pub fn create_map(data: Option<&Value>) -> Result<Value> {
-    support::call(model::p_createMap_createMap, vec![data.into_js()])
+pub fn create_map(data: Option<Value>) -> Result<support::KeyedMap<Value, Value>> {
+    support::call(model::p_createMap_createMap, vec![data.into_js()]).and_then(|v| <support::KeyedMap<Value, Value>>::from_js(&v.0))
 }
 
 /// Type inferring version
@@ -632,8 +949,8 @@ pub fn create_map(data: Option<&Value>) -> Result<Value> {
 ///
 /// Original declaration: `export declare const createMapStrict: <P extends object = object>(data: P) => NestedMap<P>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L51))
-pub fn create_map_strict<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<support::Map<Value>> {
-    support::call(model::p_createMap_createMapStrict, vec![data.into_js()]).and_then(|v| <support::Map<Value>>::from_js(&v.0))
+pub fn create_map_strict<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<support::Map<Option<support::Json>>> {
+    support::call(model::p_createMap_createMapStrict, vec![data.into_js()]).and_then(|v| <support::Map<Option<support::Json>>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const createOrdered: <P extends object | any[]>(data: P) => P extends unknown[] ? List<any> : P extends object ? OrderedMap<any, any> : never;`
@@ -644,8 +961,8 @@ pub fn create_ordered<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<V
 
 /// Original declaration: `export declare const createOrderedMap: (data?: object) => OrderedMap<any, any>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L73))
-pub fn create_ordered_map(data: Option<&Value>) -> Result<Value> {
-    support::call(model::p_createMap_createOrderedMap, vec![data.into_js()])
+pub fn create_ordered_map(data: Option<Value>) -> Result<support::KeyedMap<Value, Value>> {
+    support::call(model::p_createMap_createOrderedMap, vec![data.into_js()]).and_then(|v| <support::KeyedMap<Value, Value>>::from_js(&v.0))
 }
 
 /// Type inferring version
@@ -653,8 +970,8 @@ pub fn create_ordered_map(data: Option<&Value>) -> Result<Value> {
 ///
 /// Original declaration: `export declare const createOrderedMapStrict: <P extends object = object>(data: P) => NestedOrderedMap<P>;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/createMap/createMap.ts#L45))
-pub fn create_ordered_map_strict<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<support::Map<Value>> {
-    support::call(model::p_createMap_createOrderedMapStrict, vec![data.into_js()]).and_then(|v| <support::Map<Value>>::from_js(&v.0))
+pub fn create_ordered_map_strict<P: FromJs + IntoJs + Clone + 'static>(data: P) -> Result<support::Map<Option<support::Json>>> {
+    support::call(model::p_createMap_createOrderedMapStrict, vec![data.into_js()]).and_then(|v| <support::Map<Option<support::Json>>>::from_js(&v.0))
 }
 
 /// Type inferring version
@@ -672,10 +989,18 @@ pub fn create_ordered_strict<P: FromJs + IntoJs + Clone + 'static>(data: P) -> R
 
 /// Original declaration: `export declare class ErrorNoWidgetMatches extends Error { scope?: string; widgetId?: string; constructor(scope: string, widgetId: string); }`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/matchWidget/ErrorNoWidgetMatches.ts#L1))
-/// Makes an instance (`new ErrorNoWidgetMatches(...args)`).
-pub fn new_error_no_widget_matches(args: &[Value]) -> Result<Value> {
-    let class = model::class("ErrorNoWidgetMatches_ErrorNoWidgetMatches").expect("class in the model");
-    support::run(|| crate::rt::class_new(class, &args.iter().map(|a| a.0.clone()).collect::<Vec<_>>()))
+/// An instance of the original's class `ErrorNoWidgetMatches` (`new ErrorNoWidgetMatches(...)`), its methods called as the original calls them.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ErrorNoWidgetMatches(pub Value);
+impl FromJs for ErrorNoWidgetMatches { fn from_js(v: &V) -> Result<Self> { if crate::rt::is_instance(v, "ErrorNoWidgetMatches_ErrorNoWidgetMatches") { Ok(ErrorNoWidgetMatches(Value(v.clone()))) } else { Err(support::Error::wrong_type("an instance of ErrorNoWidgetMatches", v)) } } }
+impl IntoJs for ErrorNoWidgetMatches { fn into_js(self) -> V { self.0.0 } }
+impl support::SameJs for ErrorNoWidgetMatches { fn same_js(&self, v: &V) -> bool { crate::rt::same_value(&self.0.0, v) } }
+impl ErrorNoWidgetMatches {
+    /// `new ErrorNoWidgetMatches(...)`
+    pub fn new(scope: &str, widget_id: &str) -> Result<Self> {
+        support::run(|| crate::rt::class_new(model::class("ErrorNoWidgetMatches_ErrorNoWidgetMatches").expect("class in the model"), &vec![scope.into_js(), widget_id.into_js()]))
+            .and_then(|v| <ErrorNoWidgetMatches>::from_js(&v.0))
+    }
 }
 
 /// Finds a specific branch within a schema resource tree using a JSON Pointer.
@@ -727,13 +1052,13 @@ pub fn get_fields(schema: &support::Map<Value>, options: Option<GetFieldsOptions
 
 /// Original declaration: `export declare const getSchemaId: (schema: Map<unknown, unknown>) => string | undefined;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/getSchema/getSchema.ts#L3))
-pub fn get_schema_id(schema: &Value) -> Result<Option<String>> {
-    support::call(model::p_getSchema_getSchemaId, vec![schema.into_js()]).and_then(|v| <Option<String>>::from_js(&v.0))
+pub fn get_schema_id(schema: &support::KeyedMap<Value, Value>) -> Result<Option<String>> {
+    support::call(model::p_getSchema_getSchemaId, vec![schema.clone().into_js()]).and_then(|v| <Option<String>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const getSchemaTranslationRelative: (schema?: Map<unknown, unknown>, context?: TranslatorContext, locale?: string) => translation | undefined;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/TranslatorRelative/TranslatorRelative.ts#L4))
-pub fn get_schema_translation_relative(schema: Option<&Value>, context: Option<support::Map<Value>>, locale: Option<&str>) -> Result<Value> {
+pub fn get_schema_translation_relative(schema: Option<support::KeyedMap<Value, Value>>, context: Option<support::Map<Value>>, locale: Option<&str>) -> Result<Value> {
     support::call(model::p_TranslatorRelative_getSchemaTranslationRelative, vec![schema.into_js(), context.into_js(), locale.into_js()])
 }
 
@@ -770,8 +1095,9 @@ pub fn is_equal_object(a: &Value, b: &Value) -> Result<bool> {
 ///
 /// Original declaration: `export declare const isEqualObjectContents: (lastObject: object, currentObject: object, isEqual?: (a: unknown, b: unknown) => boolean) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/isEqualObjectContents/isEqualObjectContents.ts#L4))
-pub fn is_equal_object_contents(last_object: &Value, current_object: &Value, is_equal: Option<&Value>) -> Result<bool> {
-    support::call(model::p_isEqualObjectContents_isEqualObjectContents, vec![last_object.into_js(), current_object.into_js(), is_equal.cloned().into_js()]).and_then(|v| <bool>::from_js(&v.0))
+pub fn is_equal_object_contents(last_object: &Value, current_object: &Value, is_equal: Option<impl Fn(Value, Value) -> Result<bool> + 'static>) -> Result<bool> {
+    let is_equal = is_equal.map(|f| support::callback(Rc::new(move |args: &[V]| Ok(f(support::arg_as::<Value>(args, 0)?, support::arg_as::<Value>(args, 1)?)?.into_js())))).unwrap_or(V::Undef);
+    support::call(model::p_isEqualObjectContents_isEqualObjectContents, vec![last_object.into_js(), current_object.into_js(), is_equal]).and_then(|v| <bool>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare function isImmutableDeep(maybeImmutable: any, curr?: boolean): boolean;`
@@ -800,8 +1126,8 @@ pub fn keys_to_name(keys: &[Value], root_name: Option<&str>) -> Result<String> {
 
 /// Original declaration: `export declare function makeCanonical({ schema, ancestorCanonical, ancestorLocation, location, retrievalUri, }: { schema: any; ancestorCanonical: BranchType['canonical'] | undefined; ancestorLocation: LocationPath | undefined; location: LocationPath; /** * @todo should only the first one use it? what for external resources which don't include an $id? */ retrievalUri?: string; }): { canonical: stri`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaResource/Canonical.ts#L131))
-pub fn make_canonical(options: &Value) -> Result<MakeCanonicalResult> {
-    support::call(model::p_Canonical_makeCanonical, vec![options.into_js()]).and_then(|v| <MakeCanonicalResult>::from_js(&v.0))
+pub fn make_canonical(options: &MakeCanonicalProps) -> Result<MakeCanonicalResult> {
+    support::call(model::p_Canonical_makeCanonical, vec![options.clone().into_js()]).and_then(|v| <MakeCanonicalResult>::from_js(&v.0))
 }
 
 /// Dictionary Factory
@@ -820,15 +1146,15 @@ pub fn make_translator(dictionary: &support::Map<Value>, locale: Option<&str>) -
 
 /// Original declaration: `export declare function matchWidget<TW extends {} = {}, W extends WidgetsBindingRoot<TW> = WidgetsBindingRoot<TW>>({ widgetName, schemaType, widgets, }: { widgetName: string | undefined; schemaType: SchemaTypesType; widgets?: W | undefined; }): WidgetMatch<TW> | null;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/matchWidget/matchWidget.ts#L12))
-pub fn match_widget(options: &Value) -> Result<Option<WidgetMatch>> {
-    support::call(model::p_matchWidget_matchWidget, vec![options.into_js()]).and_then(|v| <Option<WidgetMatch>>::from_js(&v.0))
+pub fn match_widget(options: &MatchWidgetProps) -> Result<Option<WidgetMatch>> {
+    support::call(model::p_matchWidget_matchWidget, vec![options.clone().into_js()]).and_then(|v| <Option<WidgetMatch>>::from_js(&v.0))
 }
 
 /// Merges schema `b` into `a`
 ///
 /// Original declaration: `export declare const mergeSchema: <TSchema extends Map<unknown, unknown>>(aSchema: TSchema, bSchema?: Map<unknown, unknown>) => TSchema;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/Utils/mergeSchema/mergeSchema.ts#L6))
-pub fn merge_schema<TSchema: FromJs + IntoJs + Clone + 'static>(a_schema: TSchema, b_schema: Option<&Value>) -> Result<TSchema> {
+pub fn merge_schema<TSchema: FromJs + IntoJs + Clone + 'static>(a_schema: TSchema, b_schema: Option<support::KeyedMap<Value, Value>>) -> Result<TSchema> {
     support::call(model::p_mergeSchema_mergeSchema, vec![a_schema.into_js(), b_schema.into_js()]).and_then(|v| <TSchema>::from_js(&v.0))
 }
 
@@ -842,8 +1168,8 @@ pub fn move_item(value: &[Value], old_i: f64, new_i: f64) -> Result<Vec<Value>> 
 
 /// Original declaration: `export declare const resolveCanonicalId: ({ id, parent, retrievalUri, }: { id: string; parent?: { canonical?: string; }; retrievalUri?: string; }) => string;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaResource/Canonical.ts#L104))
-pub fn resolve_canonical_id(options: &Value) -> Result<String> {
-    support::call(model::p_Canonical_resolveCanonicalId, vec![options.into_js()]).and_then(|v| <String>::from_js(&v.0))
+pub fn resolve_canonical_id(options: &ResolveCanonicalIdProps) -> Result<String> {
+    support::call(model::p_Canonical_resolveCanonicalId, vec![options.clone().into_js()]).and_then(|v| <String>::from_js(&v.0))
 }
 
 /// A util which collects and combines static sub-schema, for either `items` or `properties`.
@@ -890,8 +1216,8 @@ pub fn resource_from_schema(schema: &Value, context: Option<ResourceFromSchemaCo
 
 /// Original declaration: `export declare const SchemaPluginStack: <TProps extends SchemaPluginProps>(props: TProps, schemaPlugins: SchemaPlugin<TProps>[]) => TProps;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaPluginStack/SchemaPluginStack.ts#L3))
-pub fn schema_plugin_stack<TProps: FromJs + IntoJs + Clone + 'static>(props: TProps, schema_plugins: &[SchemaPlugin]) -> Result<SchemaPluginProps> {
-    support::call(model::p_SchemaPluginStack_SchemaPluginStack, vec![props.into_js(), schema_plugins.into_js()]).and_then(|v| <SchemaPluginProps>::from_js(&v.0))
+pub fn schema_plugin_stack<TProps: FromJs + IntoJs + Clone + 'static>(props: TProps, schema_plugins: &[SchemaPlugin]) -> Result<TProps> {
+    support::call(model::p_SchemaPluginStack_SchemaPluginStack, vec![props.into_js(), schema_plugins.into_js()]).and_then(|v| <TProps>::from_js(&v.0))
 }
 
 /// Converts JSON Schema rules into native HTML input attributes.
@@ -916,7 +1242,7 @@ pub fn schema_rules_to_native(schema: &support::Map<Value>) -> Result<InputProps
 ///
 /// Original declaration: `export declare const schemaTypeIs: (isType: SchemaTypesType, expectedType: string) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaTypeIs/schemaTypeIs.ts#L13))
-pub fn schema_type_is(is_type: Option<TextOrListOfText>, expected_type: &str) -> Result<bool> {
+pub fn schema_type_is(is_type: Option<SchemaTypesType>, expected_type: &str) -> Result<bool> {
     support::call(model::p_schemaTypeIs_schemaTypeIs, vec![is_type.into_js(), expected_type.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -931,7 +1257,7 @@ pub fn schema_type_is(is_type: Option<TextOrListOfText>, expected_type: &str) ->
 ///
 /// Original declaration: `export declare const schemaTypeIsAny: (isType: SchemaTypesType, expectedTypes: string[]) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaTypeIs/schemaTypeIs.ts#L36))
-pub fn schema_type_is_any(is_type: Option<TextOrListOfText>, expected_types: &[&str]) -> Result<bool> {
+pub fn schema_type_is_any(is_type: Option<SchemaTypesType>, expected_types: &[&str]) -> Result<bool> {
     support::call(model::p_schemaTypeIs_schemaTypeIsAny, vec![is_type.into_js(), expected_types.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -949,7 +1275,7 @@ pub fn schema_type_is_any(is_type: Option<TextOrListOfText>, expected_types: &[&
 ///
 /// Original declaration: `export declare function schemaTypeIsDistinct(isType: SchemaTypesType, expectedType: string, ignoreTypes?: null | Set<string>): boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaTypeIsDistinct/schemaTypeIsDistinct.ts#L17))
-pub fn schema_type_is_distinct(is_type: Option<TextOrListOfText>, expected_type: &str, ignore_types: Option<support::Set<String>>) -> Result<bool> {
+pub fn schema_type_is_distinct(is_type: Option<SchemaTypesType>, expected_type: &str, ignore_types: Option<support::Set<String>>) -> Result<bool> {
     support::call(model::p_schemaTypeIsDistinct_schemaTypeIsDistinct, vec![is_type.into_js(), expected_type.into_js(), ignore_types.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -961,7 +1287,7 @@ pub fn schema_type_is_distinct(is_type: Option<TextOrListOfText>, expected_type:
 ///
 /// Original declaration: `export declare const schemaTypeIsNumeric: (type: SchemaTypesType) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/schemaTypeIs/schemaTypeIs.ts#L24))
-pub fn schema_type_is_numeric(type_: Option<TextOrListOfText>) -> Result<bool> {
+pub fn schema_type_is_numeric(type_: Option<SchemaTypesType>) -> Result<bool> {
     support::call(model::p_schemaTypeIs_schemaTypeIsNumeric, vec![type_.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -1017,7 +1343,7 @@ pub fn sort_scalar_list<L: FromJs + IntoJs + Clone + 'static>(list: L) -> Result
 
 /// Original declaration: `export declare const translatorRelative: Translator;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/TranslatorRelative/TranslatorRelative.ts#L20))
-pub fn translator_relative(text: &str, context: Option<TranslatorContext>, schema: Option<&Value>) -> Result<Value> {
+pub fn translator_relative(text: &str, context: Option<TranslatorContext>, schema: Option<support::KeyedMap<Value, Value>>) -> Result<Value> {
     support::call(model::p_TranslatorRelative_translatorRelative, vec![text.into_js(), context.into_js(), schema.into_js()])
 }
 
@@ -1025,10 +1351,22 @@ pub fn translator_relative(text: &str, context: Option<TranslatorContext>, schem
 ///
 /// Original declaration: `export declare class ValidatorOutput implements ValidatorErrorsInterface { errCount: number; errors: ValidationError[]; annotations: unknown[]; addError(error: ValidationError | string): this; }`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts#L57))
-/// Makes an instance (`new ValidatorOutput(...args)`).
-pub fn new_validator_output(args: &[Value]) -> Result<Value> {
-    let class = model::class("ValidatorOutput_ValidatorOutput").expect("class in the model");
-    support::run(|| crate::rt::class_new(class, &args.iter().map(|a| a.0.clone()).collect::<Vec<_>>()))
+/// An instance of the original's class `ValidatorOutput` (`new ValidatorOutput(...)`), its methods called as the original calls them.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ValidatorOutput(pub Value);
+impl FromJs for ValidatorOutput { fn from_js(v: &V) -> Result<Self> { if crate::rt::is_instance(v, "ValidatorOutput_ValidatorOutput") { Ok(ValidatorOutput(Value(v.clone()))) } else { Err(support::Error::wrong_type("an instance of ValidatorOutput", v)) } } }
+impl IntoJs for ValidatorOutput { fn into_js(self) -> V { self.0.0 } }
+impl support::SameJs for ValidatorOutput { fn same_js(&self, v: &V) -> bool { crate::rt::same_value(&self.0.0, v) } }
+impl ValidatorOutput {
+    /// `new ValidatorOutput(...)`
+    pub fn new() -> Result<Self> {
+        support::run(|| crate::rt::class_new(model::class("ValidatorOutput_ValidatorOutput").expect("class in the model"), &vec![]))
+            .and_then(|v| <ValidatorOutput>::from_js(&v.0))
+    }
+    /// `ValidatorOutput.prototype.addError`
+    pub fn add_error(&self, error: &ValidationErrorOrText) -> Result<ValidatorOutput> {
+        support::run(|| crate::rt::method_call(&self.0.0, &crate::rt::s("addError"), &vec![error.clone().into_js()], false, false, "addError")).and_then(|v| <ValidatorOutput>::from_js(&v.0))
+    }
 }
 
 /// Walks a schema branch, identifying and processing nested schemas, references, and definitions.
@@ -1048,6 +1386,6 @@ pub fn new_validator_output(args: &[Value]) -> Result<Value> {
 ///
 /// Original declaration: `export declare function walkBranch(branch: any, context: { dialect?: string; retrievalUri?: string; resources?: any; }, { onSchema, onRef, }: { onSchema: (branch: SchemaBranchType) => void; onRef: (canonicalRef: string) => void; }): BranchType;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/ui-schema/src/SchemaResource/walkBranch.ts#L83))
-pub fn walk_branch(branch: &Value, context: &WalkBranchContext, options: &Value) -> Result<BranchType> {
-    support::call(model::p_walkBranch_walkBranch, vec![branch.into_js(), context.clone().into_js(), options.into_js()]).and_then(|v| <BranchType>::from_js(&v.0))
+pub fn walk_branch(branch: &Value, context: &WalkBranchContext, options: &WalkBranchProps) -> Result<BranchType> {
+    support::call(model::p_walkBranch_walkBranch, vec![branch.into_js(), context.clone().into_js(), options.clone().into_js()]).and_then(|v| <BranchType>::from_js(&v.0))
 }

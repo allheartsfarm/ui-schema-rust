@@ -35,9 +35,14 @@ impl ValueEq for V {
             _ => identity(self) as u64,
         }
     }
+    #[inline] fn value_bit(&self) -> u64 {
+        match self { V::Str(t) => { let b = t.as_bytes(); match b.len() { 0 => 1, n => 1u64 << ((n as u32).wrapping_mul(7).wrapping_add(b[0] as u32).wrapping_add((b[n - 1] as u32) << 1) & 63) } } _ => !0 }
+    }
     fn value_eq(&self, o: &Self) -> bool {
         match (self, o) {
             (V::Num(a), V::Num(b)) => a == b || (a.is_nan() && b.is_nan()),
+            // texts first: the common key, often the same shared copy
+            (V::Str(a), V::Str(b)) => std::rc::Rc::ptr_eq(a, b) || a == b,
             (V::Host(_), _) | (_, V::Host(_)) => SEMANTICS.with(|s| s.borrow().iter().find_map(|x| (x.eq)(self, o))).unwrap_or_else(|| identity(self) == identity(o) && identity(self) != 0),
             _ => strict_eq(self, o),
         }

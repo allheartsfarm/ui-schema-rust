@@ -84,7 +84,9 @@ pub fn leave() -> Result<(), V> {
 }
 /// some part on the path (the current one included) has a handler for this event (bubbling or capture)
 pub fn listening(prop: &str) -> bool { LISTENING.with(|l| l.borrow().get(prop).copied().unwrap_or(0) > 0) }
-fn own(props: &[(String, V)], prop: &str) -> bool { handler(props, prop).is_some() || handler(props, &format!("{prop}Capture")).is_some() }
+// prop or prop+"Capture" holds a function; compared in place (this runs for every part and event name each frame:
+// building the "Capture" text was 13% of a keystroke with a screen reader on)
+fn own(props: &[(String, V)], prop: &str) -> bool { props.iter().any(|(k, v)| matches!(v, V::Func(_)) && (k == prop || (k.len() == prop.len() + 7 && k.starts_with(prop) && k.ends_with("Capture")))) }
 
 /// raise `prop` (onClick, onKeyDown ...) on the part being drawn, with `ev` (an event object whose target the caller
 /// may have filled: the control's value and checked). `props` are the target's own props: when they aren't the current

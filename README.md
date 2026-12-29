@@ -2,6 +2,8 @@
 
 **an unofficial Rust translation of UI Schema.** 
 
+> **Beta.** This is a beta. The public API (below, under "What is public") may still change before 1.0; each change is listed in CHANGELOG.md and UPGRADING.md, and a semver check against the last published version runs before every release.
+
 [UI Schema](https://github.com/ui-schema/ui-schema) is Michael Becker's ([bemit](https://bemit.codes)) set of
 TypeScript packages for building forms from JSON Schema. This folder holds `@ui-schema/json-pointer`, `@ui-schema/ui-schema`, `@ui-schema/json-schema`, `@ui-schema/dictionary`, `@ui-schema/react`, `@ui-schema/ds-material`, `@ui-schema/pro`, `@ui-schema/kit-dnd`, `@ui-schema/material-pickers`, `@ui-schema/material-dnd`, `@ui-schema/ds-bootstrap`
 translated to Rust, from commit [`7c943fef9`](https://github.com/ui-schema/ui-schema/tree/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774). It is
@@ -42,12 +44,55 @@ One crate per original package, with the same dependencies as the original's `pa
 
 Each crate's exports are at its root. Each
 exported function keeps its original name in snake_case. Its parameter and return types come from the original's
-TypeScript declaration: 248 of 362 exports get plain Rust types (`&str`, `f64`, `bool`, `Key`, slices,
+TypeScript declaration: 362 of 362 exports get plain Rust types (`&str`, `f64`, `bool`, `Key`, slices,
 `Option`, closures); the rest take and give `Value`, the translated code's own value (JSON values,
 `undefined`, functions and Immutable.js-style collections, which UI Schema keeps schemas in). The docs of each export carry the
 original's JSDoc, its TypeScript declaration and a link to its source. `API.md` lists every export and its Rust form.
 
 `Value` is not `Send`: one library's values stay on one thread, as they would in one JavaScript realm.
+
+## Recommended app settings
+
+The crates can't set these for you: put them in your app's own `Cargo.toml` and `main.rs`.
+
+```toml
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[dependencies]
+mimalloc = "0.1"
+```
+
+```rust,ignore
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+```
+
+Desktop and mobile apps may set `panic = "abort"` if they accept that any bug closes the app. Servers should keep `panic = "unwind"` and wrap each request in `std::panic::catch_unwind` (in 20,000 fuzzed schema and value pairs nothing panicked, and after a panic caught in a callback the same thread answers as before). Neither setting stops a stack overflow: a circular `$ref` or data nested about 1,000 deep aborts the process (JavaScript throws a RangeError there), so a server that takes schemas from others should reject `$ref` cycles and deep nesting first, or validate in a child process. Measured natively:
+- First check of a new schema: 38 ms with the default release profile, 31 to 36 ms with these settings and mimalloc
+- Validation 14% faster, drawing 10% faster, a keystroke 6% faster, the demo binary 34 MB to 23 MB (fat LTO, one codegen unit, panic abort)
+
+Don't use `opt-level = "s"` or `"z"` natively: 13 to 20% slower. These settings were not measured for WebAssembly.
+This repository's own examples build with the same profile and allocator.
+
+## What is public
+
+The public API, which the semver check holds to the last published version:
+
+- each crate's typed functions, structs and enums (their names follow the original's exports in snake_case)
+- `Value`, `Error`, `Key` and `Result` re-exported at each crate's root
+- `ui_schema_rust_form::Form` and `FieldError`
+- `register()` in each crate
+
+Modules hidden from the docs (`rt`, `adapters`, `bridge`, `model`, `support`, `__translated`, and the `lit!`/`slot!` macros) and the whole `ui-schema-rust-runtime` crate are what the generated code calls; they change in any release, without a deprecation. Moving from an earlier version: UPGRADING.md.
+
+Run and tested: Linux (native, every test) and the web (wasm32-unknown-unknown, in headless Chromium). Compiled only, never run: Windows and macOS (`cargo check` passes; Windows' test suite has not finished a run yet), and iOS. Android: `cargo check` of the crates passes, but an app also needs eframe's `android-game-activity` (or `android-native-activity`) feature, because a plain `eframe = "0.37"` does not compile for Android (AccessKit needs it); no Android build has been run.
+
+Known gaps inherited from the original:
+
+- Three icon buttons on the demo's main screen have no accessible name: UI Schema's own demo gives them none, and the translation adds nothing the original lacks.
 
 ## How it is made
 
@@ -60,7 +105,7 @@ node convert/cli.mjs package release ui-schema-rust
 
 1. Each package's TypeScript is read into BPMN step models (one process per function; decisions, loops, calls and
    library calls as steps), and its unit tests into cases.
-2. A writer turns the step models into Rust (`src/model.rs`, 8367 lines). It keeps JavaScript's semantics
+2. A writer turns the step models into Rust (`src/model.rs`, 15929 lines). It keeps JavaScript's semantics
    (strict equality, UTF-16 string lengths, `undefined`), because the proof is that it answers exactly as the original.
    That makes `model.rs` read like translated JavaScript, not like hand-written Rust; the typed modules are the API.
 3. The typed API modules, the tests, this README, `API.md`, `PARITY.md`, the licence files and `Cargo.toml` are
@@ -88,8 +133,8 @@ Hand-written once, the same for every package the pipeline translates (copied fr
 
 ## What matches the original, and what doesn't yet
 
-`cargo test` here runs **1333** of the original's unit-test assertions translated to Rust, in every package that has tests: **1316 pass, 17 fail** (each failing test is listed by name in `PARITY.md`).
-0 of the original's 1333 test cases are not translated to Rust tests yet, by reason:
+`cargo test` here runs **1397** of the original's unit-test assertions translated to Rust, in every package that has tests: **1397 pass, 0 fail**.
+0 of the original's 1397 test cases are not translated to Rust tests yet, by reason:
 
 | Package | Test cases | As Rust tests | Not yet, and why |
 | --- | --- | --- | --- |
@@ -97,7 +142,7 @@ Hand-written once, the same for every package the pipeline translates (copied fr
 | `@ui-schema/ui-schema` | 334 | 334 | none |
 | `@ui-schema/json-schema` | 661 | 661 | none |
 | `@ui-schema/dictionary` | 0 | 0 | none |
-| `@ui-schema/react` | 190 | 190 | none |
+| `@ui-schema/react` | 254 | 254 | none |
 | `@ui-schema/ds-material` | 68 | 68 | none |
 | `@ui-schema/pro` | 0 | 0 | none |
 | `@ui-schema/kit-dnd` | 13 | 13 | none |
@@ -113,18 +158,18 @@ repository, so it lives with the translator, not here. `PARITY.md` has the detai
 ## Recorded uses
 
 Calls recorded while the original's own tests ran, replayed here as Rust tests and matched with the original's answers:
-**1211 pass, 114 differ** (each listed in `PARITY.md`).
+**1325 pass, 0 differ**.
 
 | Recorded from | Pass | Differ |
 | --- | --- | --- |
 | `ui_schema` | 201 | 0 |
 | `dictionary` | 16 | 0 |
-| `ds_bootstrap` | 321 | 16 |
-| `ds_material` | 258 | 65 |
-| `engine` | 148 | 2 |
+| `ds_bootstrap` | 337 | 0 |
+| `ds_material` | 323 | 0 |
+| `engine` | 150 | 0 |
 | `json_schema` | 124 | 0 |
-| `kit_dnd` | 64 | 29 |
-| `material_dnd` | 39 | 2 |
+| `kit_dnd` | 93 | 0 |
+| `material_dnd` | 41 | 0 |
 | `material_pickers` | 0 | 0 |
 | `pro` | 40 | 0 |
 
@@ -146,12 +191,12 @@ form.show(ui)?;
 let values = form.values();
 ```
 
-`cargo test -p ui-schema-rust-form` draws all 29 of UI Schema's demo screens headlessly, three frames each, without an error.
+`cargo test -p ui-schema-rust-form` draws all 30 of UI Schema's demo screens headlessly, three frames each, without an error.
 
 ## What's missing
 
 - Colour widgets (`material-color`, `material-colorful`) and the code editor widgets (`kit-codemirror`, `material-code`) are in their own repositories, ui-schema-rust-color and ui-schema-rust-codemirror, at the same version.
-- Material UI look, still different in Rust: sliders (drawn as Material 3 sliders), the table's date cells and rows-per-page select, radio and checkbox rows 2px closer. Icons are drawn from Material UI's own icon shapes.
+- Material UI look, still different in Rust: a table's columns of inputs (its date cells) are narrower than a browser's, whose inputs ask for their own width. Sliders, tables (headers on two lines, rows, date cells, rows-per-page select, the delete button), radio and checkbox groups and the buttons beside list items match Material UI; icons are drawn from Material UI's own icon shapes. What a screen reader hears matches Material UI 7 in Chromium on all 29 example screens (reports of the drag, date and colour thread).
 - Bootstrap's look: give the screen `"look": "bootstrap"` (`Form::from_screen`) and `ds-bootstrap` draws with Bootstrap 5.3.7's own values; the font differs. `pro` has no tests of its own in the original.
 - Date and time pickers (`material-pickers`) format and read dates in any of 385 languages (Luxon's and CLDR's data); their popups, the select menus and dialogs share one set of rules (placement, Escape, a press outside, focus going back). Drag and drop (`kit-dnd`, `material-dnd`) previews are drawn by egui, not by a browser's HTML5 drag image.
 - Stepper and rich text: UI Schema's demo leaves them to custom widgets, so the demo screens show `missing-custom-Stepper` and `missing-custom-TextRich`, as the original's demo does without them.

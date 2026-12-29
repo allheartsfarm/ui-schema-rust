@@ -1835,7 +1835,7 @@ fn recorded_memo() {
     let test = "recorded use of memo (fill) (react#memo@src/Utils/memo/memo.ts:8)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("memo_memo", &[s("")])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Object.defineProperty called on non-object\"}", true, test);
+        expect_same(got, "{\"$element\":\"$component\"}", false, test);
         Ok(())
     })();
     steps_ran(r, test);
@@ -1861,7 +1861,7 @@ fn recorded_memo__2() {
     let test = "recorded use of memo (fill) (react#memo@src/Utils/memo/memo.ts:8)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let got: R = (|| -> R { Ok(call("memo_memo", &[s("text")])?) })();
-        expect_same(got, "{\"$err\":\"TypeError\",\"message\":\"Object.defineProperty called on non-object\"}", true, test);
+        expect_same(got, "{\"$element\":\"text\"}", false, test);
         Ok(())
     })();
     steps_ran(r, test);

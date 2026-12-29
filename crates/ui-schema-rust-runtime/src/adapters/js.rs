@@ -46,7 +46,7 @@ pub fn port(id: &str, args: &[V]) -> Option<R> {
             for k in keys { let v = member(&x, &k)?; out.push(if id == "Object.entries" { arr(vec![k, v]) } else { v }); }
             Ok(arr(out))
         })(),
-        "Object.keys" => match a(0) { h @ V::Host(_) if js_ref_of(&h).is_some() => ref_entries(&h).unwrap().map(|es| arr(es.into_iter().map(|(k, _)| s(&k)).collect())), V::Obj(o) => Ok(arr(o.borrow().keys.iter().filter(|k| !k.starts_with(SYM_KEY)).map(|k| s(k)).collect())), V::Arr(xs) => Ok(arr((0..xs.borrow().len()).map(|i| s(&i.to_string())).collect())), V::Str(t) => Ok(arr((0..len16(&t)).map(|i| s(&i.to_string())).collect())), V::Undef | V::Null => Err(type_error("Cannot convert undefined or null to object")), _ => Ok(arr(vec![])) },
+        "Object.keys" => match a(0) { h @ V::Host(_) if js_ref_of(&h).is_some() => ref_entries(&h).unwrap().map(|es| arr(es.into_iter().map(|(k, _)| s(&k)).collect())), V::Obj(o) if !o.borrow().enum_acc.is_empty() => Ok(arr(o.borrow().enum_keys().into_iter().filter(|(k, _)| !k.starts_with(SYM_KEY)).map(|(k, _)| s(&k)).collect())), V::Obj(o) => Ok(arr(o.borrow().keys.iter().filter(|k| !k.starts_with(SYM_KEY)).map(|k| s(k)).collect())), V::Arr(xs) => Ok(arr((0..xs.borrow().len()).map(|i| s(&i.to_string())).collect())), V::Str(t) => Ok(arr((0..len16(&t)).map(|i| s(&i.to_string())).collect())), V::Undef | V::Null => Err(type_error("Cannot convert undefined or null to object")), _ => Ok(arr(vec![])) },
         _ => {
             if let Some(r) = port_more(id, args) { return Some(r); }
             if let Some(r) = port_globals(id, args) { return Some(r); }
@@ -72,7 +72,10 @@ impl Host for SymbolV { fn kind(&self) -> &'static str { "Symbol" } fn as_any(&s
 
 pub fn big(v: &V) -> Option<&Big> { if let V::Host(h) = v { h.as_any().downcast_ref::<BigIntV>().map(|b| &b.0) } else { None } }
 pub fn is_bigint(v: &V) -> bool { big(v).is_some() }
-pub fn is_symbol(v: &V) -> bool { if let V::Host(h) = v { h.as_any().downcast_ref::<SymbolV>().is_some() } else { false } }
+pub fn is_symbol(v: &V) -> bool { if let V::Host(h) = v { h.as_any().downcast_ref::<SymbolV>().is_some() || js_ref_of(v).map_or(false, |n| JS_SYMBOLS.with(|s| s.borrow().contains(&n))) } else { false } }
+thread_local! { static JS_SYMBOLS: RefCell<std::collections::HashSet<u32>> = RefCell::new(Default::default()); }
+/// a host symbol, by its live number: a symbol here (typeof, a property key)
+pub fn js_symbol(n: u32) -> V { JS_SYMBOLS.with(|s| s.borrow_mut().insert(n)); js_ref(n) }
 pub fn bigint(b: Big) -> V { V::Host(Rc::new(BigIntV(b))) }
 pub fn bigint_from_i64(x: i64) -> V { bigint(Big::from(x)) }
 
@@ -154,14 +157,27 @@ fn math_extreme(args: &[V], max: bool) -> R {
     Ok(n(if nan { f64::NAN } else { out }))
 }
 /// Array.from(items, mapFn?): an iterable's values (a list, a text's code points, a collection) or an array-like's
+/// the items of a value with a [Symbol.iterator] method: called with the value as this, then next() until done
+pub fn iterate_protocol(v: &V) -> Result<Vec<V>, V> {
+    let it = crate::rt::method_call(v, &s(crate::rt::SYM_ITERATOR), &[], false, false, "[Symbol.iterator]")?;
+    let mut out = vec![];
+    for _ in 0..100_000_000u64 {
+        let r = crate::rt::method_call(&it, &s("next"), &[], false, false, "next")?;
+        if truthy(&property(&r, &s("done"))?) { break; }
+        out.push(property(&r, &s("value"))?);
+    }
+    Ok(out)
+}
 fn array_from(args: &[V]) -> R {
     let src = arg(args, 0);
     let items: Vec<V> = match &src {
         V::Undef | V::Null => return Err(type_error(&format!("{} is not iterable (cannot read property Symbol(Symbol.iterator))", if matches!(src, V::Null) { "object null" } else { "undefined" }))),
         V::Arr(xs) => xs.borrow().clone(),
         V::Str(t) => t.chars().map(|c| s(&c.to_string())).collect(),
-        V::Host(_) => iterate(&src)?.unwrap_or_default(),
-        V::Obj(_) => { let len = to_num(&property(&src, &s("length"))?)?; let len = if len.is_nan() || len <= 0.0 { 0 } else { len.trunc().min(4294967295.0) as usize }; let mut out = Vec::with_capacity(len); for i in 0..len { out.push(property(&src, &n(i as f64))?); } out }
+        // an object or host object with no Symbol.iterator is array-like (its length, its indexes)
+        V::Host(_) if !(js_ref_of(&src).is_some() && matches!(property(&src, &s(crate::rt::SYM_ITERATOR))?, V::Undef)) => iterate(&src)?.unwrap_or_default(),
+        V::Obj(_) if !matches!(crate::rt::find_member(&src, crate::rt::SYM_ITERATOR)?, None | Some(V::Undef)) => iterate_protocol(&src)?,
+        V::Obj(_) | V::Host(_) => { let len = to_num(&property(&src, &s("length"))?)?; let len = if len.is_nan() || len <= 0.0 { 0 } else { len.trunc().min(4294967295.0) as usize }; let mut out = Vec::with_capacity(len); for i in 0..len { out.push(property(&src, &n(i as f64))?); } out }
         _ => vec![],
     };
     let f = arg(args, 1);
@@ -209,7 +225,7 @@ pub fn port_more(id: &str, args: &[V]) -> Option<R> {
             };
             let mut o = Obj::default();
             for (k, v) in entries { if !taken.contains(&k) { o.set(&k, v); } }
-            Ok(V::Obj(Rc::new(RefCell::new(o))))
+            Ok(V::Obj(Rc::new(crate::rt::Marked::new(o))))
         }
         // the host's own Math.random, so a host that seeds or stubs it (a recorded replay) is honoured
         "Math.random" => crate::bridge::host_global("Math.random", &[]),
@@ -241,7 +257,7 @@ fn loop_next(it: &IterV) -> V {
     let mut step = it.step.borrow_mut();
     if let Some(V::Obj(o)) = &*step { { let mut ob = o.borrow_mut(); ob.vals[0] = V::Bool(done); ob.vals[1] = value; drop(ob); return V::Obj(o.clone()); } }
     let mut o = Obj::default(); o.set("done", V::Bool(done)); o.set("value", value);
-    let v = V::Obj(Rc::new(RefCell::new(o)));
+    let v = V::Obj(Rc::new(crate::rt::Marked::new(o)));
     *step = Some(v.clone());
     v
 }
@@ -249,17 +265,33 @@ fn iter_next(it: &IterV) -> V {
     let i = it.pos.get();
     let mut o = Obj::default();
     if i < it.items.len() { it.pos.set(i + 1); o.set("done", V::Bool(false)); o.set("value", it.items[i].clone()); } else { o.set("done", V::Bool(true)); o.set("value", V::Undef); }
-    V::Obj(Rc::new(RefCell::new(o)))
+    V::Obj(Rc::new(crate::rt::Marked::new(o)))
 }
 /// JavaScript's Map: entries in insertion order, keys compared by SameValueZero
-pub struct MapV { pub entries: RefCell<Vec<(V, V)>>, pub idx: KeyIndex }
-impl Host for MapV { fn kind(&self) -> &'static str { "JsMap" } fn as_any(&self) -> &dyn std::any::Any { self } }
+pub struct MapV { pub entries: crate::rt::Marked<Vec<(V, V)>>, pub idx: KeyIndex }
+impl Host for MapV { fn kind(&self) -> &'static str { "JsMap" } fn as_any(&self) -> &dyn std::any::Any { self }
+    fn trace(&self, f: &mut dyn FnMut(&V)) { if let Ok(es) = self.entries.try_borrow() { for (k, v) in es.iter() { f(k); f(v); } } }
+    fn clear(&self) { if let Ok(mut es) = self.entries.try_borrow_mut() { let _gone = std::mem::take(&mut *es); } self.idx.clear(); } }
 /// JavaScript's WeakMap: keys are objects, found by identity (the key is held, which only delays its collection)
 pub struct WeakMapV { pub entries: RefCell<std::collections::HashMap<usize, (V, V)>> }
-impl Host for WeakMapV { fn kind(&self) -> &'static str { "JsWeakMap" } fn as_any(&self) -> &dyn std::any::Any { self } }
+impl Host for WeakMapV { fn kind(&self) -> &'static str { "JsWeakMap" } fn as_any(&self) -> &dyn std::any::Any { self }
+    fn trace(&self, f: &mut dyn FnMut(&V)) { if let Ok(es) = self.entries.try_borrow() { for (k, v) in es.values() { f(k); f(v); } } }
+    fn clear(&self) { if let Ok(mut es) = self.entries.try_borrow_mut() { let _gone = std::mem::take(&mut *es); } } }
 fn object_addr(v: &V) -> Option<usize> { match v { V::Arr(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Obj(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Host(x) => Some(Rc::as_ptr(x) as *const u8 as usize), V::Func(x) => Some(Rc::as_ptr(x) as *const u8 as usize), _ => None } }
 /// JavaScript's Set: values in insertion order, compared by SameValueZero
-pub struct SetV { pub items: RefCell<Vec<V>>, pub idx: KeyIndex }
+pub struct SetV { pub items: crate::rt::Marked<Vec<V>>, pub idx: KeyIndex }
+/// the JavaScript Map or Set a value is, if it is one
+pub fn as_map(v: &V) -> Option<&MapV> { if let V::Host(h) = v { h.as_any().downcast_ref::<MapV>() } else { None } }
+/// m.get(k) / m.has(k) on a JavaScript Map, straight
+pub fn map_get(m: &MapV, k: &V) -> V { let es = m.entries.borrow(); m.idx.find(es.len(), |i| &es[i].0, k).map(|i| es[i].1.clone()).unwrap_or(V::Undef) }
+pub fn map_has(m: &MapV, k: &V) -> V { let es = m.entries.borrow(); V::Bool(m.idx.find(es.len(), |i| &es[i].0, k).is_some()) }
+/// m.set(k, v) on a JavaScript Map (a key -0 is kept as 0, as the Map's own set does)
+pub fn map_set(m: &MapV, k: &V, x: &V) {
+    let k = match k { V::Num(x) if *x == 0.0 => n(0.0), k => k.clone() };
+    let at = { let es = m.entries.borrow(); m.idx.find(es.len(), |i| &es[i].0, &k) };
+    match at { Some(i) => m.entries.borrow_mut()[i].1 = x.clone(), None => m.entries.borrow_mut().push((k, x.clone())) }
+}
+pub fn as_set(v: &V) -> Option<&SetV> { if let V::Host(h) = v { h.as_any().downcast_ref::<SetV>() } else { None } }
 /// Where each key of a Map or Set is, by a SameValueZero hash, so a lookup is one probe, not a scan. It covers the first
 /// `len` entries and adds the ones pushed since; anything that reorders or replaces entries calls clear().
 #[derive(Default)]
@@ -296,15 +328,20 @@ fn svz_hash(v: &V) -> u64 {
     }
     h.finish()
 }
-impl Host for SetV { fn kind(&self) -> &'static str { "JsSet" } fn as_any(&self) -> &dyn std::any::Any { self } }
+impl Host for SetV { fn kind(&self) -> &'static str { "JsSet" } fn as_any(&self) -> &dyn std::any::Any { self }
+    fn trace(&self, f: &mut dyn FnMut(&V)) { if let Ok(es) = self.items.try_borrow() { for v in es.iter() { f(v); } } }
+    fn clear(&self) { if let Ok(mut es) = self.items.try_borrow_mut() { let _gone = std::mem::take(&mut *es); } self.idx.clear(); } }
 /// a parsed URL (the WHATWG URL standard's parts UI Schema reads)
 pub struct UrlV { pub protocol: String, pub host: String, pub hostname: String, pub port: String, pub pathname: String, pub search: String, pub hash: String, pub special: bool, pub opaque: bool }
 impl Host for UrlV { fn kind(&self) -> &'static str { "URL" } fn as_any(&self) -> &dyn std::any::Any { self } }
 /// a regular expression (ECMAScript semantics through regress), with lastIndex for the g and y flags
+pub struct WeakV { pub map: bool, pub entries: RefCell<Vec<(V, V)>> }
+impl Host for WeakV { fn kind(&self) -> &'static str { if self.map { "JsWeakMap" } else { "JsWeakSet" } } fn as_any(&self) -> &dyn std::any::Any { self } }
+fn weak_key(k: &V) -> Result<(), V> { if matches!(k, V::Obj(_) | V::Arr(_) | V::Func(_) | V::Host(_)) && !is_bigint(k) && !is_symbol(k) { Ok(()) } else { Err(type_error(&format!("Invalid value used {}", "as weak map key"))) } }
 pub struct RegExpV { pub source: String, pub flags: String, pub last: Cell<usize> }
 impl Host for RegExpV { fn kind(&self) -> &'static str { "RegExp" } fn as_any(&self) -> &dyn std::any::Any { self } }
 
-fn host_of<T: 'static>(v: &V) -> Option<&T> { if let V::Host(h) = v { h.as_any().downcast_ref::<T>() } else { None } }
+pub fn host_of<T: 'static>(v: &V) -> Option<&T> { if let V::Host(h) = v { h.as_any().downcast_ref::<T>() } else { None } }
 
 /// the value's items in order, as for...of sees them; None when it isn't iterable
 pub fn iterate(v: &V) -> Result<Option<Vec<V>>, V> {
@@ -438,7 +475,7 @@ pub fn string_replace(t: &str, pat: &V, rep: &V, all: bool) -> R {
             let mut args = vec![s(&t[rg.clone()])];
             for g in groups { args.push(match g { Some(g) => s(&t[g.clone()]), None => V::Undef }); }
             args.push(n(len16(&t[..rg.start]) as f64)); args.push(s(t));
-            if !names.is_empty() { let mut o = crate::rt::Obj::default(); for (k, g) in names { o.set(k, match g { Some(g) => s(&t[g.clone()]), None => V::Undef }); } args.push(V::Obj(std::rc::Rc::new(std::cell::RefCell::new(o)))); }
+            if !names.is_empty() { let mut o = crate::rt::Obj::default(); for (k, g) in names { o.set(k, match g { Some(g) => s(&t[g.clone()]), None => V::Undef }); } args.push(V::Obj(std::rc::Rc::new(crate::rt::Marked::new(o)))); }
             out.push_str(&to_str(&crate::rt::call(rep, &args)?)?);
         } else {
             let cs: Vec<char> = rep_text.chars().collect(); let mut i = 0;
@@ -471,8 +508,10 @@ pub fn string_replace(t: &str, pat: &V, rep: &V, all: bool) -> R {
 /// a member read on one of these host values (url.origin, map.size, re.source ...)
 pub fn member_of(v: &V, k: &str) -> Option<R> {
     if let Some(r) = js_ref_of(v) { return Some(ref_op("__ref.get", r, &[s(k)])); }
-    if let Some(m) = host_of::<MapV>(v) { return Some(Ok(if k == "size" { n(m.entries.borrow().len() as f64) } else { V::Undef })); }
-    if let Some(m) = host_of::<SetV>(v) { return Some(Ok(if k == "size" { n(m.items.borrow().len() as f64) } else { V::Undef })); }
+    // a Map's or Set's methods read as values: one per name (map.entries === map[Symbol.iterator], set.keys === set.values)
+    if let Some(m) = host_of::<MapV>(v) { return Some(Ok(match k { "size" => n(m.entries.borrow().len() as f64), "get" | "set" | "has" | "delete" | "clear" | "forEach" | "keys" | "values" | "entries" => crate::rt::builtin_value(format!("Map.prototype.{}", k)), _ => V::Undef })); }
+    if let Some(m) = host_of::<SetV>(v) { return Some(Ok(match k { "size" => n(m.items.borrow().len() as f64), "keys" | "values" => crate::rt::builtin_value("Set.prototype.values".into()), "add" | "has" | "delete" | "clear" | "forEach" | "entries" => crate::rt::builtin_value(format!("Set.prototype.{}", k)), _ => V::Undef })); }
+    if host_of::<IterV>(v).is_some() && k == "next" { return Some(Ok(crate::rt::builtin_value("Iterator.prototype.next".into()))); }
     if let Some(u) = host_of::<UrlV>(v) {
         return Some(Ok(s(&match k { "origin" => url_origin(u), "href" => url_href(u), "protocol" => u.protocol.clone(), "host" => u.host.clone(), "hostname" => u.hostname.clone(), "port" => u.port.clone(), "pathname" => u.pathname.clone(), "search" => u.search.clone(), "hash" => u.hash.clone(), _ => return Some(Ok(V::Undef)) })));
     }
@@ -569,7 +608,7 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
                 // its own enumerable keys as Object.keys gives them (a string's indexes too)
                 let keys = match port("Object.keys", &[o.clone()]) { Some(r) => r?, None => keys_of(&o)? };
                 for k in spread(&keys) { let k = to_str(&k)?; if !taken.contains(&k) { let x = member(&o, &s(&k))?; out.set(&k, x); } }
-                Ok(V::Obj(Rc::new(RefCell::new(out))))
+                Ok(V::Obj(Rc::new(crate::rt::Marked::new(out))))
             })(),
         },
         "console.warn" | "console.log" | "console.error" | "console.info" | "console.debug" => crate::bridge::host_global(id, args),
@@ -592,6 +631,19 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
             _ => return None,
         },
         "globalNamed" => crate::bridge::host_global("__global.named", args),
+        // promises are the host's (its event loop runs them): new Promise(executor) and Promise.resolve/reject/all/race there
+        "new.Promise" => { let p = match crate::bridge::host_global("__global.get", &[s("Promise")]) { Ok(p) => p, Err(e) => return Some(Err(e)) }; let mut a2 = vec![p]; a2.extend(args.iter().cloned()); crate::bridge::host_global("__construct", &a2) }
+        "Promise.resolve" | "Promise.reject" | "Promise.all" | "Promise.allSettled" | "Promise.race" | "Promise.any" => crate::bridge::host_global(id, args),
+        // a promise's then/catch/finally (receiver first): on the host's promise there, else as a method of the value
+        "then" | "catch" | "finally" => match js_ref_of(&a(0)) {
+            Some(r) => { let mut a2 = vec![s(id)]; a2.extend(args.iter().skip(1).cloned()); ref_op("__ref.call", r, &a2) }
+            None => method_call(&a(0), &s(id), &args[1.min(args.len())..], false, false, id),
+        },
+        // v instanceof C against a class the host owns (window.Element ...): asked of the host, where the value lives
+        "instanceof" => match a(1) {
+            V::Func(ref f) if matches!(&**f, Func::Host(_)) => crate::bridge::host_global("__instanceof", args),
+            _ => return None,
+        },
         g if g.starts_with("global.") => crate::bridge::host_global("__global.get", &[s(&g[7..])]),
         // delete o[k] (js.deleteProperty; js.delete in older models): the key leaves, true (our objects are never frozen)
         "deleteProperty" | "delete" => match a(0) {
@@ -617,7 +669,8 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
                 let mut ob = o.borrow_mut();
                 let (g0, s0) = ob.getters.iter().find(|(k, _, _)| *k == key).map(|(_, g, s)| (g.clone(), s.clone())).unwrap_or((V::Undef, V::Undef));
                 let (g, st) = (if matches!(get, V::Undef | V::Null) { g0 } else { get }, if matches!(set, V::Undef | V::Null) { s0 } else { set });
-                ob.remove(&key); ob.getters.retain(|(k, _, _)| *k != key); ob.getters.push((key, g, st));
+                ob.remove(&key); ob.getters.retain(|(k, _, _)| *k != key); ob.getters.push((key.clone(), g, st));
+                if !ob.enum_acc.iter().any(|(_, k)| *k == key) { let at = ob.keys.len(); ob.enum_acc.push((at, key)); }
                 drop(ob); Ok(a(0))
             })(),
             _ => return None,
@@ -635,7 +688,7 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         })(),
         "Number.isSafeInteger" => Ok(V::Bool(matches!(a(0), V::Num(x) if x.is_finite() && x.fract() == 0.0 && x.abs() <= 9007199254740991.0))),
         "Number.parseFloat" | "parseFloat" => to_str(&a(0)).map(|t| n(parse_float_prefix(&t))),
-        "new.Map" => { let m = V::Host(Rc::new(MapV { entries: RefCell::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(es)) => { for e in es { let (k, x) = (member(&e, &n(0.0)), member(&e, &n(1.0))); match (k, x) { (Ok(k), Ok(x)) => { let _ = method_of(&m, "set", &[k, x], ""); } (Err(e), _) | (_, Err(e)) => return Some(Err(e)) } } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
+        "new.Map" => { let m = crate::rt::tracked_host(Rc::new(MapV { entries: crate::rt::Marked::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(es)) => { for e in es { let (k, x) = (member(&e, &n(0.0)), member(&e, &n(1.0))); match (k, x) { (Ok(k), Ok(x)) => { let _ = method_of(&m, "set", &[k, x], ""); } (Err(e), _) | (_, Err(e)) => return Some(Err(e)) } } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
         // new Array(n): n empty places; new Array(a, b ...): those items
         "new.Array" | "Array" => match (args.len(), a(0)) {
             (1, V::Num(x)) => if x >= 0.0 && x.fract() == 0.0 && x <= 4294967295.0 { Ok(arr(vec![V::Undef; x as usize])) } else { Err(error("RangeError", "Invalid array length")) },
@@ -643,8 +696,8 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         },
         // Object(x): an object as itself, a new empty object for null or undefined (a primitive stays as it is here)
         "Object" | "new.Object" => Ok(match a(0) { V::Undef | V::Null => obj(vec![]), x => x }),
-        "new.WeakMap" => Ok(V::Host(Rc::new(WeakMapV { entries: RefCell::new(Default::default()) }))),
-        "new.Set" => { let m = V::Host(Rc::new(SetV { items: RefCell::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(xs)) => { for x in xs { let _ = method_of(&m, "add", &[x], ""); } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
+        "new.WeakMap" => Ok(crate::rt::tracked_host(Rc::new(WeakMapV { entries: RefCell::new(Default::default()) }))),
+        "new.Set" => { let m = crate::rt::tracked_host(Rc::new(SetV { items: crate::rt::Marked::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(xs)) => { for x in xs { let _ = method_of(&m, "add", &[x], ""); } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
         "new.URL" => {
             let input = match to_str(&a(0)) { Ok(t) => t, Err(e) => return Some(Err(e)) };
             let base = match a(1) { V::Undef => None, b => match host_of::<UrlV>(&b) { Some(u) => Some(UrlV { protocol: u.protocol.clone(), host: u.host.clone(), hostname: u.hostname.clone(), port: u.port.clone(), pathname: u.pathname.clone(), search: u.search.clone(), hash: u.hash.clone(), special: u.special, opaque: u.opaque }), None => match to_str(&b).map(|t| parse_url(&t, None)) { Ok(Ok(u)) => Some(u), Ok(Err(e)) | Err(e) => return Some(Err(e)) } } };
@@ -684,6 +737,7 @@ pub fn global_value(g: &str) -> V {
         "Object" => &["keys", "values", "entries", "assign", "freeze", "fromEntries", "create", "getPrototypeOf", "setPrototypeOf", "defineProperty", "getOwnPropertyNames", "getOwnPropertySymbols", "is"],
         "Symbol" => &["for"],
         "Array" => &["isArray", "from", "of"],
+        "String" => &["fromCharCode", "fromCodePoint"],
         "JSON" => &["stringify", "parse"],
         "Date" => &["now"],
         "String" => &["fromCharCode", "fromCodePoint"],
@@ -711,6 +765,7 @@ fn parse_float_prefix(t: &str) -> f64 {
     match best { Some(e) => t[..e].trim_end_matches('.').parse::<f64>().or_else(|_| t[..e].parse::<f64>()).unwrap_or(f64::NAN), None => f64::NAN }
 }
 /// String.prototype.match(pattern): a RegExp's exec (every match when global), anything else made a RegExp first
+pub fn is_regexp(v: &V) -> bool { host_of::<RegExpV>(v).is_some() }
 pub fn string_match(t: &str, p: &V) -> R {
     let made;
     let r = match host_of::<RegExpV>(p) { Some(r) => r, None => { made = RegExpV { source: match p { V::Undef => "(?:)".into(), x => to_str(x)? }, flags: String::new(), last: Cell::new(0) }; regex_of(&made)?; &made } };
@@ -736,6 +791,8 @@ impl Host for JsRef { fn kind(&self) -> &'static str { "JsRef" } fn as_any(&self
 thread_local! { static REFS: RefCell<std::collections::HashMap<u32, V>> = RefCell::new(std::collections::HashMap::new()); }
 /// the one value for a JavaScript object's number (so === holds between two crossings of it)
 pub fn js_ref(n: u32) -> V { REFS.with(|r| r.borrow_mut().entry(n).or_insert_with(|| V::Host(Rc::new(JsRef(n)))).clone()) }
+/// Object.prototype.toString's tag of a host object, as the host gives it ("[object Math]", "[object Arguments]")
+pub fn js_ref_tag(v: &V) -> Option<String> { js_ref_of(v).and_then(|r| ref_op("__ref.tag", r, &[]).ok()).and_then(|t| to_str(&t).ok()) }
 pub fn js_ref_of(v: &V) -> Option<u32> { host_of::<JsRef>(v).map(|r| r.0) }
 /// a live JavaScript object's own enumerable keys and values, in order (Object.entries there); None for any other value
 pub fn ref_entries(v: &V) -> Option<Result<Vec<(String, V)>, V>> {
@@ -790,6 +847,8 @@ pub fn construct_function(f: &V, args: &[V]) -> R {
 }
 /// v instanceof C: C's prototype on v's chain (a class value, or a function's prototype)
 pub fn instance_of(v: &V, c: &V) -> R {
+    #[cfg(feature = "ui-page")]
+    if let Some(b) = crate::adapters::page_dom::instance_of(v, c) { return Ok(V::Bool(b)); }
     match c {
         V::Obj(o) if o.borrow().class_of.is_some() => { let p = crate::rt::proto_object(o.borrow().class_of.as_ref().unwrap()); Ok(V::Bool(crate::rt::in_chain(v, &p))) }
         // a host constructor (ShadowRoot, the caller's class): the host answers, as only it knows its objects' chains

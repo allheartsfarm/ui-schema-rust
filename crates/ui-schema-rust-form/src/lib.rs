@@ -12,7 +12,9 @@
 pub use ui_schema_rust_runtime::{adapters, bridge, rt};
 // the runtime's macros the translated code names through crate:: (constant text made once)
 #[doc(hidden)]
-pub use ui_schema_rust_runtime::lit;
+pub use ui_schema_rust_runtime::{by_name, lit};
+#[doc(hidden)]
+pub use ui_schema_rust_runtime::slot;
 #[doc(hidden)]
 pub mod model;
 
@@ -38,6 +40,10 @@ pub mod __translated {
 
 mod form;
 pub use form::{FieldError, Form};
+/// With the `fonts-as-files` feature: the Material fonts are not inside the binary; load the files `FONT_FILES` names
+/// (a web app fetches and caches them) and hand them to `provide_fonts`, before or after the first frame.
+#[cfg(feature = "fonts-as-files")]
+pub use ui_schema_rust_runtime::adapters::material::{provide_fonts, FONT_FILES};
 
 /// Joins this crate's model (after its dependencies') to the runtime's registry; the typed calls do it themselves.
 pub fn register() {
@@ -45,14 +51,22 @@ pub fn register() {
     if DONE.with(|d| d.replace(true)) { return; }
     ui_schema_rust::register();
     ui_schema_rust_dictionary::register();
-    ui_schema_rust_ds_bootstrap::register();
+    #[cfg(feature = "bootstrap")] ui_schema_rust_ds_bootstrap::register();
     ui_schema_rust_ds_material::register();
     ui_schema_rust_engine::register();
     ui_schema_rust_json_pointer::register();
     ui_schema_rust_json_schema::register();
-    ui_schema_rust_kit_dnd::register();
-    ui_schema_rust_material_dnd::register();
-    ui_schema_rust_material_pickers::register();
+    #[cfg(feature = "drag")] ui_schema_rust_kit_dnd::register();
+    #[cfg(feature = "drag")] ui_schema_rust_material_dnd::register();
+    #[cfg(feature = "pickers")] ui_schema_rust_material_pickers::register();
     ui_schema_rust_pro::register();
     ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/ao-screen-host", process: model::process, class: model::class, react_error_handler: model::react_error_handler, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
 }
+#[cfg(not(feature = "drag"))]
+mod off_ui_schema_rust_kit_dnd;
+#[cfg(not(feature = "pickers"))]
+mod off_ui_schema_rust_material_pickers;
+#[cfg(not(feature = "drag"))]
+mod off_ui_schema_rust_material_dnd;
+#[cfg(not(feature = "bootstrap"))]
+mod off_ui_schema_rust_ds_bootstrap;

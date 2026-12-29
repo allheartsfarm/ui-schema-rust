@@ -706,7 +706,7 @@ fn schema_plugins_adapter_builder__schemapluginsadapter_schemapluginsadapter_lin
     let test = "SchemaPluginsAdapter › SchemaPluginsAdapter (packages/react/src/SchemaPluginsAdapter/SchemaPluginsAdapter.test.tsx:37)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_SchemaPluginsAdapter: V = call("SchemaPluginsAdapter_schemaPluginsAdapterBuilder", &[arr(vec![obj(vec![("handle", { lambda(move |args: &[V]| -> R { Ok(obj(vec![("valid", V::Bool(true))])) }) })])])])?;
-        let l__36_1: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[l_SchemaPluginsAdapter.clone(), obj(vec![("binding", obj(vec![])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("storeKeys", port_call("immutable.List", &[])?), ("value", V::Undef), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_SchemaPluginsAdapter = l_SchemaPluginsAdapter.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) }), ("Next", obj(vec![("name", s("MockWidgetNext")), ("plugin", V::Null), ("index", n(-1.0)), ("Component", { let l_SchemaPluginsAdapter = l_SchemaPluginsAdapter.clone(); lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok((if rt::truthy(&get_key(&l__36_p0.clone(), &s("valid"), false)?) { s("is-valid") } else { s("is-invalid") })) }) })]))])])?])?;
+        let l__36_1: V = port_call("test.render", &[port_call("framework.element", &[l_SchemaPluginsAdapter.clone(), obj(vec![("binding", obj(vec![])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("storeKeys", port_call("immutable.List", &[])?), ("value", V::Undef), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_SchemaPluginsAdapter = l_SchemaPluginsAdapter.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) }), ("Next", obj(vec![("name", s("MockWidgetNext")), ("plugin", V::Null), ("index", n(-1.0)), ("Component", { let l_SchemaPluginsAdapter = l_SchemaPluginsAdapter.clone(); lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok((if rt::truthy(&get_key(&l__36_p0.clone(), &s("valid"), false)?) { s("is-valid") } else { s("is-invalid") })) }) })]))])])?])?;
         let l_queryByText: V = get_key(&l__36_1.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("is-valid")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1281,7 +1281,7 @@ fn ui_store__uistore_uistoreprovider_line_6() {
 fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_28() {
     let test = "VirtualWidgetRenderer › default type widget (packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.test.tsx:28)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", s("demo-value")), ("storeKeys", port_call("immutable.List", &[])?), ("virtualWidgets", obj(vec![("default", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-default-renderer")])?) }) }), ("object", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-object-renderer")])?) }) }), ("array", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-array-renderer")])?) }) })])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)])])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", s("demo-value")), ("storeKeys", port_call("immutable.List", &[])?), ("virtualWidgets", obj(vec![("default", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-default-renderer")])?) }) }), ("object", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-object-renderer")])?) }) }), ("array", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-array-renderer")])?) }) })])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)])])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("virtual-default-renderer")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1296,7 +1296,7 @@ fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_28(
 fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_41() {
     let test = "VirtualWidgetRenderer › object type widget (packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.test.tsx:41)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", port_call("immutable.OrderedMap", &[])?), ("storeKeys", port_call("immutable.List", &[])?), ("virtualWidgets", obj(vec![("default", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-default-renderer")])?) }) }), ("object", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-object-renderer")])?) }) }), ("array", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-array-renderer")])?) }) })])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object"))])])?)])])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", port_call("immutable.OrderedMap", &[])?), ("storeKeys", port_call("immutable.List", &[])?), ("virtualWidgets", obj(vec![("default", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-default-renderer")])?) }) }), ("object", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-object-renderer")])?) }) }), ("array", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-array-renderer")])?) }) })])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object"))])])?)])])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("virtual-object-renderer")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1311,7 +1311,7 @@ fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_41(
 fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_54() {
     let test = "VirtualWidgetRenderer › array type widget (packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.test.tsx:54)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", port_call("immutable.List", &[])?), ("storeKeys", port_call("immutable.List", &[])?), ("virtualWidgets", obj(vec![("default", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-default-renderer")])?) }) }), ("object", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-object-renderer")])?) }) }), ("array", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-array-renderer")])?) }) })])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("array"))])])?)])])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", port_call("immutable.List", &[])?), ("storeKeys", port_call("immutable.List", &[])?), ("virtualWidgets", obj(vec![("default", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-default-renderer")])?) }) }), ("object", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-object-renderer")])?) }) }), ("array", { lambda(move |args: &[V]| -> R { Ok(port_call("framework.element", &[s("span"), V::Null, s("virtual-array-renderer")])?) }) })])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("array"))])])?)])])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("virtual-array-renderer")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1326,7 +1326,7 @@ fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_54(
 fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_68() {
     let test = "VirtualWidgetRenderer › array type widget items tuple schema (packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.test.tsx:68)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", port_call("immutable.List", &[])?), ("storeKeys", port_call("immutable.List", &[])?), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("array")), ("items", arr(vec![]))])])?)])])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", port_call("immutable.List", &[])?), ("storeKeys", port_call("immutable.List", &[])?), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("array")), ("items", arr(vec![]))])])?)])])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("virtual-array-renderer")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1341,7 +1341,7 @@ fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_68(
 fn virtual_widget_renderer__virtualwidgetrenderer_virtualwidgetrenderer_line_82() {
     let test = "VirtualWidgetRenderer › array type widget items one-schema (packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.test.tsx:82)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", port_call("immutable.List", &[])?), ("storeKeys", port_call("immutable.List", &[])?), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("array")), ("items", obj(vec![]))])])?)])])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?, obj(vec![("value", port_call("immutable.List", &[])?), ("storeKeys", port_call("immutable.List", &[])?), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("array")), ("items", obj(vec![]))])])?)])])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("virtual-array-renderer")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1360,7 +1360,7 @@ fn create_ordered_map__virtualwidgetrenderer_widgetrenderer_virtual_line_76() {
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy", arr(vec![s("lorem ipsum"), n(42.0)]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?)]);
-        let l__36_3: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_nr", obj(vec![("type", s("number"))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_3: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_nr", obj(vec![("type", s("number"))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_3.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_3.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("virtual-default-renderer")])?, &s("length"), false)?) })();
@@ -1380,7 +1380,7 @@ fn create_ordered_map__virtualwidgetrenderer_widgetrenderer_virtual_line_77() {
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy", arr(vec![s("lorem ipsum"), n(42.0)]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?)]);
-        let l__36_3: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_nr", obj(vec![("type", s("number"))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_3: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_nr", obj(vec![("type", s("number"))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_3.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_3.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("string-renderer")])?, V::Null])?) })();
@@ -1400,7 +1400,7 @@ fn create_ordered_map__virtualwidgetrenderer_widgetrenderer_virtual_line_78() {
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy", arr(vec![s("lorem ipsum"), n(42.0)]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?)]);
-        let l__36_3: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_nr", obj(vec![("type", s("number"))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_3: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_nr", obj(vec![("type", s("number"))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_3.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_3.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("number-renderer")])?, V::Null])?) })();
@@ -1422,7 +1422,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_125()
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_string", s("lorem_ipsum")), ("dummy_string2", s("dolor_sit"))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?)]);
-        let l__36_5: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", l_schema.clone()), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_5: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", l_schema.clone()), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_5.clone(), &s("queryByText"), false)?;
         let l_container: V = get_key(&l__36_5.clone(), &s("container"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[method_of(&l_container.clone(), "querySelector", &[s("#virtual-default-renderer__lorem_ipsum")], false)?, V::Null])?) })();
@@ -1444,7 +1444,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_126()
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_string", s("lorem_ipsum")), ("dummy_string2", s("dolor_sit"))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?)]);
-        let l__36_5: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", l_schema.clone()), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_5: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", l_schema.clone()), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_5.clone(), &s("queryByText"), false)?;
         let l_container: V = get_key(&l__36_5.clone(), &s("container"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[method_of(&l_container.clone(), "querySelector", &[s("#virtual-default-renderer__dolor_sit")], false)?, V::Null])?) })();
@@ -1466,7 +1466,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_127()
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_string", s("lorem_ipsum")), ("dummy_string2", s("dolor_sit"))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?)]);
-        let l__36_5: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", l_schema.clone()), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_5: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", l_schema.clone()), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_5.clone(), &s("queryByText"), false)?;
         let l_container: V = get_key(&l__36_5.clone(), &s("container"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("string-renderer")])?, V::Null])?) })();
@@ -1488,7 +1488,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_128()
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_string", s("lorem_ipsum")), ("dummy_string2", s("dolor_sit"))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?)]);
-        let l__36_5: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", l_schema.clone()), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_5: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", l_schema.clone()), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_schema = l_schema.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); let l_widgets = l_widgets.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_5.clone(), &s("queryByText"), false)?;
         let l_container: V = get_key(&l__36_5.clone(), &s("container"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("number-renderer")])?, V::Null])?) })();
@@ -1509,7 +1509,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_178()
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?), ("matchWidget", export_value("matchWidget_matchWidget", "matchWidget")?)]);
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_array", arr(vec![s("lorem ipsum"), n(42.0)]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
-        let l__36_4: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_4: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_4.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_4.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("virtual-default-renderer")])?, &s("length"), false)?) })();
@@ -1530,7 +1530,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_179()
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?), ("matchWidget", export_value("matchWidget_matchWidget", "matchWidget")?)]);
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_array", arr(vec![s("lorem ipsum"), n(42.0)]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
-        let l__36_4: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_4: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_4.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_4.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("string-renderer")])?, V::Null])?) })();
@@ -1551,7 +1551,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_180()
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("widgetPlugins", arr(vec![])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?), ("matchWidget", export_value("matchWidget_matchWidget", "matchWidget")?)]);
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_array", arr(vec![s("lorem ipsum"), n(42.0)]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
-        let l__36_4: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_4: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_4.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_4.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("number-renderer")])?, V::Null])?) })();
@@ -1572,7 +1572,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_232()
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?), ("matchWidget", export_value("matchWidget_matchWidget", "matchWidget")?)]);
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_array", arr(vec![arr(vec![s("lorem ipsum"), n(42.0)]), arr(vec![s("dolor sit"), n(43.0)])]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
-        let l__36_4: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_4: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_4.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_4.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("virtual-default-renderer")])?, &s("length"), false)?) })();
@@ -1593,7 +1593,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_233()
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?), ("matchWidget", export_value("matchWidget_matchWidget", "matchWidget")?)]);
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_array", arr(vec![arr(vec![s("lorem ipsum"), n(42.0)]), arr(vec![s("dolor sit"), n(43.0)])]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
-        let l__36_4: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_4: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_4.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_4.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("string-renderer")])?, V::Null])?) })();
@@ -1614,7 +1614,7 @@ fn object_renderer_base__virtualwidgetrenderer_widgetrenderer_virtual_line_234()
         let l_widgets: V = obj(vec![("VirtualRenderer", export_value("VirtualWidgetRenderer_VirtualWidgetRenderer", "VirtualWidgetRenderer")?), ("widgets", obj(vec![("string", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("string-renderer")) }) }), ("number", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); lambda(move |args: &[V]| -> R { Ok(s("number-renderer")) }) })])), ("WidgetRenderer", export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?), ("matchWidget", export_value("matchWidget_matchWidget", "matchWidget")?)]);
         let l_value: V = call("createMap_createOrderedMap", &[obj(vec![("dummy_array", arr(vec![arr(vec![s("lorem ipsum"), n(42.0)]), arr(vec![s("dolor sit"), n(43.0)])]))])])?;
         let l_store: V = call("UIStore_createStore", &[l_value.clone()])?;
-        let l__36_4: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
+        let l__36_4: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIMeta_UIMetaProvider", "UIMetaProvider")?, obj(vec![("binding", l_widgets.clone()), ("t", export_value("TranslatorRelative_translatorRelative", "translatorRelative")?)]), port_call("framework.element", &[export_value("UIStoreProvider_UIStoreProvider", "UIStoreProvider")?, obj(vec![("store", l_store.clone()), ("onChange", V::Undef)]), port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", l_widgets.clone()), ("value", l_value.clone()), ("virtualWidgets", l_virtualWidgets2.clone()), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))])), ("dummy_array", obj(vec![("type", s("array")), ("items", obj(vec![("type", s("array")), ("items", arr(vec![obj(vec![("type", s("string"))]), obj(vec![("type", s("number"))])]))]))]))]))])])?), ("isVirtual", V::Bool(true))]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { let l_virtualWidgets = l_virtualWidgets.clone(); let l_virtualWidgets2 = l_virtualWidgets2.clone(); let l_widgets = l_widgets.clone(); let l_value = l_value.clone(); let l_store = l_store.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?])?])?;
         let l_queryByText: V = get_key(&l__36_4.clone(), &s("queryByText"), false)?;
         let l_queryAllByText: V = get_key(&l__36_4.clone(), &s("queryAllByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("number-renderer")])?, V::Null])?) })();
@@ -1631,7 +1631,7 @@ fn make_next__widgetengine_nextplugin_line_27() {
     let test = "NextPlugin › Empty Plugins + No WidgetRenderer (packages/react/src/WidgetEngine/NextPlugin.test.tsx:27)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_Next: V = call("NextPlugin_makeNext", &[V::Undef, arr(vec![])])?;
-        let got: R = (|| -> R { Ok(port_call("@testing-library/react.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?) })();
+        let got: R = (|| -> R { Ok(port_call("test.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?) })();
         expect("toThrow", got, Some(s("WidgetPlugin overflow, no plugins and no WidgetRenderer.")), false, test);
         Ok(())
     })();
@@ -1645,7 +1645,7 @@ fn widget_renderer__widgetengine_nextplugin_line_56() {
     let test = "NextPlugin › Single NextPluginRenderer - current (packages/react/src/WidgetEngine/NextPlugin.test.tsx:56)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_Next: V = call("NextPlugin_makeNext", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, arr(vec![{ lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[port_call("framework.fragment", &[])?, V::Null, port_call("framework.element", &[s("span"), V::Null, s("plugin-1")])?, port_call("framework.element", &[get_key(&get_key(&l__36_p0.clone(), &s("Next"), false)?, &s("Component"), false)?, op("{...}", &[op("rest", &[l__36_p0.clone(), arr(vec![s("Next")])])?])?])?])?) }) }])])?;
-        let l__36_1: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("binding", obj(vec![("NoWidget", export_value("NoWidget_NoWidget", "NoWidget")?)]))]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_1: V = port_call("test.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("binding", obj(vec![("NoWidget", export_value("NoWidget_NoWidget", "NoWidget")?)]))]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_1.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("plugin-1")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1661,7 +1661,7 @@ fn widget_renderer__widgetengine_nextplugin_line_57() {
     let test = "NextPlugin › Single NextPluginRenderer - current (packages/react/src/WidgetEngine/NextPlugin.test.tsx:57)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_Next: V = call("NextPlugin_makeNext", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, arr(vec![{ lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[port_call("framework.fragment", &[])?, V::Null, port_call("framework.element", &[s("span"), V::Null, s("plugin-1")])?, port_call("framework.element", &[get_key(&get_key(&l__36_p0.clone(), &s("Next"), false)?, &s("Component"), false)?, op("{...}", &[op("rest", &[l__36_p0.clone(), arr(vec![s("Next")])])?])?])?])?) }) }])])?;
-        let l__36_1: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("binding", obj(vec![("NoWidget", export_value("NoWidget_NoWidget", "NoWidget")?)]))]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_1: V = port_call("test.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("binding", obj(vec![("NoWidget", export_value("NoWidget_NoWidget", "NoWidget")?)]))]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_1.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("missing-type-string")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1677,7 +1677,7 @@ fn widget_renderer__widgetengine_nextplugin_line_75() {
     let test = "NextPlugin › Single NextPluginRenderer - current · memo (packages/react/src/WidgetEngine/NextPlugin.test.tsx:75)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_Next: V = call("NextPlugin_makeNext", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, arr(vec![{ lambda(move |args: &[V]| -> R { let l_p: V = arg(args, 0); Ok(port_call("framework.element", &[port_call("framework.fragment", &[])?, V::Null, port_call("framework.element", &[s("span"), V::Null, s("plugin-1")])?, port_call("framework.element", &[module_value("NextPlugin_NextPluginMemo_value")?, op("{...}", &[l_p.clone()])?])?])?) }) }])])?;
-        let l__36_1: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("binding", obj(vec![("NoWidget", export_value("NoWidget_NoWidget", "NoWidget")?)]))]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_1: V = port_call("test.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("binding", obj(vec![("NoWidget", export_value("NoWidget_NoWidget", "NoWidget")?)]))]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_1.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("plugin-1")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1693,7 +1693,7 @@ fn widget_renderer__widgetengine_nextplugin_line_76() {
     let test = "NextPlugin › Single NextPluginRenderer - current · memo (packages/react/src/WidgetEngine/NextPlugin.test.tsx:76)";
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_Next: V = call("NextPlugin_makeNext", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, arr(vec![{ lambda(move |args: &[V]| -> R { let l_p: V = arg(args, 0); Ok(port_call("framework.element", &[port_call("framework.fragment", &[])?, V::Null, port_call("framework.element", &[s("span"), V::Null, s("plugin-1")])?, port_call("framework.element", &[module_value("NextPlugin_NextPluginMemo_value")?, op("{...}", &[l_p.clone()])?])?])?) }) }])])?;
-        let l__36_1: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("binding", obj(vec![("NoWidget", export_value("NoWidget_NoWidget", "NoWidget")?)]))]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_1: V = port_call("test.render", &[port_call("framework.element", &[get_key(&l_Next.clone(), &s("Component"), false)?, op("{...}", &[obj(vec![("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?), ("binding", obj(vec![("NoWidget", export_value("NoWidget_NoWidget", "NoWidget")?)]))]), obj(vec![("storeKeys", port_call("immutable.List", &[])?), ("onChange", V::Undef), ("value", V::Undef), ("internalValue", V::Undef), ("t", { let l_Next = l_Next.clone(); lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_1.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("missing-type-string")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1710,7 +1710,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_30() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", V::Undef), ("binding", obj(vec![("widgetPlugins", arr(vec![{ let l_mockSchemaRoot = l_mockSchemaRoot.clone(); let l_mockSchemaField = l_mockSchemaField.clone(); lambda(move |args: &[V]| -> R { Ok({ return Err(error_new("Error", &[s("dummy-error")])?); }) }) }]))])), ("parentSchema", call("createMap_createOrderedMap", &[obj(vec![("required", arr(vec![s("dummy")]))])])?), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?)])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", V::Undef), ("binding", obj(vec![("widgetPlugins", arr(vec![{ let l_mockSchemaRoot = l_mockSchemaRoot.clone(); let l_mockSchemaField = l_mockSchemaField.clone(); lambda(move |args: &[V]| -> R { Ok({ return Err(error_new("Error", &[s("dummy-error")])?); }) }) }]))])), ("parentSchema", call("createMap_createOrderedMap", &[obj(vec![("required", arr(vec![s("dummy")]))])])?), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?)])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1727,7 +1727,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_61() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaRoot.clone()), ("isRoot", V::Bool(true)), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaRoot.clone()), ("isRoot", V::Bool(true)), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1744,7 +1744,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_74() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1761,7 +1761,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_86() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1778,7 +1778,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_104() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("className", s("some-class")), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("className", s("some-class")), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1795,7 +1795,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_119() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("className", s("some-class")), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("className", s("some-class")), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1812,7 +1812,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_135() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1829,7 +1829,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_173() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("WidgetOverride", { let l_mockSchemaRoot = l_mockSchemaRoot.clone(); let l_mockSchemaField = l_mockSchemaField.clone(); lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), obj(vec![("data-path", method_of(&get_key(&l__36_p0.clone(), &s("storeKeys"), false)?, "join", &[s(".")], false)?)]), s("CustomWidgetNoCustomProps")])?) }) }), ("className", s("some-class")), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("WidgetOverride", { let l_mockSchemaRoot = l_mockSchemaRoot.clone(); let l_mockSchemaField = l_mockSchemaField.clone(); lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), obj(vec![("data-path", method_of(&get_key(&l__36_p0.clone(), &s("storeKeys"), false)?, "join", &[s(".")], false)?)]), s("CustomWidgetNoCustomProps")])?) }) }), ("className", s("some-class")), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1846,7 +1846,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_189() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("WidgetOverride", { let l_mockSchemaRoot = l_mockSchemaRoot.clone(); let l_mockSchemaField = l_mockSchemaField.clone(); lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), obj(vec![("className", get_key(&l__36_p0.clone(), &s("className"), false)?), ("data-path", method_of(&get_key(&l__36_p0.clone(), &s("storeKeys"), false)?, "join", &[s(".")], false)?)]), s("CustomWidgetOptionalProps")])?) }) }), ("className", s("some-class")), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("WidgetOverride", { let l_mockSchemaRoot = l_mockSchemaRoot.clone(); let l_mockSchemaField = l_mockSchemaField.clone(); lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), obj(vec![("className", get_key(&l__36_p0.clone(), &s("className"), false)?), ("data-path", method_of(&get_key(&l__36_p0.clone(), &s("storeKeys"), false)?, "join", &[s(".")], false)?)]), s("CustomWidgetOptionalProps")])?) }) }), ("className", s("some-class")), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1863,7 +1863,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_207() {
     let r: Result<(), V> = (|| -> Result<(), V> {
         let l_mockSchemaRoot: V = call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("properties", obj(vec![("dummy", obj(vec![("type", s("string"))]))])), ("required", arr(vec![s("dummy")]))])])?;
         let l_mockSchemaField: V = method_of(&l_mockSchemaRoot.clone(), "getIn", &[arr(vec![s("properties"), s("dummy")])], false)?;
-        let l__36_2: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("WidgetOverride", { let l_mockSchemaRoot = l_mockSchemaRoot.clone(); let l_mockSchemaField = l_mockSchemaField.clone(); lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), obj(vec![("className", get_key(&l__36_p0.clone(), &s("className"), false)?), ("data-path", method_of(&get_key(&l__36_p0.clone(), &s("storeKeys"), false)?, "join", &[s(".")], false)?)]), s("CustomWidgetRequiredProps")])?) }) }), ("binding", obj(vec![]))])])?])?;
+        let l__36_2: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetEngine_WidgetEngine", "WidgetEngine")?, obj(vec![("schema", l_mockSchemaField.clone()), ("parentSchema", l_mockSchemaRoot.clone()), ("storeKeys", port_call("immutable.List", &[arr(vec![s("dummy")])])?), ("WidgetOverride", { let l_mockSchemaRoot = l_mockSchemaRoot.clone(); let l_mockSchemaField = l_mockSchemaField.clone(); lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), obj(vec![("className", get_key(&l__36_p0.clone(), &s("className"), false)?), ("data-path", method_of(&get_key(&l__36_p0.clone(), &s("storeKeys"), false)?, "join", &[s(".")], false)?)]), s("CustomWidgetRequiredProps")])?) }) }), ("binding", obj(vec![]))])])?])?;
         let l_queryByText: V = get_key(&l__36_2.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("error-fallback")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1878,7 +1878,7 @@ fn create_ordered_map__widgetengine_widgetengine_line_207() {
 fn widget_renderer__widgetrenderer_widgetrenderer_line_38() {
     let test = "WidgetRenderer › missing type widget (packages/react/src/WidgetRenderer/WidgetRenderer.test.tsx:38)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("NoWidget", { lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[port_call("framework.fragment", &[])?, V::Null, s("missing-"), get_key(&l__36_p0.clone(), &s("scope"), false)?, (if rt::truthy(&get_key(&l__36_p0.clone(), &s("widgetId"), false)?) { op("+", &[s("-"), get_key(&l__36_p0.clone(), &s("widgetId"), false)?])? } else { s("") })])?) }) })])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("NoWidget", { lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[port_call("framework.fragment", &[])?, V::Null, s("missing-"), get_key(&l__36_p0.clone(), &s("scope"), false)?, (if rt::truthy(&get_key(&l__36_p0.clone(), &s("widgetId"), false)?) { op("+", &[s("-"), get_key(&l__36_p0.clone(), &s("widgetId"), false)?])? } else { s("") })])?) }) })])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("missing-type-string")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1893,7 +1893,7 @@ fn widget_renderer__widgetrenderer_widgetrenderer_line_38() {
 fn widget_renderer__widgetrenderer_widgetrenderer_line_55() {
     let test = "WidgetRenderer › missing custom widget (packages/react/src/WidgetRenderer/WidgetRenderer.test.tsx:55)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("NoWidget", { lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[port_call("framework.fragment", &[])?, V::Null, s("missing-"), get_key(&l__36_p0.clone(), &s("scope"), false)?, (if rt::truthy(&get_key(&l__36_p0.clone(), &s("widgetId"), false)?) { op("+", &[s("-"), get_key(&l__36_p0.clone(), &s("widgetId"), false)?])? } else { s("") })])?) }) })])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string")), ("widget", s("Text"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("NoWidget", { lambda(move |args: &[V]| -> R { let l__36_p0: V = arg(args, 0); Ok(port_call("framework.element", &[port_call("framework.fragment", &[])?, V::Null, s("missing-"), get_key(&l__36_p0.clone(), &s("scope"), false)?, (if rt::truthy(&get_key(&l__36_p0.clone(), &s("widgetId"), false)?) { op("+", &[s("-"), get_key(&l__36_p0.clone(), &s("widgetId"), false)?])? } else { s("") })])?) }) })])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string")), ("widget", s("Text"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("missing-custom-Text")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1908,7 +1908,7 @@ fn widget_renderer__widgetrenderer_widgetrenderer_line_55() {
 fn widget_renderer__widgetrenderer_widgetrenderer_line_74() {
     let test = "WidgetRenderer › type widget (packages/react/src/WidgetRenderer/WidgetRenderer.test.tsx:74)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("string", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), V::Null, (if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("string")])?) { get_key(&l_props.clone(), &s("value"), false)? } else { s("") })])?) }) })]))])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("string", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), V::Null, (if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("string")])?) { get_key(&l_props.clone(), &s("value"), false)? } else { s("") })])?) }) })]))])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("demo-value")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1923,7 +1923,7 @@ fn widget_renderer__widgetrenderer_widgetrenderer_line_74() {
 fn widget_renderer__widgetrenderer_widgetrenderer_line_75() {
     let test = "WidgetRenderer › type widget (packages/react/src/WidgetRenderer/WidgetRenderer.test.tsx:75)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("string", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), V::Null, (if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("string")])?) { get_key(&l_props.clone(), &s("value"), false)? } else { s("") })])?) }) })]))])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("string", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), V::Null, (if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("string")])?) { get_key(&l_props.clone(), &s("value"), false)? } else { s("") })])?) }) })]))])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("missing-type-string")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1938,7 +1938,7 @@ fn widget_renderer__widgetrenderer_widgetrenderer_line_75() {
 fn widget_renderer__widgetrenderer_widgetrenderer_line_94() {
     let test = "WidgetRenderer › custom widget (packages/react/src/WidgetRenderer/WidgetRenderer.test.tsx:94)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("Text", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), V::Null, (if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("string")])?) { get_key(&l_props.clone(), &s("value"), false)? } else { s("") })])?) }) })]))])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string")), ("widget", s("Text"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("Text", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), V::Null, (if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("string")])?) { get_key(&l_props.clone(), &s("value"), false)? } else { s("") })])?) }) })]))])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string")), ("widget", s("Text"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("demo-value")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1953,7 +1953,7 @@ fn widget_renderer__widgetrenderer_widgetrenderer_line_94() {
 fn widget_renderer__widgetrenderer_widgetrenderer_line_95() {
     let test = "WidgetRenderer › custom widget (packages/react/src/WidgetRenderer/WidgetRenderer.test.tsx:95)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("Text", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), V::Null, (if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("string")])?) { get_key(&l_props.clone(), &s("value"), false)? } else { s("") })])?) }) })]))])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string")), ("widget", s("Text"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("Text", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok(port_call("framework.element", &[s("span"), V::Null, (if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("string")])?) { get_key(&l_props.clone(), &s("value"), false)? } else { s("") })])?) }) })]))])), ("value", s("demo-value")), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("string")), ("widget", s("Text"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("missing-custom-Text")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1968,7 +1968,7 @@ fn widget_renderer__widgetrenderer_widgetrenderer_line_95() {
 fn widget_renderer__widgetrenderer_widgetrenderer_line_116() {
     let test = "WidgetRenderer › array widget (packages/react/src/WidgetRenderer/WidgetRenderer.test.tsx:116)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("array", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok((if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("undefined")])?) { s("is-undef") } else { s("is-set") })) }) })]))])), ("value", arr(vec![])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("array"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("array", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok((if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("undefined")])?) { s("is-undef") } else { s("is-set") })) }) })]))])), ("value", arr(vec![])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("array"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("is-set")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -1983,7 +1983,7 @@ fn widget_renderer__widgetrenderer_widgetrenderer_line_116() {
 fn widget_renderer__widgetrenderer_widgetrenderer_line_137() {
     let test = "WidgetRenderer › object widget (packages/react/src/WidgetRenderer/WidgetRenderer.test.tsx:137)";
     let r: Result<(), V> = (|| -> Result<(), V> {
-        let l__36_0: V = port_call("@testing-library/react.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("CustomObj", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok((if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("undefined")])?) { s("is-undef") } else { s("is-set") })) }) })]))])), ("value", obj(vec![])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("widget", s("CustomObj"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("WidgetRenderer_WidgetRenderer", "WidgetRenderer")?, op("{...}", &[obj(vec![("binding", obj(vec![("widgets", obj(vec![("CustomObj", { lambda(move |args: &[V]| -> R { let l_props: V = arg(args, 0); Ok((if rt::truthy(&op("===", &[op("typeof", &[get_key(&l_props.clone(), &s("value"), false)?])?, s("undefined")])?) { s("is-undef") } else { s("is-set") })) }) })]))])), ("value", obj(vec![])), ("schema", call("createMap_createOrderedMap", &[obj(vec![("type", s("object")), ("widget", s("CustomObj"))])])?)]), obj(vec![("storeKeys", port_call("immutable.List", &[arr(vec![])])?), ("internalValue", V::Undef), ("onChange", V::Undef), ("t", { lambda(move |args: &[V]| -> R { let l_text: V = arg(args, 0); Ok(l_text.clone()) }) })])])?])?])?;
         let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
         let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("is-set")])?, V::Null])?) })();
         expect("toBeTruthy", got, None, false, test);
@@ -3598,6 +3598,1094 @@ fn ui_store__storeupdater_storeupdater_line_25() {
         let l_isExpected: V = method_of(&l_r.clone(), "equals", &[get_key(&l_testCase.clone(), &s("expected"), false)?], false)?;
         let got: R = (|| -> R { Ok(l_isExpected.clone()) })();
         expect("toBe", got, Some(V::Bool(true)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// Translate\\Translate › Text
+/// (packages/react/tests/TranslateTranslate.test.tsx:31)
+#[test]
+fn translate__packages_react_tests_translatetranslate_line_31() {
+    let test = "Translate\\\\Translate › Text (packages/react/tests/TranslateTranslate.test.tsx:31)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l_dicEN: V = call("createMap_createMap", &[obj(vec![("titles", obj(vec![("simple-number", s("Simple Number"))])), ("error", obj(vec![("min-length", { lambda(move |args: &[V]| -> R { let l_context: V = arg(args, 0); Ok(template(&["Min. Length: ", ""], &[(if rt::truthy(&op("!==", &[op("typeof", &[method_of(&l_context.clone(), "get", &[s("min")], false)?])?, s("undefined")])?) { method_of(&l_context.clone(), "get", &[s("min")], false)? } else { s("-") })])?) }) })]))])])?;
+        let l_tEN: V = call("makeTranslator_makeTranslator", &[l_dicEN.clone(), s("en")])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("Translate_Translate", "Translate")?, obj(vec![("text", s("titles.simple-number")), ("t", l_tEN.clone())])])?])?;
+        let l_findByText: V = get_key(&l__36_0.clone(), &s("findByText"), false)?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_label: V = await_v(invoke(&l_findByText.clone(), &[s("Simple Number")])?)?;
+        let got: R = (|| -> R { Ok(l_label.clone()) })();
+        expect("present", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// Translate\\Translate › Text
+/// (packages/react/tests/TranslateTranslate.test.tsx:32)
+#[test]
+fn translate__packages_react_tests_translatetranslate_line_32() {
+    let test = "Translate\\\\Translate › Text (packages/react/tests/TranslateTranslate.test.tsx:32)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l_dicEN: V = call("createMap_createMap", &[obj(vec![("titles", obj(vec![("simple-number", s("Simple Number"))])), ("error", obj(vec![("min-length", { lambda(move |args: &[V]| -> R { let l_context: V = arg(args, 0); Ok(template(&["Min. Length: ", ""], &[(if rt::truthy(&op("!==", &[op("typeof", &[method_of(&l_context.clone(), "get", &[s("min")], false)?])?, s("undefined")])?) { method_of(&l_context.clone(), "get", &[s("min")], false)? } else { s("-") })])?) }) })]))])])?;
+        let l_tEN: V = call("makeTranslator_makeTranslator", &[l_dicEN.clone(), s("en")])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("Translate_Translate", "Translate")?, obj(vec![("text", s("titles.simple-number")), ("t", l_tEN.clone())])])?])?;
+        let l_findByText: V = get_key(&l__36_0.clone(), &s("findByText"), false)?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_label: V = await_v(invoke(&l_findByText.clone(), &[s("Simple Number")])?)?;
+        let got: R = (|| -> R { Ok(invoke(&l_queryByText.clone(), &[s("titles.simple-number")])?) })();
+        expect("toBeNull", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// Translate\\Translate › Function
+/// (packages/react/tests/TranslateTranslate.test.tsx:41)
+#[test]
+fn translate__packages_react_tests_translatetranslate_line_41() {
+    let test = "Translate\\\\Translate › Function (packages/react/tests/TranslateTranslate.test.tsx:41)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l_dicEN: V = call("createMap_createMap", &[obj(vec![("titles", obj(vec![("simple-number", s("Simple Number"))])), ("error", obj(vec![("min-length", { lambda(move |args: &[V]| -> R { let l_context: V = arg(args, 0); Ok(template(&["Min. Length: ", ""], &[(if rt::truthy(&op("!==", &[op("typeof", &[method_of(&l_context.clone(), "get", &[s("min")], false)?])?, s("undefined")])?) { method_of(&l_context.clone(), "get", &[s("min")], false)? } else { s("-") })])?) }) })]))])])?;
+        let l_tEN: V = call("makeTranslator_makeTranslator", &[l_dicEN.clone(), s("en")])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("Translate_Translate", "Translate")?, obj(vec![("text", s("error.min-length")), ("context", port_call("immutable.Map", &[obj(vec![("min", n(2.0))])])?), ("t", l_tEN.clone())])])?])?;
+        let l_findByText: V = get_key(&l__36_0.clone(), &s("findByText"), false)?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_label: V = await_v(invoke(&l_findByText.clone(), &[s("Min. Length: 2")])?)?;
+        let got: R = (|| -> R { Ok(l_label.clone()) })();
+        expect("present", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// Translate\\Translate › Function
+/// (packages/react/tests/TranslateTranslate.test.tsx:42)
+#[test]
+fn translate__packages_react_tests_translatetranslate_line_42() {
+    let test = "Translate\\\\Translate › Function (packages/react/tests/TranslateTranslate.test.tsx:42)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l_dicEN: V = call("createMap_createMap", &[obj(vec![("titles", obj(vec![("simple-number", s("Simple Number"))])), ("error", obj(vec![("min-length", { lambda(move |args: &[V]| -> R { let l_context: V = arg(args, 0); Ok(template(&["Min. Length: ", ""], &[(if rt::truthy(&op("!==", &[op("typeof", &[method_of(&l_context.clone(), "get", &[s("min")], false)?])?, s("undefined")])?) { method_of(&l_context.clone(), "get", &[s("min")], false)? } else { s("-") })])?) }) })]))])])?;
+        let l_tEN: V = call("makeTranslator_makeTranslator", &[l_dicEN.clone(), s("en")])?;
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("Translate_Translate", "Translate")?, obj(vec![("text", s("error.min-length")), ("context", port_call("immutable.Map", &[obj(vec![("min", n(2.0))])])?), ("t", l_tEN.clone())])])?])?;
+        let l_findByText: V = get_key(&l__36_0.clone(), &s("findByText"), false)?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_label: V = await_v(invoke(&l_findByText.clone(), &[s("Min. Length: 2")])?)?;
+        let got: R = (|| -> R { Ok(invoke(&l_queryByText.clone(), &[s("error.min-length")])?) })();
+        expect("toBeNull", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:309)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_309() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:309)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(1.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:310)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_310() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:310)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(2.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:311)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_311() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:311)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("store-is-correct")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:312)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_312() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:312)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(invoke(&l_queryByText.clone(), &[s("store-is-invalid")])?) })();
+        expect("toBe", got, Some(V::Null), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:313)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_313() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:313)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:314)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_314() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:314)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("string-renderer")])?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(4.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:315)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_315() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:315)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("string-with-error")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:316)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_316() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:316)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("missing-type-number")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:317)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_317() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:317)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("array-renderer")])?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(3.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:324)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_324() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:324)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(1.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:325)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_325() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:325)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(2.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:327)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_327() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:327)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(invoke(&l_queryByText.clone(), &[s("Demo String")])?) })();
+        expect("toBe", got, Some(V::Null), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:328)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_328() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:328)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:333)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_333() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:333)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("string-renderer")])?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(3.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:334)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_334() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:334)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("store-is-invalid")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:341)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_341() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:341)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(1.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:342)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_342() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:342)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(2.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:343)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_343() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:343)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("Demo String")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:344)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_344() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:344)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?) })();
+        expect("toBe", got, Some(V::Null), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:345)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_345() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:345)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("string-renderer")])?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(3.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer ConditionalCombining
+/// (packages/react/tests/UIEngineIntegration.test.tsx:352)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_352() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer ConditionalCombining (packages/react/tests/UIEngineIntegration.test.tsx:352)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("test"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?, n(1.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer ConditionalCombining
+/// (packages/react/tests/UIEngineIntegration.test.tsx:353)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_353() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer ConditionalCombining (packages/react/tests/UIEngineIntegration.test.tsx:353)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("test"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op(">", &[get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?, n(0.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer ConditionalCombining
+/// (packages/react/tests/UIEngineIntegration.test.tsx:354)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_354() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer ConditionalCombining (packages/react/tests/UIEngineIntegration.test.tsx:354)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("test"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRenderer ConditionalCombining
+/// (packages/react/tests/UIEngineIntegration.test.tsx:355)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_355() {
+    let test = "UIGenerator Integration legacy › TestUIRenderer ConditionalCombining (packages/react/tests/UIEngineIntegration.test.tsx:355)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("test"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("missing-custom-Text")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:366)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_366() {
+    let test = "UIGenerator Integration legacy › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:366)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?, n(1.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:367)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_367() {
+    let test = "UIGenerator Integration legacy › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:367)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op(">", &[get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?, n(0.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:370)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_370() {
+    let test = "UIGenerator Integration legacy › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:370)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:371)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_371() {
+    let test = "UIGenerator Integration legacy › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:371)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("string-with-error")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:372)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_372() {
+    let test = "UIGenerator Integration legacy › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:372)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[get_key(&invoke(&l_queryAllByText.clone(), &[s("string-renderer")])?, &s("length"), false)?, n(2.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration legacy › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:373)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_373() {
+    let test = "UIGenerator Integration legacy › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:373)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(true)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("array-with-error")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:309)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_1() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:309)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(1.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:310)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_2() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:310)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(2.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:311)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_3() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:311)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("store-is-correct")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:312)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_4() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:312)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(invoke(&l_queryByText.clone(), &[s("store-is-invalid")])?) })();
+        expect("toBe", got, Some(V::Null), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:313)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_5() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:313)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:314)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_6() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:314)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("string-renderer")])?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(4.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:315)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_7() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:315)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("string-with-error")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:316)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_8() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:316)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("missing-type-number")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer
+/// (packages/react/tests/UIEngineIntegration.test.tsx:317)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_9() {
+    let test = "UIGenerator Integration › TestUIRenderer (packages/react/tests/UIEngineIntegration.test.tsx:317)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_number", n(10.0)), ("demo_array2", arr(vec![s("val-test")]))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("array-renderer")])?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(3.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:324)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_10() {
+    let test = "UIGenerator Integration › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:324)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(1.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:325)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_11() {
+    let test = "UIGenerator Integration › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:325)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(2.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:327)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_12() {
+    let test = "UIGenerator Integration › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:327)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(invoke(&l_queryByText.clone(), &[s("Demo String")])?) })();
+        expect("toBe", got, Some(V::Null), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:328)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_13() {
+    let test = "UIGenerator Integration › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:328)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:333)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_14() {
+    let test = "UIGenerator Integration › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:333)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("string-renderer")])?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(3.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer no `store`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:334)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_15() {
+    let test = "UIGenerator Integration › TestUIRenderer no `store` (packages/react/tests/UIEngineIntegration.test.tsx:334)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("noStore", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("store-is-invalid")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:341)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_16() {
+    let test = "UIGenerator Integration › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:341)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(1.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:342)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_17() {
+    let test = "UIGenerator Integration › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:342)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(2.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:343)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_18() {
+    let test = "UIGenerator Integration › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:343)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("Demo String")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:344)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_19() {
+    let test = "UIGenerator Integration › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:344)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?) })();
+        expect("toBe", got, Some(V::Null), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer not `t`
+/// (packages/react/tests/UIEngineIntegration.test.tsx:345)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_20() {
+    let test = "UIGenerator Integration › TestUIRenderer not `t` (packages/react/tests/UIEngineIntegration.test.tsx:345)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("notT", V::Bool(true))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(get_key(&invoke(&l_queryAllByText.clone(), &[s("string-renderer")])?, &s("length"), false)?) })();
+        expect("toBe", got, Some(n(3.0)), false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer ConditionalCombining
+/// (packages/react/tests/UIEngineIntegration.test.tsx:352)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_21() {
+    let test = "UIGenerator Integration › TestUIRenderer ConditionalCombining (packages/react/tests/UIEngineIntegration.test.tsx:352)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("test"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?, n(1.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer ConditionalCombining
+/// (packages/react/tests/UIEngineIntegration.test.tsx:353)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_22() {
+    let test = "UIGenerator Integration › TestUIRenderer ConditionalCombining (packages/react/tests/UIEngineIntegration.test.tsx:353)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("test"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op(">", &[get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?, n(0.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer ConditionalCombining
+/// (packages/react/tests/UIEngineIntegration.test.tsx:354)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_23() {
+    let test = "UIGenerator Integration › TestUIRenderer ConditionalCombining (packages/react/tests/UIEngineIntegration.test.tsx:354)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("test"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRenderer ConditionalCombining
+/// (packages/react/tests/UIEngineIntegration.test.tsx:355)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_24() {
+    let test = "UIGenerator Integration › TestUIRenderer ConditionalCombining (packages/react/tests/UIEngineIntegration.test.tsx:355)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("test"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("missing-custom-Text")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:366)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_25() {
+    let test = "UIGenerator Integration › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:366)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".root-container")], false)?, &s("length"), false)?, n(1.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:367)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_26() {
+    let test = "UIGenerator Integration › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:367)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op(">", &[get_key(&method_of(&l_container.clone(), "querySelectorAll", &[s(".group-renderer")], false)?, &s("length"), false)?, n(0.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:370)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_27() {
+    let test = "UIGenerator Integration › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:370)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("widget.demo_string.title")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:371)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_28() {
+    let test = "UIGenerator Integration › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:371)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("string-with-error")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:372)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_29() {
+    let test = "UIGenerator Integration › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:372)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("===", &[get_key(&invoke(&l_queryAllByText.clone(), &[s("string-renderer")])?, &s("length"), false)?, n(2.0)])?) })();
+        expect("toBeTruthy", got, None, false, test);
+        Ok(())
+    })();
+    steps_ran(r, test);
+}
+
+/// UIGenerator Integration › TestUIRendererError
+/// (packages/react/tests/UIEngineIntegration.test.tsx:373)
+#[test]
+fn test_ui_renderer__packages_react_tests_uiengineintegration_line_30() {
+    let test = "UIGenerator Integration › TestUIRendererError (packages/react/tests/UIEngineIntegration.test.tsx:373)";
+    let r: Result<(), V> = (|| -> Result<(), V> {
+        let l__36_0: V = port_call("test.render", &[port_call("framework.element", &[export_value("UIEngineIntegration_locals_TestUIRenderer", "TestUIRenderer")?, obj(vec![("legacy", V::Bool(false)), ("data", obj(vec![("demo_string", s("to-long-text")), ("demo_number", n(83.0)), ("demo_array", s("not-an-array"))]))])])?])?;
+        let l_queryByText: V = get_key(&l__36_0.clone(), &s("queryByText"), false)?;
+        let l_queryAllByText: V = get_key(&l__36_0.clone(), &s("queryAllByText"), false)?;
+        let l_container: V = get_key(&l__36_0.clone(), &s("container"), false)?;
+        let got: R = (|| -> R { Ok(op("!==", &[invoke(&l_queryByText.clone(), &[s("array-with-error")])?, V::Null])?) })();
+        expect("toBeTruthy", got, None, false, test);
         Ok(())
     })();
     steps_ran(r, test);

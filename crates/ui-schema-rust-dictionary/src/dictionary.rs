@@ -8,21 +8,259 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
-/// TypeScript `TypeToStringType` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct TypeToStringType {
+/// TypeScript `Dnd` in the original.
+#[derive(Debug, Clone)]
+pub struct Dnd {
+    pub dnd_close_selection: String,
+    pub dnd_add_new: Value,
+    pub dnd_add_a_block: Value,
+    pub dnd_selection_title: String,
+    pub dnd_show_block_info: String,
+    pub dnd_close_all: String,
+    pub dnd_open_all: String,
+    pub dnd_move_up_down: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
-impl FromJs for TypeToStringType {
+impl Dnd {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(dnd_close_selection: String, dnd_add_new: Value, dnd_add_a_block: Value, dnd_selection_title: String, dnd_show_block_info: String, dnd_close_all: String, dnd_open_all: String, dnd_move_up_down: String) -> Self { Dnd { dnd_close_selection, dnd_add_new, dnd_add_a_block, dnd_selection_title, dnd_show_block_info, dnd_close_all, dnd_open_all, dnd_move_up_down, _source: None } }
+}
+impl PartialEq for Dnd { fn eq(&self, other: &Self) -> bool { self.dnd_close_selection == other.dnd_close_selection && self.dnd_add_new == other.dnd_add_new && self.dnd_add_a_block == other.dnd_add_a_block && self.dnd_selection_title == other.dnd_selection_title && self.dnd_show_block_info == other.dnd_show_block_info && self.dnd_close_all == other.dnd_close_all && self.dnd_open_all == other.dnd_open_all && self.dnd_move_up_down == other.dnd_move_up_down } }
+impl FromJs for Dnd {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(TypeToStringType {  })
+        Ok(Dnd { dnd_close_selection: <String>::from_js(&support::field(v, "dnd-close-selection"))?, dnd_add_new: <Value>::from_js(&support::field(v, "dnd-add-new"))?, dnd_add_a_block: <Value>::from_js(&support::field(v, "dnd-add-a-block"))?, dnd_selection_title: <String>::from_js(&support::field(v, "dnd-selection-title"))?, dnd_show_block_info: <String>::from_js(&support::field(v, "dnd-show-block-info"))?, dnd_close_all: <String>::from_js(&support::field(v, "dnd-close-all"))?, dnd_open_all: <String>::from_js(&support::field(v, "dnd-open-all"))?, dnd_move_up_down: <String>::from_js(&support::field(v, "dnd-move-up-down"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for TypeToStringType {
-    fn into_js(self) -> V { support::object(false, vec![]) }
+impl support::SameJs for Dnd { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.dnd_close_selection, &support::field(v, "dnd-close-selection")) && support::SameJs::same_js(&self.dnd_add_new, &support::field(v, "dnd-add-new")) && support::SameJs::same_js(&self.dnd_add_a_block, &support::field(v, "dnd-add-a-block")) && support::SameJs::same_js(&self.dnd_selection_title, &support::field(v, "dnd-selection-title")) && support::SameJs::same_js(&self.dnd_show_block_info, &support::field(v, "dnd-show-block-info")) && support::SameJs::same_js(&self.dnd_close_all, &support::field(v, "dnd-close-all")) && support::SameJs::same_js(&self.dnd_open_all, &support::field(v, "dnd-open-all")) && support::SameJs::same_js(&self.dnd_move_up_down, &support::field(v, "dnd-move-up-down")) } }
+impl IntoJs for Dnd {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.dnd_close_selection, &support::field(&src.0, "dnd-close-selection")) && support::SameJs::same_js(&self.dnd_add_new, &support::field(&src.0, "dnd-add-new")) && support::SameJs::same_js(&self.dnd_add_a_block, &support::field(&src.0, "dnd-add-a-block")) && support::SameJs::same_js(&self.dnd_selection_title, &support::field(&src.0, "dnd-selection-title")) && support::SameJs::same_js(&self.dnd_show_block_info, &support::field(&src.0, "dnd-show-block-info")) && support::SameJs::same_js(&self.dnd_close_all, &support::field(&src.0, "dnd-close-all")) && support::SameJs::same_js(&self.dnd_open_all, &support::field(&src.0, "dnd-open-all")) && support::SameJs::same_js(&self.dnd_move_up_down, &support::field(&src.0, "dnd-move-up-down")), None => false };
+        support::object_from(&self._source, false, same, vec![("dnd-close-selection", self.dnd_close_selection.into_js()), ("dnd-add-new", self.dnd_add_new.into_js()), ("dnd-add-a-block", self.dnd_add_a_block.into_js()), ("dnd-selection-title", self.dnd_selection_title.into_js()), ("dnd-show-block-info", self.dnd_show_block_info.into_js()), ("dnd-close-all", self.dnd_close_all.into_js()), ("dnd-open-all", self.dnd_open_all.into_js()), ("dnd-move-up-down", self.dnd_move_up_down.into_js())])
+    }
+}
+
+/// TypeScript `Errors` in the original.
+#[derive(Debug, Clone)]
+pub struct Errors {
+    pub required_not_set: String,
+    pub const_mismatch: Value,
+    pub enum_mismatch: Value,
+    pub one_of_is_invalid: Value,
+    pub duplicate_items: String,
+    pub not_found_contains: String,
+    pub min_length: Value,
+    pub max_length: Value,
+    pub multiple_of: Value,
+    pub pattern_not_matching: Value,
+    pub wrong_type: Value,
+    pub additional_items: String,
+    pub additional_properties: String,
+    pub min_contains: Value,
+    pub max_contains: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl Errors {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(required_not_set: String, const_mismatch: Value, enum_mismatch: Value, one_of_is_invalid: Value, duplicate_items: String, not_found_contains: String, min_length: Value, max_length: Value, multiple_of: Value, pattern_not_matching: Value, wrong_type: Value, additional_items: String, additional_properties: String, min_contains: Value, max_contains: Value) -> Self { Errors { required_not_set, const_mismatch, enum_mismatch, one_of_is_invalid, duplicate_items, not_found_contains, min_length, max_length, multiple_of, pattern_not_matching, wrong_type, additional_items, additional_properties, min_contains, max_contains, _source: None } }
+}
+impl PartialEq for Errors { fn eq(&self, other: &Self) -> bool { self.required_not_set == other.required_not_set && self.const_mismatch == other.const_mismatch && self.enum_mismatch == other.enum_mismatch && self.one_of_is_invalid == other.one_of_is_invalid && self.duplicate_items == other.duplicate_items && self.not_found_contains == other.not_found_contains && self.min_length == other.min_length && self.max_length == other.max_length && self.multiple_of == other.multiple_of && self.pattern_not_matching == other.pattern_not_matching && self.wrong_type == other.wrong_type && self.additional_items == other.additional_items && self.additional_properties == other.additional_properties && self.min_contains == other.min_contains && self.max_contains == other.max_contains } }
+impl FromJs for Errors {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(Errors { required_not_set: <String>::from_js(&support::field(v, "required-not-set"))?, const_mismatch: <Value>::from_js(&support::field(v, "const-mismatch"))?, enum_mismatch: <Value>::from_js(&support::field(v, "enum-mismatch"))?, one_of_is_invalid: <Value>::from_js(&support::field(v, "one-of-is-invalid"))?, duplicate_items: <String>::from_js(&support::field(v, "duplicate-items"))?, not_found_contains: <String>::from_js(&support::field(v, "not-found-contains"))?, min_length: <Value>::from_js(&support::field(v, "min-length"))?, max_length: <Value>::from_js(&support::field(v, "max-length"))?, multiple_of: <Value>::from_js(&support::field(v, "multiple-of"))?, pattern_not_matching: <Value>::from_js(&support::field(v, "pattern-not-matching"))?, wrong_type: <Value>::from_js(&support::field(v, "wrong-type"))?, additional_items: <String>::from_js(&support::field(v, "additional-items"))?, additional_properties: <String>::from_js(&support::field(v, "additional-properties"))?, min_contains: <Value>::from_js(&support::field(v, "min-contains"))?, max_contains: <Value>::from_js(&support::field(v, "max-contains"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for Errors { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.required_not_set, &support::field(v, "required-not-set")) && support::SameJs::same_js(&self.const_mismatch, &support::field(v, "const-mismatch")) && support::SameJs::same_js(&self.enum_mismatch, &support::field(v, "enum-mismatch")) && support::SameJs::same_js(&self.one_of_is_invalid, &support::field(v, "one-of-is-invalid")) && support::SameJs::same_js(&self.duplicate_items, &support::field(v, "duplicate-items")) && support::SameJs::same_js(&self.not_found_contains, &support::field(v, "not-found-contains")) && support::SameJs::same_js(&self.min_length, &support::field(v, "min-length")) && support::SameJs::same_js(&self.max_length, &support::field(v, "max-length")) && support::SameJs::same_js(&self.multiple_of, &support::field(v, "multiple-of")) && support::SameJs::same_js(&self.pattern_not_matching, &support::field(v, "pattern-not-matching")) && support::SameJs::same_js(&self.wrong_type, &support::field(v, "wrong-type")) && support::SameJs::same_js(&self.additional_items, &support::field(v, "additional-items")) && support::SameJs::same_js(&self.additional_properties, &support::field(v, "additional-properties")) && support::SameJs::same_js(&self.min_contains, &support::field(v, "min-contains")) && support::SameJs::same_js(&self.max_contains, &support::field(v, "max-contains")) } }
+impl IntoJs for Errors {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.required_not_set, &support::field(&src.0, "required-not-set")) && support::SameJs::same_js(&self.const_mismatch, &support::field(&src.0, "const-mismatch")) && support::SameJs::same_js(&self.enum_mismatch, &support::field(&src.0, "enum-mismatch")) && support::SameJs::same_js(&self.one_of_is_invalid, &support::field(&src.0, "one-of-is-invalid")) && support::SameJs::same_js(&self.duplicate_items, &support::field(&src.0, "duplicate-items")) && support::SameJs::same_js(&self.not_found_contains, &support::field(&src.0, "not-found-contains")) && support::SameJs::same_js(&self.min_length, &support::field(&src.0, "min-length")) && support::SameJs::same_js(&self.max_length, &support::field(&src.0, "max-length")) && support::SameJs::same_js(&self.multiple_of, &support::field(&src.0, "multiple-of")) && support::SameJs::same_js(&self.pattern_not_matching, &support::field(&src.0, "pattern-not-matching")) && support::SameJs::same_js(&self.wrong_type, &support::field(&src.0, "wrong-type")) && support::SameJs::same_js(&self.additional_items, &support::field(&src.0, "additional-items")) && support::SameJs::same_js(&self.additional_properties, &support::field(&src.0, "additional-properties")) && support::SameJs::same_js(&self.min_contains, &support::field(&src.0, "min-contains")) && support::SameJs::same_js(&self.max_contains, &support::field(&src.0, "max-contains")), None => false };
+        support::object_from(&self._source, false, same, vec![("required-not-set", self.required_not_set.into_js()), ("const-mismatch", self.const_mismatch.into_js()), ("enum-mismatch", self.enum_mismatch.into_js()), ("one-of-is-invalid", self.one_of_is_invalid.into_js()), ("duplicate-items", self.duplicate_items.into_js()), ("not-found-contains", self.not_found_contains.into_js()), ("min-length", self.min_length.into_js()), ("max-length", self.max_length.into_js()), ("multiple-of", self.multiple_of.into_js()), ("pattern-not-matching", self.pattern_not_matching.into_js()), ("wrong-type", self.wrong_type.into_js()), ("additional-items", self.additional_items.into_js()), ("additional-properties", self.additional_properties.into_js()), ("min-contains", self.min_contains.into_js()), ("max-contains", self.max_contains.into_js())])
+    }
+}
+
+/// TypeScript `Formats` in the original.
+#[derive(Debug, Clone)]
+pub struct Formats {
+    pub css: String,
+    pub mysql: String,
+    pub php: String,
+    pub html: String,
+    pub js: String,
+    pub json: String,
+    pub jsx: String,
+    pub tsx: String,
+    pub ts: String,
+    pub nodejs: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl Formats {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(css: String, mysql: String, php: String, html: String, js: String, json: String, jsx: String, tsx: String, ts: String, nodejs: String) -> Self { Formats { css, mysql, php, html, js, json, jsx, tsx, ts, nodejs, _source: None } }
+}
+impl PartialEq for Formats { fn eq(&self, other: &Self) -> bool { self.css == other.css && self.mysql == other.mysql && self.php == other.php && self.html == other.html && self.js == other.js && self.json == other.json && self.jsx == other.jsx && self.tsx == other.tsx && self.ts == other.ts && self.nodejs == other.nodejs } }
+impl FromJs for Formats {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(Formats { css: <String>::from_js(&support::field(v, "css"))?, mysql: <String>::from_js(&support::field(v, "mysql"))?, php: <String>::from_js(&support::field(v, "php"))?, html: <String>::from_js(&support::field(v, "html"))?, js: <String>::from_js(&support::field(v, "js"))?, json: <String>::from_js(&support::field(v, "json"))?, jsx: <String>::from_js(&support::field(v, "jsx"))?, tsx: <String>::from_js(&support::field(v, "tsx"))?, ts: <String>::from_js(&support::field(v, "ts"))?, nodejs: <String>::from_js(&support::field(v, "nodejs"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for Formats { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.css, &support::field(v, "css")) && support::SameJs::same_js(&self.mysql, &support::field(v, "mysql")) && support::SameJs::same_js(&self.php, &support::field(v, "php")) && support::SameJs::same_js(&self.html, &support::field(v, "html")) && support::SameJs::same_js(&self.js, &support::field(v, "js")) && support::SameJs::same_js(&self.json, &support::field(v, "json")) && support::SameJs::same_js(&self.jsx, &support::field(v, "jsx")) && support::SameJs::same_js(&self.tsx, &support::field(v, "tsx")) && support::SameJs::same_js(&self.ts, &support::field(v, "ts")) && support::SameJs::same_js(&self.nodejs, &support::field(v, "nodejs")) } }
+impl IntoJs for Formats {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.css, &support::field(&src.0, "css")) && support::SameJs::same_js(&self.mysql, &support::field(&src.0, "mysql")) && support::SameJs::same_js(&self.php, &support::field(&src.0, "php")) && support::SameJs::same_js(&self.html, &support::field(&src.0, "html")) && support::SameJs::same_js(&self.js, &support::field(&src.0, "js")) && support::SameJs::same_js(&self.json, &support::field(&src.0, "json")) && support::SameJs::same_js(&self.jsx, &support::field(&src.0, "jsx")) && support::SameJs::same_js(&self.tsx, &support::field(&src.0, "tsx")) && support::SameJs::same_js(&self.ts, &support::field(&src.0, "ts")) && support::SameJs::same_js(&self.nodejs, &support::field(&src.0, "nodejs")), None => false };
+        support::object_from(&self._source, false, same, vec![("css", self.css.into_js()), ("mysql", self.mysql.into_js()), ("php", self.php.into_js()), ("html", self.html.into_js()), ("js", self.js.into_js()), ("json", self.json.into_js()), ("jsx", self.jsx.into_js()), ("tsx", self.tsx.into_js()), ("ts", self.ts.into_js()), ("nodejs", self.nodejs.into_js())])
+    }
+}
+
+/// TypeScript `Labels` in the original.
+#[derive(Debug, Clone)]
+pub struct Labels {
+    pub loading: String,
+    pub ok: String,
+    pub add: String,
+    pub remove: String,
+    pub delete: String,
+    pub delete_confirm: String,
+    pub add_number: String,
+    pub add_entry: String,
+    pub entry: String,
+    pub remove_entry: String,
+    pub add_item: Value,
+    pub remove_item: Value,
+    pub add_row: String,
+    pub remove_row: String,
+    pub remove_rows: String,
+    pub move_up: String,
+    pub move_down: String,
+    pub move_to_position: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl Labels {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(loading: String, ok: String, add: String, remove: String, delete: String, delete_confirm: String, add_number: String, add_entry: String, entry: String, remove_entry: String, add_item: Value, remove_item: Value, add_row: String, remove_row: String, remove_rows: String, move_up: String, move_down: String, move_to_position: Value) -> Self { Labels { loading, ok, add, remove, delete, delete_confirm, add_number, add_entry, entry, remove_entry, add_item, remove_item, add_row, remove_row, remove_rows, move_up, move_down, move_to_position, _source: None } }
+}
+impl PartialEq for Labels { fn eq(&self, other: &Self) -> bool { self.loading == other.loading && self.ok == other.ok && self.add == other.add && self.remove == other.remove && self.delete == other.delete && self.delete_confirm == other.delete_confirm && self.add_number == other.add_number && self.add_entry == other.add_entry && self.entry == other.entry && self.remove_entry == other.remove_entry && self.add_item == other.add_item && self.remove_item == other.remove_item && self.add_row == other.add_row && self.remove_row == other.remove_row && self.remove_rows == other.remove_rows && self.move_up == other.move_up && self.move_down == other.move_down && self.move_to_position == other.move_to_position } }
+impl FromJs for Labels {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(Labels { loading: <String>::from_js(&support::field(v, "loading"))?, ok: <String>::from_js(&support::field(v, "ok"))?, add: <String>::from_js(&support::field(v, "add"))?, remove: <String>::from_js(&support::field(v, "remove"))?, delete: <String>::from_js(&support::field(v, "delete"))?, delete_confirm: <String>::from_js(&support::field(v, "delete-confirm"))?, add_number: <String>::from_js(&support::field(v, "add-number"))?, add_entry: <String>::from_js(&support::field(v, "add-entry"))?, entry: <String>::from_js(&support::field(v, "entry"))?, remove_entry: <String>::from_js(&support::field(v, "remove-entry"))?, add_item: <Value>::from_js(&support::field(v, "add-item"))?, remove_item: <Value>::from_js(&support::field(v, "remove-item"))?, add_row: <String>::from_js(&support::field(v, "add-row"))?, remove_row: <String>::from_js(&support::field(v, "remove-row"))?, remove_rows: <String>::from_js(&support::field(v, "remove-rows"))?, move_up: <String>::from_js(&support::field(v, "move-up"))?, move_down: <String>::from_js(&support::field(v, "move-down"))?, move_to_position: <Value>::from_js(&support::field(v, "move-to-position"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for Labels { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.loading, &support::field(v, "loading")) && support::SameJs::same_js(&self.ok, &support::field(v, "ok")) && support::SameJs::same_js(&self.add, &support::field(v, "add")) && support::SameJs::same_js(&self.remove, &support::field(v, "remove")) && support::SameJs::same_js(&self.delete, &support::field(v, "delete")) && support::SameJs::same_js(&self.delete_confirm, &support::field(v, "delete-confirm")) && support::SameJs::same_js(&self.add_number, &support::field(v, "add-number")) && support::SameJs::same_js(&self.add_entry, &support::field(v, "add-entry")) && support::SameJs::same_js(&self.entry, &support::field(v, "entry")) && support::SameJs::same_js(&self.remove_entry, &support::field(v, "remove-entry")) && support::SameJs::same_js(&self.add_item, &support::field(v, "add-item")) && support::SameJs::same_js(&self.remove_item, &support::field(v, "remove-item")) && support::SameJs::same_js(&self.add_row, &support::field(v, "add-row")) && support::SameJs::same_js(&self.remove_row, &support::field(v, "remove-row")) && support::SameJs::same_js(&self.remove_rows, &support::field(v, "remove-rows")) && support::SameJs::same_js(&self.move_up, &support::field(v, "move-up")) && support::SameJs::same_js(&self.move_down, &support::field(v, "move-down")) && support::SameJs::same_js(&self.move_to_position, &support::field(v, "move-to-position")) } }
+impl IntoJs for Labels {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.loading, &support::field(&src.0, "loading")) && support::SameJs::same_js(&self.ok, &support::field(&src.0, "ok")) && support::SameJs::same_js(&self.add, &support::field(&src.0, "add")) && support::SameJs::same_js(&self.remove, &support::field(&src.0, "remove")) && support::SameJs::same_js(&self.delete, &support::field(&src.0, "delete")) && support::SameJs::same_js(&self.delete_confirm, &support::field(&src.0, "delete-confirm")) && support::SameJs::same_js(&self.add_number, &support::field(&src.0, "add-number")) && support::SameJs::same_js(&self.add_entry, &support::field(&src.0, "add-entry")) && support::SameJs::same_js(&self.entry, &support::field(&src.0, "entry")) && support::SameJs::same_js(&self.remove_entry, &support::field(&src.0, "remove-entry")) && support::SameJs::same_js(&self.add_item, &support::field(&src.0, "add-item")) && support::SameJs::same_js(&self.remove_item, &support::field(&src.0, "remove-item")) && support::SameJs::same_js(&self.add_row, &support::field(&src.0, "add-row")) && support::SameJs::same_js(&self.remove_row, &support::field(&src.0, "remove-row")) && support::SameJs::same_js(&self.remove_rows, &support::field(&src.0, "remove-rows")) && support::SameJs::same_js(&self.move_up, &support::field(&src.0, "move-up")) && support::SameJs::same_js(&self.move_down, &support::field(&src.0, "move-down")) && support::SameJs::same_js(&self.move_to_position, &support::field(&src.0, "move-to-position")), None => false };
+        support::object_from(&self._source, false, same, vec![("loading", self.loading.into_js()), ("ok", self.ok.into_js()), ("add", self.add.into_js()), ("remove", self.remove.into_js()), ("delete", self.delete.into_js()), ("delete-confirm", self.delete_confirm.into_js()), ("add-number", self.add_number.into_js()), ("add-entry", self.add_entry.into_js()), ("entry", self.entry.into_js()), ("remove-entry", self.remove_entry.into_js()), ("add-item", self.add_item.into_js()), ("remove-item", self.remove_item.into_js()), ("add-row", self.add_row.into_js()), ("remove-row", self.remove_row.into_js()), ("remove-rows", self.remove_rows.into_js()), ("move-up", self.move_up.into_js()), ("move-down", self.move_down.into_js()), ("move-to-position", self.move_to_position.into_js())])
+    }
+}
+
+/// TypeScript `Pagination` in the original.
+#[derive(Debug, Clone)]
+pub struct Pagination {
+    pub first_page: String,
+    pub prev_page: String,
+    pub next_page: String,
+    pub last_page: String,
+    pub total: String,
+    pub rows_per_page: String,
+    pub of: String,
+    pub all: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl Pagination {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(first_page: String, prev_page: String, next_page: String, last_page: String, total: String, rows_per_page: String, of: String, all: String) -> Self { Pagination { first_page, prev_page, next_page, last_page, total, rows_per_page, of, all, _source: None } }
+}
+impl PartialEq for Pagination { fn eq(&self, other: &Self) -> bool { self.first_page == other.first_page && self.prev_page == other.prev_page && self.next_page == other.next_page && self.last_page == other.last_page && self.total == other.total && self.rows_per_page == other.rows_per_page && self.of == other.of && self.all == other.all } }
+impl FromJs for Pagination {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(Pagination { first_page: <String>::from_js(&support::field(v, "first-page"))?, prev_page: <String>::from_js(&support::field(v, "prev-page"))?, next_page: <String>::from_js(&support::field(v, "next-page"))?, last_page: <String>::from_js(&support::field(v, "last-page"))?, total: <String>::from_js(&support::field(v, "total"))?, rows_per_page: <String>::from_js(&support::field(v, "rows-per-page"))?, of: <String>::from_js(&support::field(v, "of"))?, all: <String>::from_js(&support::field(v, "all"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for Pagination { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.first_page, &support::field(v, "first-page")) && support::SameJs::same_js(&self.prev_page, &support::field(v, "prev-page")) && support::SameJs::same_js(&self.next_page, &support::field(v, "next-page")) && support::SameJs::same_js(&self.last_page, &support::field(v, "last-page")) && support::SameJs::same_js(&self.total, &support::field(v, "total")) && support::SameJs::same_js(&self.rows_per_page, &support::field(v, "rows-per-page")) && support::SameJs::same_js(&self.of, &support::field(v, "of")) && support::SameJs::same_js(&self.all, &support::field(v, "all")) } }
+impl IntoJs for Pagination {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.first_page, &support::field(&src.0, "first-page")) && support::SameJs::same_js(&self.prev_page, &support::field(&src.0, "prev-page")) && support::SameJs::same_js(&self.next_page, &support::field(&src.0, "next-page")) && support::SameJs::same_js(&self.last_page, &support::field(&src.0, "last-page")) && support::SameJs::same_js(&self.total, &support::field(&src.0, "total")) && support::SameJs::same_js(&self.rows_per_page, &support::field(&src.0, "rows-per-page")) && support::SameJs::same_js(&self.of, &support::field(&src.0, "of")) && support::SameJs::same_js(&self.all, &support::field(&src.0, "all")), None => false };
+        support::object_from(&self._source, false, same, vec![("first-page", self.first_page.into_js()), ("prev-page", self.prev_page.into_js()), ("next-page", self.next_page.into_js()), ("last-page", self.last_page.into_js()), ("total", self.total.into_js()), ("rows-per-page", self.rows_per_page.into_js()), ("of", self.of.into_js()), ("all", self.all.into_js())])
+    }
+}
+
+/// TypeScript `RichText` in the original.
+#[derive(Debug, Clone)]
+pub struct RichText {
+    pub rich_text_h1: String,
+    pub rich_text_h2: String,
+    pub rich_text_h3: String,
+    pub rich_text_h4: String,
+    pub rich_text_h5: String,
+    pub rich_text_h6: String,
+    pub rich_text_quote: String,
+    pub rich_text_li: String,
+    pub rich_text_ol: String,
+    pub rich_text_code: String,
+    pub rich_text_code_inline: String,
+    pub rich_text_bold: String,
+    pub rich_text_italic: String,
+    pub rich_text_underline: String,
+    pub rich_text_enabled_markdown: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl RichText {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(rich_text_h1: String, rich_text_h2: String, rich_text_h3: String, rich_text_h4: String, rich_text_h5: String, rich_text_h6: String, rich_text_quote: String, rich_text_li: String, rich_text_ol: String, rich_text_code: String, rich_text_code_inline: String, rich_text_bold: String, rich_text_italic: String, rich_text_underline: String, rich_text_enabled_markdown: String) -> Self { RichText { rich_text_h1, rich_text_h2, rich_text_h3, rich_text_h4, rich_text_h5, rich_text_h6, rich_text_quote, rich_text_li, rich_text_ol, rich_text_code, rich_text_code_inline, rich_text_bold, rich_text_italic, rich_text_underline, rich_text_enabled_markdown, _source: None } }
+}
+impl PartialEq for RichText { fn eq(&self, other: &Self) -> bool { self.rich_text_h1 == other.rich_text_h1 && self.rich_text_h2 == other.rich_text_h2 && self.rich_text_h3 == other.rich_text_h3 && self.rich_text_h4 == other.rich_text_h4 && self.rich_text_h5 == other.rich_text_h5 && self.rich_text_h6 == other.rich_text_h6 && self.rich_text_quote == other.rich_text_quote && self.rich_text_li == other.rich_text_li && self.rich_text_ol == other.rich_text_ol && self.rich_text_code == other.rich_text_code && self.rich_text_code_inline == other.rich_text_code_inline && self.rich_text_bold == other.rich_text_bold && self.rich_text_italic == other.rich_text_italic && self.rich_text_underline == other.rich_text_underline && self.rich_text_enabled_markdown == other.rich_text_enabled_markdown } }
+impl FromJs for RichText {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(RichText { rich_text_h1: <String>::from_js(&support::field(v, "rich-text-h1"))?, rich_text_h2: <String>::from_js(&support::field(v, "rich-text-h2"))?, rich_text_h3: <String>::from_js(&support::field(v, "rich-text-h3"))?, rich_text_h4: <String>::from_js(&support::field(v, "rich-text-h4"))?, rich_text_h5: <String>::from_js(&support::field(v, "rich-text-h5"))?, rich_text_h6: <String>::from_js(&support::field(v, "rich-text-h6"))?, rich_text_quote: <String>::from_js(&support::field(v, "rich-text-quote"))?, rich_text_li: <String>::from_js(&support::field(v, "rich-text-li"))?, rich_text_ol: <String>::from_js(&support::field(v, "rich-text-ol"))?, rich_text_code: <String>::from_js(&support::field(v, "rich-text-code"))?, rich_text_code_inline: <String>::from_js(&support::field(v, "rich-text-code-inline"))?, rich_text_bold: <String>::from_js(&support::field(v, "rich-text-bold"))?, rich_text_italic: <String>::from_js(&support::field(v, "rich-text-italic"))?, rich_text_underline: <String>::from_js(&support::field(v, "rich-text-underline"))?, rich_text_enabled_markdown: <String>::from_js(&support::field(v, "rich-text-enabled-markdown"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for RichText { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.rich_text_h1, &support::field(v, "rich-text-h1")) && support::SameJs::same_js(&self.rich_text_h2, &support::field(v, "rich-text-h2")) && support::SameJs::same_js(&self.rich_text_h3, &support::field(v, "rich-text-h3")) && support::SameJs::same_js(&self.rich_text_h4, &support::field(v, "rich-text-h4")) && support::SameJs::same_js(&self.rich_text_h5, &support::field(v, "rich-text-h5")) && support::SameJs::same_js(&self.rich_text_h6, &support::field(v, "rich-text-h6")) && support::SameJs::same_js(&self.rich_text_quote, &support::field(v, "rich-text-quote")) && support::SameJs::same_js(&self.rich_text_li, &support::field(v, "rich-text-li")) && support::SameJs::same_js(&self.rich_text_ol, &support::field(v, "rich-text-ol")) && support::SameJs::same_js(&self.rich_text_code, &support::field(v, "rich-text-code")) && support::SameJs::same_js(&self.rich_text_code_inline, &support::field(v, "rich-text-code-inline")) && support::SameJs::same_js(&self.rich_text_bold, &support::field(v, "rich-text-bold")) && support::SameJs::same_js(&self.rich_text_italic, &support::field(v, "rich-text-italic")) && support::SameJs::same_js(&self.rich_text_underline, &support::field(v, "rich-text-underline")) && support::SameJs::same_js(&self.rich_text_enabled_markdown, &support::field(v, "rich-text-enabled-markdown")) } }
+impl IntoJs for RichText {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.rich_text_h1, &support::field(&src.0, "rich-text-h1")) && support::SameJs::same_js(&self.rich_text_h2, &support::field(&src.0, "rich-text-h2")) && support::SameJs::same_js(&self.rich_text_h3, &support::field(&src.0, "rich-text-h3")) && support::SameJs::same_js(&self.rich_text_h4, &support::field(&src.0, "rich-text-h4")) && support::SameJs::same_js(&self.rich_text_h5, &support::field(&src.0, "rich-text-h5")) && support::SameJs::same_js(&self.rich_text_h6, &support::field(&src.0, "rich-text-h6")) && support::SameJs::same_js(&self.rich_text_quote, &support::field(&src.0, "rich-text-quote")) && support::SameJs::same_js(&self.rich_text_li, &support::field(&src.0, "rich-text-li")) && support::SameJs::same_js(&self.rich_text_ol, &support::field(&src.0, "rich-text-ol")) && support::SameJs::same_js(&self.rich_text_code, &support::field(&src.0, "rich-text-code")) && support::SameJs::same_js(&self.rich_text_code_inline, &support::field(&src.0, "rich-text-code-inline")) && support::SameJs::same_js(&self.rich_text_bold, &support::field(&src.0, "rich-text-bold")) && support::SameJs::same_js(&self.rich_text_italic, &support::field(&src.0, "rich-text-italic")) && support::SameJs::same_js(&self.rich_text_underline, &support::field(&src.0, "rich-text-underline")) && support::SameJs::same_js(&self.rich_text_enabled_markdown, &support::field(&src.0, "rich-text-enabled-markdown")), None => false };
+        support::object_from(&self._source, false, same, vec![("rich-text-h1", self.rich_text_h1.into_js()), ("rich-text-h2", self.rich_text_h2.into_js()), ("rich-text-h3", self.rich_text_h3.into_js()), ("rich-text-h4", self.rich_text_h4.into_js()), ("rich-text-h5", self.rich_text_h5.into_js()), ("rich-text-h6", self.rich_text_h6.into_js()), ("rich-text-quote", self.rich_text_quote.into_js()), ("rich-text-li", self.rich_text_li.into_js()), ("rich-text-ol", self.rich_text_ol.into_js()), ("rich-text-code", self.rich_text_code.into_js()), ("rich-text-code-inline", self.rich_text_code_inline.into_js()), ("rich-text-bold", self.rich_text_bold.into_js()), ("rich-text-italic", self.rich_text_italic.into_js()), ("rich-text-underline", self.rich_text_underline.into_js()), ("rich-text-enabled-markdown", self.rich_text_enabled_markdown.into_js())])
+    }
+}
+
+/// TypeScript `TypeToStringType` in the original.
+#[derive(Debug, Clone)]
+pub struct TypeToStringType {
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl TypeToStringType {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new() -> Self { TypeToStringType { _source: None } }
+}
+impl PartialEq for TypeToStringType { fn eq(&self, other: &Self) -> bool { true } }
+impl FromJs for TypeToStringType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(TypeToStringType { _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for TypeToStringType { fn same_js(&self, v: &V) -> bool { true } }
+impl IntoJs for TypeToStringType {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => true, None => false };
+        support::object_from(&self._source, false, same, vec![])
+    }
 }
 
 /// TypeScript `undefined` in the original: one of these.
@@ -41,77 +279,78 @@ impl FromJs for TypeToStringTypeOrText {
 impl IntoJs for TypeToStringTypeOrText {
     fn into_js(self) -> V { match self { TypeToStringTypeOrText::TypeToStringType(x) => x.into_js(), TypeToStringTypeOrText::Text(x) => x.into_js() } }
 }
+impl support::SameJs for TypeToStringTypeOrText { fn same_js(&self, v: &V) -> bool { match self { TypeToStringTypeOrText::TypeToStringType(x) => support::SameJs::same_js(x, v), TypeToStringTypeOrText::Text(x) => support::SameJs::same_js(x, v) } } }
 
 /// Original declaration: `export declare const dnd: { 'dnd-close-selection': string; 'dnd-add-new': (context: any) => any; 'dnd-add-a-block': (context: any) => any; 'dnd-selection-title': string; 'dnd-show-block-info': string; 'dnd-close-all': string; 'dnd-open-all': string; 'dnd-move-up-down': string; };`
 /// The module-level value `dnd`.
-pub fn dnd() -> Result<Value> {
-    support::value_of(model::p_de_dnd_dnd_value)
+pub fn dnd() -> Result<Dnd> {
+    <Dnd>::from_js(&support::value_of(model::p_de_dnd_dnd_value)?.0)
 }
 
 /// Original declaration: `export declare const dnd: { 'dnd-close-selection': string; 'dnd-add-new': (context: any) => string; 'dnd-add-a-block': (context: any) => string; 'dnd-selection-title': string; 'dnd-show-block-info': string; 'dnd-close-all': string; 'dnd-open-all': string; 'dnd-move-up-down': string; };`
 /// The module-level value `dnd`.
-pub fn dnd_1() -> Result<Value> {
-    support::value_of(model::p_en_dnd_dnd_value)
+pub fn dnd_1() -> Result<Dnd> {
+    <Dnd>::from_js(&support::value_of(model::p_en_dnd_dnd_value)?.0)
 }
 
 /// Original declaration: `export declare const errors: { "required-not-set": string; "const-mismatch": (context: any) => string; "enum-mismatch": (context: any) => string; "one-of-is-invalid": () => string; "duplicate-items": string; "not-found-contains": string; "min-length": (context: any) => string; "max-length": (context: any) => string; "multiple-of": (context: any) => string; "pattern-not-matching": (context: any) =>`
 /// The module-level value `errors`.
-pub fn errors() -> Result<Value> {
-    support::value_of(model::p_de_errors_errors_value)
+pub fn errors() -> Result<Errors> {
+    <Errors>::from_js(&support::value_of(model::p_de_errors_errors_value)?.0)
 }
 
 /// Original declaration: `export declare const errors: { "required-not-set": string; "const-mismatch": (context: any) => string; "enum-mismatch": (context: any) => string; "one-of-is-invalid": () => string; "duplicate-items": string; "not-found-contains": string; "min-length": (context: any) => string; "max-length": (context: any) => string; "multiple-of": (context: any) => string; "pattern-not-matching": (context: any) =>`
 /// The module-level value `errors`.
-pub fn errors_3() -> Result<Value> {
-    support::value_of(model::p_en_errors_errors_value)
+pub fn errors_3() -> Result<Errors> {
+    <Errors>::from_js(&support::value_of(model::p_en_errors_errors_value)?.0)
 }
 
 /// Original declaration: `export declare const formats: { css: string; mysql: string; php: string; html: string; js: string; json: string; jsx: string; tsx: string; ts: string; nodejs: string; };`
 /// The module-level value `formats`.
-pub fn formats() -> Result<Value> {
-    support::value_of(model::p_de_formats_formats_value)
+pub fn formats() -> Result<Formats> {
+    <Formats>::from_js(&support::value_of(model::p_de_formats_formats_value)?.0)
 }
 
 /// Original declaration: `export declare const formats: { css: string; mysql: string; php: string; html: string; js: string; json: string; jsx: string; tsx: string; ts: string; nodejs: string; };`
 /// The module-level value `formats`.
-pub fn formats_5() -> Result<Value> {
-    support::value_of(model::p_en_formats_formats_value)
+pub fn formats_5() -> Result<Formats> {
+    <Formats>::from_js(&support::value_of(model::p_en_formats_formats_value)?.0)
 }
 
 /// Original declaration: `export declare const labels: { loading: string; ok: string; add: string; remove: string; delete: string; 'delete-confirm': string; 'add-number': string; 'add-entry': string; entry: string; 'remove-entry': string; 'add-item': (context: any, locale: any) => any; 'remove-item': (context: any, locale: any) => any; 'add-row': string; 'remove-row': string; 'remove-rows': string; 'move-up': string; 'move`
 /// The module-level value `labels`.
-pub fn labels() -> Result<Value> {
-    support::value_of(model::p_de_labels_labels_value)
+pub fn labels() -> Result<Labels> {
+    <Labels>::from_js(&support::value_of(model::p_de_labels_labels_value)?.0)
 }
 
 /// Original declaration: `export declare const labels: { loading: string; ok: string; add: string; remove: string; delete: string; 'delete-confirm': string; 'add-number': string; 'add-entry': string; entry: string; 'remove-entry': string; 'add-item': (context: any, locale: any) => any; 'remove-item': (context: any, locale: any) => any; 'add-row': string; 'remove-row': string; 'remove-rows': string; 'move-up': string; 'move`
 /// The module-level value `labels`.
-pub fn labels_7() -> Result<Value> {
-    support::value_of(model::p_en_labels_labels_value)
+pub fn labels_7() -> Result<Labels> {
+    <Labels>::from_js(&support::value_of(model::p_en_labels_labels_value)?.0)
 }
 
 /// Original declaration: `export declare const pagination: { 'first-page': string; 'prev-page': string; 'next-page': string; 'last-page': string; total: string; 'rows-per-page': string; of: string; all: string; };`
 /// The module-level value `pagination`.
-pub fn pagination() -> Result<Value> {
-    support::value_of(model::p_de_pagination_pagination_value)
+pub fn pagination() -> Result<Pagination> {
+    <Pagination>::from_js(&support::value_of(model::p_de_pagination_pagination_value)?.0)
 }
 
 /// Original declaration: `export declare const pagination: { 'first-page': string; 'prev-page': string; 'next-page': string; 'last-page': string; total: string; 'rows-per-page': string; of: string; all: string; };`
 /// The module-level value `pagination`.
-pub fn pagination_9() -> Result<Value> {
-    support::value_of(model::p_en_pagination_pagination_value)
+pub fn pagination_9() -> Result<Pagination> {
+    <Pagination>::from_js(&support::value_of(model::p_en_pagination_pagination_value)?.0)
 }
 
 /// Original declaration: `export declare const richText: { 'rich-text-h1': string; 'rich-text-h2': string; 'rich-text-h3': string; 'rich-text-h4': string; 'rich-text-h5': string; 'rich-text-h6': string; 'rich-text-quote': string; 'rich-text-li': string; 'rich-text-ol': string; 'rich-text-code': string; 'rich-text-code-inline': string; 'rich-text-bold': string; 'rich-text-italic': string; 'rich-text-underline': string; 'ric`
 /// The module-level value `richText`.
-pub fn rich_text() -> Result<Value> {
-    support::value_of(model::p_de_richText_richText_value)
+pub fn rich_text() -> Result<RichText> {
+    <RichText>::from_js(&support::value_of(model::p_de_richText_richText_value)?.0)
 }
 
 /// Original declaration: `export declare const richText: { 'rich-text-h1': string; 'rich-text-h2': string; 'rich-text-h3': string; 'rich-text-h4': string; 'rich-text-h5': string; 'rich-text-h6': string; 'rich-text-quote': string; 'rich-text-li': string; 'rich-text-ol': string; 'rich-text-code': string; 'rich-text-code-inline': string; 'rich-text-bold': string; 'rich-text-italic': string; 'rich-text-underline': string; 'ric`
 /// The module-level value `richText`.
-pub fn rich_text_11() -> Result<Value> {
-    support::value_of(model::p_en_richText_richText_value)
+pub fn rich_text_11() -> Result<RichText> {
+    <RichText>::from_js(&support::value_of(model::p_en_richText_richText_value)?.0)
 }
 
 /// Original declaration: `export declare const typeToString: (type: { join(separator?: string): string; } | string | undefined) => string;`

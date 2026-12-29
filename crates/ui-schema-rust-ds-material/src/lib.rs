@@ -12,7 +12,9 @@
 pub use ui_schema_rust_runtime::{adapters, bridge, rt};
 // the runtime's macros the translated code names through crate:: (constant text made once)
 #[doc(hidden)]
-pub use ui_schema_rust_runtime::lit;
+pub use ui_schema_rust_runtime::{by_name, lit};
+#[doc(hidden)]
+pub use ui_schema_rust_runtime::slot;
 #[doc(hidden)]
 pub mod model;
 

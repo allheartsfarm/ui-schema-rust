@@ -8,17 +8,131 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
+/// TypeScript `WidgetProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetProps {
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>) -> Self { WidgetProps { no_grid, is_virtual, _source: None } }
+}
+impl PartialEq for WidgetProps { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual } }
+impl FromJs for WidgetProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) } }
+impl IntoJs for WidgetProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js())])
+    }
+}
+
+/// TypeScript `WidgetProps & WidgetDatePickerProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPropsAndWidgetDatePickerProps {
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub picker: Value,
+    pub picker_props: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetPropsAndWidgetDatePickerProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>, picker: Value, picker_props: Option<Value>) -> Self { WidgetPropsAndWidgetDatePickerProps { no_grid, is_virtual, picker, picker_props, _source: None } }
+}
+impl PartialEq for WidgetPropsAndWidgetDatePickerProps { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.picker == other.picker && self.picker_props == other.picker_props } }
+impl FromJs for WidgetPropsAndWidgetDatePickerProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPropsAndWidgetDatePickerProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, picker: <Value>::from_js(&support::field(v, "Picker"))?, picker_props: <Option<Value>>::from_js(&support::field(v, "pickerProps"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPropsAndWidgetDatePickerProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.picker, &support::field(v, "Picker")) && support::SameJs::same_js(&self.picker_props, &support::field(v, "pickerProps")) } }
+impl IntoJs for WidgetPropsAndWidgetDatePickerProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.picker, &support::field(&src.0, "Picker")) && support::SameJs::same_js(&self.picker_props, &support::field(&src.0, "pickerProps")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("Picker", self.picker.into_js()), ("pickerProps", self.picker_props.into_js())])
+    }
+}
+
+/// TypeScript `WidgetProps & WidgetDateTimePickerProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPropsAndWidgetDateTimePickerProps {
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub picker: Value,
+    pub picker_props: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetPropsAndWidgetDateTimePickerProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>, picker: Value, picker_props: Option<Value>) -> Self { WidgetPropsAndWidgetDateTimePickerProps { no_grid, is_virtual, picker, picker_props, _source: None } }
+}
+impl PartialEq for WidgetPropsAndWidgetDateTimePickerProps { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.picker == other.picker && self.picker_props == other.picker_props } }
+impl FromJs for WidgetPropsAndWidgetDateTimePickerProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPropsAndWidgetDateTimePickerProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, picker: <Value>::from_js(&support::field(v, "Picker"))?, picker_props: <Option<Value>>::from_js(&support::field(v, "pickerProps"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPropsAndWidgetDateTimePickerProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.picker, &support::field(v, "Picker")) && support::SameJs::same_js(&self.picker_props, &support::field(v, "pickerProps")) } }
+impl IntoJs for WidgetPropsAndWidgetDateTimePickerProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.picker, &support::field(&src.0, "Picker")) && support::SameJs::same_js(&self.picker_props, &support::field(&src.0, "pickerProps")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("Picker", self.picker.into_js()), ("pickerProps", self.picker_props.into_js())])
+    }
+}
+
+/// TypeScript `WidgetProps & WidgetTimePickerProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPropsAndWidgetTimePickerProps {
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub picker: Value,
+    pub picker_props: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetPropsAndWidgetTimePickerProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>, picker: Value, picker_props: Option<Value>) -> Self { WidgetPropsAndWidgetTimePickerProps { no_grid, is_virtual, picker, picker_props, _source: None } }
+}
+impl PartialEq for WidgetPropsAndWidgetTimePickerProps { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.picker == other.picker && self.picker_props == other.picker_props } }
+impl FromJs for WidgetPropsAndWidgetTimePickerProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPropsAndWidgetTimePickerProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, picker: <Value>::from_js(&support::field(v, "Picker"))?, picker_props: <Option<Value>>::from_js(&support::field(v, "pickerProps"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPropsAndWidgetTimePickerProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.picker, &support::field(v, "Picker")) && support::SameJs::same_js(&self.picker_props, &support::field(v, "pickerProps")) } }
+impl IntoJs for WidgetPropsAndWidgetTimePickerProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.picker, &support::field(&src.0, "Picker")) && support::SameJs::same_js(&self.picker_props, &support::field(&src.0, "pickerProps")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("Picker", self.picker.into_js()), ("pickerProps", self.picker_props.into_js())])
+    }
+}
+
 /// Original declaration: `export declare const WidgetDatePicker: React.FC<WidgetProps & WidgetDatePickerProps>;`
-pub fn widget_date_picker(props: &Value) -> Result<Value> {
-    support::call(model::p_WidgetDatePicker_WidgetDatePicker, vec![props.into_js()])
+pub fn widget_date_picker(props: &WidgetPropsAndWidgetDatePickerProps) -> Result<Value> {
+    support::call(model::p_WidgetDatePicker_WidgetDatePicker, vec![props.clone().into_js()])
 }
 
 /// Original declaration: `export declare const WidgetDateTimePicker: React.FC<WidgetProps & WidgetDateTimePickerProps>;`
-pub fn widget_date_time_picker(props: &Value) -> Result<Value> {
-    support::call(model::p_WidgetDateTimePicker_WidgetDateTimePicker, vec![props.into_js()])
+pub fn widget_date_time_picker(props: &WidgetPropsAndWidgetDateTimePickerProps) -> Result<Value> {
+    support::call(model::p_WidgetDateTimePicker_WidgetDateTimePicker, vec![props.clone().into_js()])
 }
 
 /// Original declaration: `export declare const WidgetTimePicker: React.FC<WidgetProps & WidgetTimePickerProps<any>>;`
-pub fn widget_time_picker(props: &Value) -> Result<Value> {
-    support::call(model::p_WidgetTimePicker_WidgetTimePicker, vec![props.into_js()])
+pub fn widget_time_picker(props: &WidgetPropsAndWidgetTimePickerProps) -> Result<Value> {
+    support::call(model::p_WidgetTimePicker_WidgetTimePicker, vec![props.clone().into_js()])
 }

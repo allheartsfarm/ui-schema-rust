@@ -8,24 +8,132 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
+/// `ValidatorOutput` from the package this one depends on (the same type, not a copy).
+pub use ui_schema_rust::ValidatorOutput;
+
+/// TypeScript `ValidationError` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidationError {
+    pub context: Option<Value>,
+    pub error: String,
+    pub keyword_location: Option<String>,
+    pub instance_location: Option<String>,
+    pub absolute_keyword_location: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidationError {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(context: Option<Value>, error: String, keyword_location: Option<String>, instance_location: Option<String>, absolute_keyword_location: Option<String>) -> Self { ValidationError { context, error, keyword_location, instance_location, absolute_keyword_location, _source: None } }
+}
+impl PartialEq for ValidationError { fn eq(&self, other: &Self) -> bool { self.context == other.context && self.error == other.error && self.keyword_location == other.keyword_location && self.instance_location == other.instance_location && self.absolute_keyword_location == other.absolute_keyword_location } }
+impl FromJs for ValidationError {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidationError { context: <Option<Value>>::from_js(&support::field(v, "context"))?, error: <String>::from_js(&support::field(v, "error"))?, keyword_location: <Option<String>>::from_js(&support::field(v, "keywordLocation"))?, instance_location: <Option<String>>::from_js(&support::field(v, "instanceLocation"))?, absolute_keyword_location: <Option<String>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidationError { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.context, &support::field(v, "context")) && support::SameJs::same_js(&self.error, &support::field(v, "error")) && support::SameJs::same_js(&self.keyword_location, &support::field(v, "keywordLocation")) && support::SameJs::same_js(&self.instance_location, &support::field(v, "instanceLocation")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(v, "absoluteKeywordLocation")) } }
+impl IntoJs for ValidationError {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.context, &support::field(&src.0, "context")) && support::SameJs::same_js(&self.error, &support::field(&src.0, "error")) && support::SameJs::same_js(&self.keyword_location, &support::field(&src.0, "keywordLocation")) && support::SameJs::same_js(&self.instance_location, &support::field(&src.0, "instanceLocation")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(&src.0, "absoluteKeywordLocation")), None => false };
+        support::object_from(&self._source, false, same, vec![("context", self.context.into_js()), ("error", self.error.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceLocation", self.instance_location.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js())])
+    }
+}
+
+/// TypeScript `ValidationDetails` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidationDetails {
+    pub valid: bool,
+    pub errors: Vec<ValidationError>,
+    pub applied: Option<Vec<Value>>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidationDetails {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(valid: bool, errors: Vec<ValidationError>, applied: Option<Vec<Value>>) -> Self { ValidationDetails { valid, errors, applied, _source: None } }
+}
+impl PartialEq for ValidationDetails { fn eq(&self, other: &Self) -> bool { self.valid == other.valid && self.errors == other.errors && self.applied == other.applied } }
+impl FromJs for ValidationDetails {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidationDetails { valid: <bool>::from_js(&support::field(v, "valid"))?, errors: <Vec<ValidationError>>::from_js(&support::field(v, "errors"))?, applied: <Option<Vec<Value>>>::from_js(&support::field(v, "applied"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidationDetails { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.applied, &support::field(v, "applied")) } }
+impl IntoJs for ValidationDetails {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.applied, &support::field(&src.0, "applied")), None => false };
+        support::object_from(&self._source, false, same, vec![("valid", self.valid.into_js()), ("errors", self.errors.into_js()), ("applied", self.applied.into_js())])
+    }
+}
+
+/// TypeScript `ValidateLocationParams` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidateLocationParams {
+    pub instance_location: Vec<Key>,
+    pub keyword_location: Vec<Key>,
+    pub instance_key: Option<Key>,
+    pub absolute_keyword_location: Option<Vec<Key>>,
+    pub canonical_uri: Option<String>,
+    pub parent_schema: Option<Value>,
+    pub fail_fast: Option<bool>,
+    pub recursive: Option<bool>,
+    pub validate: Value,
+    pub root: Option<Value>,
+    pub resource: Option<Value>,
+    pub output: ValidatorOutput,
+    pub context: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidateLocationParams {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(instance_location: Vec<Key>, keyword_location: Vec<Key>, instance_key: Option<Key>, absolute_keyword_location: Option<Vec<Key>>, canonical_uri: Option<String>, parent_schema: Option<Value>, fail_fast: Option<bool>, recursive: Option<bool>, validate: Value, root: Option<Value>, resource: Option<Value>, output: ValidatorOutput, context: Value) -> Self { ValidateLocationParams { instance_location, keyword_location, instance_key, absolute_keyword_location, canonical_uri, parent_schema, fail_fast, recursive, validate, root, resource, output, context, _source: None } }
+}
+impl PartialEq for ValidateLocationParams { fn eq(&self, other: &Self) -> bool { self.instance_location == other.instance_location && self.keyword_location == other.keyword_location && self.instance_key == other.instance_key && self.absolute_keyword_location == other.absolute_keyword_location && self.canonical_uri == other.canonical_uri && self.parent_schema == other.parent_schema && self.fail_fast == other.fail_fast && self.recursive == other.recursive && self.validate == other.validate && self.root == other.root && self.resource == other.resource && self.output == other.output && self.context == other.context } }
+impl FromJs for ValidateLocationParams {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidateLocationParams { instance_location: <Vec<Key>>::from_js(&support::field(v, "instanceLocation"))?, keyword_location: <Vec<Key>>::from_js(&support::field(v, "keywordLocation"))?, instance_key: <Option<Key>>::from_js(&support::field(v, "instanceKey"))?, absolute_keyword_location: <Option<Vec<Key>>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, canonical_uri: <Option<String>>::from_js(&support::field(v, "canonicalUri"))?, parent_schema: <Option<Value>>::from_js(&support::field(v, "parentSchema"))?, fail_fast: <Option<bool>>::from_js(&support::field(v, "failFast"))?, recursive: <Option<bool>>::from_js(&support::field(v, "recursive"))?, validate: <Value>::from_js(&support::field(v, "validate"))?, root: <Option<Value>>::from_js(&support::field(v, "root"))?, resource: <Option<Value>>::from_js(&support::field(v, "resource"))?, output: <ValidatorOutput>::from_js(&support::field(v, "output"))?, context: <Value>::from_js(&support::field(v, "context"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidateLocationParams { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.instance_location, &support::field(v, "instanceLocation")) && support::SameJs::same_js(&self.keyword_location, &support::field(v, "keywordLocation")) && support::SameJs::same_js(&self.instance_key, &support::field(v, "instanceKey")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(v, "absoluteKeywordLocation")) && support::SameJs::same_js(&self.canonical_uri, &support::field(v, "canonicalUri")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.fail_fast, &support::field(v, "failFast")) && support::SameJs::same_js(&self.recursive, &support::field(v, "recursive")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.root, &support::field(v, "root")) && support::SameJs::same_js(&self.resource, &support::field(v, "resource")) && support::SameJs::same_js(&self.output, &support::field(v, "output")) && support::SameJs::same_js(&self.context, &support::field(v, "context")) } }
+impl IntoJs for ValidateLocationParams {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.instance_location, &support::field(&src.0, "instanceLocation")) && support::SameJs::same_js(&self.keyword_location, &support::field(&src.0, "keywordLocation")) && support::SameJs::same_js(&self.instance_key, &support::field(&src.0, "instanceKey")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(&src.0, "absoluteKeywordLocation")) && support::SameJs::same_js(&self.canonical_uri, &support::field(&src.0, "canonicalUri")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.fail_fast, &support::field(&src.0, "failFast")) && support::SameJs::same_js(&self.recursive, &support::field(&src.0, "recursive")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.root, &support::field(&src.0, "root")) && support::SameJs::same_js(&self.resource, &support::field(&src.0, "resource")) && support::SameJs::same_js(&self.output, &support::field(&src.0, "output")) && support::SameJs::same_js(&self.context, &support::field(&src.0, "context")), None => false };
+        support::object_from(&self._source, false, same, vec![("instanceLocation", self.instance_location.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceKey", self.instance_key.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js()), ("canonicalUri", self.canonical_uri.into_js()), ("parentSchema", self.parent_schema.into_js()), ("failFast", self.fail_fast.into_js()), ("recursive", self.recursive.into_js()), ("validate", self.validate.into_js()), ("root", self.root.into_js()), ("resource", self.resource.into_js()), ("output", self.output.into_js()), ("context", self.context.into_js())])
+    }
+}
+
 /// TypeScript `ValidatorHandler` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ValidatorHandler {
     pub id: Option<String>,
     pub types: Option<Vec<String>>,
     pub validate: Value,
-}
-impl FromJs for ValidatorHandler {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidatorHandler { id: <Option<String>>::from_js(&support::field(v, "id"))?, types: <Option<Vec<String>>>::from_js(&support::field(v, "types"))?, validate: <Value>::from_js(&support::field(v, "validate"))? })
-    }
-}
-impl IntoJs for ValidatorHandler {
-    fn into_js(self) -> V { support::object(false, vec![("id", self.id.into_js()), ("types", self.types.into_js()), ("validate", self.validate.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ValidatorHandler {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(id: Option<String>, types: Option<Vec<String>>, validate: Value) -> Self { ValidatorHandler { id, types, validate, _source: None } }
+}
+impl PartialEq for ValidatorHandler { fn eq(&self, other: &Self) -> bool { self.id == other.id && self.types == other.types && self.validate == other.validate } }
+impl FromJs for ValidatorHandler {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidatorHandler { id: <Option<String>>::from_js(&support::field(v, "id"))?, types: <Option<Vec<String>>>::from_js(&support::field(v, "types"))?, validate: <Value>::from_js(&support::field(v, "validate"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidatorHandler { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.id, &support::field(v, "id")) && support::SameJs::same_js(&self.types, &support::field(v, "types")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) } }
+impl IntoJs for ValidatorHandler {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.id, &support::field(&src.0, "id")) && support::SameJs::same_js(&self.types, &support::field(&src.0, "types")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")), None => false };
+        support::object_from(&self._source, false, same, vec![("id", self.id.into_js()), ("types", self.types.into_js()), ("validate", self.validate.into_js())])
+    }
 }
 
 /// TypeScript `undefined` in the original: one of these.
@@ -44,27 +152,90 @@ impl FromJs for TextOrListOfText {
 impl IntoJs for TextOrListOfText {
     fn into_js(self) -> V { match self { TextOrListOfText::Text(x) => x.into_js(), TextOrListOfText::List(x) => x.into_js() } }
 }
+impl support::SameJs for TextOrListOfText { fn same_js(&self, v: &V) -> bool { match self { TextOrListOfText::Text(x) => support::SameJs::same_js(x, v), TextOrListOfText::List(x) => support::SameJs::same_js(x, v) } } }
 
-/// TypeScript `InheritKeywordsResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct InheritKeywordsResult {
-    pub handle: Value,
+/// TypeScript `EmailValidator` in the original.
+#[derive(Debug, Clone)]
+pub struct EmailValidator {
+    pub id: String,
+    pub types: Vec<String>,
+    pub validate: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
-impl FromJs for InheritKeywordsResult {
+impl EmailValidator {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(id: String, types: Vec<String>, validate: Value) -> Self { EmailValidator { id, types, validate, _source: None } }
+}
+impl PartialEq for EmailValidator { fn eq(&self, other: &Self) -> bool { self.id == other.id && self.types == other.types && self.validate == other.validate } }
+impl FromJs for EmailValidator {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(InheritKeywordsResult { handle: <Value>::from_js(&support::field(v, "handle"))? })
+        Ok(EmailValidator { id: <String>::from_js(&support::field(v, "id"))?, types: <Vec<String>>::from_js(&support::field(v, "types"))?, validate: <Value>::from_js(&support::field(v, "validate"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for InheritKeywordsResult {
-    fn into_js(self) -> V { support::object(false, vec![("handle", self.handle.into_js())]) }
+impl support::SameJs for EmailValidator { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.id, &support::field(v, "id")) && support::SameJs::same_js(&self.types, &support::field(v, "types")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) } }
+impl IntoJs for EmailValidator {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.id, &support::field(&src.0, "id")) && support::SameJs::same_js(&self.types, &support::field(&src.0, "types")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")), None => false };
+        support::object_from(&self._source, false, same, vec![("id", self.id.into_js()), ("types", self.types.into_js()), ("validate", self.validate.into_js())])
+    }
+}
+
+/// TypeScript `InheritKeywordsResultHandleResult` in the original.
+#[derive(Debug, Clone)]
+pub struct InheritKeywordsResultHandleResult {
+    pub schema: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl InheritKeywordsResultHandleResult {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(schema: Value) -> Self { InheritKeywordsResultHandleResult { schema, _source: None } }
+}
+impl PartialEq for InheritKeywordsResultHandleResult { fn eq(&self, other: &Self) -> bool { self.schema == other.schema } }
+impl FromJs for InheritKeywordsResultHandleResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(InheritKeywordsResultHandleResult { schema: <Value>::from_js(&support::field(v, "schema"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for InheritKeywordsResultHandleResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.schema, &support::field(v, "schema")) } }
+impl IntoJs for InheritKeywordsResultHandleResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")), None => false };
+        support::object_from(&self._source, false, same, vec![("schema", self.schema.into_js())])
+    }
+}
+
+/// TypeScript `InheritKeywordsResult` in the original.
+#[derive(Debug, Clone)]
+pub struct InheritKeywordsResult {
+    pub handle: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl InheritKeywordsResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(handle: Value) -> Self { InheritKeywordsResult { handle, _source: None } }
+}
+impl PartialEq for InheritKeywordsResult { fn eq(&self, other: &Self) -> bool { self.handle == other.handle } }
+impl FromJs for InheritKeywordsResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(InheritKeywordsResult { handle: <Value>::from_js(&support::field(v, "handle"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for InheritKeywordsResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.handle, &support::field(v, "handle")) } }
+impl IntoJs for InheritKeywordsResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.handle, &support::field(&src.0, "handle")), None => false };
+        support::object_from(&self._source, false, same, vec![("handle", self.handle.into_js())])
+    }
 }
 
 /// TypeScript `ValidateParams` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ValidateParams {
     pub instance_location: Vec<Key>,
     pub keyword_location: Vec<Key>,
@@ -74,246 +245,258 @@ pub struct ValidateParams {
     pub parent_schema: Option<Value>,
     pub fail_fast: Option<bool>,
     pub recursive: Option<bool>,
-}
-impl FromJs for ValidateParams {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidateParams { instance_location: <Vec<Key>>::from_js(&support::field(v, "instanceLocation"))?, keyword_location: <Vec<Key>>::from_js(&support::field(v, "keywordLocation"))?, instance_key: <Option<Key>>::from_js(&support::field(v, "instanceKey"))?, absolute_keyword_location: <Option<Vec<Key>>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, canonical_uri: <Option<String>>::from_js(&support::field(v, "canonicalUri"))?, parent_schema: <Option<Value>>::from_js(&support::field(v, "parentSchema"))?, fail_fast: <Option<bool>>::from_js(&support::field(v, "failFast"))?, recursive: <Option<bool>>::from_js(&support::field(v, "recursive"))? })
-    }
-}
-impl IntoJs for ValidateParams {
-    fn into_js(self) -> V { support::object(false, vec![("instanceLocation", self.instance_location.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceKey", self.instance_key.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js()), ("canonicalUri", self.canonical_uri.into_js()), ("parentSchema", self.parent_schema.into_js()), ("failFast", self.fail_fast.into_js()), ("recursive", self.recursive.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ValidateParams {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(instance_location: Vec<Key>, keyword_location: Vec<Key>, instance_key: Option<Key>, absolute_keyword_location: Option<Vec<Key>>, canonical_uri: Option<String>, parent_schema: Option<Value>, fail_fast: Option<bool>, recursive: Option<bool>) -> Self { ValidateParams { instance_location, keyword_location, instance_key, absolute_keyword_location, canonical_uri, parent_schema, fail_fast, recursive, _source: None } }
 }
-
-/// TypeScript `ValidationError` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct ValidationError {
-    pub context: Option<Value>,
-    pub error: String,
-    pub keyword_location: Option<String>,
-    pub instance_location: Option<String>,
-    pub absolute_keyword_location: Option<String>,
-}
-impl FromJs for ValidationError {
+impl PartialEq for ValidateParams { fn eq(&self, other: &Self) -> bool { self.instance_location == other.instance_location && self.keyword_location == other.keyword_location && self.instance_key == other.instance_key && self.absolute_keyword_location == other.absolute_keyword_location && self.canonical_uri == other.canonical_uri && self.parent_schema == other.parent_schema && self.fail_fast == other.fail_fast && self.recursive == other.recursive } }
+impl FromJs for ValidateParams {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidationError { context: <Option<Value>>::from_js(&support::field(v, "context"))?, error: <String>::from_js(&support::field(v, "error"))?, keyword_location: <Option<String>>::from_js(&support::field(v, "keywordLocation"))?, instance_location: <Option<String>>::from_js(&support::field(v, "instanceLocation"))?, absolute_keyword_location: <Option<String>>::from_js(&support::field(v, "absoluteKeywordLocation"))? })
+        Ok(ValidateParams { instance_location: <Vec<Key>>::from_js(&support::field(v, "instanceLocation"))?, keyword_location: <Vec<Key>>::from_js(&support::field(v, "keywordLocation"))?, instance_key: <Option<Key>>::from_js(&support::field(v, "instanceKey"))?, absolute_keyword_location: <Option<Vec<Key>>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, canonical_uri: <Option<String>>::from_js(&support::field(v, "canonicalUri"))?, parent_schema: <Option<Value>>::from_js(&support::field(v, "parentSchema"))?, fail_fast: <Option<bool>>::from_js(&support::field(v, "failFast"))?, recursive: <Option<bool>>::from_js(&support::field(v, "recursive"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for ValidationError {
-    fn into_js(self) -> V { support::object(false, vec![("context", self.context.into_js()), ("error", self.error.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceLocation", self.instance_location.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js())]) }
-}
-impl ValidationError {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `undefined` in the original: one of these.
-#[derive(Debug, Clone, PartialEq)]
-pub enum TextOrValidationError {
-    Text(String),
-    ValidationError(ValidationError),
-}
-impl FromJs for TextOrValidationError {
-    fn from_js(v: &V) -> Result<Self> {
-        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrValidationError::Text(x)); }
-        if let Ok(x) = <ValidationError>::from_js(v) { return Ok(TextOrValidationError::ValidationError(x)); }
-        Err(support::Error::wrong_type("one of Text, ValidationError", v))
+impl support::SameJs for ValidateParams { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.instance_location, &support::field(v, "instanceLocation")) && support::SameJs::same_js(&self.keyword_location, &support::field(v, "keywordLocation")) && support::SameJs::same_js(&self.instance_key, &support::field(v, "instanceKey")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(v, "absoluteKeywordLocation")) && support::SameJs::same_js(&self.canonical_uri, &support::field(v, "canonicalUri")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.fail_fast, &support::field(v, "failFast")) && support::SameJs::same_js(&self.recursive, &support::field(v, "recursive")) } }
+impl IntoJs for ValidateParams {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.instance_location, &support::field(&src.0, "instanceLocation")) && support::SameJs::same_js(&self.keyword_location, &support::field(&src.0, "keywordLocation")) && support::SameJs::same_js(&self.instance_key, &support::field(&src.0, "instanceKey")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(&src.0, "absoluteKeywordLocation")) && support::SameJs::same_js(&self.canonical_uri, &support::field(&src.0, "canonicalUri")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.fail_fast, &support::field(&src.0, "failFast")) && support::SameJs::same_js(&self.recursive, &support::field(&src.0, "recursive")), None => false };
+        support::object_from(&self._source, false, same, vec![("instanceLocation", self.instance_location.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceKey", self.instance_key.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js()), ("canonicalUri", self.canonical_uri.into_js()), ("parentSchema", self.parent_schema.into_js()), ("failFast", self.fail_fast.into_js()), ("recursive", self.recursive.into_js())])
     }
-}
-impl IntoJs for TextOrValidationError {
-    fn into_js(self) -> V { match self { TextOrValidationError::Text(x) => x.into_js(), TextOrValidationError::ValidationError(x) => x.into_js() } }
-}
-
-/// TypeScript `ValidatorOutput` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct ValidatorOutput {
-    pub err_count: f64,
-    pub errors: Vec<ValidationError>,
-    pub annotations: Vec<Value>,
-    pub add_error: Value,
-}
-impl FromJs for ValidatorOutput {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidatorOutput { err_count: <f64>::from_js(&support::field(v, "errCount"))?, errors: <Vec<ValidationError>>::from_js(&support::field(v, "errors"))?, annotations: <Vec<Value>>::from_js(&support::field(v, "annotations"))?, add_error: <Value>::from_js(&support::field(v, "addError"))? })
-    }
-}
-impl IntoJs for ValidatorOutput {
-    fn into_js(self) -> V { support::object(false, vec![("errCount", self.err_count.into_js()), ("errors", self.errors.into_js()), ("annotations", self.annotations.into_js()), ("addError", self.add_error.into_js())]) }
-}
-impl ValidatorOutput {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
 /// TypeScript `NewMockStateResultContext` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct NewMockStateResultContext {
-}
-impl FromJs for NewMockStateResultContext {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(NewMockStateResultContext {  })
-    }
-}
-impl IntoJs for NewMockStateResultContext {
-    fn into_js(self) -> V { support::object(false, vec![]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl NewMockStateResultContext {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new() -> Self { NewMockStateResultContext { _source: None } }
+}
+impl PartialEq for NewMockStateResultContext { fn eq(&self, other: &Self) -> bool { true } }
+impl FromJs for NewMockStateResultContext {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NewMockStateResultContext { _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for NewMockStateResultContext { fn same_js(&self, v: &V) -> bool { true } }
+impl IntoJs for NewMockStateResultContext {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => true, None => false };
+        support::object_from(&self._source, false, same, vec![])
+    }
 }
 
 /// TypeScript `NewMockStateResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct NewMockStateResult {
     pub output: ValidatorOutput,
     pub validate: Value,
     pub context: NewMockStateResultContext,
-}
-impl FromJs for NewMockStateResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(NewMockStateResult { output: <ValidatorOutput>::from_js(&support::field(v, "output"))?, validate: <Value>::from_js(&support::field(v, "validate"))?, context: <NewMockStateResultContext>::from_js(&support::field(v, "context"))? })
-    }
-}
-impl IntoJs for NewMockStateResult {
-    fn into_js(self) -> V { support::object(false, vec![("output", self.output.into_js()), ("validate", self.validate.into_js()), ("context", self.context.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl NewMockStateResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(output: ValidatorOutput, validate: Value, context: NewMockStateResultContext) -> Self { NewMockStateResult { output, validate, context, _source: None } }
+}
+impl PartialEq for NewMockStateResult { fn eq(&self, other: &Self) -> bool { self.output == other.output && self.validate == other.validate && self.context == other.context } }
+impl FromJs for NewMockStateResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NewMockStateResult { output: <ValidatorOutput>::from_js(&support::field(v, "output"))?, validate: <Value>::from_js(&support::field(v, "validate"))?, context: <NewMockStateResultContext>::from_js(&support::field(v, "context"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for NewMockStateResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.output, &support::field(v, "output")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.context, &support::field(v, "context")) } }
+impl IntoJs for NewMockStateResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.output, &support::field(&src.0, "output")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.context, &support::field(&src.0, "context")), None => false };
+        support::object_from(&self._source, false, same, vec![("output", self.output.into_js()), ("validate", self.validate.into_js()), ("context", self.context.into_js())])
+    }
 }
 
 /// TypeScript `NewMockStateNestedResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct NewMockStateNestedResult {
     pub validate: Value,
-}
-impl FromJs for NewMockStateNestedResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(NewMockStateNestedResult { validate: <Value>::from_js(&support::field(v, "validate"))? })
-    }
-}
-impl IntoJs for NewMockStateNestedResult {
-    fn into_js(self) -> V { support::object(false, vec![("validate", self.validate.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl NewMockStateNestedResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(validate: Value) -> Self { NewMockStateNestedResult { validate, _source: None } }
+}
+impl PartialEq for NewMockStateNestedResult { fn eq(&self, other: &Self) -> bool { self.validate == other.validate } }
+impl FromJs for NewMockStateNestedResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(NewMockStateNestedResult { validate: <Value>::from_js(&support::field(v, "validate"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for NewMockStateNestedResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.validate, &support::field(v, "validate")) } }
+impl IntoJs for NewMockStateNestedResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")), None => false };
+        support::object_from(&self._source, false, same, vec![("validate", self.validate.into_js())])
+    }
 }
 
 /// TypeScript `SchemaPlugin` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct SchemaPlugin {
     pub handle: Value,
     pub no_handle: Option<Value>,
     pub should: Option<Value>,
-}
-impl FromJs for SchemaPlugin {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(SchemaPlugin { handle: <Value>::from_js(&support::field(v, "handle"))?, no_handle: <Option<Value>>::from_js(&support::field(v, "noHandle"))?, should: <Option<Value>>::from_js(&support::field(v, "should"))? })
-    }
-}
-impl IntoJs for SchemaPlugin {
-    fn into_js(self) -> V { support::object(false, vec![("handle", self.handle.into_js()), ("noHandle", self.no_handle.into_js()), ("should", self.should.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl SchemaPlugin {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(handle: Value, no_handle: Option<Value>, should: Option<Value>) -> Self { SchemaPlugin { handle, no_handle, should, _source: None } }
 }
-
-/// TypeScript `undefined` in the original: one of these.
-#[derive(Debug, Clone, PartialEq)]
-pub enum TextOrNumberOrBool {
-    Text(String),
-    Number(f64),
-    Bool(bool),
-}
-impl FromJs for TextOrNumberOrBool {
+impl PartialEq for SchemaPlugin { fn eq(&self, other: &Self) -> bool { self.handle == other.handle && self.no_handle == other.no_handle && self.should == other.should } }
+impl FromJs for SchemaPlugin {
     fn from_js(v: &V) -> Result<Self> {
-        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrNumberOrBool::Text(x)); }
-        if let Ok(x) = <f64>::from_js(v) { return Ok(TextOrNumberOrBool::Number(x)); }
-        if let Ok(x) = <bool>::from_js(v) { return Ok(TextOrNumberOrBool::Bool(x)); }
-        Err(support::Error::wrong_type("one of Text, Number, Bool", v))
+        Ok(SchemaPlugin { handle: <Value>::from_js(&support::field(v, "handle"))?, no_handle: <Option<Value>>::from_js(&support::field(v, "noHandle"))?, should: <Option<Value>>::from_js(&support::field(v, "should"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for TextOrNumberOrBool {
-    fn into_js(self) -> V { match self { TextOrNumberOrBool::Text(x) => x.into_js(), TextOrNumberOrBool::Number(x) => x.into_js(), TextOrNumberOrBool::Bool(x) => x.into_js() } }
+impl support::SameJs for SchemaPlugin { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.handle, &support::field(v, "handle")) && support::SameJs::same_js(&self.no_handle, &support::field(v, "noHandle")) && support::SameJs::same_js(&self.should, &support::field(v, "should")) } }
+impl IntoJs for SchemaPlugin {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.handle, &support::field(&src.0, "handle")) && support::SameJs::same_js(&self.no_handle, &support::field(&src.0, "noHandle")) && support::SameJs::same_js(&self.should, &support::field(&src.0, "should")), None => false };
+        support::object_from(&self._source, false, same, vec![("handle", self.handle.into_js()), ("noHandle", self.no_handle.into_js()), ("should", self.should.into_js())])
+    }
 }
 
 /// TypeScript `ValidateItemsAgainstSchemaResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ValidateItemsAgainstSchemaResult {
     pub found: f64,
-}
-impl FromJs for ValidateItemsAgainstSchemaResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidateItemsAgainstSchemaResult { found: <f64>::from_js(&support::field(v, "found"))? })
-    }
-}
-impl IntoJs for ValidateItemsAgainstSchemaResult {
-    fn into_js(self) -> V { support::object(false, vec![("found", self.found.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ValidateItemsAgainstSchemaResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(found: f64) -> Self { ValidateItemsAgainstSchemaResult { found, _source: None } }
+}
+impl PartialEq for ValidateItemsAgainstSchemaResult { fn eq(&self, other: &Self) -> bool { self.found == other.found } }
+impl FromJs for ValidateItemsAgainstSchemaResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidateItemsAgainstSchemaResult { found: <f64>::from_js(&support::field(v, "found"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidateItemsAgainstSchemaResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.found, &support::field(v, "found")) } }
+impl IntoJs for ValidateItemsAgainstSchemaResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.found, &support::field(&src.0, "found")), None => false };
+        support::object_from(&self._source, false, same, vec![("found", self.found.into_js())])
+    }
 }
 
 /// TypeScript `ValidateOneOfResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ValidateOneOfResult {
     pub error_count: f64,
-}
-impl FromJs for ValidateOneOfResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidateOneOfResult { error_count: <f64>::from_js(&support::field(v, "errorCount"))? })
-    }
-}
-impl IntoJs for ValidateOneOfResult {
-    fn into_js(self) -> V { support::object(false, vec![("errorCount", self.error_count.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ValidateOneOfResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(error_count: f64) -> Self { ValidateOneOfResult { error_count, _source: None } }
 }
-
-/// TypeScript `ValidateFnTypeAssert` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct ValidateFnTypeAssert {
-    pub errors: Value,
-    pub annotations: Vec<Value>,
-}
-impl FromJs for ValidateFnTypeAssert {
+impl PartialEq for ValidateOneOfResult { fn eq(&self, other: &Self) -> bool { self.error_count == other.error_count } }
+impl FromJs for ValidateOneOfResult {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidateFnTypeAssert { errors: <Value>::from_js(&support::field(v, "errors"))?, annotations: <Vec<Value>>::from_js(&support::field(v, "annotations"))? })
+        Ok(ValidateOneOfResult { error_count: <f64>::from_js(&support::field(v, "errorCount"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for ValidateFnTypeAssert {
-    fn into_js(self) -> V { support::object(false, vec![("errors", self.errors.into_js()), ("annotations", self.annotations.into_js())]) }
+impl support::SameJs for ValidateOneOfResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.error_count, &support::field(v, "errorCount")) } }
+impl IntoJs for ValidateOneOfResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.error_count, &support::field(&src.0, "errorCount")), None => false };
+        support::object_from(&self._source, false, same, vec![("errorCount", self.error_count.into_js())])
+    }
+}
+
+/// TypeScript `SchemaTypesType` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum SchemaTypesType {
+    Text(String),
+    List(Vec<String>),
+}
+impl FromJs for SchemaTypesType {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <String>::from_js(v) { return Ok(SchemaTypesType::Text(x)); }
+        if let Ok(x) = <Vec<String>>::from_js(v) { return Ok(SchemaTypesType::List(x)); }
+        Err(support::Error::wrong_type("one of Text, List", v))
+    }
+}
+impl IntoJs for SchemaTypesType {
+    fn into_js(self) -> V { match self { SchemaTypesType::Text(x) => x.into_js(), SchemaTypesType::List(x) => x.into_js() } }
+}
+impl support::SameJs for SchemaTypesType { fn same_js(&self, v: &V) -> bool { match self { SchemaTypesType::Text(x) => support::SameJs::same_js(x, v), SchemaTypesType::List(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `ValidateFnTypeAssert` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidateFnTypeAssert {
+    pub errors: Vec<ValidationError>,
+    pub annotations: Vec<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ValidateFnTypeAssert {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(errors: Vec<ValidationError>, annotations: Vec<Value>) -> Self { ValidateFnTypeAssert { errors, annotations, _source: None } }
+}
+impl PartialEq for ValidateFnTypeAssert { fn eq(&self, other: &Self) -> bool { self.errors == other.errors && self.annotations == other.annotations } }
+impl FromJs for ValidateFnTypeAssert {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidateFnTypeAssert { errors: <Vec<ValidationError>>::from_js(&support::field(v, "errors"))?, annotations: <Vec<Value>>::from_js(&support::field(v, "annotations"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidateFnTypeAssert { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.annotations, &support::field(v, "annotations")) } }
+impl IntoJs for ValidateFnTypeAssert {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.annotations, &support::field(&src.0, "annotations")), None => false };
+        support::object_from(&self._source, false, same, vec![("errors", self.errors.into_js()), ("annotations", self.annotations.into_js())])
+    }
 }
 
 /// TypeScript `ValidatorResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ValidatorResult {
     pub validate: Value,
     pub validate_value: ValidateFnTypeAssert,
-}
-impl FromJs for ValidatorResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ValidatorResult { validate: <Value>::from_js(&support::field(v, "validate"))?, validate_value: <ValidateFnTypeAssert>::from_js(&support::field(v, "validateValue"))? })
-    }
-}
-impl IntoJs for ValidatorResult {
-    fn into_js(self) -> V { support::object(false, vec![("validate", self.validate.into_js()), ("validateValue", self.validate_value.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ValidatorResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(validate: Value, validate_value: ValidateFnTypeAssert) -> Self { ValidatorResult { validate, validate_value, _source: None } }
+}
+impl PartialEq for ValidatorResult { fn eq(&self, other: &Self) -> bool { self.validate == other.validate && self.validate_value == other.validate_value } }
+impl FromJs for ValidatorResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidatorResult { validate: <Value>::from_js(&support::field(v, "validate"))?, validate_value: <ValidateFnTypeAssert>::from_js(&support::field(v, "validateValue"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidatorResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.validate_value, &support::field(v, "validateValue")) } }
+impl IntoJs for ValidatorResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.validate_value, &support::field(&src.0, "validateValue")), None => false };
+        support::object_from(&self._source, false, same, vec![("validate", self.validate.into_js()), ("validateValue", self.validate_value.into_js())])
+    }
 }
 
 /// Original declaration: `export declare const arrayContainsValidator: ValidatorHandler;`
@@ -354,8 +537,8 @@ pub fn create_register(validators: &[ValidatorHandler]) -> Result<Value> {
 /// Original declaration: `export declare const emailValidator: { id: string; types: "string"[]; validate: (schema: any, value: any, params: any) => void; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/EmailValidator/EmailValidator.ts#L18))
 /// The module-level value `emailValidator`.
-pub fn email_validator() -> Result<Value> {
-    support::value_of(model::p_EmailValidator_emailValidator_value)
+pub fn email_validator() -> Result<EmailValidator> {
+    <EmailValidator>::from_js(&support::value_of(model::p_EmailValidator_emailValidator_value)?.0)
 }
 
 /// Original declaration: `export declare const ERROR_ADDITIONAL_ITEMS = "additional-items";`
@@ -436,8 +619,9 @@ pub fn get_value_type(value: &Value) -> Result<Option<String>> {
 
 /// Original declaration: `export declare const InheritKeywords: <TProps extends WidgetPayload>(keywords: (string | (string[]))[], should?: (props: Partial<TProps>) => boolean) => { handle: (props: Partial<TProps>) => { schema: TProps["schema"] | undefined; } | null; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/InheritKeywords/InheritKeywords.ts#L4))
-pub fn inherit_keywords(keywords: &[TextOrListOfText], should: Option<&Value>) -> Result<InheritKeywordsResult> {
-    support::call(model::p_InheritKeywords_InheritKeywords, vec![keywords.into_js(), should.cloned().into_js()]).and_then(|v| <InheritKeywordsResult>::from_js(&v.0))
+pub fn inherit_keywords<TProps: FromJs + IntoJs + Clone + 'static>(keywords: &[TextOrListOfText], should: Option<impl Fn(TProps) -> Result<bool> + 'static>) -> Result<InheritKeywordsResult> {
+    let should = should.map(|f| support::callback(Rc::new(move |args: &[V]| Ok(f(support::arg_as::<TProps>(args, 0)?)?.into_js())))).unwrap_or(V::Undef);
+    support::call(model::p_InheritKeywords_InheritKeywords, vec![keywords.into_js(), should]).and_then(|v| <InheritKeywordsResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare function makeParams(): ValidatorParams;`
@@ -560,8 +744,8 @@ pub fn validate_const(const_: Option<Value>, value: Option<Value>) -> Result<boo
 ///
 /// Original declaration: `export declare const validateContains: (schema: UISchemaMap, value: List<any> | any[], params: ValidatorParams & ValidatorState) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L220))
-pub fn validate_contains(schema: &support::Map<Value>, value: &[Value], params: &Value) -> Result<()> {
-    support::call(model::p_ArrayValidator_validateContains, vec![schema.clone().into_js(), support::list(value.into_js()), params.into_js()]).map(|_| ())
+pub fn validate_contains(schema: &support::Map<Option<support::Json>>, value: &[Value], params: &ValidateLocationParams) -> Result<()> {
+    support::call(model::p_ArrayValidator_validateContains, vec![schema.clone().into_js(), support::list(value.into_js()), params.clone().into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateEmail: (value: any) => boolean;`
@@ -581,8 +765,8 @@ pub fn validate_enum<T: FromJs + IntoJs + Clone + 'static>(enum_: Option<&[T]>, 
 ///
 /// Original declaration: `export declare const validateItems: (schema: UISchemaMap, value: List<any> | any[], params: ValidatorParams & ValidatorState) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L159))
-pub fn validate_items(schema: &support::Map<Value>, value: &[Value], params: &Value) -> Result<()> {
-    support::call(model::p_ArrayValidator_validateItems, vec![schema.clone().into_js(), support::list(value.into_js()), params.into_js()]).map(|_| ())
+pub fn validate_items(schema: &support::Map<Option<support::Json>>, value: &[Value], params: &ValidateLocationParams) -> Result<()> {
+    support::call(model::p_ArrayValidator_validateItems, vec![schema.clone().into_js(), support::list(value.into_js()), params.clone().into_js()]).map(|_| ())
 }
 
 /// A helper to validate a list of items against a single schema.
@@ -591,32 +775,32 @@ pub fn validate_items(schema: &support::Map<Value>, value: &[Value], params: &Va
 ///
 /// Original declaration: `export declare const validateItemsAgainstSchema: (itemsToValidate: List<any> | any[], schemaToValidate: UISchemaMap, params: ValidatorParams & ValidatorState) => { found: number; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L86))
-pub fn validate_items_against_schema(items_to_validate: &[Value], schema_to_validate: &support::Map<Value>, params: &Value) -> Result<ValidateItemsAgainstSchemaResult> {
-    support::call(model::p_ArrayValidator_validateItemsAgainstSchema, vec![support::list(items_to_validate.into_js()), schema_to_validate.clone().into_js(), params.into_js()]).and_then(|v| <ValidateItemsAgainstSchemaResult>::from_js(&v.0))
+pub fn validate_items_against_schema(items_to_validate: &[Value], schema_to_validate: &support::Map<Option<support::Json>>, params: &ValidateLocationParams) -> Result<ValidateItemsAgainstSchemaResult> {
+    support::call(model::p_ArrayValidator_validateItemsAgainstSchema, vec![support::list(items_to_validate.into_js()), schema_to_validate.clone().into_js(), params.clone().into_js()]).and_then(|v| <ValidateItemsAgainstSchemaResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const validateMinMaxArray: (schema: UISchemaMap, value: any, output: ValidatorOutput) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorArray.ts#L6))
-pub fn validate_min_max_array(schema: &support::Map<Value>, value: &Value, output: &Value) -> Result<()> {
-    support::call(model::p_MinMaxValidatorArray_validateMinMaxArray, vec![schema.clone().into_js(), value.into_js(), output.into_js()]).map(|_| ())
+pub fn validate_min_max_array(schema: &support::Map<Option<support::Json>>, value: &Value, output: &ValidatorOutput) -> Result<()> {
+    support::call(model::p_MinMaxValidatorArray_validateMinMaxArray, vec![schema.clone().into_js(), value.into_js(), output.clone().into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateMinMaxNumber: (schema: UISchemaMap, value: any, output: ValidatorOutput) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorNumber.ts#L5))
-pub fn validate_min_max_number(schema: &support::Map<Value>, value: &Value, output: &Value) -> Result<()> {
-    support::call(model::p_MinMaxValidatorNumber_validateMinMaxNumber, vec![schema.clone().into_js(), value.into_js(), output.into_js()]).map(|_| ())
+pub fn validate_min_max_number(schema: &support::Map<Option<support::Json>>, value: &Value, output: &ValidatorOutput) -> Result<()> {
+    support::call(model::p_MinMaxValidatorNumber_validateMinMaxNumber, vec![schema.clone().into_js(), value.into_js(), output.clone().into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateMinMaxObject: (schema: UISchemaMap, value: any, output: ValidatorOutput) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorObject.ts#L6))
-pub fn validate_min_max_object(schema: &support::Map<Value>, value: &Value, output: &Value) -> Result<()> {
-    support::call(model::p_MinMaxValidatorObject_validateMinMaxObject, vec![schema.clone().into_js(), value.into_js(), output.into_js()]).map(|_| ())
+pub fn validate_min_max_object(schema: &support::Map<Option<support::Json>>, value: &Value, output: &ValidatorOutput) -> Result<()> {
+    support::call(model::p_MinMaxValidatorObject_validateMinMaxObject, vec![schema.clone().into_js(), value.into_js(), output.clone().into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateMinMaxString: (schema: UISchemaMap, value: any, output: ValidatorOutput) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorString.ts#L5))
-pub fn validate_min_max_string(schema: &support::Map<Value>, value: &Value, output: &Value) -> Result<()> {
-    support::call(model::p_MinMaxValidatorString_validateMinMaxString, vec![schema.clone().into_js(), value.into_js(), output.into_js()]).map(|_| ())
+pub fn validate_min_max_string(schema: &support::Map<Option<support::Json>>, value: &Value, output: &ValidatorOutput) -> Result<()> {
+    support::call(model::p_MinMaxValidatorString_validateMinMaxString, vec![schema.clone().into_js(), value.into_js(), output.clone().into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateMultipleOf: (multipleOf: number | undefined, value: any) => boolean;`
@@ -627,14 +811,14 @@ pub fn validate_multiple_of(multiple_of: Option<f64>, value: &Value) -> Result<b
 
 /// Original declaration: `export declare const validateObject: (schema: UISchemaMap, value: any, params: ValidatorParams & ValidatorState) => void;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts#L8))
-pub fn validate_object(schema: &support::Map<Value>, value: &Value, params: &Value) -> Result<()> {
-    support::call(model::p_ObjectValidator_validateObject, vec![schema.clone().into_js(), value.into_js(), params.into_js()]).map(|_| ())
+pub fn validate_object(schema: &support::Map<Option<support::Json>>, value: &Value, params: &ValidateLocationParams) -> Result<()> {
+    support::call(model::p_ObjectValidator_validateObject, vec![schema.clone().into_js(), value.into_js(), params.clone().into_js()]).map(|_| ())
 }
 
 /// Original declaration: `export declare const validateOneOf: (oneOfSchemas: List<UISchemaMap>, value: any, params: ValidatorParams & ValidatorState) => { errorCount: number; };`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts#L8))
-pub fn validate_one_of(one_of_schemas: &[support::Map<Value>], value: &Value, params: &Value) -> Result<ValidateOneOfResult> {
-    support::call(model::p_OneOfValidator_validateOneOf, vec![support::list(one_of_schemas.into_js()), value.into_js(), params.into_js()]).and_then(|v| <ValidateOneOfResult>::from_js(&v.0))
+pub fn validate_one_of(one_of_schemas: &[support::Map<Option<support::Json>>], value: &Value, params: &ValidateLocationParams) -> Result<ValidateOneOfResult> {
+    support::call(model::p_OneOfValidator_validateOneOf, vec![support::list(one_of_schemas.into_js()), value.into_js(), params.clone().into_js()]).and_then(|v| <ValidateOneOfResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const validatePattern: (value?: any, pattern?: string) => boolean;`
@@ -645,7 +829,7 @@ pub fn validate_pattern(value: Option<Value>, pattern: Option<&str>) -> Result<b
 
 /// Original declaration: `export declare const validateType: (value: unknown, type: SchemaTypesType) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts#L6))
-pub fn validate_type(value: &Value, type_: Option<TextOrListOfText>) -> Result<bool> {
+pub fn validate_type(value: &Value, type_: Option<SchemaTypesType>) -> Result<bool> {
     support::call(model::p_TypeValidator_validateType, vec![value.into_js(), type_.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
@@ -659,7 +843,7 @@ pub fn validate_types(value: &Value, type_: &TextOrListOfText) -> Result<bool> {
 ///
 /// Original declaration: `export declare const validateUniqueItems: (schema: UISchemaMap, value: List<any> | any[], params?: ValidatorParams & ValidatorState) => boolean;`
 /// ([source](https://github.com/ui-schema/ui-schema/blob/7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774/packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts#L52))
-pub fn validate_unique_items(schema: &support::Map<Value>, value: &[Value], params: Option<&Value>) -> Result<bool> {
+pub fn validate_unique_items(schema: &support::Map<Option<support::Json>>, value: &[Value], params: Option<ValidateLocationParams>) -> Result<bool> {
     support::call(model::p_ArrayValidator_validateUniqueItems, vec![schema.clone().into_js(), support::list(value.into_js()), params.into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 

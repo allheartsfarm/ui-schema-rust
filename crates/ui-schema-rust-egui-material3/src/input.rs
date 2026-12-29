@@ -445,10 +445,11 @@ impl<'a> MaterialInput<'a> {
                 Sense::hover()
             },
         );
-        if container.clicked() {
-            ctx.memory_mut(|m| m.request_focus(edit_id));
-        }
-        let was_focused = ctx.memory(|m| m.has_focus(edit_id));
+        // ao patch (container-click-focus): the focus is asked for after the
+        // text is laid out. Asked for here, the text's own interaction this
+        // frame sees a click outside itself and gives the focus straight back.
+        let container_clicked = container.clicked();
+        let was_focused = container_clicked || ctx.memory(|m| m.has_focus(edit_id));
 
         // Colours that do not depend on this frame's focus or hover.
         let base = field_colors(
@@ -504,6 +505,10 @@ impl<'a> MaterialInput<'a> {
                 ui.add(options.build(text))
             }
         };
+
+        if container_clicked {
+            text_response.request_focus();
+        }
 
         // Text set from outside can be longer than the limit; cut it on a
         // character boundary (a byte index could split a character).
@@ -1077,6 +1082,63 @@ pub(crate) fn paint_supporting(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // ao patch (container-click-focus): a click anywhere in the box, outside
+    // the text's own row, focuses the text, also when another field had the
+    // focus, and with the press and the release on different frames (as a
+    // real mouse or finger gives them).
+    #[test]
+    fn a_click_anywhere_in_the_box_focuses_the_text() {
+        let ctx = egui::Context::default();
+        let mut texts = [String::new(), String::new()];
+        let mut ids = [None, None];
+        let mut rects = [Rect::NOTHING, Rect::NOTHING];
+        let mut frame = |events: Vec<egui::Event>, texts: &mut [String; 2], ids: &mut [Option<egui::Id>; 2], rects: &mut [Rect; 2]| {
+            let input = egui::RawInput {
+                screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(400.0, 300.0))),
+                events,
+                ..Default::default()
+            };
+            let mut out = ctx.run_ui(input, |ui| {
+                let [a, b] = texts;
+                for (i, t) in [a, b].into_iter().enumerate() {
+                    let r = MaterialInput::outlined(t).label("Field").show(ui).response;
+                    ids[i] = Some(r.id);
+                    rects[i] = r.rect;
+                }
+            });
+            out.textures_delta.clear();
+        };
+        frame(vec![], &mut texts, &mut ids, &mut rects);
+        let click = |at: Pos2| {
+            let button = |pressed| egui::Event::PointerButton {
+                pos: at,
+                button: egui::PointerButton::Primary,
+                pressed,
+                modifiers: Default::default(),
+            };
+            vec![
+                vec![egui::Event::PointerMoved(at)],
+                vec![button(true)],
+                vec![],
+                vec![button(false)],
+                vec![],
+            ]
+        };
+        for (field, dy) in [(0usize, 4.0), (1, 4.0), (0, -4.0), (1, -4.0)] {
+            let r = rects[field];
+            let at = if dy > 0.0 {
+                Pos2::new(r.center().x, r.top() + dy)
+            } else {
+                Pos2::new(r.center().x, r.top() + 56.0 + dy)
+            };
+            for events in click(at) {
+                frame(events, &mut texts, &mut ids, &mut rects);
+            }
+            let focused = ctx.memory(|m| m.focused());
+            assert_eq!(focused, ids[field], "field {field} focused after a click {dy} from its box edge");
+        }
+    }
 
     #[test]
     fn indicator_widths_follow_the_tokens() {

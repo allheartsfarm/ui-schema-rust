@@ -38,30 +38,61 @@ pub fn write_json(j: &J, out: &mut String) {
         J::Obj(es) => { out.push('{'); for (i, (k, x)) in es.iter().enumerate() { if i > 0 { out.push(','); } out.push_str(&json_string(k)); out.push(':'); write_json(x, out); } out.push('}'); }
     }
 }
+/// how deep JSON text may nest arrays and objects: one level per `JSON_LEVEL_BYTES` of the stack the thread has left
+/// (rt::stack_room), at least `MIN_JSON_DEPTH`. Deeper text is refused with an error rather than read by recursion
+/// that could overflow the stack (which would end the whole program, where JavaScript would throw); the room covers
+/// reading it, turning it into values, writing it back and dropping it, each one frame per level.
+pub const JSON_LEVEL_BYTES: usize = 1024;
+pub const MIN_JSON_DEPTH: usize = 64;
+/// the stack a nested level must still find left as it is read (a debug build's frames are bigger than the
+/// release build's that `JSON_LEVEL_BYTES` is sized for)
+pub const JSON_STACK_RESERVE: usize = 256 << 10;
+/// how deep JSON text read now may nest (one level per `JSON_LEVEL_BYTES` of the stack the thread has left)
+pub fn json_depth_max() -> usize { (crate::rt::stack_room() / JSON_LEVEL_BYTES).max(MIN_JSON_DEPTH) }
 pub fn parse_json(t: &str) -> Result<J, String> {
-    let b: Vec<char> = t.chars().collect(); let mut i = 0;
-    fn ws(b: &[char], i: &mut usize) { while *i < b.len() && b[*i].is_whitespace() { *i += 1; } }
-    fn val(b: &[char], i: &mut usize) -> Result<J, String> {
-        ws(b, i);
-        if *i >= b.len() { return Err("end of JSON".into()); }
-        match b[*i] {
-            'n' => { *i += 4; Ok(J::Null) } 't' => { *i += 4; Ok(J::Bool(true)) } 'f' => { *i += 5; Ok(J::Bool(false)) }
-            // a text as UTF-16 code units, so an escaped lone surrogate ("\ud83d") stays one (crate::rt::from_u16)
-            '"' => { *i += 1; let mut units: Vec<u16> = vec![]; let mut buf = [0u16; 2];
-                while *i < b.len() && b[*i] != '"' {
-                    if b[*i] == '\\' { let e = b[*i + 1]; *i += 2; match e {
-                        'n' => units.push(0x0a), 't' => units.push(0x09), 'r' => units.push(0x0d), 'b' => units.push(0x08), 'f' => units.push(0x0c),
-                        'u' => { let h: String = b[*i..*i + 4].iter().collect(); *i += 4; units.push(u16::from_str_radix(&h, 16).map_err(|e| e.to_string())?); }
-                        x => units.extend_from_slice(x.encode_utf16(&mut buf)) } } else { units.extend_from_slice(b[*i].encode_utf16(&mut buf)); *i += 1; } }
-                *i += 1; Ok(J::Str(crate::rt::from_u16(&units))) }
-            '[' => { *i += 1; let mut xs = vec![]; ws(b, i); if b[*i] == ']' { *i += 1; return Ok(J::Arr(xs)); }
-                loop { xs.push(val(b, i)?); ws(b, i); if b[*i] == ',' { *i += 1; } else { *i += 1; break; } } Ok(J::Arr(xs)) }
-            '{' => { *i += 1; let mut es = vec![]; ws(b, i); if b[*i] == '}' { *i += 1; return Ok(J::Obj(es)); }
-                loop { let k = match val(b, i)? { J::Str(k) => k, _ => return Err("key".into()) }; ws(b, i); *i += 1; let v = val(b, i)?; es.push((k, v)); ws(b, i); if b[*i] == ',' { *i += 1; } else { *i += 1; break; } } Ok(J::Obj(es)) }
-            _ => { let st = *i; while *i < b.len() && "+-0123456789.eE".contains(b[*i]) { *i += 1; } let t: String = b[st..*i].iter().collect(); t.parse::<f64>().map(J::Num).map_err(|e| format!("{}: {}", t, e)) }
+    // read as bytes: JSON's own marks are ASCII, and a text without escapes is copied as it stands (other bytes of
+    // UTF-8 can't be mistaken for a mark)
+    let b = t.as_bytes(); let mut i = 0;
+    fn ws(t: &str, b: &[u8], i: &mut usize) {
+        while *i < b.len() {
+            if b[*i].is_ascii_whitespace() { *i += 1; continue; }
+            if b[*i] >= 0x80 { if let Some(c) = t[*i..].chars().next() { if c.is_whitespace() { *i += c.len_utf8(); continue; } } }
+            break;
         }
     }
-    let v = val(&b, &mut i)?; Ok(v)
+    fn text(t: &str, b: &[u8], i: &mut usize) -> Result<String, String> {
+        *i += 1; let st = *i;
+        while *i < b.len() && b[*i] != b'"' && b[*i] != b'\\' { *i += 1; }
+        if *i >= b.len() || b[*i] == b'"' { let s = t[st..*i].to_string(); *i += 1; return Ok(s); }
+        // a text with escapes, as UTF-16 code units, so an escaped lone surrogate ("\ud83d") stays one (crate::rt::from_u16)
+        let mut units: Vec<u16> = t[st..*i].encode_utf16().collect(); let mut buf = [0u16; 2];
+        while *i < b.len() && b[*i] != b'"' {
+            if b[*i] == b'\\' { let e = b[*i + 1]; *i += 2; match e {
+                b'n' => units.push(0x0a), b't' => units.push(0x09), b'r' => units.push(0x0d), b'b' => units.push(0x08), b'f' => units.push(0x0c),
+                b'u' => { let h = t.get(*i..*i + 4).ok_or("end of JSON")?; *i += 4; units.push(u16::from_str_radix(h, 16).map_err(|e| e.to_string())?); }
+                _ => { let c = t[*i - 1..].chars().next().unwrap_or('\0'); units.extend_from_slice(c.encode_utf16(&mut buf)); *i += c.len_utf8() - 1; } } }
+            else { let c = t[*i..].chars().next().unwrap_or('\0'); units.extend_from_slice(c.encode_utf16(&mut buf)); *i += c.len_utf8(); }
+        }
+        *i += 1; Ok(crate::rt::from_u16(&units))
+    }
+    fn val(t: &str, b: &[u8], i: &mut usize, d: usize, max: usize) -> Result<J, String> {
+        ws(t, b, i);
+        if *i >= b.len() { return Err("end of JSON".into()); }
+        if (b[*i] == b'[' || b[*i] == b'{') && (d >= max || crate::rt::stack_room() < JSON_STACK_RESERVE) { return Err(format!("JSON nested deeper than {max} levels (the most this thread's stack holds)")); }
+        match b[*i] {
+            b'n' => { *i += 4; Ok(J::Null) } b't' => { *i += 4; Ok(J::Bool(true)) } b'f' => { *i += 5; Ok(J::Bool(false)) }
+            b'"' => Ok(J::Str(text(t, b, i)?)),
+            b'[' => { *i += 1; let mut xs = vec![]; ws(t, b, i); if b.get(*i) == Some(&b']') { *i += 1; return Ok(J::Arr(xs)); }
+                loop { xs.push(val(t, b, i, d + 1, max)?); ws(t, b, i); if b.get(*i) == Some(&b',') { *i += 1; } else { *i += 1; break; } } Ok(J::Arr(xs)) }
+            b'{' => { *i += 1; let mut es = vec![]; ws(t, b, i); if b.get(*i) == Some(&b'}') { *i += 1; return Ok(J::Obj(es)); }
+                loop { ws(t, b, i); let k = if b.get(*i) == Some(&b'"') { text(t, b, i)? } else { match val(t, b, i, d + 1, max)? { J::Str(k) => k, _ => return Err("key".into()) } };
+                    ws(t, b, i); *i += 1; let v = val(t, b, i, d + 1, max)?; es.push((k, v)); ws(t, b, i); if b.get(*i) == Some(&b',') { *i += 1; } else { *i += 1; break; } }
+                Ok(J::Obj(es)) }
+            _ => { let st = *i; while *i < b.len() && b"+-0123456789.eE".contains(&b[*i]) { *i += 1; } let n = &t[st..*i]; n.parse::<f64>().map(J::Num).map_err(|e| format!("{}: {}", n, e)) }
+        }
+    }
+    let max = json_depth_max();
+    let v = val(t, b, &mut i, 0, max)?; Ok(v)
 }
 
 // ---- values <-> JSON ----------------------------------------------------------------------------------------------
@@ -147,11 +178,15 @@ fn decode(j: &J) -> V {
                         } }
                 };
             }
-            let v = remember(j, V::Obj(Rc::new(RefCell::new(Obj::default()))));
+            let v = remember(j, V::Obj(Rc::new(crate::rt::Marked::new(Obj::default()))));
             let V::Obj(cell) = &v else { return v };
             if let Some(J::Str(c)) = j.field("c") { cell.borrow_mut().proto = crate::model::class(c); }
+            // an object with no prototype at all (Object.create(null))
+            if j.field("np").is_some() { cell.borrow_mut().pobj = Some(V::Null); }
             if let Some(J::Str(c)) = j.field("e") { cell.borrow_mut().class = Some(c.clone()); if let Some(J::Str(m)) = j.field("m") { cell.borrow_mut().set("message", s(m)); } }
             for (k, x) in pairs(j.field("o").unwrap_or(&J::Arr(vec![]))) { if let J::Str(k) = k { let x = from_json(&x); cell.borrow_mut().set(&k, x); } }
+            // its symbol keys, each with the symbol
+            for (k, x) in pairs(j.field("sy").unwrap_or(&J::Arr(vec![]))) { if let Ok(k) = key_of(&from_json(&k)) { let x = from_json(&x); cell.borrow_mut().set(&k, x); } }
             v
         }
     }
@@ -181,7 +216,7 @@ fn kept_from(j: &J, n: u32) -> V {
             if let (Some(m), Some(J::Arr(es))) = (h.as_any().downcast_ref::<crate::adapters::js::MapV>(), j.field("jm")) { let new: Vec<(V, V)> = pairs(&J::Arr(es.clone())).iter().map(|(k, x)| (from_json(k), from_json(x))).collect(); *m.entries.borrow_mut() = new; m.idx.clear(); }
             if let (Some(m), Some(J::Arr(xs))) = (h.as_any().downcast_ref::<crate::adapters::js::SetV>(), j.field("js")) { let new: Vec<V> = xs.iter().map(from_json).collect(); *m.items.borrow_mut() = new; m.idx.clear(); }
         }
-        (V::Obj(o), _, Some(es)) => { let mut keys = vec![]; let mut vals = vec![]; for (k, x) in pairs(es) { if let J::Str(k) = k { keys.push(key_text(&k)); vals.push(from_json(&x)); } } let mut o = o.borrow_mut(); let msg = if o.class.is_some() { o.get("message") } else { None }; o.keys = keys; o.vals = vals; if let Some(m) = msg { if o.get("message").is_none() { o.set("message", m); } } }
+        (V::Obj(o), _, Some(es)) => { let mut keys = vec![]; let mut vals = vec![]; for (k, x) in pairs(es) { if let J::Str(k) = k { keys.push(key_text(&k)); vals.push(from_json(&x)); } } let mut o = o.borrow_mut(); let msg = if o.class.is_some() { o.get("message") } else { None }; o.keys = keys.into(); o.vals = vals; if let Some(m) = msg { if o.get("message").is_none() { o.set("message", m); } } }
         _ => {}
     }
     if j.field("a").is_some() || j.field("o").is_some() { adopted_seen(n, &v); }
@@ -276,6 +311,16 @@ pub fn to_json(v: &V) -> J {
             let p = proto_of_value(v);
             J::Obj(vec![("ho".into(), J::Num(keep(v) as f64)), ("p".into(), if strict_eq(&p, &object_proto()) { J::Null } else { to_json(&p) })])
         }
+        // a class of ours as a value: the host's face class for it
+        V::Obj(ob) if crate::model::live_objects() && ob.borrow().class_of.is_some() => tag("cls", J::Str(ob.borrow().class_of.as_ref().unwrap().id.to_string())),
+        // a class's prototype object: the host keeps one stand-in for it, its members asked for once (__info)
+        V::Obj(ob) if crate::model::live_objects() && ob.borrow().proto_of.is_some() => tag("pr", J::Num(keep(v) as f64)),
+        // an object with a prototype of its own (a class instance, Object.create(p)): live, by number for good; the host
+        // reads and writes it through a stand-in whose prototype is its prototype's stand-in
+        V::Obj(ob) if crate::model::live_objects() && ob.borrow().class.is_none() && (ob.borrow().proto.is_some() || matches!(ob.borrow().pobj, Some(V::Obj(_)) | Some(V::Host(_)))) => {
+            let p = proto_of_value(v);
+            J::Obj(vec![("ho".into(), J::Num(keep(v) as f64)), ("p".into(), if strict_eq(&p, &object_proto()) { J::Null } else { to_json(&p) })])
+        }
         V::Obj(ob) => {
             let id = keep(v);
             if SEEN.with(|s| !s.borrow_mut().insert(id)) { return tag("rid", J::Num(id as f64)); }
@@ -297,6 +342,9 @@ pub fn to_json(v: &V) -> J {
                 // a function that reads this: the host calls it with its this ("this:<n>")
                 if matches!(other, Func::Proc { method: true, .. }) { es.push(("m".into(), J::Bool(true))); }
                 if let Some(ps) = fn_props(v) { es.push(("p".into(), J::Arr(ps.iter().map(|(k, x)| J::Arr(vec![J::Str(k.clone()), to_json(x)])).collect()))); }
+                // an adapter's class (the page window's MouseEvent, Document ...): the host makes it a real class, new
+                // through __page_new, its prototype the one that class's live values have (pc: it and what it extends)
+                if let Some(c) = crate::adapters::live_ctor(v) { es.push(("pc".into(), J::Arr(crate::adapters::live_chain(&c).into_iter().map(J::Str).collect()))); }
                 J::Obj(es)
             }
         },
@@ -325,6 +373,12 @@ pub fn to_json(v: &V) -> J {
                 return J::Obj(es);
             }
             if let Some(r) = crate::adapters::js::js_ref_of(v) { return tag("jh", J::Num(r as f64)); }
+            // a live host value of an adapter (the page's window, document, an element): by number for good, read,
+            // written and called through the host's stand-in (pk: its class name, pm: the methods it answers)
+            if let Some(k) = crate::adapters::live_kind(v) {
+                let chain = J::Arr(crate::adapters::live_chain(&k).into_iter().map(J::Str).collect());
+                return J::Obj(vec![("ho".into(), J::Num(keep(v) as f64)), ("p".into(), J::Null), ("pk".into(), J::Str(k)), ("pc".into(), chain), ("pm".into(), J::Arr(crate::adapters::live_methods(v).iter().map(|m| J::Str((*m).into())).collect()))]);
+            }
             // a JavaScript Map or Set made in Rust: kept for good like objects (rid), so the host's copy stays the same Map
             if let V::Host(h) = v { let is_map = h.as_any().downcast_ref::<crate::adapters::js::MapV>().is_some(); if is_map || h.as_any().downcast_ref::<crate::adapters::js::SetV>().is_some() {
                 let id = keep(v);
@@ -361,8 +415,15 @@ pub fn call_json(target: &str, args: &str) -> String {
     let mut es = vec![match &r { Ok(v) => ("ok".to_string(), to_json(v)), Err(e) => ("throw".to_string(), to_json(e)) }];
     let handed: Vec<(V, u32)> = ORIGIN.with(|o| o.borrow().last().map(|t| t.0.clone()).unwrap_or_default());
     // Immutable values the host handed in: their numbers here, so the host's own value is the one that comes back later
-    let imm: Vec<J> = handed.iter().filter(|(v, _)| im::as_coll(v).map(|c| !c.mutable.get()).unwrap_or(false)).map(|(v, h)| J::Arr(vec![J::Num(*h as f64), J::Num(keep(v) as f64)])).collect();
+    let imm: Vec<J> = handed.iter().filter(|(v, _)| im::coll_raw(v).map(|c| !c.mutable.get()).unwrap_or(false)).map(|(v, h)| J::Arr(vec![J::Num(*h as f64), J::Num(keep(v) as f64)])).collect();
     if !imm.is_empty() { es.push(("imm".into(), J::Arr(imm))); }
+    // in a model leaning on the object model, the plain objects and arrays the host handed in are kept here for good
+    // under a number, the host's own object its twin: handed again unchanged it is the same Rust object (a WeakMap key,
+    // a hash), and Rust handing it back gives the host its own object (===)
+    if crate::model::live_objects() {
+        let adopt: Vec<J> = handed.iter().filter(|(v, _)| matches!(v, V::Arr(_)) || matches!(v, V::Obj(o) if { let o = o.borrow(); o.class.is_none() && o.proto.is_none() && o.class_of.is_none() && o.proto_of.is_none() })).map(|(v, h)| J::Arr(vec![J::Num(*h as f64), J::Num(keep(v) as f64)])).collect();
+        if !adopt.is_empty() { es.push(("adopt".into(), J::Arr(adopt))); }
+    }
     let sync: Vec<J> = handed.iter().filter_map(|(v, h)| {
         let body = match v {
             V::Arr(xs) => tag("a", J::Arr(xs.borrow().iter().map(to_json).collect())),
@@ -411,6 +472,32 @@ fn call_json_inner(target: &str, args: &str) -> R {
     // render:egui-drive(type, props, steps): rows after the first frame and after each click/type step
     #[cfg(feature = "ui-egui")]
     if target == "render:egui-drive" { let el = crate::adapters::react::element(&args[..2.min(args.len())])?; let steps = match args.get(2) { Some(V::Arr(a)) => a.borrow().iter().cloned().collect::<Vec<_>>(), _ => vec![] }; return crate::adapters::egui::drive(&el, &steps); }
+    // page:steps([[kind, ...], ...]): input gestures raised on the page as a browser raises them (ui-page builds)
+    #[cfg(feature = "ui-page")]
+    if target == "page:steps" { return crate::adapters::page_input::run_steps(&spread(&arg(&args, 0))); }
+    // page:windows(): the windows pages opened, [{page, name, rect, open}]; page:close-window(page): the user closed one
+    #[cfg(feature = "ui-page")]
+    if target == "page:windows" { return Ok(arr(crate::adapters::page_dom::popouts().into_iter().map(|w| obj(vec![("page", n(w.page as f64)), ("name", s(&w.name)), ("rect", arr(w.rect.iter().map(|x| n(*x)).collect())), ("open", V::Bool(w.open))])).collect())); }
+    #[cfg(feature = "ui-page")]
+    if target == "page:close-window" { let p = to_num(&arg(&args, 0))? as usize; crate::adapters::page_dom::close_window(p); crate::adapters::page_input::forget_screen(p); return Ok(V::Undef); }
+    // page:global(name, page?): the page's window or document (or any page global), live, for a test host to use as its own
+    #[cfg(feature = "ui-page")]
+    if target == "page:global" {
+        let p = match arg(&args, 1) { V::Num(p) => p as usize, _ => 0 };
+        let name = to_str(&arg(&args, 0))?;
+        let w = crate::adapters::page_dom::window_value(p);
+        return if name == "window" { Ok(w) } else { member(&w, &s(&name)) };
+    }
+    // page:dump(page): what the page paints, element by element (page_dom::dump)
+    #[cfg(feature = "ui-page")]
+    if target == "page:dump" { return Ok(crate::adapters::page_dom::dump(to_num(&arg(&args, 0)).unwrap_or(0.0) as usize)); }
+    // page:reset(): a fresh page, no listeners or observers
+    #[cfg(feature = "ui-page")]
+    if target == "page:reset" { crate::adapters::page_dom::reset(); return Ok(V::Undef); }
+    // page:picture(w, h): the page painted by egui on a w x h screen (ui-page + ui-egui builds), as render:egui-drive's
+    // pictures (meshes and textures a host paints)
+    #[cfg(all(feature = "ui-page", feature = "ui-egui"))]
+    if target == "page:picture" { return crate::adapters::page_egui::picture(to_num(&arg(&args, 0))? as f32, to_num(&arg(&args, 1))? as f32, match arg(&args, 2) { V::Num(p) => Some(p as usize), _ => None }); }
     // render:markup(type, props): the element rendered by the Rust runtime, as react-dom/server writes it (ui-native builds)
     #[cfg(feature = "ui-native")]
     if target == "render:markup" { let el = crate::adapters::react::element(&args)?; return crate::adapters::react::render_markup(&el); }
@@ -423,7 +510,10 @@ fn call_json_inner(target: &str, args: &str) -> R {
 // ---- calling the host back ----------------------------------------------------------------------------------------
 fn args_json(args: &[V]) -> String { new_message(); let mut out = String::new(); write_json(&J::Arr(args.iter().map(to_json).collect()), &mut out); out }
 
-#[cfg(target_arch = "wasm32")]
+// the proof harness's host (a JavaScript module named "ao" the WebAssembly imports): only with the proof-bridge feature,
+// which the translator's own builds turn on; an app's WebAssembly (a web page) imports nothing of ours and answers the
+// host's globals itself, as a native app does
+#[cfg(all(target_arch = "wasm32", feature = "proof-bridge"))]
 mod wasm {
     #[link(wasm_import_module = "ao")]
     extern "C" {
@@ -438,34 +528,37 @@ mod wasm {
     pub unsafe fn take(p: *mut u8, len: usize) -> String { let v = Vec::from_raw_parts(p, len, len.max(1)); String::from_utf8(v).unwrap_or_default() }
     pub fn give(t: String) -> u64 { let mut b = t.into_bytes(); b.shrink_to_fit(); let (p, l) = (b.as_mut_ptr(), b.len()); std::mem::forget(b); ((p as u64) << 32) | l as u64 }
     /// ao_call(target, args JSON) -> (pointer << 32 | length) of the answer JSON; the host frees it with ao_free
-    #[no_mangle] pub unsafe extern "C" fn ao_call(tp: *mut u8, tl: usize, ap: *mut u8, al: usize) -> u64 {
+    // a host calling in by name (the "by-name" feature); an app calling only the typed API has no names to call
+    #[cfg(feature = "by-name")] #[no_mangle] pub unsafe extern "C" fn ao_call(tp: *mut u8, tl: usize, ap: *mut u8, al: usize) -> u64 {
         let (t, a) = (take(tp, tl), take(ap, al));
         give(super::call_json(&t, &a))
     }
 }
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", feature = "proof-bridge"))]
 pub fn host_call(h: u32, args: &[V]) -> R {
     let a = args_json(args);
     let packed = unsafe { wasm::host_call(h, a.as_ptr(), a.len()) };
+    // a host that answers nothing (0) hands no memory: nothing to take back
+    if packed >> 32 == 0 { return Err(type_error("the JavaScript host gave no answer")); }
     let text = unsafe { wasm::take((packed >> 32) as usize as *mut u8, (packed & 0xffff_ffff) as usize) };
     match parse_json(&text) { Ok(j) => answer_from(&j), Err(e) => Err(error("SyntaxError", &e)) }
 }
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", feature = "proof-bridge"))]
 pub fn trace_begin(pid: &str, args: &[V]) -> Option<(u32, Vec<V>)> {
     let a = args_json(args);
     let packed = unsafe { wasm::trace_begin(pid.as_ptr(), pid.len(), a.as_ptr(), a.len()) };
-    if packed == 0 { return None; }
+    if packed >> 32 == 0 { return None; }
     let text = unsafe { wasm::take((packed >> 32) as usize as *mut u8, (packed & 0xffff_ffff) as usize) };
     let j = parse_json(&text).ok()?;
     let token = match j.field("t") { Some(J::Num(x)) => *x as u32, _ => return None };
     let given = match j.field("args") { Some(J::Arr(xs)) => xs.iter().map(from_json).collect(), _ => args.to_vec() };
     Some((token, given))
 }
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", feature = "proof-bridge"))]
 pub fn trace_end(token: u32, r: &R) { let a = answer_json(r); unsafe { wasm::trace_end(token, a.as_ptr(), a.len()) } }
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(not(all(target_arch = "wasm32", feature = "proof-bridge")))]
 pub fn trace_begin(_pid: &str, _args: &[V]) -> Option<(u32, Vec<V>)> { None }
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(not(all(target_arch = "wasm32", feature = "proof-bridge")))]
 pub fn trace_end(_token: u32, _r: &R) {}
 
 /// a JavaScript global the host keeps (console.warn ...): called on the host as a callback with handle u32::MAX
@@ -475,14 +568,16 @@ pub fn host_global(name: &str, args: &[V]) -> R { crate::rt::unsteady(); let mut
 // a crate's tests) has no JavaScript host, so the globals only a host has are answered here: the clock is the system's,
 // timers wait in a queue egui.rs runs each frame (run_due_timers), and anything else a host would give is a TypeError
 // naming it (never a read of stdin that would hang the app)
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(not(all(target_arch = "wasm32", feature = "proof-bridge")))]
 thread_local! { static PIPED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
 struct Timer { id: u32, due: f64, seq: u64, f: V, args: Vec<V>, every: Option<f64> }
 thread_local! { static TIMERS: RefCell<(Vec<Timer>, u32, u64)> = const { RefCell::new((Vec::new(), 0, 0)) }; }
 /// the clock in milliseconds: the system's natively, the host's in WebAssembly (which has no clock of its own)
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown", not(feature = "proof-bridge")))]
+pub fn clock_ms() -> f64 { js_sys::Date::now() }
+#[cfg(not(any(all(target_arch = "wasm32", feature = "proof-bridge"), all(target_arch = "wasm32", target_os = "unknown"))))]
 pub fn clock_ms() -> f64 { std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64() * 1000.0).unwrap_or(0.0) }
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", feature = "proof-bridge"))]
 pub fn clock_ms() -> f64 { match host_global("Date.now", &[]) { Ok(V::Num(x)) => x, _ => 0.0 } }
 fn set_timer(args: &[V], every: bool) -> R {
     let f = arg(args, 0);
@@ -505,8 +600,14 @@ pub fn run_due_timers() -> Result<(bool, Option<f64>), V> {
     }
     Ok((ran, TIMERS.with(|t| t.borrow().0.iter().map(|x| x.due).fold(None, |m: Option<f64>, d| Some(m.map_or(d, |m| m.min(d))))).map(|d| (d - clock_ms()).max(0.0))))
 }
-// Math.random without a host: xorshift64* seeded from the clock (not for secrets, as Math.random isn't)
+thread_local! { static DRAWS: RefCell<std::collections::VecDeque<f64>> = const { RefCell::new(std::collections::VecDeque::new()) }; }
+/// the random numbers the next Math.random calls answer, in order (a recorded call's own draws, replayed so the
+/// translation draws what the original drew: the same fixed source on both sides); after them, the generator's own
+pub fn set_random_draws(draws: &[f64]) { DRAWS.with(|d| { let mut d = d.borrow_mut(); d.clear(); d.extend(draws.iter().copied()); }); }
+// Math.random without a host: the draws handed in first, else xorshift64* seeded from the clock (not for secrets, as
+// Math.random isn't)
 fn random() -> f64 {
+    if let Some(x) = DRAWS.with(|d| d.borrow_mut().pop_front()) { return x; }
     thread_local! { static SEED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }; }
     SEED.with(|c| {
         let mut x = c.get();
@@ -551,7 +652,28 @@ fn hostless_global(g: &str) -> Option<V> {
     Some(v)
 }
 /// a host global answered without a host (see PIPED)
-#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+// what a build with no JavaScript host could not answer (a port with no Rust adapter, a global only a host has), in the
+// order first asked: the release's check runs the crates' cases and its probe and expects none (unanswered_so_far)
+thread_local! { static UNANSWERED: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) }; }
+#[cfg_attr(all(target_arch = "wasm32", feature = "proof-bridge"), allow(dead_code))]
+fn unanswered(what: &str) { UNANSWERED.with(|u| { let mut u = u.borrow_mut(); if !u.iter().any(|x| x == what) { u.push(what.to_string()); } }) }
+/// Every request this thread made that only a JavaScript host could answer (each once), for checks and logs.
+pub fn unanswered_so_far() -> Vec<String> { UNANSWERED.with(|u| u.borrow().clone()) }
+/// a console line where the app runs: the browser's console in a web page (as JavaScript's console.error would),
+/// standard error elsewhere
+#[cfg_attr(all(target_arch = "wasm32", feature = "proof-bridge"), allow(dead_code))]
+fn console_line(level: &str, text: &str) {
+    #[cfg(all(target_arch = "wasm32", target_os = "unknown", not(feature = "proof-bridge")))]
+    {
+        use js_sys::{Function, Reflect, JsString};
+        let console = Reflect::get(&js_sys::global(), &JsString::from("console")).ok();
+        let f = console.as_ref().and_then(|c| Reflect::get(c, &JsString::from(level)).ok()).filter(|f| f.is_function()).map(Function::from);
+        if let (Some(c), Some(f)) = (console, f) { let _ = f.call1(&c, &JsString::from(text)); }
+    }
+    #[cfg(not(all(target_arch = "wasm32", target_os = "unknown", not(feature = "proof-bridge"))))]
+    { let _ = level; eprintln!("{text}"); }
+}
+#[cfg_attr(all(target_arch = "wasm32", feature = "proof-bridge"), allow(dead_code))]
 fn hostless(args: &[V]) -> R {
     let name = match arg(args, 0) { V::Str(x) => x.to_string(), _ => String::new() };
     let a = args.get(1..).unwrap_or(&[]);
@@ -561,17 +683,21 @@ fn hostless(args: &[V]) -> R {
         "Date.now" => Ok(n(clock_ms().floor())),
         "Math.random" => Ok(n(random())),
         // a setting: the process's environment (nothing to read in WebAssembly)
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(not(all(target_arch = "wasm32", feature = "proof-bridge")))]
         "process.env" => Ok(std::env::var(to_str(&arg(a, 0)).unwrap_or_default()).map(|v| s(&v)).unwrap_or(V::Undef)),
         "__global.get" | "__global.named" => match found { Some(f) => Ok(f), None if name == "__global.get" => Ok(V::Undef), None => Err(error("ReferenceError", &format!("{g} is not defined"))) },
         "__global.typeof" => Ok(s(match found { Some(V::Func(_)) => "function", Some(_) => "object", None => "undefined" })),
-        "console.warn" | "console.log" | "console.error" | "console.info" | "console.debug" => { eprintln!("{}", a.iter().map(|x| to_str(x).unwrap_or_default()).collect::<Vec<_>>().join(" ")); Ok(V::Undef) }
-        "port" => Err(type_error(&format!("{g} has no Rust adapter, and this app runs without a JavaScript host to answer it"))),
-        _ => Err(type_error(&format!("{name} needs a JavaScript host, and this app runs without one"))),
+        "console.warn" | "console.log" | "console.error" | "console.info" | "console.debug" => { console_line(&name[8..], &a.iter().map(|x| to_str(x).unwrap_or_default()).collect::<Vec<_>>().join(" ")); Ok(V::Undef) }
+        // a JavaScript global called as a port (js.clearTimeout): the hostless global's own function, when there is one
+        "port" => match g.strip_prefix("js.").and_then(hostless_global) {
+            Some(f @ V::Func(_)) => crate::rt::call(&f, a.get(1..).unwrap_or(&[])),
+            _ => { unanswered(&format!("port {g}")); Err(type_error(&format!("{g} has no Rust adapter, and this app runs without a JavaScript host to answer it"))) }
+        },
+        _ => { unanswered(&name); Err(type_error(&format!("{name} needs a JavaScript host, and this app runs without one"))) }
     }
 }
 /// natively, the runner's host answers callbacks over the same pipe: {"callback": n, "args": [...]} out, an answer in
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(not(all(target_arch = "wasm32", feature = "proof-bridge")))]
 pub fn host_call(h: u32, args: &[V]) -> R {
     use std::io::{BufRead, Write};
     if !PIPED.with(|p| p.get()) { return if h == u32::MAX { hostless(args) } else { Err(type_error("a JavaScript host's function was called, and this app runs without one")) }; }
@@ -582,7 +708,7 @@ pub fn host_call(h: u32, args: &[V]) -> R {
     match parse_json(line.trim()) { Ok(j) => answer_from(&j), Err(e) => Err(error("SyntaxError", &e)) }
 }
 /// the native runner: one call per line in ({"target": id, "args": [...]}), one answer per line out
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(not(all(target_arch = "wasm32", feature = "proof-bridge")))]
 pub fn run_lines() {
     use std::io::{BufRead, Write};
     // AO_HOSTLESS=1: driven over the pipe but answering the host's globals itself, as an app on its own does (a test
@@ -649,6 +775,14 @@ fn live_target(target: &str, args: &[V]) -> Option<R> {
         "__keys" => crate::adapters::js::port("Object.keys", &[o]).unwrap_or(Ok(arr(vec![]))),
         "__own" => (|| { let has = matches!(has_own(&o, &k)?, V::Bool(true)); Ok(obj(vec![("has", V::Bool(has)), ("v", if has { member(&o, &k)? } else { V::Undef })])) })(),
         // a property found on the object or on its Rust prototypes (short of Object.prototype): {has, v}
+        // a live host value: its members as the adapter answers them (a method is the stand-in's own, from pm)
+        "__find" if crate::adapters::live_kind(&o).is_some() => (|| {
+            let key = to_str(&k)?;
+            let x = match &o { V::Host(h) => crate::adapters::host_member(h, &key)?, _ => V::Undef };
+            Ok(if matches!(x, V::Undef) { obj(vec![("has", V::Bool(false))]) } else { obj(vec![("has", V::Bool(true)), ("v", x)]) })
+        })(),
+        "__keys" if crate::adapters::live_kind(&o).is_some() => Ok(arr(vec![])),
+        "__page_new" => (|| { let name = to_str(&o)?; crate::adapters::live_new(&name, args.get(1..).unwrap_or(&[])).unwrap_or_else(|| Err(type_error(&format!("{name} is not a constructor")))) })(),
         "__find" => (|| {
             let key = key_of(&k)?; let mut cur = o.clone();
             for _ in 0..10_000 {

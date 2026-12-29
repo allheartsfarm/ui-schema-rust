@@ -15,33 +15,33 @@
 
 | Export | Rust | Plain Rust types |
 | --- | --- | --- |
-| `beautifyKey` | `ui_schema::beautify_key` | Value (a union of value | num) |
-| `combineSchema` | `ui_schema::combine_schema` | Value (a map with keys that are not text) |
-| `createMap` | `ui_schema::create_map` | Value ( not read as a type yet) |
-| `createMapStrict` | `ui_schema::create_map_strict` | Value (a union of struct | list | map | value) |
+| `beautifyKey` | `ui_schema::beautify_key` | yes |
+| `combineSchema` | `ui_schema::combine_schema` | yes |
+| `createMap` | `ui_schema::create_map` | yes |
+| `createMapStrict` | `ui_schema::create_map_strict` | yes |
 | `createOrdered` | `ui_schema::create_ordered` | yes |
-| `createOrderedMap` | `ui_schema::create_ordered_map` | Value ( not read as a type yet) |
-| `createOrderedMapStrict` | `ui_schema::create_ordered_map_strict` | Value (a union of struct | list | map | value) |
+| `createOrderedMap` | `ui_schema::create_ordered_map` | yes |
+| `createOrderedMapStrict` | `ui_schema::create_ordered_map_strict` | yes |
 | `createOrderedStrict` | `ui_schema::create_ordered_strict` | yes |
-| `ErrorNoWidgetMatches` | `ui_schema::new_error_no_widget_matches` | Value (a class: instances are Values (no Rust struct yet)) |
+| `ErrorNoWidgetMatches` | `ui_schema::ErrorNoWidgetMatches` | yes |
 | `findBranch` | `ui_schema::find_branch` | yes |
 | `fromJSOrdered` | `ui_schema::from_js_ordered` | yes |
 | `fromJSOrderedStrict` | `ui_schema::from_js_ordered_strict` | yes |
 | `getBaseUrl` | `ui_schema::get_base_url` | yes |
 | `getFields` | `ui_schema::get_fields` | yes |
 | `getSchemaId` | `ui_schema::get_schema_id` | yes |
-| `getSchemaTranslationRelative` | `ui_schema::get_schema_translation_relative` | Value (a map with keys that are not text) |
+| `getSchemaTranslationRelative` | `ui_schema::get_schema_translation_relative` | yes |
 | `getTranslatableEnum` | `ui_schema::get_translatable_enum` | yes |
 | `isEqual` | `ui_schema::is_equal` | yes |
-| `isEqualObject` | `ui_schema::is_equal_object` | Value (Object not read as a type yet) |
+| `isEqualObject` | `ui_schema::is_equal_object` | yes |
 | `isEqualObjectContents` | `ui_schema::is_equal_object_contents` | yes |
 | `isImmutableDeep` | `ui_schema::is_immutable_deep` | yes |
 | `isSomeSchema` | `ui_schema::is_some_schema` | yes |
 | `keysToName` | `ui_schema::keys_to_name` | yes |
 | `makeCanonical` | `ui_schema::make_canonical` | yes |
-| `makeTranslator` | `ui_schema::make_translator` | Value (a union of map | value) |
+| `makeTranslator` | `ui_schema::make_translator` | yes |
 | `matchWidget` | `ui_schema::match_widget` | yes |
-| `mergeSchema` | `ui_schema::merge_schema` | Value (a map with keys that are not text) |
+| `mergeSchema` | `ui_schema::merge_schema` | yes |
 | `moveItem` | `ui_schema::move_item` | yes |
 | `resolveCanonicalId` | `ui_schema::resolve_canonical_id` | yes |
 | `resolveSchema` | `ui_schema::resolve_schema` | yes |
@@ -54,9 +54,9 @@
 | `schemaTypeIsNumeric` | `ui_schema::schema_type_is_numeric` | yes |
 | `schemaTypeToDistinct` | `ui_schema::schema_type_to_distinct` | yes |
 | `sortScalarList` | `ui_schema::sort_scalar_list` | yes |
-| `translatorRelative` | `ui_schema::translator_relative` | Value (a map with keys that are not text) |
-| `ValidatorOutput` | `ui_schema::new_validator_output` | Value (a class: instances are Values (no Rust struct yet)) |
-| `walkBranch` | `ui_schema::walk_branch` | Value (the reader left no type for this position) |
+| `translatorRelative` | `ui_schema::translator_relative` | yes |
+| `ValidatorOutput` | `ui_schema::ValidatorOutput` | yes |
+| `walkBranch` | `ui_schema::walk_branch` | yes |
 
 ## `@ui-schema/json-schema`
 
@@ -66,8 +66,8 @@
 | `arrayItemsValidator` | `json_schema::array_items_validator()` | yes |
 | `arrayUniqueValidator` | `json_schema::array_unique_validator()` | yes |
 | `checkValueExists` | `json_schema::check_value_exists` | yes |
-| `createRegister` | `json_schema::create_register` | Value (the reader left no type for this position) |
-| `emailValidator` | `json_schema::email_validator()` | Value (a module-level value of any (no Rust type yet)) |
+| `createRegister` | `json_schema::create_register` | yes |
+| `emailValidator` | `json_schema::email_validator()` | yes |
 | `ERROR_ADDITIONAL_ITEMS` | `json_schema::ERROR_ADDITIONAL_ITEMS` | yes |
 | `ERROR_ADDITIONAL_PROPERTIES` | `json_schema::ERROR_ADDITIONAL_PROPERTIES` | yes |
 | `ERROR_CONST_MISMATCH` | `json_schema::ERROR_CONST_MISMATCH` | yes |
@@ -86,7 +86,7 @@
 | `ERROR_WRONG_TYPE` | `json_schema::ERROR_WRONG_TYPE` | yes |
 | `findLeastCommonMultiple` | `json_schema::find_least_common_multiple` | yes |
 | `getValueType` | `json_schema::get_value_type` | yes |
-| `InheritKeywords` | `json_schema::inherit_keywords` | Value (Partial not read as a type yet) |
+| `InheritKeywords` | `json_schema::inherit_keywords` | yes |
 | `makeParams` | `json_schema::make_params` | yes |
 | `mergeSchemas` | `json_schema::merge_schemas` | yes |
 | `newMockState` | `json_schema::new_mock_state` | yes |
@@ -99,21 +99,21 @@
 | `SortPlugin` | `json_schema::sort_plugin()` | yes |
 | `standardValidators` | `json_schema::standard_validators()` | yes |
 | `validateConst` | `json_schema::validate_const` | yes |
-| `validateContains` | `json_schema::validate_contains` | Value (a union of struct | list | map | value) |
+| `validateContains` | `json_schema::validate_contains` | yes |
 | `validateEmail` | `json_schema::validate_email` | yes |
 | `validateEnum` | `json_schema::validate_enum` | yes |
-| `validateItems` | `json_schema::validate_items` | Value (a union of struct | list | map | value) |
-| `validateItemsAgainstSchema` | `json_schema::validate_items_against_schema` | Value (a union of struct | list | map | value) |
-| `validateMinMaxArray` | `json_schema::validate_min_max_array` | Value (a union of struct | list | map | value) |
-| `validateMinMaxNumber` | `json_schema::validate_min_max_number` | Value (a union of struct | list | map | value) |
-| `validateMinMaxObject` | `json_schema::validate_min_max_object` | Value (a union of struct | list | map | value) |
-| `validateMinMaxString` | `json_schema::validate_min_max_string` | Value (a union of struct | list | map | value) |
+| `validateItems` | `json_schema::validate_items` | yes |
+| `validateItemsAgainstSchema` | `json_schema::validate_items_against_schema` | yes |
+| `validateMinMaxArray` | `json_schema::validate_min_max_array` | yes |
+| `validateMinMaxNumber` | `json_schema::validate_min_max_number` | yes |
+| `validateMinMaxObject` | `json_schema::validate_min_max_object` | yes |
+| `validateMinMaxString` | `json_schema::validate_min_max_string` | yes |
 | `validateMultipleOf` | `json_schema::validate_multiple_of` | yes |
-| `validateObject` | `json_schema::validate_object` | Value (a union of struct | list | map | value) |
-| `validateOneOf` | `json_schema::validate_one_of` | Value (a union of struct | list | map | value) |
+| `validateObject` | `json_schema::validate_object` | yes |
+| `validateOneOf` | `json_schema::validate_one_of` | yes |
 | `validatePattern` | `json_schema::validate_pattern` | yes |
 | `validateType` | `json_schema::validate_type` | yes |
 | `validateTypes` | `json_schema::validate_types` | yes |
-| `validateUniqueItems` | `json_schema::validate_unique_items` | Value (a union of struct | list | map | value) |
+| `validateUniqueItems` | `json_schema::validate_unique_items` | yes |
 | `Validator` | `json_schema::validator` | yes |
 | `validatorPlugin` | `json_schema::validator_plugin()` | yes |

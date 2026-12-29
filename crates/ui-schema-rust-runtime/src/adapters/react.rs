@@ -11,6 +11,17 @@ use std::rc::Rc;
 
 const ELEMENT: &str = "ao.element";
 const FRAGMENT: &str = "ao.fragment";
+// render.strict (StrictMode): children in place; an effect mounting under it runs, cleans up and runs again, as
+// React's development build replays it
+const STRICT: &str = "ao.strict";
+// render.keep-hidden (Activity): children keep their state; while mode is "hidden" nothing draws and their effects
+// are cleaned up, then run again when shown
+const ACTIVITY: &str = "ao.activity";
+// node.portal (createPortal): children kept at their place in the component tree (state, context and events go up
+// through it) and drawn in a region another part owns, the container (adapters/egui.rs portal host)
+pub(crate) const PORTAL: &str = "ao.portal";
+// a subtree drawn by nothing (an Activity while hidden)
+pub(crate) const HIDDEN: &str = "ao.hidden";
 
 thread_local! {
     // hook slots by the component's place in the tree; the place and slot being rendered now
@@ -36,6 +47,16 @@ thread_local! {
     static DIRTY: Cell<bool> = Cell::new(false);
     static NEXT_CONTEXT: Cell<u32> = Cell::new(0);
     static NEXT_ID: Cell<u32> = Cell::new(0);
+    // places under a StrictMode element and under a hidden Activity, this pass
+    static STRICT_AT: RefCell<Vec<String>> = RefCell::new(vec![]);
+    static HIDDEN_AT: RefCell<Vec<String>> = RefCell::new(vec![]);
+    // Activities hidden at some point and not yet shown again: shown, their subtree renders again (no reuse), so
+    // every effect waiting under it is queued
+    static WAS_HIDDEN: RefCell<std::collections::BTreeSet<String>> = RefCell::new(Default::default());
+}
+/// whether a place lies at or under one of these places ("<p>", "<p>/...", "<p>:...")
+fn under(places: &[String], path: &str) -> bool {
+    places.iter().any(|p| path == p || (path.starts_with(p.as_str()) && matches!(path.as_bytes()[p.len()], b'/' | b':')))
 }
 
 fn tag_of(v: &V) -> Option<Rc<str>> { if let V::Obj(o) = v { o.borrow().get("$$typeof").and_then(|t| if let V::Str(t) = t { Some(t) } else { None }) } else { None } }
@@ -51,7 +72,7 @@ pub fn element(args: &[V]) -> R {
     if kids.len() == 1 { props.set("children", kids[0].clone()); } else if kids.len() > 1 { props.set("children", arr(kids.to_vec())); }
     // a component's default props fill what the element leaves undefined
     if let V::Obj(_) | V::Func(_) = ty { if let Ok(d @ V::Obj(_)) = member(&ty, &s("defaultProps")) { if let V::Obj(d) = &d { let d = d.borrow(); for (k, x) in d.keys.iter().zip(&d.vals) { if matches!(props.get(k), None | Some(V::Undef)) { props.set(k, x.clone()); } } } } }
-    Ok(obj(vec![("$$typeof", s(ELEMENT)), ("type", ty), ("key", key), ("ref", rf), ("props", V::Obj(Rc::new(RefCell::new(props))))]))
+    Ok(obj(vec![("$$typeof", s(ELEMENT)), ("type", ty), ("key", key), ("ref", rf), ("props", V::Obj(Rc::new(crate::rt::Marked::new(props))))]))
 }
 
 /// createElement with props the writer knows by literal key (no props object built and read back):
@@ -62,7 +83,7 @@ pub fn element_lit(ty: V, lit: &[(&'static str, V)], kids: &[V]) -> R {
     for (k, x) in lit { match *k { "key" => key = if matches!(x, V::Undef) { V::Null } else { s(&to_str(x)?) }, "ref" => rf = x.clone(), _ => props.set(k, x.clone()) } }
     if kids.len() == 1 { props.set("children", kids[0].clone()); } else if kids.len() > 1 { props.set("children", arr(kids.to_vec())); }
     if let V::Obj(_) | V::Func(_) = ty { if let Ok(d @ V::Obj(_)) = member(&ty, &s("defaultProps")) { if let V::Obj(d) = &d { let d = d.borrow(); for (k, x) in d.keys.iter().zip(&d.vals) { if matches!(props.get(k), None | Some(V::Undef)) { props.set(k, x.clone()); } } } } }
-    Ok(obj(vec![("$$typeof", s(ELEMENT)), ("type", ty), ("key", key), ("ref", rf), ("props", V::Obj(Rc::new(RefCell::new(props))))]))
+    Ok(obj(vec![("$$typeof", s(ELEMENT)), ("type", ty), ("key", key), ("ref", rf), ("props", V::Obj(Rc::new(crate::rt::Marked::new(props))))]))
 }
 
 /// the react and framework ports this runtime fills (None: not one of them)
@@ -81,17 +102,84 @@ pub fn port(id: &str, args: &[V]) -> Option<R> {
         "react.useRef" => slot(|| Ok(obj(vec![("current", a(0))]))),
         "react.useMemo" => use_memo(&a(0), &a(1)),
         "react.useCallback" => { let f = a(0); use_memo(&native(move |_| Ok(f.clone())), &a(1)) }
-        "react.useEffect" | "react.useLayoutEffect" => use_effect(a(0), a(1)),
+        "react.useEffect" => use_effect(a(0), a(1)),
+        "react.useLayoutEffect" => use_layout_effect(a(0), a(1)),
         "react.useContext" => Ok(use_context(&a(0))),
         // one id per hook for its life, unique among every component's (React's ":r<n>:" form)
         "react.useId" => slot(|| Ok(s(&format!(":r{}:", NEXT_ID.with(|c| { let n = c.get(); c.set(n + 1); n }))))),
         "react.useDebugValue" => Ok(V::Undef),
+        "react.useImperativeHandle" => use_imperative_handle(a(0), a(1), a(2)),
+        "react-dom.createPortal" | "ReactDOM.createPortal" | "React-dom.createPortal" => portal(args),
+        "react.value.StrictMode" | "react.StrictMode" => Ok(s(STRICT)),
+        "react.value.Activity" | "react.Activity" | "react.value.unstable_Activity" => Ok(s(ACTIVITY)),
+        "react.value.version" | "react.version" => Ok(s(VERSION)),
         "react.createContext" => Ok(create_context(a(0))),
         "react.memo" => Ok(obj(vec![("$$typeof", s("ao.memo")), ("type", a(0)), ("compare", a(1))])),
         "react.forwardRef" => Ok(obj(vec![("$$typeof", s("ao.forward_ref")), ("render", a(0))])),
         x if x.starts_with("react.value.") => { let id = format!("react.{}", &x[12..]); native(move |args| port(&id, args).unwrap_or_else(|| Err(type_error(&format!("{} is not a function", id))))) }.into_ok(),
         _ => return None,
     })
+}
+// ---- hooks called straight from the model: the react-egui pair's rows lowered with a call (react-slices.json), with no
+// port lookup. Each answers as its port does, outside a component too (React has no dispatcher then)
+fn in_component(hook: &str) -> Result<(), V> {
+    if AT.with(|t| t.borrow().is_empty()) { return Err(type_error(&format!("Cannot read properties of null (reading '{hook}')"))); }
+    Ok(())
+}
+/// state.cell (useState)
+pub fn state_cell(args: &[V]) -> R { in_component("useState")?; use_state(arg(args, 0)) }
+/// state.context (useContext)
+pub fn context_read(args: &[V]) -> R { in_component("useContext")?; Ok(use_context(&arg(args, 0))) }
+/// state.derived (useMemo)
+pub fn derived(args: &[V]) -> R { in_component("useMemo")?; use_memo(&arg(args, 0), &arg(args, 1)) }
+/// state.derived of a function (useCallback)
+pub fn derived_fn(args: &[V]) -> R { in_component("useCallback")?; let f = arg(args, 0); use_memo(&native(move |_| Ok(f.clone())), &arg(args, 1)) }
+/// state.ref (useRef)
+pub fn ref_cell(args: &[V]) -> R { in_component("useRef")?; let x = arg(args, 0); slot(|| Ok(obj(vec![("current", x)]))) }
+/// effects.after (useEffect) and effects.layout (useLayoutEffect): both run after the render that queued them
+pub fn effect(args: &[V]) -> R { in_component("useEffect")?; use_effect(arg(args, 0), arg(args, 1)) }
+pub fn layout_effect(args: &[V]) -> R { in_component("useLayoutEffect")?; use_layout_effect(arg(args, 0), arg(args, 1)) }
+/// state.reducer (useReducer)
+pub fn reducer_cell(args: &[V]) -> R { in_component("useReducer")?; use_reducer(arg(args, 0), arg(args, 1), arg(args, 2)) }
+/// state.id (useId): one id per place for its life, unique among every component's (React's ":r<n>:" form, which the
+/// markup it names is held to)
+pub fn state_id(_: &[V]) -> R { in_component("useId")?; slot(|| Ok(s(&format!(":r{}:", NEXT_ID.with(|c| { let n = c.get(); c.set(n + 1); n }))))) }
+/// state.context (createContext): a value a subtree reads under its provider
+pub fn context_new(args: &[V]) -> R { Ok(create_context(arg(args, 0))) }
+/// render.reuse (memo): a component kept while its inputs compare the same
+pub fn reuse(args: &[V]) -> R { Ok(obj(vec![("$$typeof", s("ao.memo")), ("type", arg(args, 0)), ("compare", arg(args, 1))])) }
+/// node.group (Fragment) read as a value: the group marker the tree flattens
+pub fn group(_: &[V]) -> R { Ok(s(FRAGMENT)) }
+/// state.handle (useImperativeHandle): the object create() makes is what the ref holds, set after commit and cleared
+/// when its dependencies change or the component goes
+pub fn imperative_handle(args: &[V]) -> R { in_component("useImperativeHandle")?; use_imperative_handle(arg(args, 0), arg(args, 1), arg(args, 2)) }
+/// component.forward-ref (forwardRef): a component that receives its ref as a second argument
+pub fn forward_ref(args: &[V]) -> R { Ok(obj(vec![("$$typeof", s("ao.forward_ref")), ("render", arg(args, 0))])) }
+/// node.portal (createPortal): children drawn in a container's region, kept at their place in the tree
+pub fn portal(args: &[V]) -> R {
+    let key = arg(args, 2);
+    element(&[s(PORTAL), obj(vec![("key", if matches!(key, V::Undef) { V::Null } else { key }), ("container", arg(args, 1))]), arg(args, 0)])
+}
+/// render.strict (StrictMode) and render.keep-hidden (Activity) read as values: their element types
+pub fn strict(_: &[V]) -> R { Ok(s(STRICT)) }
+pub fn activity(_: &[V]) -> R { Ok(s(ACTIVITY)) }
+/// lib.version: the version of the source framework the code was written against (code that checks it takes the
+/// branch for that version)
+const VERSION: &str = "19.1.1";
+pub fn framework_version(_: &[V]) -> R { Ok(s(VERSION)) }
+/// state.debug-label (useDebugValue): a label for developer tools; nothing to draw
+pub fn debug_label(_: &[V]) -> R { Ok(V::Undef) }
+fn set_ref(rf: &V, x: V) -> Result<(), V> {
+    match rf { V::Func(_) => { call(rf, &[x])?; } V::Obj(_) => { put(rf, &s("current"), x)?; } _ => {} }
+    Ok(())
+}
+fn use_imperative_handle(rf: V, create: V, deps: V) -> R {
+    let run = native(move |_| {
+        set_ref(&rf, call(&create, &[])?)?;
+        let rf = rf.clone();
+        Ok(native(move |_| { set_ref(&rf, V::Null)?; Ok(V::Undef) }))
+    });
+    use_effect(run, deps)
 }
 trait IntoOk { fn into_ok(self) -> R; }
 impl IntoOk for V { fn into_ok(self) -> R { Ok(self) } }
@@ -130,7 +218,7 @@ fn queue(cell: &V, path: &str, update: V) -> Result<(), V> {
     if rendering(path) { AGAIN.with(|a| a.set(true)); }
     else { LANES.with(|l| { if let Some(e) = l.borrow_mut().get_mut(path) { e.0 = true; if e.1.is_some() { e.1 = Some(true); } } }); }
     // outside a render: this component is the one that changed (egui.rs may render it alone); during one, all again
-    if rendering(path) { DIRTY.with(|d| d.set(true)); OWNER.with(|p| p.take()); } else { mark_owner(path); }
+    if rendering(path) { DIRTY.with(|d| d.set(true)); OWNER.with(|p| p.take()); } else { mark_owner(path); if several_roots() && AT.with(|t| t.borrow().is_empty()) { STRAY.with(|e| e.set(e.get() + 1)); ACTIVE_EPOCH.with(|e| e.set(STRAY.with(|s| s.get()))); } }
     Ok(())
 }
 fn rendering(path: &str) -> bool { AT.with(|t| t.borrow().last().map(|(p, _)| p == path).unwrap_or(false)) }
@@ -138,13 +226,45 @@ fn rendering(path: &str) -> bool { AT.with(|t| t.borrow().last().map(|(p, _)| p 
 fn drain(cell: &V, step: &dyn Fn(&V, &V) -> R) -> Result<(), V> {
     let q = match field(cell, "queue") { V::Arr(xs) => std::mem::take(&mut *xs.borrow_mut()), _ => return Ok(()) };
     if q.is_empty() { return Ok(()); }
-    let mut v = field(cell, "value");
+    let mut v = cell_value(cell);
     for u in q { v = if truthy(&member(&u, &n(1.0))?) { member(&u, &n(2.0))? } else { step(&v, &member(&u, &n(0.0))?)? }; }
+    cell_put(cell, v)
+}
+// ---- state.cell lowered to egui (react-slices.json, slice state, useState): inside an egui frame a scalar state value
+// lives in egui's Memory under its place's Id ("mem": the place's key); otherwise, and for other values, in the slot
+fn cell_value(cell: &V) -> V {
+    #[cfg(feature = "ui-egui")]
+    if let V::Str(key) = field(cell, "mem") { if let Some(v) = super::state_egui::get(&key) { return v; } }
+    field(cell, "value")
+}
+fn cell_put(cell: &V, v: V) -> Result<(), V> {
+    #[cfg(feature = "ui-egui")]
+    if let V::Str(key) = field(cell, "mem") {
+        if super::state_egui::put(&key, &v) { return Ok(()); }
+        put(cell, &s("mem"), V::Undef)?;
+    }
     put(cell, &s("value"), v)
+}
+/// a new state cell: in egui's Memory when a frame is drawing and the value is a scalar
+fn new_cell(v: V) -> R {
+    #[cfg(feature = "ui-egui")]
+    {
+        let (path, i) = here();
+        // named with its tree: two trees of one shape have cells at the same place (several roots, enter_root)
+        let key = format!("{}|{path}#{}", active_root(), i.saturating_sub(1));
+        if super::state_egui::keep(&key, &v) { return Ok(obj(vec![("mem", s(&key))])); }
+    }
+    Ok(obj(vec![("value", v)]))
+}
+/// a slot whose component is gone: its egui cell goes too
+fn drop_slot(x: &V) {
+    #[cfg(feature = "ui-egui")]
+    if let V::Str(key) = field(x, "mem") { super::state_egui::drop_cell(&key); }
+    let _ = x;
 }
 fn basic_state(state: &V, action: &V) -> R { match action { f @ V::Func(_) => call(f, &[state.clone()]), x => Ok(x.clone()) } }
 fn use_state(init: V) -> R {
-    let cell = slot(|| { let v = if matches!(init, V::Func(_)) { call(&init, &[])? } else { init.clone() }; Ok(obj(vec![("value", v)])) })?;
+    let cell = slot(|| { let v = if matches!(init, V::Func(_)) { call(&init, &[])? } else { init.clone() }; new_cell(v) })?;
     drain(&cell, &basic_state)?;
     // the setter is one value for the slot's life (React keeps it the same), made once beside the value
     if field(&cell, "set").is_undefined_v() {
@@ -157,7 +277,7 @@ fn use_state(init: V) -> R {
             let action = arg(args, 0);
             let idle = !rendering(&path) && LANES.with(|l| l.borrow().get(&path).map_or(true, |(c, a)| !c && *a != Some(true))) && !matches!(field(&c2, "queue"), V::Arr(ref q) if !q.borrow().is_empty());
             if idle {
-                let old = field(&c2, "value");
+                let old = cell_value(&c2);
                 let new = basic_state(&old, &action)?;
                 if same_value(&old, &new) { return Ok(V::Undef); }
                 return queue(&c2, &path, arr(vec![action, V::Bool(true), new])).map(|_| V::Undef);
@@ -166,7 +286,7 @@ fn use_state(init: V) -> R {
         });
         put(&cell, &s("set"), set)?;
     }
-    Ok(arr(vec![field(&cell, "value"), field(&cell, "set")]))
+    Ok(arr(vec![cell_value(&cell), field(&cell, "set")]))
 }
 fn use_reducer(reducer: V, init: V, init_fn: V) -> R {
     let cell = slot(|| { let v = if matches!(init_fn, V::Func(_)) { call(&init_fn, &[init.clone()])? } else { init.clone() }; Ok(obj(vec![("value", v)])) })?;
@@ -194,12 +314,16 @@ fn use_memo(f: &V, deps: &V) -> R {
     }
     Ok(field(&cell, "value"))
 }
-fn use_effect(f: V, deps: V) -> R {
+fn use_effect(f: V, deps: V) -> R { queue_effect(f, deps, false) }
+/// effect.after-layout: runs with the layout effects of the commit, every one of them (and their cleanups) before any
+/// after-commit effect, as React's commit does
+fn use_layout_effect(f: V, deps: V) -> R { queue_effect(f, deps, true) }
+fn queue_effect(f: V, deps: V, layout: bool) -> R {
     let cell = slot(|| Ok(obj(vec![])))?;
     if field(&cell, "ran").is_undefined_v() || deps_changed(&field(&cell, "deps"), &deps) {
         put(&cell, &s("deps"), deps)?;
         let (path, i) = here();
-        EFFECTS.with(|e| e.borrow_mut().push((path, i.saturating_sub(1), obj(vec![("run", f), ("cell", cell.clone())]))));
+        EFFECTS.with(|e| e.borrow_mut().push((path, i.saturating_sub(1), obj(vec![("run", f), ("cell", cell.clone()), ("layout", V::Bool(layout))]))));
     }
     Ok(V::Undef)
 }
@@ -230,7 +354,22 @@ impl UndefV for V { fn is_undefined_v(&self) -> bool { matches!(self, V::Undef) 
 // ---- rendering ----------------------------------------------------------------------------------------------------
 /// a rendered host node: text, or a tag with its props (children rendered into `kids`)
 #[derive(Clone)]
-pub enum Node { Text(String), Tag { tag: String, props: Vec<(String, V)>, kids: Vec<Node> } }
+pub enum Node { Text(String), Tag { tag: String, props: Vec<(String, V)>, kids: Kids } }
+/// a tag's children, shared: a reused component hands its drawn nodes on by a count, not a copy, and a change to them
+/// copies only the level it changes (copy on write), so a tree that shares them still reads as its own
+#[derive(Clone, Default)]
+pub struct Kids(Rc<Vec<Node>>);
+impl std::ops::Deref for Kids { type Target = Vec<Node>; fn deref(&self) -> &Vec<Node> { &self.0 } }
+impl std::ops::DerefMut for Kids { fn deref_mut(&mut self) -> &mut Vec<Node> { Rc::make_mut(&mut self.0) } }
+impl From<Vec<Node>> for Kids { fn from(v: Vec<Node>) -> Self { Kids(Rc::new(v)) } }
+impl<'a> IntoIterator for &'a Kids { type Item = &'a Node; type IntoIter = std::slice::Iter<'a, Node>; fn into_iter(self) -> Self::IntoIter { self.0.iter() } }
+impl Kids {
+    /// the children as an owned list: taken when this tree is their only holder, else copied
+    /// the shared list itself: the egui adapter remembers what it worked out from a list by the list, held weakly (a
+    /// change then goes to a new list: make_mut moves a list off its weak holders)
+    pub(crate) fn shared(&self) -> &Rc<Vec<Node>> { &self.0 }
+    pub fn into_vec(self) -> Vec<Node> { Rc::try_unwrap(self.0).unwrap_or_else(|rc| (*rc).clone()) }
+}
 // A mounted leaf owns exactly one host node and no descendant hooks or refs.
 // Store locations with the egui snapshot so paths never outlive their tree.
 pub(crate) struct Leaf {
@@ -315,7 +454,7 @@ fn render_node(v: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Res
 fn host_element(here: &str, tag: &str) -> V {
     thread_local! { static ELEMENTS: RefCell<crate::adapters::reads::FxMap<String, V>> = RefCell::new(Default::default()); }
     ELEMENTS.with(|m| m.borrow_mut().entry(here.to_string()).or_insert_with(|| {
-        let kids = Rc::new(RefCell::new(Vec::new()));
+        let kids = Rc::new(crate::rt::Marked::new(Vec::new()));
         let k2 = kids.clone();
         obj(vec![("tagName", s(&tag.to_uppercase())), ("__children", V::Arr(kids)), ("append", native(move |a| { k2.borrow_mut().extend(a.iter().cloned()); Ok(V::Undef) }))])
     }).clone())
@@ -325,7 +464,7 @@ fn with_ref(props: &V, rf: &V) -> V {
     if !matches!(rf, V::Obj(_) | V::Func(_)) { return props.clone(); }
     let V::Obj(o) = props else { return props.clone() };
     let mut c = Obj::default(); { let o = o.borrow(); c.keys = o.keys.clone(); c.vals = o.vals.clone(); } c.set("ref", rf.clone());
-    V::Obj(Rc::new(RefCell::new(c)))
+    V::Obj(Rc::new(crate::rt::Marked::new(c)))
 }
 fn type_name(ty: &V) -> String { match ty { V::Str(t) => t.to_string(), V::Func(f) => match &**f { Func::Proc { name, .. } if !name.is_empty() => name.clone(), _ => format!("fn{:x}", Rc::as_ptr(f) as *const u8 as usize) }, _ => tag_of(ty).as_deref().unwrap_or("?").to_owned() } }
 // A shared reducer may rebuild the parent while only one memoized field's
@@ -536,6 +675,24 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track
     if !matches!(ty, V::Str(_)) { track.boundaries += 1; }
     match ty {
         V::Str(t) if &**t == FRAGMENT => render_node(&field(props, "children"), here, out, track),
+        V::Str(t) if &**t == STRICT => {
+            STRICT_AT.with(|p| p.borrow_mut().push(here.to_string()));
+            render_node(&field(props, "children"), here, out, track)
+        }
+        V::Str(t) if &**t == ACTIVITY => {
+            if to_str(&field(props, "mode")).ok().as_deref() != Some("hidden") {
+                if WAS_HIDDEN.with(|w| w.borrow_mut().remove(here)) { drop_subs_under(here); }
+                return render_node(&field(props, "children"), here, out, track);
+            }
+            WAS_HIDDEN.with(|w| w.borrow_mut().insert(here.to_string()));
+            // hidden: effects under it clean up once and wait (use_effect queues them again, run when shown)
+            hide_effects_under(here)?;
+            HIDDEN_AT.with(|p| p.borrow_mut().push(here.to_string()));
+            let mut kids = vec![];
+            render_node(&field(props, "children"), here, &mut kids, track)?;
+            out.push(Node::Tag { tag: HIDDEN.into(), props: vec![], kids: kids.into() });
+            Ok(())
+        }
         V::Str(t) => {
             let mut kids = vec![];
             if track.enabled { track.parents.push(out.len()); }
@@ -559,7 +716,7 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track
                 ps.push(("ref".into(),rf.clone()));
                 ps.push(("$$aoPlace".into(),s(here)));
             }
-            out.push(Node::Tag { tag: t.to_string(), props: ps, kids }); Ok(())
+            out.push(Node::Tag { tag: t.to_string(), props: ps, kids: kids.into() }); Ok(())
         }
         // React 19 hands a function component its ref as a prop (MUI's components put it on their root element)
         V::Func(_) => {
@@ -654,14 +811,14 @@ fn render_class(c: &Rc<Class>, props: &V) -> Result<(V, V), V> {
                 let mut next = Obj::default();
                 if let V::Obj(o) = &old { let o = o.borrow(); for (k, x) in o.keys.iter().zip(&o.vals) { next.set(k, x.clone()); } }
                 let p = p.borrow(); for (k, x) in p.keys.iter().zip(&p.vals) { next.set(k, x.clone()); }
-                put(&me, &s("state"), V::Obj(Rc::new(RefCell::new(next))))?;
+                put(&me, &s("state"), V::Obj(Rc::new(crate::rt::Marked::new(next))))?;
                 invalidate();
             }
             if let f @ V::Func(_) = arg(args, 1) { call(&f, &[])?; }
             Ok(V::Undef)
         }))?;
-        let me = inst.clone();
-        put(&inst, &s("forceUpdate"), native(move |_| { let _ = &me; invalidate(); Ok(V::Undef) }))?;
+        // holds nothing of the instance: a function on it that held it would keep it (and all it reaches) forever
+        put(&inst, &s("forceUpdate"), native(move |_| { invalidate(); Ok(V::Undef) }))?;
         inst
     } else { made };
     put(&inst, &s("props"), props.clone())?;
@@ -772,43 +929,80 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
                 fn roll(h: u64, b: u8) -> u64 { (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3) }
                 let whole = |k: &str| k.bytes().fold(0xcbf2_9ce4_8422_2325u64, roll);
                 let kept_h: crate::adapters::reads::FxSet<u64> = kept.iter().map(|k| whole(k)).collect();
-                // where a path's reused-subtree prefix ends (the separator after it), if it has one
-                let kept_at = |k: &str| -> Option<usize> {
-                    if kept_h.is_empty() { return None; }
+                // one pass over a path: where its reused-subtree prefix ends (the separator after it), or that it is a
+                // reused subtree itself, or else its whole hash (the same hash SEEN keeps), so no path is hashed twice
+                let at = |k: &str| -> At {
+                    if kept_h.is_empty() { return At::Other(path_hash(k)); }
                     let mut h = 0xcbf2_9ce4_8422_2325u64;
-                    for (i, b) in k.bytes().enumerate() { if (b == b'/' || b == b':') && kept_h.contains(&h) { return Some(i); } h = roll(h, b); }
-                    if kept_h.contains(&h) { Some(k.len()) } else { None }
+                    for (i, b) in k.bytes().enumerate() { if (b == b'/' || b == b':') && kept_h.contains(&h) { return At::Inside(i); } h = roll(h, b); }
+                    if kept_h.contains(&h) { At::Kept } else { At::Other(h) }
                 };
-                let seen = |k: &str| seen.contains(&path_hash(k));
-                let stale = HANDLES.with(|h| sweep(&h.borrow(), &seen, &kept_at));
-                let gone = SLOTS.with(|m| sweep(&m.borrow(), &seen, &kept_at));
+                let seen = |h: u64| seen.contains(&h);
+                let stale = HANDLES.with(|h| sweep(&h.borrow(), &seen, &at));
+                let gone = SLOTS.with(|m| sweep(&m.borrow(), &seen, &at));
                 (stale, gone)
             });
             for k in stale { if let Some((_,rf))=HANDLES.with(|h| h.borrow_mut().remove(&k)) { detach(&rf)?; } }
-            for p in gone { LANES.with(|l| l.borrow_mut().remove(&p)); if let Some(xs) = SLOTS.with(|m| m.borrow_mut().remove(&p)) { for x in xs { if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } } }
+            for p in gone { LANES.with(|l| l.borrow_mut().remove(&p)); if let Some(xs) = SLOTS.with(|m| m.borrow_mut().remove(&p)) { for x in xs { drop_slot(&x); if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } } }
         }
             let effects = post_order(EFFECTS.with(|e| std::mem::take(&mut *e.borrow_mut())));
+            let (strict_at, hidden_at) = (STRICT_AT.with(|p| std::mem::take(&mut *p.borrow_mut())), HIDDEN_AT.with(|p| std::mem::take(&mut *p.borrow_mut())));
+            // an effect under a hidden Activity waits until it is shown (its cell stays unran, so it is queued again)
+            let effects: Vec<_> = if hidden_at.is_empty() { effects } else { effects.into_iter().filter(|(p, _, e)| { let keep = !under(&hidden_at, p); if !keep { let _ = put(&field(e, "cell"), &s("ran"), V::Undef); } keep }).collect() };
+        // layout effects first (all their cleanups, then their runs), then the after-commit ones
+        let (layout, passive): (Vec<_>, Vec<_>) = effects.into_iter().partition(|(_, _, e)| matches!(field(e, "layout"), V::Bool(true)));
+        for effects in [layout, passive] {
         for (_, _, e) in &effects { let cell = field(e, "cell"); if let f @ V::Func(_) = field(&cell, "cleanup") { call(&f, &[])?; } }
-        for (_, _, e) in &effects { let cell = field(e, "cell"); let r = call(&field(e, "run"), &[])?; put(&cell, &s("cleanup"), r)?; put(&cell, &s("ran"), V::Bool(true))?; }
+        for (p, _, e) in &effects {
+            let cell = field(e, "cell");
+            let first = field(&cell, "ran").is_undefined_v();
+            let mut r = call(&field(e, "run"), &[])?;
+            // StrictMode replays a mounting effect: cleanup, then run again
+            if first && !strict_at.is_empty() && under(&strict_at, p) { if let f @ V::Func(_) = &r { call(f, &[])?; } r = call(&field(e, "run"), &[])?; }
+            put(&cell, &s("cleanup"), r)?; put(&cell, &s("ran"), V::Bool(true))?;
+        }
+        }
             if !DIRTY.with(|d| d.get()) { return Ok(out); }
         if track.enabled { last = Some(out.clone()); }
     }
     Err(error("Error", "Too many re-renders. React limits the number of renders to prevent an infinite loop."))
 }
 
+/// an Activity turning hidden: every effect mounted under it cleans up once and is marked unran
+fn hide_effects_under(here: &str) -> Result<(), V> {
+    let place = [here.to_string()];
+    let cells: Vec<V> = SLOTS.with(|m| m.borrow().iter().filter(|(k, _)| under(&place, k)).flat_map(|(_, xs)| xs.clone()).collect());
+    for c in cells {
+        if field(&c, "ran").is_undefined_v() { continue; }
+        if let V::Bool(true) = field(&c, "ran") {
+            if let f @ V::Func(_) = field(&c, "cleanup") { call(&f, &[])?; }
+            put(&c, &s("cleanup"), V::Undef)?; put(&c, &s("ran"), V::Undef)?;
+        }
+    }
+    Ok(())
+}
 fn path_hash(p: &str) -> u64 { p.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3)) }
+/// where a table's path stands against this pass's reused subtrees
+enum At { Inside(usize), Kept, Other(u64) }
 /// the paths of a table not rendered this pass: a path under a reused subtree is kept, and the whole run of paths
 /// under it ("<subtree>/..." or "<subtree>:...") is stepped over at once
-fn sweep<T>(m: &std::collections::BTreeMap<String, T>, seen: &dyn Fn(&str) -> bool, kept_at: &dyn Fn(&str) -> Option<usize>) -> Vec<String> {
-    use std::ops::Bound::{Excluded, Included, Unbounded};
+fn sweep<T>(m: &std::collections::BTreeMap<String, T>, seen: &dyn Fn(u64) -> bool, at: &dyn Fn(&str) -> At) -> Vec<String> {
+    use std::ops::Bound::{Included, Unbounded};
     let (mut out, mut from): (Vec<String>, std::ops::Bound<String>) = (vec![], Unbounded);
-    loop {
-        let Some(k) = m.range::<String, _>((from.clone(), Unbounded)).next().map(|(k, _)| k) else { break };
-        if kept_at(k) == Some(k.len()) { from = Excluded(k.clone()); continue; }
-        if let Some(i) = kept_at(k) {
-            // everything starting "<prefix><sep>" sorts below "<prefix><sep + 1>"
-            let mut next = k[..i].to_string(); next.push((k.as_bytes()[i] + 1) as char); from = Included(next);
-        } else { if !seen(k) { out.push(k.clone()); } from = Excluded(k.clone()); }
+    // one walk in order; the table is searched again only to step over a reused subtree's run of paths
+    'seek: loop {
+        for (k, _) in m.range::<String, _>((from, Unbounded)) {
+            match at(k) {
+                At::Kept => {}
+                At::Inside(i) => {
+                    // everything starting "<prefix><sep>" sorts below "<prefix><sep + 1>"
+                    let mut next = k[..i].to_string(); next.push((k.as_bytes()[i] + 1) as char); from = Included(next);
+                    continue 'seek;
+                }
+                At::Other(h) => if !seen(h) { out.push(k.clone()); },
+            }
+        }
+        break;
     }
     out
 }
@@ -894,20 +1088,26 @@ pub fn unmount() -> Result<(), V> {
     { super::egui::reset_tree(); super::dnd_egui::reset(); }
     super::dnd::reset();
     EFFECTS.with(|q| q.borrow_mut().clear());
+    WAS_HIDDEN.with(|w| w.borrow_mut().clear());
     LANES.with(|l| l.borrow_mut().clear());
+    SUBS.with(|x| x.borrow_mut().clear()); OLD_SUBS.with(|x| x.borrow_mut().clear()); KEPT.with(|x| x.borrow_mut().clear());
+    CHANGED.with(|x| x.borrow_mut().clear()); CHANGED_NOW.with(|x| x.borrow_mut().clear()); SEEN.with(|x| x.borrow_mut().clear());
+    CTX_READS.with(|x| x.borrow_mut().clear()); DEFAULTS.with(|x| x.borrow_mut().clear());
+    OWNER.with(|x| x.take()); DIRTY.with(|x| x.set(false)); ALL_CHANGED.with(|x| x.set(true)); ALL_NOW.with(|x| x.set(true));
     let mut result = Ok(());
     let all = SLOTS.with(|m| std::mem::take(&mut *m.borrow_mut()));
     for (_,rf) in HANDLES.with(|h| std::mem::take(&mut *h.borrow_mut())).into_values() {
         result = result.and(detach(&rf));
     }
     for x in all.into_values().flatten() {
+        drop_slot(&x);
         if let f @ V::Func(_) = field(&x, "cleanup") {
             result = result.and(call(&f, &[]).map(|_| ()));
         }
     }
     result
 }
-pub fn render_markup(root: &V) -> R { let nodes = render_with(root, false)?; SLOTS.with(|m| m.borrow_mut().clear()); LANES.with(|l| l.borrow_mut().clear()); Ok(s(&markup(&nodes)?)) }
+pub fn render_markup(root: &V) -> R { let nodes = render_with(root, false)?; SLOTS.with(|m| { for x in m.borrow().values().flatten() { drop_slot(x); } m.borrow_mut().clear() }); LANES.with(|l| l.borrow_mut().clear()); Ok(s(&markup(&nodes)?)) }
 
 thread_local! {
     // a host element's handle per place in the tree (one value for the element's life, as a DOM node is), and the
@@ -957,4 +1157,113 @@ fn detach(rf:&V)->Result<(),V> {
         _ => {}
     }
     Ok(())
+}
+
+// ---- several roots: each mounted tree keeps its own state, as several createRoot calls do in React ----------------
+// A program may draw more than one tree (two forms in two panels). Everything kept per tree (hook slots, update
+// marks, reusable subtrees, ref handles, the drawn host tree, drag and drop handlers) belongs to the tree being drawn:
+// enter_root parks the state of the tree drawn before and brings back this one's. With one tree nothing moves, so a
+// single form pays nothing. An update made outside any render while another tree was active (a timer) moves the
+// stray-update epoch on: each parked tree renders fully the next time it is entered, so it is never missed.
+/// the state of one mounted tree, parked while another tree is drawn
+#[derive(Default)]
+pub(crate) struct Mount {
+    slots: std::collections::BTreeMap<String, Vec<V>>,
+    seen: crate::adapters::reads::FxSet<u64>,
+    lanes: crate::adapters::reads::FxMap<String, (bool, Option<bool>)>,
+    effects: Vec<(String, usize, V)>,
+    owner: Option<String>,
+    dirty: bool,
+    ctx_reads: Vec<(usize, Vec<(u32, V)>)>,
+    defaults: crate::adapters::reads::FxMap<u32, V>,
+    subs: crate::adapters::reads::FxMap<String, Sub>,
+    old_subs: crate::adapters::reads::FxMap<String, Sub>,
+    changed: Vec<String>,
+    changed_now: Vec<String>,
+    all_changed: bool,
+    all_now: bool,
+    kept: crate::adapters::reads::FxSet<String>,
+    handles: std::collections::BTreeMap<String, (V, V)>,
+    was_hidden: std::collections::BTreeSet<String>,
+    #[cfg(feature = "ui-egui")]
+    tree: super::egui::MountPart,
+    dnd: super::dnd::MountPart,
+    #[cfg(feature = "ui-egui")]
+    dnd_egui: super::dnd_egui::MountPart,
+    epoch: u64,
+}
+impl Mount {
+    /// a tree not drawn yet: as the thread's state starts (every subtree counts as changed)
+    fn fresh() -> Mount { Mount { all_changed: true, all_now: true, ..Default::default() } }
+    /// swap every per-tree value with the thread's
+    fn exchange(&mut self) {
+        SLOTS.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.slots));
+        SEEN.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.seen));
+        LANES.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.lanes));
+        EFFECTS.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.effects));
+        OWNER.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.owner));
+        DIRTY.with(|x| self.dirty = x.replace(self.dirty));
+        CTX_READS.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.ctx_reads));
+        DEFAULTS.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.defaults));
+        SUBS.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.subs));
+        OLD_SUBS.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.old_subs));
+        CHANGED.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.changed));
+        CHANGED_NOW.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.changed_now));
+        ALL_CHANGED.with(|x| self.all_changed = x.replace(self.all_changed));
+        ALL_NOW.with(|x| self.all_now = x.replace(self.all_now));
+        KEPT.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.kept));
+        HANDLES.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.handles));
+        WAS_HIDDEN.with(|x| std::mem::swap(&mut *x.borrow_mut(), &mut self.was_hidden));
+        #[cfg(feature = "ui-egui")]
+        super::egui::exchange_mount(&mut self.tree);
+        super::dnd::exchange_mount(&mut self.dnd);
+        #[cfg(feature = "ui-egui")]
+        super::dnd_egui::exchange_mount(&mut self.dnd_egui);
+    }
+}
+thread_local! {
+    // the tree whose state is the thread's now (0: the first tree drawn, or none), and the others' parked state
+    static ACTIVE_ROOT: Cell<usize> = const { Cell::new(0) };
+    static ACTIVE_EPOCH: Cell<u64> = const { Cell::new(0) };
+    static PARKED: RefCell<crate::adapters::reads::FxMap<usize, Mount>> = RefCell::new(Default::default());
+    // moves on when an update lands outside any render while more than one tree is mounted
+    static STRAY: Cell<u64> = const { Cell::new(0) };
+}
+/// the key a root element is known by: its object's address (a root stays one object for its life)
+pub fn root_key(root: &V) -> usize { match root { V::Obj(o) => Rc::as_ptr(o) as *const u8 as usize, V::Arr(a) => Rc::as_ptr(a) as *const u8 as usize, V::Func(f) => Rc::as_ptr(f) as *const u8 as usize, _ => 0 } }
+/// make `key`'s tree the thread's (the one drawn, rendered and updated now), parking the tree that was
+pub fn enter_root(key: usize) {
+    let active = ACTIVE_ROOT.with(|a| a.get());
+    if active == key { return; }
+    // the first tree takes the thread's state as it is (nothing to park)
+    if active == 0 && PARKED.with(|p| p.borrow().is_empty()) && SLOTS.with(|m| m.borrow().is_empty()) && HANDLES.with(|h| h.borrow().is_empty()) {
+        ACTIVE_ROOT.with(|a| a.set(key)); ACTIVE_EPOCH.with(|e| e.set(STRAY.with(|s| s.get()))); return;
+    }
+    let mut out = Mount::fresh();
+    out.exchange();
+    out.epoch = ACTIVE_EPOCH.with(|e| e.get());
+    let mut next = PARKED.with(|p| { let mut p = p.borrow_mut(); if active != 0 { p.insert(active, out); } p.remove(&key) }).unwrap_or_else(Mount::fresh);
+    let stray = STRAY.with(|s| s.get());
+    let missed = next.epoch != stray;
+    next.exchange();
+    ACTIVE_ROOT.with(|a| a.set(key));
+    ACTIVE_EPOCH.with(|e| e.set(stray));
+    // an update for this tree may have landed while another was active: render it whole
+    if missed { invalidate(); }
+}
+/// the tree whose state is the thread's now (0: none yet): a state cell kept in egui's Memory is named with it, so two
+/// trees with the same shape keep apart cells at the same place
+pub(crate) fn active_root() -> usize { ACTIVE_ROOT.with(|a| a.get()) }
+/// whether more than one tree is mounted on this thread
+fn several_roots() -> bool { PARKED.with(|p| !p.borrow().is_empty()) }
+/// unmount one tree (its effects clean up, its state goes), leaving the others mounted
+pub fn unmount_root(key: usize) -> Result<(), V> {
+    let was = ACTIVE_ROOT.with(|a| a.get());
+    enter_root(key);
+    let r = unmount();
+    // the thread's state is now empty: the next tree entered brings its own back
+    PARKED.with(|p| p.borrow_mut().remove(&key));
+    if was != key || ACTIVE_ROOT.with(|a| a.get()) == key { ACTIVE_ROOT.with(|a| a.set(0)); }
+    // with nothing parked, the next tree entered takes the (empty) thread state as the first tree does
+    r
 }

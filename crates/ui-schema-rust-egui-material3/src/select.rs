@@ -433,13 +433,21 @@ impl Widget for MaterialSelect<'_> {
 
         // Pointer clicks only: Enter and Space (which egui also reports as
         // clicks on a focused widget) are handled with the other keys below.
+        // ao patch (container-click-focus): a filter field's text is asked for
+        // focus after it is laid out (below). Asked for here, the text's own
+        // interaction this frame sees a click outside itself and lets go.
+        let mut focus_after_edit = false;
         if response.clicked_by(egui::PointerButton::Primary) {
             if state.open {
                 state.open = false;
             } else {
                 open_menu(&mut state, self.selected);
             }
-            ctx.memory_mut(|m| m.request_focus(focus_id));
+            if self.enable_filter {
+                focus_after_edit = true;
+            } else {
+                ctx.memory_mut(|m| m.request_focus(focus_id));
+            }
         }
 
         // Keyboard, while the field has focus. Arrow keys and Escape are
@@ -606,6 +614,9 @@ impl Widget for MaterialSelect<'_> {
                 ui.add(edit)
             };
             state.filter = filter;
+            if focus_after_edit {
+                edit.request_focus();
+            }
             if edit.changed() {
                 open_menu(&mut state, self.selected);
                 state.filtering = true;

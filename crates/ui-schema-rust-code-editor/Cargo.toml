@@ -1,6 +1,6 @@
 [package]
 name = "ui-schema-rust-code-editor"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 description = "Unofficial: the CodeMirror 6 surface UI Schema's code editor widgets call, answered in Rust and drawn with egui (part of ui-schema-rust)"
 license = "MIT"
@@ -14,4 +14,4 @@ categories = ["gui", "text-editors"]
 path = "src/lib.rs"
 
 [dependencies]
-egui = { version = "=0.37.0", default-features = false, features = ["default_fonts"] }
+egui = { version = "0.37", default-features = false, features = ["default_fonts"] }

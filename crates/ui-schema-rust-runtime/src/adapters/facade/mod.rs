@@ -8,11 +8,11 @@ pub mod lang_js_rt;
 use crate::rt::V;
 #[cfg(feature = "imbl")] pub mod bindings_imbl;
 #[cfg(feature = "imbl")] pub type List = imbl::GenericVector<V, imbl::shared_ptr::RcK>;
-#[cfg(feature = "imbl")] pub type Order = imbl::GenericVector<Option<(value_key::VKey<V>, V)>, imbl::shared_ptr::RcK>;
+#[cfg(feature = "imbl")] pub type Order = recipes::SmallFirst<imbl::GenericVector<Option<(value_key::VKey<V>, V)>, imbl::shared_ptr::RcK>, Option<(value_key::VKey<V>, V)>>;
 #[cfg(feature = "imbl")] pub type Index = imbl::GenericHashMap<value_key::VKey<V>, usize, value_key::PreHashed, imbl::shared_ptr::RcK>;
 #[cfg(not(any(feature = "imbl")))] pub mod bindings_own;
 #[cfg(not(any(feature = "imbl")))] pub type List = std::vec::Vec<V>;
-#[cfg(not(any(feature = "imbl")))] pub type Order = std::vec::Vec<Option<(value_key::VKey<V>, V)>>;
+#[cfg(not(any(feature = "imbl")))] pub type Order = recipes::SmallFirst<std::vec::Vec<Option<(value_key::VKey<V>, V)>>, Option<(value_key::VKey<V>, V)>>;
 #[cfg(not(any(feature = "imbl")))] pub type Index = std::collections::HashMap<value_key::VKey<V>, usize, value_key::PreHashed>;
 /// a collection's storage: values in order (List), or entries in insertion order with a key index (Order + Index)
 pub type Store = facade_runtime::Store<V, List, Order, Index>;

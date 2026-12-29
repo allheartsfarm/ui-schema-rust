@@ -117,7 +117,7 @@ pub fn op(name: &str, a: &[V]) -> R {
         "{...}" => { let mut all = vec![obj(vec![])]; all.extend(a.iter().cloned()); t::port("js.Object.assign", &all)? }
         "[...]" => { let mut out = Vec::new(); for p in a { out.extend(items(p)?); } arr(out) }
         // ({a, ...rest}): the object's other own properties
-        "rest" => { let named: Vec<String> = items(&x(1))?.iter().map(rt::to_str).collect::<Result<_, _>>()?; let mut o = t::Obj::default(); if let V::Obj(src) = &x(0) { let src = src.borrow(); for (k, v) in src.keys.iter().zip(&src.vals) { if !named.iter().any(|n| n.as_str() == &**k) { o.set(k, v.clone()); } } } V::Obj(std::rc::Rc::new(std::cell::RefCell::new(o))) }
+        "rest" => { let named: Vec<String> = items(&x(1))?.iter().map(rt::to_str).collect::<Result<_, _>>()?; let mut o = t::Obj::default(); if let V::Obj(src) = &x(0) { let src = src.borrow(); for (k, v) in src.keys.iter().zip(&src.vals) { if !named.iter().any(|n| n.as_str() == &**k) { o.set(k, v.clone()); } } } V::Obj(std::rc::Rc::new(rt::Marked::new(o))) }
         other => return Err(rt::type_error(&format!("no operator {other} in the test programs' runtime"))),
     })
 }
@@ -156,17 +156,32 @@ pub fn port_call(id: &str, args: &[V]) -> R {
         }
         // testing-library's render: the element rendered by the translated React runtime into a tree of host nodes, and
         // its queries over that tree (as the DOM testing library reads a rendered container)
-        "@testing-library/react.render" => {
+        "@testing-library/react.render" | "test.render" => {
             let kids = t::render_tree(&a(0))?;
             let root = rt::obj(vec![("$tag", s("div")), ("$props", obj(vec![])), ("$kids", kids)]);
             let container = element(&root);
-            let (r1, r2, r3) = (root.clone(), root.clone(), root.clone());
+            let (r1, r2, r3, r4, r5, r6) = (root.clone(), root.clone(), root.clone(), root.clone(), root.clone(), root.clone());
+            // the element itself rides along, for the checks asked by meaning (test.find)
+            if let V::Obj(c) = &container { c.borrow_mut().set("$element", a(0)); }
             Ok(obj(vec![
+                ("$element", a(0)),
                 ("container", container),
                 ("queryByText", rt::native(move |q: &[V]| { let hits = by_text(&r1, &rt::arg(q, 0))?; if hits.len() > 1 { return Err(rt::error("Error", &format!("Found multiple elements with the text: {}", t::show(&rt::arg(q, 0))))); } Ok(hits.first().map(element).unwrap_or(V::Null)) })),
-                ("getByText", rt::native(move |q: &[V]| { let hits = by_text(&r2, &rt::arg(q, 0))?; if hits.len() != 1 { return Err(rt::error("Error", &format!("Unable to find one element with the text: {}", t::show(&rt::arg(q, 0))))); } Ok(element(&hits[0])) })),
+                ("getByText", rt::native(move |q: &[V]| one_by_text(&r2, q))),
                 ("queryAllByText", rt::native(move |q: &[V]| Ok(arr(by_text(&r3, &rt::arg(q, 0))?.iter().map(element).collect())))),
+                // find* waits for what get* finds: the translated tree is drawn with its effects run, so it settles at once
+                // with get*'s answer (a rejection where get* throws)
+                ("getAllByText", rt::native(move |q: &[V]| all_by_text(&r4, q))),
+                ("findByText", rt::native(move |q: &[V]| Ok(match one_by_text(&r5, q) { Ok(v) => settled(v), Err(e) => rejected(e) }))),
+                ("findAllByText", rt::native(move |q: &[V]| Ok(match all_by_text(&r6, q) { Ok(v) => settled(v), Err(e) => rejected(e) }))),
             ]))
+        }
+        // test.find (convert/src/package/test-lowering.mjs): what a check looks for, by meaning, on the screen the
+        // element draws: the first thing found or null, or all of them
+        "test.find" => {
+            let el = rt::property(&a(0), &s("$element"))?;
+            let found = t::ui_find(&el, &a(1))?;
+            Ok(if rt::truthy(&a(2)) { arr(found) } else { found.into_iter().next().unwrap_or(V::Null) })
         }
         _ => t::port(id, args),
     }
@@ -208,7 +223,7 @@ fn element(n: &V) -> V {
     o.set("querySelector", rt::native(move |q: &[V]| { let sel = rt::to_str(&rt::arg(q, 0))?; let mut els = vec![]; all_elements(&a, &mut els); Ok(els.iter().find(|e| matches_selector(e, &sel)).map(element).unwrap_or(V::Null)) }));
     o.set("querySelectorAll", rt::native(move |q: &[V]| { let sel = rt::to_str(&rt::arg(q, 0))?; let mut els = vec![]; all_elements(&b, &mut els); Ok(arr(els.iter().filter(|e| matches_selector(e, &sel)).map(element).collect())) }));
     if let Ok(p) = rt::property(n, &s("$props")) { if let Ok(v) = rt::property(&p, &s("value")) { o.set("value", v); } }
-    V::Obj(std::rc::Rc::new(std::cell::RefCell::new(o)))
+    V::Obj(std::rc::Rc::new(rt::Marked::new(o)))
 }
 /// a library function or global used as a value (`xs.every(List.isList)`, `instanceof Function`)
 pub fn port_value(id: &str) -> V {
@@ -231,10 +246,21 @@ pub fn settled(v: V) -> V {
     o.class = Some("Promise".into());
     o.set("$value", v);
     o.set("then", rt::native(move |args: &[V]| Ok(settled(rt::call(&rt::arg(args, 0), &[held.clone()])?))));
-    V::Obj(std::rc::Rc::new(std::cell::RefCell::new(o)))
+    V::Obj(std::rc::Rc::new(rt::Marked::new(o)))
 }
-/// `await x`: a settled promise's value, any other value itself
-pub fn await_v(v: V) -> R { if let V::Obj(o) = &v { let o = o.borrow(); if o.class.as_deref() == Some("Promise") { return Ok(o.get("$value").unwrap_or(V::Undef)); } } Ok(v) }
+/// a promise already rejected with a reason: `await` throws it
+pub fn rejected(e: V) -> V {
+    let mut o = t::Obj::default();
+    o.class = Some("Promise".into());
+    o.set("$reason", e);
+    V::Obj(std::rc::Rc::new(rt::Marked::new(o)))
+}
+/// `await x`: a settled promise's value (a rejected one's reason thrown), any other value itself
+pub fn await_v(v: V) -> R { if let V::Obj(o) = &v { let o = o.borrow(); if o.class.as_deref() == Some("Promise") { if let Some(e) = o.get("$reason") { return Err(e); } return Ok(o.get("$value").unwrap_or(V::Undef)); } } Ok(v) }
+/// testing-library's getByText: the one element with the text, an Error for none or more
+fn one_by_text(root: &V, q: &[V]) -> R { let hits = by_text(root, &rt::arg(q, 0))?; if hits.len() != 1 { return Err(rt::error("Error", &format!("Unable to find one element with the text: {}", t::show(&rt::arg(q, 0))))); } Ok(element(&hits[0])) }
+/// getAllByText: every element with the text, an Error for none
+fn all_by_text(root: &V, q: &[V]) -> R { let hits = by_text(root, &rt::arg(q, 0))?; if hits.is_empty() { return Err(rt::error("Error", &format!("Unable to find an element with the text: {}", t::show(&rt::arg(q, 0))))); } Ok(arr(hits.iter().map(element).collect())) }
 /// `import.meta.url` of an original test file: its place among the files copied beside the tests (tests/original/)
 pub fn meta_url(file: &str) -> V { s(&format!("file://{}/tests/original/{file}", env!("CARGO_MANIFEST_DIR"))) }
 
@@ -258,6 +284,8 @@ pub fn expect(matcher: &str, got: R, want: Option<V>, not: bool, test: &str) {
         "toEqual" => deep(&v, &w, false),
         "toStrictEqual" => deep(&v, &w, true),
         "toBeUndefined" => matches!(v, V::Undef), "toBeDefined" => !matches!(v, V::Undef), "toBeNull" => matches!(v, V::Null),
+        // an element of the page (a test library's toBeInTheDocument): a found element is one of the drawn page's
+        "present" => !matches!(v, V::Undef | V::Null),
         "toBeTruthy" => rt::truthy(&v), "toBeFalsy" => !rt::truthy(&v), "toBeNaN" => matches!(v, V::Num(x) if x.is_nan()),
         "toBeGreaterThan" => num(&v) > num(&w), "toBeLessThan" => num(&v) < num(&w), "toBeGreaterThanOrEqual" => num(&v) >= num(&w), "toBeLessThanOrEqual" => num(&v) <= num(&w),
         "toHaveLength" => t::same_value(&rt::property(&v, &s("length")).unwrap_or(V::Undef), &w),
@@ -338,8 +366,14 @@ pub fn encode(v: &V, out: &mut String, depth: usize) {
             let c = im::as_coll(v).unwrap();
             let kind = match c.kind { im::Kind::Record => "Record", im::Kind::OrderedMap => "OrderedMap", im::Kind::Map | im::Kind::KeyedSeq => "Map", im::Kind::List | im::Kind::IndexedSeq => "List", _ => "Set" };
             out.push_str("{\"$imm\":"); json_str(kind, out); out.push_str(",\"v\":[");
-            if c.kind.keyed() { for (i, (k, x)) in c.es().iter().enumerate() { if i > 0 { out.push(','); } out.push('['); encode(k, out, depth + 1); out.push(','); encode(x, out, depth + 1); out.push(']'); } }
-            else { for (i, x) in c.xs().iter().enumerate() { if i > 0 { out.push(','); } encode(x, out, depth + 1); } }
+            // an unordered Map or Set promises no order: its entries in the order of their encoded keys, as the recorded
+            // answers are lowered (package/test-lowering.mjs abstractValue); which order a hash put them in is the library's own
+            let unordered = kind == "Map" || kind == "Set";
+            let mut parts: Vec<(String, String)> = if c.kind.keyed() {
+                c.es().iter().map(|(k, x)| { let (mut a, mut b) = (String::new(), String::new()); encode(k, &mut a, depth + 1); encode(x, &mut b, depth + 1); (a.clone(), format!("[{a},{b}]")) }).collect()
+            } else { c.xs().iter().map(|x| { let mut a = String::new(); encode(x, &mut a, depth + 1); (a.clone(), a) }).collect() };
+            if unordered { parts.sort_by(|a, b| a.0.cmp(&b.0)); }
+            out.push_str(&parts.into_iter().map(|p| p.1).collect::<Vec<_>>().join(","));
             out.push_str("]}");
         }
         // a React element or component object ($$typeof): its type's displayName, name, or the type as text
@@ -348,7 +382,10 @@ pub fn encode(v: &V, out: &mut String, depth: usize) {
             let named = |k: &str| match rt::property(&ty, &s(k)) { Ok(V::Str(t)) if !t.is_empty() => Some(t.to_string()), _ => None };
             // (React.Fragment is a symbol; the runtime's stand-in for it is written as the symbol it stands for)
             let nm = if matches!(ty, V::Undef | V::Null | V::Bool(_)) { rt::to_str(&ty).unwrap_or_default() } else if matches!(&ty, V::Str(t) if &**t == "ao.fragment") { "Symbol(react.fragment)".to_string() } else if let V::Str(t) = &ty { t.to_string() } else { named("displayName").or_else(|| named("name")).unwrap_or_else(|| rt::to_str(&ty).unwrap_or_default()) };
-            out.push_str("{\"$element\":"); json_str(&nm, out); out.push('}');
+            // a type with no name of its own (a function's or object's text) is "a component", as the recorded answers
+            // are lowered (package/test-lowering.mjs abstractValue): which wrapper the framework used is its own affair
+            let unnamed = nm.is_empty() || nm == "[object Object]" || nm.starts_with("function") || nm.starts_with("async function") || nm.starts_with("class");
+            out.push_str("{\"$element\":"); json_str(if unnamed { "$component" } else { &nm }, out); out.push('}');
         }
         V::Obj(o) => {
             let o = o.borrow();
@@ -373,6 +410,16 @@ pub fn ao_stub() -> V {
 }
 /// the proof contract's check for one recorded call: the translation's answer (or what it threw), encoded, is the text the
 /// original's recorder wrote
+/// expect_same for a TypeError about a missing value read out of a data library's own value the call was handed: null
+/// and undefined both say "missing" (package/test-lowering.mjs abstractMissing), the rest of the answer exact
+pub fn expect_same_missing(got: R, want: &str, threw: bool, test: &str) {
+    let (side, v) = match &got { Ok(v) => (false, v.clone()), Err(e) => (true, e.clone()) };
+    let mut text = String::new(); encode(&v, &mut text, 0);
+    let text = text.replace(" as it is null.", " as it is missing.").replace(" as it is undefined.", " as it is missing.").replace("Cannot read properties of null", "Cannot read properties of a missing value").replace("Cannot read properties of undefined", "Cannot read properties of a missing value");
+    assert!(side == threw && text == want, "{test}: the original {} {want}, the translation {} {text}", if threw { "threw" } else { "answered" }, if side { "threw" } else { "answered" });
+}
+/// the original's random draws for a recorded call, handed back in order while the translation runs it
+pub fn with_random(draws: &[f64]) { t::set_random_draws(draws) }
 pub fn expect_same(got: R, want: &str, threw: bool, test: &str) {
     let (side, v) = match &got { Ok(v) => (false, v.clone()), Err(e) => (true, e.clone()) };
     let mut text = String::new(); encode(&v, &mut text, 0);

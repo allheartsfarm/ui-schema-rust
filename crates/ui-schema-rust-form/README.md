@@ -1,15 +1,15 @@
 # ui-schema-rust-form
 
-**Early version (0.3.1).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
+**Early version (0.4.0).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
 This is **not** an official UI Schema release and is not endorsed by its author.
 
 ## Use
 
 ```toml
 [dependencies]
-ui-schema-rust-form = "0.3.1"
-egui = "=0.37.0"
-eframe = "=0.37.0"
+ui-schema-rust-form = "0.4.0"
+egui = "0.37"
+eframe = "0.37"
 ```
 
 ```rust,ignore
@@ -54,6 +54,17 @@ fn main() -> eframe::Result<()> {
 ```
 
 This is `examples/quickstart.rs` (`cargo run --example quickstart`); `--example demo` shows all of UI Schema's demo schemas. `Form::values()` gives the form's data as JSON after every frame, `Form::validity()` each field's validity and errors as UI Schema's store keeps them, `Form::is_valid()` whether the whole form is valid, and `Form::errors()` each error with its field path, error name and context.
+
+### More validators
+
+As in the original, the standard validators run and format checks are off. To add validators, UI Schema's optional ones or your own, pass them to `Form::with_validators`. A JavaScript app does the same with `Validator([...standardValidators, emailValidator])`. To check `format: "email"` (add `ui-schema-rust-json-schema = "0.4.0"` to your dependencies):
+
+```rust,ignore
+let email = ui_schema_rust_json_schema::email_validator()?;
+let mut form = ui_schema_rust_form::Form::with_validators(&schema, None, true, &[email])?;
+```
+
+A field with `"format": "email"` then shows UI Schema's `email-invalid` error.
 
 Part of [ui-schema-rust](https://github.com/allheartsfarm/ui-schema-rust): its README says how the crates are made, what is proven to match the original and what is still missing.
 

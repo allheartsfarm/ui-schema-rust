@@ -28,6 +28,10 @@ struct State {
 thread_local! { static STATE: RefCell<State> = RefCell::new(State::default()); }
 /// forget a drag in progress (a new drive or an unmount)
 pub fn reset() { STATE.with(|s| *s.borrow_mut() = State::default()); }
+/// one tree's drag state, parked while another tree is drawn (react::enter_root)
+#[derive(Default)]
+pub(crate) struct MountPart(State);
+pub(crate) fn exchange_mount(m: &mut MountPart) { STATE.with(|s| std::mem::swap(&mut *s.borrow_mut(), &mut m.0)); }
 
 /// whether a host element's props carry a ref a connector was given
 pub fn connected(props: &[(String, V)]) -> bool { props.iter().any(|(k, v)| k == "ref" && !dnd::connected_to(v).is_empty()) }

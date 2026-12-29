@@ -8,8 +8,37 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
+/// TypeScript `CalcIntentDataKeysProps` in the original.
+#[derive(Debug, Clone)]
+pub struct CalcIntentDataKeysProps {
+    pub to_index: f64,
+    pub to_data_keys: Vec<Key>,
+    pub from_index: f64,
+    pub from_data_keys: Vec<Key>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl CalcIntentDataKeysProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(to_index: f64, to_data_keys: Vec<Key>, from_index: f64, from_data_keys: Vec<Key>) -> Self { CalcIntentDataKeysProps { to_index, to_data_keys, from_index, from_data_keys, _source: None } }
+}
+impl PartialEq for CalcIntentDataKeysProps { fn eq(&self, other: &Self) -> bool { self.to_index == other.to_index && self.to_data_keys == other.to_data_keys && self.from_index == other.from_index && self.from_data_keys == other.from_data_keys } }
+impl FromJs for CalcIntentDataKeysProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(CalcIntentDataKeysProps { to_index: <f64>::from_js(&support::field(v, "toIndex"))?, to_data_keys: <Vec<Key>>::from_js(&support::field(v, "toDataKeys"))?, from_index: <f64>::from_js(&support::field(v, "fromIndex"))?, from_data_keys: <Vec<Key>>::from_js(&support::field(v, "fromDataKeys"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for CalcIntentDataKeysProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.to_index, &support::field(v, "toIndex")) && support::SameJs::same_js(&self.to_data_keys, &support::field(v, "toDataKeys")) && support::SameJs::same_js(&self.from_index, &support::field(v, "fromIndex")) && support::SameJs::same_js(&self.from_data_keys, &support::field(v, "fromDataKeys")) } }
+impl IntoJs for CalcIntentDataKeysProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.to_index, &support::field(&src.0, "toIndex")) && support::SameJs::same_js(&self.to_data_keys, &support::field(&src.0, "toDataKeys")) && support::SameJs::same_js(&self.from_index, &support::field(&src.0, "fromIndex")) && support::SameJs::same_js(&self.from_data_keys, &support::field(&src.0, "fromDataKeys")), None => false };
+        support::object_from(&self._source, false, same, vec![("toIndex", self.to_index.into_js()), ("toDataKeys", self.to_data_keys.into_js()), ("fromIndex", self.from_index.into_js()), ("fromDataKeys", self.from_data_keys.into_js())])
+    }
+}
+
 /// TypeScript `DndDragIntentKeys` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct DndDragIntentKeys {
     pub level: Option<String>,
     pub container: Option<String>,
@@ -18,22 +47,30 @@ pub struct DndDragIntentKeys {
     pub will_be_direct_root: Option<bool>,
     pub was_before_relative: Option<bool>,
     pub to_relative_root_keys: Option<Vec<f64>>,
-}
-impl FromJs for DndDragIntentKeys {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(DndDragIntentKeys { level: <Option<String>>::from_js(&support::field(v, "level"))?, container: <Option<String>>::from_js(&support::field(v, "container"))?, is_parent: <Option<bool>>::from_js(&support::field(v, "isParent"))?, will_be_parent: <Option<bool>>::from_js(&support::field(v, "willBeParent"))?, will_be_direct_root: <Option<bool>>::from_js(&support::field(v, "willBeDirectRoot"))?, was_before_relative: <Option<bool>>::from_js(&support::field(v, "wasBeforeRelative"))?, to_relative_root_keys: <Option<Vec<f64>>>::from_js(&support::field(v, "toRelativeRootKeys"))? })
-    }
-}
-impl IntoJs for DndDragIntentKeys {
-    fn into_js(self) -> V { support::object(false, vec![("level", self.level.into_js()), ("container", self.container.into_js()), ("isParent", self.is_parent.into_js()), ("willBeParent", self.will_be_parent.into_js()), ("willBeDirectRoot", self.will_be_direct_root.into_js()), ("wasBeforeRelative", self.was_before_relative.into_js()), ("toRelativeRootKeys", self.to_relative_root_keys.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl DndDragIntentKeys {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(level: Option<String>, container: Option<String>, is_parent: Option<bool>, will_be_parent: Option<bool>, will_be_direct_root: Option<bool>, was_before_relative: Option<bool>, to_relative_root_keys: Option<Vec<f64>>) -> Self { DndDragIntentKeys { level, container, is_parent, will_be_parent, will_be_direct_root, was_before_relative, to_relative_root_keys, _source: None } }
+}
+impl PartialEq for DndDragIntentKeys { fn eq(&self, other: &Self) -> bool { self.level == other.level && self.container == other.container && self.is_parent == other.is_parent && self.will_be_parent == other.will_be_parent && self.will_be_direct_root == other.will_be_direct_root && self.was_before_relative == other.was_before_relative && self.to_relative_root_keys == other.to_relative_root_keys } }
+impl FromJs for DndDragIntentKeys {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndDragIntentKeys { level: <Option<String>>::from_js(&support::field(v, "level"))?, container: <Option<String>>::from_js(&support::field(v, "container"))?, is_parent: <Option<bool>>::from_js(&support::field(v, "isParent"))?, will_be_parent: <Option<bool>>::from_js(&support::field(v, "willBeParent"))?, will_be_direct_root: <Option<bool>>::from_js(&support::field(v, "willBeDirectRoot"))?, was_before_relative: <Option<bool>>::from_js(&support::field(v, "wasBeforeRelative"))?, to_relative_root_keys: <Option<Vec<f64>>>::from_js(&support::field(v, "toRelativeRootKeys"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndDragIntentKeys { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.level, &support::field(v, "level")) && support::SameJs::same_js(&self.container, &support::field(v, "container")) && support::SameJs::same_js(&self.is_parent, &support::field(v, "isParent")) && support::SameJs::same_js(&self.will_be_parent, &support::field(v, "willBeParent")) && support::SameJs::same_js(&self.will_be_direct_root, &support::field(v, "willBeDirectRoot")) && support::SameJs::same_js(&self.was_before_relative, &support::field(v, "wasBeforeRelative")) && support::SameJs::same_js(&self.to_relative_root_keys, &support::field(v, "toRelativeRootKeys")) } }
+impl IntoJs for DndDragIntentKeys {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.level, &support::field(&src.0, "level")) && support::SameJs::same_js(&self.container, &support::field(&src.0, "container")) && support::SameJs::same_js(&self.is_parent, &support::field(&src.0, "isParent")) && support::SameJs::same_js(&self.will_be_parent, &support::field(&src.0, "willBeParent")) && support::SameJs::same_js(&self.will_be_direct_root, &support::field(&src.0, "willBeDirectRoot")) && support::SameJs::same_js(&self.was_before_relative, &support::field(&src.0, "wasBeforeRelative")) && support::SameJs::same_js(&self.to_relative_root_keys, &support::field(&src.0, "toRelativeRootKeys")), None => false };
+        support::object_from(&self._source, false, same, vec![("level", self.level.into_js()), ("container", self.container.into_js()), ("isParent", self.is_parent.into_js()), ("willBeParent", self.will_be_parent.into_js()), ("willBeDirectRoot", self.will_be_direct_root.into_js()), ("wasBeforeRelative", self.was_before_relative.into_js()), ("toRelativeRootKeys", self.to_relative_root_keys.into_js())])
+    }
 }
 
 /// TypeScript `CalcDragIntentEvent` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct CalcDragIntentEvent {
     pub target_width: Option<f64>,
     pub target_height: Option<f64>,
@@ -43,41 +80,58 @@ pub struct CalcDragIntentEvent {
     pub initial_client_y: f64,
     pub client_x: f64,
     pub client_y: f64,
-}
-impl FromJs for CalcDragIntentEvent {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(CalcDragIntentEvent { target_width: <Option<f64>>::from_js(&support::field(v, "targetWidth"))?, target_height: <Option<f64>>::from_js(&support::field(v, "targetHeight"))?, target_x: <Option<f64>>::from_js(&support::field(v, "targetX"))?, target_y: <Option<f64>>::from_js(&support::field(v, "targetY"))?, initial_client_x: <f64>::from_js(&support::field(v, "initialClientX"))?, initial_client_y: <f64>::from_js(&support::field(v, "initialClientY"))?, client_x: <f64>::from_js(&support::field(v, "clientX"))?, client_y: <f64>::from_js(&support::field(v, "clientY"))? })
-    }
-}
-impl IntoJs for CalcDragIntentEvent {
-    fn into_js(self) -> V { support::object(false, vec![("targetWidth", self.target_width.into_js()), ("targetHeight", self.target_height.into_js()), ("targetX", self.target_x.into_js()), ("targetY", self.target_y.into_js()), ("initialClientX", self.initial_client_x.into_js()), ("initialClientY", self.initial_client_y.into_js()), ("clientX", self.client_x.into_js()), ("clientY", self.client_y.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl CalcDragIntentEvent {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(target_width: Option<f64>, target_height: Option<f64>, target_x: Option<f64>, target_y: Option<f64>, initial_client_x: f64, initial_client_y: f64, client_x: f64, client_y: f64) -> Self { CalcDragIntentEvent { target_width, target_height, target_x, target_y, initial_client_x, initial_client_y, client_x, client_y, _source: None } }
+}
+impl PartialEq for CalcDragIntentEvent { fn eq(&self, other: &Self) -> bool { self.target_width == other.target_width && self.target_height == other.target_height && self.target_x == other.target_x && self.target_y == other.target_y && self.initial_client_x == other.initial_client_x && self.initial_client_y == other.initial_client_y && self.client_x == other.client_x && self.client_y == other.client_y } }
+impl FromJs for CalcDragIntentEvent {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(CalcDragIntentEvent { target_width: <Option<f64>>::from_js(&support::field(v, "targetWidth"))?, target_height: <Option<f64>>::from_js(&support::field(v, "targetHeight"))?, target_x: <Option<f64>>::from_js(&support::field(v, "targetX"))?, target_y: <Option<f64>>::from_js(&support::field(v, "targetY"))?, initial_client_x: <f64>::from_js(&support::field(v, "initialClientX"))?, initial_client_y: <f64>::from_js(&support::field(v, "initialClientY"))?, client_x: <f64>::from_js(&support::field(v, "clientX"))?, client_y: <f64>::from_js(&support::field(v, "clientY"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for CalcDragIntentEvent { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.target_width, &support::field(v, "targetWidth")) && support::SameJs::same_js(&self.target_height, &support::field(v, "targetHeight")) && support::SameJs::same_js(&self.target_x, &support::field(v, "targetX")) && support::SameJs::same_js(&self.target_y, &support::field(v, "targetY")) && support::SameJs::same_js(&self.initial_client_x, &support::field(v, "initialClientX")) && support::SameJs::same_js(&self.initial_client_y, &support::field(v, "initialClientY")) && support::SameJs::same_js(&self.client_x, &support::field(v, "clientX")) && support::SameJs::same_js(&self.client_y, &support::field(v, "clientY")) } }
+impl IntoJs for CalcDragIntentEvent {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.target_width, &support::field(&src.0, "targetWidth")) && support::SameJs::same_js(&self.target_height, &support::field(&src.0, "targetHeight")) && support::SameJs::same_js(&self.target_x, &support::field(&src.0, "targetX")) && support::SameJs::same_js(&self.target_y, &support::field(&src.0, "targetY")) && support::SameJs::same_js(&self.initial_client_x, &support::field(&src.0, "initialClientX")) && support::SameJs::same_js(&self.initial_client_y, &support::field(&src.0, "initialClientY")) && support::SameJs::same_js(&self.client_x, &support::field(&src.0, "clientX")) && support::SameJs::same_js(&self.client_y, &support::field(&src.0, "clientY")), None => false };
+        support::object_from(&self._source, false, same, vec![("targetWidth", self.target_width.into_js()), ("targetHeight", self.target_height.into_js()), ("targetX", self.target_x.into_js()), ("targetY", self.target_y.into_js()), ("initialClientX", self.initial_client_x.into_js()), ("initialClientY", self.initial_client_y.into_js()), ("clientX", self.client_x.into_js()), ("clientY", self.client_y.into_js())])
+    }
 }
 
 /// TypeScript `CalcDragIntentOptions` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct CalcDragIntentOptions {
     pub cols: Option<f64>,
     pub edge_size: Option<f64>,
-}
-impl FromJs for CalcDragIntentOptions {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(CalcDragIntentOptions { cols: <Option<f64>>::from_js(&support::field(v, "cols"))?, edge_size: <Option<f64>>::from_js(&support::field(v, "edgeSize"))? })
-    }
-}
-impl IntoJs for CalcDragIntentOptions {
-    fn into_js(self) -> V { support::object(false, vec![("cols", self.cols.into_js()), ("edgeSize", self.edge_size.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl CalcDragIntentOptions {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(cols: Option<f64>, edge_size: Option<f64>) -> Self { CalcDragIntentOptions { cols, edge_size, _source: None } }
+}
+impl PartialEq for CalcDragIntentOptions { fn eq(&self, other: &Self) -> bool { self.cols == other.cols && self.edge_size == other.edge_size } }
+impl FromJs for CalcDragIntentOptions {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(CalcDragIntentOptions { cols: <Option<f64>>::from_js(&support::field(v, "cols"))?, edge_size: <Option<f64>>::from_js(&support::field(v, "edgeSize"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for CalcDragIntentOptions { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.cols, &support::field(v, "cols")) && support::SameJs::same_js(&self.edge_size, &support::field(v, "edgeSize")) } }
+impl IntoJs for CalcDragIntentOptions {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.cols, &support::field(&src.0, "cols")) && support::SameJs::same_js(&self.edge_size, &support::field(&src.0, "edgeSize")), None => false };
+        support::object_from(&self._source, false, same, vec![("cols", self.cols.into_js()), ("edgeSize", self.edge_size.into_js())])
+    }
 }
 
 /// TypeScript `DndDragIntentPos` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct DndDragIntentPos {
     pub x: String,
     pub y: String,
@@ -86,22 +140,288 @@ pub struct DndDragIntentPos {
     pub edge_x: Option<String>,
     pub edge_y: Option<String>,
     pub pos_quarter: Option<String>,
-}
-impl FromJs for DndDragIntentPos {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(DndDragIntentPos { x: <String>::from_js(&support::field(v, "x"))?, y: <String>::from_js(&support::field(v, "y"))?, col_x: <f64>::from_js(&support::field(v, "colX"))?, col_y: <f64>::from_js(&support::field(v, "colY"))?, edge_x: <Option<String>>::from_js(&support::field(v, "edgeX"))?, edge_y: <Option<String>>::from_js(&support::field(v, "edgeY"))?, pos_quarter: <Option<String>>::from_js(&support::field(v, "posQuarter"))? })
-    }
-}
-impl IntoJs for DndDragIntentPos {
-    fn into_js(self) -> V { support::object(false, vec![("x", self.x.into_js()), ("y", self.y.into_js()), ("colX", self.col_x.into_js()), ("colY", self.col_y.into_js()), ("edgeX", self.edge_x.into_js()), ("edgeY", self.edge_y.into_js()), ("posQuarter", self.pos_quarter.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl DndDragIntentPos {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(x: String, y: String, col_x: f64, col_y: f64, edge_x: Option<String>, edge_y: Option<String>, pos_quarter: Option<String>) -> Self { DndDragIntentPos { x, y, col_x, col_y, edge_x, edge_y, pos_quarter, _source: None } }
+}
+impl PartialEq for DndDragIntentPos { fn eq(&self, other: &Self) -> bool { self.x == other.x && self.y == other.y && self.col_x == other.col_x && self.col_y == other.col_y && self.edge_x == other.edge_x && self.edge_y == other.edge_y && self.pos_quarter == other.pos_quarter } }
+impl FromJs for DndDragIntentPos {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndDragIntentPos { x: <String>::from_js(&support::field(v, "x"))?, y: <String>::from_js(&support::field(v, "y"))?, col_x: <f64>::from_js(&support::field(v, "colX"))?, col_y: <f64>::from_js(&support::field(v, "colY"))?, edge_x: <Option<String>>::from_js(&support::field(v, "edgeX"))?, edge_y: <Option<String>>::from_js(&support::field(v, "edgeY"))?, pos_quarter: <Option<String>>::from_js(&support::field(v, "posQuarter"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndDragIntentPos { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.x, &support::field(v, "x")) && support::SameJs::same_js(&self.y, &support::field(v, "y")) && support::SameJs::same_js(&self.col_x, &support::field(v, "colX")) && support::SameJs::same_js(&self.col_y, &support::field(v, "colY")) && support::SameJs::same_js(&self.edge_x, &support::field(v, "edgeX")) && support::SameJs::same_js(&self.edge_y, &support::field(v, "edgeY")) && support::SameJs::same_js(&self.pos_quarter, &support::field(v, "posQuarter")) } }
+impl IntoJs for DndDragIntentPos {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.x, &support::field(&src.0, "x")) && support::SameJs::same_js(&self.y, &support::field(&src.0, "y")) && support::SameJs::same_js(&self.col_x, &support::field(&src.0, "colX")) && support::SameJs::same_js(&self.col_y, &support::field(&src.0, "colY")) && support::SameJs::same_js(&self.edge_x, &support::field(&src.0, "edgeX")) && support::SameJs::same_js(&self.edge_y, &support::field(&src.0, "edgeY")) && support::SameJs::same_js(&self.pos_quarter, &support::field(&src.0, "posQuarter")), None => false };
+        support::object_from(&self._source, false, same, vec![("x", self.x.into_js()), ("y", self.y.into_js()), ("colX", self.col_x.into_js()), ("colY", self.col_y.into_js()), ("edgeX", self.edge_x.into_js()), ("edgeY", self.edge_y.into_js()), ("posQuarter", self.pos_quarter.into_js())])
+    }
+}
+
+/// TypeScript `CheckIsOtherTargetProps` in the original.
+#[derive(Debug, Clone)]
+pub struct CheckIsOtherTargetProps {
+    pub to_index: f64,
+    pub to_data_keys: Vec<Key>,
+    pub from_index: f64,
+    pub from_data_keys: Vec<Key>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl CheckIsOtherTargetProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(to_index: f64, to_data_keys: Vec<Key>, from_index: f64, from_data_keys: Vec<Key>) -> Self { CheckIsOtherTargetProps { to_index, to_data_keys, from_index, from_data_keys, _source: None } }
+}
+impl PartialEq for CheckIsOtherTargetProps { fn eq(&self, other: &Self) -> bool { self.to_index == other.to_index && self.to_data_keys == other.to_data_keys && self.from_index == other.from_index && self.from_data_keys == other.from_data_keys } }
+impl FromJs for CheckIsOtherTargetProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(CheckIsOtherTargetProps { to_index: <f64>::from_js(&support::field(v, "toIndex"))?, to_data_keys: <Vec<Key>>::from_js(&support::field(v, "toDataKeys"))?, from_index: <f64>::from_js(&support::field(v, "fromIndex"))?, from_data_keys: <Vec<Key>>::from_js(&support::field(v, "fromDataKeys"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for CheckIsOtherTargetProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.to_index, &support::field(v, "toIndex")) && support::SameJs::same_js(&self.to_data_keys, &support::field(v, "toDataKeys")) && support::SameJs::same_js(&self.from_index, &support::field(v, "fromIndex")) && support::SameJs::same_js(&self.from_data_keys, &support::field(v, "fromDataKeys")) } }
+impl IntoJs for CheckIsOtherTargetProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.to_index, &support::field(&src.0, "toIndex")) && support::SameJs::same_js(&self.to_data_keys, &support::field(&src.0, "toDataKeys")) && support::SameJs::same_js(&self.from_index, &support::field(&src.0, "fromIndex")) && support::SameJs::same_js(&self.from_data_keys, &support::field(&src.0, "fromDataKeys")), None => false };
+        support::object_from(&self._source, false, same, vec![("toIndex", self.to_index.into_js()), ("toDataKeys", self.to_data_keys.into_js()), ("fromIndex", self.from_index.into_js()), ("fromDataKeys", self.from_data_keys.into_js())])
+    }
+}
+
+/// TypeScript `DndIntents` in the original.
+#[derive(Debug, Clone)]
+pub struct DndIntents {
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DndIntents {
+    /// Builds one in Rust from the original's fields.
+    pub fn new() -> Self { DndIntents { _source: None } }
+}
+impl PartialEq for DndIntents { fn eq(&self, other: &Self) -> bool { true } }
+impl FromJs for DndIntents {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndIntents { _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndIntents { fn same_js(&self, v: &V) -> bool { true } }
+impl IntoJs for DndIntents {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => true, None => false };
+        support::object_from(&self._source, false, same, vec![])
+    }
+}
+
+/// TypeScript `DataKeys` in the original.
+#[derive(Debug, Clone)]
+pub struct DataKeys {
+    pub size: f64,
+    pub set: Value,
+    pub delete: Value,
+    pub remove: Value,
+    pub insert: Value,
+    pub clear: Value,
+    pub push: Value,
+    pub pop: Value,
+    pub unshift: Value,
+    pub shift: Value,
+    pub update: Value,
+    pub set_size: Value,
+    pub set_in: Value,
+    pub delete_in: Value,
+    pub remove_in: Value,
+    pub update_in: Value,
+    pub merge_in: Value,
+    pub merge_deep_in: Value,
+    pub with_mutations: Value,
+    pub as_mutable: Value,
+    pub was_altered: Value,
+    pub as_immutable: Value,
+    pub concat: Value,
+    pub merge: Value,
+    pub map: Value,
+    pub flat_map: Value,
+    pub filter: Value,
+    pub partition: Value,
+    pub zip: Value,
+    pub zip_all: Value,
+    pub zip_with: Value,
+    pub shuffle: Value,
+    pub to_js: Value,
+    pub to_json: Value,
+    pub to_array: Value,
+    pub get: Value,
+    pub to_seq: Value,
+    pub from_entry_seq: Value,
+    pub interpose: Value,
+    pub interleave: Value,
+    pub splice: Value,
+    pub index_of: Value,
+    pub last_index_of: Value,
+    pub find_index: Value,
+    pub find_last_index: Value,
+    pub symbol_iterator: Value,
+    pub equals: Value,
+    pub hash_code: Value,
+    pub has: Value,
+    pub includes: Value,
+    pub contains: Value,
+    pub first: Value,
+    pub last: Value,
+    pub get_in: Value,
+    pub has_in: Value,
+    pub to_object: Value,
+    pub to_map: Value,
+    pub to_ordered_map: Value,
+    pub to_set: Value,
+    pub to_ordered_set: Value,
+    pub to_list: Value,
+    pub to_stack: Value,
+    pub to_keyed_seq: Value,
+    pub to_indexed_seq: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DataKeys {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(size: f64, set: Value, delete: Value, remove: Value, insert: Value, clear: Value, push: Value, pop: Value, unshift: Value, shift: Value, update: Value, set_size: Value, set_in: Value, delete_in: Value, remove_in: Value, update_in: Value, merge_in: Value, merge_deep_in: Value, with_mutations: Value, as_mutable: Value, was_altered: Value, as_immutable: Value, concat: Value, merge: Value, map: Value, flat_map: Value, filter: Value, partition: Value, zip: Value, zip_all: Value, zip_with: Value, shuffle: Value, to_js: Value, to_json: Value, to_array: Value, get: Value, to_seq: Value, from_entry_seq: Value, interpose: Value, interleave: Value, splice: Value, index_of: Value, last_index_of: Value, find_index: Value, find_last_index: Value, symbol_iterator: Value, equals: Value, hash_code: Value, has: Value, includes: Value, contains: Value, first: Value, last: Value, get_in: Value, has_in: Value, to_object: Value, to_map: Value, to_ordered_map: Value, to_set: Value, to_ordered_set: Value, to_list: Value, to_stack: Value, to_keyed_seq: Value, to_indexed_seq: Value) -> Self { DataKeys { size, set, delete, remove, insert, clear, push, pop, unshift, shift, update, set_size, set_in, delete_in, remove_in, update_in, merge_in, merge_deep_in, with_mutations, as_mutable, was_altered, as_immutable, concat, merge, map, flat_map, filter, partition, zip, zip_all, zip_with, shuffle, to_js, to_json, to_array, get, to_seq, from_entry_seq, interpose, interleave, splice, index_of, last_index_of, find_index, find_last_index, symbol_iterator, equals, hash_code, has, includes, contains, first, last, get_in, has_in, to_object, to_map, to_ordered_map, to_set, to_ordered_set, to_list, to_stack, to_keyed_seq, to_indexed_seq, _source: None } }
+}
+impl PartialEq for DataKeys { fn eq(&self, other: &Self) -> bool { self.size == other.size && self.set == other.set && self.delete == other.delete && self.remove == other.remove && self.insert == other.insert && self.clear == other.clear && self.push == other.push && self.pop == other.pop && self.unshift == other.unshift && self.shift == other.shift && self.update == other.update && self.set_size == other.set_size && self.set_in == other.set_in && self.delete_in == other.delete_in && self.remove_in == other.remove_in && self.update_in == other.update_in && self.merge_in == other.merge_in && self.merge_deep_in == other.merge_deep_in && self.with_mutations == other.with_mutations && self.as_mutable == other.as_mutable && self.was_altered == other.was_altered && self.as_immutable == other.as_immutable && self.concat == other.concat && self.merge == other.merge && self.map == other.map && self.flat_map == other.flat_map && self.filter == other.filter && self.partition == other.partition && self.zip == other.zip && self.zip_all == other.zip_all && self.zip_with == other.zip_with && self.shuffle == other.shuffle && self.to_js == other.to_js && self.to_json == other.to_json && self.to_array == other.to_array && self.get == other.get && self.to_seq == other.to_seq && self.from_entry_seq == other.from_entry_seq && self.interpose == other.interpose && self.interleave == other.interleave && self.splice == other.splice && self.index_of == other.index_of && self.last_index_of == other.last_index_of && self.find_index == other.find_index && self.find_last_index == other.find_last_index && self.symbol_iterator == other.symbol_iterator && self.equals == other.equals && self.hash_code == other.hash_code && self.has == other.has && self.includes == other.includes && self.contains == other.contains && self.first == other.first && self.last == other.last && self.get_in == other.get_in && self.has_in == other.has_in && self.to_object == other.to_object && self.to_map == other.to_map && self.to_ordered_map == other.to_ordered_map && self.to_set == other.to_set && self.to_ordered_set == other.to_ordered_set && self.to_list == other.to_list && self.to_stack == other.to_stack && self.to_keyed_seq == other.to_keyed_seq && self.to_indexed_seq == other.to_indexed_seq } }
+impl FromJs for DataKeys {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DataKeys { size: <f64>::from_js(&support::field(v, "size"))?, set: <Value>::from_js(&support::field(v, "set"))?, delete: <Value>::from_js(&support::field(v, "delete"))?, remove: <Value>::from_js(&support::field(v, "remove"))?, insert: <Value>::from_js(&support::field(v, "insert"))?, clear: <Value>::from_js(&support::field(v, "clear"))?, push: <Value>::from_js(&support::field(v, "push"))?, pop: <Value>::from_js(&support::field(v, "pop"))?, unshift: <Value>::from_js(&support::field(v, "unshift"))?, shift: <Value>::from_js(&support::field(v, "shift"))?, update: <Value>::from_js(&support::field(v, "update"))?, set_size: <Value>::from_js(&support::field(v, "setSize"))?, set_in: <Value>::from_js(&support::field(v, "setIn"))?, delete_in: <Value>::from_js(&support::field(v, "deleteIn"))?, remove_in: <Value>::from_js(&support::field(v, "removeIn"))?, update_in: <Value>::from_js(&support::field(v, "updateIn"))?, merge_in: <Value>::from_js(&support::field(v, "mergeIn"))?, merge_deep_in: <Value>::from_js(&support::field(v, "mergeDeepIn"))?, with_mutations: <Value>::from_js(&support::field(v, "withMutations"))?, as_mutable: <Value>::from_js(&support::field(v, "asMutable"))?, was_altered: <Value>::from_js(&support::field(v, "wasAltered"))?, as_immutable: <Value>::from_js(&support::field(v, "asImmutable"))?, concat: <Value>::from_js(&support::field(v, "concat"))?, merge: <Value>::from_js(&support::field(v, "merge"))?, map: <Value>::from_js(&support::field(v, "map"))?, flat_map: <Value>::from_js(&support::field(v, "flatMap"))?, filter: <Value>::from_js(&support::field(v, "filter"))?, partition: <Value>::from_js(&support::field(v, "partition"))?, zip: <Value>::from_js(&support::field(v, "zip"))?, zip_all: <Value>::from_js(&support::field(v, "zipAll"))?, zip_with: <Value>::from_js(&support::field(v, "zipWith"))?, shuffle: <Value>::from_js(&support::field(v, "shuffle"))?, to_js: <Value>::from_js(&support::field(v, "toJS"))?, to_json: <Value>::from_js(&support::field(v, "toJSON"))?, to_array: <Value>::from_js(&support::field(v, "toArray"))?, get: <Value>::from_js(&support::field(v, "get"))?, to_seq: <Value>::from_js(&support::field(v, "toSeq"))?, from_entry_seq: <Value>::from_js(&support::field(v, "fromEntrySeq"))?, interpose: <Value>::from_js(&support::field(v, "interpose"))?, interleave: <Value>::from_js(&support::field(v, "interleave"))?, splice: <Value>::from_js(&support::field(v, "splice"))?, index_of: <Value>::from_js(&support::field(v, "indexOf"))?, last_index_of: <Value>::from_js(&support::field(v, "lastIndexOf"))?, find_index: <Value>::from_js(&support::field(v, "findIndex"))?, find_last_index: <Value>::from_js(&support::field(v, "findLastIndex"))?, symbol_iterator: <Value>::from_js(&support::field(v, "[Symbol.iterator]"))?, equals: <Value>::from_js(&support::field(v, "equals"))?, hash_code: <Value>::from_js(&support::field(v, "hashCode"))?, has: <Value>::from_js(&support::field(v, "has"))?, includes: <Value>::from_js(&support::field(v, "includes"))?, contains: <Value>::from_js(&support::field(v, "contains"))?, first: <Value>::from_js(&support::field(v, "first"))?, last: <Value>::from_js(&support::field(v, "last"))?, get_in: <Value>::from_js(&support::field(v, "getIn"))?, has_in: <Value>::from_js(&support::field(v, "hasIn"))?, to_object: <Value>::from_js(&support::field(v, "toObject"))?, to_map: <Value>::from_js(&support::field(v, "toMap"))?, to_ordered_map: <Value>::from_js(&support::field(v, "toOrderedMap"))?, to_set: <Value>::from_js(&support::field(v, "toSet"))?, to_ordered_set: <Value>::from_js(&support::field(v, "toOrderedSet"))?, to_list: <Value>::from_js(&support::field(v, "toList"))?, to_stack: <Value>::from_js(&support::field(v, "toStack"))?, to_keyed_seq: <Value>::from_js(&support::field(v, "toKeyedSeq"))?, to_indexed_seq: <Value>::from_js(&support::field(v, "toIndexedSeq"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DataKeys { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.size, &support::field(v, "size")) && support::SameJs::same_js(&self.set, &support::field(v, "set")) && support::SameJs::same_js(&self.delete, &support::field(v, "delete")) && support::SameJs::same_js(&self.remove, &support::field(v, "remove")) && support::SameJs::same_js(&self.insert, &support::field(v, "insert")) && support::SameJs::same_js(&self.clear, &support::field(v, "clear")) && support::SameJs::same_js(&self.push, &support::field(v, "push")) && support::SameJs::same_js(&self.pop, &support::field(v, "pop")) && support::SameJs::same_js(&self.unshift, &support::field(v, "unshift")) && support::SameJs::same_js(&self.shift, &support::field(v, "shift")) && support::SameJs::same_js(&self.update, &support::field(v, "update")) && support::SameJs::same_js(&self.set_size, &support::field(v, "setSize")) && support::SameJs::same_js(&self.set_in, &support::field(v, "setIn")) && support::SameJs::same_js(&self.delete_in, &support::field(v, "deleteIn")) && support::SameJs::same_js(&self.remove_in, &support::field(v, "removeIn")) && support::SameJs::same_js(&self.update_in, &support::field(v, "updateIn")) && support::SameJs::same_js(&self.merge_in, &support::field(v, "mergeIn")) && support::SameJs::same_js(&self.merge_deep_in, &support::field(v, "mergeDeepIn")) && support::SameJs::same_js(&self.with_mutations, &support::field(v, "withMutations")) && support::SameJs::same_js(&self.as_mutable, &support::field(v, "asMutable")) && support::SameJs::same_js(&self.was_altered, &support::field(v, "wasAltered")) && support::SameJs::same_js(&self.as_immutable, &support::field(v, "asImmutable")) && support::SameJs::same_js(&self.concat, &support::field(v, "concat")) && support::SameJs::same_js(&self.merge, &support::field(v, "merge")) && support::SameJs::same_js(&self.map, &support::field(v, "map")) && support::SameJs::same_js(&self.flat_map, &support::field(v, "flatMap")) && support::SameJs::same_js(&self.filter, &support::field(v, "filter")) && support::SameJs::same_js(&self.partition, &support::field(v, "partition")) && support::SameJs::same_js(&self.zip, &support::field(v, "zip")) && support::SameJs::same_js(&self.zip_all, &support::field(v, "zipAll")) && support::SameJs::same_js(&self.zip_with, &support::field(v, "zipWith")) && support::SameJs::same_js(&self.shuffle, &support::field(v, "shuffle")) && support::SameJs::same_js(&self.to_js, &support::field(v, "toJS")) && support::SameJs::same_js(&self.to_json, &support::field(v, "toJSON")) && support::SameJs::same_js(&self.to_array, &support::field(v, "toArray")) && support::SameJs::same_js(&self.get, &support::field(v, "get")) && support::SameJs::same_js(&self.to_seq, &support::field(v, "toSeq")) && support::SameJs::same_js(&self.from_entry_seq, &support::field(v, "fromEntrySeq")) && support::SameJs::same_js(&self.interpose, &support::field(v, "interpose")) && support::SameJs::same_js(&self.interleave, &support::field(v, "interleave")) && support::SameJs::same_js(&self.splice, &support::field(v, "splice")) && support::SameJs::same_js(&self.index_of, &support::field(v, "indexOf")) && support::SameJs::same_js(&self.last_index_of, &support::field(v, "lastIndexOf")) && support::SameJs::same_js(&self.find_index, &support::field(v, "findIndex")) && support::SameJs::same_js(&self.find_last_index, &support::field(v, "findLastIndex")) && support::SameJs::same_js(&self.symbol_iterator, &support::field(v, "[Symbol.iterator]")) && support::SameJs::same_js(&self.equals, &support::field(v, "equals")) && support::SameJs::same_js(&self.hash_code, &support::field(v, "hashCode")) && support::SameJs::same_js(&self.has, &support::field(v, "has")) && support::SameJs::same_js(&self.includes, &support::field(v, "includes")) && support::SameJs::same_js(&self.contains, &support::field(v, "contains")) && support::SameJs::same_js(&self.first, &support::field(v, "first")) && support::SameJs::same_js(&self.last, &support::field(v, "last")) && support::SameJs::same_js(&self.get_in, &support::field(v, "getIn")) && support::SameJs::same_js(&self.has_in, &support::field(v, "hasIn")) && support::SameJs::same_js(&self.to_object, &support::field(v, "toObject")) && support::SameJs::same_js(&self.to_map, &support::field(v, "toMap")) && support::SameJs::same_js(&self.to_ordered_map, &support::field(v, "toOrderedMap")) && support::SameJs::same_js(&self.to_set, &support::field(v, "toSet")) && support::SameJs::same_js(&self.to_ordered_set, &support::field(v, "toOrderedSet")) && support::SameJs::same_js(&self.to_list, &support::field(v, "toList")) && support::SameJs::same_js(&self.to_stack, &support::field(v, "toStack")) && support::SameJs::same_js(&self.to_keyed_seq, &support::field(v, "toKeyedSeq")) && support::SameJs::same_js(&self.to_indexed_seq, &support::field(v, "toIndexedSeq")) } }
+impl IntoJs for DataKeys {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.size, &support::field(&src.0, "size")) && support::SameJs::same_js(&self.set, &support::field(&src.0, "set")) && support::SameJs::same_js(&self.delete, &support::field(&src.0, "delete")) && support::SameJs::same_js(&self.remove, &support::field(&src.0, "remove")) && support::SameJs::same_js(&self.insert, &support::field(&src.0, "insert")) && support::SameJs::same_js(&self.clear, &support::field(&src.0, "clear")) && support::SameJs::same_js(&self.push, &support::field(&src.0, "push")) && support::SameJs::same_js(&self.pop, &support::field(&src.0, "pop")) && support::SameJs::same_js(&self.unshift, &support::field(&src.0, "unshift")) && support::SameJs::same_js(&self.shift, &support::field(&src.0, "shift")) && support::SameJs::same_js(&self.update, &support::field(&src.0, "update")) && support::SameJs::same_js(&self.set_size, &support::field(&src.0, "setSize")) && support::SameJs::same_js(&self.set_in, &support::field(&src.0, "setIn")) && support::SameJs::same_js(&self.delete_in, &support::field(&src.0, "deleteIn")) && support::SameJs::same_js(&self.remove_in, &support::field(&src.0, "removeIn")) && support::SameJs::same_js(&self.update_in, &support::field(&src.0, "updateIn")) && support::SameJs::same_js(&self.merge_in, &support::field(&src.0, "mergeIn")) && support::SameJs::same_js(&self.merge_deep_in, &support::field(&src.0, "mergeDeepIn")) && support::SameJs::same_js(&self.with_mutations, &support::field(&src.0, "withMutations")) && support::SameJs::same_js(&self.as_mutable, &support::field(&src.0, "asMutable")) && support::SameJs::same_js(&self.was_altered, &support::field(&src.0, "wasAltered")) && support::SameJs::same_js(&self.as_immutable, &support::field(&src.0, "asImmutable")) && support::SameJs::same_js(&self.concat, &support::field(&src.0, "concat")) && support::SameJs::same_js(&self.merge, &support::field(&src.0, "merge")) && support::SameJs::same_js(&self.map, &support::field(&src.0, "map")) && support::SameJs::same_js(&self.flat_map, &support::field(&src.0, "flatMap")) && support::SameJs::same_js(&self.filter, &support::field(&src.0, "filter")) && support::SameJs::same_js(&self.partition, &support::field(&src.0, "partition")) && support::SameJs::same_js(&self.zip, &support::field(&src.0, "zip")) && support::SameJs::same_js(&self.zip_all, &support::field(&src.0, "zipAll")) && support::SameJs::same_js(&self.zip_with, &support::field(&src.0, "zipWith")) && support::SameJs::same_js(&self.shuffle, &support::field(&src.0, "shuffle")) && support::SameJs::same_js(&self.to_js, &support::field(&src.0, "toJS")) && support::SameJs::same_js(&self.to_json, &support::field(&src.0, "toJSON")) && support::SameJs::same_js(&self.to_array, &support::field(&src.0, "toArray")) && support::SameJs::same_js(&self.get, &support::field(&src.0, "get")) && support::SameJs::same_js(&self.to_seq, &support::field(&src.0, "toSeq")) && support::SameJs::same_js(&self.from_entry_seq, &support::field(&src.0, "fromEntrySeq")) && support::SameJs::same_js(&self.interpose, &support::field(&src.0, "interpose")) && support::SameJs::same_js(&self.interleave, &support::field(&src.0, "interleave")) && support::SameJs::same_js(&self.splice, &support::field(&src.0, "splice")) && support::SameJs::same_js(&self.index_of, &support::field(&src.0, "indexOf")) && support::SameJs::same_js(&self.last_index_of, &support::field(&src.0, "lastIndexOf")) && support::SameJs::same_js(&self.find_index, &support::field(&src.0, "findIndex")) && support::SameJs::same_js(&self.find_last_index, &support::field(&src.0, "findLastIndex")) && support::SameJs::same_js(&self.symbol_iterator, &support::field(&src.0, "[Symbol.iterator]")) && support::SameJs::same_js(&self.equals, &support::field(&src.0, "equals")) && support::SameJs::same_js(&self.hash_code, &support::field(&src.0, "hashCode")) && support::SameJs::same_js(&self.has, &support::field(&src.0, "has")) && support::SameJs::same_js(&self.includes, &support::field(&src.0, "includes")) && support::SameJs::same_js(&self.contains, &support::field(&src.0, "contains")) && support::SameJs::same_js(&self.first, &support::field(&src.0, "first")) && support::SameJs::same_js(&self.last, &support::field(&src.0, "last")) && support::SameJs::same_js(&self.get_in, &support::field(&src.0, "getIn")) && support::SameJs::same_js(&self.has_in, &support::field(&src.0, "hasIn")) && support::SameJs::same_js(&self.to_object, &support::field(&src.0, "toObject")) && support::SameJs::same_js(&self.to_map, &support::field(&src.0, "toMap")) && support::SameJs::same_js(&self.to_ordered_map, &support::field(&src.0, "toOrderedMap")) && support::SameJs::same_js(&self.to_set, &support::field(&src.0, "toSet")) && support::SameJs::same_js(&self.to_ordered_set, &support::field(&src.0, "toOrderedSet")) && support::SameJs::same_js(&self.to_list, &support::field(&src.0, "toList")) && support::SameJs::same_js(&self.to_stack, &support::field(&src.0, "toStack")) && support::SameJs::same_js(&self.to_keyed_seq, &support::field(&src.0, "toKeyedSeq")) && support::SameJs::same_js(&self.to_indexed_seq, &support::field(&src.0, "toIndexedSeq")), None => false };
+        support::object_from(&self._source, false, same, vec![("size", self.size.into_js()), ("set", self.set.into_js()), ("delete", self.delete.into_js()), ("remove", self.remove.into_js()), ("insert", self.insert.into_js()), ("clear", self.clear.into_js()), ("push", self.push.into_js()), ("pop", self.pop.into_js()), ("unshift", self.unshift.into_js()), ("shift", self.shift.into_js()), ("update", self.update.into_js()), ("setSize", self.set_size.into_js()), ("setIn", self.set_in.into_js()), ("deleteIn", self.delete_in.into_js()), ("removeIn", self.remove_in.into_js()), ("updateIn", self.update_in.into_js()), ("mergeIn", self.merge_in.into_js()), ("mergeDeepIn", self.merge_deep_in.into_js()), ("withMutations", self.with_mutations.into_js()), ("asMutable", self.as_mutable.into_js()), ("wasAltered", self.was_altered.into_js()), ("asImmutable", self.as_immutable.into_js()), ("concat", self.concat.into_js()), ("merge", self.merge.into_js()), ("map", self.map.into_js()), ("flatMap", self.flat_map.into_js()), ("filter", self.filter.into_js()), ("partition", self.partition.into_js()), ("zip", self.zip.into_js()), ("zipAll", self.zip_all.into_js()), ("zipWith", self.zip_with.into_js()), ("shuffle", self.shuffle.into_js()), ("toJS", self.to_js.into_js()), ("toJSON", self.to_json.into_js()), ("toArray", self.to_array.into_js()), ("get", self.get.into_js()), ("toSeq", self.to_seq.into_js()), ("fromEntrySeq", self.from_entry_seq.into_js()), ("interpose", self.interpose.into_js()), ("interleave", self.interleave.into_js()), ("splice", self.splice.into_js()), ("indexOf", self.index_of.into_js()), ("lastIndexOf", self.last_index_of.into_js()), ("findIndex", self.find_index.into_js()), ("findLastIndex", self.find_last_index.into_js()), ("[Symbol.iterator]", self.symbol_iterator.into_js()), ("equals", self.equals.into_js()), ("hashCode", self.hash_code.into_js()), ("has", self.has.into_js()), ("includes", self.includes.into_js()), ("contains", self.contains.into_js()), ("first", self.first.into_js()), ("last", self.last.into_js()), ("getIn", self.get_in.into_js()), ("hasIn", self.has_in.into_js()), ("toObject", self.to_object.into_js()), ("toMap", self.to_map.into_js()), ("toOrderedMap", self.to_ordered_map.into_js()), ("toSet", self.to_set.into_js()), ("toOrderedSet", self.to_ordered_set.into_js()), ("toList", self.to_list.into_js()), ("toStack", self.to_stack.into_js()), ("toKeyedSeq", self.to_keyed_seq.into_js()), ("toIndexedSeq", self.to_indexed_seq.into_js())])
+    }
+}
+
+/// TypeScript `ItemSpec` in the original.
+#[derive(Debug, Clone)]
+pub struct ItemSpec {
+    pub type_: String,
+    pub id: String,
+    pub index: f64,
+    pub data_keys: DataKeys,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ItemSpec {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, id: String, index: f64, data_keys: DataKeys) -> Self { ItemSpec { type_, id, index, data_keys, _source: None } }
+}
+impl PartialEq for ItemSpec { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.id == other.id && self.index == other.index && self.data_keys == other.data_keys } }
+impl FromJs for ItemSpec {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ItemSpec { type_: <String>::from_js(&support::field(v, "type"))?, id: <String>::from_js(&support::field(v, "id"))?, index: <f64>::from_js(&support::field(v, "index"))?, data_keys: <DataKeys>::from_js(&support::field(v, "dataKeys"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ItemSpec { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.id, &support::field(v, "id")) && support::SameJs::same_js(&self.index, &support::field(v, "index")) && support::SameJs::same_js(&self.data_keys, &support::field(v, "dataKeys")) } }
+impl IntoJs for ItemSpec {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.id, &support::field(&src.0, "id")) && support::SameJs::same_js(&self.index, &support::field(&src.0, "index")) && support::SameJs::same_js(&self.data_keys, &support::field(&src.0, "dataKeys")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("id", self.id.into_js()), ("index", self.index.into_js()), ("dataKeys", self.data_keys.into_js())])
+    }
+}
+
+/// TypeScript `OnMovedEvent` in the original.
+#[derive(Debug, Clone)]
+pub struct OnMovedEvent {
+    pub to_item: ItemSpec,
+    pub from_item: ItemSpec,
+    pub target_element: support::Element,
+    pub monitor: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl OnMovedEvent {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(to_item: ItemSpec, from_item: ItemSpec, target_element: support::Element, monitor: Value) -> Self { OnMovedEvent { to_item, from_item, target_element, monitor, _source: None } }
+}
+impl PartialEq for OnMovedEvent { fn eq(&self, other: &Self) -> bool { self.to_item == other.to_item && self.from_item == other.from_item && self.target_element == other.target_element && self.monitor == other.monitor } }
+impl FromJs for OnMovedEvent {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(OnMovedEvent { to_item: <ItemSpec>::from_js(&support::field(v, "toItem"))?, from_item: <ItemSpec>::from_js(&support::field(v, "fromItem"))?, target_element: <support::Element>::from_js(&support::field(v, "targetElement"))?, monitor: <Value>::from_js(&support::field(v, "monitor"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for OnMovedEvent { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.to_item, &support::field(v, "toItem")) && support::SameJs::same_js(&self.from_item, &support::field(v, "fromItem")) && support::SameJs::same_js(&self.target_element, &support::field(v, "targetElement")) && support::SameJs::same_js(&self.monitor, &support::field(v, "monitor")) } }
+impl IntoJs for OnMovedEvent {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.to_item, &support::field(&src.0, "toItem")) && support::SameJs::same_js(&self.from_item, &support::field(&src.0, "fromItem")) && support::SameJs::same_js(&self.target_element, &support::field(&src.0, "targetElement")) && support::SameJs::same_js(&self.monitor, &support::field(&src.0, "monitor")), None => false };
+        support::object_from(&self._source, false, same, vec![("toItem", self.to_item.into_js()), ("fromItem", self.from_item.into_js()), ("targetElement", self.target_element.into_js()), ("monitor", self.monitor.into_js())])
+    }
+}
+
+/// TypeScript `KitDndProviderContextType` in the original.
+#[derive(Debug, Clone)]
+pub struct KitDndProviderContextType {
+    pub on_move: Value,
+    pub scope: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl KitDndProviderContextType {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_move: Value, scope: Option<String>) -> Self { KitDndProviderContextType { on_move, scope, _source: None } }
+}
+impl PartialEq for KitDndProviderContextType { fn eq(&self, other: &Self) -> bool { self.on_move == other.on_move && self.scope == other.scope } }
+impl FromJs for KitDndProviderContextType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(KitDndProviderContextType { on_move: <Value>::from_js(&support::field(v, "onMove"))?, scope: <Option<String>>::from_js(&support::field(v, "scope"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for KitDndProviderContextType { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_move, &support::field(v, "onMove")) && support::SameJs::same_js(&self.scope, &support::field(v, "scope")) } }
+impl IntoJs for KitDndProviderContextType {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_move, &support::field(&src.0, "onMove")) && support::SameJs::same_js(&self.scope, &support::field(&src.0, "scope")), None => false };
+        support::object_from(&self._source, false, same, vec![("onMove", self.on_move.into_js()), ("scope", self.scope.into_js())])
+    }
+}
+
+/// TypeScript `UseDraggableProps` in the original.
+#[derive(Debug, Clone)]
+pub struct UseDraggableProps {
+    pub item: Value,
+    pub allowed_types: Option<Vec<String>>,
+    pub scope: Option<String>,
+    pub ref_root: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UseDraggableProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(item: Value, allowed_types: Option<Vec<String>>, scope: Option<String>, ref_root: Value) -> Self { UseDraggableProps { item, allowed_types, scope, ref_root, _source: None } }
+}
+impl PartialEq for UseDraggableProps { fn eq(&self, other: &Self) -> bool { self.item == other.item && self.allowed_types == other.allowed_types && self.scope == other.scope && self.ref_root == other.ref_root } }
+impl FromJs for UseDraggableProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UseDraggableProps { item: <Value>::from_js(&support::field(v, "item"))?, allowed_types: <Option<Vec<String>>>::from_js(&support::field(v, "allowedTypes"))?, scope: <Option<String>>::from_js(&support::field(v, "scope"))?, ref_root: <Value>::from_js(&support::field(v, "refRoot"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UseDraggableProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.item, &support::field(v, "item")) && support::SameJs::same_js(&self.allowed_types, &support::field(v, "allowedTypes")) && support::SameJs::same_js(&self.scope, &support::field(v, "scope")) && support::SameJs::same_js(&self.ref_root, &support::field(v, "refRoot")) } }
+impl IntoJs for UseDraggableProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.item, &support::field(&src.0, "item")) && support::SameJs::same_js(&self.allowed_types, &support::field(&src.0, "allowedTypes")) && support::SameJs::same_js(&self.scope, &support::field(&src.0, "scope")) && support::SameJs::same_js(&self.ref_root, &support::field(&src.0, "refRoot")), None => false };
+        support::object_from(&self._source, false, same, vec![("item", self.item.into_js()), ("allowedTypes", self.allowed_types.into_js()), ("scope", self.scope.into_js()), ("refRoot", self.ref_root.into_js())])
+    }
 }
 
 /// TypeScript `UseDraggableResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UseDraggableResult {
     pub is_over: bool,
     pub can_drop: bool,
@@ -111,97 +431,53 @@ pub struct UseDraggableResult {
     pub preview: Value,
     pub set_disable_drag: Value,
     pub can_drag: bool,
-}
-impl FromJs for UseDraggableResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UseDraggableResult { is_over: <bool>::from_js(&support::field(v, "isOver"))?, can_drop: <bool>::from_js(&support::field(v, "canDrop"))?, drop: <Value>::from_js(&support::field(v, "drop"))?, is_dragging: <bool>::from_js(&support::field(v, "isDragging"))?, drag: <Value>::from_js(&support::field(v, "drag"))?, preview: <Value>::from_js(&support::field(v, "preview"))?, set_disable_drag: <Value>::from_js(&support::field(v, "setDisableDrag"))?, can_drag: <bool>::from_js(&support::field(v, "canDrag"))? })
-    }
-}
-impl IntoJs for UseDraggableResult {
-    fn into_js(self) -> V { support::object(false, vec![("isOver", self.is_over.into_js()), ("canDrop", self.can_drop.into_js()), ("drop", self.drop.into_js()), ("isDragging", self.is_dragging.into_js()), ("drag", self.drag.into_js()), ("preview", self.preview.into_js()), ("setDisableDrag", self.set_disable_drag.into_js()), ("canDrag", self.can_drag.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UseDraggableResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(is_over: bool, can_drop: bool, drop: Value, is_dragging: bool, drag: Value, preview: Value, set_disable_drag: Value, can_drag: bool) -> Self { UseDraggableResult { is_over, can_drop, drop, is_dragging, drag, preview, set_disable_drag, can_drag, _source: None } }
 }
-
-/// TypeScript `ItemSpec` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct ItemSpec {
-    pub type_: String,
-    pub id: String,
-    pub index: f64,
-    pub data_keys: Vec<Key>,
-}
-impl FromJs for ItemSpec {
+impl PartialEq for UseDraggableResult { fn eq(&self, other: &Self) -> bool { self.is_over == other.is_over && self.can_drop == other.can_drop && self.drop == other.drop && self.is_dragging == other.is_dragging && self.drag == other.drag && self.preview == other.preview && self.set_disable_drag == other.set_disable_drag && self.can_drag == other.can_drag } }
+impl FromJs for UseDraggableResult {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(ItemSpec { type_: <String>::from_js(&support::field(v, "type"))?, id: <String>::from_js(&support::field(v, "id"))?, index: <f64>::from_js(&support::field(v, "index"))?, data_keys: <Vec<Key>>::from_js(&support::field(v, "dataKeys"))? })
+        Ok(UseDraggableResult { is_over: <bool>::from_js(&support::field(v, "isOver"))?, can_drop: <bool>::from_js(&support::field(v, "canDrop"))?, drop: <Value>::from_js(&support::field(v, "drop"))?, is_dragging: <bool>::from_js(&support::field(v, "isDragging"))?, drag: <Value>::from_js(&support::field(v, "drag"))?, preview: <Value>::from_js(&support::field(v, "preview"))?, set_disable_drag: <Value>::from_js(&support::field(v, "setDisableDrag"))?, can_drag: <bool>::from_js(&support::field(v, "canDrag"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for ItemSpec {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("id", self.id.into_js()), ("index", self.index.into_js()), ("dataKeys", self.data_keys.into_js())]) }
-}
-impl ItemSpec {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `OnMovedEvent` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct OnMovedEvent {
-    pub to_item: ItemSpec,
-    pub from_item: ItemSpec,
-    pub target_element: Value,
-    pub monitor: Value,
-}
-impl FromJs for OnMovedEvent {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(OnMovedEvent { to_item: <ItemSpec>::from_js(&support::field(v, "toItem"))?, from_item: <ItemSpec>::from_js(&support::field(v, "fromItem"))?, target_element: <Value>::from_js(&support::field(v, "targetElement"))?, monitor: <Value>::from_js(&support::field(v, "monitor"))? })
+impl support::SameJs for UseDraggableResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.is_over, &support::field(v, "isOver")) && support::SameJs::same_js(&self.can_drop, &support::field(v, "canDrop")) && support::SameJs::same_js(&self.drop, &support::field(v, "drop")) && support::SameJs::same_js(&self.is_dragging, &support::field(v, "isDragging")) && support::SameJs::same_js(&self.drag, &support::field(v, "drag")) && support::SameJs::same_js(&self.preview, &support::field(v, "preview")) && support::SameJs::same_js(&self.set_disable_drag, &support::field(v, "setDisableDrag")) && support::SameJs::same_js(&self.can_drag, &support::field(v, "canDrag")) } }
+impl IntoJs for UseDraggableResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.is_over, &support::field(&src.0, "isOver")) && support::SameJs::same_js(&self.can_drop, &support::field(&src.0, "canDrop")) && support::SameJs::same_js(&self.drop, &support::field(&src.0, "drop")) && support::SameJs::same_js(&self.is_dragging, &support::field(&src.0, "isDragging")) && support::SameJs::same_js(&self.drag, &support::field(&src.0, "drag")) && support::SameJs::same_js(&self.preview, &support::field(&src.0, "preview")) && support::SameJs::same_js(&self.set_disable_drag, &support::field(&src.0, "setDisableDrag")) && support::SameJs::same_js(&self.can_drag, &support::field(&src.0, "canDrag")), None => false };
+        support::object_from(&self._source, false, same, vec![("isOver", self.is_over.into_js()), ("canDrop", self.can_drop.into_js()), ("drop", self.drop.into_js()), ("isDragging", self.is_dragging.into_js()), ("drag", self.drag.into_js()), ("preview", self.preview.into_js()), ("setDisableDrag", self.set_disable_drag.into_js()), ("canDrag", self.can_drag.into_js())])
     }
-}
-impl IntoJs for OnMovedEvent {
-    fn into_js(self) -> V { support::object(false, vec![("toItem", self.to_item.into_js()), ("fromItem", self.from_item.into_js()), ("targetElement", self.target_element.into_js()), ("monitor", self.monitor.into_js())]) }
-}
-impl OnMovedEvent {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `KitDndProviderContextType` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct KitDndProviderContextType {
-    pub on_move: Value,
-    pub scope: Option<String>,
-}
-impl FromJs for KitDndProviderContextType {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(KitDndProviderContextType { on_move: <Value>::from_js(&support::field(v, "onMove"))?, scope: <Option<String>>::from_js(&support::field(v, "scope"))? })
-    }
-}
-impl IntoJs for KitDndProviderContextType {
-    fn into_js(self) -> V { support::object(false, vec![("onMove", self.on_move.into_js()), ("scope", self.scope.into_js())]) }
-}
-impl KitDndProviderContextType {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
 }
 
 /// TypeScript `UseOnIntentResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UseOnIntentResult {
     pub on_intent: Value,
-}
-impl FromJs for UseOnIntentResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UseOnIntentResult { on_intent: <Value>::from_js(&support::field(v, "onIntent"))? })
-    }
-}
-impl IntoJs for UseOnIntentResult {
-    fn into_js(self) -> V { support::object(false, vec![("onIntent", self.on_intent.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UseOnIntentResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_intent: Value) -> Self { UseOnIntentResult { on_intent, _source: None } }
+}
+impl PartialEq for UseOnIntentResult { fn eq(&self, other: &Self) -> bool { self.on_intent == other.on_intent } }
+impl FromJs for UseOnIntentResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UseOnIntentResult { on_intent: <Value>::from_js(&support::field(v, "onIntent"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UseOnIntentResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_intent, &support::field(v, "onIntent")) } }
+impl IntoJs for UseOnIntentResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_intent, &support::field(&src.0, "onIntent")), None => false };
+        support::object_from(&self._source, false, same, vec![("onIntent", self.on_intent.into_js())])
+    }
 }
 
 /// Original declaration: `export declare const addNestKey: <D>(nestKey: string, keys: List<D>) => List<D>;`
@@ -210,8 +486,8 @@ pub fn add_nest_key<D: FromJs + IntoJs + Clone + 'static>(nest_key: &str, keys: 
 }
 
 /// Original declaration: `export declare const calcIntentDataKeys: ({ toIndex, toDataKeys, fromIndex, fromDataKeys, }: { toIndex: number; toDataKeys: DataKeys; fromIndex: number; fromDataKeys: DataKeys; }) => DndDragIntentKeys | undefined;`
-pub fn calc_intent_data_keys(options: &Value) -> Result<Option<DndDragIntentKeys>> {
-    support::call(model::p_calcIntentDataKeys_calcIntentDataKeys, vec![options.into_js()]).and_then(|v| <Option<DndDragIntentKeys>>::from_js(&v.0))
+pub fn calc_intent_data_keys(options: &CalcIntentDataKeysProps) -> Result<Option<DndDragIntentKeys>> {
+    support::call(model::p_calcIntentDataKeys_calcIntentDataKeys, vec![options.clone().into_js()]).and_then(|v| <Option<DndDragIntentKeys>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const calcIntentPos: (event: CalcDragIntentEvent, options?: CalcDragIntentOptions) => DndDragIntentPos | undefined;`
@@ -220,14 +496,14 @@ pub fn calc_intent_pos(event: &CalcDragIntentEvent, options: Option<CalcDragInte
 }
 
 /// Original declaration: `export declare const checkIsOtherTarget: ({ toIndex, toDataKeys, fromIndex, fromDataKeys, }: { toIndex: number; toDataKeys: DataKeys; fromIndex: number; fromDataKeys: DataKeys; }) => boolean;`
-pub fn check_is_other_target(options: &Value) -> Result<bool> {
-    support::call(model::p_checkIsOtherTarget_checkIsOtherTarget, vec![options.into_js()]).and_then(|v| <bool>::from_js(&v.0))
+pub fn check_is_other_target(options: &CheckIsOtherTargetProps) -> Result<bool> {
+    support::call(model::p_checkIsOtherTarget_checkIsOtherTarget, vec![options.clone().into_js()]).and_then(|v| <bool>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const DndIntents: { [K in DndIntentTypeY | DndIntentTypeX | 'switch']: K; };`
 /// The module-level value `DndIntents`.
-pub fn dnd_intents() -> Result<Value> {
-    support::value_of(model::p_KitDnd_DndIntents_value)
+pub fn dnd_intents() -> Result<DndIntents> {
+    <DndIntents>::from_js(&support::value_of(model::p_KitDnd_DndIntents_value)?.0)
 }
 
 /// Original declaration: `export declare const genId: (length?: number, prefix?: string) => string;`
@@ -236,14 +512,14 @@ pub fn gen_id(length: Option<f64>, prefix: Option<&str>) -> Result<String> {
 }
 
 /// Original declaration: `export declare const KitDndProvider: <C extends HTMLElement = HTMLElement, S extends ItemSpec = ItemSpec, CX extends KitDndProviderContextType<C, S> = KitDndProviderContextType<C, S>>({ children, onMove, scope, }: React.PropsWithChildren<CX>) => React.ReactElement;`
-pub fn kit_dnd_provider(options: &Value) -> Result<Value> {
+pub fn kit_dnd_provider<CX: FromJs + IntoJs + Clone + 'static>(options: CX) -> Result<Value> {
     support::call(model::p_KitDndProvider_KitDndProvider, vec![options.into_js()])
 }
 
 /// Original declaration: `export declare const KitDndProviderContext: React.Context<KitDndProviderContextType<HTMLElement, ItemSpec>>;`
 /// The module-level value `KitDndProviderContext`.
-pub fn kit_dnd_provider_context() -> Result<Value> {
-    support::value_of(model::p_KitDndProvider_KitDndProviderContext_value)
+pub fn kit_dnd_provider_context() -> Result<support::Shared<KitDndProviderContextType>> {
+    <support::Shared<KitDndProviderContextType>>::from_js(&support::value_of(model::p_KitDndProvider_KitDndProviderContext_value)?.0)
 }
 
 /// Original declaration: `export declare const moveDraggedValue: <S extends DndValueStore = DndValueStore>(store: S, fromKeys: List<keyof any>, fromIndex: number, toKeys: List<keyof any>, toIndex: number) => S;`
@@ -252,8 +528,8 @@ pub fn move_dragged_value<S: FromJs + IntoJs + Clone + 'static>(store: S, from_k
 }
 
 /// Original declaration: `export declare const useDraggable: <C extends HTMLElement = HTMLElement, S extends ItemSpec = ItemSpec>({ item, allowedTypes, scope: localScope, refRoot, }: { item: S; allowedTypes: string[] | List<string> | undefined; scope?: string; refRoot: React.MutableRefObject<C | null>; }) => { isOver: boolean; canDrop: boolean; drop: ConnectDropTarget; isDragging: boolean; drag: ConnectDragSource; preview:`
-pub fn use_draggable(options: &Value) -> Result<UseDraggableResult> {
-    support::call(model::p_useDraggable_useDraggable, vec![options.into_js()]).and_then(|v| <UseDraggableResult>::from_js(&v.0))
+pub fn use_draggable(options: &UseDraggableProps) -> Result<UseDraggableResult> {
+    support::call(model::p_useDraggable_useDraggable, vec![options.clone().into_js()]).and_then(|v| <UseDraggableResult>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const useKitDnd: <C extends HTMLElement = HTMLElement>() => KitDndProviderContextType<C>;`
@@ -262,6 +538,6 @@ pub fn use_kit_dnd() -> Result<KitDndProviderContextType> {
 }
 
 /// Original declaration: `export declare const useOnIntent: <C extends HTMLElement = HTMLElement, S extends ItemSpec = ItemSpec>({ cols, edgeSize, }?: OnIntentOptions) => { onIntent: onIntentFactory<C, S>; };`
-pub fn use_on_intent(options: Option<&Value>) -> Result<UseOnIntentResult> {
+pub fn use_on_intent(options: Option<CalcDragIntentOptions>) -> Result<UseOnIntentResult> {
     support::call(model::p_useOnIntent_useOnIntent, vec![options.into_js()]).and_then(|v| <UseOnIntentResult>::from_js(&v.0))
 }

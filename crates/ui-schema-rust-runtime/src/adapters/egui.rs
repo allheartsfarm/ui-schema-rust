@@ -92,8 +92,23 @@ pub(crate) fn fire_prevented(props: &[(String, V)], name: &str, ev: V) -> Result
 pub(crate) fn same_option(a: &V, b: &V) -> bool { match (a, b) { (V::Obj(_) | V::Arr(_), _) | (_, V::Obj(_) | V::Arr(_)) => same_value(a, b), _ => to_str(a).ok() == to_str(b).ok() } }
 // text a screen reader alone reads (Material UI's visuallyHidden style): in the tree, never drawn
 // text runs as the browser shows them: a <br> is a line break, a visually hidden part shows nothing
+// (a block element, a <div> in a cell, starts and ends its own line, as CSS's block layout puts it)
 fn flow_text(nodes: &[Node]) -> String {
-    nodes.iter().map(|n| match n { Node::Text(t) => t.to_string(), Node::Tag { tag, .. } if tag == "br" => "\n".into(), Node::Tag { props, .. } if visually_hidden(props) => String::new(), Node::Tag { kids, .. } => flow_text(kids) }).collect()
+    fn runs(nodes: &[Node]) -> String {
+        nodes.iter().map(|n| match n { Node::Text(t) => t.to_string(), Node::Tag { tag, .. } if tag == "br" => "\n".into(), Node::Tag { props, .. } if visually_hidden(props) => String::new(), Node::Tag { tag, kids, .. } if BLOCK.contains(&tag.as_str()) => format!("\u{1}{}\u{1}", runs(kids)), Node::Tag { kids, .. } => runs(kids) }).collect()
+    }
+    // a block's edges are one break however many meet (and none at the start or end of the text)
+    let mut out = String::new();
+    let mut pending = false;
+    for c in runs(nodes).chars() {
+        if c == '\u{1}' { pending = true; continue; }
+        if pending && !out.is_empty() && !out.ends_with('\n') { out.push('\n'); }
+        pending = false;
+        // (white space at a line's start collapses, as CSS's does)
+        if c == ' ' && (out.is_empty() || out.ends_with('\n')) { continue; }
+        out.push(c);
+    }
+    out
 }
 // a part with style float: right, or holding one
 fn floats_right(n: &Node) -> bool {
@@ -209,7 +224,16 @@ thread_local! {
     static TREE: std::cell::RefCell<Option<Mounted>> = const { std::cell::RefCell::new(None) };
 }
 
+/// where a portal's children draw: the page layer (or any host owning containers) answers Some for a container it
+/// owns, drawing the children into that container's box in its paint order and clip; None draws them in place
+pub type PortalHost = fn(&mut egui::Ui, &V, &[Node]) -> Option<Result<Option<Response>, V>>;
+thread_local! { static PORTAL_HOST: std::cell::Cell<Option<PortalHost>> = const { std::cell::Cell::new(None) }; }
+pub fn set_portal_host(host: Option<PortalHost>) { PORTAL_HOST.with(|h| h.set(host)); }
 pub fn reset_tree() { TREE.with(|t| { t.take(); }); }
+/// one tree's drawn host tree, parked while another tree is drawn (react::enter_root)
+#[derive(Default)]
+pub(crate) struct MountPart(Option<Mounted>);
+pub(crate) fn exchange_mount(m: &mut MountPart) { TREE.with(|t| std::mem::swap(&mut *t.borrow_mut(), &mut m.0)); }
 
 fn host_tree(root: &V) -> Result<HostTree, V> {
     let version = super::dnd::version();
@@ -239,13 +263,23 @@ fn host_tree(root: &V) -> Result<HostTree, V> {
 
 /// Paint every egui frame. Use react::invalidate after external in-place changes.
 pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
+    // this root's own state (hooks, host tree, handlers): several roots can be drawn in one frame
+    super::react::enter_root(super::react::root_key(root));
     material::setup(ui.ctx());
+    // a browser page gets real text fields, words and roles over the canvas (web_page.rs; once per page)
+    super::web_page::install(ui.ctx());
+    // state cells render into this context's Memory (state_egui.rs)
+    super::state_egui::attach(ui.ctx());
+    ReaderPace::install(ui.ctx());
     // the timers JavaScript set that are due (bridge.rs runs them when no JavaScript host does), and a repaint when the
     // next comes due; a timer's state change is drawn this frame
     let (ran, next) = crate::bridge::run_due_timers()?;
     // a timer may change what the tree shows without a setter (a debounced store write): render it again
     if ran { super::react::invalidate(); ui.ctx().request_repaint(); } else if let Some(wait) = next { ui.ctx().request_repaint_after(std::time::Duration::from_millis(wait as u64)); }
+    let rendered = TREE.with(|t| t.borrow().as_ref().map(|m| m.nodes.clone()));
     let nodes = host_tree(root)?;
+    // what the screen reader reads may have changed (a render, a timer): a held-back update isn't held any longer
+    if ran || rendered.is_none_or(|r| !std::rc::Rc::ptr_eq(&r, &nodes)) { ReaderPace::changed(ui.ctx()); }
     COUNTERS.with(|c| c.borrow_mut().clear());
     crate::adapters::dnd_egui::frame_start();
     crate::adapters::events::frame_start();
@@ -258,6 +292,59 @@ pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
             Ok(())
         }
         Err(e) => { reset_tree(); Err(e) }
+    }
+}
+// Screen-reader updates while a wheel scrolls (an egui plugin `draw` adds once). egui builds the whole accessibility
+// tree every pass and sends it whole, and a scroll moves every node's bounds, so in a long form each scroll frame pays
+// for the whole tree (and the platform for reading it again). A pass whose input is only wheel turns and pointer moves,
+// or none at all while a scroll is still moving (less than QUIET since the last held pass: egui's smooth scrolling),
+// builds no tree (AccessKit off for that pass) and sends none: the screen reader keeps the last whole tree. Whole trees
+// only, never part of one: a pass sends the whole tree or nothing. The whole tree is sent by the first pass after the
+// scroll stops (asked for QUIET later), and at least every MOST while it goes on.
+// Never held: the first tree after AccessKit comes on, any other input (keys, text, clicks, touches, focus, paste, and
+// the screen reader's own requests, such as scrolling a node into view or focusing it), so focus and typing reach the
+// screen reader the same pass; and a held pass that changed what is shown (a render, a timer) or moved the focus is
+// followed at once by a whole tree. Text and value changes come from input or a render, menus and alerts from a render.
+// Off with `reader_pace(ctx, false)`. A screen reader turned off in the middle of a held scroll leaves AccessKit on
+// (egui says nothing about it to a plugin), costing time but changing nothing it reads.
+#[derive(Default)]
+pub struct ReaderPace { off: bool, on: bool, holding: bool, force: bool, held_at: f64, first_held: Option<f64>, focus: Option<egui::Id>, viewport: egui::ViewportId }
+impl ReaderPace {
+    const QUIET: f64 = 0.15;
+    const MOST: f64 = 1.0;
+    fn install(ctx: &egui::Context) { if ctx.plugin_opt::<ReaderPace>().is_none() { ctx.add_plugin(ReaderPace::default()); } }
+    fn changed(ctx: &egui::Context) { ctx.with_plugin::<ReaderPace, _>(|p| p.force = true); }
+    #[cfg(test)]
+    fn held(ctx: &egui::Context) -> bool { ctx.with_plugin::<ReaderPace, _>(|p| p.holding).unwrap_or(false) }
+}
+/// Hold back screen-reader updates while a wheel scrolls (on by default once a form is drawn; see ReaderPace).
+pub fn reader_pace(ctx: &egui::Context, on: bool) { ReaderPace::install(ctx); ctx.with_plugin::<ReaderPace, _>(|p| p.off = !on); }
+impl egui::Plugin for ReaderPace {
+    fn debug_name(&self) -> &'static str { "reader pace" }
+    fn input_hook(&mut self, ctx: &egui::Context, input: &mut egui::RawInput) {
+        self.holding = false;
+        let now = input.time.unwrap_or_else(|| ctx.input(|i| i.time + i.predicted_dt as f64));
+        let wheel = input.events.iter().any(|e| matches!(e, egui::Event::MouseWheel { .. }));
+        let only_scroll = input.events.iter().all(|e| matches!(e, egui::Event::MouseWheel { .. } | egui::Event::PointerMoved(_) | egui::Event::MouseMoved(_)));
+        let moving = self.first_held.is_some() && now - self.held_at < Self::QUIET;
+        let hold = !self.off && self.on && !self.force && only_scroll && (wheel || moving)
+            && self.first_held.is_none_or(|t| now - t < Self::MOST);
+        self.force = false;
+        if hold {
+            self.holding = true; self.held_at = now; self.first_held.get_or_insert(now); self.viewport = input.viewport_id;
+            self.focus = ctx.memory(|m| m.focused());
+            ctx.disable_accesskit();
+        } else {
+            self.first_held = None;
+        }
+    }
+    fn output_hook(&mut self, ctx: &egui::Context, out: &mut egui::FullOutput) {
+        if !self.holding { self.on = out.platform_output.accesskit_update.is_some(); return; }
+        ctx.enable_accesskit();
+        if ctx.memory(|m| m.focused()) != self.focus { self.force = true; }
+        // the pass that sends the whole tree: at once after a change, else once the scroll has been still for QUIET
+        let wait = std::time::Duration::from_secs_f64(if self.force { 0.0 } else { Self::QUIET + 0.001 });
+        if let Some(v) = out.viewport_output.get_mut(&self.viewport) { v.repaint_delay = v.repaint_delay.min(wait); }
     }
 }
 // Index once on the first ID reference. Paths belong to this immutable snapshot.
@@ -385,6 +472,99 @@ struct RowMeasure {
     key: egui::Id,
     size: egui::Vec2,
     control: Option<egui::Id>,
+    // the row's accessibility subtree when last drawn (a screen reader is on): put back when the row is skipped
+    ak: Option<std::sync::Arc<AkRow>>,
+}
+
+// A drawn row's AccessKit nodes, its own Ui's node first, each after its parent, and where the row stood. egui builds the
+// accessibility tree each pass from the widgets drawn in it, so a row that isn't drawn would vanish for a screen reader;
+// a skipped row adds these back, moved to where the row stands now.
+// `made`: the row's parent Ui's id and next auto id when the row was drawn: while they are the same, the row's own Ui would
+// get the same id again, so a skipped row can hang its nodes on the parent's node without making its Ui again
+struct AkRow { at: egui::Pos2, made: (egui::Id, egui::Id), nodes: Vec<(egui::Id, egui::accesskit::Node)>, ids: Vec<egui::accesskit::NodeId> }
+
+/// accesskit::NodeId -> egui::Id. egui names a node by its Id's number and offers no way back except its serde form
+/// (`Id(NonZeroU64)`, written as that number); answers None when the number doesn't give back the same node.
+/// The test `accesskit_node_ids_go_back_to_egui_ids` fails if an egui version changes this.
+pub(crate) fn id_of_node(n: egui::accesskit::NodeId) -> Option<egui::Id> {
+    struct Num(u64);
+    impl<'de> serde::Deserializer<'de> for Num {
+        type Error = serde::de::value::Error;
+        fn deserialize_any<W: serde::de::Visitor<'de>>(self, w: W) -> Result<W::Value, Self::Error> { w.visit_u64(self.0) }
+        fn deserialize_newtype_struct<W: serde::de::Visitor<'de>>(self, _: &'static str, w: W) -> Result<W::Value, Self::Error> { w.visit_newtype_struct(self) }
+        serde::forward_to_deserialize_any! { bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string bytes byte_buf option unit unit_struct seq tuple tuple_struct map struct enum identifier ignored_any }
+    }
+    let id: egui::Id = serde::Deserialize::deserialize(Num(n.0)).ok()?;
+    (id.accesskit_id() == n).then_some(id)
+}
+
+impl AkRow {
+    // the subtree under `top` as this pass built it, as a screen reader reads it (None: a node egui can't name again, or
+    // no screen reader). Plain containers (see plain_container; egui makes one for every nested Ui) are left out and their
+    // children take their place, in order: every AccessKit platform adapter reads the tree through AccessKit's common
+    // filter, which passes over such a node and reads its children in its place, so names, roles, states and reading
+    // order stay the same with about a quarter of the nodes to copy each pass. The row's own node (its parent names it)
+    // is kept.
+    fn capture(ctx: &egui::Context, top: egui::Id, at: egui::Pos2, made: (egui::Id, egui::Id)) -> Option<AkRow> {
+        if !ctx.has_accesskit_node(top) { return None; }
+        let mut row = AkRow { at, made, nodes: vec![], ids: vec![top.accesskit_id()] };
+        let node = ctx.accesskit_node_builder(top, |n| n.clone())?;
+        row.keep(ctx, top, node)?;
+        Some(row)
+    }
+    // adds `node` and, after it, the nodes kept under it; its children become the nodes kept under it
+    fn keep(&mut self, ctx: &egui::Context, id: egui::Id, mut node: egui::accesskit::Node) -> Option<()> {
+        let at = self.nodes.len();
+        let kids: Vec<egui::accesskit::NodeId> = node.children().to_vec();
+        node.clear_children();
+        self.nodes.push((id, node));
+        let mut kept = Vec::with_capacity(kids.len());
+        self.gather(ctx, &kids, &mut kept)?;
+        self.nodes[at].1.set_children(kept);
+        Some(())
+    }
+    // the nodes kept for `kids`: each one, or for a plain container the ones kept for its children
+    fn gather(&mut self, ctx: &egui::Context, kids: &[egui::accesskit::NodeId], kept: &mut Vec<egui::accesskit::NodeId>) -> Option<()> {
+        for c in kids {
+            let cid = id_of_node(*c)?;
+            let node = ctx.accesskit_node_builder(cid, |n| n.clone())?;
+            self.ids.push(*c);
+            if plain_container(&node) { self.gather(ctx, node.children(), kept)?; } else { kept.push(*c); self.keep(ctx, cid, node)?; }
+        }
+        Some(())
+    }
+    // adds the subtree back under the row's own Ui (made again with the same id), moved by `by`; answers the nodes
+    // egui hung on the tree's root on the way (they belong to the row: their parents name them)
+    // (`top_too`: the row's own node is hung on its parent by the caller, so it comes off the root too)
+    fn replay(&self, ctx: &egui::Context, by: egui::Vec2, put_back: &mut Vec<egui::accesskit::NodeId>, top_too: bool) {
+        for (k, (id, node)) in self.nodes.iter().enumerate() {
+            let mut node = node.clone();
+            if let Some(b) = node.bounds() {
+                let (dx, dy) = (by.x as f64, by.y as f64);
+                node.set_bounds(egui::accesskit::Rect { x0: b.x0 + dx, y0: b.y0 + dy, x1: b.x1 + dx, y1: b.y1 + dy });
+            }
+            ctx.accesskit_node_builder(*id, |n| *n = node);
+            if k > 0 || top_too { put_back.push(id.accesskit_id()); }
+        }
+    }
+    // a screen reader asks something of one of this row's nodes this pass (focus, click, a value): draw the row
+    fn asked(&self, ui: &egui::Ui) -> bool {
+        ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::AccessKitActionRequest(r) if self.ids.contains(&r.target_node))))
+    }
+}
+/// A node a screen reader passes over, reading its children in its place: a GenericContainer that isn't hidden
+/// (accesskit_consumer's common_filter excludes the node, not its subtree; egui makes one for every nested Ui).
+pub(crate) fn plain_container(n: &egui::accesskit::Node) -> bool {
+    n.role() == egui::accesskit::Role::GenericContainer && !n.is_hidden()
+}
+// the nodes egui hung on the root while rows were put back are each named by their row's nodes: take them off the root
+fn ak_root_fix(ctx: &egui::Context, put_back: &[egui::accesskit::NodeId]) {
+    if put_back.is_empty() { return; }
+    let put: std::collections::HashSet<egui::accesskit::NodeId, crate::rt::KeyHash> = put_back.iter().copied().collect();
+    ctx.accesskit_node_builder(egui::accesskit_root_id(), |r| {
+        let keep: Vec<_> = r.children().iter().copied().filter(|c| !put.contains(c)).collect();
+        r.set_children(keep);
+    });
 }
 #[derive(Clone, Default)]
 struct RowCache {
@@ -429,7 +609,7 @@ fn measured_rows(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, 
         let r = scope.inner?;
         let rect = scope.response.rect;
         cache.rows[i] = key.filter(|_| rect.is_finite() && rect.min == pos).map(|key| RowMeasure {
-            key, size: rect.size(), control: r.as_ref().map(|r| r.id),
+            key, size: rect.size(), control: r.as_ref().map(|r| r.id), ak: None,
         });
         if first.is_none() { first = r; }
     }
@@ -440,14 +620,17 @@ fn measured_rows(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, 
 // Rows off screen (egui's show_rows rule, for any stack of rows: a grid's rows, a list's items). A row is skipped, its
 // last size taken as is, when it lies outside the visible area, its layout key (tags, texts and plain props: what its
 // size depends on) is the one it had when last drawn, it doesn't hold the focused widget, and the caller has its
-// first control already. Off while a screen reader is on (AccessKit lists every row), in a sizing pass, while keys
-// move focus or something is dragged: then every row is drawn.
-struct SkipRows { id: egui::Id, cache: RowCache, clip: egui::Rect, focus: Option<egui::Rect> }
+// first control already. With a screen reader on (AccessKit lists every row) a skipped row puts back the accessibility
+// nodes it had when last drawn (AkRow), and is drawn when it has none or the screen reader asks one of them for something.
+// Off in a sizing pass, while keys move focus or something is dragged: then every row is drawn.
+struct SkipRows { id: egui::Id, cache: RowCache, clip: egui::Rect, focus: Option<egui::Rect>, ak: bool, put_back: Vec<egui::accesskit::NodeId> }
 impl SkipRows {
     fn start(ui: &egui::Ui, name: &str, n: usize) -> Option<SkipRows> {
-        if ui.is_sizing_pass() || ui.ctx().has_accesskit_node(egui::accesskit_root_id()) || super::dnd::is_dragging()
+        if ui.is_sizing_pass() || super::dnd::is_dragging()
             || ui.ctx().dragged_id().is_some()
             || ui.input(|i| i.key_pressed(egui::Key::Tab) || i.key_pressed(egui::Key::ArrowUp) || i.key_pressed(egui::Key::ArrowDown)) { return None; }
+        #[cfg(test)]
+        if NO_SKIP.with(|x| x.get()) { return None; }
         let id = ui.unique_id().with((name, ui.next_auto_id()));
         let mut cache = ui.data_mut(|d| d.remove_temp::<RowCache>(id)).unwrap_or_default();
         let metrics = [ui.available_width(), ui.ctx().pixels_per_point(),
@@ -457,30 +640,62 @@ impl SkipRows {
         }
         cache.rows.resize(n, None);
         let focus = ui.memory(|m| m.focused()).and_then(|f| ui.ctx().read_response(f)).map(|r| r.rect);
-        Some(SkipRows { id, cache, clip: ui.clip_rect().expand(32.0), focus })
+        let ak = ui.ctx().has_accesskit_node(egui::accesskit_root_id());
+        Some(SkipRows { id, cache, clip: ui.clip_rect().expand(32.0), focus, ak, put_back: vec![] })
     }
-    fn skip(&mut self, ui: &mut egui::Ui, i: usize, key: egui::Id, have_first: bool) -> bool {
+    // `row_id`: the salt the row's own Ui is made with when drawn (its accessibility subtree hangs on that Ui)
+    fn skip(&mut self, ui: &mut egui::Ui, i: usize, key: egui::Id, have_first: bool, row_id: impl egui::AsIdSalt) -> bool {
         let Some(row) = &self.cache.rows[i] else { return false };
         let rect = egui::Rect::from_min_size(ui.next_widget_position(), row.size);
         let off = rect.bottom() < self.clip.top() || rect.top() > self.clip.bottom();
         let holds_focus = self.focus.is_some_and(|f| f.intersects(rect));
         if row.key != key || !off || holds_focus || (row.control.is_some() && !have_first) { return false; }
-        ui.advance_cursor_after_rect(rect);
+        // a screen reader is on: the row's nodes are put back as they were, or the row is drawn
+        if self.ak {
+            let Some(ak) = row.ak.clone() else { return false };
+            if ak.asked(ui) { return false; }
+            let by = rect.min - ak.at;
+            let put_back = &mut self.put_back;
+            if ak.made == (ui.id(), ui.next_auto_id()) {
+                // the row's Ui would get the id it had: take its room (one auto id, as a scope does), put its nodes back
+                // and hang its own node on the parent's, where a drawn row's Ui hangs it, in the same order
+                ui.advance_cursor_after_rect(rect);
+                ak.replay(ui.ctx(), by, put_back, true);
+                let top = ak.ids[0];
+                ui.ctx().accesskit_node_builder(ui.unique_id(), |n| n.push_child(top));
+            } else {
+                // the row's Ui is made again as when drawn (same salt, same size), so its id, its place and the auto ids
+                // after it are the ones a drawn row gives
+                ui.push_id(row_id, |ui| { ui.set_min_size(rect.size()); ak.replay(ui.ctx(), by, put_back, false) });
+            }
+        } else {
+            ui.advance_cursor_after_rect(rect);
+        }
         #[cfg(test)]
         SKIPPED.with(|s| s.set(s.get() + 1));
         true
     }
-    // `control`: the row gave the caller its first control (drawn again until the caller has one)
-    fn drew(&mut self, i: usize, key: egui::Id, pos: egui::Pos2, rect: egui::Rect, control: bool) {
-        self.cache.rows[i] = (rect.is_finite() && rect.min == pos).then(|| RowMeasure { key, size: rect.size(), control: control.then_some(key) });
+    // `control`: the row gave the caller its first control (drawn again until the caller has one); `row_ui`: the unique id
+    // of the Ui the row was drawn in (made again by the same salt when the row is skipped)
+    // `made`: the Ui's id and next auto id just before the row was drawn in it
+    fn drew(&mut self, ui: &egui::Ui, i: usize, key: egui::Id, pos: egui::Pos2, made: (egui::Id, egui::Id), row_ui: egui::Id, rect: egui::Rect, control: bool) {
+        // kept only from a row drawn off screen: egui gives text on screen nodes of its own (text runs) that it leaves out
+        // for text out of sight, so a row's nodes are put back only as they were when it was last drawn out of sight
+        // (nor from a row holding the focus: its nodes then carry the caret, which they lose when the focus leaves)
+        let off = rect.bottom() < self.clip.top() || rect.top() > self.clip.bottom();
+        let focused = ui.memory(|m| m.focused()).and_then(|f| ui.ctx().read_response(f)).is_some_and(|r| r.rect.intersects(rect));
+        let ak = if self.ak && off && !focused { AkRow::capture(ui.ctx(), row_ui, pos, made).map(std::sync::Arc::new) } else { None };
+        self.cache.rows[i] = (rect.is_finite() && rect.min == pos).then(|| RowMeasure { key, size: rect.size(), control: control.then_some(key), ak });
     }
-    fn finish(self, ui: &mut egui::Ui) { ui.data_mut(|d| d.insert_temp(self.id, self.cache)); }
+    fn finish(self, ui: &mut egui::Ui) { ak_root_fix(ui.ctx(), &self.put_back); ui.data_mut(|d| d.insert_temp(self.id, self.cache)); }
 }
+#[cfg(test)]
+thread_local! { static NO_SKIP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
 // what a row's size depends on: tags, texts, plain props (strings, numbers, booleans, and objects of them, a style's),
 // and each cell's span; handlers and other functions don't change it. One level deep: layout props (a style) are
 // flat, and deeper objects (a schema, a store) cost a hash walk every frame without changing a size
 fn row_layout_key<'a>(cells: impl Iterator<Item = (&'a Node, f32)>) -> egui::Id {
-    fn val(h: &mut std::collections::hash_map::DefaultHasher, v: &V, depth: usize) {
+    fn val(h: &mut crate::rt::FxHasher, v: &V, depth: usize) {
         use std::hash::Hash;
         match v {
             V::Str(x) => { 1u8.hash(h); x.as_ref().hash(h) }
@@ -492,21 +707,52 @@ fn row_layout_key<'a>(cells: impl Iterator<Item = (&'a Node, f32)>) -> egui::Id 
             _ => 7u8.hash(h),
         }
     }
-    fn node(h: &mut std::collections::hash_map::DefaultHasher, nd: &Node) {
+    fn node(h: &mut crate::rt::FxHasher, nd: &Node) {
         use std::hash::Hash;
         match nd {
             Node::Text(t) => { 0u8.hash(h); t.hash(h) }
             Node::Tag { tag, props, kids } => {
                 1u8.hash(h); tag.hash(h);
                 for (k, v) in props { k.hash(h); val(h, v, 0); }
-                kids.len().hash(h); for k in kids { node(h, k); }
+                kids_key(kids).hash(h);
             }
         }
     }
+    // A children list handed on by a count (a reused component's drawn nodes) is the list it was when its key was worked
+    // out: a change to it makes a new list (copy on write). So the key is remembered by the list, held weakly; a list
+    // changed or dropped reads as gone. This is React's own rule for a reused component (its props aren't looked into
+    // again), and the key only decides whether a row off screen keeps its last size and nodes until it is drawn again.
+    fn kids_key(kids: &super::react::Kids) -> u64 {
+        use std::hash::{Hash, Hasher};
+        let rc = kids.shared();
+        let at = std::rc::Rc::as_ptr(rc) as usize;
+        let known = |m: &KidsKeys| m.get(&at).filter(|(w, _)| w.upgrade().is_some_and(|x| std::rc::Rc::ptr_eq(&x, rc))).map(|(_, k)| *k);
+        if let Some(k) = KIDS_KEYS.with(|m| known(&m.borrow())) { return k; }
+        let mut h = { use std::hash::BuildHasher; crate::rt::KeyHash.build_hasher() };
+        kids.len().hash(&mut h);
+        for k in kids.iter() { node(&mut h, k); }
+        let k = h.finish();
+        if !kids.is_empty() {
+            KIDS_KEYS.with(|m| {
+                let mut m = m.borrow_mut();
+                // lists dropped since are let go when the table has doubled since it was last cleared of them
+                if m.len() >= KIDS_KEPT.with(|n| n.get()) { m.retain(|_, (w, _)| w.strong_count() > 0); KIDS_KEPT.with(|n| n.set((m.len() * 2).max(1024))); }
+                m.insert(at, (std::rc::Rc::downgrade(rc), k));
+            });
+        }
+        k
+    }
     use std::hash::{Hash, Hasher};
-    let mut h = std::collections::hash_map::DefaultHasher::new();
+    // FxHash, not SipHash: this key is hashed for every grid row on every frame (SipHash was 18% of a keystroke)
+    let mut h = { use std::hash::BuildHasher; crate::rt::KeyHash.build_hasher() };
     for (nd, sp) in cells { sp.to_bits().hash(&mut h); node(&mut h, nd); }
     egui::Id::unique(h.finish())
+}
+type KidsKeys = std::collections::HashMap<usize, (std::rc::Weak<Vec<Node>>, u64), crate::rt::KeyHash>;
+thread_local! {
+    // a shared children list's layout key, by the list (see row_layout_key)
+    static KIDS_KEYS: std::cell::RefCell<KidsKeys> = std::cell::RefCell::new(KidsKeys::default());
+    static KIDS_KEPT: std::cell::Cell<usize> = const { std::cell::Cell::new(1024) };
 }
 
 // draws each node; answers the first control drawn (a field's label, helper text and screen-reader state go to it)
@@ -636,6 +882,64 @@ fn draw_node_inner(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> 
     if let Node::Tag { props, .. } = nd { if crate::adapters::dnd_egui::connected(props) { return crate::adapters::dnd_egui::wrap(ui, props, |ui| draw_tag(ui, nd)); } }
     draw_tag(ui, nd)
 }
+/// a flex row: children side by side; one with flexGrow shares the room the others leave (their widths are the ones
+/// they took last frame, egui's way of laying out by size not yet known; the next frame settles it). Takes the props
+/// and children by reference, so a part that draws its children as a row (a Paper with display flex) needs no copy
+pub(crate) fn flex_row(ui: &mut egui::Ui, props: &[(String, V)], kids: &[Node]) -> Result<Option<Response>, V> {
+        let items: Vec<&Node> = kids.iter().filter(|k| !matches!(k, Node::Text(t) if t.trim().is_empty())).collect();
+        // flexGrow as a prop (a Box's) or in its style (a div's style={{flexGrow: 2}})
+        let grows = |k: &Node| match k {
+            Node::Tag { props, .. } => [prop(props, "flexGrow").cloned(), prop(props, "style").and_then(|st| property(st, &s("flexGrow")).ok())].into_iter().flatten()
+                .any(|g| match g { V::Num(x) => x > 0.0, V::Str(x) => x.parse::<f64>().map(|x| x > 0.0).unwrap_or(false), _ => false }),
+            _ => false,
+        };
+        let gap = match prop(props, "gap") { Some(V::Num(x)) => *x as f32 * 8.0, _ => 0.0 };
+        let base = ui.next_auto_id().with("ao-flex");
+        let full = ui.available_width();
+        let known: Vec<f32> = (0..items.len()).map(|i| ui.data(|d| d.get_temp::<f32>(base.with(i))).unwrap_or(0.0)).collect();
+        // a child that took the whole row (a width of 100%, Material UI's slider) shrinks to leave its siblings their
+        // room, as CSS's flex-shrink does an item whose width is a percentage: it shares the room as a grower would
+        let filled: Vec<bool> = known.iter().map(|w| items.len() > 1 && *w >= full - 0.5).collect();
+        let grows = |k: &Node| grows(k) || items.iter().position(|x| std::ptr::eq(*x, k)).map_or(false, |i| filled[i]);
+        let n_grow = items.iter().filter(|k| grows(k)).count().max(1) as f32;
+        let fixed: f32 = items.iter().zip(&known).filter(|(k, _)| !grows(k)).map(|(_, w)| *w).sum::<f32>() + gap * (items.len().saturating_sub(1)) as f32;
+        let share = ((full - fixed) / n_grow).max(48.0);
+        let center = matches!(prop(props, "alignItems"), Some(V::Str(a)) if &**a == "center");
+        // a child's own margin: "auto" above and under centres it in the row (CSS's auto margins), and its sides in
+        // px are kept beside it (margin: 'auto 6px', Material UI's list and slider buttons)
+        let margins = |k: &Node| -> (bool, f32, f32) {
+            let Node::Tag { props, .. } = k else { return (false, 0.0, 0.0) };
+            let Some(Ok(V::Str(m))) = prop(props, "style").map(|st| property(st, &s("margin"))) else { return (false, 0.0, 0.0) };
+            let parts: Vec<&str> = m.split_whitespace().collect();
+            let side = |p: Option<&&str>| p.and_then(|x| css_len(x)).unwrap_or(0.0);
+            match parts.len() { 1 => (parts[0] == "auto", side(parts.first()), side(parts.first())), 2 | 3 => (parts[0] == "auto", side(parts.get(1)), side(parts.get(1))), 4 => (parts[0] == "auto" && parts[2] == "auto", side(parts.get(3)), side(parts.get(1))), _ => (false, 0.0, 0.0) }
+        };
+        let known_h: Vec<f32> = (0..items.len()).map(|i| ui.data(|d| d.get_temp::<f32>(base.with(("h", i)))).unwrap_or(0.0)).collect();
+        // (the tallest of the children whose height is kept: those centred; any other is measured now)
+        let tallest = known_h.iter().cloned().fold(0.0, f32::max);
+        ui.horizontal_top(|ui| {
+            ui.spacing_mut().item_spacing.x = gap;
+            let mut first = None;
+            for (i, k) in items.iter().enumerate() {
+                let g = grows(k);
+                // a fixed child is measured at its own width, not squeezed by a share that hasn't counted it yet
+                let room = if g { share } else { ui.available_width().max(full) };
+                // align-items center: each child moved down by half the room the tallest leaves it (heights from last frame)
+                let (auto_v, left, right) = margins(k);
+                let drop = if center || auto_v { ((tallest - known_h[i]) / 2.0).max(0.0) } else { 0.0 };
+                if left > 0.0 { ui.add_space(left); }
+                let inner = ui.push_id(("flex", i), |ui| ui.allocate_ui_with_layout(egui::vec2(room, 0.0), egui::Layout::top_down(egui::Align::Min), |ui| { if g { ui.set_width(room); } ui.add_space(drop); draw_node(ui, k) })).inner;
+                if right > 0.0 { ui.add_space(right); }
+                let w = inner.response.rect.width() + left + right;
+                let h = inner.response.rect.height() - drop;
+                if (center || auto_v) && (h - known_h[i]).abs() > 0.5 { ui.data_mut(|d| d.insert_temp(base.with(("h", i)), h)); ui.ctx().request_repaint(); }
+                if !g && (w - known[i]).abs() > 0.5 { ui.data_mut(|d| d.insert_temp(base.with(i), w)); ui.ctx().request_repaint(); }
+                first = first.take().or(inner.inner?);
+            }
+            Ok(first)
+        }).inner
+}
+
 fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
     let Node::Tag { tag, props, kids } = nd else {
         // text under the pointer: the element holding it is the pointer events' target (adapters/events.rs)
@@ -643,6 +947,14 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
         return Ok(None);
     };
     if visually_hidden(props) { return Ok(None); }
+    // an Activity while hidden: its subtree keeps its state and draws nothing
+    if tag == super::react::HIDDEN { return Ok(None); }
+    // a portal (node.portal): its children are drawn in the container's region when a page host knows it, else in place
+    if tag == super::react::PORTAL {
+        let container = prop(props, "container").cloned().unwrap_or(V::Null);
+        if let Some(host) = PORTAL_HOST.with(|h| h.get()) { if let Some(r) = host(ui, &container, kids) { return r; } }
+        return draw_nodes(ui, kids);
+    }
     // a part a design system's table gives an egui-material3 widget (data-draw, from adapters/mui.json): drawn by
     // adapters/material.rs, which answers None for a shape the widget can't take (then it is drawn here)
     let look = text(props, "data-draw");
@@ -695,6 +1007,8 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                     let name = squash(&labelled_name(props));
                     if !name.is_empty() { ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.clone())); }
                 }
+                // one the element calls invalid (aria-invalid) is heard as invalid, as the DOM's input is
+                if text(props, "aria-invalid") == "true" { ui.ctx().accesskit_node_builder(r.id, |n| n.set_invalid(egui::accesskit::Invalid::True)); }
                 if r.changed() { fire(props, "onChange", control_event(props, vec![("value", s(&t)), ("type", s(&kind))]))?; }
                 Ok(Some(r))
             }
@@ -765,10 +1079,12 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                 let mut skip = SkipRows::start(ui, "ao-grid-rows", rows.len());
                 for (ri, row) in rows.iter().enumerate() {
                     let key = skip.as_ref().map(|_| row_layout_key(row.iter().map(|(k, sp)| (*k, *sp))));
-                    if let (Some(sk), Some(key)) = (skip.as_mut(), key) { if sk.skip(ui, ri, key, first.is_some()) { continue; } }
+                    if let (Some(sk), Some(key)) = (skip.as_mut(), key) { if sk.skip(ui, ri, key, first.is_some(), ("grid-row", ri)) { continue; } }
                     let pos = ui.next_widget_position();
+                    let made = (ui.id(), ui.next_auto_id());
                     let had_first = first.is_some();
-                    let drawn_row = ui.push_id(("grid-row", ri), |ui| ui.horizontal_top(|ui| {
+                    let mut row_ui = None;
+                    let drawn_row = ui.push_id(("grid-row", ri), |ui| { row_ui = Some(ui.unique_id()); ui }.horizontal_top(|ui| {
                         ui.spacing_mut().item_spacing.x = 0.0;
                         for (ci, (k, sp)) in row.iter().enumerate() {
                             let w = (full * sp / 12.0).floor();
@@ -782,7 +1098,7 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                         Ok::<(), V>(())
                     }));
                     drawn_row.inner.inner?;
-                    if let (Some(sk), Some(key)) = (skip.as_mut(), key) { sk.drew(ri, key, pos, drawn_row.response.rect, !had_first && first.is_some()); }
+                    if let (Some(sk), Some(key), Some(row_ui)) = (skip.as_mut(), key, row_ui) { sk.drew(ui, ri, key, pos, made, row_ui, drawn_row.response.rect, !had_first && first.is_some()); }
                 }
                 if let Some(sk) = skip { sk.finish(ui); }
                 Ok::<(), V>(())
@@ -836,45 +1152,7 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
             if moved { ui.data_mut(|d| d.insert_temp(key, seen)); ui.ctx().request_repaint(); }
             r
         }
-        // a flex row: children side by side; one with flexGrow shares the room the others leave (their widths are the
-        // ones they took last frame, egui's way of laying out by size not yet known; the next frame settles it)
-        "ao-flex" if !kids.iter().any(|k| tag_is(k, "ao-chip")) => {
-            let items: Vec<&Node> = kids.iter().filter(|k| !matches!(k, Node::Text(t) if t.trim().is_empty())).collect();
-            // flexGrow as a prop (a Box's) or in its style (a div's style={{flexGrow: 2}})
-            let grows = |k: &Node| match k {
-                Node::Tag { props, .. } => [prop(props, "flexGrow").cloned(), prop(props, "style").and_then(|st| property(st, &s("flexGrow")).ok())].into_iter().flatten()
-                    .any(|g| match g { V::Num(x) => x > 0.0, V::Str(x) => x.parse::<f64>().map(|x| x > 0.0).unwrap_or(false), _ => false }),
-                _ => false,
-            };
-            let gap = match prop(props, "gap") { Some(V::Num(x)) => *x as f32 * 8.0, _ => 0.0 };
-            let base = ui.next_auto_id().with("ao-flex");
-            let full = ui.available_width();
-            let known: Vec<f32> = (0..items.len()).map(|i| ui.data(|d| d.get_temp::<f32>(base.with(i))).unwrap_or(0.0)).collect();
-            let n_grow = items.iter().filter(|k| grows(k)).count().max(1) as f32;
-            let fixed: f32 = items.iter().zip(&known).filter(|(k, _)| !grows(k)).map(|(_, w)| *w).sum::<f32>() + gap * (items.len().saturating_sub(1)) as f32;
-            let share = ((full - fixed) / n_grow).max(48.0);
-            let center = matches!(prop(props, "alignItems"), Some(V::Str(a)) if &**a == "center");
-            let known_h: Vec<f32> = (0..items.len()).map(|i| ui.data(|d| d.get_temp::<f32>(base.with(("h", i)))).unwrap_or(0.0)).collect();
-            let tallest = known_h.iter().cloned().fold(0.0, f32::max);
-            ui.horizontal_top(|ui| {
-                ui.spacing_mut().item_spacing.x = gap;
-                let mut first = None;
-                for (i, k) in items.iter().enumerate() {
-                    let g = grows(k);
-                    // a fixed child is measured at its own width, not squeezed by a share that hasn't counted it yet
-                    let room = if g { share } else { ui.available_width().max(full) };
-                    // align-items center: each child moved down by half the room the tallest leaves it (heights from last frame)
-                    let drop = if center { ((tallest - known_h[i]) / 2.0).max(0.0) } else { 0.0 };
-                    let inner = ui.push_id(("flex", i), |ui| ui.allocate_ui_with_layout(egui::vec2(room, 0.0), egui::Layout::top_down(egui::Align::Min), |ui| { if g { ui.set_width(room); } ui.add_space(drop); draw_node(ui, k) })).inner;
-                    let w = inner.response.rect.width();
-                    let h = inner.response.rect.height() - drop;
-                    if center && (h - known_h[i]).abs() > 0.5 { ui.data_mut(|d| d.insert_temp(base.with(("h", i)), h)); ui.ctx().request_repaint(); }
-                    if !g && (w - known[i]).abs() > 0.5 { ui.data_mut(|d| d.insert_temp(base.with(i), w)); ui.ctx().request_repaint(); }
-                    first = first.take().or(inner.inner?);
-                }
-                Ok(first)
-            }).inner
-        }
+        "ao-flex" if !kids.iter().any(|k| tag_is(k, "ao-chip")) => flex_row(ui, props, kids),
         "ao-grid-item" if kids.len() > 1 && kids.iter().all(|k| matches!(k, Node::Text(_))) => { ui.label(typography("body1", &text_of(kids)).color(palette_color("text.primary").unwrap_or(ui.visuals().text_color()))); Ok(None) }
         "ao-grid-item" => ui.vertical(|ui| draw_nodes(ui, kids)).inner,
         "hr" => { ui.separator(); Ok(None) }
@@ -890,7 +1168,8 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
             // a control inside the label (an info button beside a legend's text) is drawn beside it
             let controls: Vec<&Node> = kids.iter().filter(|k| holds_control(std::slice::from_ref(*k))).collect();
             ui.horizontal_wrapped(|ui| {
-                let r = ui.label(RichText::new(t).color(color.unwrap_or(ui.visuals().text_color())));
+                // Material UI's FormLabel: body1, 16px on a 23px line (1.4375em)
+                let r = ui.label(RichText::new(t).size(16.0).line_height(Some(23.0)).color(color.unwrap_or(ui.visuals().text_color())));
                 // shown with the required mark (the label node's value), named without it (its label), as the DOM's
                 // aria-hidden asterisk
                 if required { ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name.clone())); }
@@ -979,7 +1258,8 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
             let tip = find(kids, "ao-tip").map(|t| if let Node::Tag { kids, .. } = t { text_of(kids) } else { String::new() }).unwrap_or_default();
             let inner = ui.scope(|ui| draw_nodes(ui, kids));
             let r = inner.inner?;
-            if !tip.is_empty() { inner.response.on_hover_text(tip); }
+            // styling hook: placed where Popper places Material UI's tooltip (adapters/egui_style.rs)
+            crate::adapters::egui_style::tooltip(ui, &inner.response, &tip, &text(props, "placement"));
             Ok(r)
         }
         "ao-chip" => {
@@ -1109,7 +1389,8 @@ fn draw_tag(ui: &mut egui::Ui, nd: &Node) -> Result<Option<Response>, V> {
                                     let id = ui.unique_id(); ui.ctx().accesskit_node_builder(id, |n| { n.set_role(role); n.set_label(named.clone()); });
                                     let color = palette_color("text.primary").unwrap_or(ui.visuals().text_color());
                                     let font = material::weight_font(ui.ctx(), 14.0, if t == "th" { 500 } else { 400 });
-                                    ui.label(RichText::new(flow_text(kids)).font(font).color(color));
+                                    // (its lines are Material UI's line height apart: 24 in a header, 20 in a body cell)
+                                    ui.label(RichText::new(flow_text(kids)).font(font).color(color).line_height(Some(if t == "th" { 24.0 } else { 20.0 })));
                                     Ok(None)
                                 } else { inner(ui) }
                             });
@@ -1518,8 +1799,23 @@ impl Picture {
                 textures.set(&texture_key(id), obj(vec![("w", n(t.size[0] as f64)), ("h", n(t.size[1] as f64)), ("rgba", s(&base64(&bytes)))]));
             }
         }
-        obj(vec![("w", n(self.size.x as f64)), ("h", n(self.size.y as f64)), ("ppp", n(self.ppp as f64)), ("meshes", arr(meshes)), ("textures", V::Obj(std::rc::Rc::new(std::cell::RefCell::new(textures))))])
+        obj(vec![("w", n(self.size.x as f64)), ("h", n(self.size.y as f64)), ("ppp", n(self.ppp as f64)), ("meshes", arr(meshes)), ("textures", V::Obj(std::rc::Rc::new(crate::rt::Marked::new(textures))))])
     }
+}
+/// a picture of what `draw` paints on a w x h screen after at least `frames` frames and then until egui asks for no
+/// next frame at once (animations settled; at most SETTLE_FRAMES more), answered as pictures are answered here (shells
+/// other than the React one use it: adapters/page_egui.rs)
+pub fn picture_of(w: f32, h: f32, frames: usize, mut draw: impl FnMut(&mut egui::Ui)) -> Result<V, V> {
+    let ctx = egui::Context::default();
+    let mut pic = Picture::new(w, h);
+    for i in 0..frames.max(1) + SETTLE_FRAMES {
+        // half a second a frame, so fades and other animations finish
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, pic.size)), time: Some(i as f64 * 0.5), ..Default::default() };
+        let out = ctx.run_ui(input, |ui| draw(ui));
+        pic.keep(&out);
+        if i + 1 >= frames.max(1) && !out.viewport_output.values().any(|v| v.repaint_delay.is_zero()) { break; }
+    }
+    Ok(pic.value(&ctx))
 }
 fn texture_key(id: egui::TextureId) -> String { match id { egui::TextureId::Managed(i) => format!("m{i}"), egui::TextureId::User(i) => format!("u{i}") } }
 fn base64(bytes: &[u8]) -> String {
@@ -1552,10 +1848,33 @@ pub fn drive(root: &V, steps: &[V]) -> Result<V, V> {
     crate::adapters::dnd::reset();
     let answer = drive_frames(root, steps);
     PICTURE.with(|p| *p.borrow_mut() = None);
-    crate::adapters::react::unmount()?;
+    crate::adapters::react::unmount_root(crate::adapters::react::root_key(root))?;
     crate::adapters::dnd::reset();
     crate::adapters::dnd_egui::reset();
     answer
+}
+/// test.find (convert/src/package/test-lowering.mjs): what a test looks for on the drawn screen, by meaning: the element
+/// drawn to rest as a screen reader reads it (the ARIA rows drive answers), each row that holds the meaning
+/// {role?, state?, named?, labelled?}: that role, that state ("invalid", "checked", "disabled", "required", ...), a name
+/// that isn't empty, a shown label naming it (labelled by another node, not a label of its own). In reading order.
+pub fn find_by_meaning(root: &V, meaning: &V) -> Result<Vec<V>, V> {
+    let field = |o: &V, k: &str| property(o, &s(k)).unwrap_or(V::Undef);
+    let (role, state) = (field(meaning, "role"), field(meaning, "state"));
+    let (named, labelled) = (crate::rt::truthy(&field(meaning, "named")), crate::rt::truthy(&field(meaning, "labelled")));
+    crate::adapters::dnd::reset();
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    material::setup(&ctx);
+    let found = settle(&ctx, root).map(|tree| aria_rows(&tree).into_iter().filter(|(id, r)| {
+        (matches!(role, V::Undef) || to_str(&field(r, "role")).ok() == to_str(&role).ok())
+            && (matches!(state, V::Undef) || to_str(&state).map(|k| crate::rt::truthy(&field(r, &k))).unwrap_or(false))
+            && (!named || !to_str(&field(r, "name")).unwrap_or_default().is_empty())
+            && (!labelled || !tree.nodes[id].labelled_by().is_empty())
+    }).map(|(_, r)| r).collect());
+    crate::adapters::react::unmount()?;
+    crate::adapters::dnd::reset();
+    crate::adapters::dnd_egui::reset();
+    found
 }
 fn action(id: NodeId, action: ak::Action) -> egui::Event { egui::Event::AccessKitActionRequest(ak::ActionRequest { action, target_tree: ak::TreeId::ROOT, target_node: id, data: None }) }
 fn key(key: egui::Key, modifiers: egui::Modifiers) -> Vec<egui::Event> {
@@ -2201,12 +2520,239 @@ fn grid_rows_off_screen_are_skipped_until_they_change() {
     let changed = grid("cell 199 with a much longer text that wraps onto a second line in a half-width cell of the grid");
     let (_, skipped_after_change, _) = run(&changed, 0.0);
     assert_eq!(skipped_after_change, skipped - 1);
-    // with a screen reader on, every row is drawn (AccessKit lists them all)
+    // with a screen reader on, the first frame draws every row (none has its nodes yet), later ones skip rows and put
+    // their nodes back: every row stays in the AccessKit tree
     ctx.enable_accesskit();
     let (_, none, shown) = run(&changed, 0.0);
     assert_eq!(none, 0);
     assert!(shown.iter().any(|t| t.starts_with("cell 150")), "row 75 missing from the AccessKit tree");
+    let (_, some, shown) = run(&changed, 0.0);
+    assert!(some > 80, "only {some} skipped with a screen reader on");
+    assert!(shown.iter().any(|t| t.starts_with("cell 150")), "row 75 missing from the AccessKit tree");
     assert!(unmount().is_ok());
+}
+
+#[cfg(test)]
+#[test]
+fn accesskit_node_ids_go_back_to_egui_ids() {
+    // id_of_node rests on egui's serde form of Id; a new egui that changes it must fail here (rows are then always drawn)
+    for id in [egui::Id::new("a"), egui::Id::new(("grid-row", 7)), egui::accesskit_root_id(), egui::Id::new(1u64).with("x")] {
+        assert_eq!(id_of_node(id.accesskit_id()), Some(id));
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn row_keys_follow_a_shared_list_through_copy_on_write() {
+    // a shared children list's key is remembered by the list; changing the list (in place or through a copy) gives a new
+    // list and a new key, and a list dropped is let go
+    use super::react::Kids;
+    let leaf = |t: &str| Node::Tag { tag: "span".into(), props: vec![("title".into(), s(t)), ("style".into(), obj(vec![("width", n(3.0))]))], kids: Kids::from(vec![Node::Text(t.into())]) };
+    let row = |kids: &Kids| Node::Tag { tag: "ao-grid-item".into(), props: vec![("size".into(), n(12.0))], kids: kids.clone() };
+    let key = |kids: &Kids| row_layout_key(std::iter::once((&row(kids), 12.0)));
+    let mut kids = Kids::from(vec![leaf("a"), leaf("b")]);
+    let first = key(&kids);
+    let at = std::rc::Rc::as_ptr(kids.shared()) as usize;
+    assert!(KIDS_KEYS.with(|m| m.borrow().contains_key(&at)), "the list's key is remembered");
+    assert_eq!(key(&kids), first);
+    assert_eq!(key(&Kids::from(vec![leaf("a"), leaf("b")])), first, "the same nodes in another list give the same key");
+    // changed in place while only this tree holds it: make_mut moves it off the weak hold, so the key is worked out again
+    if let Node::Tag { props, .. } = &mut kids[1] { props[0].1 = s("c"); }
+    assert_ne!(std::rc::Rc::as_ptr(kids.shared()) as usize, at);
+    let second = key(&kids);
+    assert_ne!(second, first);
+    // changed while another tree shares it: the copy is changed, the shared list keeps its key
+    let held = kids.clone();
+    kids.push(leaf("d"));
+    assert_eq!(key(&held), second);
+    assert_ne!(key(&kids), second);
+    drop(held); drop(kids);
+    KIDS_KEYS.with(|m| m.borrow_mut().retain(|_, (w, _)| w.strong_count() > 0));
+    assert!(KIDS_KEYS.with(|m| m.borrow().is_empty()), "dropped lists are let go");
+}
+
+// What a screen reader reads from one AccessKit update (which egui always sends whole): the nodes from the root down in
+// reading order, every node but plain containers (passed over by AccessKit's common filter, their children read in their
+// place) as it is, with its children the nodes read under it. Fails when the update isn't a whole tree: a child or a
+// labelled_by naming a node that isn't in it (a platform adapter panics on such an initial tree).
+#[cfg(test)]
+fn reader_view(nodes: Vec<(egui::accesskit::NodeId, egui::accesskit::Node)>) -> Vec<(egui::accesskit::NodeId, egui::accesskit::Node)> {
+    use egui::accesskit::NodeId;
+    let all: std::collections::HashMap<NodeId, &egui::accesskit::Node> = nodes.iter().map(|(i, n)| (*i, n)).collect();
+    for (id, n) in &nodes {
+        for c in n.children().iter().chain(n.labelled_by()) { assert!(all.contains_key(c), "node {id:?} names {c:?}, which isn't in the update"); }
+    }
+    fn read(all: &std::collections::HashMap<NodeId, &egui::accesskit::Node>, kids: &[NodeId], out: &mut Vec<(NodeId, egui::accesskit::Node)>, kept: &mut Vec<NodeId>) {
+        for c in kids {
+            let n = all[c];
+            if plain_container(n) { read(all, n.children(), out, kept); continue; }
+            kept.push(*c);
+            let at = out.len();
+            out.push((*c, n.clone()));
+            let mut mine = vec![];
+            read(all, n.children(), out, &mut mine);
+            out[at].1.set_children(mine);
+        }
+    }
+    let root = egui::accesskit_root_id().accesskit_id();
+    let mut out = vec![(root, all[&root].clone())];
+    let mut kept = vec![];
+    read(&all, all[&root].children(), &mut out, &mut kept);
+    out[0].1.set_children(kept);
+    out
+}
+
+#[cfg(test)]
+#[test]
+fn reader_pace_holds_wheel_scrolls_and_sends_the_whole_tree_after() {
+    // the same passes (times, wheel turns, a typed key, a changed value, a screen reader's request) drawn with screen-reader
+    // updates held back while a wheel scrolls and without: wheel passes send nothing; the pass after the scroll stops
+    // sends the whole tree, read the same as without holding; a key, a screen reader's request, and the pass after a
+    // changed value send a tree read the same, with the same focus, in the same pass
+    use super::react::{element, unmount};
+    use egui::accesskit as ak;
+    let row = |label: &str, value: &str| element(&[s("ao-grid-item"), obj(vec![("size", n(12.0))]), element(&[s("ao-field"), V::Null,
+        element(&[s("ao-label"), V::Null, s(label)]).ok().unwrap(),
+        element(&[s("input"), obj(vec![("value", s(value)), ("aria-label", s(label))])]).ok().unwrap()]).ok().unwrap()]).ok().unwrap();
+    let grid = |rows: &[(String, String)]| element(&[s("ao-grid"), obj(vec![("spacing", n(2.0))]), arr(rows.iter().map(|(l, v)| row(l, v)).collect())]).ok().unwrap();
+    let base: Vec<(String, String)> = (0..120).map(|i| (format!("Field {i}"), format!("v{i}"))).collect();
+    let mut changed = base.clone(); changed[3].1 = "new value".into();
+    let base: &'static [(String, String)] = Box::leak(base.into_boxed_slice());
+    let changed: &'static [(String, String)] = Box::leak(changed.into_boxed_slice());
+    let wheel = |dy: f32| egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Point, delta: egui::vec2(0.0, dy), modifiers: egui::Modifiers::NONE, phase: egui::TouchPhase::Move, source: egui::MouseWheelSource::Wheel };
+    let key = |k: egui::Key| egui::Event::Key { key: k, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    // (time, rows, events): what an app's loop gives egui, one pass each
+    let mut steps: Vec<(f64, &[(String, String)], Vec<egui::Event>)> = vec![(0.0, base, vec![egui::Event::PointerMoved(egui::pos2(200.0, 150.0))])];
+    let mut t: f64 = 0.0;
+    let mut scroll = |steps: &mut Vec<(f64, &[(String, String)], Vec<egui::Event>)>, dy: f32, rows: &'static [(String, String)]| { for k in 0..20 { t = t.max(steps.last().map_or(0.0, |s| s.0)) + 1.0 / 60.0; steps.push((t, rows, if k % 4 == 0 { vec![wheel(dy)] } else { vec![] })); } t };
+    let t1 = scroll(&mut steps, -240.0, base);
+    steps.push((t1 + 0.2, base, vec![]));                                  // still: the whole tree
+    let t2 = scroll(&mut steps, -240.0, base);
+    steps.push((t2 + 0.01, base, vec![key(egui::Key::Tab)]));              // a key while it scrolls: sent at once
+    let t3 = scroll(&mut steps, 240.0, base);
+    steps.push((t3 + 0.01, changed, vec![wheel(-60.0)]));                  // a value changes in a held pass
+    steps.push((t3 + 0.02, changed, vec![]));                              // sent the pass after
+    let t4 = scroll(&mut steps, -120.0, changed);
+    let target_label = "v9";
+    steps.push((t4 + 0.01, changed, vec![]));                              // placeholder: the screen reader's request (filled below)
+    steps.push((t4 + 0.3, changed, vec![]));
+    type Out = (Option<Vec<(ak::NodeId, ak::Node)>>, Option<ak::NodeId>, bool);
+    let frames = |pace: bool, steps: &[(f64, &[(String, String)], Vec<egui::Event>)]| -> Vec<Out> {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        reader_pace(&ctx, pace);
+        let mut outs = vec![];
+        // one root per list of rows, as an app holds its root between passes (a new root is a render)
+        let roots = [(base.as_ptr(), grid(base)), (changed.as_ptr(), grid(changed))];
+        for (time, rows, events) in steps {
+            let input = egui::RawInput { events: events.clone(), time: Some(*time), screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(480.0, 300.0))), ..Default::default() };
+            let root = roots.iter().find(|r| r.0 == rows.as_ptr()).map(|r| r.1.clone()).unwrap();
+            let mut out = ctx.run_ui(input, |ui| { egui::ScrollArea::vertical().show(ui, |ui| { assert!(draw(ui, &root).is_ok()); }); });
+            let held = ReaderPace::held(&ctx);
+            let u = out.platform_output.accesskit_update.take();
+            outs.push((u.as_ref().map(|u| reader_view(u.nodes.clone())), u.map(|u| u.focus), held));
+            out.textures_delta.clear();
+        }
+        assert!(unmount().is_ok());
+        outs
+    };
+    // the screen reader asks to focus a row's input that is off screen
+    let probe = frames(false, &steps);
+    let ask_at = steps.len() - 2;
+    let target = probe[ask_at - 1].0.as_ref().unwrap().iter().find(|(_, n)| n.role() == ak::Role::TextInput && n.value().as_deref() == Some(target_label)).map(|(id, _)| *id).expect("the input of row 9");
+    steps[ask_at].2 = vec![egui::Event::AccessKitActionRequest(ak::ActionRequest { action: ak::Action::Focus, target_tree: ak::TreeId::ROOT, target_node: target, data: None })];
+    let whole = frames(false, &steps);
+    let paced = frames(true, &steps);
+    assert!(whole.iter().all(|o| o.0.is_some() && !o.2), "without holding every pass sends a tree");
+    let held = paced.iter().filter(|o| o.2).count();
+    assert!(held >= 60, "only {held} of {} passes held", steps.len());
+    for (k, (a, b)) in whole.iter().zip(&paced).enumerate() {
+        // a held pass sends nothing; any other sends a whole tree (reader_view checks every node it names is in it)
+        assert_eq!(b.2, b.0.is_none(), "pass {k}: held {} but sent {}", b.2, b.0.is_some());
+        let must_send = !steps[k].2.iter().all(|e| matches!(e, egui::Event::MouseWheel { .. } | egui::Event::PointerMoved(_)));
+        if must_send { assert!(b.0.is_some(), "pass {k}: a key or a screen reader's request was held back"); }
+        if let Some(t) = &b.0 {
+            assert_eq!(a.1, b.1, "pass {k}: focus differs");
+            if a.0.as_ref() != Some(t) {
+                let a = a.0.as_ref().unwrap();
+                let first = a.iter().zip(t).find(|(x, y)| x != y);
+                panic!("pass {k}: what a screen reader reads differs ({} vs {} nodes); first: {first:?}", a.len(), t.len());
+            }
+        }
+    }
+    // the still pass, the pass after the change and the last pass send a tree; the change is read there
+    let after_change = steps.iter().position(|s| s.1.as_ptr() == changed.as_ptr()).unwrap() + 1;
+    for k in [steps.iter().position(|s| s.0 == t1 + 0.2).unwrap(), after_change, steps.len() - 1] {
+        assert!(paced[k].0.is_some(), "pass {k} sent no tree");
+    }
+    assert!(paced[after_change].0.as_ref().unwrap().iter().any(|(_, n)| n.value().as_deref() == Some("new value")));
+    assert!(paced[ask_at].1 == Some(target) || whole[ask_at].1 != Some(target), "the screen reader's focus request");
+}
+
+#[cfg(test)]
+#[test]
+fn skipped_rows_keep_the_accesskit_tree_as_drawn() {
+    // the same frames drawn twice, once drawing every row and once skipping rows off screen (putting their nodes back):
+    // what a screen reader reads must be the same after each (every node but plain containers, with its names, role,
+    // states, bounds and actions, in reading order; see reader_view), and each update a whole tree, through scrolling, an off-screen row's value and text
+    // changing, rows added, removed and reordered, a screen reader's action on a skipped row, and Tab
+    use super::react::{element, unmount};
+    let row = |label: &str, value: &str| element(&[s("ao-grid-item"), obj(vec![("size", n(12.0))]), element(&[s("ao-field"), V::Null,
+        element(&[s("ao-label"), V::Null, s(label)]).ok().unwrap(),
+        element(&[s("input"), obj(vec![("value", s(value)), ("aria-label", s(label))])]).ok().unwrap()]).ok().unwrap()]).ok().unwrap();
+    let grid = |rows: Vec<(String, String)>| element(&[s("ao-grid"), obj(vec![("spacing", n(2.0))]), arr(rows.iter().map(|(l, v)| row(l, v)).collect())]).ok().unwrap();
+    let base: Vec<(String, String)> = (0..120).map(|i| (format!("Field {i}"), format!("v{i}"))).collect();
+    type Tree = Vec<(egui::accesskit::NodeId, egui::accesskit::Node)>;
+    let frames = |skip: bool, steps: &[(V, f32, Vec<egui::Event>)]| -> (Vec<Tree>, usize) {
+        NO_SKIP.with(|x| x.set(!skip));
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let mut trees = vec![]; let mut skipped = 0;
+        for (root, offset, events) in steps {
+            let input = egui::RawInput { events: events.clone(), screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(480.0, 300.0))), ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| {
+                SKIPPED.with(|s| s.set(0));
+                egui::ScrollArea::vertical().vertical_scroll_offset(*offset).show(ui, |ui| { assert!(draw(ui, root).is_ok()); });
+                skipped += SKIPPED.with(|s| s.get());
+            });
+            trees.push(reader_view(out.platform_output.accesskit_update.take().unwrap().nodes));
+            out.textures_delta.clear();
+        }
+        assert!(unmount().is_ok());
+        NO_SKIP.with(|x| x.set(false));
+        (trees, skipped)
+    };
+    let mut changed = base.clone(); changed[100].1 = "new value".into(); changed[101].0 = "Renamed field".into();
+    let mut added = changed.clone(); added.insert(90, ("Inserted".into(), "x".into()));
+    let mut removed = added.clone(); removed.remove(95);
+    let mut reordered = removed.clone(); reordered.swap(97, 110);
+    // a screen reader focuses the input of a row that is off screen (its node id comes from a drawn frame)
+    let target = { let (t, _) = frames(false, &[(grid(reordered.clone()), 0.0, vec![])]);
+        t[0].iter().find(|(_, n)| n.role() == egui::accesskit::Role::TextInput && n.value().as_deref() == Some("v110")).map(|(id, _)| *id).unwrap() };
+    let focus = egui::Event::AccessKitActionRequest(egui::accesskit::ActionRequest { action: egui::accesskit::Action::Focus, target_tree: egui::accesskit::TreeId::ROOT, target_node: target, data: None });
+    let tab = egui::Event::Key { key: egui::Key::Tab, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    let steps = vec![
+        (grid(base.clone()), 0.0, vec![]), (grid(base.clone()), 0.0, vec![]), (grid(base.clone()), 0.0, vec![]),
+        (grid(base.clone()), 1500.0, vec![]), (grid(base.clone()), 1500.0, vec![]), (grid(base.clone()), 0.0, vec![]),
+        (grid(changed.clone()), 0.0, vec![]), (grid(changed), 0.0, vec![]),
+        (grid(added.clone()), 0.0, vec![]), (grid(added), 0.0, vec![]),
+        (grid(removed.clone()), 0.0, vec![]), (grid(removed), 0.0, vec![]),
+        (grid(reordered.clone()), 0.0, vec![]), (grid(reordered.clone()), 0.0, vec![]),
+        (grid(reordered.clone()), 0.0, vec![focus]), (grid(reordered.clone()), 0.0, vec![]), (grid(reordered.clone()), 0.0, vec![]),
+        (grid(reordered.clone()), 0.0, vec![tab]), (grid(reordered.clone()), 0.0, vec![]), (grid(reordered), 0.0, vec![]),
+    ];
+    let (drawn, none) = frames(false, &steps);
+    let (skipping, skipped) = frames(true, &steps);
+    assert_eq!(none, 0);
+    assert!(skipped > 500, "only {skipped} rows skipped in {} frames", steps.len());
+    for (k, (a, b)) in drawn.iter().zip(&skipping).enumerate() {
+        if a != b {
+            let ids: std::collections::BTreeSet<_> = a.iter().map(|x| x.0).chain(b.iter().map(|x| x.0)).collect();
+            let first = ids.into_iter().find(|id| a.iter().find(|x| x.0 == *id).map(|x| &x.1) != b.iter().find(|x| x.0 == *id).map(|x| &x.1));
+            panic!("frame {k}: what a screen reader reads differs ({} vs {} nodes); first: {first:?}\ndrawn: {:?}\nskipping: {:?}", a.len(), b.len(),
+                first.and_then(|id| a.iter().find(|x| x.0 == id)), first.and_then(|id| b.iter().find(|x| x.0 == id)));
+        }
+    }
 }
 
 #[cfg(test)]
@@ -2321,4 +2867,176 @@ fn editing_an_input_keeps_the_label_index_until_its_id_changes() {
     assert!(host_tree(&root).is_ok() && !indexed());
     assert_eq!(name(), "");
     assert!(unmount().is_ok());
+}
+
+#[cfg(test)]
+#[test]
+fn scalar_state_lives_in_egui_memory_and_goes_with_its_component() {
+    // the react-egui pair's state slice: useState with a scalar keeps its value in egui's Memory under its place's Id,
+    // a set changes it there, a new context takes the cells over, and unmounting drops them
+    use super::react::{element, unmount};
+    use std::{cell::RefCell, rc::Rc};
+    let setter = Rc::new(RefCell::new(V::Null));
+    let save = setter.clone();
+    let field = native(move |_| {
+        let pair = crate::adapters::state_cell(&[n(1.0)])?;
+        save.replace(property(&pair, &s("1"))?);
+        element(&[s("span"), V::Null, property(&pair, &s("0"))?])
+    });
+    let root = element(&[field, V::Null]).ok().unwrap();
+    let frame = |ctx: &egui::Context| {
+        let mut shown = String::new();
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| { assert!(draw(ui, &root).is_ok()); shown = text_of(&host_tree(&root).ok().unwrap()); });
+        out.textures_delta.clear();
+        shown
+    };
+    let ctx = egui::Context::default();
+    assert_eq!(frame(&ctx), "1");
+    assert!(matches!(super::state_egui::kept()[..], [V::Num(x)] if x == 1.0), "the cell is in egui's Memory");
+    assert!(call(&setter.borrow(), &[n(2.0)]).is_ok());
+    assert_eq!(frame(&ctx), "2");
+    assert!(matches!(super::state_egui::kept()[..], [V::Num(x)] if x == 2.0));
+    let next = egui::Context::default();
+    assert_eq!(frame(&next), "2", "a new context takes the cells over");
+    assert!(unmount().is_ok());
+    assert!(super::state_egui::kept().is_empty(), "unmounting drops the cells");
+}
+
+// the react-egui pair's lowering of the React features Dockview's React layer uses (feature table, Dec 28 2026):
+// state.handle (useImperativeHandle), node.portal (createPortal), render.strict (StrictMode), render.keep-hidden (Activity)
+#[cfg(test)]
+mod lowering_tests {
+    use super::*;
+    use crate::adapters::react::{element, unmount};
+    use std::{cell::Cell, rc::Rc};
+
+    /// a component whose effect counts its runs and cleanups
+    fn counted(runs: Rc<Cell<u32>>, cleans: Rc<Cell<u32>>) -> V {
+        native(move |_| {
+            let (r, c) = (runs.clone(), cleans.clone());
+            let mount = native(move |_| { r.set(r.get() + 1); let c = c.clone(); Ok(native(move |_| { c.set(c.get() + 1); Ok(V::Undef) })) });
+            crate::adapters::effect(&[mount, arr(vec![])])?;
+            let st = crate::adapters::state_cell(&[s("kept")])?;
+            element(&[s("span"), V::Null, property(&st, &s("0"))?])
+        })
+    }
+
+    #[test]
+    fn an_imperative_handle_is_what_the_ref_holds_until_unmount() {
+        let rf = obj(vec![("current", V::Null)]);
+        let given = rf.clone();
+        let comp = native(move |_| {
+            let make = native(|_| Ok(obj(vec![("name", s("panel"))])));
+            crate::adapters::imperative_handle(&[given.clone(), make, arr(vec![])])?;
+            element(&[s("div"), V::Null])
+        });
+        let root = element(&[comp, V::Null]).ok().unwrap();
+        assert!(host_tree(&root).is_ok());
+        assert_eq!(to_str(&property(&property(&rf, &s("current")).ok().unwrap(), &s("name")).ok().unwrap()).ok().unwrap(), "panel");
+        assert!(unmount().is_ok());
+        assert!(matches!(property(&rf, &s("current")).ok().unwrap(), V::Null), "cleared when the component goes");
+    }
+
+    #[test]
+    fn a_forwarded_ref_reaches_the_component() {
+        let seen = Rc::new(Cell::new(false));
+        let saw = seen.clone();
+        let inner = native(move |args| { saw.set(matches!(arg(args, 1), V::Obj(_))); element(&[s("i"), V::Null]) });
+        let fwd = crate::adapters::forward_ref(&[inner]).ok().unwrap();
+        let root = element(&[fwd, obj(vec![("ref", obj(vec![("current", V::Null)]))])]).ok().unwrap();
+        assert!(host_tree(&root).is_ok());
+        assert!(seen.get());
+        assert!(unmount().is_ok());
+    }
+
+    #[test]
+    fn strict_mode_replays_a_mounting_effect_once() {
+        let (runs, cleans) = (Rc::new(Cell::new(0)), Rc::new(Cell::new(0)));
+        let strict = crate::adapters::strict(&[]).ok().unwrap();
+        let root = element(&[strict, V::Null, element(&[counted(runs.clone(), cleans.clone()), V::Null]).ok().unwrap()]).ok().unwrap();
+        assert_eq!(text_of(&host_tree(&root).ok().unwrap()), "kept");
+        assert_eq!((runs.get(), cleans.get()), (2, 1), "run, clean up, run again");
+        assert!(unmount().is_ok());
+        assert_eq!(cleans.get(), 2);
+    }
+
+    #[test]
+    fn a_hidden_activity_keeps_state_cleans_up_effects_and_runs_them_when_shown() {
+        let (runs, cleans) = (Rc::new(Cell::new(0)), Rc::new(Cell::new(0)));
+        let comp = counted(runs.clone(), cleans.clone());
+        let act = crate::adapters::activity(&[]).ok().unwrap();
+        let tree = |mode: &str| element(&[act.clone(), obj(vec![("mode", s(mode))]), element(&[comp.clone(), V::Null]).ok().unwrap()]).ok().unwrap();
+        let drawn = |root: &V| text_of(&host_tree(root).ok().unwrap());
+        assert_eq!(drawn(&tree("visible")), "kept");
+        assert_eq!((runs.get(), cleans.get()), (1, 0));
+        let _ = drawn(&tree("hidden"));
+        assert_eq!((runs.get(), cleans.get()), (1, 1), "hiding cleans the effect up");
+        let _ = drawn(&tree("hidden"));
+        assert_eq!((runs.get(), cleans.get()), (1, 1), "nothing runs while hidden");
+        assert_eq!(text_of(&host_tree(&tree("visible")).ok().unwrap()), "kept", "state survives");
+        assert_eq!((runs.get(), cleans.get()), (2, 1), "showing runs it again");
+        assert!(unmount().is_ok());
+    }
+
+    #[test]
+    fn layout_effects_run_before_after_commit_effects_and_a_changed_dependency_cleans_up_first() {
+        // React's commit: every layout effect (child first) before any after-commit effect (child first); a changed
+        // dependency runs the old cleanup before the new run, as Dockview's subscriptions rely on
+        let log = Rc::new(std::cell::RefCell::new(String::new()));
+        let logged = |name: &'static str, log: Rc<std::cell::RefCell<String>>, dep: V| {
+            native(move |_| {
+                let l = log.clone();
+                let d = dep.clone();
+                Ok(native(move |_| {
+                    l.borrow_mut().push_str(&format!("{name}+{} ", to_str(&d)?));
+                    let (l, d) = (l.clone(), d.clone());
+                    Ok(native(move |_| { l.borrow_mut().push_str(&format!("{name}-{} ", to_str(&d)?)); Ok(V::Undef) }))
+                }))
+            })
+        };
+        let comp = |name: &'static str, inner: Option<V>, log: Rc<std::cell::RefCell<String>>| {
+            native(move |args| {
+                let dep = property(&args[0], &s("dep"))?;
+                let after = call(&logged(name, log.clone(), dep.clone()), &[])?;
+                crate::adapters::effect(&[after, arr(vec![dep.clone()])])?;
+                let lay = call(&logged(if name == "child" { "Lchild" } else { "Lparent" }, log.clone(), dep.clone()), &[])?;
+                crate::adapters::layout_effect(&[lay, arr(vec![dep.clone()])])?;
+                match &inner { Some(c) => element(&[c.clone(), obj(vec![("dep", dep)])]), None => element(&[s("i"), V::Null]) }
+            })
+        };
+        let child = comp("child", None, log.clone());
+        let parent = comp("parent", Some(child), log.clone());
+        let tree = |d: &str| element(&[parent.clone(), obj(vec![("dep", s(d))])]).ok().unwrap();
+        assert!(host_tree(&tree("a")).is_ok());
+        assert_eq!(log.borrow().trim(), "Lchild+a Lparent+a child+a parent+a");
+        log.borrow_mut().clear();
+        assert!(host_tree(&tree("b")).is_ok());
+        assert_eq!(log.borrow().trim(), "Lchild-a Lparent-a Lchild+b Lparent+b child-a parent-a child+b parent+b");
+        log.borrow_mut().clear();
+        assert!(unmount().is_ok());
+        assert!(log.borrow().contains("child-b") && log.borrow().contains("Lparent-b"));
+    }
+
+    #[test]
+    fn portal_children_draw_where_the_host_says_or_in_place() {
+        thread_local! { static HOSTED: Cell<u32> = const { Cell::new(0) }; }
+        let container = obj(vec![("id", s("panel-1"))]);
+        let comp = { let c = container.clone(); native(move |_| crate::adapters::portal(&[element(&[s("b"), V::Null, s("inside")]).ok().unwrap(), c.clone()])) };
+        let root = element(&[s("div"), V::Null, element(&[comp, V::Null]).ok().unwrap()]).ok().unwrap();
+        assert_eq!(text_of(&host_tree(&root).ok().unwrap()), "inside", "kept at its place in the tree");
+        let ctx = egui::Context::default();
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| { assert!(draw(ui, &root).is_ok()); });
+        out.textures_delta.clear();
+        fn host(ui: &mut egui::Ui, c: &V, kids: &[Node]) -> Option<Result<Option<Response>, V>> {
+            if to_str(&property(c, &s("id")).ok()?).ok()? != "panel-1" { return None; }
+            HOSTED.with(|h| h.set(h.get() + 1));
+            Some(draw_nodes(ui, kids))
+        }
+        set_portal_host(Some(host));
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| { assert!(draw(ui, &root).is_ok()); });
+        out.textures_delta.clear();
+        set_portal_host(None);
+        assert!(HOSTED.with(|h| h.get()) >= 1, "the host drew the children");
+        assert!(unmount().is_ok());
+    }
 }

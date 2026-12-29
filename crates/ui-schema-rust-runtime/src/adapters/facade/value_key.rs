@@ -7,7 +7,10 @@ pub trait ValueEq {
     /// equal values must give equal hashes; a value with no stable content (an object by identity) hashes its identity
     fn value_hash(&self) -> u64;
     fn value_eq(&self, other: &Self) -> bool;
+    /// one bit from the content, agreeing with value_eq (equal values, same bit); !0 when there is no cheap one
+    fn value_bit(&self) -> u64 { !0 }
 }
+impl<T: ValueEq> super::recipes::KeyBit for VKey<T> { #[inline] fn key_bit(&self) -> u64 { self.0.value_bit() } }
 
 /// a value used as a key: hashing and equality follow the source language, not Rust's derive
 #[derive(Clone, Debug)]

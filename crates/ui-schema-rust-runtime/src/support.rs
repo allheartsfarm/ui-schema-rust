@@ -78,8 +78,7 @@ impl Value {
     /// Parses JSON into immutable collections (objects become OrderedMap, arrays List), as UI Schema's
     /// `createOrderedMap` / Immutable's `fromJS` keep a schema.
     pub fn immutable_from_json(text: &str) -> Result<Value> {
-        let j = crate::bridge::parse_json(text).map_err(|m| Error::from_v(rt::error("SyntaxError", &m)))?;
-        Ok(Value(ordered(&j)))
+        direct_ordered(text).map(Value).map_err(|m| Error::from_v(rt::error("SyntaxError", &m)))
     }
     /// The value as JSON text, as `JSON.stringify` writes it (immutable collections as their plain form; `undefined`
     /// and functions inside objects are left out).
@@ -150,15 +149,7 @@ fn plain(j: &crate::bridge::J) -> V {
     match j {
         J::Null => V::Null, J::Bool(b) => V::Bool(*b), J::Num(x) => rt::n(*x), J::Str(t) => rt::s(t),
         J::Arr(xs) => rt::arr(xs.iter().map(plain).collect()),
-        J::Obj(es) => { let mut o = rt::Obj::default(); for (k, v) in es { o.set(k, plain(v)); } V::Obj(std::rc::Rc::new(std::cell::RefCell::new(o))) }
-    }
-}
-fn ordered(j: &crate::bridge::J) -> V {
-    use crate::bridge::J;
-    match j {
-        J::Arr(xs) => im::list(xs.iter().map(ordered).collect()),
-        J::Obj(es) => im::map(true, es.iter().map(|(k, v)| (rt::s(k), ordered(v))).collect()),
-        _ => plain(j),
+        J::Obj(es) => { let mut o = rt::Obj::default(); for (k, v) in es { o.set(k, plain(v)); } V::Obj(std::rc::Rc::new(rt::Marked::new(o))) }
     }
 }
 fn write(v: &V, out: &mut String) {
@@ -279,7 +270,7 @@ pub mod __translated {
                     crate::adapters::react::Node::Tag { tag, props, kids } => {
                         let mut p = Obj::default();
                         for (k, x) in props { p.set(k, x.clone()); }
-                        rt::obj(vec![("$tag", rt::s(tag)), ("$props", V::Obj(std::rc::Rc::new(std::cell::RefCell::new(p)))), ("$kids", rt::arr(kids.iter().map(tree).collect()))])
+                        rt::obj(vec![("$tag", rt::s(tag)), ("$props", V::Obj(std::rc::Rc::new(rt::Marked::new(p)))), ("$kids", rt::arr(kids.iter().map(tree).collect()))])
                     }
                 }
             }
@@ -289,6 +280,16 @@ pub mod __translated {
         #[cfg(not(feature = "ui-native"))]
         { let _ = el; Err(rt::type_error("rendering needs the runtime's ui-native feature")) }
     }
+    /// test.find: the drawn element's rows that hold a meaning ({role?, state?, named?}), as a screen reader finds
+    /// them (feature ui-egui; an error without it)
+    pub fn ui_find(el: &V, meaning: &V) -> Result<Vec<V>, V> {
+        #[cfg(feature = "ui-egui")]
+        { super::run(|| Ok(rt::arr(crate::adapters::egui::find_by_meaning(el, meaning)?))).map(|v| match v.0 { V::Arr(a) => a.borrow().clone(), _ => vec![] }).map_err(|e| e.thrown.0) }
+        #[cfg(not(feature = "ui-egui"))]
+        { let _ = (el, meaning); Err(rt::type_error("finding on the drawn screen needs the runtime's ui-egui feature")) }
+    }
+    /// the numbers the next Math.random calls answer, in order (a recorded call's own draws)
+    pub fn set_random_draws(draws: &[f64]) { crate::bridge::set_random_draws(draws) }
     /// `JSON.parse` of a text (plain arrays and objects)
     pub fn json_parse(text: &V) -> rt::R { super::Value::from_json(&rt::to_str(text)?).map(|v| v.0).map_err(|e| e.thrown.0) }
     /// `Object.is`
@@ -309,7 +310,14 @@ pub mod __translated {
 /// One field of a value as a struct reads it: an Immutable Record or Map through `get`, anything else as a member.
 #[doc(hidden)]
 pub fn field(v: &V, name: &str) -> V {
-    if let Some(x) = im::get(v, &rt::s(name), &V::Undef) { return x; }
+    // an object's own data property is read by name in place (no key text made); an Immutable value through get;
+    // anything else (accessors, prototypes, class instances' methods) as JavaScript reads a member
+    match v {
+        V::Obj(o) => { if let Some(x) = o.borrow().get(name) { return x; } }
+        V::Host(_) => { if im::kind_of(v).is_some() { return im::get(v, &rt::s(name), &V::Undef).unwrap_or(V::Undef); } }
+        V::Undef | V::Null => return V::Undef,
+        _ => {}
+    }
     rt::member(v, &rt::s(name)).unwrap_or(V::Undef)
 }
 /// A struct as the library's value: an Immutable Map when the original's type was an Immutable one, else an object.
@@ -370,3 +378,332 @@ impl<P> Component<P> {
 }
 impl<P> FromJs for Component<P> { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("a component", v)); } Ok(Component { value: Value(v.clone()), _props: std::marker::PhantomData }) } }
 impl<P> IntoJs for Component<P> { fn into_js(self) -> V { self.value.0 } }
+
+/// Nested data, as the original types it (text, numbers, booleans, lists and maps holding more of the same, which a
+/// type that refers to itself describes): the library's value kept as it is, read one level at a time.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Json(pub Value);
+/// One level of nested data.
+#[derive(Clone, Debug, PartialEq)]
+pub enum JsonView {
+    /// null or undefined
+    Null,
+    /// a boolean
+    Bool(bool),
+    /// a number
+    Number(f64),
+    /// text
+    Text(String),
+    /// a list (an array or an Immutable List), in order
+    List(Vec<Json>),
+    /// a map (an object or an Immutable Map/Record), keys in the map's order
+    Map(Vec<(String, Json)>),
+}
+impl Json {
+    /// This level of the data.
+    pub fn view(&self) -> JsonView {
+        let v = &self.0 .0;
+        match v {
+            V::Undef | V::Null => JsonView::Null,
+            V::Bool(b) => JsonView::Bool(*b),
+            V::Num(x) => JsonView::Number(*x),
+            V::Str(t) => JsonView::Text(t.to_string()),
+            V::Arr(xs) => JsonView::List(xs.borrow().iter().map(|x| Json(Value(x.clone()))).collect()),
+            _ => {
+                if let Some(kind) = im::kind_of(v) {
+                    if !kind.keyed() { return JsonView::List(im::values(v).unwrap_or_default().into_iter().map(|x| Json(Value(x))).collect()); }
+                }
+                let m: Map<Value> = Map { value: Value(v.clone()), _of: std::marker::PhantomData };
+                JsonView::Map(m.entries().unwrap_or_default().into_iter().map(|(k, x)| (k, Json(x))).collect())
+            }
+        }
+    }
+    /// The value at `key` of a map, or None.
+    pub fn get(&self, key: &str) -> Option<Json> { let x = field(&self.0 .0, key); if matches!(x, V::Undef) { None } else { Some(Json(Value(x))) } }
+    /// The library's own value.
+    pub fn value(&self) -> &Value { &self.0 }
+}
+impl FromJs for Json { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Func(_)) { return Err(Error::wrong_type("nested data", v)); } Ok(Json(Value(v.clone()))) } }
+impl IntoJs for Json { fn into_js(self) -> V { self.0 .0 } }
+
+/// A map whose keys aren't text (numbers, objects, any value), as the original's type names it: an Immutable Map or a
+/// JavaScript Map, read with typed keys and values.
+#[derive(Clone, Debug, PartialEq)]
+pub struct KeyedMap<K, T> { value: Value, _of: std::marker::PhantomData<(K, T)> }
+impl<K: FromJs + IntoJs, T: FromJs> KeyedMap<K, T> {
+    /// The value at `key`, or None.
+    pub fn get(&self, key: K) -> Result<Option<T>> { match im::get(&self.value.0, &key.into_js(), &V::Undef) { Some(V::Undef) | None => Ok(None), Some(x) => T::from_js(&x).map(Some) } }
+    /// Every key and value, in the map's order.
+    pub fn entries(&self) -> Result<Vec<(K, T)>> {
+        im::items(&self.value.0).unwrap_or_default().iter().map(|p| Ok((K::from_js(&rt::member(p, &rt::n(0.0)).map_err(Error::from_v)?)?, T::from_js(&rt::member(p, &rt::n(1.0)).map_err(Error::from_v)?)?))).collect()
+    }
+    /// How many entries the map has.
+    pub fn len(&self) -> usize { self.value.len() }
+    /// Whether the map is empty.
+    pub fn is_empty(&self) -> bool { self.len() == 0 }
+    /// The library's own value.
+    pub fn value(&self) -> &Value { &self.value }
+}
+impl<K, T> FromJs for KeyedMap<K, T> { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("a map", v)); } Ok(KeyedMap { value: Value(v.clone()), _of: std::marker::PhantomData }) } }
+impl<K, T> IntoJs for KeyedMap<K, T> { fn into_js(self) -> V { self.value.0 } }
+
+// ---- a struct read from the library hands back the value it was read from --------------------------------------------
+/// Whether a typed value still says what the library's value `v` says (no new value made to ask): a struct read from
+/// the library and handed back unchanged is that same value, not a copy (same identity, and any member its TypeScript
+/// type leaves out kept).
+#[doc(hidden)]
+pub trait SameJs { fn same_js(&self, v: &V) -> bool; }
+impl SameJs for String { fn same_js(&self, v: &V) -> bool { matches!(v, V::Str(t) if **t == **self) } }
+impl SameJs for f64 { fn same_js(&self, v: &V) -> bool { matches!(v, V::Num(x) if x == self || x.is_nan() && self.is_nan()) } }
+impl SameJs for bool { fn same_js(&self, v: &V) -> bool { matches!(v, V::Bool(x) if x == self) } }
+impl SameJs for () { fn same_js(&self, v: &V) -> bool { matches!(v, V::Undef) } }
+impl SameJs for Key { fn same_js(&self, v: &V) -> bool { match self { Key::Name(t) => t.same_js(v), Key::Index(i) => i.same_js(v) } } }
+impl SameJs for Value { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.0, v) } }
+impl<T: SameJs> SameJs for Option<T> { fn same_js(&self, v: &V) -> bool { match self { None => matches!(v, V::Undef | V::Null), Some(x) => x.same_js(v) } } }
+impl<T: SameJs> SameJs for Vec<T> {
+    fn same_js(&self, v: &V) -> bool {
+        match v {
+            V::Arr(xs) => { let xs = xs.borrow(); xs.len() == self.len() && self.iter().zip(xs.iter()).all(|(a, b)| a.same_js(b)) }
+            _ => match im::values(v) { Some(xs) => xs.len() == self.len() && self.iter().zip(xs.iter()).all(|(a, b)| a.same_js(b)), None => false },
+        }
+    }
+}
+impl<T> SameJs for Map<T> { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.value.0, v) } }
+impl<T> SameJs for Set<T> { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.value.0, v) } }
+impl<K, T> SameJs for KeyedMap<K, T> { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.value.0, v) } }
+impl<P> SameJs for Component<P> { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.value.0, v) } }
+impl SameJs for Json { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.0 .0, v) } }
+/// A struct handed back: the value it was read from when every field still says the same, else that value's members with
+/// the changed fields set (a plain object copied; an Immutable one set through the library), else a new value.
+#[doc(hidden)]
+pub fn object_from(source: &Option<Value>, immutable: bool, same: bool, fields: Vec<(&str, V)>) -> V {
+    match source {
+        Some(src) if same => src.0.clone(),
+        Some(Value(V::Obj(o))) => {
+            let copy = { let o = o.borrow(); let mut c = rt::Obj::default(); c.keys = o.keys.clone(); c.vals = o.vals.clone(); c.class = o.class.clone(); c.proto = o.proto.clone(); c.pobj = o.pobj.clone(); c };
+            let made = V::Obj(Rc::new(rt::Marked::new(copy)));
+            if let V::Obj(c) = &made { let mut c = c.borrow_mut(); for (k, x) in fields { c.set(k, x); } }
+            made
+        }
+        _ => object(immutable, fields),
+    }
+}
+
+/// A value the original hands down to everything drawn under a provider (a React context), typed by what it holds:
+/// the engine's own value, which an app gives a provider and a widget reads.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Shared<T> { value: Value, _of: std::marker::PhantomData<T> }
+impl<T> Shared<T> {
+    /// The engine's own value for it.
+    pub fn value(&self) -> &Value { &self.value }
+}
+impl<T> FromJs for Shared<T> { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("a shared value", v)); } Ok(Shared { value: Value(v.clone()), _of: std::marker::PhantomData }) } }
+impl<T> IntoJs for Shared<T> { fn into_js(self) -> V { self.value.0 } }
+impl<T> SameJs for Shared<T> { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.value.0, v) } }
+
+/// A keyboard event the original's handler gets (a browser KeyboardEvent; egui's key event, which the engine hands over the
+/// same way): what was pressed, the modifier keys held, and the two things a handler can do with it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct KeyboardEvent(pub Value);
+impl KeyboardEvent {
+    fn text(&self, name: &str) -> String { match field(&self.0 .0, name) { V::Str(t) => t.to_string(), _ => String::new() } }
+    fn flag(&self, name: &str) -> bool { matches!(field(&self.0 .0, name), V::Bool(true)) }
+    /// The key's name (`"a"`, `"Enter"`, `"-"`).
+    pub fn key(&self) -> String { self.text("key") }
+    /// The physical key (`"KeyA"`).
+    pub fn code(&self) -> String { self.text("code") }
+    /// Whether Alt was held.
+    pub fn alt_key(&self) -> bool { self.flag("altKey") }
+    /// Whether Control was held.
+    pub fn ctrl_key(&self) -> bool { self.flag("ctrlKey") }
+    /// Whether Command/Meta was held.
+    pub fn meta_key(&self) -> bool { self.flag("metaKey") }
+    /// Whether Shift was held.
+    pub fn shift_key(&self) -> bool { self.flag("shiftKey") }
+    /// Whether the key is held down and repeating.
+    pub fn repeat(&self) -> bool { self.flag("repeat") }
+    /// Keeps the widget from doing what the key would do.
+    pub fn prevent_default(&self) -> Result<()> { run(|| rt::method_call(&self.0 .0, &rt::s("preventDefault"), &[], false, false, "preventDefault")).map(|_| ()) }
+    /// Stops the key reaching the handlers around this one.
+    pub fn stop_propagation(&self) -> Result<()> { run(|| rt::method_call(&self.0 .0, &rt::s("stopPropagation"), &[], false, false, "stopPropagation")).map(|_| ()) }
+    /// The engine's own value for it.
+    pub fn value(&self) -> &Value { &self.0 }
+}
+impl FromJs for KeyboardEvent { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("a keyboard event", v)); } Ok(KeyboardEvent(Value(v.clone()))) } }
+impl IntoJs for KeyboardEvent { fn into_js(self) -> V { self.0 .0 } }
+impl SameJs for KeyboardEvent { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.0 .0, v) } }
+
+// ---- the page's own objects and events (browser DOM types in the original): typed handles over the engine's live
+// objects, which the page layer (egui) hands over the same way the browser does -------------------------------------
+macro_rules! live_handle {
+    ($name:ident, $what:expr, $doc:expr) => {
+        #[doc = $doc]
+        #[derive(Clone, Debug, PartialEq)]
+        pub struct $name(pub Value);
+        impl $name {
+            /// A member of it, as the library's value.
+            pub fn get(&self, name: &str) -> Value { Value(field(&self.0 .0, name)) }
+            /// Calls one of its methods with the library's values.
+            pub fn call(&self, name: &str, args: &[Value]) -> Result<Value> { let a: Vec<V> = args.iter().map(|x| x.0.clone()).collect(); run(|| rt::method_call(&self.0 .0, &rt::s(name), &a, false, false, name)) }
+            /// The engine's own value for it.
+            pub fn value(&self) -> &Value { &self.0 }
+        }
+        impl FromJs for $name { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type($what, v)); } Ok($name(Value(v.clone()))) } }
+        impl IntoJs for $name { fn into_js(self) -> V { self.0 .0 } }
+        impl SameJs for $name { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.0 .0, v) } }
+    };
+}
+live_handle!(Element, "a page element", "An element of the page (HTMLElement, SVGElement, Node in the original).");
+live_handle!(Document, "a page document", "The page's document.");
+live_handle!(Window, "a page window", "A page window (the main one or a popout).");
+live_handle!(ShadowRoot, "a shadow root", "A shadow root of an element.");
+live_handle!(DataTransfer, "drag data", "The data a drag carries.");
+live_handle!(UiEvent, "an event", "An event a handler gets.");
+live_handle!(StyleSheets, "style sheets", "A document's style sheets.");
+live_handle!(StyleSheet, "a style sheet", "One style sheet of the page.");
+macro_rules! event_view {
+    ($name:ident, $what:expr, $doc:expr) => {
+        live_handle!($name, $what, $doc);
+        impl $name {
+            fn num(&self, n: &str) -> f64 { match field(&self.0 .0, n) { V::Num(x) => x, _ => 0.0 } }
+            fn flag(&self, n: &str) -> bool { matches!(field(&self.0 .0, n), V::Bool(true)) }
+            /// The event's type (`"pointerdown"`, `"dragover"`).
+            pub fn event_type(&self) -> String { match field(&self.0 .0, "type") { V::Str(t) => t.to_string(), _ => String::new() } }
+            /// Where the pointer is, in the window.
+            pub fn client_x(&self) -> f64 { self.num("clientX") }
+            /// Where the pointer is, in the window.
+            pub fn client_y(&self) -> f64 { self.num("clientY") }
+            /// Which button changed.
+            pub fn button(&self) -> f64 { self.num("button") }
+            /// Which buttons are held.
+            pub fn buttons(&self) -> f64 { self.num("buttons") }
+            /// Whether Alt was held.
+            pub fn alt_key(&self) -> bool { self.flag("altKey") }
+            /// Whether Control was held.
+            pub fn ctrl_key(&self) -> bool { self.flag("ctrlKey") }
+            /// Whether Command/Meta was held.
+            pub fn meta_key(&self) -> bool { self.flag("metaKey") }
+            /// Whether Shift was held.
+            pub fn shift_key(&self) -> bool { self.flag("shiftKey") }
+            /// The element the event is aimed at.
+            pub fn target(&self) -> Option<Element> { Element::from_js(&field(&self.0 .0, "target")).ok() }
+            /// Keeps the page from doing what the event would do.
+            pub fn prevent_default(&self) -> Result<()> { self.call("preventDefault", &[]).map(|_| ()) }
+            /// Stops the event reaching the handlers around this one.
+            pub fn stop_propagation(&self) -> Result<()> { self.call("stopPropagation", &[]).map(|_| ()) }
+        }
+    };
+}
+event_view!(MouseEvent, "a mouse event", "A mouse event (the abstract form's mouse fields).");
+event_view!(PointerEvent, "a pointer event", "A pointer event (the abstract form's pointer fields).");
+event_view!(DragEvent, "a drag event", "A drag event: mouse fields and the data the drag carries.");
+impl PointerEvent {
+    /// The pointer's id.
+    pub fn pointer_id(&self) -> f64 { self.num("pointerId") }
+    /// `"mouse"`, `"pen"` or `"touch"`.
+    pub fn pointer_type(&self) -> String { match field(&self.0 .0, "pointerType") { V::Str(t) => t.to_string(), _ => String::new() } }
+}
+impl DragEvent {
+    /// The data the drag carries.
+    pub fn data_transfer(&self) -> Option<DataTransfer> { DataTransfer::from_js(&field(&self.0 .0, "dataTransfer")).ok() }
+}
+
+/// A promise the original answers (an async result), typed by what it settles to: the engine's own promise, so it
+/// settles as the original's does. Screens get the answer with `on_settled` (it never blocks a frame).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Promise<T> { value: Value, _of: std::marker::PhantomData<T> }
+impl<T: FromJs + 'static> Promise<T> {
+    /// Calls `f` once the promise settles: with its value, or with the error it was rejected with.
+    pub fn on_settled(&self, f: impl FnOnce(Result<T>) + 'static) -> Result<()> {
+        let slot = Rc::new(std::cell::RefCell::new(Some(f)));
+        let (a, b) = (slot.clone(), slot);
+        let ok = callback(Rc::new(move |args: &[V]| { if let Some(f) = a.borrow_mut().take() { f(T::from_js(args.first().unwrap_or(&V::Undef))); } Ok(V::Undef) }));
+        let err = callback(Rc::new(move |args: &[V]| { if let Some(f) = b.borrow_mut().take() { f(Err(Error::from_v(args.first().cloned().unwrap_or(V::Undef)))); } Ok(V::Undef) }));
+        run(|| rt::method_call(&self.value.0, &rt::s("then"), &[ok, err], false, false, "then")).map(|_| ())
+    }
+    /// The engine's own value for it.
+    pub fn value(&self) -> &Value { &self.value }
+}
+impl<T> FromJs for Promise<T> { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("a promise", v)); } Ok(Promise { value: Value(v.clone()), _of: std::marker::PhantomData }) } }
+impl<T> IntoJs for Promise<T> { fn into_js(self) -> V { self.value.0 } }
+impl<T> SameJs for Promise<T> { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.value.0, v) } }
+
+/// An iterator the original answers (IterableIterator<T>, a generator): read lazily, one item per `next()`, as the
+/// original's caller reads it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Iter<T> { value: Value, _of: std::marker::PhantomData<T> }
+impl<T: FromJs> Iter<T> {
+    /// The next item, or None when the iterator is done.
+    pub fn next_item(&self) -> Result<Option<T>> {
+        let r = run(|| rt::method_call(&self.value.0, &rt::s("next"), &[], false, false, "next"))?;
+        if matches!(field(&r.0, "done"), V::Bool(true)) { return Ok(None); }
+        T::from_js(&field(&r.0, "value")).map(Some)
+    }
+    /// Every item left, in order.
+    pub fn collect_all(&self) -> Result<Vec<T>> { let mut out = vec![]; while let Some(x) = self.next_item()? { out.push(x); } Ok(out) }
+    /// The engine's own value for it.
+    pub fn value(&self) -> &Value { &self.value }
+}
+impl<T> FromJs for Iter<T> { fn from_js(v: &V) -> Result<Self> { if matches!(v, V::Undef | V::Null) { return Err(Error::wrong_type("an iterator", v)); } Ok(Iter { value: Value(v.clone()), _of: std::marker::PhantomData }) } }
+impl<T> IntoJs for Iter<T> { fn into_js(self) -> V { self.value.0 } }
+impl<T> SameJs for Iter<T> { fn same_js(&self, v: &V) -> bool { rt::same_value(&self.value.0, v) } }
+
+// ---- tuples ([a, b] in the original): a list of that many items, each of its own type ---------------------------------
+macro_rules! tuple_js {
+    ($n:expr; $($t:ident $i:tt),+) => {
+        impl<$($t: FromJs),+> FromJs for ($($t,)+) {
+            fn from_js(v: &V) -> Result<Self> {
+                let xs = if let Some(xs) = im::values(v) { xs } else if let V::Arr(xs) = v { xs.borrow().clone() } else { return Err(Error::wrong_type("a list", v)) };
+                if xs.len() != $n { return Err(Error::wrong_type(concat!("a list of ", stringify!($n)), v)); }
+                Ok(($($t::from_js(&xs[$i])?,)+))
+            }
+        }
+        impl<$($t: IntoJs),+> IntoJs for ($($t,)+) { fn into_js(self) -> V { rt::arr(vec![$(self.$i.into_js()),+]) } }
+        impl<$($t: SameJs),+> SameJs for ($($t,)+) {
+            fn same_js(&self, v: &V) -> bool { match v { V::Arr(xs) => { let xs = xs.borrow(); xs.len() == $n $(&& self.$i.same_js(&xs[$i]))+ } _ => false } }
+        }
+    };
+}
+tuple_js!(2; A 0, B 1);
+tuple_js!(3; A 0, B 1, C 2);
+tuple_js!(4; A 0, B 1, C 2, D 3);
+
+/// JSON read straight into the collections `ordered` makes (no tree in between): same values, same order,
+/// texts shared as `ordered` shares them; a text with escapes goes through the bridge's reader for that text
+// a list's or map's items are gathered on one stack kept from read to read, then moved into a list of exactly their
+// number (no list growing as each item is read)
+thread_local! { static ITEMS: std::cell::RefCell<(Vec<V>, Vec<(V, V)>)> = const { std::cell::RefCell::new((Vec::new(), Vec::new())) }; }
+fn direct_ordered(t: &str) -> std::result::Result<V, String> {
+    ITEMS.with(|s| { let mut s = s.borrow_mut(); s.0.clear(); s.1.clear(); });
+    let b = t.as_bytes(); let mut i = 0;
+    fn ws(t: &str, b: &[u8], i: &mut usize) { while *i < b.len() { if b[*i].is_ascii_whitespace() { *i += 1; continue; } if b[*i] >= 0x80 { if let Some(c) = t[*i..].chars().next() { if c.is_whitespace() { *i += c.len_utf8(); continue; } } } break; } }
+    fn text(t: &str, b: &[u8], i: &mut usize) -> std::result::Result<V, String> {
+        let st = *i + 1; let mut j = st;
+        while j < b.len() && b[j] != b'"' && b[j] != b'\\' { j += 1; }
+        if j < b.len() && b[j] == b'"' { *i = j + 1; return Ok(rt::s_shared(&t[st..j])); }
+        // escapes: the bridge's own reader for this one text
+        let mut e = j; let mut esc = false; while e < b.len() { if esc { esc = false } else if b[e] == b'\\' { esc = true } else if b[e] == b'"' { break } e += 1; }
+        match crate::bridge::parse_json(&t[*i..e + 1])? { crate::bridge::J::Str(s) => { *i = e + 1; Ok(rt::s_shared(&s)) } _ => Err("text".into()) }
+    }
+    fn val(t: &str, b: &[u8], i: &mut usize, d: usize, max: usize) -> std::result::Result<V, String> {
+        ws(t, b, i);
+        if *i >= b.len() { return Err("end of JSON".into()); }
+        // the bridge's reader's rule: as deep as this thread's stack holds, then an error, never a stack overflow
+        if (b[*i] == b'[' || b[*i] == b'{') && (d >= max || rt::stack_room() < crate::bridge::JSON_STACK_RESERVE) { return Err(format!("JSON nested deeper than {max} levels (the most this thread's stack holds)")); }
+        match b[*i] {
+            b'n' => { *i += 4; Ok(V::Null) } b't' => { *i += 4; Ok(V::Bool(true)) } b'f' => { *i += 5; Ok(V::Bool(false)) }
+            b'"' => text(t, b, i),
+            b'[' => { *i += 1; ws(t, b, i); if b.get(*i) == Some(&b']') { *i += 1; return Ok(im::list(vec![])); }
+                let base = ITEMS.with(|s| s.borrow().0.len());
+                loop { let x = val(t, b, i, d + 1, max)?; ITEMS.with(|s| s.borrow_mut().0.push(x)); ws(t, b, i); if b.get(*i) == Some(&b',') { *i += 1; } else { *i += 1; break; } }
+                Ok(im::list(ITEMS.with(|s| s.borrow_mut().0.drain(base..).collect()))) }
+            b'{' => { *i += 1; ws(t, b, i); if b.get(*i) == Some(&b'}') { *i += 1; return Ok(im::map(true, vec![])); }
+                let base = ITEMS.with(|s| s.borrow().1.len());
+                loop { ws(t, b, i); let k = if b.get(*i) == Some(&b'"') { text(t, b, i)? } else { match val(t, b, i, d + 1, max)? { k @ V::Str(_) => k, _ => return Err("key".into()) } };
+                    ws(t, b, i); *i += 1; let v = val(t, b, i, d + 1, max)?; ITEMS.with(|s| s.borrow_mut().1.push((k, v))); ws(t, b, i); if b.get(*i) == Some(&b',') { *i += 1; } else { *i += 1; break; } }
+                Ok(im::map(true, ITEMS.with(|s| s.borrow_mut().1.drain(base..).collect()))) }
+            _ => { let st = *i; while *i < b.len() && b"+-0123456789.eE".contains(&b[*i]) { *i += 1; } let n = &t[st..*i]; n.parse::<f64>().map(|x| plain(&crate::bridge::J::Num(x))).map_err(|e| format!("{}: {}", n, e)) }
+        }
+    }
+    val(t, b, &mut i, 0, crate::bridge::json_depth_max())
+}

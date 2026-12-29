@@ -20,6 +20,12 @@ thread_local! {
 /// every rule Emotion's caches inserted, in order
 pub fn sheet() -> sheet::Sheet { SHEET.with(|s| s.borrow().clone()) }
 pub fn clear_sheet() { SHEET.with(|s| s.borrow_mut().clear()); SHEET_TEXTS.with(|t| t.borrow_mut().clear()) }
+/// add one rule text to the sheet, as Emotion's sheet.insert does
+pub fn insert_rule(r: &str) { SHEET.with(|s| s.borrow_mut().insert(r)); SHEET_TEXTS.with(|t| t.borrow_mut().push(r.to_string())) }
+/// a React style object ({padding: 8, backgroundColor: "red"}) as declaration text, the way Emotion serializes it
+pub fn declarations_of(style: &V) -> String {
+    match val(style, &V::Undef) { Ok(v) => match css::serialize_styles(&[v], &[]) { css::Val::Styles { styles, .. } => styles, _ => String::new() }, Err(_) => String::new() }
+}
 /// the rule texts as inserted, in order
 pub fn sheet_texts() -> Vec<String> { SHEET_TEXTS.with(|t| t.borrow().clone()) }
 /// the area popups are kept inside (Popper's viewport): the shell's screen or window

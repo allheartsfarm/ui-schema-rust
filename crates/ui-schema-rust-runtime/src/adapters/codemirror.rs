@@ -16,7 +16,7 @@ use ui_schema_rust_code_editor as code_editor;
 
 /// the Rust value a CodeMirror object stands for
 #[derive(Clone)]
-enum Cm { Ext(Extension), Effect(Effect), Remote(bool), RemoteType, Compartment(Compartment), State(Rc<EditorState>), Tag(code_editor::highlight::Tag), View(Rc<RefCell<EditorView>>, Weak<RefCell<Obj>>) }
+enum Cm { Ext(Extension), Effect(Effect), Remote(bool), RemoteType, Compartment(Compartment), State(Rc<EditorState>), Tag(code_editor::highlight::Tag), View(Rc<RefCell<EditorView>>, Weak<crate::rt::Marked<Obj>>) }
 struct CmH(Cm);
 impl Host for CmH { fn kind(&self) -> &'static str { "codemirror" } fn as_any(&self) -> &dyn std::any::Any { self } }
 
@@ -103,7 +103,7 @@ fn listener(f: &V) -> Extension {
 fn new_view(config: &V) -> R {
     let st = match cm_of(&field(config, "state")) { Some(Cm::State(st)) => (*st).clone(), _ => EditorState::create("", Extension::none()).map_err(|m| error("Error", &m))? };
     let view = Rc::new(RefCell::new(EditorView::new(st.clone())));
-    let o = Rc::new(RefCell::new(Obj::default()));
+    let o = Rc::new(crate::rt::Marked::new(Obj::default()));
     let me = V::Obj(o.clone());
     let weak = Rc::downgrade(&o);
     let (v1, w1) = (view.clone(), weak.clone());
@@ -138,7 +138,7 @@ fn new_view(config: &V) -> R {
     Ok(me)
 }
 // the view object's state and destroyed, after CodeMirror changed them
-fn refresh(view: &Rc<RefCell<EditorView>>, me: &Weak<RefCell<Obj>>) {
+fn refresh(view: &Rc<RefCell<EditorView>>, me: &Weak<crate::rt::Marked<Obj>>) {
     let Some(o) = me.upgrade() else { return };
     let v = view.borrow();
     let mut o = o.borrow_mut();
@@ -277,7 +277,7 @@ pub fn port(id: &str, args: &[V]) -> Option<R> {
 }
 
 /// the editors appended to a host element through its ref (useCodeMirror's containerRef.current.append(view.dom))
-fn views_in(rf: &V) -> Vec<(Rc<RefCell<EditorView>>, Weak<RefCell<Obj>>)> {
+fn views_in(rf: &V) -> Vec<(Rc<RefCell<EditorView>>, Weak<crate::rt::Marked<Obj>>)> {
     let cur = field(rf, "current");
     match field(&cur, "__children") { V::Arr(xs) => xs.borrow().iter().filter_map(|x| match cm_of(x) { Some(Cm::View(v, w)) => Some((v, w)), _ => None }).collect(), _ => vec![] }
 }

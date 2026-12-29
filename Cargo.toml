@@ -17,3 +17,8 @@ members = [
     "crates/ui-schema-rust-ds-bootstrap",
     "crates/ui-schema-rust-form",
 ]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"

@@ -8,27 +8,624 @@ use crate::rt::V;
 use crate::support::{self, FromJs, IntoJs, Key, Result, Value};
 use std::rc::Rc;
 
-/// TypeScript `DndBlocksRendererProps` in the original.
+/// TypeScript `DndBlock` in the original.
+#[derive(Debug, Clone)]
+pub struct DndBlock {
+    pub type_: String,
+    pub type_key: String,
+    pub id_key: String,
+    pub list_key: Option<String>,
+    pub is_droppable: Option<bool>,
+    pub schema: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DndBlock {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, type_key: String, id_key: String, list_key: Option<String>, is_droppable: Option<bool>, schema: Value) -> Self { DndBlock { type_, type_key, id_key, list_key, is_droppable, schema, _source: None } }
+}
+impl PartialEq for DndBlock { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.type_key == other.type_key && self.id_key == other.id_key && self.list_key == other.list_key && self.is_droppable == other.is_droppable && self.schema == other.schema } }
+impl FromJs for DndBlock {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndBlock { type_: <String>::from_js(&support::field(v, "type"))?, type_key: <String>::from_js(&support::field(v, "typeKey"))?, id_key: <String>::from_js(&support::field(v, "idKey"))?, list_key: <Option<String>>::from_js(&support::field(v, "listKey"))?, is_droppable: <Option<bool>>::from_js(&support::field(v, "isDroppable"))?, schema: <Value>::from_js(&support::field(v, "schema"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndBlock { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.type_key, &support::field(v, "typeKey")) && support::SameJs::same_js(&self.id_key, &support::field(v, "idKey")) && support::SameJs::same_js(&self.list_key, &support::field(v, "listKey")) && support::SameJs::same_js(&self.is_droppable, &support::field(v, "isDroppable")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) } }
+impl IntoJs for DndBlock {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.type_key, &support::field(&src.0, "typeKey")) && support::SameJs::same_js(&self.id_key, &support::field(&src.0, "idKey")) && support::SameJs::same_js(&self.list_key, &support::field(&src.0, "listKey")) && support::SameJs::same_js(&self.is_droppable, &support::field(&src.0, "isDroppable")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("typeKey", self.type_key.into_js()), ("idKey", self.id_key.into_js()), ("listKey", self.list_key.into_js()), ("isDroppable", self.is_droppable.into_js()), ("schema", self.schema.into_js())])
+    }
+}
+
+/// TypeScript `DndBlocksRendererItemProps` in the original.
+#[derive(Debug, Clone)]
+pub struct DndBlocksRendererItemProps {
+    pub block: DndBlock,
+    pub list_schema: support::Map<Value>,
+    pub no_drag_on_nodes: Option<Vec<String>>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DndBlocksRendererItemProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(block: DndBlock, list_schema: support::Map<Value>, no_drag_on_nodes: Option<Vec<String>>) -> Self { DndBlocksRendererItemProps { block, list_schema, no_drag_on_nodes, _source: None } }
+}
+impl PartialEq for DndBlocksRendererItemProps { fn eq(&self, other: &Self) -> bool { self.block == other.block && self.list_schema == other.list_schema && self.no_drag_on_nodes == other.no_drag_on_nodes } }
+impl FromJs for DndBlocksRendererItemProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndBlocksRendererItemProps { block: <DndBlock>::from_js(&support::field(v, "block"))?, list_schema: <support::Map<Value>>::from_js(&support::field(v, "listSchema"))?, no_drag_on_nodes: <Option<Vec<String>>>::from_js(&support::field(v, "noDragOnNodes"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndBlocksRendererItemProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.block, &support::field(v, "block")) && support::SameJs::same_js(&self.list_schema, &support::field(v, "listSchema")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(v, "noDragOnNodes")) } }
+impl IntoJs for DndBlocksRendererItemProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.block, &support::field(&src.0, "block")) && support::SameJs::same_js(&self.list_schema, &support::field(&src.0, "listSchema")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(&src.0, "noDragOnNodes")), None => false };
+        support::object_from(&self._source, false, same, vec![("block", self.block.into_js()), ("listSchema", self.list_schema.into_js()), ("noDragOnNodes", self.no_drag_on_nodes.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionListItemAddWithValue` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionListItemAddWithValue {
+    pub type_: String,
+    pub item_value: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionListItemAddWithValue {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, item_value: Value) -> Self { UIStoreActionListItemAddWithValue { type_, item_value, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemAddWithValue { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.item_value == other.item_value } }
+impl FromJs for UIStoreActionListItemAddWithValue {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemAddWithValue { type_: <String>::from_js(&support::field(v, "type"))?, item_value: <Value>::from_js(&support::field(v, "itemValue"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemAddWithValue { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.item_value, &support::field(v, "itemValue")) } }
+impl IntoJs for UIStoreActionListItemAddWithValue {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.item_value, &support::field(&src.0, "itemValue")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("itemValue", self.item_value.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionListItemAddWithSchema` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionListItemAddWithSchema {
+    pub type_: String,
+    pub schema: support::Map<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionListItemAddWithSchema {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, schema: support::Map<Value>) -> Self { UIStoreActionListItemAddWithSchema { type_, schema, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemAddWithSchema { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.schema == other.schema } }
+impl FromJs for UIStoreActionListItemAddWithSchema {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemAddWithSchema { type_: <String>::from_js(&support::field(v, "type"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemAddWithSchema { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) } }
+impl IntoJs for UIStoreActionListItemAddWithSchema {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("schema", self.schema.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionListItemDelete` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionListItemDelete {
+    pub type_: String,
+    pub index: f64,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionListItemDelete {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, index: f64) -> Self { UIStoreActionListItemDelete { type_, index, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemDelete { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.index == other.index } }
+impl FromJs for UIStoreActionListItemDelete {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemDelete { type_: <String>::from_js(&support::field(v, "type"))?, index: <f64>::from_js(&support::field(v, "index"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemDelete { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.index, &support::field(v, "index")) } }
+impl IntoJs for UIStoreActionListItemDelete {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.index, &support::field(&src.0, "index")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("index", self.index.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionListItemMove` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionListItemMove {
+    pub type_: String,
+    pub from_index: f64,
+    pub to_index: f64,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionListItemMove {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, from_index: f64, to_index: f64) -> Self { UIStoreActionListItemMove { type_, from_index, to_index, _source: None } }
+}
+impl PartialEq for UIStoreActionListItemMove { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.from_index == other.from_index && self.to_index == other.to_index } }
+impl FromJs for UIStoreActionListItemMove {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionListItemMove { type_: <String>::from_js(&support::field(v, "type"))?, from_index: <f64>::from_js(&support::field(v, "fromIndex"))?, to_index: <f64>::from_js(&support::field(v, "toIndex"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionListItemMove { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.from_index, &support::field(v, "fromIndex")) && support::SameJs::same_js(&self.to_index, &support::field(v, "toIndex")) } }
+impl IntoJs for UIStoreActionListItemMove {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.from_index, &support::field(&src.0, "fromIndex")) && support::SameJs::same_js(&self.to_index, &support::field(&src.0, "toIndex")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("fromIndex", self.from_index.into_js()), ("toIndex", self.to_index.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreUpdaterData` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreUpdaterData {
+    pub value: Option<Value>,
+    pub internal: Option<Value>,
+    pub valid: Option<Value>,
+    pub meta: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreUpdaterData {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(value: Option<Value>, internal: Option<Value>, valid: Option<Value>, meta: Option<Value>) -> Self { UIStoreUpdaterData { value, internal, valid, meta, _source: None } }
+}
+impl PartialEq for UIStoreUpdaterData { fn eq(&self, other: &Self) -> bool { self.value == other.value && self.internal == other.internal && self.valid == other.valid && self.meta == other.meta } }
+impl FromJs for UIStoreUpdaterData {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreUpdaterData { value: <Option<Value>>::from_js(&support::field(v, "value"))?, internal: <Option<Value>>::from_js(&support::field(v, "internal"))?, valid: <Option<Value>>::from_js(&support::field(v, "valid"))?, meta: <Option<Value>>::from_js(&support::field(v, "meta"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreUpdaterData { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal, &support::field(v, "internal")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.meta, &support::field(v, "meta")) } }
+impl IntoJs for UIStoreUpdaterData {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal, &support::field(&src.0, "internal")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.meta, &support::field(&src.0, "meta")), None => false };
+        support::object_from(&self._source, false, same, vec![("value", self.value.into_js()), ("internal", self.internal.into_js()), ("valid", self.valid.into_js()), ("meta", self.meta.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionUpdate` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionUpdate {
+    pub type_: String,
+    pub updater: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionUpdate {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, updater: Value) -> Self { UIStoreActionUpdate { type_, updater, _source: None } }
+}
+impl PartialEq for UIStoreActionUpdate { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.updater == other.updater } }
+impl FromJs for UIStoreActionUpdate {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionUpdate { type_: <String>::from_js(&support::field(v, "type"))?, updater: <Value>::from_js(&support::field(v, "updater"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionUpdate { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.updater, &support::field(v, "updater")) } }
+impl IntoJs for UIStoreActionUpdate {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.updater, &support::field(&src.0, "updater")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("updater", self.updater.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionSet` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionSet {
+    pub type_: String,
+    pub data: UIStoreUpdaterData,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionSet {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, data: UIStoreUpdaterData) -> Self { UIStoreActionSet { type_, data, _source: None } }
+}
+impl PartialEq for UIStoreActionSet { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.data == other.data } }
+impl FromJs for UIStoreActionSet {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionSet { type_: <String>::from_js(&support::field(v, "type"))?, data: <UIStoreUpdaterData>::from_js(&support::field(v, "data"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionSet { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.data, &support::field(v, "data")) } }
+impl IntoJs for UIStoreActionSet {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.data, &support::field(&src.0, "data")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("data", self.data.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActionDelete` in the original.
+#[derive(Debug, Clone)]
+pub struct UIStoreActionDelete {
+    pub type_: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl UIStoreActionDelete {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String) -> Self { UIStoreActionDelete { type_, _source: None } }
+}
+impl PartialEq for UIStoreActionDelete { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ } }
+impl FromJs for UIStoreActionDelete {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UIStoreActionDelete { type_: <String>::from_js(&support::field(v, "type"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UIStoreActionDelete { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) } }
+impl IntoJs for UIStoreActionDelete {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js())])
+    }
+}
+
+/// TypeScript `UIStoreActions` in the original: one of these.
 #[derive(Debug, Clone, PartialEq)]
+pub enum UIStoreActions {
+    UIStoreActionListItemAddWithValue(UIStoreActionListItemAddWithValue),
+    UIStoreActionListItemAddWithSchema(UIStoreActionListItemAddWithSchema),
+    UIStoreActionListItemDelete(UIStoreActionListItemDelete),
+    UIStoreActionListItemMove(UIStoreActionListItemMove),
+    UIStoreActionUpdate(UIStoreActionUpdate),
+    UIStoreActionSet(UIStoreActionSet),
+    UIStoreActionDelete(UIStoreActionDelete),
+}
+impl FromJs for UIStoreActions {
+    fn from_js(v: &V) -> Result<Self> {
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-add") { return <UIStoreActionListItemAddWithValue>::from_js(v).map(UIStoreActions::UIStoreActionListItemAddWithValue); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-add") && !matches!(support::field(v, "schema"), V::Undef) { return <UIStoreActionListItemAddWithSchema>::from_js(v).map(UIStoreActions::UIStoreActionListItemAddWithSchema); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-delete") && !matches!(support::field(v, "index"), V::Undef) { return <UIStoreActionListItemDelete>::from_js(v).map(UIStoreActions::UIStoreActionListItemDelete); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "list-item-move") && !matches!(support::field(v, "fromIndex"), V::Undef) && !matches!(support::field(v, "toIndex"), V::Undef) { return <UIStoreActionListItemMove>::from_js(v).map(UIStoreActions::UIStoreActionListItemMove); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "update") && !matches!(support::field(v, "updater"), V::Undef) { return <UIStoreActionUpdate>::from_js(v).map(UIStoreActions::UIStoreActionUpdate); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "set") && !matches!(support::field(v, "data"), V::Undef) { return <UIStoreActionSet>::from_js(v).map(UIStoreActions::UIStoreActionSet); }
+        if matches!(support::field(v, "type"), V::Str(t) if &*t == "delete") { return <UIStoreActionDelete>::from_js(v).map(UIStoreActions::UIStoreActionDelete); }
+        Err(support::Error::wrong_type("one of UIStoreActionListItemAddWithValue, UIStoreActionListItemAddWithSchema, UIStoreActionListItemDelete, UIStoreActionListItemMove, UIStoreActionUpdate, UIStoreActionSet, UIStoreActionDelete", v))
+    }
+}
+impl IntoJs for UIStoreActions {
+    fn into_js(self) -> V { match self { UIStoreActions::UIStoreActionListItemAddWithValue(x) => x.into_js(), UIStoreActions::UIStoreActionListItemAddWithSchema(x) => x.into_js(), UIStoreActions::UIStoreActionListItemDelete(x) => x.into_js(), UIStoreActions::UIStoreActionListItemMove(x) => x.into_js(), UIStoreActions::UIStoreActionUpdate(x) => x.into_js(), UIStoreActions::UIStoreActionSet(x) => x.into_js(), UIStoreActions::UIStoreActionDelete(x) => x.into_js() } }
+}
+impl support::SameJs for UIStoreActions { fn same_js(&self, v: &V) -> bool { match self { UIStoreActions::UIStoreActionListItemAddWithValue(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemAddWithSchema(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemDelete(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionListItemMove(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionUpdate(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionSet(x) => support::SameJs::same_js(x, v), UIStoreActions::UIStoreActionDelete(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `undefined` in the original: one of these.
+#[derive(Debug, Clone, PartialEq)]
+pub enum UIStoreActionsOrListOfUIStoreActions {
+    UIStoreActions(UIStoreActions),
+    List(Vec<UIStoreActions>),
+}
+impl FromJs for UIStoreActionsOrListOfUIStoreActions {
+    fn from_js(v: &V) -> Result<Self> {
+        if let Ok(x) = <UIStoreActions>::from_js(v) { return Ok(UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x)); }
+        if let Ok(x) = <Vec<UIStoreActions>>::from_js(v) { return Ok(UIStoreActionsOrListOfUIStoreActions::List(x)); }
+        Err(support::Error::wrong_type("one of UIStoreActions, List", v))
+    }
+}
+impl IntoJs for UIStoreActionsOrListOfUIStoreActions {
+    fn into_js(self) -> V { match self { UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x) => x.into_js(), UIStoreActionsOrListOfUIStoreActions::List(x) => x.into_js() } }
+}
+impl support::SameJs for UIStoreActionsOrListOfUIStoreActions { fn same_js(&self, v: &V) -> bool { match self { UIStoreActionsOrListOfUIStoreActions::UIStoreActions(x) => support::SameJs::same_js(x, v), UIStoreActionsOrListOfUIStoreActions::List(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `WithOnChange` in the original.
+#[derive(Debug, Clone)]
+pub struct WithOnChange {
+    pub on_change: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WithOnChange {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_change: Value) -> Self { WithOnChange { on_change, _source: None } }
+}
+impl PartialEq for WithOnChange { fn eq(&self, other: &Self) -> bool { self.on_change == other.on_change } }
+impl FromJs for WithOnChange {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WithOnChange { on_change: <Value>::from_js(&support::field(v, "onChange"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WithOnChange { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) } }
+impl IntoJs for WithOnChange {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")), None => false };
+        support::object_from(&self._source, false, same, vec![("onChange", self.on_change.into_js())])
+    }
+}
+
+/// TypeScript `record & DndBlocksRendererItemProps & WithOnChange` in the original.
+#[derive(Debug, Clone)]
+pub struct DndBlocksRendererItemPropsAndWithOnChange {
+    pub is_first: bool,
+    pub is_last: bool,
+    pub id: String,
+    pub index: f64,
+    pub block: DndBlock,
+    pub list_schema: support::Map<Value>,
+    pub no_drag_on_nodes: Option<Vec<String>>,
+    pub on_change: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DndBlocksRendererItemPropsAndWithOnChange {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(is_first: bool, is_last: bool, id: String, index: f64, block: DndBlock, list_schema: support::Map<Value>, no_drag_on_nodes: Option<Vec<String>>, on_change: Value) -> Self { DndBlocksRendererItemPropsAndWithOnChange { is_first, is_last, id, index, block, list_schema, no_drag_on_nodes, on_change, _source: None } }
+}
+impl PartialEq for DndBlocksRendererItemPropsAndWithOnChange { fn eq(&self, other: &Self) -> bool { self.is_first == other.is_first && self.is_last == other.is_last && self.id == other.id && self.index == other.index && self.block == other.block && self.list_schema == other.list_schema && self.no_drag_on_nodes == other.no_drag_on_nodes && self.on_change == other.on_change } }
+impl FromJs for DndBlocksRendererItemPropsAndWithOnChange {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndBlocksRendererItemPropsAndWithOnChange { is_first: <bool>::from_js(&support::field(v, "isFirst"))?, is_last: <bool>::from_js(&support::field(v, "isLast"))?, id: <String>::from_js(&support::field(v, "id"))?, index: <f64>::from_js(&support::field(v, "index"))?, block: <DndBlock>::from_js(&support::field(v, "block"))?, list_schema: <support::Map<Value>>::from_js(&support::field(v, "listSchema"))?, no_drag_on_nodes: <Option<Vec<String>>>::from_js(&support::field(v, "noDragOnNodes"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndBlocksRendererItemPropsAndWithOnChange { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.is_first, &support::field(v, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(v, "isLast")) && support::SameJs::same_js(&self.id, &support::field(v, "id")) && support::SameJs::same_js(&self.index, &support::field(v, "index")) && support::SameJs::same_js(&self.block, &support::field(v, "block")) && support::SameJs::same_js(&self.list_schema, &support::field(v, "listSchema")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(v, "noDragOnNodes")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) } }
+impl IntoJs for DndBlocksRendererItemPropsAndWithOnChange {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.is_first, &support::field(&src.0, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(&src.0, "isLast")) && support::SameJs::same_js(&self.id, &support::field(&src.0, "id")) && support::SameJs::same_js(&self.index, &support::field(&src.0, "index")) && support::SameJs::same_js(&self.block, &support::field(&src.0, "block")) && support::SameJs::same_js(&self.list_schema, &support::field(&src.0, "listSchema")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(&src.0, "noDragOnNodes")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")), None => false };
+        support::object_from(&self._source, false, same, vec![("isFirst", self.is_first.into_js()), ("isLast", self.is_last.into_js()), ("id", self.id.into_js()), ("index", self.index.into_js()), ("block", self.block.into_js()), ("listSchema", self.list_schema.into_js()), ("noDragOnNodes", self.no_drag_on_nodes.into_js()), ("onChange", self.on_change.into_js())])
+    }
+}
+
+/// TypeScript `DraggableRendererProps` in the original.
+#[derive(Debug, Clone)]
+pub struct DraggableRendererProps {
+    pub is_first: bool,
+    pub is_last: bool,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DraggableRendererProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(is_first: bool, is_last: bool) -> Self { DraggableRendererProps { is_first, is_last, _source: None } }
+}
+impl PartialEq for DraggableRendererProps { fn eq(&self, other: &Self) -> bool { self.is_first == other.is_first && self.is_last == other.is_last } }
+impl FromJs for DraggableRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DraggableRendererProps { is_first: <bool>::from_js(&support::field(v, "isFirst"))?, is_last: <bool>::from_js(&support::field(v, "isLast"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DraggableRendererProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.is_first, &support::field(v, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(v, "isLast")) } }
+impl IntoJs for DraggableRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.is_first, &support::field(&src.0, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(&src.0, "isLast")), None => false };
+        support::object_from(&self._source, false, same, vec![("isFirst", self.is_first.into_js()), ("isLast", self.is_last.into_js())])
+    }
+}
+
+/// TypeScript `Omit<DraggableRendererProps>` in the original.
+#[derive(Debug, Clone)]
+pub struct OmitDraggableRendererPropsScopeDataKeys {
+    pub is_first: bool,
+    pub is_last: bool,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl OmitDraggableRendererPropsScopeDataKeys {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(is_first: bool, is_last: bool) -> Self { OmitDraggableRendererPropsScopeDataKeys { is_first, is_last, _source: None } }
+}
+impl PartialEq for OmitDraggableRendererPropsScopeDataKeys { fn eq(&self, other: &Self) -> bool { self.is_first == other.is_first && self.is_last == other.is_last } }
+impl FromJs for OmitDraggableRendererPropsScopeDataKeys {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(OmitDraggableRendererPropsScopeDataKeys { is_first: <bool>::from_js(&support::field(v, "isFirst"))?, is_last: <bool>::from_js(&support::field(v, "isLast"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for OmitDraggableRendererPropsScopeDataKeys { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.is_first, &support::field(v, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(v, "isLast")) } }
+impl IntoJs for OmitDraggableRendererPropsScopeDataKeys {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.is_first, &support::field(&src.0, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(&src.0, "isLast")), None => false };
+        support::object_from(&self._source, false, same, vec![("isFirst", self.is_first.into_js()), ("isLast", self.is_last.into_js())])
+    }
+}
+
+/// TypeScript `Omit & DndBlocksRendererItemProps & WithOnChange` in the original.
+#[derive(Debug, Clone)]
+pub struct OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange {
+    pub is_first: bool,
+    pub is_last: bool,
+    pub block: DndBlock,
+    pub list_schema: support::Map<Value>,
+    pub no_drag_on_nodes: Option<Vec<String>>,
+    pub on_change: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(is_first: bool, is_last: bool, block: DndBlock, list_schema: support::Map<Value>, no_drag_on_nodes: Option<Vec<String>>, on_change: Value) -> Self { OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange { is_first, is_last, block, list_schema, no_drag_on_nodes, on_change, _source: None } }
+}
+impl PartialEq for OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange { fn eq(&self, other: &Self) -> bool { self.is_first == other.is_first && self.is_last == other.is_last && self.block == other.block && self.list_schema == other.list_schema && self.no_drag_on_nodes == other.no_drag_on_nodes && self.on_change == other.on_change } }
+impl FromJs for OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange { is_first: <bool>::from_js(&support::field(v, "isFirst"))?, is_last: <bool>::from_js(&support::field(v, "isLast"))?, block: <DndBlock>::from_js(&support::field(v, "block"))?, list_schema: <support::Map<Value>>::from_js(&support::field(v, "listSchema"))?, no_drag_on_nodes: <Option<Vec<String>>>::from_js(&support::field(v, "noDragOnNodes"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.is_first, &support::field(v, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(v, "isLast")) && support::SameJs::same_js(&self.block, &support::field(v, "block")) && support::SameJs::same_js(&self.list_schema, &support::field(v, "listSchema")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(v, "noDragOnNodes")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) } }
+impl IntoJs for OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.is_first, &support::field(&src.0, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(&src.0, "isLast")) && support::SameJs::same_js(&self.block, &support::field(&src.0, "block")) && support::SameJs::same_js(&self.list_schema, &support::field(&src.0, "listSchema")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(&src.0, "noDragOnNodes")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")), None => false };
+        support::object_from(&self._source, false, same, vec![("isFirst", self.is_first.into_js()), ("isLast", self.is_last.into_js()), ("block", self.block.into_js()), ("listSchema", self.list_schema.into_js()), ("noDragOnNodes", self.no_drag_on_nodes.into_js()), ("onChange", self.on_change.into_js())])
+    }
+}
+
+/// TypeScript `DndBlocksRendererProps` in the original.
+#[derive(Debug, Clone)]
 pub struct DndBlocksRendererProps {
     pub item: Value,
     pub list_schema: support::Map<Value>,
-}
-impl FromJs for DndBlocksRendererProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(DndBlocksRendererProps { item: <Value>::from_js(&support::field(v, "Item"))?, list_schema: <support::Map<Value>>::from_js(&support::field(v, "listSchema"))? })
-    }
-}
-impl IntoJs for DndBlocksRendererProps {
-    fn into_js(self) -> V { support::object(false, vec![("Item", self.item.into_js()), ("listSchema", self.list_schema.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl DndBlocksRendererProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(item: Value, list_schema: support::Map<Value>) -> Self { DndBlocksRendererProps { item, list_schema, _source: None } }
+}
+impl PartialEq for DndBlocksRendererProps { fn eq(&self, other: &Self) -> bool { self.item == other.item && self.list_schema == other.list_schema } }
+impl FromJs for DndBlocksRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndBlocksRendererProps { item: <Value>::from_js(&support::field(v, "Item"))?, list_schema: <support::Map<Value>>::from_js(&support::field(v, "listSchema"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndBlocksRendererProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.item, &support::field(v, "Item")) && support::SameJs::same_js(&self.list_schema, &support::field(v, "listSchema")) } }
+impl IntoJs for DndBlocksRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.item, &support::field(&src.0, "Item")) && support::SameJs::same_js(&self.list_schema, &support::field(&src.0, "listSchema")), None => false };
+        support::object_from(&self._source, false, same, vec![("Item", self.item.into_js()), ("listSchema", self.list_schema.into_js())])
+    }
+}
+
+/// TypeScript `DndListItemComponentProps` in the original.
+#[derive(Debug, Clone)]
+pub struct DndListItemComponentProps {
+    pub full_drag: Option<bool>,
+    pub on_change: Value,
+    pub item_type: String,
+    pub no_drag_on_nodes: Option<Vec<String>>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DndListItemComponentProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(full_drag: Option<bool>, on_change: Value, item_type: String, no_drag_on_nodes: Option<Vec<String>>) -> Self { DndListItemComponentProps { full_drag, on_change, item_type, no_drag_on_nodes, _source: None } }
+}
+impl PartialEq for DndListItemComponentProps { fn eq(&self, other: &Self) -> bool { self.full_drag == other.full_drag && self.on_change == other.on_change && self.item_type == other.item_type && self.no_drag_on_nodes == other.no_drag_on_nodes } }
+impl FromJs for DndListItemComponentProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndListItemComponentProps { full_drag: <Option<bool>>::from_js(&support::field(v, "fullDrag"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, item_type: <String>::from_js(&support::field(v, "itemType"))?, no_drag_on_nodes: <Option<Vec<String>>>::from_js(&support::field(v, "noDragOnNodes"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndListItemComponentProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.full_drag, &support::field(v, "fullDrag")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) && support::SameJs::same_js(&self.item_type, &support::field(v, "itemType")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(v, "noDragOnNodes")) } }
+impl IntoJs for DndListItemComponentProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.full_drag, &support::field(&src.0, "fullDrag")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")) && support::SameJs::same_js(&self.item_type, &support::field(&src.0, "itemType")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(&src.0, "noDragOnNodes")), None => false };
+        support::object_from(&self._source, false, same, vec![("fullDrag", self.full_drag.into_js()), ("onChange", self.on_change.into_js()), ("itemType", self.item_type.into_js()), ("noDragOnNodes", self.no_drag_on_nodes.into_js())])
+    }
+}
+
+/// TypeScript `WithValuePlain` in the original.
+#[derive(Debug, Clone)]
+pub struct WithValuePlain {
+    pub value: Value,
+    pub internal_value: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WithValuePlain {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(value: Value, internal_value: Value) -> Self { WithValuePlain { value, internal_value, _source: None } }
+}
+impl PartialEq for WithValuePlain { fn eq(&self, other: &Self) -> bool { self.value == other.value && self.internal_value == other.internal_value } }
+impl FromJs for WithValuePlain {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WithValuePlain { value: <Value>::from_js(&support::field(v, "value"))?, internal_value: <Value>::from_js(&support::field(v, "internalValue"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WithValuePlain { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(v, "internalValue")) } }
+impl IntoJs for WithValuePlain {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(&src.0, "internalValue")), None => false };
+        support::object_from(&self._source, false, same, vec![("value", self.value.into_js()), ("internalValue", self.internal_value.into_js())])
+    }
+}
+
+/// TypeScript `DndBlocksRendererProps & DndListItemComponentProps & WithOnChange & WithValuePlain` in the original.
+#[derive(Debug, Clone)]
+pub struct DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain {
+    pub item: Value,
+    pub list_schema: support::Map<Value>,
+    pub full_drag: Option<bool>,
+    pub on_change: Value,
+    pub item_type: String,
+    pub no_drag_on_nodes: Option<Vec<String>>,
+    pub value: Value,
+    pub internal_value: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(item: Value, list_schema: support::Map<Value>, full_drag: Option<bool>, on_change: Value, item_type: String, no_drag_on_nodes: Option<Vec<String>>, value: Value, internal_value: Value) -> Self { DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain { item, list_schema, full_drag, on_change, item_type, no_drag_on_nodes, value, internal_value, _source: None } }
+}
+impl PartialEq for DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain { fn eq(&self, other: &Self) -> bool { self.item == other.item && self.list_schema == other.list_schema && self.full_drag == other.full_drag && self.on_change == other.on_change && self.item_type == other.item_type && self.no_drag_on_nodes == other.no_drag_on_nodes && self.value == other.value && self.internal_value == other.internal_value } }
+impl FromJs for DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain { item: <Value>::from_js(&support::field(v, "Item"))?, list_schema: <support::Map<Value>>::from_js(&support::field(v, "listSchema"))?, full_drag: <Option<bool>>::from_js(&support::field(v, "fullDrag"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, item_type: <String>::from_js(&support::field(v, "itemType"))?, no_drag_on_nodes: <Option<Vec<String>>>::from_js(&support::field(v, "noDragOnNodes"))?, value: <Value>::from_js(&support::field(v, "value"))?, internal_value: <Value>::from_js(&support::field(v, "internalValue"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.item, &support::field(v, "Item")) && support::SameJs::same_js(&self.list_schema, &support::field(v, "listSchema")) && support::SameJs::same_js(&self.full_drag, &support::field(v, "fullDrag")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) && support::SameJs::same_js(&self.item_type, &support::field(v, "itemType")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(v, "noDragOnNodes")) && support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(v, "internalValue")) } }
+impl IntoJs for DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.item, &support::field(&src.0, "Item")) && support::SameJs::same_js(&self.list_schema, &support::field(&src.0, "listSchema")) && support::SameJs::same_js(&self.full_drag, &support::field(&src.0, "fullDrag")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")) && support::SameJs::same_js(&self.item_type, &support::field(&src.0, "itemType")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(&src.0, "noDragOnNodes")) && support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(&src.0, "internalValue")), None => false };
+        support::object_from(&self._source, false, same, vec![("Item", self.item.into_js()), ("listSchema", self.list_schema.into_js()), ("fullDrag", self.full_drag.into_js()), ("onChange", self.on_change.into_js()), ("itemType", self.item_type.into_js()), ("noDragOnNodes", self.no_drag_on_nodes.into_js()), ("value", self.value.into_js()), ("internalValue", self.internal_value.into_js())])
+    }
+}
+
+/// TypeScript `DndListItemComponentProps & DraggableRendererProps` in the original.
+#[derive(Debug, Clone)]
+pub struct DndListItemComponentPropsAndDraggableRendererProps {
+    pub full_drag: Option<bool>,
+    pub on_change: Value,
+    pub item_type: String,
+    pub no_drag_on_nodes: Option<Vec<String>>,
+    pub is_first: bool,
+    pub is_last: bool,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DndListItemComponentPropsAndDraggableRendererProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(full_drag: Option<bool>, on_change: Value, item_type: String, no_drag_on_nodes: Option<Vec<String>>, is_first: bool, is_last: bool) -> Self { DndListItemComponentPropsAndDraggableRendererProps { full_drag, on_change, item_type, no_drag_on_nodes, is_first, is_last, _source: None } }
+}
+impl PartialEq for DndListItemComponentPropsAndDraggableRendererProps { fn eq(&self, other: &Self) -> bool { self.full_drag == other.full_drag && self.on_change == other.on_change && self.item_type == other.item_type && self.no_drag_on_nodes == other.no_drag_on_nodes && self.is_first == other.is_first && self.is_last == other.is_last } }
+impl FromJs for DndListItemComponentPropsAndDraggableRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndListItemComponentPropsAndDraggableRendererProps { full_drag: <Option<bool>>::from_js(&support::field(v, "fullDrag"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, item_type: <String>::from_js(&support::field(v, "itemType"))?, no_drag_on_nodes: <Option<Vec<String>>>::from_js(&support::field(v, "noDragOnNodes"))?, is_first: <bool>::from_js(&support::field(v, "isFirst"))?, is_last: <bool>::from_js(&support::field(v, "isLast"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndListItemComponentPropsAndDraggableRendererProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.full_drag, &support::field(v, "fullDrag")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) && support::SameJs::same_js(&self.item_type, &support::field(v, "itemType")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(v, "noDragOnNodes")) && support::SameJs::same_js(&self.is_first, &support::field(v, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(v, "isLast")) } }
+impl IntoJs for DndListItemComponentPropsAndDraggableRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.full_drag, &support::field(&src.0, "fullDrag")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")) && support::SameJs::same_js(&self.item_type, &support::field(&src.0, "itemType")) && support::SameJs::same_js(&self.no_drag_on_nodes, &support::field(&src.0, "noDragOnNodes")) && support::SameJs::same_js(&self.is_first, &support::field(&src.0, "isFirst")) && support::SameJs::same_js(&self.is_last, &support::field(&src.0, "isLast")), None => false };
+        support::object_from(&self._source, false, same, vec![("fullDrag", self.full_drag.into_js()), ("onChange", self.on_change.into_js()), ("itemType", self.item_type.into_js()), ("noDragOnNodes", self.no_drag_on_nodes.into_js()), ("isFirst", self.is_first.into_js()), ("isLast", self.is_last.into_js())])
+    }
 }
 
 /// TypeScript `DndListRendererProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct DndListRendererProps {
     pub id_key: String,
     pub item: Value,
@@ -38,178 +635,583 @@ pub struct DndListRendererProps {
     pub store_keys: Vec<Key>,
     pub required: Option<bool>,
     pub item_type: String,
-}
-impl FromJs for DndListRendererProps {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(DndListRendererProps { id_key: <String>::from_js(&support::field(v, "idKey"))?, item: <Value>::from_js(&support::field(v, "Item"))?, scoped: <Option<String>>::from_js(&support::field(v, "scoped"))?, parent_schema: <support::Map<Value>>::from_js(&support::field(v, "parentSchema"))?, items_schema: <support::Map<Value>>::from_js(&support::field(v, "itemsSchema"))?, store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, required: <Option<bool>>::from_js(&support::field(v, "required"))?, item_type: <String>::from_js(&support::field(v, "itemType"))? })
-    }
-}
-impl IntoJs for DndListRendererProps {
-    fn into_js(self) -> V { support::object(false, vec![("idKey", self.id_key.into_js()), ("Item", self.item.into_js()), ("scoped", self.scoped.into_js()), ("parentSchema", self.parent_schema.into_js()), ("itemsSchema", self.items_schema.into_js()), ("storeKeys", self.store_keys.into_js()), ("required", self.required.into_js()), ("itemType", self.item_type.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl DndListRendererProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(id_key: String, item: Value, scoped: Option<String>, parent_schema: support::Map<Value>, items_schema: support::Map<Value>, store_keys: Vec<Key>, required: Option<bool>, item_type: String) -> Self { DndListRendererProps { id_key, item, scoped, parent_schema, items_schema, store_keys, required, item_type, _source: None } }
+}
+impl PartialEq for DndListRendererProps { fn eq(&self, other: &Self) -> bool { self.id_key == other.id_key && self.item == other.item && self.scoped == other.scoped && self.parent_schema == other.parent_schema && self.items_schema == other.items_schema && self.store_keys == other.store_keys && self.required == other.required && self.item_type == other.item_type } }
+impl FromJs for DndListRendererProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndListRendererProps { id_key: <String>::from_js(&support::field(v, "idKey"))?, item: <Value>::from_js(&support::field(v, "Item"))?, scoped: <Option<String>>::from_js(&support::field(v, "scoped"))?, parent_schema: <support::Map<Value>>::from_js(&support::field(v, "parentSchema"))?, items_schema: <support::Map<Value>>::from_js(&support::field(v, "itemsSchema"))?, store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, required: <Option<bool>>::from_js(&support::field(v, "required"))?, item_type: <String>::from_js(&support::field(v, "itemType"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndListRendererProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.id_key, &support::field(v, "idKey")) && support::SameJs::same_js(&self.item, &support::field(v, "Item")) && support::SameJs::same_js(&self.scoped, &support::field(v, "scoped")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.items_schema, &support::field(v, "itemsSchema")) && support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.item_type, &support::field(v, "itemType")) } }
+impl IntoJs for DndListRendererProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.id_key, &support::field(&src.0, "idKey")) && support::SameJs::same_js(&self.item, &support::field(&src.0, "Item")) && support::SameJs::same_js(&self.scoped, &support::field(&src.0, "scoped")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.items_schema, &support::field(&src.0, "itemsSchema")) && support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.item_type, &support::field(&src.0, "itemType")), None => false };
+        support::object_from(&self._source, false, same, vec![("idKey", self.id_key.into_js()), ("Item", self.item.into_js()), ("scoped", self.scoped.into_js()), ("parentSchema", self.parent_schema.into_js()), ("itemsSchema", self.items_schema.into_js()), ("storeKeys", self.store_keys.into_js()), ("required", self.required.into_js()), ("itemType", self.item_type.into_js())])
+    }
 }
 
-/// TypeScript `DndBlock` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct DndBlock {
-    pub type_: String,
-    pub type_key: String,
+/// TypeScript `DndListRendererProps & WithValuePlain & WithOnChange` in the original.
+#[derive(Debug, Clone)]
+pub struct DndListRendererPropsAndWithValuePlainAndWithOnChange {
     pub id_key: String,
-    pub list_key: Option<String>,
-    pub is_droppable: Option<bool>,
-    pub schema: Value,
+    pub item: Value,
+    pub scoped: Option<String>,
+    pub parent_schema: support::Map<Value>,
+    pub items_schema: support::Map<Value>,
+    pub store_keys: Vec<Key>,
+    pub required: Option<bool>,
+    pub item_type: String,
+    pub value: Value,
+    pub internal_value: Value,
+    pub on_change: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
-impl FromJs for DndBlock {
+impl DndListRendererPropsAndWithValuePlainAndWithOnChange {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(id_key: String, item: Value, scoped: Option<String>, parent_schema: support::Map<Value>, items_schema: support::Map<Value>, store_keys: Vec<Key>, required: Option<bool>, item_type: String, value: Value, internal_value: Value, on_change: Value) -> Self { DndListRendererPropsAndWithValuePlainAndWithOnChange { id_key, item, scoped, parent_schema, items_schema, store_keys, required, item_type, value, internal_value, on_change, _source: None } }
+}
+impl PartialEq for DndListRendererPropsAndWithValuePlainAndWithOnChange { fn eq(&self, other: &Self) -> bool { self.id_key == other.id_key && self.item == other.item && self.scoped == other.scoped && self.parent_schema == other.parent_schema && self.items_schema == other.items_schema && self.store_keys == other.store_keys && self.required == other.required && self.item_type == other.item_type && self.value == other.value && self.internal_value == other.internal_value && self.on_change == other.on_change } }
+impl FromJs for DndListRendererPropsAndWithValuePlainAndWithOnChange {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(DndBlock { type_: <String>::from_js(&support::field(v, "type"))?, type_key: <String>::from_js(&support::field(v, "typeKey"))?, id_key: <String>::from_js(&support::field(v, "idKey"))?, list_key: <Option<String>>::from_js(&support::field(v, "listKey"))?, is_droppable: <Option<bool>>::from_js(&support::field(v, "isDroppable"))?, schema: <Value>::from_js(&support::field(v, "schema"))? })
+        Ok(DndListRendererPropsAndWithValuePlainAndWithOnChange { id_key: <String>::from_js(&support::field(v, "idKey"))?, item: <Value>::from_js(&support::field(v, "Item"))?, scoped: <Option<String>>::from_js(&support::field(v, "scoped"))?, parent_schema: <support::Map<Value>>::from_js(&support::field(v, "parentSchema"))?, items_schema: <support::Map<Value>>::from_js(&support::field(v, "itemsSchema"))?, store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, required: <Option<bool>>::from_js(&support::field(v, "required"))?, item_type: <String>::from_js(&support::field(v, "itemType"))?, value: <Value>::from_js(&support::field(v, "value"))?, internal_value: <Value>::from_js(&support::field(v, "internalValue"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for DndBlock {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("typeKey", self.type_key.into_js()), ("idKey", self.id_key.into_js()), ("listKey", self.list_key.into_js()), ("isDroppable", self.is_droppable.into_js()), ("schema", self.schema.into_js())]) }
-}
-impl DndBlock {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+impl support::SameJs for DndListRendererPropsAndWithValuePlainAndWithOnChange { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.id_key, &support::field(v, "idKey")) && support::SameJs::same_js(&self.item, &support::field(v, "Item")) && support::SameJs::same_js(&self.scoped, &support::field(v, "scoped")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.items_schema, &support::field(v, "itemsSchema")) && support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.item_type, &support::field(v, "itemType")) && support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(v, "internalValue")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) } }
+impl IntoJs for DndListRendererPropsAndWithValuePlainAndWithOnChange {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.id_key, &support::field(&src.0, "idKey")) && support::SameJs::same_js(&self.item, &support::field(&src.0, "Item")) && support::SameJs::same_js(&self.scoped, &support::field(&src.0, "scoped")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.items_schema, &support::field(&src.0, "itemsSchema")) && support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.item_type, &support::field(&src.0, "itemType")) && support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.internal_value, &support::field(&src.0, "internalValue")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")), None => false };
+        support::object_from(&self._source, false, same, vec![("idKey", self.id_key.into_js()), ("Item", self.item.into_js()), ("scoped", self.scoped.into_js()), ("parentSchema", self.parent_schema.into_js()), ("itemsSchema", self.items_schema.into_js()), ("storeKeys", self.store_keys.into_js()), ("required", self.required.into_js()), ("itemType", self.item_type.into_js()), ("value", self.value.into_js()), ("internalValue", self.internal_value.into_js()), ("onChange", self.on_change.into_js())])
+    }
 }
 
-/// TypeScript `DragDropProviderProps` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct DragDropProviderProps {
-    pub children: Option<Value>,
-    pub blocks: Vec<DndBlock>,
+/// TypeScript `ValidationError` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidationError {
+    pub context: Option<Value>,
+    pub error: String,
+    pub keyword_location: Option<String>,
+    pub instance_location: Option<String>,
+    pub absolute_keyword_location: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
-impl FromJs for DragDropProviderProps {
+impl ValidationError {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(context: Option<Value>, error: String, keyword_location: Option<String>, instance_location: Option<String>, absolute_keyword_location: Option<String>) -> Self { ValidationError { context, error, keyword_location, instance_location, absolute_keyword_location, _source: None } }
+}
+impl PartialEq for ValidationError { fn eq(&self, other: &Self) -> bool { self.context == other.context && self.error == other.error && self.keyword_location == other.keyword_location && self.instance_location == other.instance_location && self.absolute_keyword_location == other.absolute_keyword_location } }
+impl FromJs for ValidationError {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(DragDropProviderProps { children: <Option<Value>>::from_js(&support::field(v, "children"))?, blocks: <Vec<DndBlock>>::from_js(&support::field(v, "blocks"))? })
+        Ok(ValidationError { context: <Option<Value>>::from_js(&support::field(v, "context"))?, error: <String>::from_js(&support::field(v, "error"))?, keyword_location: <Option<String>>::from_js(&support::field(v, "keywordLocation"))?, instance_location: <Option<String>>::from_js(&support::field(v, "instanceLocation"))?, absolute_keyword_location: <Option<String>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for DragDropProviderProps {
-    fn into_js(self) -> V { support::object(false, vec![("children", self.children.into_js()), ("blocks", self.blocks.into_js())]) }
-}
-impl DragDropProviderProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+impl support::SameJs for ValidationError { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.context, &support::field(v, "context")) && support::SameJs::same_js(&self.error, &support::field(v, "error")) && support::SameJs::same_js(&self.keyword_location, &support::field(v, "keywordLocation")) && support::SameJs::same_js(&self.instance_location, &support::field(v, "instanceLocation")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(v, "absoluteKeywordLocation")) } }
+impl IntoJs for ValidationError {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.context, &support::field(&src.0, "context")) && support::SameJs::same_js(&self.error, &support::field(&src.0, "error")) && support::SameJs::same_js(&self.keyword_location, &support::field(&src.0, "keywordLocation")) && support::SameJs::same_js(&self.instance_location, &support::field(&src.0, "instanceLocation")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(&src.0, "absoluteKeywordLocation")), None => false };
+        support::object_from(&self._source, false, same, vec![("context", self.context.into_js()), ("error", self.error.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceLocation", self.instance_location.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js())])
+    }
 }
 
-/// TypeScript `DragDropBlockSelectorProps` in the original.
+/// TypeScript `undefined` in the original: one of these.
 #[derive(Debug, Clone, PartialEq)]
-pub struct DragDropBlockSelectorProps {
-    pub on_select: Value,
+pub enum TextOrValidationError {
+    Text(String),
+    ValidationError(ValidationError),
 }
-impl FromJs for DragDropBlockSelectorProps {
+impl FromJs for TextOrValidationError {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(DragDropBlockSelectorProps { on_select: <Value>::from_js(&support::field(v, "onSelect"))? })
+        if let Ok(x) = <String>::from_js(v) { return Ok(TextOrValidationError::Text(x)); }
+        if let Ok(x) = <ValidationError>::from_js(v) { return Ok(TextOrValidationError::ValidationError(x)); }
+        Err(support::Error::wrong_type("one of Text, ValidationError", v))
     }
 }
-impl IntoJs for DragDropBlockSelectorProps {
-    fn into_js(self) -> V { support::object(false, vec![("onSelect", self.on_select.into_js())]) }
+impl IntoJs for TextOrValidationError {
+    fn into_js(self) -> V { match self { TextOrValidationError::Text(x) => x.into_js(), TextOrValidationError::ValidationError(x) => x.into_js() } }
 }
-impl DragDropBlockSelectorProps {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+impl support::SameJs for TextOrValidationError { fn same_js(&self, v: &V) -> bool { match self { TextOrValidationError::Text(x) => support::SameJs::same_js(x, v), TextOrValidationError::ValidationError(x) => support::SameJs::same_js(x, v) } } }
+
+/// TypeScript `ValidatorOutput` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidatorOutput {
+    pub err_count: f64,
+    pub errors: Vec<ValidationError>,
+    pub annotations: Vec<Value>,
+    pub add_error: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl ValidatorOutput {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(err_count: f64, errors: Vec<ValidationError>, annotations: Vec<Value>, add_error: Value) -> Self { ValidatorOutput { err_count, errors, annotations, add_error, _source: None } }
+}
+impl PartialEq for ValidatorOutput { fn eq(&self, other: &Self) -> bool { self.err_count == other.err_count && self.errors == other.errors && self.annotations == other.annotations && self.add_error == other.add_error } }
+impl FromJs for ValidatorOutput {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ValidatorOutput { err_count: <f64>::from_js(&support::field(v, "errCount"))?, errors: <Vec<ValidationError>>::from_js(&support::field(v, "errors"))?, annotations: <Vec<Value>>::from_js(&support::field(v, "annotations"))?, add_error: <Value>::from_js(&support::field(v, "addError"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ValidatorOutput { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.err_count, &support::field(v, "errCount")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.annotations, &support::field(v, "annotations")) && support::SameJs::same_js(&self.add_error, &support::field(v, "addError")) } }
+impl IntoJs for ValidatorOutput {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.err_count, &support::field(&src.0, "errCount")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.annotations, &support::field(&src.0, "annotations")) && support::SameJs::same_js(&self.add_error, &support::field(&src.0, "addError")), None => false };
+        support::object_from(&self._source, false, same, vec![("errCount", self.err_count.into_js()), ("errors", self.errors.into_js()), ("annotations", self.annotations.into_js()), ("addError", self.add_error.into_js())])
+    }
 }
 
-/// TypeScript `MatchBlockBlocks` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct MatchBlockBlocks {
+/// TypeScript `ValidateLocationParams` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidateLocationParams {
+    pub instance_location: Vec<Key>,
+    pub keyword_location: Vec<Key>,
+    pub instance_key: Option<Key>,
+    pub absolute_keyword_location: Option<Vec<Key>>,
+    pub canonical_uri: Option<String>,
+    pub parent_schema: Option<Value>,
+    pub fail_fast: Option<bool>,
+    pub recursive: Option<bool>,
+    pub validate: Option<Value>,
+    pub root: Option<Value>,
+    pub resource: Option<Value>,
+    pub output: Option<ValidatorOutput>,
+    pub context: Option<Value>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
-impl FromJs for MatchBlockBlocks {
+impl ValidateLocationParams {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(instance_location: Vec<Key>, keyword_location: Vec<Key>, instance_key: Option<Key>, absolute_keyword_location: Option<Vec<Key>>, canonical_uri: Option<String>, parent_schema: Option<Value>, fail_fast: Option<bool>, recursive: Option<bool>, validate: Option<Value>, root: Option<Value>, resource: Option<Value>, output: Option<ValidatorOutput>, context: Option<Value>) -> Self { ValidateLocationParams { instance_location, keyword_location, instance_key, absolute_keyword_location, canonical_uri, parent_schema, fail_fast, recursive, validate, root, resource, output, context, _source: None } }
+}
+impl PartialEq for ValidateLocationParams { fn eq(&self, other: &Self) -> bool { self.instance_location == other.instance_location && self.keyword_location == other.keyword_location && self.instance_key == other.instance_key && self.absolute_keyword_location == other.absolute_keyword_location && self.canonical_uri == other.canonical_uri && self.parent_schema == other.parent_schema && self.fail_fast == other.fail_fast && self.recursive == other.recursive && self.validate == other.validate && self.root == other.root && self.resource == other.resource && self.output == other.output && self.context == other.context } }
+impl FromJs for ValidateLocationParams {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(MatchBlockBlocks {  })
+        Ok(ValidateLocationParams { instance_location: <Vec<Key>>::from_js(&support::field(v, "instanceLocation"))?, keyword_location: <Vec<Key>>::from_js(&support::field(v, "keywordLocation"))?, instance_key: <Option<Key>>::from_js(&support::field(v, "instanceKey"))?, absolute_keyword_location: <Option<Vec<Key>>>::from_js(&support::field(v, "absoluteKeywordLocation"))?, canonical_uri: <Option<String>>::from_js(&support::field(v, "canonicalUri"))?, parent_schema: <Option<Value>>::from_js(&support::field(v, "parentSchema"))?, fail_fast: <Option<bool>>::from_js(&support::field(v, "failFast"))?, recursive: <Option<bool>>::from_js(&support::field(v, "recursive"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, root: <Option<Value>>::from_js(&support::field(v, "root"))?, resource: <Option<Value>>::from_js(&support::field(v, "resource"))?, output: <Option<ValidatorOutput>>::from_js(&support::field(v, "output"))?, context: <Option<Value>>::from_js(&support::field(v, "context"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for MatchBlockBlocks {
-    fn into_js(self) -> V { support::object(false, vec![]) }
-}
-impl MatchBlockBlocks {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+impl support::SameJs for ValidateLocationParams { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.instance_location, &support::field(v, "instanceLocation")) && support::SameJs::same_js(&self.keyword_location, &support::field(v, "keywordLocation")) && support::SameJs::same_js(&self.instance_key, &support::field(v, "instanceKey")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(v, "absoluteKeywordLocation")) && support::SameJs::same_js(&self.canonical_uri, &support::field(v, "canonicalUri")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.fail_fast, &support::field(v, "failFast")) && support::SameJs::same_js(&self.recursive, &support::field(v, "recursive")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.root, &support::field(v, "root")) && support::SameJs::same_js(&self.resource, &support::field(v, "resource")) && support::SameJs::same_js(&self.output, &support::field(v, "output")) && support::SameJs::same_js(&self.context, &support::field(v, "context")) } }
+impl IntoJs for ValidateLocationParams {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.instance_location, &support::field(&src.0, "instanceLocation")) && support::SameJs::same_js(&self.keyword_location, &support::field(&src.0, "keywordLocation")) && support::SameJs::same_js(&self.instance_key, &support::field(&src.0, "instanceKey")) && support::SameJs::same_js(&self.absolute_keyword_location, &support::field(&src.0, "absoluteKeywordLocation")) && support::SameJs::same_js(&self.canonical_uri, &support::field(&src.0, "canonicalUri")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.fail_fast, &support::field(&src.0, "failFast")) && support::SameJs::same_js(&self.recursive, &support::field(&src.0, "recursive")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.root, &support::field(&src.0, "root")) && support::SameJs::same_js(&self.resource, &support::field(&src.0, "resource")) && support::SameJs::same_js(&self.output, &support::field(&src.0, "output")) && support::SameJs::same_js(&self.context, &support::field(&src.0, "context")), None => false };
+        support::object_from(&self._source, false, same, vec![("instanceLocation", self.instance_location.into_js()), ("keywordLocation", self.keyword_location.into_js()), ("instanceKey", self.instance_key.into_js()), ("absoluteKeywordLocation", self.absolute_keyword_location.into_js()), ("canonicalUri", self.canonical_uri.into_js()), ("parentSchema", self.parent_schema.into_js()), ("failFast", self.fail_fast.into_js()), ("recursive", self.recursive.into_js()), ("validate", self.validate.into_js()), ("root", self.root.into_js()), ("resource", self.resource.into_js()), ("output", self.output.into_js()), ("context", self.context.into_js())])
+    }
 }
 
-/// TypeScript `MatchBlockResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct MatchBlockResult {
-    pub block: DndBlock,
-    pub id: String,
+/// TypeScript `ValidationDetails` in the original.
+#[derive(Debug, Clone)]
+pub struct ValidationDetails {
+    pub valid: bool,
+    pub errors: Vec<ValidationError>,
+    pub applied: Option<Vec<Value>>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
-impl FromJs for MatchBlockResult {
+impl ValidationDetails {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(valid: bool, errors: Vec<ValidationError>, applied: Option<Vec<Value>>) -> Self { ValidationDetails { valid, errors, applied, _source: None } }
+}
+impl PartialEq for ValidationDetails { fn eq(&self, other: &Self) -> bool { self.valid == other.valid && self.errors == other.errors && self.applied == other.applied } }
+impl FromJs for ValidationDetails {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(MatchBlockResult { block: <DndBlock>::from_js(&support::field(v, "block"))?, id: <String>::from_js(&support::field(v, "id"))? })
+        Ok(ValidationDetails { valid: <bool>::from_js(&support::field(v, "valid"))?, errors: <Vec<ValidationError>>::from_js(&support::field(v, "errors"))?, applied: <Option<Vec<Value>>>::from_js(&support::field(v, "applied"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for MatchBlockResult {
-    fn into_js(self) -> V { support::object(false, vec![("block", self.block.into_js()), ("id", self.id.into_js())]) }
+impl support::SameJs for ValidationDetails { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.applied, &support::field(v, "applied")) } }
+impl IntoJs for ValidationDetails {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.applied, &support::field(&src.0, "applied")), None => false };
+        support::object_from(&self._source, false, same, vec![("valid", self.valid.into_js()), ("errors", self.errors.into_js()), ("applied", self.applied.into_js())])
+    }
 }
-impl MatchBlockResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+
+/// TypeScript `DragDropAreaProps` in the original.
+#[derive(Debug, Clone)]
+pub struct DragDropAreaProps {
+    pub store_keys: Vec<Key>,
+    pub required: Option<bool>,
+    pub value: Value,
+    pub schema: support::Map<Value>,
+    pub parent_schema: Option<support::Map<Value>>,
+    pub on_change: Value,
+    pub internal_value: Value,
+    pub valid: Option<bool>,
+    pub errors: Option<Value>,
+    pub binding: Option<Value>,
+    pub t: Value,
+    pub validate: Option<Value>,
+    pub keys_to_name: Option<Value>,
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub show_validity: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DragDropAreaProps {
+    /// Builds one in Rust from the original's fields.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(store_keys: Vec<Key>, required: Option<bool>, value: Value, schema: support::Map<Value>, parent_schema: Option<support::Map<Value>>, on_change: Value, internal_value: Value, valid: Option<bool>, errors: Option<Value>, binding: Option<Value>, t: Value, validate: Option<Value>, keys_to_name: Option<Value>, no_grid: Option<bool>, is_virtual: Option<bool>, show_validity: Option<bool>) -> Self { DragDropAreaProps { store_keys, required, value, schema, parent_schema, on_change, internal_value, valid, errors, binding, t, validate, keys_to_name, no_grid, is_virtual, show_validity, _source: None } }
+}
+impl PartialEq for DragDropAreaProps { fn eq(&self, other: &Self) -> bool { self.store_keys == other.store_keys && self.required == other.required && self.value == other.value && self.schema == other.schema && self.parent_schema == other.parent_schema && self.on_change == other.on_change && self.internal_value == other.internal_value && self.valid == other.valid && self.errors == other.errors && self.binding == other.binding && self.t == other.t && self.validate == other.validate && self.keys_to_name == other.keys_to_name && self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.show_validity == other.show_validity } }
+impl FromJs for DragDropAreaProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DragDropAreaProps { store_keys: <Vec<Key>>::from_js(&support::field(v, "storeKeys"))?, required: <Option<bool>>::from_js(&support::field(v, "required"))?, value: <Value>::from_js(&support::field(v, "value"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))?, parent_schema: <Option<support::Map<Value>>>::from_js(&support::field(v, "parentSchema"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, internal_value: <Value>::from_js(&support::field(v, "internalValue"))?, valid: <Option<bool>>::from_js(&support::field(v, "valid"))?, errors: <Option<Value>>::from_js(&support::field(v, "errors"))?, binding: <Option<Value>>::from_js(&support::field(v, "binding"))?, t: <Value>::from_js(&support::field(v, "t"))?, validate: <Option<Value>>::from_js(&support::field(v, "validate"))?, keys_to_name: <Option<Value>>::from_js(&support::field(v, "keysToName"))?, no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, show_validity: <Option<bool>>::from_js(&support::field(v, "showValidity"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DragDropAreaProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.store_keys, &support::field(v, "storeKeys")) && support::SameJs::same_js(&self.required, &support::field(v, "required")) && support::SameJs::same_js(&self.value, &support::field(v, "value")) && support::SameJs::same_js(&self.schema, &support::field(v, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(v, "parentSchema")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) && support::SameJs::same_js(&self.internal_value, &support::field(v, "internalValue")) && support::SameJs::same_js(&self.valid, &support::field(v, "valid")) && support::SameJs::same_js(&self.errors, &support::field(v, "errors")) && support::SameJs::same_js(&self.binding, &support::field(v, "binding")) && support::SameJs::same_js(&self.t, &support::field(v, "t")) && support::SameJs::same_js(&self.validate, &support::field(v, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(v, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.show_validity, &support::field(v, "showValidity")) } }
+impl IntoJs for DragDropAreaProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.store_keys, &support::field(&src.0, "storeKeys")) && support::SameJs::same_js(&self.required, &support::field(&src.0, "required")) && support::SameJs::same_js(&self.value, &support::field(&src.0, "value")) && support::SameJs::same_js(&self.schema, &support::field(&src.0, "schema")) && support::SameJs::same_js(&self.parent_schema, &support::field(&src.0, "parentSchema")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")) && support::SameJs::same_js(&self.internal_value, &support::field(&src.0, "internalValue")) && support::SameJs::same_js(&self.valid, &support::field(&src.0, "valid")) && support::SameJs::same_js(&self.errors, &support::field(&src.0, "errors")) && support::SameJs::same_js(&self.binding, &support::field(&src.0, "binding")) && support::SameJs::same_js(&self.t, &support::field(&src.0, "t")) && support::SameJs::same_js(&self.validate, &support::field(&src.0, "validate")) && support::SameJs::same_js(&self.keys_to_name, &support::field(&src.0, "keysToName")) && support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.show_validity, &support::field(&src.0, "showValidity")), None => false };
+        support::object_from(&self._source, false, same, vec![("storeKeys", self.store_keys.into_js()), ("required", self.required.into_js()), ("value", self.value.into_js()), ("schema", self.schema.into_js()), ("parentSchema", self.parent_schema.into_js()), ("onChange", self.on_change.into_js()), ("internalValue", self.internal_value.into_js()), ("valid", self.valid.into_js()), ("errors", self.errors.into_js()), ("binding", self.binding.into_js()), ("t", self.t.into_js()), ("validate", self.validate.into_js()), ("keysToName", self.keys_to_name.into_js()), ("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("showValidity", self.show_validity.into_js())])
+    }
+}
+
+/// TypeScript `WidgetProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetProps {
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>) -> Self { WidgetProps { no_grid, is_virtual, _source: None } }
+}
+impl PartialEq for WidgetProps { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual } }
+impl FromJs for WidgetProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) } }
+impl IntoJs for WidgetProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js())])
+    }
+}
+
+/// TypeScript `WithDndBlock` in the original.
+#[derive(Debug, Clone)]
+pub struct WithDndBlock {
+    pub block: Option<DndBlock>,
+    pub block_id: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WithDndBlock {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(block: Option<DndBlock>, block_id: Option<String>) -> Self { WithDndBlock { block, block_id, _source: None } }
+}
+impl PartialEq for WithDndBlock { fn eq(&self, other: &Self) -> bool { self.block == other.block && self.block_id == other.block_id } }
+impl FromJs for WithDndBlock {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WithDndBlock { block: <Option<DndBlock>>::from_js(&support::field(v, "block"))?, block_id: <Option<String>>::from_js(&support::field(v, "blockId"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WithDndBlock { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.block, &support::field(v, "block")) && support::SameJs::same_js(&self.block_id, &support::field(v, "blockId")) } }
+impl IntoJs for WithDndBlock {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.block, &support::field(&src.0, "block")) && support::SameJs::same_js(&self.block_id, &support::field(&src.0, "blockId")), None => false };
+        support::object_from(&self._source, false, same, vec![("block", self.block.into_js()), ("blockId", self.block_id.into_js())])
+    }
+}
+
+/// TypeScript `WidgetProps & WithDndBlock` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPropsAndWithDndBlock {
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub block: Option<DndBlock>,
+    pub block_id: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetPropsAndWithDndBlock {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>, block: Option<DndBlock>, block_id: Option<String>) -> Self { WidgetPropsAndWithDndBlock { no_grid, is_virtual, block, block_id, _source: None } }
+}
+impl PartialEq for WidgetPropsAndWithDndBlock { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.block == other.block && self.block_id == other.block_id } }
+impl FromJs for WidgetPropsAndWithDndBlock {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPropsAndWithDndBlock { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, block: <Option<DndBlock>>::from_js(&support::field(v, "block"))?, block_id: <Option<String>>::from_js(&support::field(v, "blockId"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPropsAndWithDndBlock { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.block, &support::field(v, "block")) && support::SameJs::same_js(&self.block_id, &support::field(v, "blockId")) } }
+impl IntoJs for WidgetPropsAndWithDndBlock {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.block, &support::field(&src.0, "block")) && support::SameJs::same_js(&self.block_id, &support::field(&src.0, "blockId")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("block", self.block.into_js()), ("blockId", self.block_id.into_js())])
+    }
 }
 
 /// TypeScript `DragDropBlockContextType` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct DragDropBlockContextType {
     pub blocks: Value,
-}
-impl FromJs for DragDropBlockContextType {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(DragDropBlockContextType { blocks: <Value>::from_js(&support::field(v, "blocks"))? })
-    }
-}
-impl IntoJs for DragDropBlockContextType {
-    fn into_js(self) -> V { support::object(false, vec![("blocks", self.blocks.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl DragDropBlockContextType {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(blocks: Value) -> Self { DragDropBlockContextType { blocks, _source: None } }
+}
+impl PartialEq for DragDropBlockContextType { fn eq(&self, other: &Self) -> bool { self.blocks == other.blocks } }
+impl FromJs for DragDropBlockContextType {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DragDropBlockContextType { blocks: <Value>::from_js(&support::field(v, "blocks"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DragDropBlockContextType { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.blocks, &support::field(v, "blocks")) } }
+impl IntoJs for DragDropBlockContextType {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.blocks, &support::field(&src.0, "blocks")), None => false };
+        support::object_from(&self._source, false, same, vec![("blocks", self.blocks.into_js())])
+    }
+}
+
+/// TypeScript `DragDropProviderProps` in the original.
+#[derive(Debug, Clone)]
+pub struct DragDropProviderProps {
+    pub children: Option<Value>,
+    pub blocks: Vec<DndBlock>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DragDropProviderProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(children: Option<Value>, blocks: Vec<DndBlock>) -> Self { DragDropProviderProps { children, blocks, _source: None } }
+}
+impl PartialEq for DragDropProviderProps { fn eq(&self, other: &Self) -> bool { self.children == other.children && self.blocks == other.blocks } }
+impl FromJs for DragDropProviderProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DragDropProviderProps { children: <Option<Value>>::from_js(&support::field(v, "children"))?, blocks: <Vec<DndBlock>>::from_js(&support::field(v, "blocks"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DragDropProviderProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.children, &support::field(v, "children")) && support::SameJs::same_js(&self.blocks, &support::field(v, "blocks")) } }
+impl IntoJs for DragDropProviderProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.children, &support::field(&src.0, "children")) && support::SameJs::same_js(&self.blocks, &support::field(&src.0, "blocks")), None => false };
+        support::object_from(&self._source, false, same, vec![("children", self.children.into_js()), ("blocks", self.blocks.into_js())])
+    }
+}
+
+/// TypeScript `DragDropBlockSelectorProps` in the original.
+#[derive(Debug, Clone)]
+pub struct DragDropBlockSelectorProps {
+    pub on_select: Value,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl DragDropBlockSelectorProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_select: Value) -> Self { DragDropBlockSelectorProps { on_select, _source: None } }
+}
+impl PartialEq for DragDropBlockSelectorProps { fn eq(&self, other: &Self) -> bool { self.on_select == other.on_select } }
+impl FromJs for DragDropBlockSelectorProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DragDropBlockSelectorProps { on_select: <Value>::from_js(&support::field(v, "onSelect"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DragDropBlockSelectorProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_select, &support::field(v, "onSelect")) } }
+impl IntoJs for DragDropBlockSelectorProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_select, &support::field(&src.0, "onSelect")), None => false };
+        support::object_from(&self._source, false, same, vec![("onSelect", self.on_select.into_js())])
+    }
+}
+
+/// TypeScript `MatchBlockBlocks` in the original.
+#[derive(Debug, Clone)]
+pub struct MatchBlockBlocks {
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl MatchBlockBlocks {
+    /// Builds one in Rust from the original's fields.
+    pub fn new() -> Self { MatchBlockBlocks { _source: None } }
+}
+impl PartialEq for MatchBlockBlocks { fn eq(&self, other: &Self) -> bool { true } }
+impl FromJs for MatchBlockBlocks {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MatchBlockBlocks { _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for MatchBlockBlocks { fn same_js(&self, v: &V) -> bool { true } }
+impl IntoJs for MatchBlockBlocks {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => true, None => false };
+        support::object_from(&self._source, false, same, vec![])
+    }
+}
+
+/// TypeScript `MatchBlockResult` in the original.
+#[derive(Debug, Clone)]
+pub struct MatchBlockResult {
+    pub block: DndBlock,
+    pub id: String,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl MatchBlockResult {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(block: DndBlock, id: String) -> Self { MatchBlockResult { block, id, _source: None } }
+}
+impl PartialEq for MatchBlockResult { fn eq(&self, other: &Self) -> bool { self.block == other.block && self.id == other.id } }
+impl FromJs for MatchBlockResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(MatchBlockResult { block: <DndBlock>::from_js(&support::field(v, "block"))?, id: <String>::from_js(&support::field(v, "id"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for MatchBlockResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.block, &support::field(v, "block")) && support::SameJs::same_js(&self.id, &support::field(v, "id")) } }
+impl IntoJs for MatchBlockResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.block, &support::field(&src.0, "block")) && support::SameJs::same_js(&self.id, &support::field(&src.0, "id")), None => false };
+        support::object_from(&self._source, false, same, vec![("block", self.block.into_js()), ("id", self.id.into_js())])
+    }
+}
+
+/// TypeScript `SortableListProps` in the original.
+#[derive(Debug, Clone)]
+pub struct SortableListProps {
+    pub scoped: Option<bool>,
+    pub id_key: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl SortableListProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(scoped: Option<bool>, id_key: Option<String>) -> Self { SortableListProps { scoped, id_key, _source: None } }
+}
+impl PartialEq for SortableListProps { fn eq(&self, other: &Self) -> bool { self.scoped == other.scoped && self.id_key == other.id_key } }
+impl FromJs for SortableListProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(SortableListProps { scoped: <Option<bool>>::from_js(&support::field(v, "scoped"))?, id_key: <Option<String>>::from_js(&support::field(v, "idKey"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for SortableListProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.scoped, &support::field(v, "scoped")) && support::SameJs::same_js(&self.id_key, &support::field(v, "idKey")) } }
+impl IntoJs for SortableListProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.scoped, &support::field(&src.0, "scoped")) && support::SameJs::same_js(&self.id_key, &support::field(&src.0, "idKey")), None => false };
+        support::object_from(&self._source, false, same, vec![("scoped", self.scoped.into_js()), ("idKey", self.id_key.into_js())])
+    }
+}
+
+/// TypeScript `WidgetProps & WithOnChange & SortableListProps` in the original.
+#[derive(Debug, Clone)]
+pub struct WidgetPropsAndWithOnChangeAndSortableListProps {
+    pub no_grid: Option<bool>,
+    pub is_virtual: Option<bool>,
+    pub on_change: Value,
+    pub scoped: Option<bool>,
+    pub id_key: Option<String>,
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
+}
+impl WidgetPropsAndWithOnChangeAndSortableListProps {
+    /// Builds one in Rust from the original's fields.
+    pub fn new(no_grid: Option<bool>, is_virtual: Option<bool>, on_change: Value, scoped: Option<bool>, id_key: Option<String>) -> Self { WidgetPropsAndWithOnChangeAndSortableListProps { no_grid, is_virtual, on_change, scoped, id_key, _source: None } }
+}
+impl PartialEq for WidgetPropsAndWithOnChangeAndSortableListProps { fn eq(&self, other: &Self) -> bool { self.no_grid == other.no_grid && self.is_virtual == other.is_virtual && self.on_change == other.on_change && self.scoped == other.scoped && self.id_key == other.id_key } }
+impl FromJs for WidgetPropsAndWithOnChangeAndSortableListProps {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(WidgetPropsAndWithOnChangeAndSortableListProps { no_grid: <Option<bool>>::from_js(&support::field(v, "noGrid"))?, is_virtual: <Option<bool>>::from_js(&support::field(v, "isVirtual"))?, on_change: <Value>::from_js(&support::field(v, "onChange"))?, scoped: <Option<bool>>::from_js(&support::field(v, "scoped"))?, id_key: <Option<String>>::from_js(&support::field(v, "idKey"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for WidgetPropsAndWithOnChangeAndSortableListProps { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.no_grid, &support::field(v, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(v, "isVirtual")) && support::SameJs::same_js(&self.on_change, &support::field(v, "onChange")) && support::SameJs::same_js(&self.scoped, &support::field(v, "scoped")) && support::SameJs::same_js(&self.id_key, &support::field(v, "idKey")) } }
+impl IntoJs for WidgetPropsAndWithOnChangeAndSortableListProps {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.no_grid, &support::field(&src.0, "noGrid")) && support::SameJs::same_js(&self.is_virtual, &support::field(&src.0, "isVirtual")) && support::SameJs::same_js(&self.on_change, &support::field(&src.0, "onChange")) && support::SameJs::same_js(&self.scoped, &support::field(&src.0, "scoped")) && support::SameJs::same_js(&self.id_key, &support::field(&src.0, "idKey")), None => false };
+        support::object_from(&self._source, false, same, vec![("noGrid", self.no_grid.into_js()), ("isVirtual", self.is_virtual.into_js()), ("onChange", self.on_change.into_js()), ("scoped", self.scoped.into_js()), ("idKey", self.id_key.into_js())])
+    }
 }
 
 /// TypeScript `ItemSpec` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct ItemSpec {
     pub type_: String,
     pub id: String,
     pub index: f64,
     pub data_keys: Vec<Key>,
-}
-impl FromJs for ItemSpec {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(ItemSpec { type_: <String>::from_js(&support::field(v, "type"))?, id: <String>::from_js(&support::field(v, "id"))?, index: <f64>::from_js(&support::field(v, "index"))?, data_keys: <Vec<Key>>::from_js(&support::field(v, "dataKeys"))? })
-    }
-}
-impl IntoJs for ItemSpec {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("id", self.id.into_js()), ("index", self.index.into_js()), ("dataKeys", self.data_keys.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl ItemSpec {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(type_: String, id: String, index: f64, data_keys: Vec<Key>) -> Self { ItemSpec { type_, id, index, data_keys, _source: None } }
+}
+impl PartialEq for ItemSpec { fn eq(&self, other: &Self) -> bool { self.type_ == other.type_ && self.id == other.id && self.index == other.index && self.data_keys == other.data_keys } }
+impl FromJs for ItemSpec {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(ItemSpec { type_: <String>::from_js(&support::field(v, "type"))?, id: <String>::from_js(&support::field(v, "id"))?, index: <f64>::from_js(&support::field(v, "index"))?, data_keys: <Vec<Key>>::from_js(&support::field(v, "dataKeys"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for ItemSpec { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.type_, &support::field(v, "type")) && support::SameJs::same_js(&self.id, &support::field(v, "id")) && support::SameJs::same_js(&self.index, &support::field(v, "index")) && support::SameJs::same_js(&self.data_keys, &support::field(v, "dataKeys")) } }
+impl IntoJs for ItemSpec {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.type_, &support::field(&src.0, "type")) && support::SameJs::same_js(&self.id, &support::field(&src.0, "id")) && support::SameJs::same_js(&self.index, &support::field(&src.0, "index")) && support::SameJs::same_js(&self.data_keys, &support::field(&src.0, "dataKeys")), None => false };
+        support::object_from(&self._source, false, same, vec![("type", self.type_.into_js()), ("id", self.id.into_js()), ("index", self.index.into_js()), ("dataKeys", self.data_keys.into_js())])
+    }
 }
 
 /// TypeScript `OnMovedEvent` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct OnMovedEvent {
     pub to_item: ItemSpec,
     pub from_item: ItemSpec,
-    pub target_element: Value,
+    pub target_element: support::Element,
     pub monitor: Value,
-}
-impl FromJs for OnMovedEvent {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(OnMovedEvent { to_item: <ItemSpec>::from_js(&support::field(v, "toItem"))?, from_item: <ItemSpec>::from_js(&support::field(v, "fromItem"))?, target_element: <Value>::from_js(&support::field(v, "targetElement"))?, monitor: <Value>::from_js(&support::field(v, "monitor"))? })
-    }
-}
-impl IntoJs for OnMovedEvent {
-    fn into_js(self) -> V { support::object(false, vec![("toItem", self.to_item.into_js()), ("fromItem", self.from_item.into_js()), ("targetElement", self.target_element.into_js()), ("monitor", self.monitor.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl OnMovedEvent {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(to_item: ItemSpec, from_item: ItemSpec, target_element: support::Element, monitor: Value) -> Self { OnMovedEvent { to_item, from_item, target_element, monitor, _source: None } }
+}
+impl PartialEq for OnMovedEvent { fn eq(&self, other: &Self) -> bool { self.to_item == other.to_item && self.from_item == other.from_item && self.target_element == other.target_element && self.monitor == other.monitor } }
+impl FromJs for OnMovedEvent {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(OnMovedEvent { to_item: <ItemSpec>::from_js(&support::field(v, "toItem"))?, from_item: <ItemSpec>::from_js(&support::field(v, "fromItem"))?, target_element: <support::Element>::from_js(&support::field(v, "targetElement"))?, monitor: <Value>::from_js(&support::field(v, "monitor"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for OnMovedEvent { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.to_item, &support::field(v, "toItem")) && support::SameJs::same_js(&self.from_item, &support::field(v, "fromItem")) && support::SameJs::same_js(&self.target_element, &support::field(v, "targetElement")) && support::SameJs::same_js(&self.monitor, &support::field(v, "monitor")) } }
+impl IntoJs for OnMovedEvent {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.to_item, &support::field(&src.0, "toItem")) && support::SameJs::same_js(&self.from_item, &support::field(&src.0, "fromItem")) && support::SameJs::same_js(&self.target_element, &support::field(&src.0, "targetElement")) && support::SameJs::same_js(&self.monitor, &support::field(&src.0, "monitor")), None => false };
+        support::object_from(&self._source, false, same, vec![("toItem", self.to_item.into_js()), ("fromItem", self.from_item.into_js()), ("targetElement", self.target_element.into_js()), ("monitor", self.monitor.into_js())])
+    }
 }
 
 /// TypeScript `DndDragIntentPos` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct DndDragIntentPos {
     pub x: String,
     pub y: String,
@@ -218,22 +1220,30 @@ pub struct DndDragIntentPos {
     pub edge_x: Option<String>,
     pub edge_y: Option<String>,
     pub pos_quarter: Option<String>,
-}
-impl FromJs for DndDragIntentPos {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(DndDragIntentPos { x: <String>::from_js(&support::field(v, "x"))?, y: <String>::from_js(&support::field(v, "y"))?, col_x: <f64>::from_js(&support::field(v, "colX"))?, col_y: <f64>::from_js(&support::field(v, "colY"))?, edge_x: <Option<String>>::from_js(&support::field(v, "edgeX"))?, edge_y: <Option<String>>::from_js(&support::field(v, "edgeY"))?, pos_quarter: <Option<String>>::from_js(&support::field(v, "posQuarter"))? })
-    }
-}
-impl IntoJs for DndDragIntentPos {
-    fn into_js(self) -> V { support::object(false, vec![("x", self.x.into_js()), ("y", self.y.into_js()), ("colX", self.col_x.into_js()), ("colY", self.col_y.into_js()), ("edgeX", self.edge_x.into_js()), ("edgeY", self.edge_y.into_js()), ("posQuarter", self.pos_quarter.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl DndDragIntentPos {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(x: String, y: String, col_x: f64, col_y: f64, edge_x: Option<String>, edge_y: Option<String>, pos_quarter: Option<String>) -> Self { DndDragIntentPos { x, y, col_x, col_y, edge_x, edge_y, pos_quarter, _source: None } }
+}
+impl PartialEq for DndDragIntentPos { fn eq(&self, other: &Self) -> bool { self.x == other.x && self.y == other.y && self.col_x == other.col_x && self.col_y == other.col_y && self.edge_x == other.edge_x && self.edge_y == other.edge_y && self.pos_quarter == other.pos_quarter } }
+impl FromJs for DndDragIntentPos {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(DndDragIntentPos { x: <String>::from_js(&support::field(v, "x"))?, y: <String>::from_js(&support::field(v, "y"))?, col_x: <f64>::from_js(&support::field(v, "colX"))?, col_y: <f64>::from_js(&support::field(v, "colY"))?, edge_x: <Option<String>>::from_js(&support::field(v, "edgeX"))?, edge_y: <Option<String>>::from_js(&support::field(v, "edgeY"))?, pos_quarter: <Option<String>>::from_js(&support::field(v, "posQuarter"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for DndDragIntentPos { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.x, &support::field(v, "x")) && support::SameJs::same_js(&self.y, &support::field(v, "y")) && support::SameJs::same_js(&self.col_x, &support::field(v, "colX")) && support::SameJs::same_js(&self.col_y, &support::field(v, "colY")) && support::SameJs::same_js(&self.edge_x, &support::field(v, "edgeX")) && support::SameJs::same_js(&self.edge_y, &support::field(v, "edgeY")) && support::SameJs::same_js(&self.pos_quarter, &support::field(v, "posQuarter")) } }
+impl IntoJs for DndDragIntentPos {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.x, &support::field(&src.0, "x")) && support::SameJs::same_js(&self.y, &support::field(&src.0, "y")) && support::SameJs::same_js(&self.col_x, &support::field(&src.0, "colX")) && support::SameJs::same_js(&self.col_y, &support::field(&src.0, "colY")) && support::SameJs::same_js(&self.edge_x, &support::field(&src.0, "edgeX")) && support::SameJs::same_js(&self.edge_y, &support::field(&src.0, "edgeY")) && support::SameJs::same_js(&self.pos_quarter, &support::field(&src.0, "posQuarter")), None => false };
+        support::object_from(&self._source, false, same, vec![("x", self.x.into_js()), ("y", self.y.into_js()), ("colX", self.col_x.into_js()), ("colY", self.col_y.into_js()), ("edgeX", self.edge_x.into_js()), ("edgeY", self.edge_y.into_js()), ("posQuarter", self.pos_quarter.into_js())])
+    }
 }
 
 /// TypeScript `DndDragIntentKeys` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct DndDragIntentKeys {
     pub level: Option<String>,
     pub container: Option<String>,
@@ -242,218 +1252,63 @@ pub struct DndDragIntentKeys {
     pub will_be_direct_root: Option<bool>,
     pub was_before_relative: Option<bool>,
     pub to_relative_root_keys: Option<Vec<f64>>,
-}
-impl FromJs for DndDragIntentKeys {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(DndDragIntentKeys { level: <Option<String>>::from_js(&support::field(v, "level"))?, container: <Option<String>>::from_js(&support::field(v, "container"))?, is_parent: <Option<bool>>::from_js(&support::field(v, "isParent"))?, will_be_parent: <Option<bool>>::from_js(&support::field(v, "willBeParent"))?, will_be_direct_root: <Option<bool>>::from_js(&support::field(v, "willBeDirectRoot"))?, was_before_relative: <Option<bool>>::from_js(&support::field(v, "wasBeforeRelative"))?, to_relative_root_keys: <Option<Vec<f64>>>::from_js(&support::field(v, "toRelativeRootKeys"))? })
-    }
-}
-impl IntoJs for DndDragIntentKeys {
-    fn into_js(self) -> V { support::object(false, vec![("level", self.level.into_js()), ("container", self.container.into_js()), ("isParent", self.is_parent.into_js()), ("willBeParent", self.will_be_parent.into_js()), ("willBeDirectRoot", self.will_be_direct_root.into_js()), ("wasBeforeRelative", self.was_before_relative.into_js()), ("toRelativeRootKeys", self.to_relative_root_keys.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl DndDragIntentKeys {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(level: Option<String>, container: Option<String>, is_parent: Option<bool>, will_be_parent: Option<bool>, will_be_direct_root: Option<bool>, was_before_relative: Option<bool>, to_relative_root_keys: Option<Vec<f64>>) -> Self { DndDragIntentKeys { level, container, is_parent, will_be_parent, will_be_direct_root, was_before_relative, to_relative_root_keys, _source: None } }
 }
-
-/// TypeScript `UIStoreActionListItemAddWithValue` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreActionListItemAddWithValue {
-    pub type_: String,
-    pub item_value: Value,
-}
-impl FromJs for UIStoreActionListItemAddWithValue {
+impl PartialEq for DndDragIntentKeys { fn eq(&self, other: &Self) -> bool { self.level == other.level && self.container == other.container && self.is_parent == other.is_parent && self.will_be_parent == other.will_be_parent && self.will_be_direct_root == other.will_be_direct_root && self.was_before_relative == other.was_before_relative && self.to_relative_root_keys == other.to_relative_root_keys } }
+impl FromJs for DndDragIntentKeys {
     fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemAddWithValue { type_: <String>::from_js(&support::field(v, "type"))?, item_value: <Value>::from_js(&support::field(v, "itemValue"))? })
+        Ok(DndDragIntentKeys { level: <Option<String>>::from_js(&support::field(v, "level"))?, container: <Option<String>>::from_js(&support::field(v, "container"))?, is_parent: <Option<bool>>::from_js(&support::field(v, "isParent"))?, will_be_parent: <Option<bool>>::from_js(&support::field(v, "willBeParent"))?, will_be_direct_root: <Option<bool>>::from_js(&support::field(v, "willBeDirectRoot"))?, was_before_relative: <Option<bool>>::from_js(&support::field(v, "wasBeforeRelative"))?, to_relative_root_keys: <Option<Vec<f64>>>::from_js(&support::field(v, "toRelativeRootKeys"))?, _source: Some(Value(v.clone())) })
     }
 }
-impl IntoJs for UIStoreActionListItemAddWithValue {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("itemValue", self.item_value.into_js())]) }
-}
-impl UIStoreActionListItemAddWithValue {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `UIStoreActionListItemAddWithSchema` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreActionListItemAddWithSchema {
-    pub type_: String,
-    pub schema: support::Map<Value>,
-}
-impl FromJs for UIStoreActionListItemAddWithSchema {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemAddWithSchema { type_: <String>::from_js(&support::field(v, "type"))?, schema: <support::Map<Value>>::from_js(&support::field(v, "schema"))? })
+impl support::SameJs for DndDragIntentKeys { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.level, &support::field(v, "level")) && support::SameJs::same_js(&self.container, &support::field(v, "container")) && support::SameJs::same_js(&self.is_parent, &support::field(v, "isParent")) && support::SameJs::same_js(&self.will_be_parent, &support::field(v, "willBeParent")) && support::SameJs::same_js(&self.will_be_direct_root, &support::field(v, "willBeDirectRoot")) && support::SameJs::same_js(&self.was_before_relative, &support::field(v, "wasBeforeRelative")) && support::SameJs::same_js(&self.to_relative_root_keys, &support::field(v, "toRelativeRootKeys")) } }
+impl IntoJs for DndDragIntentKeys {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.level, &support::field(&src.0, "level")) && support::SameJs::same_js(&self.container, &support::field(&src.0, "container")) && support::SameJs::same_js(&self.is_parent, &support::field(&src.0, "isParent")) && support::SameJs::same_js(&self.will_be_parent, &support::field(&src.0, "willBeParent")) && support::SameJs::same_js(&self.will_be_direct_root, &support::field(&src.0, "willBeDirectRoot")) && support::SameJs::same_js(&self.was_before_relative, &support::field(&src.0, "wasBeforeRelative")) && support::SameJs::same_js(&self.to_relative_root_keys, &support::field(&src.0, "toRelativeRootKeys")), None => false };
+        support::object_from(&self._source, false, same, vec![("level", self.level.into_js()), ("container", self.container.into_js()), ("isParent", self.is_parent.into_js()), ("willBeParent", self.will_be_parent.into_js()), ("willBeDirectRoot", self.will_be_direct_root.into_js()), ("wasBeforeRelative", self.was_before_relative.into_js()), ("toRelativeRootKeys", self.to_relative_root_keys.into_js())])
     }
-}
-impl IntoJs for UIStoreActionListItemAddWithSchema {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("schema", self.schema.into_js())]) }
-}
-impl UIStoreActionListItemAddWithSchema {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `UIStoreActionListItemDelete` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreActionListItemDelete {
-    pub type_: String,
-    pub index: f64,
-}
-impl FromJs for UIStoreActionListItemDelete {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemDelete { type_: <String>::from_js(&support::field(v, "type"))?, index: <f64>::from_js(&support::field(v, "index"))? })
-    }
-}
-impl IntoJs for UIStoreActionListItemDelete {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("index", self.index.into_js())]) }
-}
-impl UIStoreActionListItemDelete {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `UIStoreActionListItemMove` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreActionListItemMove {
-    pub type_: String,
-    pub from_index: f64,
-    pub to_index: f64,
-}
-impl FromJs for UIStoreActionListItemMove {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionListItemMove { type_: <String>::from_js(&support::field(v, "type"))?, from_index: <f64>::from_js(&support::field(v, "fromIndex"))?, to_index: <f64>::from_js(&support::field(v, "toIndex"))? })
-    }
-}
-impl IntoJs for UIStoreActionListItemMove {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("fromIndex", self.from_index.into_js()), ("toIndex", self.to_index.into_js())]) }
-}
-impl UIStoreActionListItemMove {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `UIStoreUpdaterData` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreUpdaterData {
-    pub value: Option<Value>,
-    pub internal: Option<Value>,
-    pub valid: Option<Value>,
-    pub meta: Option<Value>,
-}
-impl FromJs for UIStoreUpdaterData {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreUpdaterData { value: <Option<Value>>::from_js(&support::field(v, "value"))?, internal: <Option<Value>>::from_js(&support::field(v, "internal"))?, valid: <Option<Value>>::from_js(&support::field(v, "valid"))?, meta: <Option<Value>>::from_js(&support::field(v, "meta"))? })
-    }
-}
-impl IntoJs for UIStoreUpdaterData {
-    fn into_js(self) -> V { support::object(false, vec![("value", self.value.into_js()), ("internal", self.internal.into_js()), ("valid", self.valid.into_js()), ("meta", self.meta.into_js())]) }
-}
-impl UIStoreUpdaterData {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `UIStoreActionUpdate` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreActionUpdate {
-    pub type_: String,
-    pub updater: Value,
-}
-impl FromJs for UIStoreActionUpdate {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionUpdate { type_: <String>::from_js(&support::field(v, "type"))?, updater: <Value>::from_js(&support::field(v, "updater"))? })
-    }
-}
-impl IntoJs for UIStoreActionUpdate {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("updater", self.updater.into_js())]) }
-}
-impl UIStoreActionUpdate {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `UIStoreActionSet` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreActionSet {
-    pub type_: String,
-    pub data: UIStoreUpdaterData,
-}
-impl FromJs for UIStoreActionSet {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionSet { type_: <String>::from_js(&support::field(v, "type"))?, data: <UIStoreUpdaterData>::from_js(&support::field(v, "data"))? })
-    }
-}
-impl IntoJs for UIStoreActionSet {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js()), ("data", self.data.into_js())]) }
-}
-impl UIStoreActionSet {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `UIStoreActionDelete` in the original.
-#[derive(Debug, Clone, PartialEq)]
-pub struct UIStoreActionDelete {
-    pub type_: String,
-}
-impl FromJs for UIStoreActionDelete {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UIStoreActionDelete { type_: <String>::from_js(&support::field(v, "type"))? })
-    }
-}
-impl IntoJs for UIStoreActionDelete {
-    fn into_js(self) -> V { support::object(false, vec![("type", self.type_.into_js())]) }
-}
-impl UIStoreActionDelete {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
-}
-
-/// TypeScript `undefined` in the original: one of these.
-#[derive(Debug, Clone, PartialEq)]
-pub enum UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue {
-    UIStoreActionListItemAddWithValue(UIStoreActionListItemAddWithValue),
-    List(Vec<UIStoreActionListItemAddWithValue>),
-}
-impl FromJs for UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue {
-    fn from_js(v: &V) -> Result<Self> {
-        if let Ok(x) = <UIStoreActionListItemAddWithValue>::from_js(v) { return Ok(UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue::UIStoreActionListItemAddWithValue(x)); }
-        if let Ok(x) = <Vec<UIStoreActionListItemAddWithValue>>::from_js(v) { return Ok(UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue::List(x)); }
-        Err(support::Error::wrong_type("one of UIStoreActionListItemAddWithValue, List", v))
-    }
-}
-impl IntoJs for UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue {
-    fn into_js(self) -> V { match self { UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue::UIStoreActionListItemAddWithValue(x) => x.into_js(), UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue::List(x) => x.into_js() } }
 }
 
 /// TypeScript `UseOnDirectedMoveResult` in the original.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct UseOnDirectedMoveResult {
     pub on_move: Value,
-}
-impl FromJs for UseOnDirectedMoveResult {
-    fn from_js(v: &V) -> Result<Self> {
-        Ok(UseOnDirectedMoveResult { on_move: <Value>::from_js(&support::field(v, "onMove"))? })
-    }
-}
-impl IntoJs for UseOnDirectedMoveResult {
-    fn into_js(self) -> V { support::object(false, vec![("onMove", self.on_move.into_js())]) }
+    // (the library's value this was read from, None for one built in Rust: handed back unchanged, it is that value;
+    // kept private, so a caller builds one with new() from the original's fields alone)
+    _source: Option<Value>,
 }
 impl UseOnDirectedMoveResult {
-    /// The field named `key` (its JavaScript name) as an untyped value, as versions before the typed API read it.
-    pub fn get(&self, key: impl Into<support::Key>) -> Value { Value(self.clone().into_js()).get(key) }
+    /// Builds one in Rust from the original's fields.
+    pub fn new(on_move: Value) -> Self { UseOnDirectedMoveResult { on_move, _source: None } }
+}
+impl PartialEq for UseOnDirectedMoveResult { fn eq(&self, other: &Self) -> bool { self.on_move == other.on_move } }
+impl FromJs for UseOnDirectedMoveResult {
+    fn from_js(v: &V) -> Result<Self> {
+        Ok(UseOnDirectedMoveResult { on_move: <Value>::from_js(&support::field(v, "onMove"))?, _source: Some(Value(v.clone())) })
+    }
+}
+impl support::SameJs for UseOnDirectedMoveResult { fn same_js(&self, v: &V) -> bool { support::SameJs::same_js(&self.on_move, &support::field(v, "onMove")) } }
+impl IntoJs for UseOnDirectedMoveResult {
+    fn into_js(self) -> V {
+        let same = match &self._source { Some(src) => support::SameJs::same_js(&self.on_move, &support::field(&src.0, "onMove")), None => false };
+        support::object_from(&self._source, false, same, vec![("onMove", self.on_move.into_js())])
+    }
 }
 
 /// Original declaration: `export declare const AreaRenderer: <C extends HTMLElement = HTMLElement, S extends DragDropSpec = DragDropSpec>({ id, index, onChange, required, storeKeys, listSchema, block, noDragOnNodes, }: Omit<DraggableRendererProps, 'scope' | 'dataKeys'> & DndBlocksRendererItemProps & WithOnChange) => React.ReactElement;`
 /// The module-level value `AreaRenderer`.
 pub fn area_renderer() -> Result<Value> {
-    support::value_of(model::p_AreaRenderer_AreaRenderer_value)
+    <Value>::from_js(&support::value_of(model::p_AreaRenderer_AreaRenderer_value)?.0)
 }
 
 /// Original declaration: `export declare const AreaRendererBase: <C extends HTMLElement = HTMLElement, S extends DragDropSpec = DragDropSpec>({ id, index, onChange, required, storeKeys, listSchema, block, noDragOnNodes, }: Omit<DraggableRendererProps, 'scope' | 'dataKeys'> & DndBlocksRendererItemProps & WithOnChange) => React.ReactElement;`
-pub fn area_renderer_base(options: &Value) -> Result<Value> {
-    support::call(model::p_AreaRenderer_AreaRendererBase, vec![options.into_js()])
+pub fn area_renderer_base(options: &OmitDraggableRendererPropsScopeDataKeysAndDndBlocksRendererItemPropsAndWithOnChange) -> Result<Value> {
+    support::call(model::p_AreaRenderer_AreaRendererBase, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `export declare const DndBlocksRenderer: DndBlocksRendererType;`
@@ -463,8 +1318,8 @@ pub fn dnd_blocks_renderer() -> Result<Value> {
 }
 
 /// Original declaration: `export declare const DndBlocksRendererBase: ({ value, internalValue, storeKeys, Item, listSchema, onChange, required, }: DndBlocksRendererProps & DndListItemComponentProps & WithOnChange & WithValuePlain) => React.ReactElement;`
-pub fn dnd_blocks_renderer_base(options: &Value) -> Result<Value> {
-    support::call(model::p_DndBlocksRenderer_DndBlocksRendererBase, vec![options.into_js()])
+pub fn dnd_blocks_renderer_base(options: &DndBlocksRendererPropsAndDndListItemComponentPropsAndWithOnChangeAndWithValuePlain) -> Result<Value> {
+    support::call(model::p_DndBlocksRenderer_DndBlocksRendererBase, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `export declare const DndListRenderer: DndListRendererType;`
@@ -474,25 +1329,25 @@ pub fn dnd_list_renderer() -> Result<Value> {
 }
 
 /// Original declaration: `export declare const DndListRendererBase: ({ idKey, scoped, value, internalValue, storeKeys, Item, parentSchema, onChange, required, itemsSchema, itemType, }: DndListRendererProps & WithValuePlain & WithOnChange) => ReactNode;`
-pub fn dnd_list_renderer_base(options: &Value) -> Result<Value> {
-    support::call(model::p_DndListRenderer_DndListRendererBase, vec![options.into_js()])
+pub fn dnd_list_renderer_base(options: &DndListRendererPropsAndWithValuePlainAndWithOnChange) -> Result<Value> {
+    support::call(model::p_DndListRenderer_DndListRendererBase, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `export declare const DragDropArea: React.FC<Omit<WidgetProps<Omit<import("@ui-schema/react/Widget").BindingComponents, "widgetPlugins"> & { widgetPlugins?: import("@ui-schema/react/Widget").MinimalComponentType<any>[] | undefined; WidgetRenderer?: import("@ui-schema/react/Widget").MinimalComponentType<any> | undefined; widgets?: import("@ui-schema/ui-schema/WidgetsBinding").WidgetsBindingRoot<{}> `
 /// The module-level value `DragDropArea`.
-pub fn drag_drop_area() -> Result<Value> {
-    support::value_of(model::p_DragDropArea_DragDropArea_value)
+pub fn drag_drop_area() -> Result<support::Component<DragDropAreaProps>> {
+    <support::Component<DragDropAreaProps>>::from_js(&support::value_of(model::p_DragDropArea_DragDropArea_value)?.0)
 }
 
 /// Original declaration: `export declare const DragDropAreaBase: ({ binding, block, ...props }: WidgetProps<BindingTypeGeneric & DragDropBlockComponentsBinding> & WithDndBlock) => React.ReactElement;`
-pub fn drag_drop_area_base(options: &Value) -> Result<Value> {
-    support::call(model::p_DragDropArea_DragDropAreaBase, vec![options.into_js()])
+pub fn drag_drop_area_base(options: &WidgetPropsAndWithDndBlock) -> Result<Value> {
+    support::call(model::p_DragDropArea_DragDropAreaBase, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `export declare const DragDropBlockContext: React.Context<DragDropBlockContextType>;`
 /// The module-level value `DragDropBlockContext`.
-pub fn drag_drop_block_context() -> Result<Value> {
-    support::value_of(model::p_DragDropBlockProvider_DragDropBlockContext_value)
+pub fn drag_drop_block_context() -> Result<support::Shared<DragDropBlockContextType>> {
+    <support::Shared<DragDropBlockContextType>>::from_js(&support::value_of(model::p_DragDropBlockProvider_DragDropBlockContext_value)?.0)
 }
 
 /// Original declaration: `export declare const DragDropBlockProvider: React.ComponentType<DragDropProviderProps>;`
@@ -508,12 +1363,12 @@ pub fn drag_drop_block_selector(props: &DragDropBlockSelectorProps) -> Result<Va
 /// Original declaration: `export declare const DropArea: ({ binding, ...props }: WidgetProps<BindingTypeGeneric & DragDropBlockComponentsBinding>) => React.ReactElement;`
 /// The module-level value `DropArea`.
 pub fn drop_area() -> Result<Value> {
-    support::value_of(model::p_DropArea_DropArea_value)
+    <Value>::from_js(&support::value_of(model::p_DropArea_DropArea_value)?.0)
 }
 
 /// Original declaration: `export declare const DropAreaBase: ({ binding, ...props }: WidgetProps<BindingTypeGeneric & DragDropBlockComponentsBinding>) => React.ReactElement;`
-pub fn drop_area_base(options: &Value) -> Result<Value> {
-    support::call(model::p_DropArea_DropAreaBase, vec![options.into_js()])
+pub fn drop_area_base(options: &WidgetProps) -> Result<Value> {
+    support::call(model::p_DropArea_DropAreaBase, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `export declare const handleMouseMoveInDraggable: (noDragOnNodes: string[] | undefined, canDrag: boolean, setDisableDrag: (disableDrag: boolean) => void) => MouseEventHandler;`
@@ -523,36 +1378,36 @@ pub fn handle_mouse_move_in_draggable(no_drag_on_nodes: Option<&[&str]>, can_dra
 }
 
 /// Original declaration: `export declare const injectBlock: <P extends WithDndBlock & { storeKeys: StoreKeys; }>(Component: React.FC<P>) => React.FC<Omit<P, keyof WithDndBlock>>;`
-pub fn inject_block<P: FromJs + IntoJs + Clone + 'static>(component: impl Fn(P) -> Result<Value> + 'static) -> Result<Value> {
+pub fn inject_block<P: FromJs + IntoJs + Clone + 'static>(component: impl Fn(P) -> Result<Value> + 'static) -> Result<support::Component<P>> {
     let component = support::callback(Rc::new(move |args: &[V]| Ok(component(support::arg_as::<P>(args, 0)?)?.into_js())));
-    support::call(model::p_injectBlock_injectBlock, vec![component])
+    support::call(model::p_injectBlock_injectBlock, vec![component]).and_then(|v| <support::Component<P>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const matchBlock: (blocks: DragDropBlockContextType['blocks'], val: OrderedMap<unknown, unknown>) => { block: DndBlock; id: string; } | undefined;`
-pub fn match_block(blocks: &MatchBlockBlocks, val: &Value) -> Result<Option<MatchBlockResult>> {
-    support::call(model::p_matchBlock_matchBlock, vec![blocks.clone().into_js(), val.into_js()]).and_then(|v| <Option<MatchBlockResult>>::from_js(&v.0))
+pub fn match_block(blocks: &MatchBlockBlocks, val: &support::KeyedMap<Value, Value>) -> Result<Option<MatchBlockResult>> {
+    support::call(model::p_matchBlock_matchBlock, vec![blocks.clone().into_js(), val.clone().into_js()]).and_then(|v| <Option<MatchBlockResult>>::from_js(&v.0))
 }
 
 /// Original declaration: `export declare const SortableList: ({ idKey, ...props }: WidgetProps & WithOnChange & SortableListProps) => React.ReactElement;`
 /// The module-level value `SortableList`.
 pub fn sortable_list() -> Result<Value> {
-    support::value_of(model::p_SortableList_SortableList_value)
+    <Value>::from_js(&support::value_of(model::p_SortableList_SortableList_value)?.0)
 }
 
 /// Original declaration: `export declare const SortableListBase: ({ idKey, ...props }: WidgetProps & WithOnChange & SortableListProps) => React.ReactElement;`
-pub fn sortable_list_base(options: &Value) -> Result<Value> {
-    support::call(model::p_SortableList_SortableListBase, vec![options.into_js()])
+pub fn sortable_list_base(options: &WidgetPropsAndWithOnChangeAndSortableListProps) -> Result<Value> {
+    support::call(model::p_SortableList_SortableListBase, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `export declare const SortableListItem: <C extends HTMLElement = HTMLElement, S extends DragDropSpec = DragDropSpec>({ id, index, onChange, required, fullDrag, itemType, dataKeys, scope, storeKeys, schema, parentSchema, noDragOnNodes, }: DndListItemComponentProps & DraggableRendererProps) => React.ReactElement;`
 /// The module-level value `SortableListItem`.
 pub fn sortable_list_item() -> Result<Value> {
-    support::value_of(model::p_SortableListItem_SortableListItem_value)
+    <Value>::from_js(&support::value_of(model::p_SortableListItem_SortableListItem_value)?.0)
 }
 
 /// Original declaration: `export declare const SortableListItemBase: <C extends HTMLElement = HTMLElement, S extends DragDropSpec = DragDropSpec>({ id, index, onChange, required, fullDrag, itemType, dataKeys, scope, storeKeys, schema, parentSchema, noDragOnNodes, }: DndListItemComponentProps & DraggableRendererProps) => React.ReactElement;`
-pub fn sortable_list_item_base(options: &Value) -> Result<Value> {
-    support::call(model::p_SortableListItem_SortableListItemBase, vec![options.into_js()])
+pub fn sortable_list_item_base(options: &DndListItemComponentPropsAndDraggableRendererProps) -> Result<Value> {
+    support::call(model::p_SortableListItem_SortableListItemBase, vec![options.clone().into_js()])
 }
 
 /// Original declaration: `export declare const useBlocks: () => DragDropBlockContextType;`
@@ -561,8 +1416,8 @@ pub fn use_blocks() -> Result<DragDropBlockContextType> {
 }
 
 /// Original declaration: `export declare const useOnDirectedMove: <C extends HTMLElement = HTMLElement, S extends DragDropSpec = DragDropSpec>(onIntent: onIntentFactory<C, S>, onChange: onChangeHandler, debug?: boolean) => { onMove: onMovedType<C, S>; };`
-pub fn use_on_directed_move(on_intent: impl Fn(Value) -> Result<Value> + 'static, on_change: impl Fn(UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue) -> Result<()> + 'static, debug: Option<bool>) -> Result<UseOnDirectedMoveResult> {
+pub fn use_on_directed_move(on_intent: impl Fn(Value) -> Result<Value> + 'static, on_change: impl Fn(UIStoreActionsOrListOfUIStoreActions) -> Result<()> + 'static, debug: Option<bool>) -> Result<UseOnDirectedMoveResult> {
     let on_intent = support::callback(Rc::new(move |args: &[V]| Ok(on_intent(support::arg_as::<Value>(args, 0)?)?.into_js())));
-    let on_change = support::callback(Rc::new(move |args: &[V]| Ok(on_change(support::arg_as::<UIStoreActionListItemAddWithValueOrListOfUIStoreActionListItemAddWithValue>(args, 0)?)?.into_js())));
+    let on_change = support::callback(Rc::new(move |args: &[V]| Ok(on_change(support::arg_as::<UIStoreActionsOrListOfUIStoreActions>(args, 0)?)?.into_js())));
     support::call(model::p_useOnDirectedMove_useOnDirectedMove, vec![on_intent, on_change, debug.into_js()]).and_then(|v| <UseOnDirectedMoveResult>::from_js(&v.0))
 }

@@ -73,17 +73,26 @@ pub fn get_in<C, K>(c: &C, path: &[K]) -> Option<C> where C: Get<K, C> + Clone {
 /// `index` (M) is the target's persistent map from key to place in `order`, made once there are SCAN_MAX keys (below
 /// that a straight scan is cheaper than hashing). A key already present keeps its place; a new key goes last; holes are
 /// closed up when they outnumber the entries. Get, put and remove cost what the target's get/put cost, not a copy.
-pub struct InsertionOrdered<K, V, S, M> { pub order: S, pub index: Option<M>, pub live: usize, pub kv: std::marker::PhantomData<fn() -> (K, V)> }
-impl<K, V, S: Clone, M: Clone> Clone for InsertionOrdered<K, V, S, M> { fn clone(&self) -> Self { InsertionOrdered { order: self.order.clone(), index: self.index.clone(), live: self.live, kv: std::marker::PhantomData } } }
+pub struct InsertionOrdered<K, V, S, M> { pub order: S, pub index: Option<M>, pub live: usize, pub bits: u64, pub kv: std::marker::PhantomData<fn() -> (K, V)> }
+impl<K, V, S: Clone, M: Clone> Clone for InsertionOrdered<K, V, S, M> { fn clone(&self) -> Self { InsertionOrdered { order: self.order.clone(), index: self.index.clone(), live: self.live, bits: self.bits, kv: std::marker::PhantomData } } }
 impl<K, V, S: std::fmt::Debug, M> std::fmt::Debug for InsertionOrdered<K, V, S, M> { fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.debug_struct("InsertionOrdered").field("order", &self.order).field("live", &self.live).finish() } }
 pub const SCAN_MAX: usize = 8;
+/// a key's one bit of a 64-bit summary, from its content (equal keys give the same bit; !0 = can't tell).
+/// A short map ORs its keys' bits; a key whose bit is not there is not in the map, with no scan.
+pub trait KeyBit { fn key_bit(&self) -> u64; }
+/// a sequence made from its values in order (no index pairs to strip)
+pub trait FromValues<T> { fn from_values(xs: Vec<T>) -> Self; }
+impl<S: FromEntries<usize, T>, T> FromValues<T> for SmallFirst<S, T> {
+    fn from_values(xs: Vec<T>) -> Self { if xs.len() <= SMALL_MAX { SmallFirst::Small(std::rc::Rc::new(xs)) } else { SmallFirst::Big(S::from_entries(xs.into_iter().enumerate().collect())) } }
+}
 
 impl<K, V, S, M> InsertionOrdered<K, V, S, M> {
     /// the place of key k in `order`
     pub fn place_of(&self, k: &K) -> Option<usize>
-    where K: PartialEq, S: Visit<usize, Option<(K, V)>>, M: Get<K, usize> {
+    where K: PartialEq + KeyBit, S: Visit<usize, Option<(K, V)>>, M: Get<K, usize> {
         match &self.index {
             Some(ix) => ix.get_of(k),
+            None if self.bits & k.key_bit() == 0 => None,
             None => { let mut at = None; self.order.visit(&mut |i, e| { if matches!(e, Some((x, _)) if x == k) { at = Some(*i); false } else { true } }); at }
         }
     }
@@ -97,28 +106,53 @@ where S: Entries<usize, Option<(K, V)>> {
     fn entries(&self) -> Vec<(K, V)> { self.order.entries().into_iter().filter_map(|(_, e)| e).collect() }
 }
 impl<K, V, S, M> FromEntries<K, V> for InsertionOrdered<K, V, S, M>
-where K: Clone + PartialEq, V: Clone,
-      S: FromEntries<usize, Option<(K, V)>> + Entries<usize, Option<(K, V)>> + Visit<usize, Option<(K, V)>> + Get<usize, Option<(K, V)>> + GetRef<usize, Option<(K, V)>> + Put<usize, Option<(K, V)>> + Push<Option<(K, V)>> + Size + Clone,
+where K: Clone + PartialEq + std::hash::Hash + Eq + KeyBit, V: Clone,
+      S: FromEntries<usize, Option<(K, V)>> + FromValues<Option<(K, V)>> + Entries<usize, Option<(K, V)>> + Visit<usize, Option<(K, V)>> + Get<usize, Option<(K, V)>> + GetRef<usize, Option<(K, V)>> + Put<usize, Option<(K, V)>> + Push<Option<(K, V)>> + Size + Clone,
       M: FromEntries<K, usize> + Get<K, usize> + Put<K, usize> + Remove<K> + Clone {
     fn from_entries(es: Vec<(K, V)>) -> Self {
-        let mut out = InsertionOrdered { order: S::from_entries(vec![]), index: None, live: 0, kv: std::marker::PhantomData };
-        for (k, v) in es { out = out.put(k, v); }
-        out
+        // made in one go (one sequence, one index), as the puts one by one would leave it: a key given twice keeps its
+        // first place and its last value. Past 64 keys the repeats are found through the index, put by put.
+        if es.len() <= 64 {
+            // the entries go straight into the sequence (no second copy), and a key whose bit is new can't be a
+            // repeat, so only keys whose bit was seen are looked for
+            let mut order: Vec<Option<(K, V)>> = Vec::with_capacity(es.len());
+            let mut bits = 0u64;
+            for (k, v) in es {
+                let kb = k.key_bit();
+                let seen = if bits & kb == 0 { None } else { order.iter_mut().find(|e| matches!(e, Some((x, _)) if *x == k)) };
+                bits |= kb;
+                match seen { Some(e) => *e = Some((k, v)), None => order.push(Some((k, v))) }
+            }
+            let live = order.len();
+            let index = if live > SCAN_MAX { Some(M::from_entries(order.iter().enumerate().filter_map(|(i, e)| e.as_ref().map(|(k, _)| (k.clone(), i))).collect())) } else { None };
+            return InsertionOrdered { order: S::from_values(order), index, live, bits, kv: std::marker::PhantomData };
+        }
+        // past 64 keys too, made in one go: repeats found through a throwaway hash map of places, then one
+        // sequence and one index built once (the puts one by one made a new persistent sequence + index per key)
+        let mut seen: std::collections::HashMap<K, usize> = std::collections::HashMap::with_capacity(es.len());
+        let mut order: Vec<(usize, Option<(K, V)>)> = Vec::with_capacity(es.len());
+        for (k, v) in es {
+            match seen.get(&k) { Some(&i) => order[i].1 = Some((k, v)), None => { let i = order.len(); seen.insert(k.clone(), i); order.push((i, Some((k, v)))); } }
+        }
+        let live = order.len();
+        let index = Some(M::from_entries(seen.into_iter().map(|(k, i)| (k, i)).collect()));
+        InsertionOrdered { order: S::from_entries(order), index, live, bits: !0, kv: std::marker::PhantomData }
     }
 }
 impl<K, V, S, M> Get<K, V> for InsertionOrdered<K, V, S, M>
-where K: PartialEq, V: Clone, S: GetRef<usize, Option<(K, V)>> + Size + Visit<usize, Option<(K, V)>>, M: Get<K, usize> {
+where K: PartialEq + KeyBit, V: Clone, S: GetRef<usize, Option<(K, V)>> + Size + Visit<usize, Option<(K, V)>>, M: Get<K, usize> {
     fn get_of(&self, k: &K) -> Option<V> { let i = self.place_of(k)?; self.order.get_ref(&i)?.as_ref().map(|(_, v)| v.clone()) }
 }
 impl<K, V, S, M> Put<K, V> for InsertionOrdered<K, V, S, M>
-where K: Clone + PartialEq, V: Clone,
+where K: Clone + PartialEq + KeyBit, V: Clone,
       S: Entries<usize, Option<(K, V)>> + Visit<usize, Option<(K, V)>> + Get<usize, Option<(K, V)>> + GetRef<usize, Option<(K, V)>> + Put<usize, Option<(K, V)>> + Push<Option<(K, V)>> + Size + Clone,
       M: FromEntries<K, usize> + Get<K, usize> + Put<K, usize> + Clone {
     fn put(&self, k: K, v: V) -> Self {
         if let Some(i) = self.place_of(&k) {
-            return InsertionOrdered { order: self.order.put(i, Some((k, v))), index: self.index.clone(), live: self.live, kv: std::marker::PhantomData };
+            return InsertionOrdered { order: self.order.put(i, Some((k, v))), index: self.index.clone(), live: self.live, bits: self.bits, kv: std::marker::PhantomData };
         }
         let at = self.order.size_of();
+        let bits = self.bits | k.key_bit();
         let order = self.order.push_of(Some((k.clone(), v)));
         let index = match &self.index {
             Some(ix) => Some(ix.put(k, at)),
@@ -126,12 +160,12 @@ where K: Clone + PartialEq, V: Clone,
             None if self.live + 1 > SCAN_MAX => Some(M::from_entries(order.entries().into_iter().filter_map(|(i, e)| e.map(|(k, _)| (k, i))).collect())),
             None => None,
         };
-        InsertionOrdered { order, index, live: self.live + 1, kv: std::marker::PhantomData }
+        InsertionOrdered { order, index, live: self.live + 1, bits, kv: std::marker::PhantomData }
     }
 }
 impl<K, V, S, M> Remove<K> for InsertionOrdered<K, V, S, M>
-where K: Clone + PartialEq, V: Clone,
-      S: FromEntries<usize, Option<(K, V)>> + Entries<usize, Option<(K, V)>> + Visit<usize, Option<(K, V)>> + Get<usize, Option<(K, V)>> + GetRef<usize, Option<(K, V)>> + Put<usize, Option<(K, V)>> + Push<Option<(K, V)>> + Size + Clone,
+where K: Clone + PartialEq + std::hash::Hash + Eq + KeyBit, V: Clone,
+      S: FromEntries<usize, Option<(K, V)>> + FromValues<Option<(K, V)>> + Entries<usize, Option<(K, V)>> + Visit<usize, Option<(K, V)>> + Get<usize, Option<(K, V)>> + GetRef<usize, Option<(K, V)>> + Put<usize, Option<(K, V)>> + Push<Option<(K, V)>> + Size + Clone,
       M: FromEntries<K, usize> + Get<K, usize> + Put<K, usize> + Remove<K> + Clone {
     fn remove_of(&self, k: &K) -> Self {
         let Some(i) = self.place_of(k) else { return self.clone() };
@@ -139,12 +173,12 @@ where K: Clone + PartialEq, V: Clone,
         let order = self.order.put(i, None);
         // more holes than entries: close them up (places change, so the index is made again)
         if order.size_of() > 2 * live.max(SCAN_MAX) { return Self::from_entries(order.entries().into_iter().filter_map(|(_, e)| e).collect()); }
-        InsertionOrdered { order, index: self.index.as_ref().map(|ix| ix.remove_of(k)), live, kv: std::marker::PhantomData }
+        InsertionOrdered { order, index: self.index.as_ref().map(|ix| ix.remove_of(k)), live, bits: self.bits, kv: std::marker::PhantomData }
     }
 }
 impl<K, V, S, M> InsertionOrdered<K, V, S, M>
-where K: Clone + PartialEq, V: Clone,
-      S: FromEntries<usize, Option<(K, V)>> + Entries<usize, Option<(K, V)>> + Visit<usize, Option<(K, V)>> + Get<usize, Option<(K, V)>> + GetRef<usize, Option<(K, V)>> + Put<usize, Option<(K, V)>> + Push<Option<(K, V)>> + Size + Clone,
+where K: Clone + PartialEq + std::hash::Hash + Eq + KeyBit, V: Clone,
+      S: FromEntries<usize, Option<(K, V)>> + FromValues<Option<(K, V)>> + Entries<usize, Option<(K, V)>> + Visit<usize, Option<(K, V)>> + Get<usize, Option<(K, V)>> + GetRef<usize, Option<(K, V)>> + Put<usize, Option<(K, V)>> + Push<Option<(K, V)>> + Size + Clone,
       M: FromEntries<K, usize> + Get<K, usize> + Put<K, usize> + Remove<K> + Clone {
     /// remove k with the last entry moved into its place (a source kind that keeps its few entries in one array and
     /// fills a removed slot from the end: its order after a removal)
@@ -156,7 +190,7 @@ where K: Clone + PartialEq, V: Clone,
                 let moved = self.order.get_of(&j).flatten().unwrap();
                 let order = self.order.put(i, Some(moved.clone())).put(j, None);
                 let index = self.index.as_ref().map(|ix| ix.remove_of(k).put(moved.0, i));
-                let out = InsertionOrdered { order, index, live: self.live - 1, kv: std::marker::PhantomData };
+                let out = InsertionOrdered { order, index, live: self.live - 1, bits: self.bits, kv: std::marker::PhantomData };
                 if out.order.size_of() > 2 * out.live.max(SCAN_MAX) { return Self::from_entries(out.entries()); }
                 out
             }
@@ -165,3 +199,60 @@ where K: Clone + PartialEq, V: Clone,
     }
 }
 impl<K, V, S, M> Size for InsertionOrdered<K, V, S, M> { fn size_of(&self) -> usize { self.live } }
+
+// ---- small first: a short sequence kept flat, any longer one in the target's own -------------------------------------
+
+/// small-first sequence over any target sequence S: a
+/// collection of at most SMALL_MAX items (most JSON objects: a schema node's handful of keywords) is one flat,
+/// shared Vec, read by a straight scan and copied whole on change (cheaper at that size than the target's tree of
+/// chunks); past SMALL_MAX it moves into S for good. Persistent like S: a change makes a new value, the old one stays.
+pub enum SmallFirst<S, T> { Small(std::rc::Rc<Vec<T>>), Big(S) }
+pub const SMALL_MAX: usize = 8;
+impl<S: Clone, T> Clone for SmallFirst<S, T> { fn clone(&self) -> Self { match self { SmallFirst::Small(v) => SmallFirst::Small(v.clone()), SmallFirst::Big(s) => SmallFirst::Big(s.clone()) } } }
+impl<S: std::fmt::Debug, T: std::fmt::Debug> std::fmt::Debug for SmallFirst<S, T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { match self { SmallFirst::Small(v) => f.debug_list().entries(v.iter()).finish(), SmallFirst::Big(s) => s.fmt(f) } }
+}
+impl<S, T: Clone> SmallFirst<S, T> where S: FromEntries<usize, T> {
+    fn grown(v: &[T], more: T) -> Self { let mut es: Vec<(usize, T)> = v.iter().cloned().enumerate().collect(); es.push((es.len(), more)); SmallFirst::Big(S::from_entries(es)) }
+}
+impl<S: Entries<usize, T>, T: Clone> Entries<usize, T> for SmallFirst<S, T> {
+    fn entries(&self) -> Vec<(usize, T)> { match self { SmallFirst::Small(v) => v.iter().cloned().enumerate().collect(), SmallFirst::Big(s) => s.entries() } }
+}
+impl<S: Visit<usize, T>, T> Visit<usize, T> for SmallFirst<S, T> {
+    fn visit(&self, f: &mut dyn FnMut(&usize, &T) -> bool) { match self { SmallFirst::Small(v) => { for (i, x) in v.iter().enumerate() { if !f(&i, x) { break; } } } SmallFirst::Big(s) => s.visit(f) } }
+}
+impl<S: FromEntries<usize, T>, T> FromEntries<usize, T> for SmallFirst<S, T> {
+    fn from_entries(es: Vec<(usize, T)>) -> Self { if es.len() <= SMALL_MAX { SmallFirst::Small(std::rc::Rc::new(es.into_iter().map(|(_, x)| x).collect())) } else { SmallFirst::Big(S::from_entries(es)) } }
+}
+impl<S: Get<usize, T>, T: Clone> Get<usize, T> for SmallFirst<S, T> {
+    fn get_of(&self, k: &usize) -> Option<T> { match self { SmallFirst::Small(v) => v.get(*k).cloned(), SmallFirst::Big(s) => s.get_of(k) } }
+}
+impl<S: GetRef<usize, T>, T> GetRef<usize, T> for SmallFirst<S, T> {
+    fn get_ref(&self, k: &usize) -> Option<&T> { match self { SmallFirst::Small(v) => v.get(*k), SmallFirst::Big(s) => s.get_ref(k) } }
+}
+impl<S: Put<usize, T>, T: Clone> Put<usize, T> for SmallFirst<S, T> {
+    fn put(&self, k: usize, x: T) -> Self {
+        match self {
+            SmallFirst::Small(v) => { let mut w: Vec<T> = (**v).clone(); if k < w.len() { w[k] = x; } SmallFirst::Small(std::rc::Rc::new(w)) }
+            SmallFirst::Big(s) => SmallFirst::Big(s.put(k, x)),
+        }
+    }
+}
+impl<S: Remove<usize>, T: Clone> Remove<usize> for SmallFirst<S, T> {
+    fn remove_of(&self, k: &usize) -> Self {
+        match self {
+            SmallFirst::Small(v) => { let mut w: Vec<T> = (**v).clone(); if *k < w.len() { w.remove(*k); } SmallFirst::Small(std::rc::Rc::new(w)) }
+            SmallFirst::Big(s) => SmallFirst::Big(s.remove_of(k)),
+        }
+    }
+}
+impl<S: Push<T> + FromEntries<usize, T>, T: Clone> Push<T> for SmallFirst<S, T> {
+    fn push_of(&self, x: T) -> Self {
+        match self {
+            SmallFirst::Small(v) if v.len() < SMALL_MAX => { let mut w: Vec<T> = Vec::with_capacity(v.len() + 1); w.extend(v.iter().cloned()); w.push(x); SmallFirst::Small(std::rc::Rc::new(w)) }
+            SmallFirst::Small(v) => Self::grown(v, x),
+            SmallFirst::Big(s) => SmallFirst::Big(s.push_of(x)),
+        }
+    }
+}
+impl<S: Size, T> Size for SmallFirst<S, T> { fn size_of(&self) -> usize { match self { SmallFirst::Small(v) => v.len(), SmallFirst::Big(s) => s.size_of() } } }
