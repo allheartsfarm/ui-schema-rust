@@ -669,10 +669,11 @@ impl Widget for MaterialSelect<'_> {
         let label_geometry = LabelGeometry {
             rest: Pos2::new(rect.left() + text_start, rect.center().y),
             floated: floated_label_pos(variant, rect, text_start),
+            end: rect.right() - text_end,
         };
         let notch = match (&self.label, variant) {
             (Some(label), InputVariant::Outlined) if has_label => {
-                notch_for(&painter, &ctx, label, label_geometry.floated, progress)
+                notch_for(&painter, &ctx, label, label_geometry.floated, label_geometry.end, progress)
             }
             _ => None,
         };

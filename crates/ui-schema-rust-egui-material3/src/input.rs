@@ -578,10 +578,11 @@ impl<'a> MaterialInput<'a> {
                 container_rect.top() + CONTAINER_HEIGHT / 2.0,
             ),
             floated: floated_label_pos(variant, container_rect, text_start),
+            end: container_rect.right() - text_end,
         };
         let notch = match (&label, variant) {
             (Some(label), InputVariant::Outlined) => {
-                notch_for(&painter, &ctx, label, label_geometry.floated, progress)
+                notch_for(&painter, &ctx, label, label_geometry.floated, label_geometry.end, progress)
             }
             _ => None,
         };
@@ -880,6 +881,9 @@ pub(crate) fn field_colors(
 pub(crate) struct LabelGeometry {
     pub(crate) rest: Pos2,
     pub(crate) floated: Pos2,
+    /// where the label must end: the container's end padding (or its trailing icon), so a long label is cut with an
+    /// ellipsis inside the field, resting or floated, as Material Web's label is (text-overflow: ellipsis)
+    pub(crate) end: f32,
 }
 
 /// Where the label's left-centre point sits once floated: in the top 8 dp +
@@ -920,13 +924,15 @@ pub(crate) fn paint_label(
 ) {
     let family = TypeRole::BodyLarge.style().font_id(ctx).family;
     let pos = geometry.rest.lerp(geometry.floated, progress);
-    painter.text(
-        pos,
-        Align2::LEFT_CENTER,
-        label,
-        FontId::new(label_size(progress), family),
-        color,
-    );
+    let galley = painter.layout_job(label_job(label, FontId::new(label_size(progress), family), color, geometry.end - pos.x));
+    painter.galley(pos - egui::vec2(0.0, galley.size().y / 2.0), galley, color);
+}
+
+/// A label on one row at most `max_width` wide, cut with an ellipsis past it.
+pub(crate) fn label_job(label: &str, font: FontId, color: Color32, max_width: f32) -> egui::text::LayoutJob {
+    let mut job = egui::text::LayoutJob::simple_singleline(label.to_owned(), font, color);
+    job.wrap = egui::text::TextWrapping { max_width: max_width.max(1.0), max_rows: 1, break_anywhere: true, overflow_character: Some('\u{2026}') };
+    job
 }
 
 /// The gap in the outline for a label floated at `floated`, opening with
@@ -936,6 +942,7 @@ pub(crate) fn notch_for(
     ctx: &egui::Context,
     label: &str,
     floated: Pos2,
+    end: f32,
     progress: f32,
 ) -> Option<(f32, f32)> {
     if progress <= 0.0 {
@@ -949,7 +956,8 @@ pub(crate) fn notch_for(
             Color32::WHITE,
         )
         .size()
-        .x;
+        .x
+        .min((end - floated.x).max(0.0));
     let start = floated.x - NOTCH_PADDING;
     Some((start, start + (width + 2.0 * NOTCH_PADDING) * progress))
 }
