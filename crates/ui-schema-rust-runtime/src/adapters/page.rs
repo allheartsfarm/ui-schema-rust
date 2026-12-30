@@ -261,6 +261,16 @@ fn recompose(d: [f64; 9]) -> Affine {
 pub enum Ease { Bezier(f64, f64, f64, f64), Steps(u32, bool) }
 /// the properties whose transitions run here: the ones a page's look and boxes read
 const ANIMATED: &[&str] = &["opacity", "color", "background-color", "top", "right", "bottom", "left", "width", "height", "transform"];
+/// whether an animated property's value is the same in two styles (read in place, nothing parsed)
+fn same_animated(a: &Computed, b: &Computed, p: &str) -> bool {
+    match p {
+        "opacity" => a.opacity == b.opacity, "color" => a.color == b.color, "background-color" => a.background == b.background,
+        "top" => a.inset[0] == b.inset[0], "right" => a.inset[1] == b.inset[1], "bottom" => a.inset[2] == b.inset[2], "left" => a.inset[3] == b.inset[3],
+        "width" => a.width == b.width, "height" => a.height == b.height,
+        "transform" => other(a, "transform") == other(b, "transform"),
+        _ => false,
+    }
+}
 fn tval(c: &Computed, p: &str) -> Option<TVal> {
     let px = |l: &Len| match l { Len::Px(x) => Some(TVal::Len(*x, 0.0)), Len::Pct(p) => Some(TVal::Len(0.0, *p)), _ => None };
     match p {
@@ -362,6 +372,7 @@ fn eased(e: Ease, t: f64) -> f64 {
 /// the transitions an element's style declares: (property, duration ms, delay ms, easing), the lists read in
 /// declaration order (the shorthand sets all four, a longhand its own), shorter lists repeating (CSS Transitions 1, 2)
 pub fn transitions_of(c: &Computed) -> Vec<(String, f64, f64, Ease)> {
+    if !c.other.iter().any(|(k, _)| k.starts_with("transition")) { return vec![]; }
     let split = |v: &str| -> Vec<String> { let (mut out, mut depth, mut cur) = (vec![], 0, String::new()); for ch in v.chars() { match ch { '(' => depth += 1, ')' => depth -= 1, ',' if depth == 0 => { out.push(cur.trim().to_string()); cur.clear(); continue; } _ => {} } cur.push(ch); } if !cur.trim().is_empty() { out.push(cur.trim().to_string()); } out };
     let (mut props, mut durs, mut delays, mut eases): (Vec<String>, Vec<f64>, Vec<f64>, Vec<Ease>) = (vec!["all".into()], vec![0.0], vec![0.0], vec![ease_of("ease").unwrap()]);
     let mut any = false;
@@ -427,6 +438,12 @@ pub struct Page {
     pub transitions: Vec<Transition>,
     pub transitions_ended: Vec<(usize, String, f64)>,
     pub transitions_started: Vec<(usize, String)>,
+    /// the page clock the running transitions were last moved to
+    ticked_at: f64,
+    /// each text node's collapsible space at its ends that stays (CSS Text 3 4.1.1, white-space processing across the
+    /// block's inline content: one space between words, none at the block's start or end): bit 1 its leading space,
+    /// bit 2 its trailing one (a text of spaces only keeps one space when bit 1 is set)
+    pub space_marks: Vec<u8>,
     /// each shadow root's adoptedStyleSheets
     pub shadow_adopted: Vec<(usize, Vec<Sheet>)>,
     dirty: bool,
@@ -517,6 +534,7 @@ h4{margin-top:1.33em;margin-bottom:1.33em} h5{font-size:.83em;margin-top:1.67em;
 h1,h2,h3,h4,h5,h6,b,strong,th{font-weight:bold} ul,ol,menu{margin-top:1em;margin-bottom:1em;padding-left:40px} ul ul,ul ol,ol ul,ol ol{margin-top:0;margin-bottom:0} \
 em,i,cite,var,dfn{font-style:italic} pre,code,kbd,samp,tt{font-family:monospace} pre{white-space:pre} \
 hr{margin:.5em auto;border-style:inset;border-width:1px} center{text-align:center} \
+small,sub,sup{font-size:smaller} sub{vertical-align:sub} sup{vertical-align:super} \
 input{padding:1px 2px;border:2px inset #767676;background-color:#fff} input[type=checkbox]{margin:3px 3px 3px 4px;padding:0;border:0} \
 input[type=radio]{margin:3px 3px 0 5px;padding:0;border:0} input[type=range]{margin:2px;padding:0;border:0} \
 input[type=hidden]{display:none} textarea{padding:2px;border:1px solid #767676;background-color:#fff} select{border:1px solid #767676;background-color:#fff} \
@@ -529,7 +547,7 @@ impl Default for Page { fn default() -> Self { Page::new(1024.0, 768.0) } }
 impl Page {
     /// a document with <html><head></head><body></body></html>, laid out in a viewport w x h
     pub fn new(w: f64, h: f64) -> Page {
-        let mut p = Page { nodes: vec![], media: Media { width: w, height: h, ..Media::default() }, states: vec![], extra_sheets: vec![], computed: vec![], boxes: vec![], generated: vec![], text_boxes: vec![], scales: vec![], quads: vec![], sheet_cache: None, shadow_sheets: vec![], tree_gen: 0, shadow_adopted: vec![], dirty: true, restyle_all: true, restyle_roots: vec![], relayout: true, any_shadow: false, sheet_reach: (true, true), has_keys: vec![None], has_names: Default::default(), sib_names: Default::default(), counts: Counts::default(), touched: vec![], kept_tree: None, styled: vec![], layout_dirty: vec![], rebuild_all: true, build_marks: (vec![], vec![], true), loose: vec![], loose_held: 0, free: vec![], fields: Default::default(), mutations: vec![], record_mutations: false, clock: 0.0, transitions: vec![], transitions_ended: vec![], transitions_started: vec![] };
+        let mut p = Page { nodes: vec![], media: Media { width: w, height: h, ..Media::default() }, states: vec![], extra_sheets: vec![], computed: vec![], boxes: vec![], generated: vec![], text_boxes: vec![], scales: vec![], quads: vec![], sheet_cache: None, shadow_sheets: vec![], tree_gen: 0, shadow_adopted: vec![], dirty: true, restyle_all: true, restyle_roots: vec![], relayout: true, any_shadow: false, sheet_reach: (true, true), has_keys: vec![None], has_names: Default::default(), sib_names: Default::default(), counts: Counts::default(), touched: vec![], kept_tree: None, styled: vec![], layout_dirty: vec![], rebuild_all: true, build_marks: (vec![], vec![], true), loose: vec![], loose_held: 0, free: vec![], fields: Default::default(), mutations: vec![], record_mutations: false, clock: 0.0, transitions: vec![], transitions_ended: vec![], transitions_started: vec![], space_marks: vec![], ticked_at: f64::NAN };
         p.nodes.push(Node { kind: Kind::Document, tag: "#document".into(), svg: false, attrs: vec![], style: vec![], parent: None, children: vec![], text: String::new(), scroll: (0.0, 0.0), host: None, shadow: None });
         let html = p.create_element("html", false);
         let head = p.create_element("head", false);
@@ -1294,10 +1312,15 @@ impl Page {
             let running = !self.transitions.is_empty() && self.transitions.iter().any(|t| t.node == x);
             let decl = match self.computed.get(x) { Some(Some(c)) => transitions_of(c), _ => { if running { self.transitions.retain(|t| t.node != x); } continue } };
             if decl.is_empty() && !running { continue; }
-            let Some(new) = self.computed.get(x).cloned().flatten() else { continue };
             let Some(old) = old else { continue };
             for &p in ANIMATED {
-                let (Some(a), Some(b)) = (tval(old, p), tval(&new, p)) else { self.transitions.retain(|t| !(t.node == x && t.prop == p)); continue };
+                // (a property no transition names and none runs on, or one whose value stayed, starts nothing: the
+                // values are compared as they stand before any is turned into a transition value)
+                let is_running = running && self.transitions.iter().any(|t| t.node == x && t.prop == p);
+                let named = decl.iter().any(|d| (d.0 == p || d.0 == "all") && d.1 + d.2 > 0.0);
+                let Some(Some(new)) = self.computed.get(x) else { break };
+                if !is_running && (!named || same_animated(old, new, p)) { continue; }
+                let (Some(a), Some(b)) = (tval(old, p), tval(new, p)) else { self.transitions.retain(|t| !(t.node == x && t.prop == p)); continue };
                 let cur = self.transitions.iter().position(|t| t.node == x && t.prop == p);
                 if let Some(i) = cur { if self.transitions[i].to == b { continue; } }
                 let how = decl.iter().rev().find(|d| d.0 == p || d.0 == "all").filter(|d| d.1 + d.2 > 0.0);
@@ -1339,20 +1362,27 @@ impl Page {
         for (i, ended) in done.into_iter().rev() { let t = self.transitions.remove(i); if ended { self.transitions_ended.push((t.node, t.prop.to_string(), t.dur / 1000.0)); } }
     }
     pub fn layout(&mut self, fonts: &dyn Fonts) {
-        if !self.transitions.is_empty() { self.dirty = true; }
-        if !self.dirty && self.computed.len() == self.nodes.len() { return; }
+        // running transitions move with the page clock: only their own elements' values change (anim.own-values), so a
+        // clock step with nothing else changed restyles nothing; a box value lays out again, a paint value does not
+        let ticking = !self.transitions.is_empty() && self.clock != self.ticked_at;
+        if !self.dirty && !ticking && self.computed.len() == self.nodes.len() { return; }
+        let restyle = self.dirty || self.computed.len() != self.nodes.len();
         self.dirty = false;
         // a new sheet set (sheets() says so) or a change that can't be scoped restyles all; else only the changed parts
         if self.sheet_cache.is_none() { let _ = self.sheets(); }
+        if restyle {
         if self.restyle_all || !self.cascade_some() {
             let old_gen: Vec<(usize, String, String, Computed)> = self.generated.iter().map(|g| (g.0, g.1.clone(), g.4.clone(), g.3.clone())).collect();
             self.cascade_all(); self.counts.whole_restyles += 1; self.relayout = true;
             self.whole_restyled(old_gen);
         } else { self.counts.part_restyles += 1; }
+        }
         self.restyle_all = false; self.restyle_roots.clear();
         if !self.transitions.is_empty() { self.tick_transitions(); }
+        self.ticked_at = self.clock;
         // nothing a box depends on changed: every box stands (a new node made since is outside the document, no box)
         if !self.relayout { self.boxes.resize(self.nodes.len(), None); self.counts.kept_layouts += 1; return; }
+        self.space_marks = self.inline_spaces();
         self.relayout = false;
         self.counts.calc = 0;
         let vw = self.media.width as f32; let vh = self.media.height as f32;
@@ -1376,6 +1406,7 @@ impl Page {
         }
         self.build_marks = (dirty, below, full);
         k.stamp += 1;
+        if let Some(h) = self.document_element() { self.prebuild(&mut k, h, fonts); }
         let root_kid = self.document_element().and_then(|h| self.build_into(&mut k, h, fonts));
         // absolute boxes join their containing blocks' children (after the in-flow ones)
         let mut given: std::collections::HashMap<usize, Vec<NodeId>> = std::collections::HashMap::new();
@@ -1411,8 +1442,9 @@ impl Page {
             let Some(p) = self.nodes[*n].parent else { continue };
             if !full && !dirty.get(p).copied().unwrap_or(false) && texts.contains_key(id) { continue; }
             let Some(c) = self.computed[p].as_ref() else { continue };
-            let same = texts.get(id).is_some_and(|(tx, pc)| *tx == self.nodes[*n].text && same_layout(pc, c));
-            if !same { let _ = t.mark_dirty(*id); texts.insert(*id, (self.nodes[*n].text.clone(), c.clone())); }
+            let shown = collapse_marked(&self.nodes[*n].text, &c.white_space, self.space_marks.get(*n).copied().unwrap_or(0));
+            let same = texts.get(id).is_some_and(|(tx, pc)| *tx == shown && same_layout(pc, c));
+            if !same { let _ = t.mark_dirty(*id); texts.insert(*id, (shown, c.clone())); }
         }
         // orthogonal flow roots (vertical boxes in horizontal writing) and their own trees; each measures its
         // max-content size first, which the outer pass sizes its box by
@@ -1420,11 +1452,11 @@ impl Page {
         let mut vnew = std::mem::take(&mut k.vsizes);
         vnew.retain(|n, _| vroots.iter().any(|v| v.0 == *n));
         for (n, o, r, _) in &vroots {
-            let (nodes, computed) = (&self.nodes, &self.computed);
+            let (nodes, computed, marks) = (&self.nodes, &self.computed, &self.space_marks[..]);
             let mut st = t.style(*r).unwrap().clone();
             if st.size != (Size { width: auto(), height: auto() }) { st.size = Size { width: auto(), height: auto() }; t.set_style(*r, st).unwrap(); }
             t.compute_layout_with_measure(*r, Size { width: AvailableSpace::MaxContent, height: AvailableSpace::MaxContent }, |input, _id, ctx, style| {
-                taffy::compute_leaf_layout(input, style, |_, _| 0.0, |known, avail| leaf_size(nodes, computed, fonts, &vnew, known, avail, ctx.as_deref()))
+                with_baseline(taffy::compute_leaf_layout(input, style, |_, _| 0.0, |known, avail| leaf_size(nodes, computed, marks, fonts, &vnew, known, avail, ctx.as_deref())), nodes, computed, fonts, ctx.as_deref())
             }).unwrap();
             let rl = *t.layout(*r).unwrap();
             let natural = (rl.size.height, rl.size.width);
@@ -1433,8 +1465,9 @@ impl Page {
         for pass in 0..3 {
         let nodes = &self.nodes;
         let computed = &self.computed;
+        let marks = &self.space_marks[..];
         t.compute_layout_with_measure(viewport, Size { width: AvailableSpace::Definite(vw), height: AvailableSpace::Definite(vh) }, |input, _id, ctx, style| {
-            taffy::compute_leaf_layout(input, style, |_, _| 0.0, |known, avail| leaf_size(nodes, computed, fonts, &vnew, known, avail, ctx.as_deref()))
+            with_baseline(taffy::compute_leaf_layout(input, style, |_, _| 0.0, |known, avail| leaf_size(nodes, computed, marks, fonts, &vnew, known, avail, ctx.as_deref())), nodes, computed, fonts, ctx.as_deref())
         }).unwrap();
         // orthogonal flow roots: each one's tree laid out in the content box the outer pass gave it; a size it
         // measures differently from last time lays the page out again
@@ -1448,7 +1481,7 @@ impl Page {
             st.size = Size { width: auto(), height: auto() };
             if t.style(*r).unwrap() != &st { t.set_style(*r, st.clone()).unwrap(); }
             t.compute_layout_with_measure(*r, Size { width: AvailableSpace::Definite(ch), height: AvailableSpace::Definite(cw) }, |input, _id, ctx, style| {
-                taffy::compute_leaf_layout(input, style, |_, _| 0.0, |known, avail| leaf_size(nodes, computed, fonts, &vnew, known, avail, ctx.as_deref()))
+                with_baseline(taffy::compute_leaf_layout(input, style, |_, _| 0.0, |known, avail| leaf_size(nodes, computed, marks, fonts, &vnew, known, avail, ctx.as_deref())), nodes, computed, fonts, ctx.as_deref())
             }).unwrap();
             let rl = *t.layout(*r).unwrap();
             let natural = (rl.size.height, rl.size.width);
@@ -1456,7 +1489,7 @@ impl Page {
             st.size = Size { width: length(ch), height: length(cw) };
             t.set_style(*r, st).unwrap();
             t.compute_layout_with_measure(*r, Size { width: AvailableSpace::Definite(ch), height: AvailableSpace::Definite(cw) }, |input, _id, ctx, style| {
-                taffy::compute_leaf_layout(input, style, |_, _| 0.0, |known, avail| leaf_size(nodes, computed, fonts, &vnew, known, avail, ctx.as_deref()))
+                with_baseline(taffy::compute_leaf_layout(input, style, |_, _| 0.0, |known, avail| leaf_size(nodes, computed, marks, fonts, &vnew, known, avail, ctx.as_deref())), nodes, computed, fonts, ctx.as_deref())
             }).unwrap();
             if let Some(was) = vnew.get(n) { if (was.0 - natural.0).abs() > 0.01 || (was.1 - natural.1).abs() > 0.01 { vnew.insert(*n, natural); let _ = t.mark_dirty(*o); changed = true; } }
         }
@@ -1690,9 +1723,15 @@ impl Page {
     /// element n's node in the kept tree, built again only where the build marks say (concept tree.invalidate): an
     /// element whose part stands keeps its node and everything under it, and is only walked through when something
     /// under it changed; a rebuilt one keeps its own node, its text leaves and its ::before/::after leaves
+    /// an element's part of the layout tree: kept (with its kept children walked for changes below) or built again.
+    /// This frame stays small, since it is what nests as deep as the document (stack.bounded-frames: a WebAssembly
+    /// stack is 1 MB); the building itself is build_fresh, which by then finds its children built (prebuild)
+    #[inline(never)]
     fn build_into(&mut self, k: &mut KeptTree, n: usize, fonts: &dyn Fonts) -> Option<NodeId> {
         let c = self.computed[n].as_ref()?;
         if c.display == "none" { return None; }
+        // built already in this pass (prebuild does children before their parents)
+        if let Some(r) = k.recs[n].as_ref() { if r.stamp == k.stamp { return Some(r.id); } }
         let (is_dirty, is_below) = (self.build_marks.2 || self.build_marks.0[n], self.build_marks.1[n]);
         if !is_dirty && k.recs[n].is_some() {
             let stamp = k.stamp;
@@ -1702,7 +1741,28 @@ impl Page {
             for ch in kids { self.build_into(k, ch, fonts); }
             return Some(id);
         }
-        let c = c.clone();
+        self.build_fresh(k, n, fonts)
+    }
+    /// the elements under `root` that this pass builds again, built children first, from a list rather than by
+    /// recursion: whatever the document's depth, a parent's build then only collects its children's parts
+    fn prebuild(&mut self, k: &mut KeptTree, root: usize, fonts: &dyn Fonts) {
+        let full = self.build_marks.2;
+        let needs = |pg: &Page, k: &KeptTree, x: usize| full || pg.build_marks.0[x] || k.recs[x].is_none();
+        // (node, children pushed yet)
+        let mut stack: Vec<(usize, bool)> = vec![(root, false)];
+        while let Some((x, opened)) = stack.pop() {
+            let shown = self.nodes[x].kind == Kind::Element && self.computed.get(x).and_then(|c| c.as_ref()).is_some_and(|c| c.display != "none");
+            if !shown { continue; }
+            if opened { if needs(self, k, x) && k.recs[x].as_ref().is_none_or(|r| r.stamp != k.stamp) { self.build_fresh(k, x, fonts); } continue; }
+            let leaf_kids = self.nodes[x].svg || matches!(self.nodes[x].tag.as_str(), "textarea" | "select");
+            let walk = needs(self, k, x) || self.build_marks.1[x];
+            stack.push((x, true));
+            if walk && !leaf_kids { for ch in self.flat_children(x).into_iter().rev() { if self.nodes[ch].kind == Kind::Element { stack.push((ch, false)); } } }
+        }
+    }
+    #[inline(never)]
+    fn build_fresh(&mut self, k: &mut KeptTree, n: usize, fonts: &dyn Fonts) -> Option<NodeId> {
+        let c = self.computed[n].as_ref()?.clone();
         let old = k.recs[n].take();
         let (old_texts, old_gens, old_kids, old_extras, old_id, old_inner) = match old { Some(r) => (r.texts, r.gens, r.kids, r.extras, Some(r.id), r.inner), None => (vec![], [None, None], vec![], vec![], None, None) };
         // a vertical box lays out in its logical axes; one in horizontal writing roots a tree of its own
@@ -1743,7 +1803,7 @@ impl Page {
             match self.nodes[ch].kind {
                 Kind::Text => {
                     let txt = &self.nodes[ch].text;
-                    if txt.trim_matches(|ch: char| ch.is_ascii_whitespace()).is_empty() && !c.white_space.starts_with("pre") { continue; } // only spaces, tabs and line breaks collapse away
+                    if txt.trim_matches(|ch: char| ch.is_ascii_whitespace()).is_empty() && !c.white_space.starts_with("pre") && self.space_marks.get(ch).copied().unwrap_or(0) == 0 { continue; } // only spaces, tabs and line breaks collapse away (a space between inline boxes stays)
                     let id = match old_texts.iter().find(|x| x.0 == ch) { Some(x) => x.1, None => k.t.new_leaf_with_context(Style::default(), Leaf::Text(ch)).unwrap() };
                     texts.push((ch, id));
                     kids.push((id, true));
@@ -1756,6 +1816,17 @@ impl Page {
                     let block_parent = matches!(c.display.as_str(), "block" | "inline-block" | "list-item" | "flow-root" | "table-cell");
                     let Some(id) = self.build_into(k, ch, fonts) else { continue };
                     el_kids.push(ch);
+                    // an inline-level box with another vertical-align (top, middle, bottom ...) stays at its line's top as
+                    // before rows were baseline-aligned; only baseline, sub and super take part in the baseline
+                    if cc.display.starts_with("inline") && !matches!(cc.position.as_str(), "absolute" | "fixed") && !c.display.contains("flex") && !c.display.contains("grid") && !matches!(other(&cc, "vertical-align").as_deref(), None | Some("baseline") | Some("sub") | Some("super")) {
+                        let mut cs = k.built_style(id).clone(); cs.align_self = Some(AlignItems::FLEX_START); k.put_style(id, cs);
+                    }
+                    // vertical-align: super / sub on an inline box: its baseline raised by a third of the parent's font
+                    // size and a pixel, or lowered by a fifth and a pixel (Blink's shifts), as a relative offset
+                    if cc.display == "inline" && cc.position == "static" && vmode(&cc) == 0 && vmode(&c) == 0 {
+                        let shift = match other(&cc, "vertical-align").as_deref() { Some("super") => -(c.font_size / 3.0 + 1.0), Some("sub") => c.font_size / 5.0 + 1.0, _ => 0.0 };
+                        if shift != 0.0 { let mut cs = k.built_style(id).clone(); cs.inset.top = LengthPercentageAuto::length(shift.floor() as f32); k.put_style(id, cs); }
+                    }
                     // its containing block: only an absolute or fixed box looks for one
                     let out_of_flow = position == "absolute" || position == "fixed";
                     let cb = if !out_of_flow { n } else if position == "fixed" { usize::MAX } else { self.containing_block(ch) };
@@ -1802,7 +1873,9 @@ impl Page {
                         // where that is is known once it is laid out (the passes in layout set this part's padding)
                         let (a, d) = strut(fonts, &c);
                         let width = line_part_width(k, id, &cc.width);
-                        let line = wrap(k, &mut extras, Style { display: Display::Flex, flex_direction: FlexDirection::Column, align_items: AlignItems::FLEX_START, size: Size { width, height: auto() }, ..Style::default() }, id);
+                        // (the part places its box on the line by its own padding, so a baseline-aligned row takes it
+                        // at its top)
+                        let line = wrap(k, &mut extras, Style { display: Display::Flex, flex_direction: FlexDirection::Column, align_items: AlignItems::FLEX_START, align_self: Some(AlignItems::FLEX_START), size: Size { width, height: auto() }, ..Style::default() }, id);
                         let middle = (other(&cc, "vertical-align").as_deref() == Some("middle")).then(|| fonts.x_height(&c) / 2.0);
                         line_parts.push((line, id, a, d, middle));
                         kids.push((line, true));
@@ -1844,7 +1917,8 @@ impl Page {
         // content puts each inline run in an anonymous wrapping row
         let ids: Vec<NodeId> = if matches!(st.display, Display::Block) && !kids.is_empty() && !any_block {
             st.display = Display::Flex; st.flex_direction = FlexDirection::Row; st.flex_wrap = if c.white_space == "nowrap" { FlexWrap::NoWrap } else { FlexWrap::Wrap };
-            st.align_items = AlignItems::FLEX_START;
+            // the line's pieces sit on one baseline
+            st.align_items = AlignItems::BASELINE;
             st.justify_content = match c.text_align.as_str() { "center" => JustifyContent::CENTER, "right" | "end" => JustifyContent::FLEX_END, _ => JustifyContent::FLEX_START };
             // a text run may shrink (and wrap) in the row; text that may not wrap (nowrap, pre) keeps its width
             let text_shrink = if matches!(c.white_space.as_str(), "nowrap" | "pre") { 0.0 } else { 1.0 };
@@ -1898,6 +1972,60 @@ impl Page {
         k.map[n] = Some(id);
         k.recs[n] = Some(Rec { id, flow: ids, extras, texts, gens, kids: el_kids, calc: if calcs.is_empty() { None } else { Some((calcs, c.font_size, c.root_font_size)) }, stamp: k.stamp, inner });
         Some(id)
+    }
+    /// which collapsible spaces at text nodes' ends stay (space_marks): for each block container, its inline content in
+    /// order (through inline elements; an atomic inline is content with no spaces), one space between words across node
+    /// boundaries, none at the block's start, none left hanging at its end
+    fn inline_spaces(&self) -> Vec<u8> {
+        let mut marks = vec![0u8; self.nodes.len()];
+        let ws_end = |t: &str| t.ends_with(|ch: char| ch.is_ascii_whitespace());
+        let ws_start = |t: &str| t.starts_with(|ch: char| ch.is_ascii_whitespace());
+        for b in 0..self.nodes.len() {
+            if self.nodes[b].kind != Kind::Element { continue; }
+            let Some(c) = self.computed[b].as_ref() else { continue };
+            if c.display == "none" || c.display == "inline" || c.display == "contents" || c.white_space.starts_with("pre") { continue; }
+            // (text, or None for an atomic inline / a box that ends the run), in order
+            let mut seq: Vec<Option<usize>> = vec![];
+            let mut stack: Vec<usize> = self.nodes[b].children.iter().rev().copied().collect();
+            while let Some(k) = stack.pop() {
+                match self.nodes[k].kind {
+                    Kind::Text => seq.push(Some(k)),
+                    Kind::Element => match self.computed[k].as_ref() {
+                        Some(cc) if cc.display == "none" => {}
+                        Some(cc) if (cc.display == "inline" || cc.display == "contents") && !cc.white_space.starts_with("pre") && !matches!(cc.position.as_str(), "absolute" | "fixed") => stack.extend(self.nodes[k].children.iter().rev().copied()),
+                        Some(cc) if matches!(cc.position.as_str(), "absolute" | "fixed") => {}
+                        // an atomic inline is content on the line; a block-level box ends the line (Some(usize::MAX))
+                        Some(cc) if inline_level(cc) => seq.push(None),
+                        _ => seq.push(Some(usize::MAX)),
+                    },
+                    _ => {}
+                }
+            }
+            if !seq.iter().any(|x| x.is_some_and(|t| t != usize::MAX)) { continue; }
+            let mut prev_space = true; // the block's start: a space there goes
+            let mut last_kept: Option<usize> = None;
+            for x in seq {
+                let Some(t) = x else { prev_space = false; last_kept = None; continue };
+                if t == usize::MAX {
+                    // a line ends here: a space left at its end goes, and the next line starts fresh
+                    if let Some(k) = last_kept.take() { if marks[k] & 2 != 0 { marks[k] &= !2; } else { marks[k] &= !1; } }
+                    prev_space = true; continue;
+                }
+                let text = &self.nodes[t].text;
+                let words = text.split_ascii_whitespace().next().is_some();
+                let mut m = 0u8;
+                if !words {
+                    if !text.is_empty() && !prev_space { m = 1; prev_space = true; last_kept = Some(t); }
+                } else {
+                    if ws_start(text) && !prev_space { m |= 1; }
+                    if ws_end(text) { m |= 2; prev_space = true; last_kept = Some(t); } else { prev_space = false; last_kept = None; }
+                }
+                marks[t] = m;
+            }
+            // a space left at the block's end goes
+            if let Some(t) = last_kept { if marks[t] & 2 != 0 { marks[t] &= !2; } else { marks[t] &= !1; } }
+        }
+        marks
     }
     /// whether a box holds lines (in-flow text, or a text control), which give it a baseline of its own
     fn has_line_boxes(&self, n: usize) -> bool {
@@ -2120,13 +2248,24 @@ fn calc_field_logical(f: &'static str, mode: u8) -> &'static str {
 }
 /// a leaf's content size: text (measured in its line direction), generated text, a control, or an orthogonal flow
 /// root (as its own tree last measured)
-fn leaf_size(nodes: &[Node], computed: &[Option<Computed>], fonts: &dyn Fonts, vsizes: &std::collections::HashMap<usize, (f32, f32)>, known: Size<Option<f32>>, avail: Size<AvailableSpace>, ctx: Option<&Leaf>) -> Size<f32> {
+/// a text leaf's first baseline (its parent's strut: half the leading, then the ascent), so a line's pieces line up by
+/// their baselines as inline boxes do (CSS 2 10.8), not by their tops
+fn with_baseline(mut out: taffy::LayoutOutput, nodes: &[Node], computed: &[Option<Computed>], fonts: &dyn Fonts, ctx: Option<&Leaf>) -> taffy::LayoutOutput {
+    let s = match ctx {
+        Some(Leaf::Text(n)) => nodes[*n].parent.and_then(|p| computed[p].as_ref()),
+        Some(Leaf::Generated(t, s)) if !t.is_empty() => Some(s),
+        _ => None,
+    };
+    if let Some(s) = s { let (a, d) = strut(fonts, s); out.baselines.first = Some(a as f32); out.baselines.last = Some((out.size.height as f64 - d).max(0.0) as f32); }
+    out
+}
+fn leaf_size(nodes: &[Node], computed: &[Option<Computed>], marks: &[u8], fonts: &dyn Fonts, vsizes: &std::collections::HashMap<usize, (f32, f32)>, known: Size<Option<f32>>, avail: Size<AvailableSpace>, ctx: Option<&Leaf>) -> Size<f32> {
     if let (Some(w), Some(h)) = (known.width, known.height) { return Size { width: w, height: h }; }
     match ctx {
         Some(Leaf::Text(n)) => {
             let parent = nodes[*n].parent.and_then(|p| computed[p].as_ref());
             let Some(s) = parent else { return Size::ZERO };
-            let text = transformed(&collapse(&nodes[*n].text, &s.white_space), &s.text_transform);
+            let text = transformed(&collapse_marked(&nodes[*n].text, &s.white_space, marks.get(*n).copied().unwrap_or(0)), &s.text_transform);
             let max = known.width.map(|w| w as f64).or(match avail.width { AvailableSpace::Definite(w) => Some(w as f64), AvailableSpace::MinContent => Some(0.0), _ => None });
             let nowrap = s.white_space == "nowrap" || s.white_space == "pre";
             let (w, h) = fonts.measure(&text, s, if nowrap { None } else { max });
@@ -2422,6 +2561,17 @@ pub fn transformed(t: &str, tt: &str) -> String {
     }
 }
 /// white space as CSS collapses it: only spaces, tabs and line breaks (a thin or no-break space stays)
+/// a text as a line shows it: collapsed (unless white-space keeps it), with the end spaces `mark` keeps (inline_spaces)
+pub fn collapse_marked(t: &str, ws: &str, mark: u8) -> String {
+    if ws.starts_with("pre") || ws == "break-spaces" { return t.to_string(); }
+    let mid = collapse(t, ws);
+    if mid.is_empty() { return if mark & 1 != 0 { " ".into() } else { String::new() }; }
+    let mut out = String::with_capacity(mid.len() + 2);
+    if mark & 1 != 0 { out.push(' '); }
+    out.push_str(&mid);
+    if mark & 2 != 0 { out.push(' '); }
+    out
+}
 fn collapse(t: &str, ws: &str) -> String { if ws.starts_with("pre") { t.to_string() } else { t.split_ascii_whitespace().collect::<Vec<_>>().join(" ") } }
 fn intersect(a: [f64; 4], b: [f64; 4]) -> [f64; 4] { let x = a[0].max(b[0]); let y = a[1].max(b[1]); let r = (a[0] + a[2]).min(b[0] + b[2]); let btm = (a[1] + a[3]).min(b[1] + b[3]); [x, y, (r - x).max(0.0), (btm - y).max(0.0)] }
 fn align_items(v: &str) -> Option<AlignItems> {
@@ -2780,6 +2930,51 @@ mod tests {
         assert!(p.transitions.is_empty());
         assert!(transitions_of(p.computed_now(d).unwrap()).iter().any(|t| t.0 == "left" && t.1 == 200.0));
         assert_eq!(time_ms("calc(300ms * 0.5)"), Some(150.0));
+    }
+    /// a deep document lays out within a WebAssembly-sized stack (1 MB), first whole and then after a change deep
+    /// inside (stack.bounded-frames: the frame that nests per level of the document stays small)
+    #[test]
+    fn a_deep_document_lays_out_in_a_one_megabyte_stack() {
+        std::thread::Builder::new().stack_size(1 << 20).spawn(|| {
+            let mut p = Page::new(800.0, 600.0);
+            let body = p.body().unwrap();
+            let st = p.create_element("style", false); let tx = p.create_text("body{margin:0} div{display:flex;flex-direction:column;padding:1px;position:relative} div::after{content:'';position:absolute;left:0;top:0;width:100%;height:100%}"); p.append(st, tx); let head = p.head().unwrap(); p.append(head, st);
+            let mut at = body;
+            for _ in 0..40 { let d = p.create_element("div", false); p.append(at, d); at = d; }
+            let leaf = p.create_text("deep"); p.append(at, leaf);
+            p.layout(&PlainFonts);
+            assert!(p.boxes_now(at).is_some());
+            p.set_style_text(at, "padding: 3px"); p.layout(&PlainFonts);
+            assert!(p.boxes_now(at).is_some());
+        }).unwrap().join().unwrap();
+    }
+    /// a clock step moves only the running transitions' own values (anim.own-values): nothing restyles, a paint value
+    /// keeps every box, a box value lays out again; reads at one clock tick nothing
+    #[test]
+    fn a_clock_step_moves_only_the_transitions_values() {
+        let mut p = Page::new(400.0, 300.0);
+        let body = p.body().unwrap();
+        p.set_style_text(body, "margin: 0; position: relative");
+        let st = p.create_element("style", false); let tx = p.create_text(".t{transition: opacity 100ms linear, left 100ms linear} .k{color:red}"); p.append(st, tx); let head = p.head().unwrap(); p.append(head, st);
+        let mut kids = vec![];
+        for _ in 0..20 { let k = p.create_element("div", false); p.set_attr(k, "class", "k"); p.append(body, k); kids.push(k); }
+        let d = p.create_element("div", false); p.set_attr(d, "class", "t"); p.set_style_text(d, "position: absolute; left: 0px; opacity: 1"); p.append(body, d);
+        p.clock = 0.0; p.layout(&PlainFonts);
+        p.set_style_text(d, "position: absolute; left: 0px; opacity: 0"); p.layout(&PlainFonts);
+        assert_eq!(p.transitions.len(), 1);
+        let (styled, restyles, kept) = (p.counts.styled_elements, p.counts.part_restyles + p.counts.whole_restyles, p.counts.kept_layouts);
+        p.clock = 50.0; p.layout(&PlainFonts);
+        assert!((p.computed_now(d).unwrap().opacity - 0.5).abs() < 1e-6);
+        assert_eq!((p.counts.styled_elements, p.counts.part_restyles + p.counts.whole_restyles), (styled, restyles), "a clock step restyles nothing");
+        assert_eq!(p.counts.kept_layouts, kept + 1, "an opacity value keeps every box");
+        let kept_trees = p.counts.kept_trees;
+        p.layout(&PlainFonts); p.layout(&PlainFonts);
+        assert_eq!((p.counts.kept_layouts, p.counts.kept_trees), (kept + 1, kept_trees), "reads at the same clock do nothing");
+        p.set_style_text(d, "position: absolute; left: 100px; opacity: 0"); p.layout(&PlainFonts);
+        let trees = p.counts.kept_trees;
+        p.clock = 100.0; p.layout(&PlainFonts);
+        assert_eq!(p.counts.kept_trees, trees + 1, "a left value lays out again");
+        assert!((p.boxes_now(d).unwrap().border[0] - 50.0).abs() < 0.01);
     }
     /// a transition between a percentage and px (Dockview's drop overlay: left 75% to 0px, width 25% to 100%) runs
     /// through the mixed values against its containing block

@@ -63,7 +63,9 @@ thread_local! {
     static PAGES: RefCell<Vec<Page>> = RefCell::new(vec![Page::new(1024.0, 768.0)]);
     static HANDLES: RefCell<HashMap<(usize, usize), V>> = RefCell::new(HashMap::new());
     static WINDOWS: RefCell<HashMap<usize, V>> = RefCell::new(HashMap::new());
-    static LISTENERS: RefCell<Vec<Listener>> = const { RefCell::new(Vec::new()) };
+    /// each target's listeners in the order added, by (page, node): adding, removing and dispatching look at one
+    /// target's list, as browsers keep them (one list for the whole page made every remove and dispatch walk all)
+    static LISTENERS: RefCell<HashMap<(usize, usize), Vec<Listener>>> = RefCell::new(HashMap::new());
     // text is measured by the font engine that will draw it, from the first script on (egui's, before any frame)
     static FONTS: RefCell<Rc<dyn Fonts>> = RefCell::new(default_fonts());
     static OBSERVERS: RefCell<Vec<ResizeObs>> = const { RefCell::new(Vec::new()) };
@@ -120,7 +122,10 @@ fn with_all(f: impl Fn(&mut Page)) { PAGES.with(|ps| for p in ps.borrow_mut().it
 fn with_all_any(f: impl Fn(&Page) -> bool) -> bool { PAGES.with(|ps| ps.borrow().iter().any(|p| f(p))) }
 pub fn fonts() -> Rc<dyn Fonts> { FONTS.with(|f| f.borrow().clone()) }
 /// lay page p out now (when anything changed)
-pub fn layout(p: usize) { let f = fonts(); let now = timeline_ms(); with_page(p, |pg| { pg.clock = now; pg.layout(&*f) }); }
+pub fn layout(p: usize) { let f = fonts(); with_page(p, |pg| pg.layout(&*f)); }
+/// move page p's animation clock to the timeline, once per frame before its animation callbacks (HTML's "update
+/// animations" step): reads inside a frame see one animation time, so they never restyle or lay out again for it
+pub fn advance_clock(p: usize) { let now = timeline_ms(); with_page(p, |pg| pg.clock = now); }
 thread_local! { static TIMELINE: Cell<(f64, f64)> = const { Cell::new((0.0, f64::NEG_INFINITY)) }; }
 /// the page's document timeline (ms), which transitions run on: the clock, moved on by a frame step that came sooner
 /// than one display frame (16 ms) after the last, so a driven run's frames each take a frame's time as a screen's do
@@ -257,6 +262,8 @@ fn cancel_frame(id: &V) { if let V::Num(x) = id { FRAMES.with(|q| q.borrow_mut()
 pub fn run_animation_frames() {
     let due = FRAMES.with(|q| std::mem::take(&mut q.borrow_mut().0));
     let now = crate::bridge::clock_ms();
+    #[cfg(not(target_arch = "wasm32"))]
+    if !due.is_empty() && std::env::var_os("AO_PAGE_STATS").is_some() { eprintln!("[page frame] animation frame callbacks {}", due.len()); }
     for (_, f) in due { if let Err(e) = call(&f, &[n(now)]) { report_error(&e); } }
 }
 pub fn global(name: &str, _args: &[V]) -> Option<R> {
@@ -505,7 +512,11 @@ pub fn set_window_rect(p: usize, r: [f64; 4]) {
 }
 pub fn is_closed(p: usize) -> bool { POPOUTS.with(|ps| ps.borrow().iter().any(|x| x.page == p && !x.open)) }
 thread_local! { static LATER: RefCell<Vec<(usize, usize, String)>> = const { RefCell::new(Vec::new()) }; }
-fn fire_later(p: usize, n: usize, t: &str) { LATER.with(|l| l.borrow_mut().push((p, n, t.into()))); }
+/// queue an event for the next frame. A scroll (and scrollend) joins the frame's pending scroll targets only once
+/// per element (HTML "pending scroll event targets"): several moves of one scroller in a frame fire one event
+fn fire_later(p: usize, n: usize, t: &str) {
+    LATER.with(|l| { let mut l = l.borrow_mut(); if matches!(t, "scroll" | "scrollend") && l.iter().any(|x| x.0 == p && x.1 == n && x.2 == t) { return; } l.push((p, n, t.into())); });
+}
 /// an error a shell caught from page code, reported as a browser reports an uncaught one (console.error)
 /// an exception a listener or callback threw: reported to the window as an "error" ErrorEvent, as a browser does; logged
 /// unless a listener cancels it (one thrown while reporting is only logged)
@@ -523,7 +534,18 @@ pub fn report_error(e: &V) {
 /// work queued for the next frame (events to fire, transitions to end)
 pub fn has_pending() -> bool { FRAMES.with(|q| !q.borrow().0.is_empty()) || LATER.with(|l| !l.borrow().is_empty()) || with_all_any(|p| !p.touched.is_empty() || !p.transitions.is_empty() || !p.transitions_ended.is_empty()) || mutations_pending() }
 /// events queued for the next turn (a pop-out's load): the shell runs them each frame
-pub fn run_later() -> Result<(), V> { let due = LATER.with(|l| std::mem::take(&mut *l.borrow_mut())); for (p, n, t) in due { fire_simple(p, n, &t, false)?; } Ok(()) }
+pub fn run_later() -> Result<(), V> {
+    let due = LATER.with(|l| std::mem::take(&mut *l.borrow_mut()));
+    // AO_PAGE_STATS: which queued events this frame fires (type and count), to see where a frame's event time goes
+    #[cfg(not(target_arch = "wasm32"))]
+    if !due.is_empty() && std::env::var_os("AO_PAGE_STATS").is_some() {
+        let mut c: Vec<(String, usize)> = vec![];
+        for (_, _, t) in &due { match c.iter_mut().find(|x| &x.0 == t) { Some(x) => x.1 += 1, None => c.push((t.clone(), 1)) } }
+        eprintln!("[page frame] queued events {}", c.iter().map(|(t, k)| format!("{t} x{k}")).collect::<Vec<_>>().join(", "));
+    }
+    for (p, n, t) in due { fire_simple(p, n, &t, false)?; }
+    Ok(())
+}
 
 // ---- members -----------------------------------------------------------------------------------------------------------
 /// a property of one of this layer's values (None: not ours)
@@ -1272,7 +1294,7 @@ fn adopt(from: usize, node: usize, to: usize) -> Result<usize, V> {
     let id = copy(from, node, to, &mut map);
     // the same values now stand for the moved nodes (identity kept across windows); listeners move with them
     HANDLES.with(|h| { let mut h = h.borrow_mut(); for (old, new) in &map { if let Some(v) = h.remove(&(from, *old)) { if let Some(dn) = node_host(&v) { dn.page.set(to); dn.node.set(*new); } h.insert((to, *new), v); } } });
-    LISTENERS.with(|l| for x in l.borrow_mut().iter_mut() { if x.page == from { if let Some((_, nw)) = map.iter().find(|(o, _)| *o == x.node) { x.page = to; x.node = *nw; } } });
+    LISTENERS.with(|l| { let mut l = l.borrow_mut(); for (old, nw) in &map { if let Some(mut v) = l.remove(&(from, *old)) { for x in v.iter_mut() { x.page = to; x.node = *nw; } l.entry((to, *nw)).or_default().extend(v); } } });
     Ok(id)
 }
 fn node_host(v: &V) -> Option<&DomNode> { if let V::Host(h) = v { h.as_any().downcast_ref::<DomNode>() } else { None } }
@@ -1456,8 +1478,8 @@ fn add_listener(p: usize, nn: usize, a: &[V]) -> R {
     let f = arg(a, 1);
     if matches!(f, V::Null | V::Undef) { return Ok(V::Undef); }
     let (capture, once, passive) = listener_opts(&arg(a, 2));
-    let dup = LISTENERS.with(|l| l.borrow().iter().any(|x| !x.removed.get() && x.page == p && x.node == nn && x.kind == kind && x.capture == capture && strict_eq(&x.f, &f)));
-    if !dup { LISTENERS.with(|l| l.borrow_mut().push(Listener { page: p, node: nn, kind, f, capture, once, passive, removed: Rc::new(Cell::new(false)) })); }
+    let dup = LISTENERS.with(|l| l.borrow().get(&(p, nn)).is_some_and(|v| v.iter().any(|x| !x.removed.get() && x.kind == kind && x.capture == capture && strict_eq(&x.f, &f))));
+    if !dup { LISTENERS.with(|l| l.borrow_mut().entry((p, nn)).or_default().push(Listener { page: p, node: nn, kind, f, capture, once, passive, removed: Rc::new(Cell::new(false)) })); }
     // a listener's closure may hold what holds the element: a cycle the runtime's collector looks at
     if !dup && nn != WINDOW { suspect(&node_value(p, nn)); }
     // an AbortSignal option removes it when aborted: not kept (no library this layer serves passes one)
@@ -1467,7 +1489,7 @@ fn remove_listener(p: usize, nn: usize, a: &[V]) -> R {
     let kind = to_str(&arg(a, 0))?;
     let f = arg(a, 1);
     let (capture, _, _) = listener_opts(&arg(a, 2));
-    LISTENERS.with(|l| l.borrow_mut().retain(|x| { let hit = x.page == p && x.node == nn && x.kind == kind && x.capture == capture && strict_eq(&x.f, &f); if hit { x.removed.set(true); } !hit }));
+    LISTENERS.with(|l| { let mut l = l.borrow_mut(); if let Some(v) = l.get_mut(&(p, nn)) { v.retain(|x| { let hit = x.kind == kind && x.capture == capture && strict_eq(&x.f, &f); if hit { x.removed.set(true); } !hit }); if v.is_empty() { l.remove(&(p, nn)); } } });
     Ok(V::Undef)
 }
 fn target_value(p: usize, nn: usize) -> V { if nn == WINDOW { window_value(p) } else { node_value(p, nn) } }
@@ -1523,7 +1545,7 @@ pub fn dispatch(p: usize, nn: usize, ev: &V) -> Result<bool, V> {
         let at = path[i].0;
         // at a target (the target itself, or a host standing for it) capture listeners run in the capture pass and
         // the others in the bubble pass
-        let ls: Vec<(V, bool, bool, Rc<Cell<bool>>)> = LISTENERS.with(|l| l.borrow().iter().filter(|x| x.page == p && x.node == at && x.kind == kind && !x.removed.get() && x.capture == capture_pass).map(|x| (x.f.clone(), x.passive, x.once, x.removed.clone())).collect());
+        let ls: Vec<(V, bool, bool, Rc<Cell<bool>>)> = LISTENERS.with(|l| l.borrow().get(&(p, at)).map(|v| v.iter().filter(|x| x.kind == kind && !x.removed.get() && x.capture == capture_pass).map(|x| (x.f.clone(), x.passive, x.once, x.removed.clone())).collect()).unwrap_or_default());
         let t = target_for(i);
         set_field(e, "target", target_value(p, t));
         set_field(e, "srcElement", target_value(p, t));
@@ -1532,7 +1554,7 @@ pub fn dispatch(p: usize, nn: usize, ev: &V) -> Result<bool, V> {
         set_field(e, "eventPhase", n(phase as f64));
         for (f, passive, once, removed) in ls {
             if removed.get() { continue; }
-            if once { removed.set(true); LISTENERS.with(|l| l.borrow_mut().retain(|x| !Rc::ptr_eq(&x.removed, &removed))); }
+            if once { removed.set(true); LISTENERS.with(|l| { let mut l = l.borrow_mut(); if let Some(v) = l.get_mut(&(p, at)) { v.retain(|x| !Rc::ptr_eq(&x.removed, &removed)); if v.is_empty() { l.remove(&(p, at)); } } }); }
             e.passive.set(passive);
             let this = target_value(p, at);
             let r = if matches!(f, V::Func(_)) { call_this(&f, &this, &[ev.clone()]) } else { let h = property(&f, &s("handleEvent"))?; call_this(&h, &f, &[ev.clone()]) };
@@ -1767,7 +1789,7 @@ fn node_trace(d: &DomNode, f: &mut dyn FnMut(&V)) {
     f(&hold);
     if let Ok(e) = d.expando.try_borrow() { for (_, v) in e.iter() { f(v); } } else { return; }
     let (p, nn) = (d.page.get(), d.node.get());
-    if let Ok(Ok(fs)) = LISTENERS.try_with(|l| l.try_borrow().map(|l| l.iter().filter(|x| x.page == p && x.node == nn).map(|x| x.f.clone()).collect::<Vec<V>>())) { for v in &fs { f(v); } }
+    if let Ok(Ok(fs)) = LISTENERS.try_with(|l| l.try_borrow().map(|l| l.get(&(p, nn)).map(|v| v.iter().map(|x| x.f.clone()).collect::<Vec<V>>()).unwrap_or_default())) { for v in &fs { f(v); } }
 }
 fn node_clear(d: &DomNode) {
     let hold = d.hold.try_borrow_mut().map(|mut h| std::mem::replace(&mut *h, V::Undef)).unwrap_or(V::Undef);
@@ -1776,7 +1798,7 @@ fn node_clear(d: &DomNode) {
     // its listeners, unless its slot went to another node since (its tree was freed already: they went with it)
     let freed = PAGES.try_with(|ps| ps.try_borrow().map(|ps| ps.get(p).is_none_or(|pg| pg.is_free(nn))).unwrap_or(true)).unwrap_or(true);
     let mut fs = vec![];
-    if !freed { let _ = LISTENERS.try_with(|l| if let Ok(mut l) = l.try_borrow_mut() { let old = std::mem::take(&mut *l); for x in old { if x.page == p && x.node == nn { x.removed.set(true); fs.push(x.f); } else { l.push(x); } } }); }
+    if !freed { let _ = LISTENERS.try_with(|l| if let Ok(mut l) = l.try_borrow_mut() { if let Some(v) = l.remove(&(p, nn)) { for x in v { x.removed.set(true); fs.push(x.f); } } }); }
     drop((hold, gone, fs));
 }
 /// registries that point at a node by number (an observer's target, a capture, queued events, a portal, the pointer, a
@@ -1815,7 +1837,7 @@ fn free_tree(p: usize, gone: &[usize]) {
     // what goes is dropped after the registries are let go (a value's drop may run code that reads them)
     let mut drop_later: Vec<V> = vec![];
     HANDLES.with(|h| { let mut h = h.borrow_mut(); for &n in gone { if let Some(v) = h.remove(&(p, n)) { drop_later.push(v); } } });
-    LISTENERS.with(|ls| { let mut ls = ls.borrow_mut(); let old = std::mem::take(&mut *ls); for l in old { if l.page == p && set.contains(&l.node) { l.removed.set(true); drop_later.push(l.f); } else { ls.push(l); } } });
+    LISTENERS.with(|ls| { let mut ls = ls.borrow_mut(); for &n in gone { if let Some(v) = ls.remove(&(p, n)) { for l in v { l.removed.set(true); drop_later.push(l.f); } } } });
     PARTS.with(|x| { let mut x = x.borrow_mut(); let gone: Vec<_> = x.keys().filter(|k| k.0 == p && set.contains(&k.1)).copied().collect(); for k in gone { if let Some(v) = x.remove(&k) { drop_later.push(v); } } });
     LIVE.with(|l| l.borrow_mut().retain(|x| !(x.page == p && set.contains(&x.node))));
     SHADOW_ADOPTED.with(|a| { let mut a = a.borrow_mut(); let mut i = 0; while i < a.len() { if a[i].0 == p && set.contains(&a[i].1) { drop_later.push(a.swap_remove(i).2); } else { i += 1; } } });
@@ -1824,7 +1846,7 @@ fn free_tree(p: usize, gone: &[usize]) {
 }
 pub fn stats(p: usize) -> String {
     let (nodes, live, touched) = with_page(p, |pg| { let live = (0..pg.nodes.len()).filter(|&n| pg.is_connected(n)).count(); (pg.nodes.len(), live, pg.touched.len()) });
-    let (ls, ls_p) = LISTENERS.with(|l| { let l = l.borrow(); (l.len(), l.iter().filter(|x| x.page == p).count()) });
+    let (ls, ls_p) = LISTENERS.with(|l| { let l = l.borrow(); (l.values().map(Vec::len).sum::<usize>(), l.iter().filter(|x| x.0 .0 == p).map(|x| x.1.len()).sum::<usize>()) });
     let obs = OBSERVERS.with(|o| o.borrow().iter().map(|x| x.targets.len()).sum::<usize>());
     let frames = FRAMES.with(|q| q.borrow().0.len()); let later = LATER.with(|l| l.borrow().len());
     let counts = with_page(p, |pg| format!("{:?}", pg.counts));
@@ -1833,9 +1855,9 @@ pub fn stats(p: usize) -> String {
 }
 /// the elements of page p with a listener for any of these event types (where a press or click does something)
 /// how many listeners the page layer holds (every page)
-pub fn listener_count() -> usize { LISTENERS.with(|l| l.borrow().len()) }
+pub fn listener_count() -> usize { LISTENERS.with(|l| l.borrow().values().map(Vec::len).sum()) }
 pub fn listening(p: usize, kinds: &[&str]) -> Vec<usize> {
-    let mut out: Vec<usize> = LISTENERS.with(|l| l.borrow().iter().filter(|x| x.page == p && !x.removed.get() && kinds.contains(&x.kind.as_str())).map(|x| x.node).collect());
+    let mut out: Vec<usize> = LISTENERS.with(|l| l.borrow().iter().filter(|(k, v)| k.0 == p && v.iter().any(|x| !x.removed.get() && kinds.contains(&x.kind.as_str()))).map(|(k, _)| k.1).collect());
     out.sort_unstable(); out.dedup(); out
 }
 /// reset every page, listener and observer (a test's fresh start)
@@ -2170,3 +2192,17 @@ pub fn deliver_mutations() -> Result<bool, V> {
 }
 /// records waiting for a frame because no microtask could be queued
 pub fn mutations_pending() -> bool { LATER_MUT.with(|l| l.get()) }
+
+#[cfg(test)]
+mod scroll_event_tests {
+    use super::*;
+    /// two moves of one scroller in a frame queue one scroll event; another scroller gets its own
+    #[test]
+    fn scroll_events_join_once_per_element_and_frame() {
+        LATER.with(|l| l.borrow_mut().clear());
+        fire_later(0, 5, "scroll"); fire_later(0, 5, "scroll"); fire_later(0, 6, "scroll"); fire_later(0, 5, "click"); fire_later(0, 5, "click");
+        let q: Vec<(usize, String)> = LATER.with(|l| l.borrow().iter().map(|x| (x.1, x.2.clone())).collect());
+        assert_eq!(q, vec![(5, "scroll".to_string()), (6, "scroll".to_string()), (5, "click".to_string()), (5, "click".to_string())]);
+        LATER.with(|l| l.borrow_mut().clear());
+    }
+}

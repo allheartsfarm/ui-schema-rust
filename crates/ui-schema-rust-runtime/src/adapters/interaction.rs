@@ -23,8 +23,6 @@ pub fn p_dragPhase(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok(s("hover"));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// Reuse an unchanged mounted tree
@@ -42,8 +40,6 @@ pub fn p_renderPhase(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok(s("reuse"));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// every process by its model id, with its parameter names
@@ -71,6 +67,14 @@ pub fn react_error_handler(id: &str) -> Option<ProcFn> {
         _ => None,
     }
 }
+
+/// the keys of its one parameter a process's answer can depend on, where a key it reads never matters: (true, keys)
+/// these keys only, (false, keys) every key but these
+pub static PARAM_KEYS: &[(ProcFn, bool, &[&str])] = &[
+
+];
+/// the row of PARAM_KEYS for a process, by its code's address
+pub fn param_keys(f: usize) -> Option<(bool, &'static [&'static str])> { PARAM_KEYS.iter().find(|(p, _, _)| *p as usize == f).map(|(_, only, keys)| (*only, *keys)) }
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live

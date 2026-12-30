@@ -258,8 +258,13 @@ pub fn pointer_up(p: usize, x: f64, y: f64, button: u32) -> Result<(), V> {
     Ok(())
 }
 
-/// the pointer was lost (the window lost it): pointercancel at the captured element or the one under it
+/// whether `button` (0 main, 1 middle, 2 secondary) is down on page p's pointer
+pub fn is_down(p: usize, button: u32) -> bool { ptr(p).buttons & (1 << match button { 1 => 2, 2 => 1, b => b }) != 0 }
+/// the pointer was lost (the window lost it): pointercancel at the captured element or the one under it while a
+/// button is down or a drag runs; with nothing down it only left (a finger lifted, a mouse left the window): the
+/// browser sends no pointercancel then, only the leave events
 pub fn pointer_cancel(p: usize) -> Result<(), V> {
+    if ptr(p).buttons == 0 && ptr(p).drag.is_none() { return pointer_leave(p); }
     let mut s = ptr(p);
     let target = dom::captured(p, pointer_id(&s)).unwrap_or_else(|| hit(p, s.x, s.y));
     s.buttons = 0; s.down_at = None;
@@ -446,7 +451,9 @@ pub fn run_steps(steps: &[V]) -> R {
 }
 /// what a shell does between input and paint: queued events, layout, ResizeObserver deliveries (again while they
 /// change sizes, a few rounds as a browser allows)
+thread_local! { static LAST_FRAME_END: std::cell::Cell<u64> = const { std::cell::Cell::new(u64::MAX) }; }
 pub fn frame(p: usize) -> Result<(), V> {
+    let noted = crate::rt::gc_noted_len();
     // the shell's frame order: timers and microtasks the code queued (with no host, Rust holds them), later events,
     // animation frames, then layout and what it tells observers
     // AO_PAGE_STATS=1 (native shells): each frame's stage times and what the page holds, on stderr
@@ -455,7 +462,7 @@ pub fn frame(p: usize) -> Result<(), V> {
         let t = std::time::Instant::now(); let mut marks = vec![];
         crate::bridge::run_due_timers()?; marks.push(("timers", t.elapsed()));
         dom::run_later()?; marks.push(("events", t.elapsed()));
-        dom::run_animation_frames(); marks.push(("animation frames", t.elapsed()));
+        dom::advance_clock(p); dom::run_animation_frames(); marks.push(("animation frames", t.elapsed()));
         if dom::mutations_pending() { dom::deliver_mutations()?; } for _ in 0..4 { dom::layout(p); let resized = dom::deliver_observations()?; let crossed = dom::deliver_intersections()?; if !resized && !crossed { break; } } marks.push(("layout+observers", t.elapsed()));
         let freed = dom::sweep(p); marks.push(("free", t.elapsed())); if freed > 0 { eprintln!("[page frame] freed {freed} nodes"); }
         dom::end_transitions(p)?; marks.push(("transitions", t.elapsed()));
@@ -464,11 +471,16 @@ pub fn frame(p: usize) -> Result<(), V> {
     }
     crate::bridge::run_due_timers()?;
     dom::run_later()?;
+    dom::advance_clock(p);
     dom::run_animation_frames();
     if dom::mutations_pending() { dom::deliver_mutations()?; } for _ in 0..4 { dom::layout(p); let resized = dom::deliver_observations()?; let crossed = dom::deliver_intersections()?; if !resized && !crossed { break; } }
     // right after a layout: removed trees' layout parts are gone already
     dom::sweep(p);
     dom::end_transitions(p)?;
+    // a frame in which no script ran is idle: a full cycle collection that fell due runs here, not inside a click
+    // (idle: no write that could close a cycle since the end of the last frame, this one included)
+    let now = crate::rt::gc_noted_len();
+    if now == noted && LAST_FRAME_END.with(|c| c.replace(now)) == noted { crate::rt::collect_when_idle(); } else { LAST_FRAME_END.with(|c| c.set(now)); }
     Ok(())
 }
 

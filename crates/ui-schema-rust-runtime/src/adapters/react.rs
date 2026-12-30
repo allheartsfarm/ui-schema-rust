@@ -4,6 +4,7 @@
 // effects after it, and renders again while state changes, to a tree of host elements (tags, props, text) that a
 // drawing adapter shows: egui (rust/ui-schema-egui), or markup to hold it to React's own rendering (render_markup).
 // Written from React's documented behaviour, not translated from its source.
+use crate::adapters::place::Place;
 use crate::rt::*;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -26,37 +27,37 @@ pub(crate) const HIDDEN: &str = "ao.hidden";
 thread_local! {
     // hook slots by the component's place in the tree; the place and slot being rendered now
     // by path, in order: a subtree's slots sit together, so a sweep can step over a reused subtree
-    static SLOTS: RefCell<std::collections::BTreeMap<String, Vec<V>>> = RefCell::new(Default::default());
-    static AT: RefCell<Vec<(String, usize)>> = RefCell::new(vec![]);
+    static SLOTS: RefCell<crate::adapters::reads::FxMap<Place, Vec<V>>> = RefCell::new(Default::default());
+    static AT: RefCell<Vec<(Place, usize)>> = RefCell::new(vec![]);
     // paths rendered this pass, by a 64-bit hash of the path (no copies of the text)
     static SEEN: RefCell<crate::adapters::reads::FxSet<u64>> = RefCell::new(Default::default());
     // each component's update marks, as React keeps them on a fiber and its alternate (the two copies it renders into
     // in turn): [this copy, the other (none before its first update render)]. An update marks both; a render clears the
     // copy it renders into, which then stands, the other keeping its mark. A setState computes at once only when
     // neither copy is marked (so the update after an update waits, as React's does)
-    static LANES: RefCell<crate::adapters::reads::FxMap<String, (bool, Option<bool>)>> = RefCell::new(Default::default());
+    static LANES: RefCell<crate::adapters::reads::FxMap<Place, (bool, Option<bool>)>> = RefCell::new(Default::default());
     // per component being rendered (outermost first): whether React renders it in this pass (it is new, has an update,
     // or its parent rendered); one React would skip keeps its marks
     static REAL: RefCell<Vec<bool>> = RefCell::new(vec![]);
     // whether the component rendering now queued an update on itself (React's render-phase update: render it again)
     static AGAIN: Cell<bool> = Cell::new(false);
     static CONTEXTS: RefCell<Vec<(u32, V)>> = RefCell::new(vec![]);
-    static EFFECTS: RefCell<Vec<(String, usize, V)>> = RefCell::new(vec![]);
+    static EFFECTS: RefCell<Vec<(Place, usize, V)>> = RefCell::new(vec![]);
     // A missing owner on a dirty tree means a full pass (external or multiple owners).
-    static OWNER: RefCell<Option<String>> = const { RefCell::new(None) };
+    static OWNER: RefCell<Option<Place>> = const { RefCell::new(None) };
     static DIRTY: Cell<bool> = Cell::new(false);
     static NEXT_CONTEXT: Cell<u32> = Cell::new(0);
     static NEXT_ID: Cell<u32> = Cell::new(0);
     // places under a StrictMode element and under a hidden Activity, this pass
-    static STRICT_AT: RefCell<Vec<String>> = RefCell::new(vec![]);
-    static HIDDEN_AT: RefCell<Vec<String>> = RefCell::new(vec![]);
+    static STRICT_AT: RefCell<Vec<Place>> = RefCell::new(vec![]);
+    static HIDDEN_AT: RefCell<Vec<Place>> = RefCell::new(vec![]);
     // Activities hidden at some point and not yet shown again: shown, their subtree renders again (no reuse), so
     // every effect waiting under it is queued
-    static WAS_HIDDEN: RefCell<std::collections::BTreeSet<String>> = RefCell::new(Default::default());
+    static WAS_HIDDEN: RefCell<crate::adapters::reads::FxSet<Place>> = RefCell::new(Default::default());
 }
 /// whether a place lies at or under one of these places ("<p>", "<p>/...", "<p>:...")
-fn under(places: &[String], path: &str) -> bool {
-    places.iter().any(|p| path == p || (path.starts_with(p.as_str()) && matches!(path.as_bytes()[p.len()], b'/' | b':')))
+fn under(places: &[Place], path: &Place) -> bool {
+    places.iter().any(|p| p.inside_or_at(path))
 }
 
 fn tag_of(v: &V) -> Option<Rc<str>> { if let V::Obj(o) = v { o.borrow().get("$$typeof").and_then(|t| if let V::Str(t) = t { Some(t) } else { None }) } else { None } }
@@ -72,9 +73,22 @@ pub fn element(args: &[V]) -> R {
     if kids.len() == 1 { props.set("children", kids[0].clone()); } else if kids.len() > 1 { props.set("children", arr(kids.to_vec())); }
     // a component's default props fill what the element leaves undefined
     if let V::Obj(_) | V::Func(_) = ty { if let Ok(d @ V::Obj(_)) = member(&ty, &s("defaultProps")) { if let V::Obj(d) = &d { let d = d.borrow(); for (k, x) in d.keys.iter().zip(&d.vals) { if matches!(props.get(k), None | Some(V::Undef)) { props.set(k, x.clone()); } } } } }
-    Ok(obj(vec![("$$typeof", s(ELEMENT)), ("type", ty), ("key", key), ("ref", rf), ("props", V::Obj(Rc::new(crate::rt::Marked::new(props))))]))
+    Ok(element_obj(ty, key, rf, props))
 }
 
+thread_local! {
+    // an element's five keys and its $$typeof text, made once (every element has the same keys in the same order)
+    static ELEMENT_KEYS: (V, [Rc<str>; 5]) = (s(ELEMENT), ["$$typeof", "type", "key", "ref", "props"].map(crate::rt::key_text));
+}
+/// the element object {$$typeof, type, key, ref, props}: the same object `obj` makes, its keys shared, not looked up
+fn element_obj(ty: V, key: V, rf: V, props: Obj) -> V {
+    ELEMENT_KEYS.with(|(tag, keys)| {
+        let mut o = Obj::default();
+        o.keys.reserve_exact(5); o.vals.reserve_exact(5);
+        for (k, v) in keys.iter().zip([tag.clone(), ty, key, rf, V::Obj(Rc::new(crate::rt::Marked::new(props)))]) { o.set_key(k, v); }
+        V::Obj(Rc::new(crate::rt::Marked::new(o)))
+    })
+}
 /// createElement with props the writer knows by literal key (no props object built and read back):
 /// the same element as `element(&[ty, props, ...children])`
 pub fn element_lit(ty: V, lit: &[(&'static str, V)], kids: &[V]) -> R {
@@ -83,7 +97,7 @@ pub fn element_lit(ty: V, lit: &[(&'static str, V)], kids: &[V]) -> R {
     for (k, x) in lit { match *k { "key" => key = if matches!(x, V::Undef) { V::Null } else { s(&to_str(x)?) }, "ref" => rf = x.clone(), _ => props.set(k, x.clone()) } }
     if kids.len() == 1 { props.set("children", kids[0].clone()); } else if kids.len() > 1 { props.set("children", arr(kids.to_vec())); }
     if let V::Obj(_) | V::Func(_) = ty { if let Ok(d @ V::Obj(_)) = member(&ty, &s("defaultProps")) { if let V::Obj(d) = &d { let d = d.borrow(); for (k, x) in d.keys.iter().zip(&d.vals) { if matches!(props.get(k), None | Some(V::Undef)) { props.set(k, x.clone()); } } } } }
-    Ok(obj(vec![("$$typeof", s(ELEMENT)), ("type", ty), ("key", key), ("ref", rf), ("props", V::Obj(Rc::new(crate::rt::Marked::new(props))))]))
+    Ok(element_obj(ty, key, rf, props))
 }
 
 /// the react and framework ports this runtime fills (None: not one of them)
@@ -206,13 +220,13 @@ fn slot(init: impl FnOnce() -> R) -> R {
         Ok(value)
     })
 }
-fn here() -> (String, usize) { AT.with(|t| t.borrow().last().cloned().unwrap_or_default()) }
+fn here() -> (Place, usize) { AT.with(|t| t.borrow().last().cloned().unwrap_or_default()) }
 // ---- state updates: queued per hook slot, applied in order at the component's next render, as React does --------------
 // An update is [action, computed?, value]. A setState on a component with nothing queued, outside its own render, is
 // computed at once (React's eager state: an updater function runs then) and dropped when it changes nothing; any other
 // (the component has updates waiting, or it is rendering) waits, its updater run at the next render with what the
 // updates before it gave. A reducer's dispatch always waits (React 18+), run with the reducer of that render.
-fn queue(cell: &V, path: &str, update: V) -> Result<(), V> {
+fn queue(cell: &V, path: &Place, update: V) -> Result<(), V> {
     let q = match field(cell, "queue") { q @ V::Arr(_) => q, _ => { let q = arr(vec![]); put(cell, &s("queue"), q.clone())?; q } };
     if let V::Arr(xs) = &q { xs.borrow_mut().push(update); }
     if rendering(path) { AGAIN.with(|a| a.set(true)); }
@@ -221,7 +235,7 @@ fn queue(cell: &V, path: &str, update: V) -> Result<(), V> {
     if rendering(path) { DIRTY.with(|d| d.set(true)); OWNER.with(|p| p.take()); } else { mark_owner(path); if several_roots() && AT.with(|t| t.borrow().is_empty()) { STRAY.with(|e| e.set(e.get() + 1)); ACTIVE_EPOCH.with(|e| e.set(STRAY.with(|s| s.get()))); } }
     Ok(())
 }
-fn rendering(path: &str) -> bool { AT.with(|t| t.borrow().last().map(|(p, _)| p == path).unwrap_or(false)) }
+fn rendering(path: &Place) -> bool { AT.with(|t| t.borrow().last().map(|(p, _)| p == path).unwrap_or(false)) }
 /// the slot's queued updates applied in order to its value (`step` the reducer: an updater function, or the reducer)
 fn drain(cell: &V, step: &dyn Fn(&V, &V) -> R) -> Result<(), V> {
     let q = match field(cell, "queue") { V::Arr(xs) => std::mem::take(&mut *xs.borrow_mut()), _ => return Ok(()) };
@@ -251,7 +265,7 @@ fn new_cell(v: V) -> R {
     {
         let (path, i) = here();
         // named with its tree: two trees of one shape have cells at the same place (several roots, enter_root)
-        let key = format!("{}|{path}#{}", active_root(), i.saturating_sub(1));
+        let key = format!("{}|{}#{}", active_root(), path.serial(), i.saturating_sub(1));
         if super::state_egui::keep(&key, &v) { return Ok(obj(vec![("mem", s(&key))])); }
     }
     Ok(obj(vec![("value", v)]))
@@ -340,12 +354,12 @@ fn use_context(ctx: &V) -> V {
     let id = context_id(ctx);
     let (at, v) = CONTEXTS.with(|c| { let c = c.borrow(); c.iter().enumerate().rev().find(|(_, (i, _))| Some(*i) == id).map(|(k, (_, v))| (Some(k), v.clone())) }).unwrap_or_else(|| (None, field(ctx, "_default")));
     // a subtree being recorded depends on a context its own providers don't give
-    CTX_READS.with(|r| for (depth, reads) in r.borrow_mut().iter_mut() { if at.map_or(true, |k| k < *depth) { reads.push((id.unwrap_or(u32::MAX), v.clone())); } });
+    CTX_READS.with(|r| { let mut r = r.borrow_mut(); let n = r.len(); for (i, (depth, reads, own)) in r.iter_mut().enumerate() { if at.map_or(true, |k| k < *depth) { reads.push((id.unwrap_or(u32::MAX), v.clone())); if i + 1 == n { own.push((id.unwrap_or(u32::MAX), v.clone())); } } } });
     if at.is_none() { if let Some(i) = id { DEFAULTS.with(|d| { d.borrow_mut().entry(i).or_insert_with(|| v.clone()); }); } }
     if crate::adapters::reads::active() { crate::adapters::reads::root(id.unwrap_or(u32::MAX), at, &v); }
     v
 }
-thread_local! { static CTX_READS: RefCell<Vec<(usize, Vec<(u32, V)>)>> = const { RefCell::new(Vec::new()) }; }
+thread_local! { static CTX_READS: RefCell<Vec<(usize, Vec<(u32, V)>, Vec<(u32, V)>)>> = const { RefCell::new(Vec::new()) }; }
 fn context_now(id: u32) -> Option<V> { CONTEXTS.with(|c| c.borrow().iter().rev().find(|(i, _)| *i == id).map(|(_, v)| v.clone())).or_else(|| DEFAULTS.with(|d| d.borrow().get(&id).cloned())) }
 thread_local! { static DEFAULTS: RefCell<crate::adapters::reads::FxMap<u32, V>> = RefCell::new(Default::default()); }
 trait UndefV { fn is_undefined_v(&self) -> bool; }
@@ -378,13 +392,15 @@ pub(crate) struct Leaf {
     parents: Vec<usize>,
     index: usize,
 }
-pub(crate) type Leaves = crate::adapters::reads::FxMap<String, Leaf>;
+pub(crate) type Leaves = crate::adapters::reads::FxMap<Place, Leaf>;
 #[derive(Default)]
 struct Track {
     /// single-node patches (leaves) are tracked: off under an error boundary, whose catch a patched leaf would skip.
     /// Subtree reuse stays on there: a reused subtree renders nothing, so it can't throw past the boundary.
     enabled: bool,
     parents: Vec<usize>,
+    /// where the nodes being made now go: the index of each open host tag in its level (kept whether or not leaves are)
+    at: Vec<usize>,
     boundaries: usize,
     ambiguous: bool,
     leaves: Leaves,
@@ -393,18 +409,18 @@ struct Track {
 }
 
 impl Track {
-    fn seen(&mut self, path: &str) {
-        if !SEEN.with(|s| s.borrow_mut().insert(path_hash(path))) {
+    fn seen(&mut self, path: &Place) {
+        if !SEEN.with(|s| s.borrow_mut().insert(path.serial())) {
             self.ambiguous = true;
         }
     }
 
-    fn output(&mut self, ty: &V, props: &V, rf: &V, path: &str, child: V, out: &mut Vec<Node>) -> Result<(), V> {
+    fn output(&mut self, ty: &V, props: &V, rf: &V, path: &Place, child: V, out: &mut Vec<Node>) -> Result<(), V> {
         let (start, epoch) = (out.len(), self.boundaries);
         render_node(&child, path, out, self)?;
         if self.enabled && self.boundaries == epoch && out.len() == start + 1
             && SLOTS.with(|m| m.borrow().contains_key(path)) {
-            self.leaves.insert(path.to_owned(), Leaf {
+            self.leaves.insert(path.clone(), Leaf {
                 ty: ty.clone(), props: props.clone(), rf: rf.clone(), memo: None,
                 contexts: CONTEXTS.with(|c| c.borrow().clone()),
                 parents: self.parents.clone(), index: start,
@@ -414,7 +430,7 @@ impl Track {
     }
 }
 
-fn render_node(v: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
+fn render_node(v: &V, path: &Place, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
     match v {
         V::Undef | V::Null | V::Bool(_) => Ok(()),
         V::Str(t) => { out.push(Node::Text(t.to_string())); Ok(()) }
@@ -424,23 +440,23 @@ fn render_node(v: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Res
             // Keep the snapshot so callbacks may mutate the source array. Only the
             // path prefix is shared between siblings, never their state or output.
             let xs = xs.borrow().clone();
-            let mut child = String::with_capacity(path.len() + 16);
-            child.push_str(path);
+            let mut seg = String::with_capacity(16);
             for (i, x) in xs.iter().enumerate() {
-                child.truncate(path.len());
+                seg.clear();
                 match field(x, "key") {
-                    V::Str(k) => { child.push_str("/k"); child.push_str(&k); }
-                    _ => write!(child, "/i{i}").expect("writing to String"),
+                    V::Str(k) => { seg.push('k'); seg.push_str(&k); }
+                    _ => write!(seg, "i{i}").expect("writing to String"),
                 }
-                render_node(x, &child, out, track)?;
+                render_node(x, &path.child(b'/', &seg), out, track)?;
             }
             Ok(())
         }
         _ if tag_of(v).as_deref() == Some(ELEMENT) => {
             let (ty, props) = (field(v, "type"), field(v, "props"));
             let here = match &ty {
-                V::Str(tag) => format!("{path}:{tag}"),
-                _ => format!("{}:{}", path, type_name(&ty)),
+                V::Str(tag) => path.child(b':', tag),
+                V::Func(f) if matches!(&**f, Func::Proc { name, .. } if !name.is_empty()) => { let Func::Proc { name, .. } = &**f else { unreachable!() }; path.child(b':', name) }
+                _ => path.child(b':', &type_name(&ty)),
             };
             render_type(&ty, &props, &field(v, "ref"), &here, out, track)
         }
@@ -451,9 +467,9 @@ fn render_node(v: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Res
 }
 /// a host element as a ref sees it: one per place, kept across renders; append(child) keeps the child
 #[cfg(feature = "code-editor")]
-fn host_element(here: &str, tag: &str) -> V {
-    thread_local! { static ELEMENTS: RefCell<crate::adapters::reads::FxMap<String, V>> = RefCell::new(Default::default()); }
-    ELEMENTS.with(|m| m.borrow_mut().entry(here.to_string()).or_insert_with(|| {
+fn host_element(here: &Place, tag: &str) -> V {
+    thread_local! { static ELEMENTS: RefCell<crate::adapters::reads::FxMap<Place, V>> = RefCell::new(Default::default()); }
+    ELEMENTS.with(|m| m.borrow_mut().entry(here.clone()).or_insert_with(|| {
         let kids = Rc::new(crate::rt::Marked::new(Vec::new()));
         let k2 = kids.clone();
         obj(vec![("tagName", s(&tag.to_uppercase())), ("__children", V::Arr(kids)), ("append", native(move |a| { k2.borrow_mut().extend(a.iter().cloned()); Ok(V::Undef) }))])
@@ -480,7 +496,20 @@ fn equal_props(a: &V, b: &V) -> bool {
 
 /// Reuse a memo component's whole subtree when React would skip it: same memo, same props by its compare, same
 /// contexts, and no state changed at or under its place since it rendered (React.memo semantics, any subtree size).
-pub(crate) struct Sub { memo: V, ty: V, props: V, contexts: Vec<(u32, V)>, reads: Vec<crate::adapters::reads::Read>, nodes: Vec<Node>, children: crate::adapters::reads::FxMap<String, Sub> }
+/// `own` and `own_contexts`: what the component read itself, outside the subtrees recorded inside it (`children`); `at`:
+/// where its nodes stand in the output of the subtree recorded around it (the index path through host tags, then the
+/// first index) and how many there are; `inner`: the contexts provided between that subtree and it; `alone`: it can
+/// render again by itself inside that subtree (no class component, StrictMode or hidden Activity between)
+pub(crate) struct Sub {
+    memo: V, ty: V, props: V, contexts: Vec<(u32, V)>, reads: Vec<crate::adapters::reads::Read>, nodes: Vec<Node>,
+    children: crate::adapters::reads::FxMap<Place, Sub>,
+    own: Vec<crate::adapters::reads::Read>, own_contexts: Vec<(u32, V)>,
+    at: Vec<usize>, len: usize, inner: Vec<(u32, V)>, alone: bool,
+}
+/// where a subtree recorded now starts: the position stack's depth, its first index there, the contexts' depth and the
+/// count of class components, StrictModes and hidden Activities open around it
+#[derive(Clone, Copy)]
+struct Base { at: usize, start: usize, ctx: usize, fence: usize }
 fn follow(v: &V, k: &V) -> V { if crate::adapters::immutable::is_imm(v) { crate::adapters::immutable::get(v, k, &V::Undef).unwrap_or(V::Undef) } else { property(v, k).unwrap_or(V::Undef) } }
 fn same_answer(a: &V, b: &V) -> bool {
     // the same object, array, function or text by pointer: the same answer, with no deeper look
@@ -494,7 +523,22 @@ fn same_answer(a: &V, b: &V) -> bool {
     }
     // two closures of the same code over the same captured values act the same (a value remade by a re-render)
     if let (V::Func(x), V::Func(y)) = (a, b) { if let (Func::Proc { f: f1, bound: b1, method: m1, .. }, Func::Proc { f: f2, bound: b2, method: m2, .. }) = (&**x, &**y) { return Rc::ptr_eq(x, y) || (*f1 as usize == *f2 as usize && m1 == m2 && b1.len() == b2.len() && b1.iter().zip(b2).all(|(p, q)| same_answer(p, q))); } }
-    if crate::adapters::immutable::is_imm(a) || crate::adapters::immutable::is_imm(b) { crate::adapters::immutable::is(a, b) } else { same_value(a, b) } }
+    if crate::adapters::immutable::is_imm(a) || crate::adapters::immutable::is_imm(b) { same_settled(a, b) } else { same_value(a, b) } }
+thread_local! {
+    /// answers of Immutable.is on two collections that can no longer change, for the render pass: many parts get the same
+    /// two values (a schema remade by a render) and the deep compare would run once per part. Each entry holds both
+    /// values, so neither address is reused while the answer stands; cleared when a pass begins.
+    static SETTLED_SAME: RefCell<crate::adapters::reads::FxMap<(usize, usize), (V, V, bool)>> = RefCell::new(Default::default());
+}
+fn same_settled(a: &V, b: &V) -> bool {
+    use crate::adapters::immutable::{is, settled};
+    let (Some(p), Some(q)) = (crate::adapters::reads::addr(a), crate::adapters::reads::addr(b)) else { return is(a, b) };
+    if p == q || !settled(a) || !settled(b) { return is(a, b); }
+    if let Some(r) = SETTLED_SAME.with(|m| m.borrow().get(&(p, q)).map(|e| e.2)) { return r; }
+    let r = is(a, b);
+    SETTLED_SAME.with(|m| m.borrow_mut().insert((p, q), (a.clone(), b.clone(), r)));
+    r
+}
 /// two plain objects with the same own keys holding the same answers (a context value rebuilt from unchanged parts)
 fn shallow_same(a: &V, b: &V) -> bool {
     let (V::Obj(x), V::Obj(y)) = (a, b) else { return false };
@@ -503,43 +547,72 @@ fn shallow_same(a: &V, b: &V) -> bool {
     x.keys.len() == y.keys.len() && x.keys.iter().zip(&y.keys).zip(x.vals.iter().zip(&y.vals)).all(|((p, q), (u, w))| p == q && same_answer(u, w))
 }
 /// every context the subtree read from outside still answers the same along every path it read
-fn reads_hold(sub: &Sub) -> bool {
-    let roots: crate::adapters::reads::FxSet<u32> = sub.reads.iter().map(|r| r.root).collect();
+fn reads_hold(sub: &Sub) -> bool { holds(&sub.reads, &sub.contexts) }
+fn holds(reads: &[crate::adapters::reads::Read], contexts: &[(u32, V)]) -> bool { holds_with(reads, contexts, None) }
+/// values along read paths, by the path, while one set of providers stands: sibling subtrees that read through the
+/// same parts of a context (a store's values, then one key each) follow the shared part once
+type Along = crate::adapters::reads::FxMap<u64, (Rc<crate::adapters::reads::Step>, V)>;
+fn same_path(a: &crate::adapters::reads::Step, b: &crate::adapters::reads::Step) -> bool {
+    let (mut a, mut b) = (Some(a), Some(b));
+    while let (Some(x), Some(y)) = (a, b) {
+        if std::ptr::eq(x, y) { return true; }
+        if x.root != y.root || x.len != y.len || x.hash != y.hash || !same_value(&x.key, &y.key) { return false; }
+        a = x.parent.as_deref(); b = y.parent.as_deref();
+    }
+    a.is_none() && b.is_none()
+}
+fn value_along(step: &Rc<crate::adapters::reads::Step>, along: &mut Option<&mut Along>) -> Option<V> {
+    let Some(parent) = step.parent.as_ref() else { return context_now(step.root) };
+    if let Some(m) = along.as_deref() { if let Some((s, v)) = m.get(&step.hash) { if same_path(s, step) { return Some(v.clone()); } } }
+    let v = follow(&value_along(parent, along)?, &step.key);
+    if let Some(m) = along.as_deref_mut() { m.insert(step.hash, (step.clone(), v.clone())); }
+    Some(v)
+}
+fn holds_with(reads: &[crate::adapters::reads::Read], contexts: &[(u32, V)], mut along: Option<&mut Along>) -> bool {
     // a context read with no tracked path (used whole) must be the same value
-    for (i, x) in &sub.contexts {
-        if roots.contains(i) { continue; }
+    let roots: Option<crate::adapters::reads::FxSet<u32>> = (contexts.len() * reads.len() > 64).then(|| reads.iter().map(|r| r.root).collect());
+    for (i, x) in contexts {
+        if roots.as_ref().map_or_else(|| reads.iter().any(|r| r.root == *i), |s| s.contains(i)) { continue; }
         match context_now(*i) { Some(y) if same_value(x, &y) || shallow_same(x, &y) => {}, None if *i == u32::MAX => {}, _ => return false }
     }
-    for r in &sub.reads {
-        let Some(mut v) = context_now(r.root) else { return false };
-        for k in &r.path() { v = follow(&v, k); }
-        if !same_answer(&v, &r.answer) { return false; }
-    }
-    true
+    // the paths are read again only to compare: those reads are not the work around's own (reads.rs untracked)
+    crate::adapters::reads::untracked(|| {
+        for r in reads {
+            let Some(v) = value_along(&r.step, &mut along) else { return false };
+            if !same_answer(&v, &r.answer) { return false; }
+        }
+        true
+    })
 }
 thread_local! {
-    static SUBS: RefCell<crate::adapters::reads::FxMap<String, Sub>> = RefCell::new(Default::default());
-    static OLD_SUBS: RefCell<crate::adapters::reads::FxMap<String, Sub>> = RefCell::new(Default::default());
-    static CHANGED: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
-    static CHANGED_NOW: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    static SUBS: RefCell<crate::adapters::reads::FxMap<Place, Sub>> = RefCell::new(Default::default());
+    static OLD_SUBS: RefCell<crate::adapters::reads::FxMap<Place, Sub>> = RefCell::new(Default::default());
+    static CHANGED: RefCell<Vec<Place>> = const { RefCell::new(Vec::new()) };
+    static CHANGED_NOW: RefCell<Vec<Place>> = const { RefCell::new(Vec::new()) };
     static ALL_CHANGED: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
     static ALL_NOW: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
     // the subtrees recorded inside each subtree being recorded now (innermost last); outside any, they go to SUBS
-    static OPEN: RefCell<Vec<crate::adapters::reads::FxMap<String, Sub>>> = const { RefCell::new(Vec::new()) };
+    static OPEN: RefCell<Vec<crate::adapters::reads::FxMap<Place, Sub>>> = const { RefCell::new(Vec::new()) };
     // subtrees reused this pass: every path under one counts as seen
-    static KEPT: RefCell<crate::adapters::reads::FxSet<String>> = RefCell::new(Default::default());
+    static KEPT: RefCell<crate::adapters::reads::FxSet<u64>> = RefCell::new(Default::default());
+    // subtrees rendered again inside a kept one this pass (what was under them and is gone now is swept)
+    static OPENED: RefCell<crate::adapters::reads::FxSet<u64>> = RefCell::new(Default::default());
+    // where each subtree being recorded now starts (innermost last), as OPEN
+    static BASES: RefCell<Vec<Base>> = const { RefCell::new(Vec::new()) };
+    // class components, StrictModes and hidden Activities open now
+    static FENCE: Cell<usize> = const { Cell::new(0) };
 }
-fn inside_or_at(p: &str, q: &str) -> bool { q == p || (q.len() > p.len() && q.starts_with(p) && matches!(q.as_bytes()[p.len()], b'/' | b':')) }
+fn inside_or_at(p: &Place, q: &Place) -> bool { p.inside_or_at(q) }
 /// a full pass starts: what changed since the last one decides which subtrees may be reused in it
 /// a subtree recorded or reused this pass: kept inside the subtree being recorded around it, else at the top
-fn keep_sub(path: &str, sub: Sub) {
+fn keep_sub(path: &Place, sub: Sub) {
     let sub = Some(sub);
-    let rest = OPEN.with(|o| { let mut o = o.borrow_mut(); match o.last_mut() { Some(m) => { m.insert(path.to_owned(), sub.unwrap()); None } None => sub } });
-    if let Some(sub) = rest { SUBS.with(|s| s.borrow_mut().insert(path.to_owned(), sub)); }
+    let rest = OPEN.with(|o| { let mut o = o.borrow_mut(); match o.last_mut() { Some(m) => { m.insert(path.clone(), sub.unwrap()); None } None => sub } });
+    if let Some(sub) = rest { SUBS.with(|s| s.borrow_mut().insert(path.clone(), sub)); }
 }
 /// subtrees recorded under a path whose render failed: their nodes were discarded, so they are not reused
-fn drop_subs_under(path: &str) {
-    let gone = |m: &mut crate::adapters::reads::FxMap<String, Sub>| m.retain(|k, _| !inside_or_at(path, k));
+fn drop_subs_under(path: &Place) {
+    let gone = |m: &mut crate::adapters::reads::FxMap<Place, Sub>| m.retain(|k, _| !inside_or_at(path, k));
     OPEN.with(|o| { if let Some(m) = o.borrow_mut().last_mut() { gone(m) } });
     SUBS.with(|s| gone(&mut s.borrow_mut()));
 }
@@ -549,7 +622,7 @@ fn subs_begin() {
     CHANGED.with(|c| CHANGED_NOW.with(|n| *n.borrow_mut() = std::mem::take(&mut *c.borrow_mut())));
     ALL_NOW.with(|a| a.set(ALL_CHANGED.with(|c| c.replace(false))));
 }
-fn render_memo(wrapper: &V, props: &V, rf: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
+fn render_memo(wrapper: &V, props: &V, rf: &V, path: &Place, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
     let ty = field(wrapper, "type");
     let compare = field(wrapper, "compare");
     render_reusable(wrapper, ty, compare, props, rf, path, out, track)
@@ -558,39 +631,181 @@ thread_local! { static DIRECT: Cell<bool> = const { Cell::new(false) }; }
 /// a function component is pure (React's rule): with the same props, the same reads and no state change inside, it
 /// renders the same, so it is reused like a memo with no compare. AO_PURE=0 turns this off.
 /// the element itself is a keyed item of a list (path .../k<key>:<Type>): where one change fans out to many siblings
-fn keyed_item(here: &str) -> bool { let seg = here.rsplit('/').next().unwrap_or(""); seg.starts_with('k') && seg.matches(':').count() == 1 }
+fn keyed_item(here: &Place) -> bool {
+    // the text after the place's last '/' is "k<key>:<Type>"; read off the places themselves when no key or name in
+    // reach holds a '/' or ':' (the text is built only then)
+    let clean = |s: &str| !s.contains(['/', ':']);
+    if here.sep() == b':' && clean(here.seg()) {
+        match here.parent() {
+            None => return false,
+            Some(item) if item.parent().is_none() => return false,
+            Some(item) if clean(item.seg()) => return item.sep() == b'/' && item.seg().starts_with('k'),
+            _ => {}
+        }
+    }
+    let text = here.text();
+    let seg = text.rsplit('/').next().unwrap_or(""); seg.starts_with('k') && seg.matches(':').count() == 1
+}
+/// the keys of its props a function component's render can depend on, where some key it reads never matters (the
+/// model's PARAM_KEYS, target-writing/param-keys.mjs): (true, keys) these only, (false, keys) all but these
+/// Reusing a part on this fact skips its body, so effects, refs and logs in it don't run again: the same assumption as
+/// pure reuse, React's rule that a render is pure. It adds none of its own.
+fn param_fact(ty: &V) -> Option<(bool, &'static [&'static str])> {
+    let V::Func(f) = ty else { return None };
+    let Func::Proc { f, .. } = &**f else { return None };
+    let at = *f as usize;
+    thread_local! { static KNOWN: RefCell<crate::adapters::reads::FxMap<usize, Option<(bool, &'static [&'static str])>>> = RefCell::new(Default::default()); }
+    if let Some(k) = KNOWN.with(|k| k.borrow().get(&at).copied()) { return k; }
+    let k = crate::model::param_keys(at);
+    KNOWN.with(|m| m.borrow_mut().insert(at, k));
+    k
+}
+/// props equal on the keys a render can depend on (param_fact)
+fn equal_on(a: &V, b: &V, only: bool, keys: &[&str]) -> bool {
+    let (V::Obj(a), V::Obj(b)) = (a, b) else { return false };
+    if Rc::ptr_eq(a, b) { return true; }
+    let (a, b) = (a.borrow(), b.borrow());
+    if only { return keys.iter().all(|k| match (a.get(k), b.get(k)) { (Some(x), Some(y)) => same_value(&x, &y), (None, None) => true, _ => false }); }
+    let counted = |o: &Obj| o.keys.iter().filter(|k| !keys.contains(&&***k)).count();
+    counted(&a) == counted(&b) && a.keys.iter().zip(&a.vals).filter(|(k, _)| !keys.contains(&&***k)).all(|(k, x)| b.get(k).is_some_and(|y| same_value(x, &y)))
+}
 fn pure_on() -> bool { thread_local! { static ON: bool = std::env::var("AO_PURE").map_or(true, |v| v != "0"); } ON.with(|o| *o) }
-fn render_reusable(wrapper: &V, ty: V, compare: V, props: &V, rf: &V, path: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
+fn descend_on() -> bool { thread_local! { static ON: bool = std::env::var("AO_DESCEND").map_or(true, |v| v != "0"); } ON.with(|o| *o) }
+/// where a subtree starting now at `start` stands in the subtree recorded around it, the contexts provided between,
+/// and whether it can render again by itself there
+fn place_in_parent(track: &Track, start: usize) -> (Vec<usize>, Vec<(u32, V)>, bool) {
+    let Some(b) = BASES.with(|b| b.borrow().last().copied()) else { return (vec![], vec![], false) };
+    let mut at = Vec::with_capacity(track.at.len() + 1 - b.at.min(track.at.len()));
+    if track.at.len() > b.at && track.at[b.at] >= b.start {
+        at.push(track.at[b.at] - b.start); at.extend_from_slice(&track.at[b.at + 1..]); at.push(start);
+    } else if track.at.len() == b.at && start >= b.start { at.push(start - b.start); }
+    else { return (vec![], vec![], false) }
+    let (inner, ok) = CONTEXTS.with(|c| { let c = c.borrow(); if c.len() >= b.ctx { (c[b.ctx..].to_vec(), true) } else { (vec![], false) } });
+    (at, inner, ok && FENCE.with(|f| f.get()) == b.fence)
+}
+fn compare_of(memo: &V) -> V { if tag_of(memo).as_deref() == Some("ao.memo") { field(memo, "compare") } else { V::Null } }
+/// the nodes at `at` (index path, then first index) in `nodes`, `len` of them, replaced by `with`
+fn splice_at(nodes: &mut Vec<Node>, at: &[usize], len: usize, with: Vec<Node>) -> Result<(), V> {
+    let Some((&first, path)) = at.split_last() else { return Err(type_error("Invalid subtree place")) };
+    let mut level = nodes;
+    for &i in path {
+        let Some(Node::Tag { kids, .. }) = level.get_mut(i) else { return Err(type_error("Invalid subtree parent")) };
+        level = kids;
+    }
+    if first + len > level.len() { return Err(type_error("Invalid subtree range")); }
+    level.splice(first..first + len, with);
+    Ok(())
+}
+/// a subtree whose own inputs hold, kept as it was, with only the subtrees inside it whose inputs changed rendered again
+/// at their places (React: a component that bails out still renders the context readers inside it). None: it can't be
+/// done here (a changed part can't render by itself), and the subtree renders again whole.
+fn descend(old: &mut Option<Sub>, wrapper: &V, ty: &V, props: &V, path: &Place, out: &mut Vec<Node>, track: &mut Track) -> Result<bool, V> {
+    let Some(sub) = old.as_ref() else { return Ok(false) };
+    if sub.children.is_empty() { return Ok(false); }
+    let changed: Vec<Place> = CHANGED_NOW.with(|c| c.borrow().iter().filter(|q| path.inside_or_at(q)).cloned().collect());
+    // a change at this component or in a part of it no inner subtree holds: it renders again whole
+    if changed.iter().any(|q| !sub.children.keys().any(|k| k.inside_or_at(q))) { return Ok(false); }
+    if !holds(&sub.own, &sub.own_contexts) { return Ok(false); }
+    let depth = CONTEXTS.with(|c| c.borrow().len());
+    let with_inner = |inner: &[(u32, V)], f: &mut dyn FnMut() -> bool| -> bool {
+        let saved = CONTEXTS.with(|c| { let mut c = c.borrow_mut(); let saved = c.split_off(depth); c.extend_from_slice(inner); saved });
+        let r = f();
+        CONTEXTS.with(|c| { let mut c = c.borrow_mut(); c.truncate(depth); c.extend(saved); });
+        r
+    };
+    let mut again: Vec<Place> = vec![];
+    let mut along = Along::default();
+    for (k, c) in &sub.children {
+        let hit = changed.iter().any(|q| k.inside_or_at(q))
+            || !(if c.inner.is_empty() { holds_with(&c.reads, &c.contexts, Some(&mut along)) } else { with_inner(&c.inner, &mut || reads_hold(c)) });
+        if hit { if !c.alone || c.at.is_empty() { return Ok(false); } again.push(k.clone()); }
+    }
+    let Some(mut sub) = old.take() else { return Ok(false) };
+    // in the order they stand, as a render would reach them
+    again.sort_by(|a, b| sub.children[a].at.cmp(&sub.children[b].at));
+    let mut nodes = std::mem::take(&mut sub.nodes);
+    let mut kids = std::mem::take(&mut sub.children);
+    for k in &again {
+        let Some(c) = kids.remove(k) else { continue };
+        let (at, len, inner, alone) = (c.at.clone(), c.len, c.inner.clone(), c.alone);
+        let (memo, cty, cprops) = (c.memo.clone(), c.ty.clone(), c.props.clone());
+        OLD_SUBS.with(|o| o.borrow_mut().insert(k.clone(), c));
+        let saved = CONTEXTS.with(|x| { let mut x = x.borrow_mut(); let saved = x.split_off(depth); x.extend_from_slice(&inner); saved });
+        OPEN.with(|o| o.borrow_mut().push(Default::default()));
+        BASES.with(|b| b.borrow_mut().push(Base { at: track.at.len(), start: 0, ctx: depth, fence: FENCE.with(|f| f.get()) }));
+        REAL.with(|r| r.borrow_mut().push(true));
+        let mut made = vec![];
+        let r = render_reusable(&memo, cty, compare_of(&memo), &cprops, &V::Null, k, &mut made, track);
+        REAL.with(|r| r.borrow_mut().pop());
+        BASES.with(|b| b.borrow_mut().pop());
+        let mut fresh = OPEN.with(|o| o.borrow_mut().pop().unwrap_or_default());
+        CONTEXTS.with(|x| { let mut x = x.borrow_mut(); x.truncate(depth); x.extend(saved); });
+        r?;
+        OPENED.with(|o| o.borrow_mut().insert(k.serial()));
+        let n = made.len();
+        splice_at(&mut nodes, &at, len, made)?;
+        // the parts after it on the same level move by the change in its node count
+        if n != len {
+            let d = at.len() - 1;
+            for other in kids.values_mut() {
+                if other.at.len() > d && other.at[..d] == at[..d] && other.at[d] >= at[d] + len { other.at[d] = other.at[d] + n - len; }
+            }
+        }
+        let mut c = fresh.remove(k).ok_or_else(|| type_error("Invalid subtree record"))?;
+        c.at = at; c.len = n; c.inner = inner; c.alone = alone;
+        kids.insert(k.clone(), c);
+    }
+    // what the kept parts read, the work around depends on too (the parts rendered again recorded theirs as they ran)
+    crate::adapters::reads::replay(&sub.own);
+    for (k, c) in &kids { if !again.contains(k) { crate::adapters::reads::replay(&c.reads); } }
+    // each path and each context once (siblings read the same ones)
+    let (mut reads, mut contexts) = (sub.own.clone(), sub.own_contexts.clone());
+    let mut seen: crate::adapters::reads::FxSet<(u32, u64)> = reads.iter().map(|r| (r.root, r.step.hash)).collect();
+    for c in kids.values() {
+        for r in &c.reads { if seen.insert((r.root, r.step.hash)) { reads.push(r.clone()); } }
+        for x in &c.contexts { if !contexts.iter().any(|y| y.0 == x.0) { contexts.push(x.clone()); } }
+    }
+    if SEEN.with(|s| s.borrow().contains(&path.serial())) { track.ambiguous = true; }
+    KEPT.with(|k| k.borrow_mut().insert(path.serial()));
+    track.ambiguous = true;
+    let (at, inner, alone) = place_in_parent(track, out.len());
+    out.extend(nodes.iter().cloned());
+    keep_sub(path, Sub { memo: wrapper.clone(), ty: ty.clone(), props: props.clone(), contexts, reads, len: nodes.len(), nodes, children: kids, own: sub.own, own_contexts: sub.own_contexts, at, inner, alone });
+    Ok(true)
+}
+fn render_reusable(wrapper: &V, ty: V, compare: V, props: &V, rf: &V, path: &Place, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
     if !matches!(ty, V::Func(_)) || !matches!(rf, V::Null | V::Undef) {
         return render_type(&ty, props, rf, path, out, track);
     }
     if !ALL_NOW.with(|a| a.get()) {
-        if let Some(old) = OLD_SUBS.with(|o| o.borrow_mut().remove(path)) {
+        let mut old = OLD_SUBS.with(|o| o.borrow_mut().remove(path));
+        if let Some(o) = old.as_ref() {
             let changed = CHANGED_NOW.with(|c| c.borrow().iter().any(|q| inside_or_at(path, q)));
-            let same_context = reads_hold(&old);
-            if !changed && same_context && same_value(&old.memo, wrapper) && same_value(&old.ty, &ty) {
+            let same_context = !changed && reads_hold(o);
+            if same_value(&o.memo, wrapper) && same_value(&o.ty, &ty) && (same_context || descend_on()) {
                 // the same props, value for value: a pure compare can only say equal, so it isn't called
-                let equal = shallow_same(&old.props, props) || match compare.clone() {
-                    f @ V::Func(_) => truthy(&call(&f, &[old.props.clone(), props.clone()])?),
-                    V::Null | V::Undef => equal_props(&old.props, props),
+                let equal = shallow_same(&o.props, props) || match compare.clone() {
+                    f @ V::Func(_) => truthy(&call(&f, &[o.props.clone(), props.clone()])?),
+                    V::Null | V::Undef => match param_fact(&ty) { Some((only, keys)) => equal_on(&o.props, props, only, keys), None => equal_props(&o.props, props) },
                     _ => false,
                 };
-                if equal {
+                if equal && same_context {
+                    let old = old.take().unwrap();
                     // its paths count as seen, and as rendered for any recording around it; its inner subtrees stay reusable
-                    if SEEN.with(|s| s.borrow().contains(&path_hash(path))) { track.ambiguous = true; }
-                    KEPT.with(|k| k.borrow_mut().insert(path.to_owned()));
+                    if SEEN.with(|s| s.borrow().contains(&path.serial())) { track.ambiguous = true; }
+                    KEPT.with(|k| k.borrow_mut().insert(path.serial()));
                     // positions inside a reused subtree are not tracked: no single-node patches there this frame
                     track.ambiguous = true;
                     crate::adapters::reads::replay(&old.reads);
+                    let (at, inner, alone) = place_in_parent(track, out.len());
                     out.extend(old.nodes.iter().cloned());
-                    keep_sub(path, Sub { props: props.clone(), ..old });
+                    keep_sub(path, Sub { props: props.clone(), at, inner, alone, ..old });
                     return Ok(());
                 }
-                OLD_SUBS.with(|o| o.borrow_mut().extend(old.children));
-            } else {
-                OLD_SUBS.with(|o| o.borrow_mut().extend(old.children));
+                if equal && descend(&mut old, wrapper, &ty, props, path, out, track)? { return Ok(()); }
             }
         }
+        if let Some(old) = old { OLD_SUBS.with(|o| o.borrow_mut().extend(old.children)); }
     }
     let leaves_on = track.enabled;
     if let Some((nodes, previous)) = track.previous.as_mut().filter(|_| leaves_on) {
@@ -618,23 +833,30 @@ fn render_reusable(wrapper: &V, ty: V, compare: V, props: &V, rf: &V, path: &str
                     old.index = out.len();
                     out.push(std::mem::replace(node, Node::Text(String::new())));
                     track.seen(path);
-                    track.leaves.insert(path.to_owned(), old);
+                    track.leaves.insert(path.clone(), old);
                     return Ok(());
                 }
             }
         }
     }
     let (start, epoch) = (out.len(), track.boundaries);
-    OPEN.with(|o| o.borrow_mut().push(Default::default())); CTX_READS.with(|r| { let d = CONTEXTS.with(|c| c.borrow().len()); r.borrow_mut().push((d, vec![])) }); crate::adapters::reads::begin(CONTEXTS.with(|c| c.borrow().len()));
+    let (at, inner, alone) = place_in_parent(track, start);
+    let depth = CONTEXTS.with(|c| c.borrow().len());
+    OPEN.with(|o| o.borrow_mut().push(Default::default())); CTX_READS.with(|r| r.borrow_mut().push((depth, vec![], vec![]))); crate::adapters::reads::begin(depth);
+    BASES.with(|b| b.borrow_mut().push(Base { at: track.at.len(), start, ctx: depth, fence: FENCE.with(|f| f.get()) }));
     DIRECT.with(|d| d.set(true));
     let rendered = render_type(&ty, props, rf, path, out, track);
-    let reads = crate::adapters::reads::end();
+    BASES.with(|b| b.borrow_mut().pop());
+    let (reads, own) = crate::adapters::reads::end_split();
     let children = OPEN.with(|o| o.borrow_mut().pop().unwrap_or_default());
-    let ctx_now = CTX_READS.with(|r| r.borrow_mut().pop().map(|x| x.1).unwrap_or_default());
+    let (mut ctx_now, mut own_contexts) = CTX_READS.with(|r| r.borrow_mut().pop().map(|x| (x.1, x.2)).unwrap_or_default());
+    // a context read again is the same one (the provider outside the subtree that gives it can't change mid-render)
+    let once = |xs: &mut Vec<(u32, V)>| { let mut ids: Vec<u32> = Vec::with_capacity(xs.len()); xs.retain(|x| if ids.contains(&x.0) { false } else { ids.push(x.0); true }); };
+    once(&mut ctx_now); once(&mut own_contexts);
     rendered?;
-    keep_sub(path, Sub { memo: wrapper.clone(), ty: ty.clone(), props: props.clone(), contexts: ctx_now, reads, nodes: out[start..].to_vec(), children });
+    keep_sub(path, Sub { memo: wrapper.clone(), ty: ty.clone(), props: props.clone(), contexts: ctx_now, reads, nodes: out[start..].to_vec(), children, own, own_contexts, at, len: out.len() - start, inner, alone });
     if track.enabled && track.boundaries == epoch + 1 && out.len() == start + 1 {
-        track.leaves.insert(path.to_owned(), Leaf {
+        track.leaves.insert(path.clone(), Leaf {
             ty, props: props.clone(), rf: rf.clone(), memo: Some(wrapper.clone()),
             contexts: CONTEXTS.with(|c| c.borrow().clone()),
             parents: track.parents.clone(), index: start,
@@ -645,12 +867,12 @@ fn render_reusable(wrapper: &V, ty: V, compare: V, props: &V, rf: &V, path: &str
 
 /// a function component at its place, then what it renders: rendered as React would in this pass (new, updated, or under
 /// a parent that rendered) it renders into its other copy, which stands after (LANES)
-fn component(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track: &mut Track, f: impl Fn() -> R) -> Result<(), V> {
+fn component(ty: &V, props: &V, rf: &V, here: &Place, out: &mut Vec<Node>, track: &mut Track, f: impl Fn() -> R) -> Result<(), V> {
     track.seen(here);
     let parent = REAL.with(|r| r.borrow().last().copied().unwrap_or(false));
     let real = LANES.with(|l| {
         let mut l = l.borrow_mut();
-        match l.get_mut(here) { None => { l.insert(here.to_string(), (false, None)); true } Some(e) => { let real = e.0 || parent; if real { *e = (false, Some(e.0)); } real } }
+        match l.get_mut(here) { None => { l.insert(here.clone(), (false, None)); true } Some(e) => { let real = e.0 || parent; if real { *e = (false, Some(e.0)); } real } }
     });
     REAL.with(|r| r.borrow_mut().push(real));
     let r = render_hooks(here, f).and_then(|child| track.output(ty, props, rf, here, child, out));
@@ -659,44 +881,52 @@ fn component(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track: 
 }
 /// one function component's render at its place: its hooks by call order, rendered again at once while it queues
 /// updates on itself during its render (React's render-phase updates)
-fn render_hooks(here: &str, f: impl Fn() -> R) -> R {
+fn render_hooks(here: &Place, f: impl Fn() -> R) -> R {
     for _ in 0..25 {
         AGAIN.with(|a| a.set(false));
-        AT.with(|t| t.borrow_mut().push((here.to_string(), 0)));
+        AT.with(|t| t.borrow_mut().push((here.clone(), 0)));
         let r = f();
         AT.with(|t| t.borrow_mut().pop());
         if r.is_err() || !AGAIN.with(|a| a.get()) { return r; }
     }
     Err(error("Error", "Too many re-renders. React limits the number of renders to prevent an infinite loop."))
 }
-fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
+fn render_type(ty: &V, props: &V, rf: &V, here: &Place, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
     // A nested component or ref has its own lifetime. Its parent cannot be
     // replaced directly without reconciling that lifetime.
     if !matches!(ty, V::Str(_)) { track.boundaries += 1; }
     match ty {
         V::Str(t) if &**t == FRAGMENT => render_node(&field(props, "children"), here, out, track),
         V::Str(t) if &**t == STRICT => {
-            STRICT_AT.with(|p| p.borrow_mut().push(here.to_string()));
-            render_node(&field(props, "children"), here, out, track)
+            STRICT_AT.with(|p| p.borrow_mut().push(here.clone()));
+            FENCE.with(|f| f.set(f.get() + 1));
+            let r = render_node(&field(props, "children"), here, out, track);
+            FENCE.with(|f| f.set(f.get() - 1));
+            r
         }
         V::Str(t) if &**t == ACTIVITY => {
             if to_str(&field(props, "mode")).ok().as_deref() != Some("hidden") {
                 if WAS_HIDDEN.with(|w| w.borrow_mut().remove(here)) { drop_subs_under(here); }
                 return render_node(&field(props, "children"), here, out, track);
             }
-            WAS_HIDDEN.with(|w| w.borrow_mut().insert(here.to_string()));
+            WAS_HIDDEN.with(|w| w.borrow_mut().insert(here.clone()));
             // hidden: effects under it clean up once and wait (use_effect queues them again, run when shown)
             hide_effects_under(here)?;
-            HIDDEN_AT.with(|p| p.borrow_mut().push(here.to_string()));
+            HIDDEN_AT.with(|p| p.borrow_mut().push(here.clone()));
             let mut kids = vec![];
-            render_node(&field(props, "children"), here, &mut kids, track)?;
+            track.at.push(out.len()); FENCE.with(|f| f.set(f.get() + 1));
+            let r = render_node(&field(props, "children"), here, &mut kids, track);
+            track.at.pop(); FENCE.with(|f| f.set(f.get() - 1));
+            r?;
             out.push(Node::Tag { tag: HIDDEN.into(), props: vec![], kids: kids.into() });
             Ok(())
         }
         V::Str(t) => {
             let mut kids = vec![];
             if track.enabled { track.parents.push(out.len()); }
+            track.at.push(out.len());
             let result = render_node(&field(props, "children"), here, &mut kids, track);
+            track.at.pop();
             if track.enabled { track.parents.pop(); }
             result?;
             #[allow(unused_mut)]
@@ -714,13 +944,13 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track
                 track.boundaries += 1;
                 attach_ref(rf,here,t,&ps)?;
                 ps.push(("ref".into(),rf.clone()));
-                ps.push(("$$aoPlace".into(),s(here)));
+                ps.push(("$$aoPlace".into(),s(&here.text())));
             }
             out.push(Node::Tag { tag: t.to_string(), props: ps, kids: kids.into() }); Ok(())
         }
         // React 19 hands a function component its ref as a prop (MUI's components put it on their root element)
         V::Func(_) => {
-            if !DIRECT.with(|d| d.replace(false)) && pure_on() && matches!(rf, V::Null | V::Undef) && keyed_item(here) {
+            if !DIRECT.with(|d| d.replace(false)) && pure_on() && matches!(rf, V::Null | V::Undef) && (keyed_item(here) || param_fact(ty).is_some()) {
                 track.boundaries -= 1;
                 return render_reusable(ty, ty.clone(), V::Null, props, rf, here, out, track);
             }
@@ -740,41 +970,50 @@ fn render_type(ty: &V, props: &V, rf: &V, here: &str, out: &mut Vec<Node>, track
             _ if component_class(ty).is_some() => {
                 let c = component_class(ty).unwrap();
                 track.seen(here);
-                AT.with(|t| t.borrow_mut().push((here.to_string(), 0)));
-                let r = render_class(&c, props);
-                AT.with(|t| t.borrow_mut().pop());
-                let (inst, child) = r?;
-                let start = out.len();
-                // Keep error boundaries on the ordinary reconciliation path.
-                let enabled = track.enabled;
-                track.enabled = false;
-                let result = render_node(&child, here, out, track);
-                track.enabled = enabled;
-                match (result, crate::model::react_error_handler(c.id)) {
-                    (Err(err), Some(derive)) => {
-                        // Discard the partial subtree. A failure in the fallback belongs
-                        // to the next ancestor, never to this boundary.
-                        out.truncate(start);
-                        drop_subs_under(here);
-                        let patch = derive(&[], std::slice::from_ref(&err))?;
-                        let state = merge_maps(&arr(vec![field(&inst, "state"), patch]))?;
-                        put(&inst, &s("state"), state)?;
-                        let render = c.method("render").ok_or_else(|| type_error("missing boundary render"))?;
-                        let fallback = render(&[], std::slice::from_ref(&inst))?;
-                        track.enabled = false;
-                        let result = render_node(&fallback, here, out, track);
-                        track.enabled = enabled;
-                        result?;
-                        if let Some(caught) = c.method("componentDidCatch") {
-                            caught(&[], &[inst, err, obj(vec![("componentStack", s(here))])])?;
-                        }
-                        Ok(())
-                    }
-                    (other, _) => other,
-                }
+                FENCE.with(|f| f.set(f.get() + 1));
+                let r = render_class_component(&c, props, here, out, track);
+                FENCE.with(|f| f.set(f.get() - 1));
+                r
             }
             _ => Err(type_error(&format!("Element type is invalid: {} (under {})", if matches!(ty, V::Undef) { "undefined".to_string() } else { type_name(ty) }, here))),
         },
+    }
+}
+
+/// a class component at its place: its render, then what it renders; an error boundary's catch discards the partial
+/// subtree and renders its fallback
+fn render_class_component(c: &Rc<Class>, props: &V, here: &Place, out: &mut Vec<Node>, track: &mut Track) -> Result<(), V> {
+    AT.with(|t| t.borrow_mut().push((here.clone(), 0)));
+    let r = render_class(c, props);
+    AT.with(|t| t.borrow_mut().pop());
+    let (inst, child) = r?;
+    let start = out.len();
+    // Keep error boundaries on the ordinary reconciliation path.
+    let enabled = track.enabled;
+    track.enabled = false;
+    let result = render_node(&child, here, out, track);
+    track.enabled = enabled;
+    match (result, crate::model::react_error_handler(c.id)) {
+        (Err(err), Some(derive)) => {
+            // Discard the partial subtree. A failure in the fallback belongs
+            // to the next ancestor, never to this boundary.
+            out.truncate(start);
+            drop_subs_under(here);
+            let patch = derive(&[], std::slice::from_ref(&err))?;
+            let state = merge_maps(&arr(vec![field(&inst, "state"), patch]))?;
+            put(&inst, &s("state"), state)?;
+            let render = c.method("render").ok_or_else(|| type_error("missing boundary render"))?;
+            let fallback = render(&[], std::slice::from_ref(&inst))?;
+            track.enabled = false;
+            let result = render_node(&fallback, here, out, track);
+            track.enabled = enabled;
+            result?;
+            if let Some(caught) = c.method("componentDidCatch") {
+                caught(&[], &[inst, err, obj(vec![("componentStack", s(&here.text()))])])?;
+            }
+            Ok(())
+        }
+        (other, _) => other,
     }
 }
 
@@ -855,7 +1094,7 @@ pub(crate) fn render_mounted(root: &V, prior: Option<(Rc<Vec<Node>>, Leaves)>) -
 
 // Reuse the mounted sibling nodes in place. Only leaf owners are eligible,
 // so no prior descendant slots, effects or handles need to be removed.
-fn update_leaf(mut nodes: Vec<Node>, path: String, leaf: Leaf, track: &mut Track) -> Result<Vec<Node>, V> {
+fn update_leaf(mut nodes: Vec<Node>, path: Place, leaf: Leaf, track: &mut Track) -> Result<Vec<Node>, V> {
     let mut level = &mut nodes;
     for &i in &leaf.parents {
         let Some(Node::Tag { kids, .. }) = level.get_mut(i) else { return Err(type_error("Invalid mounted parent")); };
@@ -892,7 +1131,7 @@ fn update_leaf(mut nodes: Vec<Node>, path: String, leaf: Leaf, track: &mut Track
     Ok(nodes)
 }
 
-fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(Vec<Node>, String, Leaf)>) -> Result<Vec<Node>, V> {
+fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(Vec<Node>, Place, Leaf)>) -> Result<Vec<Node>, V> {
     // Markup and standalone renders share hook slots with egui. Invalidate
     // before running user code so a failed render cannot revive stale handlers.
     #[cfg(feature = "ui-egui")]
@@ -909,10 +1148,10 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
         } else {
             track.keep_labels = false;
             track.leaves.clear();
-            SEEN.with(|s| s.borrow_mut().clear()); KEPT.with(|k| k.borrow_mut().clear()); OPEN.with(|o| o.borrow_mut().clear());
+            SEEN.with(|s| s.borrow_mut().clear()); KEPT.with(|k| k.borrow_mut().clear()); OPENED.with(|k| k.borrow_mut().clear()); OPEN.with(|o| o.borrow_mut().clear()); BASES.with(|b| b.borrow_mut().clear()); SETTLED_SAME.with(|m| m.borrow_mut().clear());
             subs_begin();
             let mut out = vec![];
-            let r = render_node(root, "", &mut out, track).map(|_| out);
+            let r = render_node(root, &Place::root(), &mut out, track).map(|_| out);
                     r
         };
         track.previous = None;
@@ -922,28 +1161,19 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
             // a component no longer in the tree: its effects clean up and its slots go
             // Reuse the hash table capacity. Release every borrow before callbacks.
             let kept = KEPT.with(|k| std::mem::take(&mut *k.borrow_mut()));
+            let opened = OPENED.with(|k| std::mem::take(&mut *k.borrow_mut()));
             let (stale, gone) = SEEN.with(|s| {
                 let seen = s.borrow();
-                // a path is under a reused subtree when one of its prefixes (cut before a '/' or ':') is one
-                // rolling hash over each prefix: one pass per path (a reused subtree's own path is checked as a prefix too)
-                fn roll(h: u64, b: u8) -> u64 { (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3) }
-                let whole = |k: &str| k.bytes().fold(0xcbf2_9ce4_8422_2325u64, roll);
-                let kept_h: crate::adapters::reads::FxSet<u64> = kept.iter().map(|k| whole(k)).collect();
-                // one pass over a path: where its reused-subtree prefix ends (the separator after it), or that it is a
-                // reused subtree itself, or else its whole hash (the same hash SEEN keeps), so no path is hashed twice
-                let at = |k: &str| -> At {
-                    if kept_h.is_empty() { return At::Other(path_hash(k)); }
-                    let mut h = 0xcbf2_9ce4_8422_2325u64;
-                    for (i, b) in k.bytes().enumerate() { if (b == b'/' || b == b':') && kept_h.contains(&h) { return At::Inside(i); } h = roll(h, b); }
-                    if kept_h.contains(&h) { At::Kept } else { At::Other(h) }
-                };
-                let seen = |h: u64| seen.contains(&h);
-                let stale = HANDLES.with(|h| sweep(&h.borrow(), &seen, &at));
-                let gone = SLOTS.with(|m| sweep(&m.borrow(), &seen, &at));
+                // one number for this sweep: whether a place is under a reused subtree is worked out once per place
+                let number = Place::next_sweep();
+                let stale = HANDLES.with(|h| sweep(&h.borrow(), &seen, &kept, &opened, number));
+                let gone = SLOTS.with(|m| sweep(&m.borrow(), &seen, &kept, &opened, number));
                 (stale, gone)
             });
             for k in stale { if let Some((_,rf))=HANDLES.with(|h| h.borrow_mut().remove(&k)) { detach(&rf)?; } }
             for p in gone { LANES.with(|l| l.borrow_mut().remove(&p)); if let Some(xs) = SLOTS.with(|m| m.borrow_mut().remove(&p)) { for x in xs { drop_slot(&x); if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } } }
+            // places nothing keeps any more go (now and then: as often as the tree's size in new places)
+            crate::adapters::place::prune_if_due();
         }
             let effects = post_order(EFFECTS.with(|e| std::mem::take(&mut *e.borrow_mut())));
             let (strict_at, hidden_at) = (STRICT_AT.with(|p| std::mem::take(&mut *p.borrow_mut())), HIDDEN_AT.with(|p| std::mem::take(&mut *p.borrow_mut())));
@@ -969,9 +1199,11 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
 }
 
 /// an Activity turning hidden: every effect mounted under it cleans up once and is marked unran
-fn hide_effects_under(here: &str) -> Result<(), V> {
-    let place = [here.to_string()];
-    let cells: Vec<V> = SLOTS.with(|m| m.borrow().iter().filter(|(k, _)| under(&place, k)).flat_map(|(_, xs)| xs.clone()).collect());
+fn hide_effects_under(here: &Place) -> Result<(), V> {
+    // in the order of their places' text (as the table was kept when places were text)
+    let mut under_here: Vec<(String, Vec<V>)> = SLOTS.with(|m| m.borrow().iter().filter(|(k, _)| here.inside_or_at(k)).map(|(k, xs)| (k.text(), xs.clone())).collect());
+    under_here.sort_by(|a, b| a.0.cmp(&b.0));
+    let cells: Vec<V> = under_here.into_iter().flat_map(|(_, xs)| xs).collect();
     for c in cells {
         if field(&c, "ran").is_undefined_v() { continue; }
         if let V::Bool(true) = field(&c, "ran") {
@@ -981,37 +1213,19 @@ fn hide_effects_under(here: &str) -> Result<(), V> {
     }
     Ok(())
 }
-fn path_hash(p: &str) -> u64 { p.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ b as u64).wrapping_mul(0x0000_0100_0000_01b3)) }
-/// where a table's path stands against this pass's reused subtrees
-enum At { Inside(usize), Kept, Other(u64) }
-/// the paths of a table not rendered this pass: a path under a reused subtree is kept, and the whole run of paths
-/// under it ("<subtree>/..." or "<subtree>:...") is stepped over at once
-fn sweep<T>(m: &std::collections::BTreeMap<String, T>, seen: &dyn Fn(u64) -> bool, at: &dyn Fn(&str) -> At) -> Vec<String> {
-    use std::ops::Bound::{Included, Unbounded};
-    let (mut out, mut from): (Vec<String>, std::ops::Bound<String>) = (vec![], Unbounded);
-    // one walk in order; the table is searched again only to step over a reused subtree's run of paths
-    'seek: loop {
-        for (k, _) in m.range::<String, _>((from, Unbounded)) {
-            match at(k) {
-                At::Kept => {}
-                At::Inside(i) => {
-                    // everything starting "<prefix><sep>" sorts below "<prefix><sep + 1>"
-                    let mut next = k[..i].to_string(); next.push((k.as_bytes()[i] + 1) as char); from = Included(next);
-                    continue 'seek;
-                }
-                At::Other(h) => if !seen(h) { out.push(k.clone()); },
-            }
-        }
-        break;
-    }
+/// the places of a table not rendered this pass and not under a subtree reused this pass, in the order of their text
+/// (the order the table kept when places were text: their cleanups run in it)
+fn sweep<T>(m: &crate::adapters::reads::FxMap<Place, T>, seen: &crate::adapters::reads::FxSet<u64>, kept: &crate::adapters::reads::FxSet<u64>, opened: &crate::adapters::reads::FxSet<u64>, number: u64) -> Vec<Place> {
+    let mut out: Vec<Place> = m.keys().filter(|p| !seen.contains(&p.serial()) && !p.under_kept(kept, opened, number)).cloned().collect();
+    if out.len() > 1 { out.sort_by_cached_key(|p| p.text()); }
     out
 }
 
 // React commits a tree from the leaves up: a component's effects run after those of every component inside it (and
 // in the order it declared them); effects come here in render order, a parent's before its children's
-fn post_order(effects: Vec<(String, usize, V)>) -> Vec<(String, usize, V)> {
-    let inside = |p: &str, q: &str| q.len() > p.len() && q.starts_with(p) && matches!(q.as_bytes()[p.len()], b'/' | b':');
-    let (mut out, mut open): (Vec<(String, usize, V)>, Vec<Vec<(String, usize, V)>>) = (vec![], vec![]);
+fn post_order(effects: Vec<(Place, usize, V)>) -> Vec<(Place, usize, V)> {
+    let inside = |p: &Place, q: &Place| p != q && p.inside_or_at(q);
+    let (mut out, mut open): (Vec<(Place, usize, V)>, Vec<Vec<(Place, usize, V)>>) = (vec![], vec![]);
     for e in effects {
         // the open components this one is not inside are done: their effects go, innermost first
         while let Some(top) = open.last() { if top[0].0 == e.0 || inside(&top[0].0, &e.0) { break; } out.extend(open.pop().unwrap()); }
@@ -1090,16 +1304,20 @@ pub fn unmount() -> Result<(), V> {
     EFFECTS.with(|q| q.borrow_mut().clear());
     WAS_HIDDEN.with(|w| w.borrow_mut().clear());
     LANES.with(|l| l.borrow_mut().clear());
-    SUBS.with(|x| x.borrow_mut().clear()); OLD_SUBS.with(|x| x.borrow_mut().clear()); KEPT.with(|x| x.borrow_mut().clear());
+    SUBS.with(|x| x.borrow_mut().clear()); OLD_SUBS.with(|x| x.borrow_mut().clear()); KEPT.with(|x| x.borrow_mut().clear()); OPENED.with(|x| x.borrow_mut().clear());
     CHANGED.with(|x| x.borrow_mut().clear()); CHANGED_NOW.with(|x| x.borrow_mut().clear()); SEEN.with(|x| x.borrow_mut().clear());
     CTX_READS.with(|x| x.borrow_mut().clear()); DEFAULTS.with(|x| x.borrow_mut().clear());
     OWNER.with(|x| x.take()); DIRTY.with(|x| x.set(false)); ALL_CHANGED.with(|x| x.set(true)); ALL_NOW.with(|x| x.set(true));
     let mut result = Ok(());
-    let all = SLOTS.with(|m| std::mem::take(&mut *m.borrow_mut()));
-    for (_,rf) in HANDLES.with(|h| std::mem::take(&mut *h.borrow_mut())).into_values() {
+    // in the order of the places' text (the order the tables kept when places were text)
+    let mut all: Vec<(String, Vec<V>)> = SLOTS.with(|m| std::mem::take(&mut *m.borrow_mut())).into_iter().map(|(k, v)| (k.text(), v)).collect();
+    all.sort_by(|a, b| a.0.cmp(&b.0));
+    let mut handles: Vec<(String, (V, V))> = HANDLES.with(|h| std::mem::take(&mut *h.borrow_mut())).into_iter().map(|(k, v)| (k.text(), v)).collect();
+    handles.sort_by(|a, b| a.0.cmp(&b.0));
+    for (_, (_,rf)) in handles {
         result = result.and(detach(&rf));
     }
-    for x in all.into_values().flatten() {
+    for x in all.into_iter().flat_map(|(_, v)| v) {
         drop_slot(&x);
         if let f @ V::Func(_) = field(&x, "cleanup") {
             result = result.and(call(&f, &[]).map(|_| ()));
@@ -1112,26 +1330,26 @@ pub fn render_markup(root: &V) -> R { let nodes = render_with(root, false)?; SLO
 thread_local! {
     // a host element's handle per place in the tree (one value for the element's life, as a DOM node is), and the
     // callback ref last given it (called again only when the ref changes, as React does)
-    static HANDLES: RefCell<std::collections::BTreeMap<String, (V, V)>> = RefCell::new(Default::default());
+    static HANDLES: RefCell<crate::adapters::reads::FxMap<Place, (V, V)>> = RefCell::new(Default::default());
 }
 /// the handle a host element's ref receives: its tag, its data-* attributes as dataset, and getBoundingClientRect
 /// (the rectangle the drawing adapter last drew it in, adapters/dnd.rs keeps them)
-fn attach_ref(rf: &V, here: &str, tag: &str, props: &[(String, V)]) -> Result<(), V> {
+fn attach_ref(rf: &V, here: &Place, tag: &str, props: &[(String, V)]) -> Result<(), V> {
     let (handle, last) = HANDLES.with(|h| h.borrow().get(here).cloned()).unwrap_or_else(|| {
-        let key = here.to_string();
+        let key = here.text();
         let rect = native(move |_| Ok(crate::adapters::dnd::rect_of(&key)));
         (obj(vec![("tagName", s(&tag.to_uppercase())), ("nodeName", s(&tag.to_uppercase())), ("getBoundingClientRect", rect), ("focus", native(|_| Ok(V::Undef)))]), V::Undef)
     });
     let dataset = obj(vec![]);
     for (k, x) in props { if let Some(d) = k.strip_prefix("data-") { let mut name = String::new(); let mut up = false; for c in d.chars() { if c == '-' { up = true; } else if up { name.extend(c.to_uppercase()); up = false; } else { name.push(c); } } put(&dataset, &s(&name), s(&to_str(x)?))?; } }
     put(&handle, &s("dataset"), dataset)?;
-    put(&handle, &s("$$aoPlace"), s(here))?;
+    put(&handle, &s("$$aoPlace"), s(&here.text()))?;
     if !same_value(&last,rf) { detach(&last)?; }
     match rf {
         V::Func(_) => { if !same_value(&last, rf) { call(rf, &[handle.clone()])?; } }
         _ => put(rf, &s("current"), handle.clone())?,
     }
-    HANDLES.with(|h| h.borrow_mut().insert(here.to_string(), (handle, rf.clone())));
+    HANDLES.with(|h| h.borrow_mut().insert(here.clone(), (handle, rf.clone())));
     Ok(())
 }
 /// Mark external changes that do not use a React setter.
@@ -1140,13 +1358,13 @@ pub fn invalidate() {
     OWNER.with(|p| p.take());
     DIRTY.with(|d| d.set(true));
 }
-fn mark_owner(path: &str) {
-    CHANGED.with(|c| c.borrow_mut().push(path.to_owned()));
+fn mark_owner(path: &Place) {
+    CHANGED.with(|c| c.borrow_mut().push(path.clone()));
     let pending = DIRTY.with(|d| d.replace(true));
     OWNER.with(|p| {
         let mut owner = p.borrow_mut();
-        if !pending { *owner = Some(path.to_owned()); }
-        else if owner.as_deref() != Some(path) { *owner = None; }
+        if !pending { *owner = Some(path.clone()); }
+        else if owner.as_ref() != Some(path) { *owner = None; }
     });
 }
 pub fn dirty() -> bool { DIRTY.with(|d| d.get()) }
@@ -1168,23 +1386,23 @@ fn detach(rf:&V)->Result<(),V> {
 /// the state of one mounted tree, parked while another tree is drawn
 #[derive(Default)]
 pub(crate) struct Mount {
-    slots: std::collections::BTreeMap<String, Vec<V>>,
+    slots: crate::adapters::reads::FxMap<Place, Vec<V>>,
     seen: crate::adapters::reads::FxSet<u64>,
-    lanes: crate::adapters::reads::FxMap<String, (bool, Option<bool>)>,
-    effects: Vec<(String, usize, V)>,
-    owner: Option<String>,
+    lanes: crate::adapters::reads::FxMap<Place, (bool, Option<bool>)>,
+    effects: Vec<(Place, usize, V)>,
+    owner: Option<Place>,
     dirty: bool,
-    ctx_reads: Vec<(usize, Vec<(u32, V)>)>,
+    ctx_reads: Vec<(usize, Vec<(u32, V)>, Vec<(u32, V)>)>,
     defaults: crate::adapters::reads::FxMap<u32, V>,
-    subs: crate::adapters::reads::FxMap<String, Sub>,
-    old_subs: crate::adapters::reads::FxMap<String, Sub>,
-    changed: Vec<String>,
-    changed_now: Vec<String>,
+    subs: crate::adapters::reads::FxMap<Place, Sub>,
+    old_subs: crate::adapters::reads::FxMap<Place, Sub>,
+    changed: Vec<Place>,
+    changed_now: Vec<Place>,
     all_changed: bool,
     all_now: bool,
-    kept: crate::adapters::reads::FxSet<String>,
-    handles: std::collections::BTreeMap<String, (V, V)>,
-    was_hidden: std::collections::BTreeSet<String>,
+    kept: crate::adapters::reads::FxSet<u64>,
+    handles: crate::adapters::reads::FxMap<Place, (V, V)>,
+    was_hidden: crate::adapters::reads::FxSet<Place>,
     #[cfg(feature = "ui-egui")]
     tree: super::egui::MountPart,
     dnd: super::dnd::MountPart,

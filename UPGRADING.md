@@ -1,4 +1,20 @@
-# Upgrading from 0.4 to 0.5
+# Upgrading from 0.5 to 0.6
+
+Apps that use only `Form` and the translated packages' typed functions need no changes: their APIs are the same.
+The semver check's breaking changes (listed at the end of this file) are all in the runtime crate's internal parts,
+which the docs hide:
+
+- **The cycle collector's host calls changed.** `rt::cycle_collection_due` and `rt::collect_cycles_when_quiet` are
+  gone. A host that draws frames itself calls `rt::collect_when_idle()` on a frame where nothing ran, and can ask
+  `rt::gc_full_due()` whether one is waiting. `rt::collect_cycles()` still runs a full collection at once. The egui
+  and page adapters already do this.
+- **`Class` (a translated class's description) gains `static_init`**, its static fields and blocks, run when the class
+  value is first made. Only generated code builds it.
+- **`Model` (the registry each translated crate joins) gains `param_keys`.** Only generated code builds it.
+- **Internal helpers that only generated code called are gone:** `adapters::for_of_named`, `rt::vec_is_list`,
+  `rt::vec_has_for_each` and `rt::concept_value`. Crates generated for 0.6 don't call them.
+
+## Upgrading from 0.4 to 0.5
 
 Apps that use only `Form` and the translated packages' typed functions need no changes: their APIs are the same.
 The semver check's breaking changes (listed at the end of this file) are all in the runtime crate's internal parts,
@@ -63,15 +79,11 @@ Code that builds runtime values itself (the `rt` module is internal and hidden f
 `V::Obj(Rc::new(RefCell::new(o)))` to `V::Obj(Rc::new(rt::Marked::new(o)))`, and the same for `V::Arr`. Values from
 `Value::from_json` and the typed API need no change.
 
-## What the semver check found (0.4.1 to 0.5.0)
+## What the semver check found (0.5.0 to 0.6.0)
 
-cargo-semver-checks lists 6 breaking changes in the public API:
+cargo-semver-checks lists 2 breaking changes in the public API:
 
 ### ui-schema-rust-runtime
 
-- auto trait no longer implemented: `type Computed is no longer Send`, `type Computed is no longer Sync`
-- struct exhaustively constructible through public API adds field: `field Loc.weekend`, `field Loc.intl`, `field Model.library_class`, `field ObjMore.integrity`
-- pub fn removed or renamed: `function ui_schema_rust_runtime::adapters::dates::days_from_civil`, `function ui_schema_rust_runtime::adapters::dates::parse_value_in`, `function ui_schema_rust_runtime::adapters::dates::days_in_month`, `function ui_schema_rust_runtime::adapters::dates::parse_in`, `function ui_schema_rust_runtime::adapters::dates::of`, `function ui_schema_rust_runtime::adapters::dates::now_value`, `function ui_schema_rust_runtime::adapters::dates::loc_of`, `function ui_schema_rust_runtime::adapters::dates::civil_from_days`, `function ui_schema_rust_runtime::adapters::dates_port`, `function ui_schema_rust_runtime::adapters::dates::format_dt`, `function ui_schema_rust_runtime::adapters::dates::parse`, `function ui_schema_rust_runtime::adapters::color::tiny`, and 7 more
-- pub module removed or renamed: `mod ui_schema_rust_runtime::adapters::dates`
-- pub module-level const is missing: `LIBRARIES`, `NAMES`
-- pub struct removed or renamed: `struct ui_schema_rust_runtime::adapters::color::Tc`, `struct ui_schema_rust_runtime::adapters::dates::Parts`, `struct ui_schema_rust_runtime::adapters::dates::Dt`, `struct ui_schema_rust_runtime::adapters::dates::Token`
+- struct exhaustively constructible through public API adds field: `field Model.param_keys`, `field Class.static_init`
+- pub fn removed or renamed: `function ui_schema_rust_runtime::adapters::for_of_named`, `function ui_schema_rust_runtime::rt::vec_is_list`, `function ui_schema_rust_runtime::rt::collect_cycles_when_quiet`, `function ui_schema_rust_runtime::rt::concept_value`, `function ui_schema_rust_runtime::rt::vec_has_for_each`, `function ui_schema_rust_runtime::rt::cycle_collection_due`

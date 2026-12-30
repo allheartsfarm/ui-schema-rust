@@ -3,7 +3,7 @@
 #![allow(unused_mut, unused_variables, unused_assignments, unreachable_code, non_snake_case, dead_code, unused_parens, unused_braces)]
 //! @name= "@ui-schema/json-pointer"
 //! @language= "typescript"
-//! @package= {"name":"@ui-schema/json-pointer","version":"0.5.0-alpha.2","licence":"MIT","notice":"MIT: see LICENSE in the original","source":"packages/json-pointer/src","manifest":{"main":"./index.cjs","module":"./esm/index.js","types":"./index.d.ts","exports":{".":{"types":"./index.d.ts","import":"./esm/index.js","require":"./index.cjs"},"./*":{"types":"./*/index.d.ts","import":"./esm/*/index.js","require":"./*/index.cjs"},"./package.json":"./package.json","./esm":null},"sideEffects":false,"dependencies":{},"peerDependencies":{"immutable":"^4.0.0 || ^5.0.0"},"description":"JSON-Pointer implementation.","keywords":["json-pointer"],"license":"MIT","author":"Michael Becker <michael@bemit.codes> (https://bemit.codes)","repository":{"type":"git","url":"https://github.com/ui-schema/ui-schema.git","directory":"packages/json-pointer"},"bugs":{"url":"https://github.com/ui-schema/ui-schema/issues"},"homepage":"https://ui-schema.bemit.codes"}}
+//! @package= {"name":"@ui-schema/json-pointer","version":"0.5.0-alpha.2","licence":"MIT","notice":"MIT: see LICENSE in the original","source":"packages/json-pointer/src","manifest":{"main":"./index.cjs","module":"./esm/index.js","types":"./index.d.ts","exports":{".":{"types":"./index.d.ts","import":"./esm/index.js","require":"./index.cjs"},"./*":{"types":"./*/index.d.ts","import":"./esm/*/index.js","require":"./*/index.cjs"},"./package.json":"./package.json","./esm":null},"sideEffects":false,"dependencies":{},"peerDependencies":{"immutable":"^4.0.0 || ^5.0.0"},"description":"JSON-Pointer implementation.","keywords":["json-pointer"],"license":"MIT","author":"Michael Becker <michael@bemit.codes> (https://bemit.codes)","repository":{"type":"git","url":"https://github.com/ui-schema/ui-schema.git","directory":"packages/json-pointer"},"bugs":{"url":"https://github.com/ui-schema/ui-schema/issues"},"homepage":"https://ui-schema.bemit.codes"},"notices":{"LICENSE":"MIT License\n\nCopyright (c) 2025 Michael Becker <michael@bemit.codes> (https://bemit.codes)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"}}
 //! @reexports {"module":"packages/json-pointer/src/index.ts","from":"packages/json-pointer/src/escapePointer/index.ts","names":"*"}
 //! @reexports {"module":"packages/json-pointer/src/index.ts","from":"packages/json-pointer/src/pointerToKeySeq/index.ts","names":"*"}
 //! @reexports {"module":"packages/json-pointer/src/index.ts","from":"packages/json-pointer/src/resolvePointer/index.ts","names":"*"}
@@ -450,7 +450,7 @@
 //! @ports {"id":"immutable.updateIn","kind":"method","out":"host","sites":["packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:199","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:219"]}
 //! @classes {"id":"ErrorNoWidgetMatches_ErrorNoWidgetMatches","name":"ErrorNoWidgetMatches","module":"packages/ui-schema/src/matchWidget/ErrorNoWidgetMatches.ts","origin":"@ui-schema/ui-schema@0.5.0-alpha.3/matchWidget/ErrorNoWidgetMatches.ts:1#ErrorNoWidgetMatches","extends":"js.Error","super":"ErrorNoWidgetMatches_ErrorNoWidgetMatches_super","init":"ErrorNoWidgetMatches_ErrorNoWidgetMatches_init","params":["scope","widgetId"],"methods":{}}
 //! @classes {"id":"ValidatorOutput_ValidatorOutput","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","origin":"@ui-schema/ui-schema@0.5.0-alpha.3/ValidatorOutput/ValidatorOutput.ts:57#ValidatorOutput","init":"ValidatorOutput_ValidatorOutput_init","params":[],"methods":{"addError":"ValidatorOutput_ValidatorOutput_addError"}}
-//! @effects= {"version":1,"over":"255:d33d94b9445bd9df","world":""}
+//! @effects= {"version":1,"over":"255:d33d94b9445bd9df","layer":"proven","world":""}
 use crate::rt::*;
 use crate::adapters;
 
@@ -463,8 +463,6 @@ use crate::adapters;
 pub fn p_escapePointer_escapePointer(bound: &[V], args: &[V]) -> R {
     let v_pointer = args.get(0).unwrap_or(&V::Undef);
     return Ok(replace_literal(&replace_literal(v_pointer, "~", "~0")?, "/", "~1")?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// pointerToKeySeq (packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.ts)
@@ -475,15 +473,13 @@ pub fn p_escapePointer_escapePointer(bound: &[V], args: &[V]) -> R {
 pub fn p_pointerToKeySeq_pointerToKeySeq(bound: &[V], args: &[V]) -> R {
     let v_pointer = args.get(0).unwrap_or(&V::Undef);
     let mut v_pointerPoints = crate::rt::Lv::undef();
-    let mut v_pointerContent = crate::rt::Lv::of((if (truthy(&starts_with(v_pointer, &crate::lit!("/"))?)) { substring(v_pointer, &n(2.0_f64), &V::Undef)? } else { (if (truthy(&starts_with(v_pointer, &crate::lit!("#/"))?)) { substring(v_pointer, &n(3.0_f64), &V::Undef)? } else { (if (strict_eq(v_pointer, &crate::lit!("#"))) { crate::lit!("") } else { (*v_pointer).clone() }) }) }));
+    let mut v_pointerContent = crate::rt::Lv::of((if (truthy(&starts_with(v_pointer, &crate::lit!("/"))?)) { substring(v_pointer, &n(2.0_f64), &V::Undef)? } else { (if (truthy(&starts_with(v_pointer, &crate::lit!("#/"))?)) { substring(v_pointer, &n(3.0_f64), &V::Undef)? } else { (if (crate::rt::text_is(v_pointer, "#")) { crate::lit!("") } else { (*v_pointer).clone() }) }) }));
     if !(truthy(&*v_pointerContent)) {
         return Ok((adapters::port("immutable.List", &[], "List")?));
     } else {
         crate::rt::put_v(&mut *v_pointerPoints, (adapters::lib_method("immutable.map", &[split(&*v_pointerContent, &crate::lit!("/"))?, declared_value(crate::rt::with_typed(export_value(p_unescapePointer_unescapePointer, "unescapePointer", "unescapePointer_unescapePointer"), 2209869151, t_unescapePointer_unescapePointer as usize), p_unescapePointer_unescapePointer as ProcFn)], "pointerContent.split(...).map")?));
         return Ok((adapters::port("immutable.List", &[v_pointerPoints.clone()], "List")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// resolvePointer (packages/json-pointer/src/resolvePointer/resolvePointer.ts)
@@ -495,43 +491,8 @@ pub fn p_resolvePointer_resolvePointer(bound: &[V], args: &[V]) -> R {
     let v_pointer = args.get(0).unwrap_or(&V::Undef);
     let v_data = args.get(1).unwrap_or(&V::Undef);
     return Ok((traced("walkPointer_walkPointer", &[(*v_pointer).clone(), (*v_data).clone(), crate::rt::with_typed(proc_value(p_resolvePointer_resolvePointer_lambda_1, vec![], ""), 591552515, t_resolvePointer_resolvePointer_lambda_1 as usize)], p_walkPointer_walkPointer)?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of toPointer_toPointer (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_toPointer_toPointer(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_toPointer_toPointer(bound, a_0)); }
-    let ao_typed_args = [a_0.clone()];
-    let args: &[V] = &ao_typed_args;
-    let v_keys = args.get(0).unwrap_or(&V::Undef);
-    let mut v_acc_2 = crate::rt::Lv::undef();
-    let mut v_i_1 = crate::rt::Lv::undef();
-    if (kind_is(v_keys, "list")) {
-        if !(truthy(&length_of(v_keys))) {
-            return Ok(crate::lit!(""));
-        } else if (!(kind_is(v_keys, "list")) && !(kind_is(&property(v_keys, &crate::lit!("map"))?, "function"))) {
-            return Err((adapters::port("js.new.TypeError", &[crate::lit!("keys.map is not a function")], "keys.map")?));
-        } else {
-            crate::rt::put_v(&mut *v_acc_2, arr(vec![]));
-            crate::rt::put_v(&mut *v_i_1, n(1.0_f64));
-            while truthy(&compare("le", &*v_i_1, &count(&coalesce(v_keys, &arr(vec![])))?)?) {
-                append_in_place(&mut *v_acc_2, &[(p_toPointer_transformKey(&[], &[(at(v_keys, &*v_i_1)?)])?)])?;
-                *v_i_1 = add(&*v_i_1, &n(1.0_f64))?;
-            }
-            return Ok(add(&crate::lit!("/"), &string_join(&*v_acc_2, &crate::lit!("/"))?)?);
-        }
-    } else {
-        if !(truthy(&(adapters::port("immutable.size", &[(*v_keys).clone()], "")?))) {
-            return Ok(crate::lit!(""));
-        } else {
-            return Ok(add(&crate::lit!("/"), &(adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.map", &[(*v_keys).clone(), declared_value(crate::rt::with_typed(proc_value(p_toPointer_transformKey, vec![], "transformKey"), 2209869151, t_toPointer_transformKey as usize), p_toPointer_transformKey as ProcFn)], "keys.map")?), crate::lit!("/")], "keys.map(...).join")?))?);
-        }
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// toPointer (packages/json-pointer/src/toPointer/toPointer.ts)
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/toPointer/toPointer.ts:8#toPointer
 /// @p abstractTypes= {"params":{"keys":{"kind":"union","members":[{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"}]}},"result":{"kind":"text"},"answers":{"port_5":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"port_7":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"port_8":{"kind":"text"}}}
@@ -562,8 +523,6 @@ pub fn p_toPointer_toPointer(bound: &[V], args: &[V]) -> R {
             return Ok(add(&crate::lit!("/"), &(adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.map", &[(*v_keys).clone(), declared_value(crate::rt::with_typed(proc_value(p_toPointer_transformKey, vec![], "transformKey"), 2209869151, t_toPointer_transformKey as usize), p_toPointer_transformKey as ProcFn)], "keys.map")?), crate::lit!("/")], "keys.map(...).join")?))?);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of unescapePointer_unescapePointer (&V) -> R (typed regions)
@@ -572,8 +531,6 @@ pub fn t_unescapePointer_unescapePointer(bound: &[V], a_0: &V) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_unescapePointer_unescapePointer(bound, a_0)); }
     let v_pointer: &V = a_0;
     return Ok(replace_literal(&replace_literal(v_pointer, "~1", "/")?, "~0", "~")?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// unescapePointer (packages/json-pointer/src/unescapePointer/unescapePointer.ts)
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/unescapePointer/unescapePointer.ts:1#unescapePointer
@@ -582,52 +539,15 @@ pub fn t_unescapePointer_unescapePointer(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["pointer"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":0,"acts":false,"from":{"@answer":["pointer"]},"leaves":[]}
 pub fn p_unescapePointer_unescapePointer(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_unescapePointer_unescapePointer(bound, args.get(0).unwrap_or(&V::Undef));
         }
     }
     let v_pointer = args.get(0).unwrap_or(&V::Undef);
     return Ok(replace_literal(&replace_literal(v_pointer, "~1", "/")?, "~0", "~")?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of walkPointer_walkPointer (&V, &V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_walkPointer_walkPointer(bound: &[V], a_0: &V, a_1: &V, a_2: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_walkPointer_walkPointer(bound, a_0, a_1, a_2)); }
-    let ao_typed_args = [a_0.clone(), a_1.clone(), a_2.clone()];
-    let args: &[V] = &ao_typed_args;
-    let v_pointer = args.get(0).unwrap_or(&V::Undef);
-    let v_data = args.get(1).unwrap_or(&V::Undef);
-    let v_pick = args.get(2).unwrap_or(&V::Undef);
-    let mut v_current = crate::rt::Lv::undef();
-    let mut v_port_3 = crate::rt::Lv::undef();
-    let mut v_i_4 = crate::rt::Lv::undef();
-    let mut v_key = crate::rt::Lv::undef();
-    let mut v_keySeq = crate::rt::Lv::of((traced("pointerToKeySeq_pointerToKeySeq", &[(*v_pointer).clone()], p_pointerToKeySeq_pointerToKeySeq)?));
-    if !(truthy(&(adapters::port("immutable.size", &[v_keySeq.clone()], "")?))) {
-        return Ok((*v_data).clone());
-    } else {
-        crate::rt::put_v(&mut *v_current, (*v_data).clone());
-        crate::rt::put_v(&mut *v_port_3, adapters::port("immutable.items", &[v_keySeq.clone()], "")?);
-        crate::rt::put_v(&mut *v_i_4, n(1.0_f64));
-        while truthy(&compare("le", &*v_i_4, &count(&*v_port_3)?)?) {
-            crate::rt::put_v(&mut *v_key, at(&*v_port_3, &*v_i_4)?);
-            if matches!(*v_current, V::Undef) {
-            } else {
-                *v_current = (call_text(v_pick, &[v_current.clone(), v_key.clone()], "pick")?);
-                *v_i_4 = add(&*v_i_4, &n(1.0_f64))?;
-                continue;
-            }
-            return Ok(V::Undef);
-        }
-        return Ok(v_current.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// walkPointer (packages/json-pointer/src/walkPointer/walkPointer.ts)
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/walkPointer/walkPointer.ts:3#walkPointer
 /// @p abstractTypes= {"params":{"pointer":{"kind":"text"},"data":{"kind":"unknown","source":"unknown"},"pick":{"kind":"function","source":"(current: unknown, key: string | number) => unknown","params":[{"name":"current","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false},{"name":"key","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false}],"result":{"kind":"unknown","source":"unknown"}}},"result":{"kind":"unknown","source":"any"},"locals":{"keySeq":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"key":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}}
@@ -660,8 +580,6 @@ pub fn p_walkPointer_walkPointer(bound: &[V], args: &[V]) -> R {
         }
         return Ok(v_current.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of resolvePointer_resolvePointer_lambda_1 (&V, &V) -> R (typed regions)
@@ -701,8 +619,6 @@ pub fn t_resolvePointer_resolvePointer_lambda_1(bound: &[V], a_0: &V, a_1: &V) -
             }
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// resolvePointer_resolvePointer_lambda_1 (packages/json-pointer/src/resolvePointer/resolvePointer.ts)
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/resolvePointer/resolvePointer.ts:13#resolvePointer_resolvePointer_lambda_1
@@ -711,7 +627,7 @@ pub fn t_resolvePointer_resolvePointer_lambda_1(bound: &[V], a_0: &V, a_1: &V) -
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["current","key"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":19,"acts":false,"from":{"port_1":["current"],"port_2":["current","key"],"index":["current","key"],"port_3":["current","key"],"@answer":["current","key"],"t_5":["current","key"],"port_4":["current","key"],"port_6":["current"],"t_8":["current"],"port_7":["current"],"port_9":["current","key"],"t_10":["current"]},"leaves":[]}
 pub fn p_resolvePointer_resolvePointer_lambda_1(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_resolvePointer_resolvePointer_lambda_1(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef));
         }
@@ -749,8 +665,6 @@ pub fn p_resolvePointer_resolvePointer_lambda_1(bound: &[V], args: &[V]) -> R {
             }
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of toPointer_transformKey (&V) -> R (typed regions)
@@ -765,8 +679,6 @@ pub fn t_toPointer_transformKey(bound: &[V], a_0: &V) -> R {
         crate::rt::put_v(&mut *v_t_2, (*v_key).clone());
     }
     return Ok(v_t_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// transformKey (packages/json-pointer/src/toPointer/toPointer.ts)
 /// @origin @ui-schema/json-pointer@0.5.0-alpha.2/toPointer/toPointer.ts:4#transformKey
@@ -775,7 +687,7 @@ pub fn t_toPointer_transformKey(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["key"],"assumed":[],"calls":["escapePointer_escapePointer"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":4,"acts":false,"from":{"r_1":["key"],"t_2":["key"],"@answer":["key"]},"leaves":[]}
 pub fn p_toPointer_transformKey(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_toPointer_transformKey(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -788,8 +700,6 @@ pub fn p_toPointer_transformKey(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_t_2, (*v_key).clone());
     }
     return Ok(v_t_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// every process by its model id, with its parameter names
@@ -823,6 +733,14 @@ pub fn react_error_handler(id: &str) -> Option<ProcFn> {
         _ => None,
     }
 }
+
+/// the keys of its one parameter a process's answer can depend on, where a key it reads never matters: (true, keys)
+/// these keys only, (false, keys) every key but these
+pub static PARAM_KEYS: &[(ProcFn, bool, &[&str])] = &[
+
+];
+/// the row of PARAM_KEYS for a process, by its code's address
+pub fn param_keys(f: usize) -> Option<(bool, &'static [&'static str])> { PARAM_KEYS.iter().find(|(p, _, _)| *p as usize == f).map(|(_, only, keys)| (*only, *keys)) }
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live

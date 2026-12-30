@@ -218,6 +218,26 @@ pub fn call(f: rt::ProcFn, args: Vec<V>) -> Result<Value> { run(|| f(&[], &args)
 /// A Rust closure handed to the library as a callback; its arguments and answer converted by type.
 #[doc(hidden)]
 pub fn callback(f: Rc<dyn Fn(&[V]) -> Result<V>>) -> V { V::Func(Rc::new(rt::Func::Native(Rc::new(move |args: &[V]| f(args).map_err(|e| e.thrown.0.clone()))))) }
+/// A callback the package only calls while one call runs (the model's extension fact proves it isn't kept), lent to
+/// that call: the caller's closure needn't be `'static`, so it can borrow the caller's own values. After the call
+/// answers, or unwinds, the lease is ended: a later call of the value gets a TypeError, never the closure.
+pub fn lend_callback<'a, T>(f: &'a (dyn Fn(&[V]) -> Result<V> + 'a), body: impl FnOnce(V) -> T) -> T {
+    type Lent = *const (dyn Fn(&[V]) -> Result<V> + 'static);
+    struct Lease(Rc<Cell<Option<Lent>>>);
+    impl Drop for Lease { fn drop(&mut self) { self.0.set(None); } }
+    // SAFETY: the pointer is read only while the slot holds it, and the slot is emptied (by Lease's drop, on return
+    // or unwind) before `f`'s borrow ends, so the closure is never reached after 'a.
+    let lent: Lent = unsafe { std::mem::transmute::<*const (dyn Fn(&[V]) -> Result<V> + 'a), Lent>(f) };
+    let slot = Rc::new(Cell::new(Some(lent)));
+    let lease = Lease(slot.clone());
+    let v = V::Func(Rc::new(rt::Func::Native(Rc::new(move |args: &[V]| match slot.get() {
+        Some(p) => unsafe { (*p)(args) }.map_err(|e| e.thrown.0.clone()),
+        None => Err(rt::type_error("a callback lent for one call was called after that call answered")),
+    }))));
+    let out = body(v);
+    drop(lease);
+    out
+}
 /// An argument a callback received, converted to the type the closure takes.
 #[doc(hidden)]
 pub fn arg_as<T: FromJs>(args: &[V], i: usize) -> Result<T> { T::from_js(&rt::arg(args, i)) }

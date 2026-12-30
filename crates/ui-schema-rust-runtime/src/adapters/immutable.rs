@@ -37,7 +37,7 @@ pub struct Lazy { src: V, op: LazyOp, f: V }
 /// which of the program's written keys (rt::key_slot) a map holds, and their values in slot order; `known`: how many
 /// slots existed when it was made (a slot made later is not in it)
 pub struct Prep { pub held: u128, pub known: u8, pub vals: Box<[V]> }
-impl Host for Coll { fn kind(&self) -> &'static str { self.kind.name() } fn as_any(&self) -> &dyn std::any::Any { self } }
+impl Host for Coll { fn kind(&self) -> &'static str { self.kind.name() } fn as_any(&self) -> &dyn std::any::Any { self } #[inline] fn imm(&self) -> Option<&Coll> { Some(self) } }
 impl Coll {
     /// [key, value] entries in order (keyed kinds; a set's items as both)
     pub fn es(&self) -> Vec<(V, V)> { match &*self.store.borrow() { S::Ordered(o) => { let mut out = Vec::with_capacity(o.live); o.each(|k, x| { out.push((k.0.clone(), x.clone())); true }); out } S::Seq(xs) => xs.iter().cloned().enumerate().map(|(i, x)| (n(i as f64), x)).collect() } }
@@ -118,7 +118,7 @@ pub fn new_record(rt: &Rc<RecordType>, values: &V) -> R {
 /// the collection, its lazy steps run first (kept in its store) when it has any
 pub fn as_coll(v: &V) -> Option<&Coll> { let c = coll_raw(v)?; force(c); Some(c) }
 /// the collection as it is, lazy steps not run (its kind, size known without them, the lazy steps themselves)
-pub fn coll_raw(v: &V) -> Option<&Coll> { if let V::Host(h) = v { h.as_any().downcast_ref::<Coll>() } else { None } }
+pub fn coll_raw(v: &V) -> Option<&Coll> { if let V::Host(h) = v { h.imm() } else { None } }
 /// the collection when it has no lazy steps pending (a fast path that reads its store must not run them)
 pub fn coll_ready(v: &V) -> Option<&Coll> { coll_raw(v).filter(|c| !is_lazy(c)) }
 pub fn is_imm(v: &V) -> bool { coll_raw(v).is_some() }
@@ -241,6 +241,8 @@ fn with_items(v: &V, items: impl IntoIterator<Item = V>) -> V { let k = as_coll(
 
 
 /// Immutable.is: SameValueZero for plain values, value equality for collections (and valueOf/equals of others)
+/// a collection that can no longer change: not made mutable (asMutable / withMutations) and with no step left to run
+pub fn settled(v: &V) -> bool { as_coll(v).map_or(false, |c| !c.mutable.get() && c.lazy.borrow().is_none()) }
 pub fn is(a: &V, b: &V) -> bool {
     if same_value_zero(a, b) { return true; }
     let (x, y) = match (as_coll(a), as_coll(b)) { (Some(x), Some(y)) => (x, y), _ => return false };
@@ -286,6 +288,16 @@ pub fn reads_active_any() -> bool { crate::adapters::reads::active() }
 pub fn slots_held(c: &Coll, top: u8) -> Option<u128> { let p = prep_of(c)?; if top < p.known { Some(p.held) } else { None } }
 /// a read by a written key's slot: Some(the value or None) when the prepared form answers it
 #[inline]
+/// a schema node's keyword by its slot, from the prepared form made on the node's first read: one call to find the
+/// collection, no lazy test (a prepared collection has none pending)
+#[inline]
+pub fn slot_prepared(v: &V, slot: u8) -> Option<Option<&V>> {
+    let V::Host(h) = v else { return None };
+    let p = h.imm()?.prep.get()?;
+    if slot >= p.known { return None; }
+    let bit = 1u128 << slot;
+    Some(if p.held & bit == 0 { None } else { p.vals.get((p.held & (bit - 1)).count_ones() as usize) })
+}
 pub fn slot_get(c: &Coll, slot: u8) -> Option<Option<&V>> {
     let p = prep_of(c)?;
     if slot >= p.known { return None; }
@@ -420,19 +432,39 @@ pub fn to_js(v: &V) -> Result<V, V> {
         None => return match v {
             V::Arr(xs) => { let xs = xs.borrow().clone(); Ok(arr(xs.iter().map(to_js).collect::<Result<Vec<_>, _>>()?)) }
             V::Obj(o) if o.borrow().class.is_none() && o.borrow().proto.is_none() => {
+                // a copy of a plain object: its keys are already distinct and in JavaScript's order, so the copy shares
+                // its key list and only its values are made (a key placed by a search of the ones before it made a copy
+                // of a long object, a form's 1,000 values, cost the square of its length)
                 let (keys, vals) = { let o = o.borrow(); (o.keys.clone(), o.vals.clone()) };
-                let mut out = Obj::default(); for (k, x) in keys.iter().zip(vals.iter()) { out.set(k, to_js(x)?); }
-                Ok(V::Obj(Rc::new(crate::rt::Marked::new(out))))
+                let vals = vals.iter().map(to_js).collect::<Result<Vec<_>, _>>()?;
+                Ok(V::Obj(Rc::new(crate::rt::Marked::new(Obj { keys, vals, ..Default::default() }))))
             }
             _ => Ok(v.clone()),
         },
     };
-    if c.kind.keyed() { let mut o = Obj::default(); for (k, x) in c.es().iter() { o.set(&to_str(k)?, to_js(x)?); } return Ok(V::Obj(Rc::new(crate::rt::Marked::new(o)))); }
+    if c.kind.keyed() { return keyed_obj(&c.es(), to_js); }
     let mut out = vec![]; for x in c.xs().iter() { out.push(to_js(x)?); } Ok(arr(out))
 }
+/// a keyed collection written to a plain object (`obj[String(k)] = f(v)` for each entry, in order). Keys that are all
+/// texts are distinct (a collection holds a key once) and, none being an array index, keep their order: the object takes
+/// them as they are. Any other key may land on an earlier one's text or an index's place, so it is set one by one.
+fn keyed_obj(es: &[(V, V)], f: impl Fn(&V) -> Result<V, V>) -> Result<V, V> {
+    let plain = es.iter().all(|(k, _)| matches!(k, V::Str(s) if !index_like(s)));
+    let mut o = Obj::default();
+    if plain {
+        let mut keys = Vec::with_capacity(es.len()); let mut vals = Vec::with_capacity(es.len());
+        for (k, x) in es { let V::Str(s) = k else { unreachable!() }; keys.push(crate::rt::key_text(s)); vals.push(f(x)?); }
+        o.keys = crate::rt::Keys::shared(&Rc::new(keys)); o.vals = vals;
+    } else {
+        for (k, x) in es { o.set(&to_str(k)?, f(x)?); }
+    }
+    Ok(V::Obj(Rc::new(crate::rt::Marked::new(o))))
+}
+/// a key JavaScript puts in an object's index places (a canonical whole number below 2^32 - 1), not in order of setting
+fn index_like(k: &str) -> bool { !k.is_empty() && k.len() <= 10 && k.bytes().all(|b| b.is_ascii_digit()) && (k == "0" || !k.starts_with('0')) && k.parse::<u64>().map(|n| n < 4294967295).unwrap_or(false) }
 fn to_json_shallow(v: &V) -> Result<V, V> {
     let c = as_coll(v).unwrap();
-    if c.kind.keyed() { let mut o = Obj::default(); for (k, x) in c.es().iter() { o.set(&to_str(k)?, x.clone()); } return Ok(V::Obj(Rc::new(crate::rt::Marked::new(o)))); }
+    if c.kind.keyed() { return keyed_obj(&c.es(), |x| Ok(x.clone())); }
     Ok(arr(c.xs()))
 }
 
@@ -734,3 +766,4 @@ fn method_inner(v: &V, name: &str, args: &[V], text: &str) -> R {
         _ => Err(type_error(&format!("{} is not a function (the immutable adapter has no {} yet)", if text.is_empty() { name } else { text }, name))),
     }
 }
+

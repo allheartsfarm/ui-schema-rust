@@ -9,7 +9,7 @@ original test and its file and line).
 
 | Test target | Passed | Failed |
 | --- | --- | --- |
-| lib | 52 | 0 |
+| lib | 56 | 0 |
 | ui_schema | 334 | 0 |
 | ui_schema_recorded | 201 | 0 |
 | dictionary | 0 | 0 |

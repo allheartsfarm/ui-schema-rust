@@ -256,3 +256,60 @@ impl<S: Push<T> + FromEntries<usize, T>, T: Clone> Push<T> for SmallFirst<S, T> 
     }
 }
 impl<S: Size, T> Size for SmallFirst<S, T> { fn size_of(&self) -> usize { match self { SmallFirst::Small(v) => v.len(), SmallFirst::Big(s) => s.size_of() } } }
+
+// ---- blocked: a long sequence kept as short shared blocks in the target's own ------------------------------------------
+
+/// blocked sequence over any target sequence S of shared blocks of at most B items: a change copies one block of B
+/// items and the target's path to it, not the target's own leaf (a persistent vector's leaf holds 64 items, each
+/// counted once more on the copy and once less when the old value goes). Chosen per target by the façade storage table
+/// (docs/process/facade-storage.dmn) from the target's facts: its leaf width and whether an item holds counted values.
+pub struct Blocked<S, T, const B: usize> { pub blocks: S, pub len: usize, pub t: std::marker::PhantomData<fn() -> T> }
+impl<S: Clone, T, const B: usize> Clone for Blocked<S, T, B> { fn clone(&self) -> Self { Blocked { blocks: self.blocks.clone(), len: self.len, t: std::marker::PhantomData } } }
+impl<S, T, const B: usize> std::fmt::Debug for Blocked<S, T, B> { fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.debug_struct("Blocked").field("len", &self.len).finish() } }
+impl<S: FromEntries<usize, std::rc::Rc<Vec<T>>>, T, const B: usize> Blocked<S, T, B> {
+    fn of(xs: Vec<T>) -> Self {
+        let len = xs.len();
+        let mut blocks: Vec<(usize, std::rc::Rc<Vec<T>>)> = Vec::with_capacity(len.div_ceil(B));
+        let mut it = xs.into_iter();
+        loop { let b: Vec<T> = it.by_ref().take(B).collect(); if b.is_empty() { break; } blocks.push((blocks.len(), std::rc::Rc::new(b))); }
+        Blocked { blocks: S::from_entries(blocks), len, t: std::marker::PhantomData }
+    }
+}
+impl<S: Visit<usize, std::rc::Rc<Vec<T>>>, T, const B: usize> Visit<usize, T> for Blocked<S, T, B> {
+    fn visit(&self, f: &mut dyn FnMut(&usize, &T) -> bool) {
+        self.blocks.visit(&mut |bi, b| { for (j, x) in b.iter().enumerate() { if !f(&(bi * B + j), x) { return false; } } true });
+    }
+}
+impl<S: Visit<usize, std::rc::Rc<Vec<T>>>, T: Clone, const B: usize> Entries<usize, T> for Blocked<S, T, B> {
+    fn entries(&self) -> Vec<(usize, T)> { let mut out = Vec::with_capacity(self.len); self.visit(&mut |i, x| { out.push((*i, x.clone())); true }); out }
+}
+impl<S: FromEntries<usize, std::rc::Rc<Vec<T>>>, T, const B: usize> FromEntries<usize, T> for Blocked<S, T, B> {
+    fn from_entries(es: Vec<(usize, T)>) -> Self { Self::of(es.into_iter().map(|(_, x)| x).collect()) }
+}
+impl<S: FromEntries<usize, std::rc::Rc<Vec<T>>>, T, const B: usize> FromValues<T> for Blocked<S, T, B> {
+    fn from_values(xs: Vec<T>) -> Self { Self::of(xs) }
+}
+impl<S: GetRef<usize, std::rc::Rc<Vec<T>>>, T, const B: usize> GetRef<usize, T> for Blocked<S, T, B> {
+    fn get_ref(&self, k: &usize) -> Option<&T> { self.blocks.get_ref(&(k / B))?.get(k % B) }
+}
+impl<S: GetRef<usize, std::rc::Rc<Vec<T>>>, T: Clone, const B: usize> Get<usize, T> for Blocked<S, T, B> {
+    fn get_of(&self, k: &usize) -> Option<T> { self.get_ref(k).cloned() }
+}
+impl<S: GetRef<usize, std::rc::Rc<Vec<T>>> + Put<usize, std::rc::Rc<Vec<T>>> + Clone, T: Clone, const B: usize> Put<usize, T> for Blocked<S, T, B> {
+    fn put(&self, k: usize, x: T) -> Self {
+        let Some(b) = self.blocks.get_ref(&(k / B)) else { return self.clone() };
+        let mut w: Vec<T> = (**b).clone(); w[k % B] = x;
+        Blocked { blocks: self.blocks.put(k / B, std::rc::Rc::new(w)), len: self.len, t: std::marker::PhantomData }
+    }
+}
+impl<S: GetRef<usize, std::rc::Rc<Vec<T>>> + Put<usize, std::rc::Rc<Vec<T>>> + Push<std::rc::Rc<Vec<T>>> + Clone, T: Clone, const B: usize> Push<T> for Blocked<S, T, B> {
+    fn push_of(&self, x: T) -> Self {
+        let blocks = if self.len % B == 0 { let mut w = Vec::with_capacity(B); w.push(x); self.blocks.push_of(std::rc::Rc::new(w)) }
+            else { let last = self.len / B; let b = self.blocks.get_ref(&last).expect("last block"); let mut w: Vec<T> = Vec::with_capacity(B); w.extend(b.iter().cloned()); w.push(x); self.blocks.put(last, std::rc::Rc::new(w)) };
+        Blocked { blocks, len: self.len + 1, t: std::marker::PhantomData }
+    }
+}
+impl<S: Visit<usize, std::rc::Rc<Vec<T>>> + FromEntries<usize, std::rc::Rc<Vec<T>>>, T: Clone, const B: usize> Remove<usize> for Blocked<S, T, B> {
+    fn remove_of(&self, k: &usize) -> Self { let mut xs: Vec<T> = self.entries().into_iter().map(|(_, x)| x).collect(); if *k < xs.len() { xs.remove(*k); } Self::of(xs) }
+}
+impl<S, T, const B: usize> Size for Blocked<S, T, B> { fn size_of(&self) -> usize { self.len } }

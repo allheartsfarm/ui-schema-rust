@@ -106,6 +106,9 @@ fn faces_for(ctx: &egui::Context, p: usize) {
     }
     if changed { with_page(p, |pg| pg.fonts_changed()); ctx.request_repaint(); }
 }
+/// generic and platform font names and the family each resolves to: shared/generic-fonts.json "names", in its order
+/// (held to that file by shared/test/design-normalize.test.mjs)
+pub const GENERIC_FONTS: &[(&str, &str)] = &[("sans-serif", "Roboto"), ("system-ui", "Roboto"), ("ui-sans-serif", "Roboto"), ("-apple-system", "Roboto"), ("blinkmacsystemfont", "Roboto"), ("segoe ui", "Roboto"), ("helvetica", "Roboto"), ("helvetica neue", "Roboto"), ("arial", "Roboto"), ("serif", "Roboto Serif"), ("ui-serif", "Roboto Serif"), ("times", "Roboto Serif"), ("times new roman", "Roboto Serif"), ("georgia", "Roboto Serif"), ("monospace", "Roboto Mono"), ("ui-monospace", "Roboto Mono"), ("courier", "Roboto Mono"), ("courier new", "Roboto Mono"), ("menlo", "Roboto Mono"), ("monaco", "Roboto Mono"), ("consolas", "Roboto Mono"), ("sfmono-regular", "Roboto Mono")];
 /// the egui family a computed style's font-family list resolves to in this context
 fn family_of(ctx: &egui::Context, c: &Computed) -> egui::FontFamily {
     let list = crate::adapters::page_css::family_list(&other(c, "font-family").unwrap_or_default());
@@ -113,8 +116,14 @@ fn family_of(ctx: &egui::Context, c: &Computed) -> egui::FontFamily {
     let italic = c.font_style != "normal";
     for name in &list {
         let lower = name.to_ascii_lowercase();
+        // a generic or platform name goes to the family the shared table maps it to, when the theme gave its faces
+        // (shared/generic-fonts.json; the web side puts that family first in the list, design-normalize.js)
+        let key = match GENERIC_FONTS.iter().find(|(n, _)| *n == lower) {
+            Some((_, f)) if faces.0.iter().any(|x| x.0 == f.to_ascii_lowercase()) => f.to_ascii_lowercase(),
+            _ => lower.clone(),
+        };
         // CSS font matching: the style first, then the nearest weight (lighter below 400 and heavier above 500 first)
-        let mut cands: Vec<&(String, f64, bool, String)> = faces.0.iter().filter(|f| f.0 == lower).collect();
+        let mut cands: Vec<&(String, f64, bool, String)> = faces.0.iter().filter(|f| f.0 == key).collect();
         if !cands.is_empty() {
             if cands.iter().any(|f| f.2 == italic) { cands.retain(|f| f.2 == italic); }
             let w = c.font_weight;
@@ -148,9 +157,58 @@ pub fn from_base64(t: &str) -> Vec<u8> {
     out
 }
 fn job(ctx: &egui::Context, text: &str, c: &Computed, max_width: Option<f64>, colour: Color32) -> egui::text::LayoutJob {
-    let mut j = egui::text::LayoutJob::single_section(text.to_string(), egui::TextFormat { font_id: font_of(ctx, c), color: colour, line_height: c.line_height_px().map(|x| x as f32), extra_letter_spacing: c.letter_spacing.px().unwrap_or(0.0) as f32, ..Default::default() });
+    let mut j = egui::text::LayoutJob::single_section(text.to_string(), egui::TextFormat { font_id: font_of(ctx, c), color: colour, line_height: c.line_height_px().or_else(|| normal_line_height(ctx, c)).map(|x| x as f32), extra_letter_spacing: c.letter_spacing.px().unwrap_or(0.0) as f32, ..Default::default() });
+    // word-spacing (CSS Text 3): added after each space. egui has no such setting, so the text after each space starts a
+    // section of its own whose leading space is the word spacing (plus the letter spacing a section's first glyph misses)
+    let ws = word_spacing(c);
+    if ws.abs() > 1e-3 && text.contains(' ') {
+        let fmt = j.sections[0].format.clone();
+        let ls = fmt.extra_letter_spacing;
+        j.sections.clear();
+        let mut start = 0;
+        for (i, ch) in text.char_indices() {
+            if ch == ' ' {
+                let end = i + 1;
+                j.sections.push(egui::text::LayoutSection { leading_space: if start == 0 { 0.0 } else { ws + ls }, byte_range: egui::text::ByteIndex(start)..egui::text::ByteIndex(end), format: fmt.clone() });
+                start = end;
+            }
+        }
+        if start < text.len() { j.sections.push(egui::text::LayoutSection { leading_space: if start == 0 { 0.0 } else { ws + ls }, byte_range: egui::text::ByteIndex(start)..egui::text::ByteIndex(text.len()), format: fmt }); }
+    }
+    // tabs in preserved white space go to the next tab stop (tab-size 8 spaces, counted from the line's start), as a
+    // browser sets them; egui gives a tab a fixed width, so the tab becomes the leading space of the text after it
+    if text.contains('\t') && j.sections.len() == 1 && matches!(c.white_space.as_str(), "pre" | "pre-wrap" | "break-spaces") {
+        let fmt = j.sections[0].format.clone();
+        let wid = |t: &str| { let lj = egui::text::LayoutJob::single_section(t.to_string(), fmt.clone()); ctx.fonts_mut(|f| f.layout_job(lj)).size().x };
+        let stop = 8.0 * (wid("  ") - wid(" ") + fmt.extra_letter_spacing).max(0.1);
+        let (mut out, mut secs, mut line) = (String::new(), Vec::new(), String::new());
+        let (mut start, mut lead, mut pad) = (0usize, 0.0f32, 0.0f32);
+        for ch in text.chars() {
+            if ch == '\t' {
+                secs.push(egui::text::LayoutSection { leading_space: lead, byte_range: egui::text::ByteIndex(start)..egui::text::ByteIndex(out.len()), format: fmt.clone() });
+                let x = pad + wid(&line) + if line.is_empty() { 0.0 } else { fmt.extra_letter_spacing };
+                let next = ((x / stop).floor() + 1.0) * stop;
+                lead = next - x; pad = next; line.clear(); start = out.len();
+                // the section after a tab starts at the stop; its first glyph gets no letter spacing from egui
+                continue;
+            }
+            out.push(ch);
+            if ch == '\n' { line.clear(); pad = 0.0; } else { line.push(ch); }
+        }
+        secs.push(egui::text::LayoutSection { leading_space: lead, byte_range: egui::text::ByteIndex(start)..egui::text::ByteIndex(out.len()), format: fmt });
+        j.text = out;
+        j.sections = secs.into_iter().filter(|x| !x.byte_range.is_empty() || x.leading_space > 0.0).collect();
+    }
     j.wrap.max_width = match max_width { Some(w) if !nowrap(c) => w as f32 + 0.5, _ => f32::INFINITY };
     j
+}
+/// word-spacing in px (a length, or em of the font size)
+fn word_spacing(c: &Computed) -> f32 {
+    let Some(v) = other(c, "word-spacing") else { return 0.0 };
+    let v = v.trim();
+    if let Some(n) = v.strip_suffix("px") { return n.trim().parse().unwrap_or(0.0); }
+    if let Some(n) = v.strip_suffix("em") { return n.trim().parse::<f32>().map(|x| x * c.font_size as f32).unwrap_or(0.0); }
+    0.0
 }
 fn nowrap(c: &Computed) -> bool { matches!(c.white_space.as_str(), "nowrap" | "pre") }
 impl Fonts for EguiFonts {
@@ -168,7 +226,9 @@ impl Fonts for EguiFonts {
         let g = self.ctx.fonts_mut(|f| f.layout_job(j));
         let lines = g.rows.iter().filter(|r| r.ends_with_newline || !r.glyphs.is_empty()).count().max(1) as f64;
         let h = c.line_height_px().or_else(|| normal_line_height(&self.ctx, c)).map(|lh| lh * lines).unwrap_or(g.size().y as f64);
-        (g.size().x as f64, h)
+        // a browser puts the letter spacing after every letter, the last one too (egui only between letters)
+        let ls = if text.is_empty() { 0.0 } else { c.letter_spacing.px().unwrap_or(0.0) };
+        (g.size().x as f64 + ls, h)
     }
     fn content_height(&self, c: &Computed) -> f64 { let id = font_of(&self.ctx, c); self.ctx.fonts_mut(|f| f.row_height(&id)) as f64 }
     fn ascent_descent(&self, c: &Computed) -> (f64, f64) {
@@ -375,6 +435,43 @@ fn paint_box(painter: &egui::Painter, o: Pos2, c: &Computed, b: &Boxes, op: f64)
     if c.background.a > 0.0 { painter.rect_filled(rect, cr, colour(c.background, op)); }
     let w = c.used_border();
     if w.iter().all(|x| *x <= 0.0) { return; }
+    let broken = |i: usize| matches!(c.border_style[i].as_str(), "dashed" | "dotted");
+    let square = cr.nw == 0 && cr.ne == 0 && cr.sw == 0 && cr.se == 0;
+    if square && (0..4).any(|i| w[i] > 0.0 && broken(i)) {
+        // dashed and dotted sides as Blink strokes them: each side its whole length, starting and ending on a dash;
+        // dashes 3 widths long with 2-width gaps under 3 px (2 and 1 from 3 px), dots a width long and apart, the gap
+        // stretched or shrunk to the nearer of the two whole counts (Skia's SelectBestDashGap)
+        let (x, y, bw, bh) = (rect.min.x, rect.min.y, rect.width(), rect.height());
+        for i in 0..4 {
+            if w[i] <= 0.0 { continue; }
+            let t = w[i] as f32;
+            let col = colour(c.border_colour(i), op);
+            let band = match i { 0 => Rect::from_min_size(Pos2::new(x, y), Vec2::new(bw, t)), 1 => Rect::from_min_size(Pos2::new(x + bw - t, y), Vec2::new(t, bh)),
+                2 => Rect::from_min_size(Pos2::new(x, y + bh - t), Vec2::new(bw, t)), _ => Rect::from_min_size(Pos2::new(x, y), Vec2::new(t, bh)) };
+            if !broken(i) {
+                // a solid side between broken ones: its band less the corners the neighbours own
+                let b2 = match i { 1 | 3 => Rect::from_min_max(Pos2::new(band.min.x, band.min.y + w[0] as f32), Pos2::new(band.max.x, band.max.y - w[2] as f32)), _ => band };
+                painter.rect_filled(b2, 0, col);
+                continue;
+            }
+            let dotted = c.border_style[i] == "dotted";
+            let (dash, gap) = if dotted { (t, t) } else if t >= 3.0 { (2.0 * t, t) } else { (3.0 * t, 2.0 * t) };
+            let len = if i % 2 == 0 { bw } else { bh };
+            let avail = len + gap;
+            let n_min = (avail / (dash + gap)).floor().max(1.0);
+            let n_max = n_min + 1.0;
+            let g_min = if n_min > 1.0 { (len - n_min * dash) / (n_min - 1.0) } else { 0.0 };
+            let g_max = (len - n_max * dash) / (n_max - 1.0);
+            let (n, g) = if g_max <= 0.0 || (g_min - gap).abs() < (g_max - gap).abs() { (n_min, g_min) } else { (n_max, g_max) };
+            for k in 0..n as usize {
+                let s0 = k as f32 * (dash + g);
+                let s1 = (s0 + dash).min(len);
+                let r = if i % 2 == 0 { Rect::from_min_max(Pos2::new(band.min.x + s0, band.min.y), Pos2::new(band.min.x + s1, band.max.y)) } else { Rect::from_min_max(Pos2::new(band.min.x, band.min.y + s0), Pos2::new(band.max.x, band.min.y + s1)) };
+                if dotted && t >= 3.0 { painter.circle_filled(r.center(), t / 2.0, col); } else { painter.rect_filled(r, 0, col); }
+            }
+        }
+        return;
+    }
     let same = (0..4).all(|i| w[i] == w[0] && c.border_colour(i) == c.border_colour(0));
     if same { painter.rect_stroke(rect, cr, Stroke::new(w[0] as f32, colour(c.border_colour(0), op)), StrokeKind::Inside); return; }
     // sides of their own: filled bands (corners belong to the top and bottom bands)
@@ -413,7 +510,7 @@ fn paint_fieldset(painter: &egui::Painter, o: Pos2, c: &Computed, b: &Boxes, leg
         if part.is_positive() { painter.with_clip_rect(part).rect_stroke(rect, cr, stroke, StrokeKind::Inside); }
     }
 }
-fn paint_text(painter: &egui::Painter, o: Pos2, text: &str, c: &Computed, r: [f64; 4], op: f64) -> Option<(Pos2, std::sync::Arc<egui::Galley>)> {
+fn paint_text(painter: &egui::Painter, o: Pos2, text: &str, c: &Computed, r: [f64; 4], op: f64, deco: &[(String, Color32)]) -> Option<(Pos2, std::sync::Arc<egui::Galley>)> {
     if text.is_empty() || c.visibility == "hidden" { return None; }
     if crate::adapters::page::vmode(c) != 0 {
         // vertical writing (text-orientation: mixed, as Latin text sets): the line laid out along the box's height and
@@ -426,14 +523,175 @@ fn paint_text(painter: &egui::Painter, o: Pos2, text: &str, c: &Computed, r: [f6
         return Some((pos, g));
     }
     let mut j = job(painter.ctx(), text, c, Some(r[2]), colour(c.color, op));
+    // the box's left edge to the subpixel: the part below the pixel grid goes in as leading space, so the first line's
+    // glyphs are rasterised at their own subpixel offsets as a browser does (later lines are shifted whole, subpixel())
+    let ppp = painter.ctx().pixels_per_point();
+    let x = o.x + r[0] as f32;
+    let dx = x - (x * ppp).floor() / ppp;
+    if dx > 1e-3 { if let Some(sec) = j.sections.first_mut() { sec.leading_space += dx; j.wrap.max_width += dx; } }
     // text-overflow: ellipsis on a line that can't wrap: cut at the box, ending in "…" (CSS Overflow 3)
     if nowrap(c) && other(c, "text-overflow").as_deref() == Some("ellipsis") && c.overflow_x != "visible" {
         j.wrap.max_width = r[2] as f32 + 0.5; j.wrap.max_rows = 1; j.wrap.break_anywhere = true; j.wrap.overflow_character = Some('…');
     }
     let g = painter.ctx().fonts_mut(|f| f.layout_job(j));
-    let at = text_origin(painter.ctx(), &g, c, o, r);
+    let mut at = text_origin(painter.ctx(), &g, c, o, r);
+    at.x -= dx;
+    // later lines: egui picks each glyph's subpixel raster from its place in the whole paragraph, then moves a wrapped
+    // row back to x 0, so rows after the first are drawn at the wrong subpixel phase. A browser starts each line box at
+    // the box's edge: so each later row is laid out again on its own (with the same leading space) and drawn with its
+    // baseline exactly a line height below the one before, as line boxes stack
+    if g.rows.len() > 1 && j_left(c) {
+        let lh = c.line_height_px().or_else(|| normal_line_height(painter.ctx(), c)).map(|x| x as f32);
+        let base = |row: &egui::epaint::text::PlacedRow| row.glyphs.first().map(|gl| row.pos.y + gl.pos.y);
+        let b0 = g.rows.first().and_then(|r| base(r));
+        let mut first = (*g).clone();
+        first.rows.truncate(1);
+        let first = std::sync::Arc::new(first);
+        paint_decorations(painter, at, &first, c, deco);
+        painter.galley(at, first, colour(c.color, op));
+        let chars: Vec<char> = g.job.text.chars().collect();
+        let mut from = g.rows[0].char_count_including_newline().0;
+        for (i, row) in g.rows.iter().enumerate().skip(1) {
+            let n = row.char_count_including_newline().0;
+            let t: String = chars[from.min(chars.len())..(from + n).min(chars.len())].iter().filter(|ch| **ch != '\n').collect();
+            from += n;
+            if t.is_empty() { continue; }
+            let mut rj = job(painter.ctx(), &t, c, None, colour(c.color, op));
+            rj.wrap.max_width = f32::INFINITY;
+            if dx > 1e-3 { if let Some(sec) = rj.sections.first_mut() { sec.leading_space += dx; } }
+            let rg = painter.ctx().fonts_mut(|f| f.layout_job(rj));
+            let want = match (lh, b0) { (Some(lh), Some(b0)) => b0 + i as f32 * lh, _ => base(row).unwrap_or(0.0) };
+            let own = rg.rows.first().and_then(|r| base(r)).unwrap_or(0.0);
+            let rp = Pos2::new(at.x, at.y + want - own);
+            paint_decorations(painter, rp, &rg, c, deco);
+            painter.galley(rp, rg, colour(c.color, op));
+        }
+        return Some((at, g));
+    }
+    paint_decorations(painter, at, &g, c, deco);
     painter.galley(at, g.clone(), colour(c.color, op));
     Some((at, g))
+}
+/// the text decorations a text run of element n draws (CSS Text Decoration 3): its own and those propagated from its
+/// ancestors, each in the colour of the box that sets it; propagation stops at an atomic inline or an out-of-flow box
+fn decorations(pg: &Page, n: usize, op: f64) -> Vec<(String, Color32)> {
+    let mut out = vec![];
+    let mut at = Some(n);
+    while let Some(e) = at {
+        let Some(c) = pg.computed_now(e) else { break };
+        if c.text_decoration_line.as_str() != "none" {
+            for w in c.text_decoration_line.split_whitespace() { if !out.iter().any(|(x, _): &(String, Color32)| x == w) { out.push((w.to_string(), colour(c.color, op))); } }
+        }
+        if c.display.starts_with("inline-") || matches!(c.position.as_str(), "absolute" | "fixed") || other(c, "float").is_some_and(|f| f != "none") { break; }
+        at = pg.nodes[e].parent;
+    }
+    out
+}
+/// underline, overline and line-through under one galley drawn at `at`, placed and sized from the font's own metrics
+/// as Blink takes them (post underline position and thickness, OS/2 strikeout, hhea ascent; each rounded to whole
+/// pixels, at least 1 thick), the underline broken where glyph ink crosses it (text-decoration-skip-ink: auto), with
+/// the thickness as the gap on each side
+fn paint_decorations(painter: &egui::Painter, at: Pos2, g: &egui::Galley, c: &Computed, deco: &[(String, Color32)]) {
+    if deco.is_empty() { return; }
+    struct Seg(Vec<[f32; 4]>, [f32; 2]);
+    impl skrifa::outline::OutlinePen for Seg {
+        fn move_to(&mut self, x: f32, y: f32) { self.1 = [x, y]; }
+        fn line_to(&mut self, x: f32, y: f32) { self.0.push([self.1[0], self.1[1], x, y]); self.1 = [x, y]; }
+        fn quad_to(&mut self, cx: f32, cy: f32, x: f32, y: f32) {
+            let p = self.1;
+            for i in 1..=8 { let t = i as f32 / 8.0; let u = 1.0 - t; self.line_to(u * u * p[0] + 2.0 * u * t * cx + t * t * x, u * u * p[1] + 2.0 * u * t * cy + t * t * y); }
+        }
+        fn curve_to(&mut self, ax: f32, ay: f32, bx: f32, by: f32, x: f32, y: f32) {
+            let p = self.1;
+            for i in 1..=12 { let t = i as f32 / 12.0; let u = 1.0 - t; self.line_to(u * u * u * p[0] + 3.0 * u * u * t * ax + 3.0 * u * t * t * bx + t * t * t * x, u * u * u * p[1] + 3.0 * u * u * t * ay + 3.0 * u * t * t * by + t * t * t * y); }
+        }
+        fn close(&mut self) {}
+    }
+    let family = font_of(painter.ctx(), c).family;
+    let size = c.font_size as f32;
+    for row in &g.rows {
+        let glyphs: Vec<&egui::epaint::text::Glyph> = row.glyphs.iter().collect();
+        let end = glyphs.iter().rposition(|gl| !gl.chr.is_whitespace()).map_or(0, |i| i + 1);
+        if end == 0 { continue; }
+        let x0 = at.x + row.pos.x + glyphs[0].pos.x;
+        let x1 = at.x + row.pos.x + glyphs[end - 1].pos.x + glyphs[end - 1].advance_width;
+        let base = at.y + row.pos.y + glyphs[0].pos.y;
+        // the metrics and, for the underline, the x ranges where ink crosses its band
+        let chars: Vec<(char, f32)> = glyphs[..end].iter().map(|gl| (gl.chr, at.x + row.pos.x + gl.pos.x)).collect();
+        let got = painter.ctx().fonts_mut(|f| {
+            let defs = f.definitions();
+            let name = defs.families.get(&family)?.first()?;
+            let data = defs.font_data.get(name)?;
+            let font = skrifa::FontRef::from_index((*data.font).as_ref(), data.index).ok()?;
+            use skrifa::raw::TableProvider;
+            use skrifa::MetadataProvider;
+            let k = size / font.head().ok()?.units_per_em() as f32;
+            let post = font.post().ok();
+            let ul_pos = post.as_ref().map_or(-0.1 * size, |p| p.underline_position().to_i16() as f32 * k);
+            let ul_th = post.as_ref().map_or(size / 16.0, |p| p.underline_thickness().to_i16() as f32 * k);
+            let os2 = font.os2().ok();
+            let st_pos = os2.as_ref().map_or(size * 0.3, |o| o.y_strikeout_position() as f32 * k);
+            let st_th = os2.as_ref().map_or(ul_th, |o| o.y_strikeout_size() as f32 * k);
+            let asc = font.hhea().ok().map_or(size * 0.9, |h| h.ascender().to_i16() as f32 * k);
+            let th = ul_th.round().max(1.0);
+            let off = (-ul_pos).round().max(1.0);
+            // ink in the underline band, y up from the baseline: [-(off + th), -off]
+            let (lo, hi) = (-(off + th), -off);
+            let mut gaps: Vec<(f32, f32)> = vec![];
+            let cmap = font.charmap();
+            let outlines = font.outline_glyphs();
+            for (ch, gx) in &chars {
+                let Some(gid) = cmap.map(*ch) else { continue };
+                let Some(o) = outlines.get(gid) else { continue };
+                let mut pen = Seg(vec![], [0.0, 0.0]);
+                if o.draw(skrifa::outline::DrawSettings::unhinted(skrifa::instance::Size::new(size), skrifa::instance::LocationRef::default()), &mut pen).is_err() { continue; }
+                let (mut a, mut b) = (f32::INFINITY, f32::NEG_INFINITY);
+                for [ax, ay, bx, by] in pen.0 {
+                    // the part of the segment inside the band
+                    let (ylo, yhi) = (ay.min(by), ay.max(by));
+                    if yhi < lo || ylo > hi { continue; }
+                    let at_y = |y: f32| if (by - ay).abs() < 1e-6 { ax } else { ax + (bx - ax) * (y - ay) / (by - ay) };
+                    let (y0, y1) = (ylo.max(lo), yhi.min(hi));
+                    for x in [at_y(y0), at_y(y1)] { a = a.min(x); b = b.max(x); }
+                }
+                if a <= b { gaps.push((gx + a - th, gx + b + th)); }
+            }
+            Some((off, th, st_pos, st_th, asc, gaps))
+        });
+        let Some((off, th, st_pos, st_th, asc, mut gaps)) = got else { continue };
+        gaps.sort_by(|p, q| p.0.total_cmp(&q.0));
+        for (line, col) in deco {
+            match line.as_str() {
+                "underline" => {
+                    let y = (base + off).round();
+                    let mut x = x0;
+                    for &(a, b) in &gaps {
+                        if b <= x { continue; }
+                        if a > x { painter.rect_filled(Rect::from_min_max(Pos2::new(x, y), Pos2::new(a.min(x1), y + th)), 0.0, *col); }
+                        x = x.max(b);
+                        if x >= x1 { break; }
+                    }
+                    if x < x1 { painter.rect_filled(Rect::from_min_max(Pos2::new(x, y), Pos2::new(x1, y + th)), 0.0, *col); }
+                }
+                "overline" => { let y = (base - asc.round()).round(); painter.rect_filled(Rect::from_min_max(Pos2::new(x0, y), Pos2::new(x1, y + th)), 0.0, *col); }
+                "line-through" => { let t = st_th.round().max(1.0); let y = (base - st_pos.round()).round(); painter.rect_filled(Rect::from_min_max(Pos2::new(x0, y), Pos2::new(x1, y + t)), 0.0, *col); }
+                _ => {}
+            }
+        }
+    }
+}
+/// text laid out from the left edge (start, left or justify-less): rows can be drawn one by one from the box's edge
+fn j_left(c: &Computed) -> bool { matches!(c.text_align.as_str(), "left" | "start" | "-webkit-left") && other(c, "direction").as_deref() != Some("rtl") }
+/// a galley placed at `at` to the subpixel, as a browser places text horizontally: egui puts a galley on the pixel grid
+/// (its tessellator rounds the position), so the part it rounds away goes into the rows' own offsets; vertically the
+/// baseline is on a whole pixel already (text_origin)
+fn subpixel(ctx: &egui::Context, at: Pos2, g: &std::sync::Arc<egui::Galley>) -> std::sync::Arc<egui::Galley> {
+    let ppp = ctx.pixels_per_point();
+    let dx = at.x - (at.x * ppp).round() / ppp;
+    if dx.abs() < 1e-3 { return g.clone(); }
+    let mut g2 = (**g).clone();
+    for row in &mut g2.rows { row.pos.x += dx; }
+    std::sync::Arc::new(g2)
 }
 /// where a galley of text goes in the box r (page px, origin o): its first baseline where a browser puts it
 fn text_origin(ctx: &egui::Context, g: &egui::Galley, c: &Computed, o: Pos2, r: [f64; 4]) -> Pos2 {
@@ -482,7 +740,7 @@ fn paint_field(pt: &egui::Painter, pg: &Page, p: usize, n: usize, c: &Computed, 
             let mut grey = one.clone();
             // the browser's ::placeholder colour on a light page (darkGray on a dark one)
             grey.color = Rgba { r: 117.0, g: 117.0, b: 117.0, a: 1.0 };
-            let _ = paint_text(&tp, origin, &ph.replace('\n', " "), &grey, [inner[0], top, inner[2], line], op);
+            let _ = paint_text(&tp, origin, &ph.replace('\n', " "), &grey, [inner[0], top, inner[2], line], op, &[]);
         }
     }
     let (s0, s1, _) = pg.field_selection(n);
@@ -513,7 +771,7 @@ fn paint_field(pt: &egui::Painter, pg: &Page, p: usize, n: usize, c: &Computed, 
                 if row.ends_with_newline { ci += 1; }
             }
         }
-        tp.galley(at, g.clone(), colour(c.color, op));
+        tp.galley(at, subpixel(pt.ctx(), at, &g), colour(c.color, op));
     }
     FIELD_TEXT.with(|f| { f.borrow_mut().insert((p, n), (Pos2::new(at.x - origin.x, at.y - origin.y), g.clone(), shown.clone())); });
     if !focused { return; }
@@ -567,7 +825,7 @@ fn paint_layers(painter: &egui::Painter, over: Option<&[(usize, egui::Painter)]>
                 match pg.quads.get(pg.nodes.len() + i).copied().flatten() { Some(q) => paint_turned(&pt, origin, gc, q, op * gc.opacity), None => paint_box(&pt, origin, gc, gb, op * gc.opacity) }
             }
             let inner = [gb.border[0] + gb.borders[3] + gb.padding[3], gb.border[1] + gb.borders[0] + gb.padding[0], gb.border[2], gb.border[3]];
-            let _ = paint_text(&pt, origin, &shown_text(text, gc), gc, inner, op * gc.opacity);
+            let _ = paint_text(&pt, origin, &shown_text(text, gc), gc, inner, op * gc.opacity, &[]);
             // its outline: a ::before/::after has no descendants, so it paints right after the box
             let ol = crate::adapters::style::outline(gc);
             if ol.width > 0.0 && gc.visibility != "hidden" { paint_outline(painter, rect_of(origin, gb.border), radius_of(gc, gb), &ol, clip, op * gc.opacity); }
@@ -595,7 +853,7 @@ fn paint_layers(painter: &egui::Painter, over: Option<&[(usize, egui::Painter)]>
             if let (Some(c), None) = (pg.computed_now(n), pg.boxes_now(n)) {
                 if c.display == "contents" && c.visibility != "hidden" {
                     let op = opacity(pg, n);
-                    for (t, r) in &pg.text_boxes { if pg.nodes[*t].parent == Some(n) && pg.nodes[*t].kind == Kind::Text { let _ = paint_text(painter, origin, &shown_text(&pg.nodes[*t].text, &c), &c, *r, op); } }
+                    for (t, r) in &pg.text_boxes { if pg.nodes[*t].parent == Some(n) && pg.nodes[*t].kind == Kind::Text { let _ = paint_text(painter, origin, &shown_text(&pg.nodes[*t].text, &c), &c, *r, op, &[]); } }
                 }
                 continue;
             }
@@ -632,7 +890,7 @@ fn paint_layers(painter: &egui::Painter, over: Option<&[(usize, egui::Painter)]>
                     let inner = [b.border[0] + b.borders[3] + b.padding[3], b.border[1] + b.borders[0] + b.padding[0], b.border[2] - b.borders[1] - b.borders[3] - b.padding[1] - b.padding[3], b.border[3] - b.borders[0] - b.borders[2] - b.padding[0] - b.padding[2]];
                     let line = c.line_height_px().unwrap_or(c.font_size * 1.15);
                     let top = if textarea { inner[1] } else { inner[1] + (inner[3] - line) / 2.0 };
-                    paint_text(&pt, origin, &shown_text(v, c), c, [inner[0], top, inner[2], line], op);
+                    paint_text(&pt, origin, &shown_text(v, c), c, [inner[0], top, inner[2], line], op, &[]);
                 }
             }
             if pg.nodes[n].svg { if c.visibility != "hidden" { paint_svg(&pt, pg, n, &b, origin, op); } continue; }
@@ -644,13 +902,14 @@ fn paint_layers(painter: &egui::Painter, over: Option<&[(usize, egui::Painter)]>
             // this element's own text runs (their clip is the element's content clip when it scrolls or hides overflow)
             let own_clip = if c.overflow_x != "visible" || c.overflow_y != "visible" { clip.intersect(rect_of(origin, [b.border[0] + b.borders[3], b.border[1] + b.borders[0], b.border[2] - b.borders[1] - b.borders[3], b.border[3] - b.borders[0] - b.borders[2]])) } else { clip };
             let tp = painter.with_clip_rect(own_clip);
+            let deco = if texts_of.get(&n).is_some_and(|v| !v.is_empty()) { decorations(pg, n, op) } else { vec![] };
             for &i in texts_of.get(&n).map(|v| v.as_slice()).unwrap_or(&[]) {
                 let (t, r) = &pg.text_boxes[i];
                 let sc = pg.scales.get(n).copied().unwrap_or(1.0);
                 // an ellipsis cuts the run at the element's content box
                 let mut rr = *r;
                 if other(c, "text-overflow").as_deref() == Some("ellipsis") { rr[2] = rr[2].min(b.border[0] + b.border[2] - b.borders[1] - b.padding[1] - rr[0]).max(0.0); }
-                let _ = paint_text(&tp, origin, &shown_text(&pg.nodes[*t].text, c), &scaled(c, sc), rr, op);
+                let _ = paint_text(&tp, origin, &crate::adapters::page::transformed(&crate::adapters::page::collapse_marked(&pg.nodes[*t].text, &c.white_space, pg.space_marks.get(*t).copied().unwrap_or(0)), &c.text_transform), &scaled(c, sc), rr, op, &deco);
             }
         }
         let last = match over { Some(o) if seen_host > 0 => &o[seen_host - 1].1, _ => painter };
@@ -967,8 +1226,35 @@ fn key_name(k: egui::Key, shift: bool) -> String {
 /// raise this frame's egui input on page `p`, whose viewport's top left is at `origin`: pointer moves, presses and
 /// releases and the wheel while `pointer` (the pointer is over this page and nothing above it, or the page holds it: a
 /// press or drag began here), and keys while `keys` (the page has keyboard focus)
+thread_local! {
+    /// pointer events held back one frame, by page: a press that came with no touch events and what followed it
+    static HELD: RefCell<HashMap<usize, Vec<egui::Event>>> = RefCell::new(HashMap::new());
+    /// whether a press with no touch events waits a frame (a browser shell: see `input`)
+    static HOLD_PRESSES: std::cell::Cell<bool> = const { std::cell::Cell::new(cfg!(target_arch = "wasm32")) };
+}
+/// tests: hold untouched presses a frame as the web shell does
+#[cfg(test)]
+pub fn hold_presses(on: bool) { HOLD_PRESSES.with(|h| h.set(on)); HELD.with(|h| h.borrow_mut().clear()); }
 pub fn input(ctx: &egui::Context, p: usize, origin: Pos2, pointer: bool, keys: bool) -> Result<(), crate::rt::V> {
-    let events = ctx.input(|i| i.events.clone());
+    let mut events = ctx.input(|i| i.events.clone());
+    // In a browser a finger's press reaches egui twice: the pointerdown handler runs a frame at once with only the
+    // press (no touch yet: the page would see a mouse), then touchstart brings the press again with egui's Touch
+    // event; the release comes from pointerup, then again from touchend with PointerGone. So a press in a frame with
+    // no touch events waits for the next frame, which says whether it was a finger's, and a press of a button already
+    // down or a release of one already up is the same gesture's echo (a browser sends one pointerdown and one
+    // pointerup per press).
+    let held = HELD.with(|h| h.borrow_mut().remove(&p));
+    let replay = held.is_some();
+    if let Some(mut held) = held { held.extend(events); events = held; }
+    let has_touch = events.iter().any(|e| matches!(e, egui::Event::Touch { .. }));
+    if HOLD_PRESSES.with(|h| h.get()) && !has_touch && !replay {
+        if let Some(i) = events.iter().position(|e| matches!(e, egui::Event::PointerButton { pressed: true, .. })) {
+            let later: Vec<egui::Event> = events.drain(i..).collect();
+            let (wait, rest): (Vec<egui::Event>, Vec<egui::Event>) = later.into_iter().partition(|e| matches!(e, egui::Event::PointerMoved(_) | egui::Event::PointerButton { .. } | egui::Event::PointerGone));
+            HELD.with(|h| h.borrow_mut().insert(p, wait));
+            events.extend(rest);
+        }
+    }
     let at = |pos: Pos2| ((pos.x - origin.x) as f64, (pos.y - origin.y) as f64);
     if !pointer { page_input::pointer_leave(p)?; }
     // a finger or a mouse: touch input comes with egui's Touch events beside the pointer ones
@@ -985,6 +1271,8 @@ pub fn input(ctx: &egui::Context, p: usize, origin: Pos2, pointer: bool, keys: b
                 page_input::set_modifiers(p, [modifiers.ctrl, modifiers.shift, modifiers.alt, modifiers.mac_cmd]);
                 let b = match button { egui::PointerButton::Primary => 0, egui::PointerButton::Middle => 1, egui::PointerButton::Secondary => 2, egui::PointerButton::Extra1 => 3, egui::PointerButton::Extra2 => 4 };
                 let (x, y) = at(pos);
+                // (the same press or release again: see above)
+                if pressed == page_input::is_down(p, b) { continue; }
                 if pressed { page_input::pointer_down(p, x, y, b)?; } else { page_input::pointer_up(p, x, y, b)?; }
             }
             egui::Event::MouseWheel { delta, unit, .. } => {
@@ -1168,6 +1456,49 @@ pub fn picture(w: f32, h: f32, only: Option<usize>) -> Result<crate::rt::V, crat
 #[cfg(test)]
 mod portal_tests {
     use super::*;
+    /// a browser shell hands egui a finger's press twice (pointerdown, then touchstart with the touch) and its release
+    /// twice (pointerup, then touchend with PointerGone): the page sees one pointerdown and one pointerup, both a
+    /// finger's, and no pointercancel; a mouse press (no touch next frame) stays a mouse's
+    #[test]
+    fn a_browser_finger_press_reaches_the_page_once_as_a_finger() {
+        let run = |finger: bool| -> Vec<String> {
+            dom::reset();
+            page_input::set_touch(0, false);
+            hold_presses(true);
+            let bar = with_page(0, |pg| {
+                let body = pg.body().unwrap(); pg.set_style_text(body, "margin:0");
+                let bar = pg.create_element("div", false); pg.set_style_text(bar, "position:absolute;left:0;top:0;width:300px;height:40px");
+                pg.append(body, bar); bar
+            });
+            let seen = std::rc::Rc::new(RefCell::new(vec![]));
+            for kind in ["pointerdown", "pointerup", "pointercancel", "dragstart"] {
+                let s2 = seen.clone(); let k = kind.to_string();
+                let f = crate::rt::native(move |a| { let ty = a.first().map(|e| crate::rt::to_str(&crate::rt::property(e, &crate::rt::s("pointerType")).unwrap_or(crate::rt::V::Undef)).unwrap_or_default()).unwrap_or_default(); s2.borrow_mut().push(format!("{k}:{ty}")); Ok(crate::rt::V::Undef) });
+                dom::method(&dom::node_value(0, bar), "addEventListener", &[crate::rt::s(kind), f]).unwrap().ok().unwrap();
+            }
+            let at = |x: f32| Pos2::new(x, 20.0);
+            let touch = |phase: egui::TouchPhase, x: f32| egui::Event::Touch { device_id: egui::TouchDeviceId(1), id: egui::TouchId(1), phase, pos: at(x), force: None };
+            let press = |x: f32, down: bool| egui::Event::PointerButton { pos: at(x), button: egui::PointerButton::Primary, pressed: down, modifiers: Default::default() };
+            let mut frames: Vec<Vec<egui::Event>> = vec![vec![egui::Event::PointerMoved(at(20.0)), press(20.0, true)]];
+            if finger { frames.push(vec![press(20.0, true), touch(egui::TouchPhase::Start, 20.0)]); } else { frames.push(vec![]); }
+            for k in 1..=5 { let x = 20.0 + 30.0 * k as f32; let mut f = vec![egui::Event::PointerMoved(at(x))]; if finger { f.push(touch(egui::TouchPhase::Move, x)); } frames.push(f); }
+            frames.push(vec![press(170.0, false)]);
+            if finger { frames.push(vec![press(170.0, false), egui::Event::PointerGone, touch(egui::TouchPhase::End, 170.0)]); }
+            frames.push(vec![]);
+            let ctx = egui::Context::default();
+            for (i, events) in frames.into_iter().enumerate() {
+                let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(400.0, 300.0))), events, time: Some(i as f64 / 60.0), ..Default::default() };
+                let mut out = ctx.run_ui(input, |ui| { show(ui, 0); });
+                out.textures_delta.clear();
+            }
+            hold_presses(false);
+            let v = seen.borrow().clone();
+            dom::reset();
+            v
+        };
+        assert_eq!(run(true), ["pointerdown:touch", "pointerup:touch"]);
+        assert_eq!(run(false).first().map(String::as_str), Some("pointerdown:mouse"));
+    }
     /// the page's elements reach egui's AccessKit tree under the page's node (roles, names, states), and a screen
     /// reader's Click clicks the element
     #[test]

@@ -103,6 +103,13 @@ impl Obj {
 }
 
 const METHOD_MEMO_CAP: usize = 512;
+/// what a class's instances read for a name among the classes' members (Class::member)
+#[derive(Clone, Copy)]
+pub enum ClassMember { Method(ProcFn), Get(ProcFn), SetOnly, Absent }
+thread_local! {
+    static MEMBER_SITES: RefCell<[(usize, usize, usize, ClassMember); 256]> = const { RefCell::new([(0, 0, 0, ClassMember::Absent); 256]) };
+    static MEMBER_MEMO: RefCell<std::collections::HashMap<(usize, usize, usize), std::collections::HashMap<Box<str>, ClassMember, KeyHash>, KeyHash>> = RefCell::new(Default::default());
+}
 thread_local! {
     // per class (by its id's address): each name looked up, and the method it names there or on a base (None: none)
     static METHOD_MEMO: RefCell<std::collections::HashMap<(usize, usize, usize), std::collections::HashMap<Box<str>, Option<ProcFn>, KeyHash>, KeyHash>> = RefCell::new(Default::default());
@@ -118,6 +125,7 @@ pub struct Class {
     pub callable: bool,                         // may be called without new (a class compiled to a plain function)
     pub no_super: bool,                         // its constructor never calls its base's (a compiled class's own function)
     pub statics: &'static [(&'static str, ProcFn, bool)], // static methods; true: takes the class it was called on first
+    pub static_init: Option<ProcFn>,            // its static fields and blocks (this: the class value), run when the class value is first made
 }
 impl Class {
     /// the method named k on this class or its bases; a class's answers are kept once looked up (a class never
@@ -130,6 +138,35 @@ impl Class {
         let f = self.method_walk(k);
         METHOD_MEMO.with(|m| { let mut m = m.borrow_mut(); let t = m.entry(id).or_default(); if t.len() < METHOD_MEMO_CAP { t.insert(k.into(), f); } });
         f
+    }
+    /// what reading k on an instance of this class finds among the classes' members, nearest class first: a method,
+    /// a getter ("get k"), a setter alone (reads undefined) or nothing; kept once looked up, as method() keeps its answers
+    pub fn member(&self, k: &str) -> ClassMember {
+        let id = (self.id.as_ptr() as usize, self.methods.as_ptr() as usize, self.parent.map(|p| p as usize).unwrap_or(0));
+        if let Some(a) = MEMBER_MEMO.with(|m| m.borrow().get(&id).and_then(|t| t.get(k).copied())) { return a; }
+        let a = self.member_walk(k);
+        MEMBER_MEMO.with(|m| { let mut m = m.borrow_mut(); let t = m.entry(id).or_default(); if t.len() < METHOD_MEMO_CAP { t.insert(k.into(), a); } });
+        a
+    }
+    /// member() for a key written in the code (a 'static text, so its address names it): a small table by class and
+    /// key address answers before the per-class map (Dockview's layout reads the same few getters on every view)
+    #[inline]
+    pub fn member_static(&self, k: &'static str) -> ClassMember {
+        let (cid, kid) = (self.methods.as_ptr() as usize ^ (self.id.as_ptr() as usize).rotate_left(17), k.as_ptr() as usize);
+        let slot = (((cid ^ kid.rotate_left(7)) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 56) as usize;
+        if let Some(a) = MEMBER_SITES.with(|t| { let e = t.borrow()[slot]; if e.0 == cid && e.1 == kid && e.2 == k.len() { Some(e.3) } else { None } }) { return a; }
+        let a = self.member(k);
+        MEMBER_SITES.with(|t| t.borrow_mut()[slot] = (cid, kid, k.len(), a));
+        a
+    }
+    fn member_walk(&self, k: &str) -> ClassMember {
+        let mut set_only = false;
+        for (m, f) in self.methods.iter() {
+            if *m == k { return ClassMember::Method(*f); }
+            if m.len() == k.len() + 4 && m.ends_with(k) { if m.starts_with("get ") { return ClassMember::Get(*f); } if m.starts_with("set ") { set_only = true; } }
+        }
+        if set_only { return ClassMember::SetOnly; }
+        match self.parent { Some(p) => p().member_walk(k), None => ClassMember::Absent }
     }
     fn method_walk(&self, k: &str) -> Option<ProcFn> { self.methods.iter().find(|(m, _)| *m == k).map(|(_, f)| *f).or_else(|| self.parent.and_then(|p| p().method_walk(k))) }
     /// a member of the class's instances, nearest class first: a method, or an accessor (`get k` / `set k`, written as
@@ -337,6 +374,8 @@ pub enum Func {
 pub trait Host {
     fn kind(&self) -> &'static str;
     fn as_any(&self) -> &dyn std::any::Any;
+    /// the data-library collection this host is (one call, where as_any + downcast takes two)
+    #[inline] fn imm(&self) -> Option<&crate::adapters::immutable::Coll> { None }
     /// every value it holds, for the cycle collector (collect_cycles); a host that gives none has its values counted
     /// as held from outside, so nothing is ever freed through it
     fn trace(&self, _f: &mut dyn FnMut(&V)) {}
@@ -356,19 +395,21 @@ pub enum V { Undef, Null, Bool(bool), Num(f64), Str(Rc<str>), Arr(Rc<Marked<Vec<
 /// the write when the container is held (a value a kept answer depends on, marked by the walk that read it). Code that
 /// would change a container any other way doesn't compile, so no write is missed, and the walk need not run again
 /// while the count stands still.
-pub struct Marked<T> { cell: RefCell<T>, held: std::cell::Cell<bool> }
+pub struct Marked<T> { cell: RefCell<T>, held: std::cell::Cell<bool>, noted: std::cell::Cell<bool>, gc_old: std::cell::Cell<u16>, gc_ix: std::cell::Cell<u32> }
 thread_local! { static HELD_WRITES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }; }
 /// how many writes to held containers so far (a change means a kept answer's held values may differ)
 pub fn held_writes() -> u64 { HELD_WRITES.with(|c| c.get()) }
 impl<T> Marked<T> {
-    pub const fn new(v: T) -> Self { Marked { cell: RefCell::new(v), held: std::cell::Cell::new(false) } }
+    pub const fn new(v: T) -> Self { Marked { cell: RefCell::new(v), held: std::cell::Cell::new(false), noted: std::cell::Cell::new(false), gc_old: std::cell::Cell::new(0), gc_ix: std::cell::Cell::new(0) } }
+    /// noted for the cycle collector already (in its list until a collection drops it): true the first time it is asked
+    #[inline] fn note_once(&self) -> bool { !self.noted.replace(true) }
     #[inline] pub fn borrow(&self) -> std::cell::Ref<'_, T> { self.cell.borrow() }
     #[inline] pub fn try_borrow(&self) -> Result<std::cell::Ref<'_, T>, std::cell::BorrowError> { self.cell.try_borrow() }
     #[inline] pub fn borrow_mut(&self) -> std::cell::RefMut<'_, T> { self.wrote(); self.cell.borrow_mut() }
     #[inline] pub fn try_borrow_mut(&self) -> Result<std::cell::RefMut<'_, T>, std::cell::BorrowMutError> { self.wrote(); self.cell.try_borrow_mut() }
     #[inline] pub fn replace(&self, v: T) -> T { std::mem::replace(&mut *self.borrow_mut(), v) }
     #[inline] pub fn take(&self) -> T where T: Default { std::mem::take(&mut *self.borrow_mut()) }
-    #[inline] fn wrote(&self) { if self.held.get() { HELD_WRITES.with(|c| c.set(c.get() + 1)); } }
+    #[inline] fn wrote(&self) { GC_WRITES.with(|c| c.set(c.get() + 1)); if self.held.get() { HELD_WRITES.with(|c| c.set(c.get() + 1)); } }
     /// a kept answer depends on this container from now on: its writes are counted
     #[inline] pub fn hold(&self) { self.held.set(true); }
 }
@@ -398,13 +439,50 @@ macro_rules! by_name { ($on:expr, $off:expr) => { $on } }
 #[macro_export]
 macro_rules! by_name { ($on:expr, $off:expr) => { $off } }
 
-/// a library concept read as a value (React's Fragment), not called: the answer as it is. Marks the read in the written
-/// code so the Rust reads back to the model (readers/rust-js.mjs).
-#[inline(always)]
-pub fn concept_value(v: R) -> R { v }
 /// a constant text value, made once per place in the written code (the writer's constant-text pattern)
 #[macro_export]
 macro_rules! lit { ($t:literal) => {{ thread_local! { static L: $crate::rt::V = $crate::rt::s_shared($t); } L.with(|v| v.clone()) }} }
+/// a place in the code that keeps one answer per thread (a method site's last class):
+/// a plain static (its key and a number taken on first use) and one table per thread, so every site shares the same
+/// out-of-line first-use code instead of a thread_local! of its own (each of those is its own lazy-init and
+/// destructor copy: ~9,000 in Dockview, ~3 MB). After first use a read is one load, one compare and one table slot.
+pub struct SiteKey { pub key: &'static str, at: std::sync::atomic::AtomicU32 }
+impl SiteKey { pub const fn new(key: &'static str) -> SiteKey { SiteKey { key, at: std::sync::atomic::AtomicU32::new(0) } } }
+thread_local! {
+    // slot i: site i's MethodSite, boxed so a site's address stays put while the
+    // table grows (a call through one site can make another)
+    static METHOD_TABLE: std::cell::UnsafeCell<Vec<Option<Box<MethodSite>>>> = const { std::cell::UnsafeCell::new(Vec::new()) };
+}
+static SITE_NEXT: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+#[cold]
+#[inline(never)]
+fn site_index(k: &SiteKey) -> usize {
+    let i = k.at.load(std::sync::atomic::Ordering::Relaxed);
+    if i != 0 { return (i - 1) as usize; }
+    let n = SITE_NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+    match k.at.compare_exchange(0, n, std::sync::atomic::Ordering::Relaxed, std::sync::atomic::Ordering::Relaxed) { Ok(_) => (n - 1) as usize, Err(had) => (had - 1) as usize }
+}
+#[inline]
+pub fn method_site(k: &'static SiteKey) -> &'static MethodSite {
+    let i = k.at.load(std::sync::atomic::Ordering::Relaxed) as usize;
+    if i != 0 {
+        if let Some(p) = METHOD_TABLE.with(|t| unsafe { (&*t.get()).get(i - 1).and_then(|b| b.as_deref()).map(|s| s as *const MethodSite) }) { return unsafe { &*p }; }
+    }
+    method_site_slow(k)
+}
+#[cold]
+#[inline(never)]
+fn method_site_slow(k: &'static SiteKey) -> &'static MethodSite {
+    let i = site_index(k);
+    METHOD_TABLE.with(|t| {
+        let t = unsafe { &mut *t.get() };
+        if t.len() <= i { t.resize_with(i + 1, || None); }
+        // (a box is never taken out or replaced while the thread lives, so its address outlives every call made
+        // through it on this thread)
+        let s: *const MethodSite = &**t[i].get_or_insert_with(|| Box::new(MethodSite::new(k.key)));
+        unsafe { &*s }
+    })
+}
 pub fn s(x: &str) -> V { V::Str(Rc::from(pair_lone(x).as_ref())) }
 /// a text as the shared copy of it (key_text): texts in the code and keys read from data are then one text, so
 /// comparing them is comparing addresses
@@ -447,14 +525,27 @@ pub fn lit_key(k: &'static str) -> Rc<str> {
     let p = k.as_ptr() as usize;
     AT.with(|at| {
         let mut at = at.borrow_mut();
-        let slot = &mut at[((p >> 3) ^ k.len()) & 511];
-        if slot.0 == p && slot.1 == k.len() { if let Some(r) = &slot.2 { return r.clone(); } }
-        let r = key_text(k); *slot = (p, k.len(), Some(r.clone())); r
+        // two places per text: two texts whose places fall on one entry would otherwise push each other out on every use
+        let i = ((p >> 3) ^ k.len()) & 511; let j = (i ^ ((p >> 12) | 1)) & 511;
+        for n in [i, j] { let slot = &at[n]; if slot.0 == p && slot.1 == k.len() { if let Some(r) = &slot.2 { return r.clone(); } } }
+        let r = key_text(k);
+        let n = if at[i].2.is_none() { i } else if at[j].2.is_none() { j } else { i };
+        if n == i && at[i].2.is_some() { at[j] = std::mem::replace(&mut at[i], (0, 0, None)); }
+        at[n] = (p, k.len(), Some(r.clone())); r
     })
 }
 pub fn obj(kv: Vec<(&str, V)>) -> V { let mut o = Obj::default(); o.keys.reserve_exact(kv.len()); o.vals.reserve_exact(kv.len()); for (k, v) in kv { o.set(k, v); } V::Obj(Rc::new(Marked::new(o))) }
 pub fn proc_value(f: ProcFn, bound: Vec<V>, name: &str) -> V { tracked_func(Rc::new(Func::Proc { f, bound, name: name.to_string(), pid: None, method: false, skip_unless: None, typed: None })) }
 pub fn method_value(f: ProcFn, bound: Vec<V>, name: &str) -> V { tracked_func(Rc::new(Func::Proc { f, bound, name: name.to_string(), pid: None, method: true, skip_unless: None, typed: None })) }
+/// an ES5 constructor function (F.prototype.m = ...; new F()): a method value with its own prototype object, whose
+/// constructor is F
+pub fn ctor_value(f: ProcFn, bound: Vec<V>, name: &str) -> V {
+    let v = method_value(f, bound, name);
+    let mut o = Obj::default(); o.pobj = Some(object_proto()); let p = V::Obj(Rc::new(Marked::new(o)));
+    let _ = put(&p, &s("constructor"), v.clone());
+    let _ = put(&v, &s("prototype"), p);
+    v
+}
 pub fn export_value(f: ProcFn, name: &str, pid: &str) -> V { tracked_func(Rc::new(Func::Proc { f, bound: vec![], name: name.to_string(), pid: Some(pid.to_string()), method: false, skip_unless: None, typed: None })) }
 /// an exported process whose first test answers undefined when its first argument lacks every one of `keys` (written by the
 /// writer's guard rule, Func::Proc skip_unless)
@@ -509,7 +600,7 @@ pub fn with_typed(v: V, sig: u32, entry: usize) -> V {
 /// for any other function (a host callback, another signature), which then goes through its general entry
 #[inline]
 pub fn typed_entry(v: &V, sig: u32) -> Option<(usize, &[V])> {
-    if let V::Func(f) = v { if let Func::Proc { typed: Some((s, e)), bound, method: false, .. } = &**f { if *s == sig && !TRACE.with(|t| t.get()) { return Some((*e, bound.as_slice())); } } }
+    if let V::Func(f) = v { if let Func::Proc { typed: Some((s, e)), bound, method: false, .. } = &**f { if *s == sig && !tracing() { return Some((*e, bound.as_slice())); } } }
     None
 }
 /// the empty key order of a typed record (typed-records.mjs), shared
@@ -563,7 +654,7 @@ pub struct SkipFirst<'a> { first: &'a V, held: Option<(u128, u8)> }
 impl<'a> SkipFirst<'a> {
     pub fn of(first: &'a V) -> SkipFirst<'a> {
         let held = (|| {
-            if !matches!(first, V::Host(_)) || TRACE.with(|t| t.get()) || reads_tracked() || crate::adapters::immutable::reads_active_any() { return None; }
+            if !matches!(first, V::Host(_)) || tracing() || reads_tracked() || crate::adapters::immutable::reads_active_any() { return None; }
             let c = crate::adapters::immutable::coll_ready(first)?;
             if c.kind == crate::adapters::immutable::Kind::Record { return None; }
             crate::adapters::immutable::held_and_known(c)
@@ -586,7 +677,7 @@ pub struct PlanItem { pub v: V, e: usize, bits: Option<(u128, u8)> }
 impl PlanItem {
     /// the item's typed entry (as typed_entry_in answers it) and its bound values
     #[inline] pub fn entry(&self) -> Option<(usize, &[V])> {
-        if self.e == 0 || TRACE.with(|t| t.get()) { return None; }
+        if self.e == 0 || tracing() { return None; }
         if let V::Func(f) = &self.v { if let Func::Proc { bound, .. } = &**f { return Some((self.e, bound.as_slice())); } }
         None
     }
@@ -595,7 +686,7 @@ type PlanSlot = (usize, u32, u64, std::rc::Weak<Marked<Vec<V>>>, Option<Rc<[Plan
 thread_local! { static LIST_PLANS: RefCell<Vec<PlanSlot>> = RefCell::new(Vec::new()); }
 pub fn list_plan(list: &V, table: &[(usize, u32, usize)], sig: u32) -> Option<Rc<[PlanItem]>> {
     let V::Arr(xs) = list else { return None };
-    if TRACE.with(|t| t.get()) { return None; }
+    if tracing() { return None; }
     let (at, w) = (Rc::as_ptr(xs) as usize, held_writes());
     let hit = LIST_PLANS.with(|p| p.borrow().iter().find(|s| s.0 == at && s.1 == sig && s.2 == w && s.3.strong_count() > 0 && std::ptr::eq(s.3.as_ptr(), Rc::as_ptr(xs))).and_then(|s| s.4.clone()));
     if hit.is_some() { return hit; }
@@ -653,7 +744,7 @@ fn skip_set_slow(keys: &[V]) -> (u128, u8) {
 }
 fn skips(keys: &[V], args: &[V]) -> bool {
     let Some(a @ V::Host(_)) = args.first() else { return false };
-    if TRACE.with(|t| t.get()) || reads_tracked() || crate::adapters::reads::active() { return false; }
+    if tracing() || reads_tracked() || crate::adapters::reads::active() { return false; }
     let Some(c) = crate::adapters::immutable::coll_ready(a) else { return false };
     if c.kind == crate::adapters::immutable::Kind::Record { return false; }
     // the keys as one set of slots (worked out once per key list): none of them held is one test
@@ -670,10 +761,6 @@ pub fn native(f: impl Fn(&[V]) -> R + 'static) -> V { V::Func(Rc::new(Func::Nati
 impl Default for V { fn default() -> V { V::Undef } }
 /// an empty list only read (the items of `...(x || [])`): one per thread, shared, never written
 #[inline]
-/// a list the writer keeps as a local Vec (localLists) is a list, with forEach: answered without looking (the call names
-/// the test, so the model read back has it)
-#[inline(always)] pub fn vec_is_list(_: &[V]) -> bool { true }
-#[inline(always)] pub fn vec_has_for_each(_: &[V]) -> bool { true }
 pub fn no_items() -> V { thread_local! { static NONE: V = arr(vec![]); } NONE.with(|v| v.clone()) }
 #[inline]
 pub fn arg(args: &[V], i: usize) -> V { args.get(i).cloned().unwrap_or(V::Undef) }
@@ -786,6 +873,37 @@ pub fn u16s(t: &str) -> Vec<u16> {
     for c in t.chars() { match lone_unit(c) { Some(u) => out.push(u), None => { let mut b = [0u16; 2]; out.extend_from_slice(c.encode_utf16(&mut b)); } } }
     out
 }
+// UTF-16 code units of the last few long texts a string method was called on, each kept with the text itself (so its
+// address can't be reused by another text while it is here): a loop calling charAt or substring on one text (a diff
+// walking two texts) reads them in place instead of converting the whole text on every call, as a handwritten port
+// converts once at its entry
+thread_local! { static UNITS: RefCell<Vec<(Rc<str>, Option<Rc<[u16]>>)>> = const { RefCell::new(Vec::new()) }; }
+const UNITS_MIN: usize = 64;
+/// a long text a string method is about to read: kept (as plain ASCII, or with its code units), found again by address
+pub fn units_offer(t: &Rc<str>) {
+    if t.len() < UNITS_MIN { return; }
+    UNITS.with(|c| {
+        let mut c = c.borrow_mut();
+        if let Some(i) = c.iter().position(|(k, _)| Rc::ptr_eq(k, t)) { if i > 0 { let e = c.remove(i); c.insert(0, e); } return; }
+        let u = if t.is_ascii() { None } else { Some(Rc::from(u16s(t))) };
+        c.insert(0, (t.clone(), u)); c.truncate(4);
+    })
+}
+/// Some(None): a kept text of plain ASCII (positions are bytes); Some(Some(units)): a kept text's code units; None: not kept
+pub fn units_kept(t: &str) -> Option<Option<Rc<[u16]>>> {
+    if t.len() < UNITS_MIN { return None; }
+    UNITS.with(|c| c.borrow().iter().find(|(k, _)| k.as_ptr() == t.as_ptr() && k.len() == t.len()).map(|(_, u)| u.clone()))
+}
+thread_local! { static ASCII_CHARS: Vec<V> = (0u8..128).map(|b| V::Str(Rc::from((b as char).to_string().as_str()))).collect(); }
+/// the one-character text at UTF-16 position i of a kept text (None when it isn't kept, or i is past its end, or the
+/// unit is half of a pair); an ASCII character is one shared value
+pub fn unit_at(t: &str, i: usize) -> Option<V> {
+    match units_kept(t)? {
+        None => { let b = *t.as_bytes().get(i)?; Some(ASCII_CHARS.with(|c| c[b as usize].clone())) }
+        Some(u) => { let x = *u.get(i)?; if x < 128 { Some(ASCII_CHARS.with(|c| c[x as usize].clone())) } else if (0xD800..0xE000).contains(&x) { None } else { Some(s(&String::from_utf16_lossy(&[x]))) } }
+    }
+}
+fn units(t: &str) -> Rc<[u16]> { match units_kept(t) { Some(Some(u)) => u, _ => Rc::from(u16s(t)) } }
 /// UTF-16 code units back to text: pairs become characters, a lone surrogate its stand-in
 pub fn from_u16(xs: &[u16]) -> String {
     let mut out = String::with_capacity(xs.len());
@@ -802,7 +920,40 @@ fn pair_lone(t: &str) -> std::borrow::Cow<'_, str> {
 }
 /// String.prototype.slice(start, end?)
 pub fn slice16(t: &str, start: f64, end: Option<f64>) -> String {
-    let u = u16s(t); let len = u.len() as f64;
+    let kept = units_kept(t);
+    // text of one-byte characters only: UTF-16 positions are byte positions, cut in place
+    if matches!(kept, Some(None)) || (kept.is_none() && t.is_ascii()) {
+        let len = t.len() as f64;
+        let rel = |x: f64| -> usize { let x = if x.is_nan() { 0.0 } else { x.trunc() }; (if x < 0.0 { (len + x).max(0.0) } else { x.min(len) }) as usize };
+        let a = rel(start); let b = end.map(rel).unwrap_or(t.len());
+        return if a >= b { String::new() } else { t[a..b].to_string() };
+    }
+    // other text with no lone surrogates and positions from the start: walk to the two byte offsets, nothing copied but
+    // the answer; a cut inside a pair (or a lone surrogate, a negative position) goes the whole-text way below
+    if let Some(Some(u)) = kept {
+        let len = u.len() as f64;
+        let rel = |x: f64| -> usize { let x = if x.is_nan() { 0.0 } else { x.trunc() }; (if x < 0.0 { (len + x).max(0.0) } else { x.min(len) }) as usize };
+        let a = rel(start); let b = end.map(rel).unwrap_or(u.len());
+        return if a >= b { String::new() } else { from_u16(&u[a..b]) };
+    }
+    if start >= 0.0 && end.map_or(true, |e| e >= 0.0 || e.is_nan()) && !t.as_bytes().contains(&0xF4) {
+        let a16 = if start.is_nan() { 0 } else { start.trunc() as usize };
+        let b16 = end.map(|e| if e.is_nan() { 0 } else { e.trunc().min(usize::MAX as f64) as usize });
+        if b16.map_or(false, |b| a16 >= b) { return String::new(); }
+        let (mut pos, mut ab, mut bb, mut split) = (0usize, None, None, false);
+        for (i, c) in t.char_indices() {
+            if ab.is_none() { if pos == a16 { ab = Some(i); } else if pos > a16 { split = true; break; } }
+            if let Some(b) = b16 { if pos == b { bb = Some(i); break; } else if pos > b { split = true; break; } }
+            pos += c.len_utf16();
+        }
+        // a position the walk passed without landing on (inside the last character, a pair cut in two)
+        if !split && ((ab.is_none() && a16 < pos) || b16.map_or(false, |b| bb.is_none() && b < pos)) { split = true; }
+        if !split {
+            let a = ab.unwrap_or(t.len()); let b = bb.unwrap_or(t.len());
+            return if a >= b { String::new() } else { t[a..b].to_string() };
+        }
+    }
+    let u = units(t); let len = u.len() as f64;
     let rel = |x: f64| -> usize { let x = if x.is_nan() { 0.0 } else { x.trunc() }; (if x < 0.0 { (len + x).max(0.0) } else { x.min(len) }) as usize };
     let a = rel(start); let b = end.map(rel).unwrap_or(u.len());
     if a >= b { String::new() } else { from_u16(&u[a..b]) }
@@ -819,6 +970,9 @@ pub fn strict_eq(a: &V, b: &V) -> bool {
         _ => strict_eq_any(a, b),
     }
 }
+/// a strict equality test against a text written in the code (plain ASCII, so its JS and Rust texts agree; the
+/// writer's plainTests rule)
+#[inline] pub fn text_is(a: &V, t: &str) -> bool { matches!(a, V::Str(x) if &**x == t) }
 #[inline(never)]
 fn strict_eq_any(a: &V, b: &V) -> bool {
     match (a, b) {
@@ -912,12 +1066,16 @@ fn read(v: &V, k: &V) -> R {
 /// an object's member past its own keys (it has none named key): a host subclass's, its class's method, a built-in
 /// error's name and constructor, then its accessors and prototype chain
 fn obj_past_own(v: &V, o: &Rc<Marked<Obj>>, key: &str) -> R {
+    // an accessor on the object itself (Object.defineProperty) comes before its class's members
+    if o.borrow().getters.iter().any(|(k, _, _)| k == key) { return Ok(find_member(v, key)?.unwrap_or(V::Undef)); }
     let ob = o.borrow();
-    if let Some(c) = ob.proto.clone() {
-        if let Some(f) = c.method(key) { return Ok(bound_method(f, v.clone(), key)); }
-        // a class accessor (`get k`): its getter runs with the object as this
-        if let Some(Member::Accessor(get, _)) = c.member_of(key) { drop(ob); return match get { Some(f) => f(&[], &[v.clone()]), None => Ok(V::Undef) }; }
-    }
+    if let Some(c) = &ob.proto { match c.member(key) {
+        ClassMember::Method(f) => return Ok(bound_method(f, v.clone(), key)),
+        // a getter of the class or a class above it, run on this (no walk over the prototype objects)
+        ClassMember::Get(f) => if ob.pobj.is_none() { drop(ob); return f(&[], &[v.clone()]); },
+        ClassMember::SetOnly => if ob.pobj.is_none() { return Ok(V::Undef); },
+        ClassMember::Absent => {}
+    } }
     if ob.class.is_some() && key == "name" { return Ok(s(ob.class.as_ref().unwrap())); }
     // an error of a built-in class made in Rust: its constructor is the host's own (TypeError, RangeError ...), so
     // e.constructor.name and e.constructor === TypeError answer as in JavaScript
@@ -927,6 +1085,11 @@ fn obj_past_own(v: &V, o: &Rc<Marked<Obj>>, key: &str) -> R {
 }
 fn read_inner(v: &V, k: &V) -> R {
     match v {
+        // a whole-number index read as a number (xs[i]): straight from its place, no key text made
+        V::Arr(xs) if matches!(k, V::Num(i) if *i >= 0.0 && i.fract() == 0.0 && *i < 4294967295.0) => {
+            let i = if let V::Num(i) = k { *i as usize } else { 0 };
+            Ok(xs.borrow().get(i).cloned().unwrap_or(V::Undef))
+        }
         V::Arr(xs) => {
             // a whole-number index (a loop's counter, at(list, i)): read by place, no index text made and parsed back
             if let V::Num(f) = k { if *f >= 0.0 && f.fract() == 0.0 && *f < 4294967295.0 { return Ok(xs.borrow().get(*f as usize).cloned().unwrap_or(V::Undef)); } }
@@ -995,13 +1158,73 @@ pub fn track_reads(on: bool) { READS_TRACKED.with(|c| c.set(on)) }
 pub fn member_lit(v: &V, k: &'static str) -> R {
     if let V::Obj(o) = v { if !reads_tracked() {
         let ob = o.borrow();
-        match shape_place(&ob.keys, k) {
+        let shaped = match shape_place(&ob.keys, k) {
             Some(Some(i)) => return Ok(ob.vals[i].clone()),
-            Some(None) => { drop(ob); return obj_past_own(v, o, k); }
-            None => if let Some(x) = ob.get(k) { return Ok(x); },
+            Some(None) => true,
+            None => { if let Some(x) = ob.get(k) { return Ok(x); } false }
+        };
+        // a key a plain object doesn't have (an optional field, a report not given): Object.prototype's own, or
+        // undefined, as the whole chain walk finds it (a plain object's chain is Object.prototype and then null)
+        if ob.proto.is_none() && ob.pobj.is_none() && ob.class.is_none() && ob.class_of.is_none() && ob.proto_of.is_none() && ob.getters.is_empty() && k != "constructor" && k != "__proto__" && !is_app(o) {
+            drop(ob);
+            if let V::Obj(po) = object_proto() { let pb = po.borrow(); if pb.getters.is_empty() { return Ok(pb.get(k).unwrap_or(V::Undef)); } }
+            return member(v, &V::Str(lit_key(k)));
+        }
+        if shaped {
+            // a class's getter or method (the own keys' shape already says the object lacks k)
+            if let Some(c) = &ob.proto { if ob.pobj.is_none() { match c.member_static(k) {
+                ClassMember::Get(f) => { drop(ob); return f(&[], &[v.clone()]); }
+                ClassMember::Method(f) => return Ok(bound_method(f, v.clone(), k)),
+                _ => {}
+            } } }
+            drop(ob); return obj_past_own(v, o, k);
         }
     } }
     member(v, &V::Str(lit_key(k)))
+}
+/// a class instance's field read by its fixed place (rust-js/class-places.mjs): place i still holding key k answers
+/// its value; anything else (a key not yet written or removed, another shape, reads being tracked) is member_lit's
+// (inlined at each place: the key is a constant there, so its compare is a few instructions, not a call)
+#[inline(always)]
+pub fn place_get(v: &V, i: usize, k: &'static str) -> R {
+    if let V::Obj(o) = v { let ob = o.borrow(); if let Some(x) = ob.keys.get(i) { if x.len() == k.len() && x.as_bytes() == k.as_bytes() && !reads_tracked() { return Ok(ob.vals[i].clone()); } } }
+    place_missed(v, k)
+}
+#[cold] #[inline(never)] fn place_missed(v: &V, k: &'static str) -> R { member_lit(v, k) }
+/// a class instance's field written at its fixed place: an own key there on a plain extensible instance (no
+/// prototype object, not the module's state) is set in place; anything else is put's
+#[inline(always)]
+pub fn place_put(o: &V, i: usize, k: &'static str, kv: &V, x: V) -> Result<(), V> {
+    if let V::Obj(ob) = o {
+        let hit = { let b = ob.borrow(); b.keys.get(i).is_some_and(|y| y.len() == k.len() && y.as_bytes() == k.as_bytes()) && b.integrity == 0 && b.proto_of.is_none() };
+        if hit && !is_app(ob) { if gc_container(&x) { gc_suspect(o); } ob.borrow_mut().vals[i] = x; return Ok(()); }
+    }
+    // (a constructor's first write of a field lands here: the key as the code wrote it, with no text looked up)
+    place_put_missed(o, kv, x)
+}
+#[cold] #[inline(never)] fn place_put_missed(o: &V, kv: &V, x: V) -> Result<(), V> { put(o, kv, x) }
+/// the class whose own function an instance of exactly that class answers for a key (by: each class id and its
+/// function); None when the instance is of none of them, has its own prototype, or a prototype was written at run time
+#[inline]
+fn direct_of(v: &V, by: &[(&'static str, ProcFn)]) -> Option<ProcFn> {
+    let V::Obj(o) = v else { return None };
+    if PROTO_TOUCHED.with(|t| t.get()) { return None; }
+    let b = o.borrow();
+    if b.pobj.is_some() || !b.getters.is_empty() { return None; }
+    let c = b.proto.as_ref()?;
+    by.iter().find(|(id, _)| std::ptr::eq(id.as_ptr(), c.id.as_ptr()) || *id == c.id).map(|x| x.1)
+}
+/// a getter of the instance's exact class called straight; any other value is member_lit's
+#[inline]
+pub fn getter_direct(v: &V, k: &'static str, by: &[(&'static str, ProcFn)]) -> R {
+    if !reads_tracked() { if let Some(f) = direct_of(v, by) { return f(&[], &[v.clone()]); } }
+    member_lit(v, k)
+}
+/// a setter of the instance's exact class called straight; any other value is put's
+#[inline]
+pub fn setter_direct(o: &V, k: &'static str, by: &[(&'static str, ProcFn)], x: V) -> Result<(), V> {
+    if let Some(f) = direct_of(o, by) { if let V::Obj(ob) = o { if !is_app(ob) { return f(&[], &[o.clone(), x]).map(|_| ()); } } }
+    put(o, &V::Str(lit_key(k)), x)
 }
 /// property(v, k): v?.[k]
 #[inline]
@@ -1055,8 +1278,17 @@ pub fn contains(a: &V, b: &V) -> R {
 pub fn same_value_zero(a: &V, b: &V) -> bool { match (a, b) { (V::Num(x), V::Num(y)) => (x.is_nan() && y.is_nan()) || x == y, _ => strict_eq(a, b) } }
 /// substring(text, start from 1, length?) = text.slice(start - 1[, start - 1 + length])
 pub fn substring(t: &V, start: &V, len: &V) -> R {
-    let txt = text_of(t, "slice")?; let st = to_num(start)? - 1.0;
-    Ok(s(&match len { V::Undef | V::Null => slice16(&txt, st, None), _ => slice16(&txt, st, Some(st + to_num(len)?)) }))
+    // the text read where it is (not copied first), so a long text's code units can be kept between calls
+    let st = to_num(start)? - 1.0;
+    let end = match len { V::Undef | V::Null => None, _ => Some(st + to_num(len)?) };
+    if let V::Str(rc) = t {
+        units_offer(rc);
+        // one character (charAt, substring(i, i + 1)): read in place from the kept text, an ASCII one shared, not made
+        if let (Some(e), true) = (end, st >= 0.0 && st.fract() == 0.0) { if e == st + 1.0 { if let Some(c) = unit_at(rc, st as usize) { return Ok(c); } } }
+        return Ok(s(&slice16(rc, st, end)));
+    }
+    let txt = text_of(t, "slice")?;
+    Ok(s(&slice16(&txt, st, end)))
 }
 pub fn upper(a: &V) -> R { Ok(s(&text_of(a, "toUpperCase")?.to_uppercase())) }
 pub fn lower(a: &V) -> R { Ok(s(&text_of(a, "toLowerCase")?.to_lowercase())) }
@@ -1072,13 +1304,17 @@ fn regex(pattern: &str, flags: &str) -> Result<Rc<regress::Regex>, V> {
     RT_REGEX.with(|c| { let mut c = c.borrow_mut(); if c.len() > 512 { c.clear(); } c.insert(h, (pattern.into(), flags.into(), re.clone())); });
     Ok(re)
 }
-/// split(text, separator): a separator with no regular-expression signs splits on the text, else on the pattern
+/// split(text, separator): a separator with no regular-expression signs splits on the text, else on the pattern (the
+/// reader writes a text separator as its escaped pattern, FEEL's split); a RegExp value (x.split(/\t/g), a method call)
+/// splits on its own pattern, its flags aside
 pub fn split(a: &V, d: &V) -> R {
-    let t = text_of(a, "split")?; let mut sep = to_str(d)?;
+    let t = text_of(a, "split")?;
+    if matches!(d, V::Undef) { return Ok(arr(vec![s(&t)])); }
+    let (mut sep, is_re) = match crate::adapters::js::regexp_source(d) { Some(src) => (src, true), None => (to_str(d)?, false) };
     // a pattern of one escaped sign (\. \/ \-) matches that sign alone: split on the text
     let mut one = false;
     { let mut c = sep.chars(); if let (Some('\\'), Some(x), None) = (c.next(), c.next(), c.next()) { if x.is_ascii_punctuation() { sep = x.to_string(); one = true; } } }
-    let plain = one || !sep.chars().any(|c| "\\^$.*+?()[]{}|".contains(c));
+    let plain = one || (!is_re && !sep.chars().any(|c| "\\^$.*+?()[]{}|".contains(c)));
     if plain {
         if sep.is_empty() { return Ok(arr(u16s(&t).iter().map(|c| s(&from_u16(&[*c]))).collect())); }
         return Ok(arr(t.split(sep.as_str()).map(s).collect()));
@@ -1140,12 +1376,21 @@ pub fn string_join(a: &V, d: &V) -> R {
 pub fn not(a: &V) -> V { V::Bool(!truthy(a)) }
 
 thread_local! { pub static TRACE: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+/// call recording is on: only the proof harness's host (WebAssembly with the proof-bridge feature) turns it on, so in
+/// any other build this is false at compile time and code that only recording reaches is left out of the program
+#[inline(always)]
+pub fn tracing() -> bool {
+    #[cfg(all(target_arch = "wasm32", feature = "proof-bridge"))]
+    { return TRACE.with(|t| t.get()); }
+    #[allow(unreachable_code)]
+    false
+}
 /// a call of an exported process from inside the library: when the host records calls (its recorder is on), the call
 /// goes through the host so it is recorded as the original's inner calls are (the host may hand back the arguments
 /// with callbacks wrapped, so their calls are recorded too); otherwise a plain call
 #[inline]
 pub fn traced(pid: &str, args: &[V], f: ProcFn) -> R {
-    if !TRACE.with(|t| t.get()) { return f(&[], args); }
+    if !tracing() { return f(&[], args); }
     match crate::bridge::trace_begin(pid, args) {
         None => f(&[], args),
         Some((token, given)) => { let r = f(&[], &given); crate::bridge::trace_end(token, &r); r }
@@ -1286,6 +1531,7 @@ mod stack_bounds {
 /// calling a function value (fn.call): a process of the model, a host callback, a native closure
 #[inline]
 pub fn call(f: &V, args: &[V]) -> R {
+    GC_CALLS.with(|c| c.set(c.get() + 1));
     if !stack_check() { return on_more_stack(|| call(f, args)); }
     match f {
         V::Func(fv) => match &**fv {
@@ -1501,6 +1747,15 @@ fn merge_room(items: &[V], more: usize) -> R {
 pub fn string_of(v: &V) -> R { Ok(s(&to_str(v)?)) }
 const OBJECT_PROTO: &[&str] = &["constructor", "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toLocaleString", "toString", "valueOf", "__proto__", "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"];
 /// has property(value, key): key in value (the prototype chain too), a TypeError on a value that is no object
+/// a method or accessor of this class or a class above it (key in instance)
+fn class_has(c: Option<Rc<Class>>, key: &str) -> bool {
+    let mut cur = c;
+    while let Some(c) = cur {
+        if c.methods.iter().any(|(m, _)| *m == key) || class_accessor(&c, "get ", key).is_some() || class_accessor(&c, "set ", key).is_some() { return true; }
+        cur = c.parent.map(|p| p());
+    }
+    false
+}
 pub fn has_property(v: &V, k: &V) -> R {
     match v {
         V::Obj(_) | V::Arr(_) | V::Func(_) | V::Host(_) => {}
@@ -1583,7 +1838,7 @@ pub fn matches_re(t: &V, p: &V, f: &V) -> R {
     Ok(V::Bool(match re.find(&text) { Some(m) => !sticky || m.range().start == 0, None => false }))
 }
 /// to numeric(value): ToNumeric, as ++ and -- read their operand: a BigInt kept, anything else a number
-pub fn to_numeric(v: &V) -> R { let p = prim(v)?; if crate::adapters::js::is_bigint(&p) { return Ok(p); } Ok(n(to_num(&p)?)) }
+pub fn to_numeric(v: &V) -> R { if let V::Num(_) = v { return Ok(v.clone()); } let p = prim(v)?; if crate::adapters::js::is_bigint(&p) { return Ok(p); } Ok(n(to_num(&p)?)) }
 thread_local! { static APP: V = V::Obj(Rc::new(Marked::new(Obj::default()))); }
 /// the model's app map: the library's module state, one object for the whole library
 pub fn app_state() -> V { APP.with(|a| a.clone()) }
@@ -1620,10 +1875,11 @@ pub fn put(o: &V, k: &V, x: V) -> Result<(), V> {
             if is_app(ob) { unsteady(); }
             // an accessor (own or on the prototype chain) set through its setter
             if let Some(set) = setter_of(o, &key) { return call_with_this(&set, o, &[x], "", &key).map(|_| ()); }
-            // a class accessor's setter (an instance's class, or a class value's static set), unless the object holds the key
+            proto_touched(ob);
+            // a class getter with no setter (its setter, if any, setter_of found) or a class value's static set, unless the object holds the key
             if !ob.borrow().keys.iter().any(|k| &**k == &*key) {
                 let (proto, class_of) = { let b = ob.borrow(); (b.proto.clone(), b.class_of.clone()) };
-                if let Some(c) = proto { if let Some(Member::Accessor(_, set)) = c.member_of(&key) { return match set { Some(f) => f(&[], &[o.clone(), x]).map(|_| ()), None => Ok(()) }; } }
+                if let Some(c) = proto { if matches!(c.member(&key), ClassMember::Get(_) | ClassMember::SetOnly) { return Ok(()); } }
                 if let Some(c) = class_of { if let Some((_, set, true)) = c.static_of(&key) { return match set { Some((f, t)) => call_static(f, t, o, &[x]).map(|_| ()), None => Ok(()) }; } }
             }
             // a frozen object's keys can't change, and one that isn't extensible gains none (strict code: TypeError)
@@ -1634,6 +1890,8 @@ pub fn put(o: &V, k: &V, x: V) -> Result<(), V> {
             ob.borrow_mut().set(&key, x); Ok(())
         }
         V::Arr(xs) => {
+            // a whole-number index written as a number (xs[i] = x): straight to its place, no key text made
+            if let V::Num(i) = k { if *i >= 0.0 && i.fract() == 0.0 && *i < 4294967295.0 { let i = *i as usize; let mut xs = xs.borrow_mut(); if xs.len() <= i { xs.resize(i + 1, V::Undef); } xs[i] = x; return Ok(()); } }
             let key = key_of(k)?;
             if key == "length" { let l = to_num(&x)?; xs.borrow_mut().resize(l as usize, V::Undef); return Ok(()); }
             if is_index_key(&key) { if gc_container(&x) { gc_suspect(o); } let i: usize = key.parse().unwrap(); let mut xs = xs.borrow_mut(); while xs.len() <= i { xs.push(V::Undef); } xs[i] = x; return Ok(()); }
@@ -1652,6 +1910,44 @@ pub fn put(o: &V, k: &V, x: V) -> Result<(), V> {
 }
 fn not_fn(text: &str, name: &str) -> V { type_error(&format!("{} is not a function", if text.is_empty() { name.to_string() } else { text.to_string() })) }
 /// method.call: value.name(...args), with `?.` on the value (link) or on the call (call) where the original had it
+/// a method call whose name is written in the code (o.name(...)): the place remembers the class it last met and the
+/// method it found there, so a call on an object of that class without an own property of that name goes straight to
+/// the method; anything else (an own property, another kind of value, a class without the method) is method_call's
+pub struct MethodSite { pub key: &'static str, name: V, last: RefCell<Option<(Rc<Class>, Option<ProcFn>)>> }
+impl MethodSite { pub fn new(key: &'static str) -> MethodSite { MethodSite { key, name: s_shared(key), last: RefCell::new(None) } } }
+#[macro_export]
+macro_rules! method_at { ($k:literal, $v:expr, $a:expr, $l:expr, $o:expr, $t:expr) => {{
+    static S: $crate::rt::SiteKey = $crate::rt::SiteKey::new($k);
+    let v: &$crate::rt::V = $v; let a: &[$crate::rt::V] = $a;
+    $crate::rt::method_call_at($crate::rt::method_site(&S), v, a, $l, $o, $t)
+}} }
+#[inline]
+pub fn method_call_at(site: &MethodSite, v: &V, args: &[V], link: bool, opt_call: bool, text: &str) -> R {
+    if let V::Obj(o) = v {
+        let found = {
+            let ob = o.borrow();
+            match &ob.proto {
+                // no own property of that name (the key list's answer is kept per list: a shared list never changes)
+                Some(c) if !matches!(shape_place(&ob.keys, site.key), Some(Some(_))) => {
+                    // (the class is held, so its address is never another class's)
+                    let hit = match &*site.last.borrow() { Some((k, f)) if Rc::ptr_eq(k, c) => Some(*f), _ => None };
+                    match hit { Some(f) => f, None => { let f = c.method(site.key); *site.last.borrow_mut() = Some((c.clone(), f)); f } }
+                }
+                _ => None,
+            }
+        };
+        if let Some(f) = found {
+            return match args.len() {
+                0 => f(&[], &[v.clone()]),
+                1 => f(&[], &[v.clone(), args[0].clone()]),
+                2 => f(&[], &[v.clone(), args[0].clone(), args[1].clone()]),
+                3 => f(&[], &[v.clone(), args[0].clone(), args[1].clone(), args[2].clone()]),
+                _ => { let mut a = Vec::with_capacity(args.len() + 1); a.push(v.clone()); a.extend(args.iter().cloned()); f(&[], &a) }
+            };
+        }
+    }
+    method_call(v, &site.name, args, link, opt_call, text)
+}
 pub fn method_call(v: &V, name: &V, args: &[V], link: bool, opt_call: bool, text: &str) -> R {
     if link && matches!(v, V::Undef | V::Null) { return Ok(V::Undef); }
     // m.get(k) / m.has(k) on a JavaScript Map: its own key index, without finding the method by name
@@ -1678,7 +1974,7 @@ pub fn method_call(v: &V, name: &V, args: &[V], link: bool, opt_call: bool, text
         // an item or a named property holding a function (fs[0](), xs.custom()): called with the list as this
         V::Arr(_) if !is_array_method(&key) => match read(v, name)? { f @ V::Func(_) => call_with_this(&f, v, args, text, &key), V::Undef | V::Null if opt_call => Ok(V::Undef), _ => crate::adapters::list_method(v, &key, args).unwrap_or_else(|| Err(not_fn(text, &key))) },
         V::Arr(_) => array_method(v, &key, args, text),
-        V::Str(t) => string_method(t, &key, args, text),
+        V::Str(t) => { units_offer(t); string_method(t, &key, args, text) }
         V::Num(x) if key == "toString" => num_to_radix(*x, &arg(args, 0)),
         V::Num(x) if key == "toFixed" => to_fixed(*x, &arg(args, 0)),
         V::Num(x) if key == "toPrecision" => to_precision(*x, &arg(args, 0)),
@@ -1705,6 +2001,7 @@ pub fn method_call(v: &V, name: &V, args: &[V], link: bool, opt_call: bool, text
     }
 }
 fn call_with_this(f: &V, this: &V, args: &[V], text: &str, key: &str) -> R {
+    GC_CALLS.with(|c| c.set(c.get() + 1));
     if !stack_check() { return on_more_stack(|| call_with_this(f, this, args, text, key)); }
     match f {
         V::Func(fv) => match &**fv {
@@ -1842,7 +2139,7 @@ fn shown_value(v: &V) -> String {
 /// String.prototype methods
 pub fn string_method(t: &str, key: &str, args: &[V], text: &str) -> R {
     let a = |i| arg(args, i);
-    let u = || u16s(t);
+    let u = || units(t);
     match key {
         "substring" => { let len = len16(t) as f64; let cl = |x: &V, d: f64| -> Result<f64, V> { Ok(match x { V::Undef => d, _ => { let v = to_num(x)?; if v.is_nan() { 0.0 } else { v.trunc().max(0.0).min(len) } } }) }; let (mut st, mut en) = (cl(&a(0), 0.0)?, cl(&a(1), len)?); if st > en { std::mem::swap(&mut st, &mut en); } Ok(s(&from_u16(&u()[st as usize..en as usize]))) }
         // String.prototype.substr (Annex B): from start (negative = from the end), length code units
@@ -2340,6 +2637,8 @@ pub fn class_value(c: &Rc<Class>) -> V {
     if let Some(v) = CLASS_VALUES.with(|m| m.borrow().get(c.id).cloned()) { return v; }
     let v = V::Obj(Rc::new(Marked::new(Obj::with_more(ObjMore { class_of: Some(c.clone()), ..Default::default() }))));
     CLASS_VALUES.with(|m| m.borrow_mut().insert(c.id, v.clone()));
+    // (registered first: a static field that reads the class, static INSTANCE = new C(), finds this one value)
+    if let Some(f) = c.static_init { let _ = f(&[], &[v.clone()]); }
     v
 }
 /// a class by its model id as a value ({"@type": "class", class} in the model)
@@ -2406,12 +2705,18 @@ pub fn own_virtual(o: &V, key: &str, this: &V) -> Result<Option<V>, V> {
     }
     if let Some(c) = proto_of {
         if key == "constructor" { return Ok(Some(class_value(&c))); }
-        match c.methods.iter().find(|(m, _)| *m == key) {
-            Some((_, f)) => return Ok(Some(method_value(*f, vec![], key))),
-            None => if let Some((_, f)) = c.methods.iter().find(|(m, _)| m.strip_prefix("get ") == Some(key)) { return f(&[], &[this.clone()]).map(Some); } else if c.methods.iter().any(|(m, _)| m.strip_prefix("set ") == Some(key)) { return Ok(Some(V::Undef)); },
-        }
+        if let Some((_, f)) = c.methods.iter().find(|(m, _)| *m == key) { return Ok(Some(method_value(*f, vec![], key))); }
+        // an accessor of the class (get key() {...}, kept among its methods as "get key"): run on this
+        if let Some(f) = class_accessor(&c, "get ", key) { return f(&[], &[this.clone()]).map(Some); }
+        // (a setter alone reads as undefined)
+        if class_accessor(&c, "set ", key).is_some() { return Ok(Some(V::Undef)); }
     }
     Ok(None)
+}
+/// the class's own accessor half named key ("get key" or "set key" among its methods; its bases' are on the prototype
+/// objects further up the chain)
+fn class_accessor(c: &Rc<Class>, half: &str, key: &str) -> Option<ProcFn> {
+    c.methods.iter().find(|(m, _)| m.len() == half.len() + key.len() && m.starts_with(half) && m.ends_with(key)).map(|(_, f)| *f)
 }
 /// v[key] past v's own plain keys: v's own virtual members, then each prototype's keys and members, this staying v
 pub fn find_member(v: &V, key: &str) -> Result<Option<V>, V> {
@@ -2426,11 +2731,37 @@ pub fn find_member(v: &V, key: &str) -> Result<Option<V>, V> {
     Ok(None)
 }
 /// the setter of an accessor on v or its chain
+thread_local! {
+    // a prototype object (a class's, or Object.prototype) was given an own key or accessor: setter_of walks the chain
+    static PROTO_TOUCHED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static SETTER_MEMO: RefCell<std::collections::HashMap<(usize, usize), std::collections::HashMap<Box<str>, Option<ProcFn>, KeyHash>, KeyHash>> = RefCell::new(Default::default());
+}
+fn proto_touched(r: &Rc<Marked<Obj>>) { if r.borrow().proto_of.is_some() { PROTO_TOUCHED.with(|t| t.set(true)); } }
+/// the nearest "set key" among a class's and its bases' methods, kept once looked up
+fn class_setter(c: &Rc<Class>, key: &str) -> Option<ProcFn> {
+    let id = (c.id.as_ptr() as usize, c.methods.as_ptr() as usize);
+    if let Some(f) = SETTER_MEMO.with(|m| m.borrow().get(&id).and_then(|t| t.get(key).copied())) { return f; }
+    let mut cur = Some(c.clone()); let mut f = None;
+    while let Some(cl) = cur { if let Some(g) = class_accessor(&cl, "set ", key) { f = Some(g); break; } cur = cl.parent.map(|p| p()); }
+    SETTER_MEMO.with(|m| { let mut m = m.borrow_mut(); let t = m.entry(id).or_default(); if t.len() < METHOD_MEMO_CAP { t.insert(key.into(), f); } });
+    f
+}
 fn setter_of(v: &V, key: &str) -> Option<V> {
+    // an instance of a class (its prototype the class's own, no accessors of its own) while no prototype object has
+    // been changed: its own key, else the class chain's setter
+    if let V::Obj(r) = v { if !PROTO_TOUCHED.with(|t| t.get()) {
+        let ob = r.borrow();
+        if let Some(c) = &ob.proto { if ob.pobj.is_none() && ob.getters.is_empty() && ob.proto_of.is_none() {
+            if ob.get(key).is_some() { return None; }
+            return class_setter(c, key).map(|f| method_value(f, vec![], key));
+        } }
+    } }
     let mut cur = v.clone();
     for _ in 0..10_000 {
         let V::Obj(r) = &cur else { return None };
-        { let ob = r.borrow(); if ob.keys.iter().any(|k| &**k == key) { return None; } if let Some((_, _, set)) = ob.getters.iter().find(|(k, _, _)| k == key) { return if matches!(set, V::Undef) { None } else { Some(set.clone()) }; } }
+        { let ob = r.borrow(); if ob.keys.iter().any(|k| &**k == key) { return None; } if let Some((_, _, set)) = ob.getters.iter().find(|(k, _, _)| k == key) { return if matches!(set, V::Undef) { None } else { Some(set.clone()) }; }
+          // a class's accessor ("set key" among its methods; a getter alone takes no write, as in strict code it throws)
+          if let Some(c) = &ob.proto_of { if let Some(f) = class_accessor(c, "set ", key) { return Some(method_value(f, vec![], key)); } } }
         cur = proto_of_value(&cur);
     }
     None
@@ -2450,6 +2781,7 @@ pub fn define_property(o: &V, k: &V, d: &V) -> R {
     let (get, set, value) = (property(d, &s("get"))?, property(d, &s("set"))?, property(d, &s("value"))?);
     match o {
         V::Obj(r) => {
+            proto_touched(r); if crate::rt::strict_eq(o, &object_proto()) { PROTO_TOUCHED.with(|t| t.set(true)); }
             if !matches!(get, V::Undef) || !matches!(set, V::Undef) { let mut ob = r.borrow_mut(); ob.remove(&key); ob.getters.retain(|(x, _, _)| *x != key); ob.getters.push((key.into_owned(), get, set)); }
             else { let mut ob = r.borrow_mut(); if !ob.getters.is_empty() { ob.getters.retain(|(x, _, _)| *x != key); } ob.set(&key, value); }
         }
@@ -2609,8 +2941,28 @@ pub fn memo_test(site: usize, input: &V, test: impl FnOnce() -> Result<bool, V>)
 /// that can change) is not fingerprinted and the call just runs. One argument field, `out` of argument `out_arg`, is
 /// where the call reports (an object it only adds to): its numbers' growth and its lists' new items are kept with the
 /// answer and replayed on reuse; a call that changes it any other way, or fails, is not kept.
-#[derive(PartialEq, Eq, Hash, Clone)]
-enum Fp { U, Nl, B(bool), N(u64), S(Rc<str>), P(usize), A(usize), O(usize), K(Rc<str>) }
+#[derive(PartialEq, Eq, Clone)]
+// (L: a key written in the code, by its place and length: a 'static text's place names its bytes, so no shared
+// key text is looked up for it)
+enum Fp { U, Nl, B(bool), N(u64), S(Rc<str>), P(usize), A(usize), O(usize), K(Rc<str>), L(usize, usize) }
+// a text is hashed by its length and its first and last 8 bytes, not read through on every try, and compared by all of
+// its contents (texts alike at both ends only share a hash; a fingerprint still matches only the same texts)
+#[inline] fn text_ends<H: std::hash::Hasher>(t: &str, h: &mut H) {
+    let b = t.as_bytes(); let n = b.len(); h.write_usize(n);
+    let w = |s: &[u8]| { let mut a = [0u8; 8]; a[..s.len()].copy_from_slice(s); u64::from_le_bytes(a) };
+    if n <= 8 { h.write_u64(w(b)); } else { h.write_u64(w(&b[..8])); h.write_u64(w(&b[n - 8..])); }
+}
+impl std::hash::Hash for Fp {
+    fn hash<H: std::hash::Hasher>(&self, h: &mut H) {
+        match self {
+            Fp::U => h.write_u8(0), Fp::Nl => h.write_u8(1), Fp::B(b) => h.write_u8(2 + *b as u8), Fp::N(n) => h.write_u64(*n),
+            Fp::S(t) => { h.write_u8(4); text_ends(t, h); } Fp::P(p) => { h.write_u8(5); h.write_usize(*p); }
+            Fp::A(n) => { h.write_u8(6); h.write_usize(*n); } Fp::O(n) => { h.write_u8(7); h.write_usize(*n); }
+            Fp::K(t) => { h.write_u8(8); text_ends(t, h); }
+            Fp::L(p, n) => { h.write_u8(9); h.write_usize(*p); h.write_usize(*n); }
+        }
+    }
+}
 enum Pin { H(std::rc::Weak<dyn Host>), F(std::rc::Weak<Func>), O(std::rc::Weak<Marked<Obj>>), A(std::rc::Weak<Marked<Vec<V>>>) }
 impl Pin { fn alive(&self) -> bool { match self { Pin::H(w) => w.strong_count() > 0, Pin::F(w) => w.strong_count() > 0, Pin::O(w) => w.strong_count() > 0, Pin::A(w) => w.strong_count() > 0 } } }
 // a value by identity alone (a translated function's bound values: made once, read, not compared by contents)
@@ -2904,7 +3256,6 @@ impl<'a> From<&'a V> for Field<'a> { #[inline] fn from(v: &'a V) -> Self { Field
 impl<'a> From<&'a Loc> for Field<'a> { #[inline] fn from(v: &'a Loc) -> Self { Field::Loc(v) } }
 impl Key<'_> {
     #[inline] fn text(&self) -> &str { match self { Key::Lit(k) => k, Key::Rc(k) => k } }
-    #[inline] fn rc(&self) -> Rc<str> { match self { Key::Lit(k) => lit_key(k), Key::Rc(k) => (*k).clone() } }
 }
 /// A record a reused call reads in place (written for each record by the typed writer)
 pub trait ReuseArg {
@@ -2946,7 +3297,7 @@ fn rec_fingerprint(r: &dyn ReuseArg, fp: &mut Vec<Fp>, pins: &mut Vec<Pin>, skip
     let at = fp.len(); fp.push(Fp::O(0));
     let mut n = 0usize;
     let ok = r.fields(&mut |k, x| {
-        n += 1; fp.push(Fp::K(k.rc()));
+        n += 1; fp.push(match k { Key::Lit(t) => Fp::L(t.as_ptr() as usize, t.len()), Key::Rc(t) => Fp::K((*t).clone()) });
         if Some(k.text()) == skip { return true; }
         match x { Field::V(v) => fingerprint(v, fp, pins, 1, None), Field::Loc(l) => loc_fingerprint(l, fp, pins, 1) }
     });
@@ -3007,6 +3358,8 @@ pub(crate) fn loc_parts(l: &Loc, sink: &mut Vec<Fp>, depth: usize, lent: bool) -
 pub fn reuse_call_record<'a, T: 'static, const N: usize>(site: usize, bound: &[V], args: impl FnOnce() -> [Arg<'a>; N], out_arg: usize, out: &'static str, lent: impl Fn() -> bool, run: impl Fn() -> Result<Rc<T>, V>, ways: &'static RecordWays<T>) -> Result<Rc<T>, V> {
     if reads_tracked() || !REUSE_ON.with(|c| c.get()) || reuse_skipped(site) { return run(); }
     let a = args();
+    let _d = ReuseDepth::enter();
+    if let [Arg::V(k), Arg::V(x), ..] = &a[..] { if node_first(site, k, x) { return run(); } }
     reuse_tried_x::<RecAnswer<T>, _>(site, bound, &a[..], out_arg, out, &lent, &ways, || run().map(RecAnswer)).map(|r| r.0)
 }
 pub fn reuse_call_with<'a, const N: usize>(site: usize, bound: &[V], args: impl FnOnce() -> [Arg<'a>; N], out_arg: usize, out: &'static str, lent: impl Fn() -> bool, f: impl Fn(&[V], &[V]) -> R) -> R {
@@ -3023,17 +3376,30 @@ pub fn reuse_call_with<'a, const N: usize>(site: usize, bound: &[V], args: impl 
 // - every 256 tries the account is judged: where reuse cost more than it saved, the place runs plainly for its next
 //   `rest` calls (4,096, doubling each time it is judged the same way, up to about a million), then tries again
 // - a place with no reused answer in 1,024 tries in a row is tried on one call in 32 only, until one is reused
+// - which verdict a window gets is the decision table docs/process/reuse-judge.dmn (reuse_place_judge), written into
+//   judge_rest below the runtime by rust-js/reuse-judge.mjs: from its first reused answer a place also keeps a lifetime
+//   account (what its reused answers and the runs it wrote down cost against what they saved); after enough windows a
+//   place whose writing down never pays back rests (1,000 rows: a place wrote 110,000 runs down to reuse 8,000); a
+//   place that never reused anything is judged the same way from its start (a place whose other inputs differ on every
+//   call wrote 24,000 runs down and reused none)
 // The judging is off by default (reuse_self_check(true) turns it on): on an edit chain it judged the busiest place by a
 // first validation of misses and doubled the chain's work. Which calls
 // reuse changes only how fast an answer comes, never the answer.
 #[derive(Default)]
-struct Run { hit_cost: u64, hit_once: bool, missed_in_row: u32, calls: u32, off_until: u32, rest: u32, tries: u32, saved: u64, cost: u64 }
+struct Run { windows: u32, windows_all: u32, cost_unreused: u64, life_saved: u64, life_cost: u64, hit_cost: u64, hit_once: bool, missed_in_row: u32, calls: u32, off_until: u32, rest: u32, tries: u32, saved: u64, cost: u64 }
 const SPAN_UNITS: u64 = 64;
 // a value copied out of a kept answer: a new allocation, read from memory the kept answers spread over (with many
 // rows, or one keep per thread, mostly not in the cache), so it costs several units; at 1 unit a place
 // whose reused answers only copy out small sub-answers (rows, a complex schema's first check) was judged to win
 const COPY_UNITS: u64 = 4;
 thread_local! { static REUSE_RUN: RefCell<std::collections::HashMap<usize, Run, KeyHash>> = RefCell::new(Default::default()); }
+thread_local! { static REUSE_DEPTH: std::cell::Cell<u32> = const { std::cell::Cell::new(0) }; static REUSE_EPOCH: std::cell::Cell<u32> = const { std::cell::Cell::new(0) }; }
+/// how deep in reused-call places this call is; each outermost one starts a new check
+struct ReuseDepth;
+impl ReuseDepth { #[inline] fn enter() -> Self { REUSE_DEPTH.with(|d| { if d.get() == 0 { REUSE_EPOCH.with(|e| e.set(e.get().wrapping_add(1))); } d.set(d.get() + 1); }); ReuseDepth } }
+impl Drop for ReuseDepth { #[inline] fn drop(&mut self) { REUSE_DEPTH.with(|d| d.set(d.get() - 1)); } }
+thread_local! { static KEY_MET: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+thread_local! { static LAST_MISSED: std::cell::Cell<bool> = const { std::cell::Cell::new(true) }; }
 thread_local! { static ENTRIES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }; }
 thread_local! { static SELF_CHECK: std::cell::Cell<bool> = const { std::cell::Cell::new(true) }; }
 /// whether places that reuse judge their account and stop trying where reuse costs more than it saves (on by default: first sightings cost nothing, so a cold start no longer reads as a loss)
@@ -3044,6 +3410,7 @@ fn reuse_skipped(site: usize) -> bool {
     REUSE_RUN.with(|r| {
         let mut r = r.borrow_mut(); let e = r.entry(site).or_default();
         e.calls = e.calls.wrapping_add(1);
+        LAST_MISSED.with(|c| c.set(e.missed_in_row > 0));
         e.calls < e.off_until || (e.missed_in_row > 1024 && e.calls % 32 != 0)
     })
 }
@@ -3052,18 +3419,46 @@ fn reuse_account(site: usize, saved: u64, cost: u64) {
         let mut r = r.borrow_mut(); let Some(e) = r.get_mut(&site) else { return };
         e.saved += saved; e.cost += cost; e.tries += 1;
         if saved > 0 { e.hit_cost += cost; e.hit_once = true; }
+        if e.hit_once { e.life_saved += saved; e.life_cost += cost; } else { e.cost_unreused += cost; }
         if e.tries < 256 { return; }
         // judged on its reused answers: a place stops trying when they cost more than they save, or when, having reused
         // before, in a whole window it reused nothing (a place that never reused is still on its first checks). Writing down inputs is what later reuse pays back, so a window of mostly first
         // checks (a cold start: new schema, edits to come) with some answers reused that pay is not a loss
-        if SELF_CHECK.with(|c| c.get()) && ((e.saved == 0 && e.hit_once) || e.hit_cost > e.saved) { e.rest = (e.rest.max(2048) * 2).min(1 << 20); e.off_until = e.calls.saturating_add(e.rest); } else { e.rest = 0; }
+        if e.hit_once { e.windows = e.windows.saturating_add(1); } else { e.windows_all = e.windows_all.saturating_add(1); }
+        // a place that has reused something is judged from its first reused answer; one that never has, from its start
+        // (what it wrote down against nothing saved)
+        let (windows, life_more) = if e.hit_once { (e.windows, e.life_cost > e.life_saved) } else { (e.windows_all, e.cost_unreused > 0) };
+        if SELF_CHECK.with(|c| c.get()) && judge_rest(e.hit_once, e.saved == 0, e.hit_cost > e.saved, windows, life_more) { e.rest = (e.rest.max(2048) * 2).min(1 << 20); e.off_until = e.calls.saturating_add(e.rest); } else { e.rest = 0; }
         if std::env::var_os("AO_REUSE_ACCOUNT").is_some() { eprintln!("reuse site {site:x}: saved {} cost {} -> rest {}", e.saved, e.cost, e.rest); }
         e.tries = 0; e.saved = 0; e.cost = 0; e.hit_cost = 0;
     });
 }
 pub fn reuse_call(site: usize, bound: &[V], args: &[V], out_arg: usize, out: &'static str, f: impl Fn(&[V], &[V]) -> R) -> R {
     if reads_tracked() || !REUSE_ON.with(|c| c.get()) || reuse_skipped(site) { return f(bound, args); }
+    let _d = ReuseDepth::enter();
+    if let [k, x, ..] = args { if node_first(site, k, x) { return f(bound, args); } }
     reuse_tried_x::<V, _>(site, bound, args, out_arg, out, &|| false, &(), || f(bound, args))
+}
+/// (on by default; AO_REUSE_NODE_KEY=0 turns it off) a place's first argument an unchanging data-library collection (a kept schema node) met there with
+/// this second argument (by identity) for the first time: no answer was kept for the pair, so the call runs without
+/// fingerprinting; met again, it goes the usual way. An identity that comes back after its value was freed only sends
+/// the call the usual way, and a different value with the same content only misses a reuse
+#[inline]
+fn node_first(site: usize, k: &V, x: &V) -> bool {
+    thread_local! { static ON: bool = std::env::var("AO_REUSE_NODE_KEY").map_or(true, |v| v != "0"); static MET: RefCell<std::collections::HashMap<u64, u32, KeyHash>> = RefCell::new(Default::default()); }
+    // a place whose last try reused an answer is on known inputs: it goes the usual way
+    KEY_MET.with(|c| c.set(false));
+    if !ON.with(|o| *o) || !LAST_MISSED.with(|c| c.get()) { return false; }
+    let V::Host(h) = k else { return false };
+    if !crate::adapters::immutable::coll_ready(k).map_or(false, |c| !c.mutable.get()) { return false; }
+    let xi: u64 = match x { V::Undef => 1, V::Null => 2, V::Bool(b) => 3 + *b as u64, V::Num(n) => n.to_bits() ^ 0x9e37_79b9_7f4a_7c15, V::Str(s) => s.as_ptr() as u64, V::Arr(a) => Rc::as_ptr(a) as *const u8 as u64, V::Obj(o) => Rc::as_ptr(o) as *const u8 as u64, V::Func(f) => Rc::as_ptr(f) as *const u8 as u64, V::Host(h) => Rc::as_ptr(h) as *const u8 as u64 };
+    let key = ((Rc::as_ptr(h) as *const u8 as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15) ^ xi).wrapping_mul(0xff51_afd7_ed55_8ccd) ^ site as u64;
+    // met in an earlier check (an outermost reused call), the pair is a recheck's: written down now, as its first
+    // sight would have been noted; met again in the same check, it goes the usual way (noted, written down next time)
+    let now = REUSE_EPOCH.with(|c| c.get());
+    let before = MET.with(|m| { let mut m = m.borrow_mut(); if m.len() >= 1 << 16 { m.clear(); } m.insert(key, now) });
+    KEY_MET.with(|c| c.set(before.map_or(false, |e| e != now)));
+    before.is_none()
 }
 // lent(): args[out_arg] is the fresh view of a record only this call holds, which holds the view's parts once more
 // (asked before the call and again after it, so a record the call hands on is the caller's to see again)
@@ -3127,6 +3522,7 @@ impl<T: 'static> Answer for RecAnswer<T> {
     }
 }
 fn reuse_tried_x<A: Answer, L: Args + ?Sized>(site: usize, bound: &[V], args: &L, out_arg: usize, out: &'static str, lent: &dyn Fn() -> bool, ways: &A::Ways, f: impl FnOnce() -> Result<A, V>) -> Result<A, V> {
+    let key_met = KEY_MET.with(|c| c.replace(false));
     let missed = |hit: bool| REUSE_RUN.with(|r| { if let Some(e) = r.borrow_mut().get_mut(&site) { e.missed_in_row = if hit { 0 } else { e.missed_in_row.saturating_add(1) }; } });
     let (mut fp, mut pins) = fp_lists();
     // the place in the code, then what the function holds (each bound value by identity)
@@ -3175,7 +3571,8 @@ fn reuse_tried_x<A: Answer, L: Args + ?Sized>(site: usize, bound: &[V], args: &L
     // inputs met here for the first time are only noted (their hash): most never come back (a new schema's first check,
     // the path an edit changed), so writing their run down would be all cost; met again, the run is written down, and
     // from the third time on its answer is reused
-    if !seen_before(site, fp_h) { fp_return(fp, pins); return f(); }
+    // (a schema node met before with this value counts as met: its first sight ran without fingerprinting)
+    if !seen_before(site, fp_h) && !key_met { fp_return(fp, pins); return f(); }
     let cost = std::cell::Cell::new(fp.len() as u64);
     let r = reuse_miss(site, fp_h, fp, pins, bound, args, out_arg, out, lent, ways, report, &cost, f);
     reuse_account(site, 0, cost.get());
@@ -3424,36 +3821,52 @@ thread_local! {
     static GC_NOTED: RefCell<Vec<GcNode>> = const { RefCell::new(Vec::new()) };
     static GC_NEXT: std::cell::Cell<usize> = const { std::cell::Cell::new(GC_FIRST) };
     static GC_OFF: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    // young and old: values that lived through a collection are old. A young collection starts from the newly noted
+    // values and stops at old ones (counted as held from outside, so an old value is never freed early); a full one
+    // starts from the old values too. A list's or object's header holds the full collection count when it became old
+    // (old while it equals GC_EPOCH, so a full collection makes every value young again at once); a host's or
+    // function's address is in GC_OLD_ADDR (an address freed and reused may read as old: it waits for a full one)
+    static GC_OLD: RefCell<Vec<GcNode>> = const { RefCell::new(Vec::new()) };
+    static GC_OLD_ADDR: RefCell<std::collections::HashSet<usize, KeyHash>> = RefCell::new(Default::default());
+    static GC_EPOCH: std::cell::Cell<u16> = const { std::cell::Cell::new(1) };
+    // values alive after the last full collection, and values made old since (a full one falls due when they match)
+    static GC_OLD_AT_FULL: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    static GC_OLD_NEW: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    static GC_FULL_DUE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    // every write that could close a cycle, counted (a host compares it across frames: unchanged = no script ran)
+    static GC_MADE: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
 }
 const GC_FIRST: usize = 4_096;
-// how far past the mark notes may pile up while the collection waits for a quiet moment
-const GC_WAIT_MAX: usize = 4;
-thread_local! { static GC_DUE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
-/// a collection is waiting for a quiet moment
-pub fn cycle_collection_due() -> bool { GC_DUE.with(|c| c.get()) }
-/// run the waiting collection, if one waits (a host calls it between frames or when idle); answers how many were freed
-pub fn collect_cycles_when_quiet() -> usize { if cycle_collection_due() && !GC_OFF.with(|c| c.get()) { collect_cycles() } else { 0 } }
 fn gc_same(a: &GcNode, b: &GcNode) -> bool { match (a, b) { (GcNode::Arr(x), GcNode::Arr(y)) => x.ptr_eq(y), (GcNode::Obj(x), GcNode::Obj(y)) => x.ptr_eq(y), (GcNode::Host(x), GcNode::Host(y)) => std::ptr::addr_eq(x.as_ptr(), y.as_ptr()), (GcNode::Func(x), GcNode::Func(y)) => x.ptr_eq(y), _ => false } }
 /// a value that can hold others (the only kind a cycle runs through)
 #[inline] pub fn gc_container(v: &V) -> bool { matches!(v, V::Obj(_) | V::Arr(_) | V::Func(_) | V::Host(_)) }
 fn gc_note(n: GcNode) {
     let len = GC_NOTED.with(|g| { let mut g = g.borrow_mut(); if g.last().is_some_and(|l| gc_same(l, &n)) { return 0; } g.push(n); g.len() });
-    if len == 0 || GC_OFF.with(|c| c.get()) { return; }
-    // past the mark the collection waits for a quiet moment (collect_cycles_when_quiet, which egui's draw calls on a
-    // frame with no input), so a keystroke never pays for it; far past it (a host that never has a quiet frame, a
-    // long script) it runs now, so memory stays bounded either way
-    let next = GC_NEXT.with(|c| c.get());
-    if len >= next.saturating_mul(GC_WAIT_MAX) { collect_cycles(); } else if len >= next { GC_DUE.with(|c| c.set(true)); }
+    // a collection that comes due waits for the host's idle moment (collect_when_idle), so an input or action doesn't
+    // pay for it; past GC_YOUNG_WAIT times the mark it runs at once, so a host with no idle moment stays bounded
+    if len > 0 && !GC_OFF.with(|c| c.get()) {
+        let next = GC_NEXT.with(|c| c.get());
+        if len >= GC_YOUNG_WAIT * next { collect_gen(None); } else if len >= next { GC_YOUNG_DUE.with(|c| c.set(true)); }
+    }
 }
+const GC_YOUNG_WAIT: usize = 2;
+thread_local! { static GC_YOUNG_DUE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
 /// note a value that may now close a cycle
 pub fn gc_suspect(v: &V) {
-    match v { V::Obj(r) => gc_note(GcNode::Obj(Rc::downgrade(r))), V::Arr(r) => gc_note(GcNode::Arr(Rc::downgrade(r))), V::Host(r) => gc_note(GcNode::Host(Rc::downgrade(r))), V::Func(r) => gc_note(GcNode::Func(Rc::downgrade(r))), _ => {} }
+    GC_MADE.with(|c| c.set(c.get() + 1));
+    // (an object or list already in the list is not noted again: a collection is due after as many new values as the
+    // last one looked at warrants, and the same value written a thousand times is one value)
+    match v { V::Obj(r) => if r.note_once() { gc_note(GcNode::Obj(Rc::downgrade(r))) }, V::Arr(r) => if r.note_once() { gc_note(GcNode::Arr(Rc::downgrade(r))) }, V::Host(r) => gc_note(GcNode::Host(Rc::downgrade(r))), V::Func(r) => gc_note(GcNode::Func(Rc::downgrade(r))), _ => {} }
 }
 pub fn tracked_func(rc: Rc<Func>) -> V { if let Func::Proc { bound, .. } = &*rc { if bound.iter().any(gc_container) { gc_note(GcNode::Func(Rc::downgrade(&rc))); } } V::Func(rc) }
 pub fn tracked_host(rc: Rc<dyn Host>) -> V { gc_note(GcNode::Host(Rc::downgrade(&rc))); V::Host(rc) }
 /// turn automatic collection off (true) or on; collect_cycles still runs when called
 pub fn set_cycle_collection_off(off: bool) { GC_OFF.with(|c| c.set(off)); }
 fn gc_addr(v: &V) -> Option<usize> { match v { V::Arr(r) => Some(Rc::as_ptr(r) as *const () as usize), V::Obj(r) => Some(Rc::as_ptr(r) as *const () as usize), V::Host(r) => Some(Rc::as_ptr(r) as *const () as usize), V::Func(r) => Some(Rc::as_ptr(r) as *const () as usize), _ => None } }
+// a value's place among a collection's looked-at values (see collect_cycles)
+#[inline] fn gc_ix_of(v: &V, index: &std::collections::HashMap<usize, usize, KeyHash>) -> Option<usize> {
+    match v { V::Arr(r) => r.gc_ix.get().checked_sub(1).map(|i| i as usize), V::Obj(r) => r.gc_ix.get().checked_sub(1).map(|i| i as usize), V::Host(_) | V::Func(_) => gc_addr(v).and_then(|a| index.get(&a).copied()), _ => None }
+}
 fn gc_count(v: &V) -> isize { (match v { V::Arr(r) => Rc::strong_count(r), V::Obj(r) => Rc::strong_count(r), V::Host(r) => Rc::strong_count(r), V::Func(r) => Rc::strong_count(r), _ => 0 }) as isize }
 // every value v holds; false when it can't be looked inside now (written to at this moment)
 fn gc_trace(v: &V, f: &mut dyn FnMut(&V)) -> bool {
@@ -3465,64 +3878,178 @@ fn gc_trace(v: &V, f: &mut dyn FnMut(&V)) -> bool {
         _ => true,
     }
 }
-/// free every value only unreachable values hold, among those the noted values reach; answers how many were freed
-pub fn collect_cycles() -> usize {
-    GC_DUE.with(|c| c.set(false));
-    let noted = GC_NOTED.with(|g| std::mem::take(&mut *g.borrow_mut()));
-    // the values to look at: the noted ones still alive, and everything they reach
-    let mut nodes: Vec<V> = Vec::new();
-    let mut index: std::collections::HashMap<usize, usize, KeyHash> = std::collections::HashMap::with_capacity_and_hasher(noted.len() * 2, KeyHash);
-    let mut add = |v: V, nodes: &mut Vec<V>, index: &mut std::collections::HashMap<usize, usize, KeyHash>| { if let Some(a) = gc_addr(&v) { if !index.contains_key(&a) { index.insert(a, nodes.len()); nodes.push(v); } } };
-    for n in &noted {
-        let v = match n { GcNode::Arr(w) => w.upgrade().map(V::Arr), GcNode::Obj(w) => w.upgrade().map(V::Obj), GcNode::Host(w) => w.upgrade().map(V::Host), GcNode::Func(w) => w.upgrade().map(V::Func) };
-        if let Some(v) = v { add(v, &mut nodes, &mut index); }
-    }
-    let roots = nodes.len();
-    let mut i = 0;
-    while i < nodes.len() {
-        let v = nodes[i].clone();
-        gc_trace(&v, &mut |x| if gc_container(x) { add(x.clone(), &mut nodes, &mut index); });
-        i += 1;
-    }
-    // outside references: the count less this pass's own copy and the references the looked-at values hold
-    let mut refs: Vec<isize> = nodes.iter().map(|v| gc_count(v) - 1 - match v { V::Host(h) => h.registry_refs(), _ => 0 }).collect();
-    let mut opaque = vec![false; nodes.len()];
-    for (i, v) in nodes.iter().enumerate() {
-        if !gc_trace(v, &mut |x| if let Some(j) = gc_addr(x).and_then(|a| index.get(&a)) { refs[*j] -= 1; }) { opaque[i] = true; }
-    }
-    let mut reach = vec![false; nodes.len()];
-    // groups: a group some of whose values this collection doesn't see is held from outside; one value reached
-    // reaches the whole group
-    let mut groups: std::collections::HashMap<usize, (usize, Vec<usize>), KeyHash> = Default::default();
-    for (i, v) in nodes.iter().enumerate() { if let V::Host(h) = v { if let Some((g, size)) = h.group() { let e = groups.entry(g).or_insert((size, Vec::new())); e.1.push(i); } } }
-    let mut group_of: std::collections::HashMap<usize, usize, KeyHash> = Default::default();
-    for (g, (size, members)) in &groups { for &i in members { group_of.insert(i, *g); if members.len() < *size { refs[i] = refs[i].max(1); } } }
-    let mut stack: Vec<usize> = (0..nodes.len()).filter(|&i| refs[i] > 0 || opaque[i]).collect();
-    for &i in &stack { reach[i] = true; }
-    while let Some(i) = stack.pop() {
-        gc_trace(&nodes[i], &mut |x| if let Some(&j) = gc_addr(x).and_then(|a| index.get(&a)) { if !reach[j] { reach[j] = true; stack.push(j); } });
-        if let Some(g) = group_of.get(&i) { for &j in &groups[g].1 { if !reach[j] { reach[j] = true; stack.push(j); } } }
-    }
-    let mut freed = 0; let mut junk: Vec<V> = Vec::new(); let mut junk_objs: Vec<Obj> = Vec::new();
-    for (i, v) in nodes.iter().enumerate() {
-        if reach[i] { continue; }
-        freed += 1;
-        match v {
-            V::Arr(r) => if let Ok(mut xs) = r.try_borrow_mut() { junk.extend(std::mem::take(&mut *xs)); },
-            V::Obj(r) => if let Ok(mut o) = r.try_borrow_mut() { junk_objs.push(std::mem::take(&mut *o)); },
-            V::Host(h) => h.clear(),
-            _ => {}
-        }
-    }
-    // the noted values that live on stay noted
-    let kept: Vec<GcNode> = (0..roots).filter(|&i| reach[i]).map(|i| match &nodes[i] { V::Arr(r) => GcNode::Arr(Rc::downgrade(r)), V::Obj(r) => GcNode::Obj(Rc::downgrade(r)), V::Host(r) => GcNode::Host(Rc::downgrade(r)), V::Func(r) => GcNode::Func(Rc::downgrade(r)), _ => unreachable!() }).collect();
-    let (seen, survivors) = (nodes.len() - freed, kept.len());
-    drop(nodes); drop(junk); drop(junk_objs);
-    GC_NOTED.with(|g| { let mut g = g.borrow_mut(); let made = std::mem::take(&mut *g); *g = kept; g.extend(made); });
-    // the next collection once as many new notes as this one's work warrants
-    GC_NEXT.with(|c| c.set(survivors + (seen / 2).max(GC_FIRST)));
-    freed
+/// how many writes that could close a cycle so far (a host compares it across frames: unchanged means no script ran)
+pub fn gc_noted_len() -> u64 { GC_MADE.with(|c| c.get()) }
+/// a host's idle moment (a frame in which no script ran): the full collection that fell due during work, if any
+pub fn collect_when_idle() -> usize {
+    if GC_OFF.with(|c| c.get()) { return 0; }
+    // a young collection that waited for this moment first (it is small; a full one walks over the next moments)
+    if GC_YOUNG_DUE.with(|c| c.get()) { return collect_gen(None); }
+    // a walk begun at an earlier idle moment goes on only while nothing has run since
+    let going = GC_PASS.with(|g| g.borrow_mut().take());
+    let mut pass = match going {
+        Some((p, at)) if at == gc_moment() => p,
+        Some((p, _)) => { p.drop_unfinished(); if !GC_FULL_DUE.with(|c| c.get()) { return 0; } GcPass::start(true) }
+        None => { if !GC_FULL_DUE.with(|c| c.get()) { return 0; } GcPass::start(true) }
+    };
+    if pass.walk(GC_IDLE_SLICE) { pass.finish() } else { let at = gc_moment(); GC_PASS.with(|g| *g.borrow_mut() = Some((pass, at))); 0 }
 }
+/// whether a collection (young or full) fell due during work and waits for an idle moment
+pub fn gc_full_due() -> bool { GC_FULL_DUE.with(|c| c.get()) || GC_YOUNG_DUE.with(|c| c.get()) }
+/// free every value only unreachable values hold, among those the noted and old values reach (a full collection);
+/// answers how many were freed
+pub fn collect_cycles() -> usize { collect_gen(Some(true)) }
+// young (Some(false)), full (Some(true)) or as due (None): a full collection falls due once as many values have
+// become old since the last one as it left alive (the old values doubled); it then waits for the host's idle moment
+// (collect_when_idle), unless four times as many have, when it runs at once (the limit when no idle moment comes:
+// Dockview at 100 panels, split p99 15 ms at 4x against 28 at 3x; 60 rounds of reset+open level at 56 MB against 50)
+fn collect_gen(full: Option<bool>) -> usize {
+    // (a full collection going on over idle moments stops first: this one reads the same headers)
+    gc_drop_pass();
+    GC_YOUNG_DUE.with(|c| c.set(false));
+    let (made_old, base) = (GC_OLD_NEW.with(|c| c.get()), GC_OLD_AT_FULL.with(|c| c.get()).max(GC_FIRST));
+    let full = full.unwrap_or_else(|| { if made_old >= base { GC_FULL_DUE.with(|c| c.set(true)); } made_old >= 4 * base });
+    let mut pass = GcPass::start(full);
+    pass.walk(usize::MAX);
+    pass.finish()
+}
+/// one collection: the values looked at (the roots first), the references they hold to each other, and how far the
+/// walk has come. A full collection at an idle moment is walked a part at a time over idle moments (collect_when_idle):
+/// nothing runs in between, and anything that ran (a write to a list or object, a cycle noted, a call) throws the
+/// walk away, so its counts are always those of one moment
+struct GcPass {
+    full: bool,
+    nodes: Vec<V>,
+    // where each looked-at value is in nodes: a list's or object's own header holds it (its place + 1, 0 when not in a
+    // pass; every header is set back to 0 when the pass ends or is dropped), a host's or function's this map
+    index: std::collections::HashMap<usize, usize, KeyHash>,
+    // the references the looked-at values hold to each one, counted in the same walk that finds them
+    inner: Vec<isize>,
+    opaque: Vec<bool>,
+    roots: usize,
+    // the roots that were noted (the rest came from the old list), and which roots were old already
+    noted_roots: usize,
+    root_old: Vec<bool>,
+    epoch: u16,
+    old_addr: std::collections::HashSet<usize, KeyHash>,
+    at: usize,
+}
+impl GcPass {
+    fn start(full: bool) -> GcPass {
+        let mut noted = GC_NOTED.with(|g| std::mem::take(&mut *g.borrow_mut()));
+        let noted_len = noted.len();
+        if full { noted.extend(GC_OLD.with(|g| std::mem::take(&mut *g.borrow_mut()))); }
+        let epoch = GC_EPOCH.with(|e| e.get());
+        // (a full collection looks at old values too: none counts as old until it ends)
+        let old_addr = if full { Default::default() } else { GC_OLD_ADDR.with(|g| std::mem::take(&mut *g.borrow_mut())) };
+        let mut p = GcPass { full, nodes: Vec::new(), index: Default::default(), inner: Vec::new(), opaque: Vec::new(), roots: 0, noted_roots: 0, root_old: Vec::new(), epoch, old_addr, at: 0 };
+        for (k, n) in noted.iter().enumerate() {
+            let v = match n { GcNode::Arr(w) => w.upgrade().map(V::Arr), GcNode::Obj(w) => w.upgrade().map(V::Obj), GcNode::Host(w) => w.upgrade().map(V::Host), GcNode::Func(w) => w.upgrade().map(V::Func) };
+            if let Some(v) = v { let before = p.nodes.len(); p.add(&v); if k < noted_len && p.nodes.len() > before { p.noted_roots = p.nodes.len(); } }
+        }
+        p.roots = p.nodes.len();
+        // (a root that is old already is in the old list: it isn't put there twice)
+        p.root_old = p.nodes.iter().map(|v| p.is_old(v)).collect();
+        p
+    }
+    fn is_old(&self, v: &V) -> bool { gc_is_old(self.full, self.epoch, &self.old_addr, v) }
+    // a value's place, added when new
+    fn add(&mut self, v: &V) -> Option<usize> { gc_pass_add(&mut self.nodes, &mut self.inner, &mut self.index, v) }
+    /// walk up to budget more values; true when every value reached has been walked
+    fn walk(&mut self, budget: usize) -> bool {
+        let end = self.at.saturating_add(budget);
+        // (each reference is counted as the trace hands it over: no copy of it kept)
+        let GcPass { full, epoch, old_addr, nodes, index, inner, opaque, at, .. } = self;
+        while *at < nodes.len() && *at < end {
+            let v = nodes[*at].clone();
+            let seen = gc_trace(&v, &mut |x| if gc_container(x) && (gc_ix_of(x, index).is_some() || !gc_is_old(*full, *epoch, old_addr, x)) { if let Some(j) = gc_pass_add(nodes, inner, index, x) { inner[j] += 1; } });
+            opaque.push(!seen);
+            *at += 1;
+        }
+        self.at >= self.nodes.len()
+    }
+    /// a pass not finished: its headers back to 0, and its roots back in their lists (as they were)
+    fn drop_unfinished(self) {
+        for v in &self.nodes { match v { V::Arr(r) => r.gc_ix.set(0), V::Obj(r) => r.gc_ix.set(0), _ => {} } }
+        let node = |v: &V| match v { V::Arr(r) => GcNode::Arr(Rc::downgrade(r)), V::Obj(r) => GcNode::Obj(Rc::downgrade(r)), V::Host(r) => GcNode::Host(Rc::downgrade(r)), V::Func(r) => GcNode::Func(Rc::downgrade(r)), _ => unreachable!() };
+        GC_NOTED.with(|g| { let mut g = g.borrow_mut(); let later = std::mem::take(&mut *g); g.extend(self.nodes[..self.noted_roots].iter().map(node)); g.extend(later); });
+        if self.full { GC_OLD.with(|g| g.borrow_mut().extend(self.nodes[self.noted_roots..self.roots].iter().map(node))); }
+        else { GC_OLD_ADDR.with(|g| *g.borrow_mut() = self.old_addr); }
+    }
+    fn finish(self) -> usize {
+        let GcPass { full, nodes, index, inner, opaque, roots, root_old, old_addr, .. } = self;
+        let epoch = if full { GC_EPOCH.with(|e| { let x = match e.get().wrapping_add(1) { 0 => 1, x => x }; e.set(x); x }) } else { self.epoch };
+        if full { GC_FULL_DUE.with(|c| c.set(false)); }
+        // outside references: the count less this pass's own copy and the references the looked-at values hold
+        let mut refs: Vec<isize> = inner.iter().zip(nodes.iter()).map(|(r, v)| gc_count(v) - 1 - *r - match v { V::Host(h) => h.registry_refs(), _ => 0 }).collect();
+        let mut reach = vec![false; nodes.len()];
+        // groups: a group some of whose values this collection doesn't see is held from outside; one value reached
+        // reaches the whole group
+        let mut groups: std::collections::HashMap<usize, (usize, Vec<usize>), KeyHash> = Default::default();
+        for (i, v) in nodes.iter().enumerate() { if let V::Host(h) = v { if let Some((g, size)) = h.group() { let e = groups.entry(g).or_insert((size, Vec::new())); e.1.push(i); } } }
+        let mut group_of: std::collections::HashMap<usize, usize, KeyHash> = Default::default();
+        for (g, (size, members)) in &groups { for &i in members { group_of.insert(i, *g); if members.len() < *size { refs[i] = refs[i].max(1); } } }
+        let mut stack: Vec<usize> = (0..nodes.len()).filter(|&i| refs[i] > 0 || opaque[i]).collect();
+        for &i in &stack { reach[i] = true; }
+        while let Some(i) = stack.pop() {
+            gc_trace(&nodes[i], &mut |x| if let Some(j) = gc_ix_of(x, &index) { if !reach[j] { reach[j] = true; stack.push(j); } });
+            if let Some(g) = group_of.get(&i) { for &j in &groups[g].1 { if !reach[j] { reach[j] = true; stack.push(j); } } }
+        }
+        let mut freed = 0; let mut junk: Vec<V> = Vec::new(); let mut junk_objs: Vec<Obj> = Vec::new();
+        for (i, v) in nodes.iter().enumerate() {
+            if reach[i] { continue; }
+            freed += 1;
+            match v {
+                V::Arr(r) => if let Ok(mut xs) = r.try_borrow_mut() { junk.extend(std::mem::take(&mut *xs)); },
+                V::Obj(r) => if let Ok(mut o) = r.try_borrow_mut() { junk_objs.push(std::mem::take(&mut *o)); },
+                V::Host(h) => h.clear(),
+                _ => {}
+            }
+        }
+        // the noted values that live on are old now, and so is everything else that lived (a young collection stops at it)
+        let kept: Vec<GcNode> = (0..roots).filter(|&i| reach[i] && !root_old[i]).map(|i| match &nodes[i] { V::Arr(r) => GcNode::Arr(Rc::downgrade(r)), V::Obj(r) => GcNode::Obj(Rc::downgrade(r)), V::Host(r) => GcNode::Host(Rc::downgrade(r)), V::Func(r) => GcNode::Func(Rc::downgrade(r)), _ => unreachable!() }).collect();
+        let seen = nodes.len() - freed;
+        let mut old_addr = old_addr;
+        for (i, v) in nodes.iter().enumerate() {
+            match v { V::Arr(r) => { r.gc_ix.set(0); if reach[i] { r.gc_old.set(epoch); } } V::Obj(r) => { r.gc_ix.set(0); if reach[i] { r.gc_old.set(epoch); } } _ => if reach[i] { if let Some(a) = gc_addr(v) { old_addr.insert(a); } } }
+            // (an old root is noted again when written to: it may close a new cycle)
+            if i < roots && reach[i] { match v { V::Arr(r) => r.noted.set(false), V::Obj(r) => r.noted.set(false), _ => {} } }
+        }
+        drop(nodes); drop(junk); drop(junk_objs);
+        GC_OLD_ADDR.with(|g| *g.borrow_mut() = old_addr);
+        GC_OLD.with(|g| g.borrow_mut().extend(kept));
+        if full { GC_OLD_AT_FULL.with(|c| c.set(seen)); GC_OLD_NEW.with(|c| c.set(0)); } else { GC_OLD_NEW.with(|c| c.set(c.get() + seen)); }
+        // the next collection once as many new notes as this one's work warrants
+        GC_NEXT.with(|c| c.set((seen / 2).max(GC_FIRST)));
+        freed
+    }
+}
+#[inline]
+fn gc_is_old(full: bool, epoch: u16, old_addr: &std::collections::HashSet<usize, KeyHash>, v: &V) -> bool {
+    if full { return false; }
+    match v { V::Arr(r) => r.gc_old.get() == epoch, V::Obj(r) => r.gc_old.get() == epoch, _ => gc_addr(v).is_some_and(|a| old_addr.contains(&a)) }
+}
+#[inline]
+fn gc_pass_add(nodes: &mut Vec<V>, inner: &mut Vec<isize>, index: &mut std::collections::HashMap<usize, usize, KeyHash>, v: &V) -> Option<usize> {
+    match v {
+        V::Arr(r) => match r.gc_ix.get() { 0 => r.gc_ix.set(nodes.len() as u32 + 1), k => return Some(k as usize - 1) },
+        V::Obj(r) => match r.gc_ix.get() { 0 => r.gc_ix.set(nodes.len() as u32 + 1), k => return Some(k as usize - 1) },
+        _ => { let a = gc_addr(v)?; if let Some(&j) = index.get(&a) { return Some(j); } index.insert(a, nodes.len()); }
+    }
+    nodes.push(v.clone()); inner.push(0); Some(nodes.len() - 1)
+}
+thread_local! {
+    // a full collection walked over idle moments, and what had run when its walk began
+    static GC_PASS: RefCell<Option<(GcPass, (u64, u64, u64))>> = const { RefCell::new(None) };
+    // every write to a list or object, and every call (a full collection walked over idle moments is thrown away when
+    // either moved: its counts would no longer be those of one moment)
+    static GC_WRITES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+    static GC_CALLS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+fn gc_moment() -> (u64, u64, u64) { (GC_WRITES.with(|c| c.get()), GC_CALLS.with(|c| c.get()), GC_MADE.with(|c| c.get())) }
+fn gc_drop_pass() { if let Some((p, _)) = GC_PASS.with(|g| g.borrow_mut().take()) { p.drop_unfinished(); } }
+/// how many values a full collection walks per idle moment (the rest at the next ones)
+const GC_IDLE_SLICE: usize = 6_000;
 #[cfg(test)]
 mod cycles {
     use super::*;
@@ -3538,15 +4065,77 @@ mod cycles {
         let (V::Obj(p), V::Obj(c)) = (&parent, &child) else { unreachable!() };
         (parent.clone(), Rc::downgrade(p), Rc::downgrade(c))
     }
+    // young and old: a cycle of values that lived through a collection waits for a full one (never freed early);
+    // a young cycle holding an old value is freed by a young one, and the old value lives on
     #[test]
-    fn a_due_collection_waits_for_a_quiet_moment() {
-        set_cycle_collection_off(false);
+    fn old_cycles_wait_for_a_full_collection() {
+        let (parent, p, c) = family();
+        collect_gen(Some(false));
+        assert!(p.upgrade().is_some(), "held from outside: lives, and is old now");
+        drop(parent);
+        collect_gen(Some(false));
+        assert!(p.upgrade().is_none() || c.upgrade().is_some(), "a young collection never frees a part of an old cycle alone");
         collect_cycles();
-        let gone: Vec<_> = (0..GC_FIRST / 2).map(|_| { let (p, _, c) = family(); drop(p); c }).collect();
-        assert!(cycle_collection_due(), "enough notes make a collection due");
-        assert!(gone.iter().all(|c| c.upgrade().is_some()), "a due collection doesn't run in the middle of work");
-        assert!(collect_cycles_when_quiet() >= GC_FIRST / 2);
-        assert!(!cycle_collection_due() && gone.iter().all(|c| c.upgrade().is_none()), "the quiet moment frees them");
+        assert!(p.upgrade().is_none() && c.upgrade().is_none(), "the full collection frees the old cycle");
+        let keep = obj(vec![("k", n(1.0))]); gc_suspect(&keep); collect_gen(Some(false));
+        let (young, yp, _) = family();
+        put(&young, &s("old"), keep.clone()).ok().unwrap();
+        drop(young);
+        collect_gen(Some(false));
+        assert!(yp.upgrade().is_none(), "a young cycle is freed by a young collection");
+        assert!(matches!(member(&keep, &s("k")), Ok(V::Num(x)) if x == 1.0), "the old value it held lives on");
+    }
+    // a host whose trace hands over a copy made for the moment (a handle built from what it keeps): the copy is not an
+    // outside holder
+    struct Temp { held: RefCell<Option<Rc<Marked<Obj>>>> }
+    impl Host for Temp {
+        fn kind(&self) -> &'static str { "temp" } fn as_any(&self) -> &dyn std::any::Any { self }
+        fn trace(&self, f: &mut dyn FnMut(&V)) { if let Some(o) = &*self.held.borrow() { let v = V::Obj(o.clone()); f(&v); } }
+        fn clear(&self) { self.held.borrow_mut().take(); }
+    }
+    #[test]
+    fn a_host_tracing_copies_is_freed() {
+        let h = tracked_host(Rc::new(Temp { held: RefCell::new(None) }));
+        let o = obj(vec![("host", h.clone())]);
+        let V::Obj(rc) = &o else { unreachable!() }; let w = Rc::downgrade(rc);
+        if let V::Host(x) = &h { *x.as_any().downcast_ref::<Temp>().unwrap().held.borrow_mut() = Some(rc.clone()); }
+        drop(o); drop(h);
+        collect_cycles();
+        assert!(w.upgrade().is_none(), "the cycle through the host is freed");
+    }
+    // a full collection at idle moments walks a part at a time; anything that runs in between throws the walk away
+    #[test]
+    fn idle_collection_walks_in_parts() {
+        let fams: Vec<_> = (0..3_000).map(|_| family()).collect();
+        let mut kept = Vec::new(); let mut gone = Vec::new();
+        for (i, (parent, p, c)) in fams.into_iter().enumerate() { if i % 2 == 0 { kept.push((parent, p, c)); } else { gone.push((p, c)); drop(parent); } }
+        // (only the full collection waits here: a young one that came due would free the dropped cycles at once)
+        GC_YOUNG_DUE.with(|c| c.set(false));
+        GC_FULL_DUE.with(|c| c.set(true));
+        assert_eq!(collect_when_idle(), 0, "the first idle moment walks only a part");
+        // something runs: the walk is thrown away, and begins again at the next idle moment
+        put(&kept[0].0, &s("x"), n(1.0)).ok().unwrap();
+        let mut rounds = 0; let mut freed = 0;
+        while freed == 0 && rounds < 100 { freed = collect_when_idle(); rounds += 1; }
+        assert!(rounds > 1 && freed > 0, "the walk finished over several idle moments");
+        assert!(gone.iter().all(|(p, c)| p.upgrade().is_none() && c.upgrade().is_none()), "the cycles nothing holds are freed");
+        assert!(kept.iter().all(|(_, p, c)| p.upgrade().is_some() && c.upgrade().is_some()), "the ones held live on");
+        drop(kept); collect_cycles();
+    }
+    // a young collection that comes due waits for the idle moment, up to its limit
+    #[test]
+    fn young_collection_waits_for_the_idle_moment() {
+        collect_cycles();
+        // (families made until the mark is passed: each notes a few values)
+        let mut gone = Vec::new();
+        while !gc_full_due() { let (parent, p, c) = family(); drop(parent); gone.push((p, c)); }
+        assert!(gone.iter().any(|(p, _)| p.upgrade().is_some()), "nothing collected inside the work");
+        collect_when_idle();
+        assert!(gone.iter().all(|(p, c)| p.upgrade().is_none() && c.upgrade().is_none()), "collected at the idle moment");
+        // past the limit it runs at once
+        let more: Vec<_> = (0..GC_YOUNG_WAIT * GC_NEXT.with(|c| c.get()) + 10).map(|_| { let (parent, p, _) = family(); drop(parent); p }).collect();
+        assert!(more.iter().any(|p| p.upgrade().is_none()), "bounded without an idle moment");
+        collect_cycles();
     }
     #[test]
     fn unreachable_cycle_is_freed() {
@@ -3684,10 +4273,80 @@ pub fn typed_entry_in<'a>(table: &[(usize, u32, usize)], v: &'a V, sig: u32) -> 
         let g = *g as usize; let n = table.len() - 1; let mut i = (g >> 4) & n;
         loop {
             let (p, s, e) = table[i];
-            if p == g { if s == sig && !TRACE.with(|t| t.get()) { return Some((e, bound.as_slice())); } break; }
+            if p == g { if s == sig && !tracing() { return Some((e, bound.as_slice())); } break; }
             if p == 0 { break; }
             i = (i + 1) & n;
         }
     } }
     typed_entry(v, sig)
+}
+
+// Writes into a bag nobody sees (closed copy, rust-js/bags.mjs): each frame that makes its own scoped record pushes
+// whether its bag is its own (nobody else holds the record or the bag; a frame with none makes it). A write asks
+// whether its key counts as seen: always when the bag isn't the frame's own; else when a member that may read the key
+// can run on this node, which the frame's own test works out once, on the first write that asks. With no frame
+// running, every write runs.
+struct BagF { own: bool, mask: std::cell::Cell<Option<u64>>, a0: *const V, a1: *const V, f: fn(&V, &V) -> u64 }
+thread_local! { static BAG_SEEN: RefCell<Vec<BagF>> = const { RefCell::new(Vec::new()) }; }
+pub struct BagFrame;
+impl Drop for BagFrame { fn drop(&mut self) { BAG_SEEN.with(|s| { s.borrow_mut().pop(); }); } }
+fn never(_: &V, _: &V) -> u64 { !0 }
+/// a frame starts: `rec` the record it was handed, `bag` that record's bag field, `a0`/`a1` its first two arguments
+/// (alive while the frame runs: the frame's guard is dropped before it returns), `f` its test of which keys a member
+/// that may read them can run for
+pub fn bag_enter<T>(rec: &Rc<T>, bag: Option<&V>, a0: &V, a1: &V, f: fn(&V, &V) -> u64) -> BagFrame {
+    let own = match bag { None => true, Some(b) if !truthy(b) => true, Some(V::Obj(o)) => Rc::strong_count(rec) == 1 && Rc::strong_count(o) == 1, Some(_) => false };
+    let own = own && !TRACE.with(|t| t.get()) && !reads_tracked();
+    BAG_SEEN.with(|s| s.borrow_mut().push(BagF { own, mask: std::cell::Cell::new(None), a0, a1, f }));
+    BagFrame
+}
+/// a frame whose record is general (no typed record to ask): every key counts as seen
+pub fn bag_enter_seen() -> BagFrame { BAG_SEEN.with(|s| s.borrow_mut().push(BagF { own: false, mask: std::cell::Cell::new(None), a0: std::ptr::null(), a1: std::ptr::null(), f: never })); BagFrame }
+pub fn bag_seen(bit: u32) -> bool {
+    let (own, mask, a0, a1, f) = match BAG_SEEN.with(|s| s.borrow().last().map(|t| (t.own, t.mask.get(), t.a0, t.a1, t.f))) { Some(x) => x, None => return true };
+    if !own { return true; }
+    let m = match mask { Some(m) => m, None => {
+        // SAFETY: a0/a1 point at the frame's arguments, which outlive its guard (see bag_enter)
+        let m = f(unsafe { &*a0 }, unsafe { &*a1 });
+        BAG_SEEN.with(|s| if let Some(t) = s.borrow().last() { t.mask.set(Some(m)); });
+        m } };
+    m >> bit & 1 != 0
+}
+/// what a frame's test knows of its first argument's keys: None when it can't tell (not a data-library map, a record,
+/// or reads being tracked), so every key may be there; else the map's held-slot bits, if it has its prepared form
+pub fn bag_held_of(first: &V) -> Option<Option<(u128, u8)>> {
+    if !matches!(first, V::Host(_)) || reads_tracked() || crate::adapters::immutable::reads_active_any() { return None; }
+    let c = crate::adapters::immutable::coll_ready(first)?;
+    if c.kind == crate::adapters::immutable::Kind::Record { return None; }
+    Some(crate::adapters::immutable::held_and_known(c))
+}
+fn keys_held(h: &Option<Option<(u128, u8)>>, first: &V, keys: &[(u8, &str)], all: bool) -> bool {
+    let Some(held) = h else { return true };
+    let has = |&(i, k): &(u8, &str)| match held { Some((b, known)) if i != 255 && i < *known => b & (1u128 << i) != 0, _ => crate::adapters::im_has(first, &s_shared(k), "").map_or(true, |x| truthy(&x)) };
+    if all { keys.iter().all(has) } else { keys.iter().any(has) }
+}
+/// whether a collection may hold every one of these keys (slot, text): false only when one is known to be absent
+pub fn may_hold_all(h: &Option<Option<(u128, u8)>>, first: &V, keys: &[(u8, &str)]) -> bool { keys_held(h, first, keys, true) }
+/// whether a collection may hold one of these keys (a member's guard keys)
+pub fn may_hold_any(h: &Option<Option<(u128, u8)>>, first: &V, keys: &[(u8, &str)]) -> bool { keys_held(h, first, keys, false) }
+
+// written from docs/process/reuse-judge.dmn (reuse_place_judge) by convert/src/steps/writers/rust-js/reuse-judge.mjs
+const JUDGE_REST: [[bool; 33]; 16] = [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]];
+fn judge_rest(reused: bool, window_none: bool, hits_cost_more: bool, windows: u32, life_cost_more: bool) -> bool {
+    JUDGE_REST[reused as usize | (window_none as usize) << 1 | (hits_cost_more as usize) << 2 | (life_cost_more as usize) << 3][(windows as usize).min(32)]
 }

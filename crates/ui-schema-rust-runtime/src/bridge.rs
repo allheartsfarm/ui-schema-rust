@@ -361,7 +361,17 @@ pub fn to_json(v: &V) -> J {
                 let mut es = vec![("r".into(), J::Num(r as f64)), ("name".into(), J::Str(name))];
                 // a function that reads this: the host calls it with its this ("this:<n>")
                 if matches!(other, Func::Proc { method: true, .. }) { es.push(("m".into(), J::Bool(true))); }
-                if let Some(ps) = fn_props(v) { es.push(("p".into(), J::Arr(ps.iter().map(|(k, x)| J::Arr(vec![J::Str(k.clone()), to_json(x)])).collect()))); }
+                // its own properties, once per crossing: a function its own properties lead back to (F.prototype.constructor
+                // is F) crosses by its number alone the second time
+                thread_local! { static FN_CROSSING: RefCell<Vec<usize>> = RefCell::new(vec![]); }
+                if !FN_CROSSING.with(|c| c.borrow().contains(&a)) {
+                    if let Some(ps) = fn_props(v) {
+                        FN_CROSSING.with(|c| c.borrow_mut().push(a));
+                        let p = J::Arr(ps.iter().map(|(k, x)| J::Arr(vec![J::Str(k.clone()), to_json(x)])).collect());
+                        FN_CROSSING.with(|c| c.borrow_mut().retain(|x| *x != a));
+                        es.push(("p".into(), p));
+                    }
+                }
                 // an adapter's class (the page window's MouseEvent, Document ...): the host makes it a real class, new
                 // through __page_new, its prototype the one that class's live values have (pc: it and what it extends)
                 if let Some(c) = crate::adapters::live_ctor(v) { es.push(("pc".into(), J::Arr(crate::adapters::live_chain(&c).into_iter().map(J::Str).collect()))); }
@@ -488,6 +498,9 @@ fn call_json_inner(target: &str, args: &str) -> R {
     let args = match parse_json(args) { Ok(J::Arr(xs)) => xs.iter().map(from_json).collect::<Vec<_>>(), Ok(_) => vec![], Err(e) => return Err(error("SyntaxError", &e)) };
     if let Ok(id) = target.parse::<usize>() { let f = OURS.with(|o| o.borrow().get(id).cloned().unwrap_or(V::Undef)); return call(&f, &args); }
     // a function of ours that reads this, called by the host with its this first
+    // new f(...) on the host, f a Rust function reading this (an ES5 constructor): the instance made here, its prototype
+    // f.prototype, so it crosses live with its methods
+    if let Some(Ok(id)) = target.strip_prefix("newfn:").map(|t| t.parse::<usize>()) { let f = OURS.with(|o| o.borrow().get(id).cloned().unwrap_or(V::Undef)); return crate::adapters::js::construct_function(&f, &args); }
     if let Some(Ok(id)) = target.strip_prefix("this:").map(|t| t.parse::<usize>()) { let f = OURS.with(|o| o.borrow().get(id).cloned().unwrap_or(V::Undef)); return call_this(&f, &arg(&args, 0), args.get(1..).unwrap_or(&[])); }
     // new <class>(...args) from the JavaScript face
     // render:egui(type, props): the AccessKit rows of one egui frame drawing the element (ui-egui builds)

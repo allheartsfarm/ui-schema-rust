@@ -15,8 +15,8 @@ use std::rc::Rc;
 /// be shown at once, each with its own state (as several React roots); dropping a form unmounts it alone.
 pub struct Form {
     root: V,
-    values: Rc<RefCell<Value>>,
-    validity: Rc<RefCell<Value>>,
+    values: Rc<RefCell<Heard>>,
+    validity: Rc<RefCell<Heard>>,
     // room kept above the form for its first field's raised label, decided on its first draw (see show)
     label_room: Option<f32>,
 }
@@ -46,13 +46,15 @@ impl Form {
     }
     /// A form from a screen value `{schema, data?, showValidity?, look?, validators?}` (the shape of the demo's screen files); `look: "bootstrap"` draws it with ds-bootstrap's binding and Bootstrap's look, Material UI's otherwise.
     pub fn from_screen(screen: &Value) -> Result<Form> {
-        let values = Rc::new(RefCell::new(Value::null()));
+        // the store's values and validity as the store keeps them (Immutable, shared with the store): plain JSON is made
+        // from them only when asked for, once per new value, not on every render
+        let values = Rc::new(RefCell::new(Heard::default()));
         let seen = values.clone();
-        let on_store = rt::native(move |args: &[V]| { *seen.borrow_mut() = Value(rt::arg(args, 0)); Ok(V::Undef) });
-        let validity = Rc::new(RefCell::new(Value::null()));
+        let on_store = rt::native(move |args: &[V]| { seen.borrow_mut().hear(rt::arg(args, 0)); Ok(V::Undef) });
+        let validity = Rc::new(RefCell::new(Heard::default()));
         let heard = validity.clone();
-        let on_validity = rt::native(move |args: &[V]| { *heard.borrow_mut() = Value(rt::arg(args, 0)); Ok(V::Undef) });
-        let props = rt::obj(vec![("screen", screen.0.clone()), ("onStore", on_store), ("onValidity", on_validity)]);
+        let on_validity = rt::native(move |args: &[V]| { heard.borrow_mut().hear(rt::arg(args, 0)); Ok(V::Undef) });
+        let props = rt::obj(vec![("screen", screen.0.clone()), ("onStoreRaw", on_store), ("onValidityRaw", on_validity)]);
         let component = rt::export_value(crate::model::p_ao_screen_host_src_index_Screen, "Screen", "ao_screen_host_src_index_Screen");
         let root = crate::support::run(|| adapters::react::element(&[component, props]))?.0;
         Ok(Form { root, values, validity, label_room: None })
@@ -69,24 +71,46 @@ impl Form {
         crate::support::run(move || adapters::egui::draw(ui, &root).map(|_| V::Undef)).map(|_| ())
     }
     /// The form's values now, as plain JSON values.
-    pub fn values(&self) -> Value { self.values.borrow().clone() }
+    pub fn values(&self) -> Value { self.values.borrow_mut().plain() }
     /// The form's validity now, as UI Schema's store keeps it: per field (by its keys) `__valid` and `errors`, plain JSON.
-    pub fn validity(&self) -> Value { self.validity.borrow().clone() }
+    pub fn validity(&self) -> Value { self.validity.borrow_mut().plain() }
     /// Whether every field is valid now: no node of [`Form::validity`] has `valid: false` (the root's own `valid`
     /// stays `true` while a child is invalid, so the whole tree is read).
-    pub fn is_valid(&self) -> bool { !walk_invalid(&self.validity.borrow().0) }
+    pub fn is_valid(&self) -> bool { !walk_invalid(&self.validity().0) }
     /// Every validation error now, field by field in the schema's order: where it is (`path`, and
     /// [`FieldError::pointer`] as a JSON Pointer), the validator's error name (`"min-length"`, `"required"`, ...: the
     /// keys ds-material's messages are looked up by) and its `context` (such as `{"min": 3}`).
     pub fn errors(&self) -> Vec<FieldError> {
         let mut out = Vec::new();
-        collect_errors(&self.validity.borrow().0, &mut Vec::new(), &mut out);
+        collect_errors(&self.validity().0, &mut Vec::new(), &mut out);
         out
     }
     /// The errors of one field (by its path), empty when it is valid.
     pub fn errors_at<K: Into<Key>>(&self, path: impl IntoIterator<Item = K>) -> Vec<FieldError> {
         let want: Vec<Key> = path.into_iter().map(Into::into).collect();
         self.errors().into_iter().filter(|e| e.path == want).collect()
+    }
+}
+
+/// a value the form's host hands over after every render (the store's values or validity, as the store keeps them) and
+/// its plain JSON, made when first asked for and kept until the host hands over another value
+#[derive(Default)]
+struct Heard { raw: Option<V>, plain: Option<Value> }
+impl Heard {
+    fn hear(&mut self, v: V) {
+        if self.raw.as_ref().is_some_and(|r| rt::strict_eq(r, &v)) { return; }
+        self.raw = Some(v); self.plain = None;
+    }
+    /// as the JavaScript host reads it: `v && v.toJS ? v.toJS() : v ?? null`
+    fn plain(&mut self) -> Value {
+        if let Some(p) = &self.plain { return p.clone(); }
+        let v = self.raw.clone().unwrap_or(V::Null);
+        let p = crate::support::run(move || {
+            if rt::truthy(&v) && rt::truthy(&rt::member_lit(&v, "toJS")?) { rt::method_call(&v, &rt::s("toJS"), &[], false, false, "v.toJS") }
+            else if matches!(v, V::Undef) { Ok(V::Null) } else { Ok(v) }
+        }).unwrap_or_else(|_| Value::null());
+        self.plain = Some(p.clone());
+        p
     }
 }
 

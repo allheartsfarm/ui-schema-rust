@@ -356,6 +356,37 @@ impl Host for SetV { fn kind(&self) -> &'static str { "JsSet" } fn as_any(&self)
 /// a parsed URL (the WHATWG URL standard's parts UI Schema reads)
 pub struct UrlV { pub protocol: String, pub host: String, pub hostname: String, pub port: String, pub pathname: String, pub search: String, pub hash: String, pub special: bool, pub opaque: bool }
 impl Host for UrlV { fn kind(&self) -> &'static str { "URL" } fn as_any(&self) -> &dyn std::any::Any { self } }
+/// encodeURI / encodeURIComponent: each code point outside the kept set as its UTF-8 bytes, %XX each; a lone surrogate
+/// throws URIError
+pub fn uri_encode(t: &V, keep: &str) -> R {
+    let us: Vec<u16> = to_str(t)?.encode_utf16().collect();
+    let mut out = String::new(); let mut i = 0;
+    while i < us.len() {
+        let u = us[i];
+        let c = if (0xD800..0xDC00).contains(&u) { if i + 1 < us.len() && (0xDC00..0xE000).contains(&us[i + 1]) { i += 1; 0x10000 + (((u as u32) - 0xD800) << 10) + ((us[i] as u32) - 0xDC00) } else { return Err(error("URIError", "URI malformed")); } } else if (0xDC00..0xE000).contains(&u) { return Err(error("URIError", "URI malformed")); } else { u as u32 };
+        let ch = char::from_u32(c).unwrap();
+        if ch.is_ascii_alphanumeric() || "-_.!~*'()".contains(ch) || keep.contains(ch) { out.push(ch); } else { let mut b = [0u8; 4]; for x in ch.encode_utf8(&mut b).bytes() { out.push_str(&format!("%{:02X}", x)); } }
+        i += 1;
+    }
+    Ok(s(&out))
+}
+/// decodeURI / decodeURIComponent: %XX runs read as UTF-8; an escape that decodes to a reserved character stays as written
+/// (decodeURI's set); malformed escapes or UTF-8 throw URIError
+pub fn uri_decode(t: &V, reserved: &str) -> R {
+    let t = to_str(t)?; let b = t.as_bytes(); let mut out: Vec<u8> = Vec::with_capacity(b.len()); let mut i = 0;
+    let hex = |i: usize| -> Option<u8> { if i + 2 < b.len() && b[i] == b'%' { u8::from_str_radix(std::str::from_utf8(&b[i + 1..i + 3]).ok()?, 16).ok() } else { None } };
+    let bad = || error("URIError", "URI malformed");
+    while i < b.len() {
+        if b[i] != b'%' { out.push(b[i]); i += 1; continue; }
+        let x = hex(i).ok_or_else(bad)?;
+        if x < 0x80 { if reserved.contains(x as char) { out.extend_from_slice(&b[i..i + 3]); } else { out.push(x); } i += 3; continue; }
+        let n = if x & 0xE0 == 0xC0 { 2 } else if x & 0xF0 == 0xE0 { 3 } else if x & 0xF8 == 0xF0 { 4 } else { return Err(bad()); };
+        let mut bytes = vec![x]; let mut j = i + 3;
+        for _ in 1..n { let y = hex(j).ok_or_else(bad)?; if y & 0xC0 != 0x80 { return Err(bad()); } bytes.push(y); j += 3; }
+        let st = std::str::from_utf8(&bytes).map_err(|_| bad())?; out.extend_from_slice(st.as_bytes()); i = j;
+    }
+    String::from_utf8(out).map(|x| s(&x)).map_err(|_| bad())
+}
 /// a regular expression (ECMAScript semantics through regress), with lastIndex for the g and y flags
 pub struct WeakV { pub map: bool, pub entries: RefCell<Vec<(V, V)>> }
 impl Host for WeakV { fn kind(&self) -> &'static str { if self.map { "JsWeakMap" } else { "JsWeakSet" } } fn as_any(&self) -> &dyn std::any::Any { self } }
@@ -437,6 +468,8 @@ fn url_href(u: &UrlV) -> String { if u.opaque { format!("{}{}{}{}", u.protocol, 
 
 thread_local! { static REGEX_CACHE: RefCell<std::collections::HashMap<(String, String), Rc<regress::Regex>>> = RefCell::new(std::collections::HashMap::new()); }
 /// a pattern compiled once per source and flags (pattern checks run the same few patterns many times)
+/// a RegExp value's pattern source (its flags don't change how split cuts), or None for any other value
+pub fn regexp_source(v: &V) -> Option<String> { host_of::<RegExpV>(v).map(|r| r.source.clone()) }
 fn regex_of(r: &RegExpV) -> Result<Rc<regress::Regex>, V> {
     let key = (r.source.clone(), r.flags.clone());
     if let Some(re) = REGEX_CACHE.with(|c| c.borrow().get(&key).cloned()) { return Ok(re); }
@@ -747,6 +780,10 @@ pub fn port_globals(id: &str, args: &[V]) -> Option<R> {
         "Number.isSafeInteger" => Ok(V::Bool(matches!(a(0), V::Num(x) if x.is_finite() && x.fract() == 0.0 && x.abs() <= 9007199254740991.0))),
         "Number.parseFloat" | "parseFloat" => to_str(&a(0)).map(|t| n(parse_float_prefix(&t))),
         "Number.parseInt" | "parseInt" => (|| { let t = to_str(&a(0))?; let r = match a(1) { V::Undef => 0.0, x => to_num(&x)? }; Ok(n(parse_int_prefix(&t, r))) })(),
+        "encodeURIComponent" => uri_encode(&a(0), ""),
+        "encodeURI" => uri_encode(&a(0), ";/?:@&=+$,#"),
+        "decodeURIComponent" => uri_decode(&a(0), ""),
+        "decodeURI" => uri_decode(&a(0), ";/?:@&=+$,#"),
         "new.Map" => { let m = crate::rt::tracked_host(Rc::new(MapV { entries: crate::rt::Marked::new(vec![]), idx: KeyIndex::default() })); match iterate(&a(0)) { Ok(Some(es)) => { for e in es { let (k, x) = (member(&e, &n(0.0)), member(&e, &n(1.0))); match (k, x) { (Ok(k), Ok(x)) => { let _ = method_of(&m, "set", &[k, x], ""); } (Err(e), _) | (_, Err(e)) => return Some(Err(e)) } } Ok(m) } Ok(None) if matches!(a(0), V::Undef | V::Null) => Ok(m), Ok(None) => Err(not_iterable(&a(0), &V::Undef)), Err(e) => Err(e) } }
         // new Array(n): n empty places; new Array(a, b ...): those items
         "new.Array" | "Array" => match (args.len(), a(0)) {

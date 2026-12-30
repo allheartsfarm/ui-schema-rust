@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.6.0: typing and redrawing much faster, closing the 1,000-field gap (beta)
+
+Still a plain translation of UI Schema. `Form` and the translated packages' APIs are unchanged. The breaking changes
+are in the runtime crate's internal parts (the cycle collector's calls and the `Class` struct); UPGRADING.md lists
+each one.
+
+- **Typing is faster, at every form size.** A form now draws its screen straight into egui, and a key press redraws
+  only the fields whose values or checks changed (UI Schema's own rules decide what a field reads). On a 200-field
+  form a typing frame takes 3.1 ms against 0.5.0's 5.0 (the original JavaScript 8.5); on a 1,000-field form 13.3 ms
+  against 43.9 (JavaScript 27.2), which closes 0.5.0's known gap. Each key does about 19% less work on a plain form
+  and 37% less on a form with rules, with every frame drawn the same.
+- **Checks are faster.** A chain of edits takes 5.7 ms against 6.4 (0.5.0's extra 8% is gone), a new schema's first
+  check 22.8 ms against 24.2, a whole form's check 16.4 ms against 18.0.
+- **Memory is collected when the app is idle.** The reference-cycle collector now works in small young collections and
+  a full one that waits for a moment with no input, so a key press or click never pays for it. A host with no idle
+  moment still stays bounded.
+- **Smaller app.** A stripped form app is 21.6 MB against 23.6. Peak memory on a 1,000-field form is about 10% higher
+  (129 MB against 117); at 200 fields it is slightly lower.
+- **Fixed: an accessor set on an object itself was skipped.** Since 0.5.0, reading a property that a class defines as a
+  getter ignored a getter put on the instance itself with `Object.defineProperty` (as test spies do) and ran the class's
+  getter instead. The instance's own accessor wins again, as in JavaScript.
+- **Fixed: a list row added again after a delete wasn't drawn.** In 0.5.0, adding a row to an empty list, deleting it
+  and adding another left the new row undrawn. It is drawn now.
+- **Known issue: a custom widget that compares two whole lists with `equals()` may not redraw** when the list changes.
+  UI Schema's own lists draw correctly. It is fixed in the next version.
+- **Each release is now checked in a real browser.** Before publishing, a web form built from these crates is typed into,
+  clicked, scrolled and has a popup opened in Chromium, and the release stops on any page error.
+
+The timings above come from one machine in one session, on the build of the redraw change that this release includes.
+
 ## 0.5.0: faster whole-form checks; iPad typing fixes (beta)
 
 Still a plain translation of UI Schema. `Form` and the translated packages' APIs are unchanged. The breaking changes

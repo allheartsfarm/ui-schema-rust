@@ -3,7 +3,7 @@
 #![allow(unused_mut, unused_variables, unused_assignments, unreachable_code, non_snake_case, dead_code, unused_parens, unused_braces)]
 //! @name= "@ui-schema/ao-screen-host"
 //! @language= "typescript"
-//! @package= {"name":"@ui-schema/ao-screen-host","version":"0.0.0","licence":"MIT","notice":"MIT: see LICENSE in the original","source":"packages/ao-screen-host/src","manifest":{"main":"./index.cjs","module":"./esm/index.js","dependencies":{"@ui-schema/ao-screen-host-cm":"*","@ui-schema/ao-screen-host-color":"*","@ui-schema/ao-test-helpers":"*","@ui-schema/demo-server":"*","@ui-schema/demo-web":"*","@ui-schema/dictionary":"*","@ui-schema/docs":"*","@ui-schema/ds-bootstrap":"*","@ui-schema/ds-material":"*","@ui-schema/json-pointer":"*","@ui-schema/json-schema":"*","@ui-schema/kit-codemirror":"*","@ui-schema/kit-dnd":"*","@ui-schema/material-code":"*","@ui-schema/material-color":"*","@ui-schema/material-colorful":"*","@ui-schema/material-dnd":"*","@ui-schema/material-pickers":"*","@ui-schema/pro":"*","@ui-schema/react":"*","@ui-schema/ui-schema":"*"},"peerDependencies":{"react":"*"},"license":"MIT"}}
+//! @package= {"name":"@ui-schema/ao-screen-host","version":"0.0.0","licence":"MIT","notice":"MIT: see LICENSE in the original","source":"packages/ao-screen-host/src","manifest":{"main":"./index.cjs","module":"./esm/index.js","dependencies":{"@ui-schema/ao-screen-host-cm":"*","@ui-schema/ao-screen-host-color":"*","@ui-schema/ao-test-helpers":"*","@ui-schema/demo-server":"*","@ui-schema/demo-web":"*","@ui-schema/dictionary":"*","@ui-schema/docs":"*","@ui-schema/ds-bootstrap":"*","@ui-schema/ds-material":"*","@ui-schema/json-pointer":"*","@ui-schema/json-schema":"*","@ui-schema/kit-codemirror":"*","@ui-schema/kit-dnd":"*","@ui-schema/material-code":"*","@ui-schema/material-color":"*","@ui-schema/material-colorful":"*","@ui-schema/material-dnd":"*","@ui-schema/material-pickers":"*","@ui-schema/pro":"*","@ui-schema/react":"*","@ui-schema/ui-schema":"*"},"peerDependencies":{"react":"*"},"license":"MIT"},"notices":{"LICENSE":"MIT License\n\nCopyright (c) 2025 Michael Becker <michael@bemit.codes> (https://bemit.codes)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"}}
 //! @reexports {"module":"packages/ds-material/src/GridItemPlugin/index.ts","from":"packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx","names":"*"}
 //! @reexports {"module":"packages/ds-material/src/GroupRenderer/index.ts","from":"packages/ds-material/src/GroupRenderer/GroupRenderer.tsx","names":"*"}
 //! @reexports {"module":"packages/ds-material/src/Binding/Components/index.ts","from":"packages/ds-material/src/Binding/Components/Components.ts","names":"*"}
@@ -964,15 +964,15 @@
 //! @loads {"module":"packages/ui-schema/src/SchemaResource/Canonical.ts","from":"packages/json-pointer/src/toPointer/index.ts"}
 //! @loads {"module":"packages/ui-schema/src/SchemaResource/walkBranch.ts","from":"packages/ui-schema/src/SchemaResource/Canonical.ts"}
 //! @loads {"module":"packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.ts","from":"packages/json-pointer/src/unescapePointer/index.ts"}
-//! @exports {"name":"Screen","module":"packages/ao-screen-host/src/index.tsx","process":"ao_screen_host_src_index_Screen","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:109#Screen","types":"export declare function Screen({ screen, onStore, onValidity }: {\n    onStore: any;\n    onValidity: any;\n    screen: any;\n}): import(\"react/jsx-runtime\").JSX.Element;"}
-//! @exports {"name":"__package_dictionary","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_dictionary_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:155#__package_dictionary","types":"export declare const __package_dictionary: any[];"}
-//! @exports {"name":"__package_engine","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_engine_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:211#__package_engine","types":"export declare const __package_engine: any[];"}
-//! @exports {"name":"__package_ds_material","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_ds_material_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:264#__package_ds_material","types":"export declare const __package_ds_material: any[];"}
-//! @exports {"name":"__package_pro","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_pro_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:266#__package_pro","types":"export declare const __package_pro: any[];"}
-//! @exports {"name":"__package_kit_dnd","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_kit_dnd_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:277#__package_kit_dnd","types":"export declare const __package_kit_dnd: any[];"}
-//! @exports {"name":"__package_material_pickers","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_material_pickers_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:281#__package_material_pickers","types":"export declare const __package_material_pickers: any[];"}
-//! @exports {"name":"__package_material_dnd","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_material_dnd_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:295#__package_material_dnd","types":"export declare const __package_material_dnd: any[];"}
-//! @exports {"name":"__package_ds_bootstrap","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_ds_bootstrap_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:312#__package_ds_bootstrap","types":"export declare const __package_ds_bootstrap: any[];"}
+//! @exports {"name":"Screen","module":"packages/ao-screen-host/src/index.tsx","process":"ao_screen_host_src_index_Screen","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:109#Screen","types":"export declare function Screen({ screen, onStore, onValidity, onStoreRaw, onValidityRaw }: {\n    onStore: any;\n    onStoreRaw: any;\n    onValidity: any;\n    onValidityRaw: any;\n    screen: any;\n}): import(\"react/jsx-runtime\").JSX.Element;"}
+//! @exports {"name":"__package_dictionary","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_dictionary_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:159#__package_dictionary","types":"export declare const __package_dictionary: any[];"}
+//! @exports {"name":"__package_engine","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_engine_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:215#__package_engine","types":"export declare const __package_engine: any[];"}
+//! @exports {"name":"__package_ds_material","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_ds_material_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:268#__package_ds_material","types":"export declare const __package_ds_material: any[];"}
+//! @exports {"name":"__package_pro","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_pro_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:270#__package_pro","types":"export declare const __package_pro: any[];"}
+//! @exports {"name":"__package_kit_dnd","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_kit_dnd_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:281#__package_kit_dnd","types":"export declare const __package_kit_dnd: any[];"}
+//! @exports {"name":"__package_material_pickers","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_material_pickers_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:285#__package_material_pickers","types":"export declare const __package_material_pickers: any[];"}
+//! @exports {"name":"__package_material_dnd","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_material_dnd_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:299#__package_material_dnd","types":"export declare const __package_material_dnd: any[];"}
+//! @exports {"name":"__package_ds_bootstrap","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_ds_bootstrap_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:316#__package_ds_bootstrap","types":"export declare const __package_ds_bootstrap: any[];"}
 //! @classes {"id":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary","name":"WidgetEngineErrorBoundary","module":"packages/react/src/WidgetEngine/WidgetEngineErrorBoundary.tsx","extends":"react.Component","init":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_init","params":[],"methods":{"componentDidCatch":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_componentDidCatch","render":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_render"},"statics":{"getDerivedStateFromError":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_static_getDerivedStateFromError"}}
 //! @classes {"id":"resolveRef_SchemaRefPending","name":"SchemaRefPending","module":"packages/react/src/ReferencingHandler/resolveRef.ts","extends":"js.Error","init":"resolveRef_SchemaRefPending_init","params":[],"methods":{}}
 //! @classes {"id":"UIStorePro_UIStorePro","name":"UIStorePro","module":"packages/pro/src/UIStorePro/UIStorePro.ts","extends":"UIStorePro_UIStoreProRecord_value","init":"UIStorePro_UIStorePro_init","params":[],"methods":{}}
@@ -1010,10 +1010,10 @@
 //! @ports {"id":"js.iteratorClose","kind":"call","out":"unknown","sites":["packages/ao-screen-host/src/index.tsx:114","packages/react/src/UIApi/UIApi.tsx:143","packages/react/src/Utils/useDebounceValue/useDebounceValue.ts:26","packages/react/src/ValidityReporter/ValidityReporter.tsx:6","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:38","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:39","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:36","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:111","packages/pro/src/UIStorePro/UIStorePro.ts:106","packages/kit-dnd/src/useDraggable/useDraggable.ts:48","packages/kit-dnd/src/useDraggable/useDraggable.ts:51","packages/kit-dnd/src/useDraggable/useDraggable.ts:83","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:27","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:26","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:23","packages/ui-schema/src/SchemaResource/walkBranch.ts:103","packages/ui-schema/src/SchemaResource/walkBranch.ts:118","packages/ui-schema/src/SchemaResource/walkBranch.ts:147","packages/ui-schema/src/SchemaResource/walkBranch.ts:163","packages/ui-schema/src/SchemaResource/walkBranch.ts:180","packages/ui-schema/src/SchemaResource/walkBranch.ts:208","packages/ui-schema/src/SchemaResource/walkBranch.ts:226","packages/json-schema/src/Validator/Validator.ts:234"]}
 //! @ports {"id":"react.useMemo","kind":"call","out":"unknown","sites":["packages/ao-screen-host/src/index.tsx:119","packages/ao-screen-host/src/index.tsx:123","packages/react/src/UIMeta/UIMeta.tsx:65","packages/react/src/UIStore/UIStoreProvider.tsx:36","packages/react/src/SchemaResourceProvider/SchemaResourceProvider.tsx:30","packages/react/src/UIApi/UIApi.tsx:166","packages/react/src/UIStore/UIStoreProvider.tsx:23","packages/react/src/UIStoreActions/UIStoreActionsProvider.tsx:19","packages/react/src/WidgetEngine/NextPlugin.tsx:47","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:59","packages/react/src/CombiningHandler/useSchemaCombine.ts:47","packages/react/src/ReferencingHandler/useSchemaRef.ts:21","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:37","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:45","packages/ds-material/src/Grid/Grid.tsx:65","packages/ds-material/src/Widgets/TextField/TextField.tsx:164","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:156","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:58","packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx:23","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:26","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:34","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:26","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:34","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:27","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:35","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:46","packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx:36","packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:22","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:36","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:32","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:48","packages/ao-screen-host/src/index.tsx:65","packages/react/src/DependentHandler/DependentHandler.tsx:18","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:11","packages/material-dnd/src/injectBlock/injectBlock.tsx:25"]}
 //! @ports {"id":"react.useCallback","kind":"call","out":"function","sites":["packages/ao-screen-host/src/index.tsx:120","packages/react/src/UIApi/UIApi.tsx:145","packages/react/src/Utils/useDebounceValue/useDebounceValue.ts:43","packages/react/src/Utils/useDebounceValue/useDebounceValue.ts:49","packages/react/src/ReferencingHandler/useSchemaNetworkRef.ts:34","packages/react/src/ReferencingHandler/useSchemaNetworkRef.ts:48","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:44","packages/pro/src/UIStorePro/UIStorePro.ts:108","packages/pro/src/UIStorePro/UIStorePro.ts:169","packages/pro/src/UIStorePro/UIStorePro.ts:176","packages/pro/src/UIStorePro/UIStorePro.ts:183","packages/kit-dnd/src/useOnIntent/useOnIntent.ts:29","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:77"]}
-//! @ports {"id":"framework.element","kind":"call","out":"host","sites":["packages/ao-screen-host/src/index.tsx:129","packages/ao-screen-host/src/index.tsx:128","packages/ao-screen-host/src/index.tsx:127","packages/ao-screen-host/src/index.tsx:134","packages/ao-screen-host/src/index.tsx:133","packages/ao-screen-host/src/index.tsx:132","packages/ao-screen-host/src/index.tsx:138","packages/react/src/UIMeta/UIMeta.tsx:76","packages/react/src/UIStore/UIStoreProvider.tsx:40","packages/react/src/UIStore/UIStoreProvider.tsx:39","packages/react/src/UIStore/UIStoreProvider.tsx:37","packages/ds-bootstrap/src/GridContainer/GridContainer.tsx:15","packages/react/src/WidgetEngine/WidgetEngine.tsx:142","packages/react/src/WidgetEngine/WidgetEngine.tsx:169","packages/react/src/WidgetEngine/WidgetEngine.tsx:181","packages/ao-screen-host/src/index.tsx:106","packages/ds-material/src/GridContainer/GridContainer.tsx:17","packages/react/src/NoWidget/NoWidget.tsx:4","packages/react/src/SchemaResourceProvider/SchemaResourceProvider.tsx:42","packages/react/src/Translate/Translate.tsx:30","packages/react/src/Translate/Translate.tsx:38","packages/react/src/TranslateTitle/TranslateTitle.tsx:18","packages/react/src/UIApi/UIApi.tsx:171","packages/react/src/UIStore/UIStoreProvider.tsx:24","packages/react/src/UIStoreActions/UIStoreActionsProvider.tsx:21","packages/react/src/ValidityReporter/ValidityReporter.tsx:49","packages/react/src/WidgetEngine/NextPlugin.tsx:113","packages/react/src/WidgetEngine/WidgetEngineErrorBoundary.tsx:27","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:106","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:116","packages/react/src/CombiningHandler/CombiningHandler.tsx:12","packages/react/src/ConditionalHandler/ConditionalHandler.tsx:19","packages/react/src/DefaultHandler/DefaultHandler.tsx:55","packages/react/src/DependentHandler/DependentHandler.tsx:70","packages/react/src/DependentHandler/DependentHandler.tsx:76","packages/react/src/InjectSplitSchemaPlugin/InjectSplitSchemaPlugin.tsx:39","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:39","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:27","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:30","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:29","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:32","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:42","packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:86","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:34","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:31","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:30","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:95","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:77","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:73","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:103","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:72","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:152","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:71","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:61","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:35","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:33","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:54","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:55","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:49","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:63","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:64","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:58","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:76","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:77","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:67","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:89","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:90","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:81","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:47","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:73","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:77","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:87","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:112","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:76","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:75","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:71","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:160","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:159","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:51","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:54","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:49","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:28","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:120","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:119","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:66","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:48","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:65","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:64","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:63","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:69","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:72","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:90","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:53","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:58","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:42","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:65","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:40","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:55","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:54","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:66","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:64","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:79","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:78","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:88","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:87","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:52","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:51","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:95","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:33","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:36","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:31","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:18","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:16","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:35","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:36","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:21","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:45","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:40","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:62","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:63","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:49","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:19","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:37","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:50","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:45","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:52","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:60","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:61","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:65","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:64","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:59","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:43","packages/ds-material/src/Component/ListButton/ListButton.tsx:40","packages/ds-material/src/Component/ListButton/ListButton.tsx:39","packages/ds-material/src/Component/ListButton/ListButton.tsx:34","packages/ds-material/src/Component/ListButton/ListButton.tsx:51","packages/ds-material/src/Component/ListButton/ListButton.tsx:46","packages/ds-material/src/Component/ListButton/ListButton.tsx:32","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:28","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:27","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:41","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:35","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:31","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:39","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:37","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:29","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:17","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:22","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:16","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:9","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:10","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:11","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:12","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:8","packages/ds-material/src/Grid/Grid.tsx:38","packages/ds-material/src/Grid/Grid.tsx:72","packages/ds-material/src/Grid/Grid.tsx:75","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:132","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:115","packages/ds-material/src/Widgets/Card/Card.tsx:25","packages/ds-material/src/Widgets/Card/Card.tsx:20","packages/ds-material/src/Widgets/Card/Card.tsx:30","packages/ds-material/src/Widgets/Card/Card.tsx:28","packages/ds-material/src/Widgets/Card/Card.tsx:18","packages/ds-material/src/Widgets/Card/Card.tsx:13","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:31","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:30","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:39","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:33","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:23","packages/ds-material/src/Widgets/GenericList/GenericList.tsx:31","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:27","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:22","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:31","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:11","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:246","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:32","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:80","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:68","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:82","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:65","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:115","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:117","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:114","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:125","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:124","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:133","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:109","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:35","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:37","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:34","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:44","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:76","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:29","packages/ds-material/src/Widgets/Select/Select.tsx:38","packages/ds-material/src/Widgets/Select/Select.tsx:46","packages/ds-material/src/Widgets/Select/Select.tsx:39","packages/ds-material/src/Widgets/Select/Select.tsx:86","packages/ds-material/src/Widgets/Select/Select.tsx:32","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:44","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:50","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:45","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:97","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:38","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:29","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:28","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:32","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:72","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:27","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:38","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:37","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:59","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:60","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:46","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:36","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:101","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:100","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:106","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:105","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:116","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:114","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:149","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:133","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:156","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:131","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:90","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:175","packages/ds-material/src/Widgets/Table/Table.tsx:13","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:15","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:14","packages/ds-material/src/Widgets/TextField/TextField.tsx:74","packages/ds-material/src/Widgets/TextField/TextField.tsx:73","packages/ds-material/src/Widgets/TextField/TextField.tsx:82","packages/ds-material/src/Widgets/TextField/TextField.tsx:83","packages/ds-material/src/Widgets/TextField/TextField.tsx:81","packages/ds-material/src/Widgets/TextField/TextField.tsx:139","packages/ds-material/src/Widgets/TextField/TextField.tsx:80","packages/ds-material/src/Widgets/TextField/TextField.tsx:146","packages/ds-material/src/Widgets/TextField/TextField.tsx:174","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:98","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:97","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:147","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:100","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:155","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:96","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:163","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:179","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:66","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:65","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:74","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:75","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:73","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:126","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:72","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:138","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:166","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:31","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:40","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:49","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:33","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:45","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:46","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:43","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:49","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:32","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:31","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:36","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:63","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:46","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:67","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:35","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:97","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:109","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:115","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:107","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:123","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:96","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:36","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:54","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:57","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:55","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:61","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:35","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:34","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:74","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:84","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:41","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:65","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:68","packages/ds-material/src/GroupRenderer/GroupRenderer.tsx:17","packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx:30","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:46","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:45","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:46","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:45","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:47","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:46","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:61","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:56","packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx:42","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:18","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:13","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:12","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:11","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:46","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:41","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:49","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:61","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:57","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:79","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:80","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:75","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:73","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:40","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:41","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:36","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:44","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:56","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:52","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:74","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:75","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:70","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:68","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:34","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:45","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:40","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:48","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:72","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:73","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:60","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:58","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:38","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:91","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:85","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:109","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:94","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:124","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:112","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:74","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:62","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:88","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:81","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:111","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:106","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:114","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:91","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:129","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:117","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:67","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:56","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:21","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:20","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:46","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:50","packages/ds-bootstrap/src/Component/Required/Required.tsx:3","packages/ds-bootstrap/src/Grid/Grid.tsx:47","packages/ds-bootstrap/src/Grid/Grid.tsx:51","packages/ds-bootstrap/src/Grid/Grid.tsx:50","packages/ds-bootstrap/src/Grid/Grid.tsx:31","packages/ds-bootstrap/src/Grid/Grid.tsx:39","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:26","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:46","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:47","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:45","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:49","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:25","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:91","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:92","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:90","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:94","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:107","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:89","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:59","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:60","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:58","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:84","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:57","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:30","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:31","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:29","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:33","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:68","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:28","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:52","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:53","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:51","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:55","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:78","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:50","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:93","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:83","packages/ao-screen-host/src/index.tsx:66","packages/ao-screen-host/src/index.tsx:70","packages/ao-screen-host/src/index.tsx:71","packages/ao-screen-host/src/index.tsx:72","packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx:35","packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx:52","packages/react/src/UIStore/extractValidity.tsx:17","packages/react/src/UIStore/extractValue.tsx:15","packages/react/src/WidgetEngine/NextPlugin.tsx:77","packages/react/src/DependentHandler/DependentHandler.tsx:56","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:26","packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:26","packages/react/src/SchemaPluginsAdapter/SchemaPluginsAdapter.tsx:21","packages/ds-material/src/BaseComponents/Table/TableContext.tsx:17","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:39","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:46","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:38","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:37","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:91","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:69","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:84","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:83","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:99","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:76","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:74","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:68","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:40","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:46","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:51","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:55","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:64","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:63","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:50","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:70","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:69","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:76","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:83","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:67","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:45","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:117","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:103","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:102","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:107","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:188","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:189","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:174","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:106","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:194","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:101","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:49","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:66","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:46","packages/ds-material/src/Widgets/Select/Select.tsx:76","packages/ds-material/src/Widgets/Select/Select.tsx:70","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:86","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:87","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:80","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:36","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:34","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:51","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:49","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:64","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:70","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:62","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:48","packages/material-dnd/src/DndListRenderer/DndListRenderer.tsx:67","packages/material-dnd/src/injectBlock/injectBlock.tsx:35","packages/ds-bootstrap/src/Binding/Components/Components.tsx:8","packages/ds-bootstrap/src/Binding/Components/Components.tsx:9","packages/ds-bootstrap/src/Binding/Components/Components.tsx:10","packages/ds-bootstrap/src/Binding/Components/Components.tsx:7","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:31","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:41","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:35","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:75","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:63","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:55","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:34","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:35","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:33","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:37","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:73","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:32","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:23","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:24","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:22","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:60","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:59","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:26","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:74","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:21","packages/react/src/UIMeta/UIMeta.tsx:48","packages/ao-screen-host/src/index.tsx:94","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:50","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:49","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:38","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:34","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:24","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:15","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:14","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:21","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:20","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:47","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:65","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:41","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:16","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:34","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:13","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:62","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:35","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:32","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:44","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:43","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:28","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:84","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:64","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:38","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:33","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:15","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:24","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:14","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:33","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:31"]}
-//! @ports {"id":"@mui/x-date-pickers/LocalizationProvider.value.LocalizationProvider","kind":"value","out":"function","sites":["packages/ao-screen-host/src/index.tsx:138"]}
+//! @ports {"id":"framework.element","kind":"call","out":"host","sites":["packages/ao-screen-host/src/index.tsx:133","packages/ao-screen-host/src/index.tsx:132","packages/ao-screen-host/src/index.tsx:131","packages/ao-screen-host/src/index.tsx:138","packages/ao-screen-host/src/index.tsx:137","packages/ao-screen-host/src/index.tsx:136","packages/ao-screen-host/src/index.tsx:142","packages/react/src/UIMeta/UIMeta.tsx:76","packages/react/src/UIStore/UIStoreProvider.tsx:40","packages/react/src/UIStore/UIStoreProvider.tsx:39","packages/react/src/UIStore/UIStoreProvider.tsx:37","packages/ds-bootstrap/src/GridContainer/GridContainer.tsx:15","packages/react/src/WidgetEngine/WidgetEngine.tsx:142","packages/react/src/WidgetEngine/WidgetEngine.tsx:169","packages/react/src/WidgetEngine/WidgetEngine.tsx:181","packages/ao-screen-host/src/index.tsx:106","packages/ds-material/src/GridContainer/GridContainer.tsx:17","packages/react/src/NoWidget/NoWidget.tsx:4","packages/react/src/SchemaResourceProvider/SchemaResourceProvider.tsx:42","packages/react/src/Translate/Translate.tsx:30","packages/react/src/Translate/Translate.tsx:38","packages/react/src/TranslateTitle/TranslateTitle.tsx:18","packages/react/src/UIApi/UIApi.tsx:171","packages/react/src/UIStore/UIStoreProvider.tsx:24","packages/react/src/UIStoreActions/UIStoreActionsProvider.tsx:21","packages/react/src/ValidityReporter/ValidityReporter.tsx:49","packages/react/src/WidgetEngine/NextPlugin.tsx:113","packages/react/src/WidgetEngine/WidgetEngineErrorBoundary.tsx:27","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:106","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:116","packages/react/src/CombiningHandler/CombiningHandler.tsx:12","packages/react/src/ConditionalHandler/ConditionalHandler.tsx:19","packages/react/src/DefaultHandler/DefaultHandler.tsx:55","packages/react/src/DependentHandler/DependentHandler.tsx:70","packages/react/src/DependentHandler/DependentHandler.tsx:76","packages/react/src/InjectSplitSchemaPlugin/InjectSplitSchemaPlugin.tsx:39","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:39","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:27","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:30","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:29","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:32","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:42","packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:86","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:34","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:31","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:30","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:95","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:77","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:73","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:103","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:72","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:152","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:71","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:61","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:35","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:33","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:54","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:55","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:49","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:63","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:64","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:58","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:76","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:77","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:67","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:89","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:90","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:81","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:47","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:73","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:77","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:87","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:112","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:76","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:75","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:71","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:160","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:159","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:51","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:54","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:49","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:28","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:120","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:119","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:66","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:48","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:65","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:64","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:63","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:69","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:72","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:90","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:53","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:58","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:42","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:65","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:40","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:55","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:54","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:66","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:64","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:79","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:78","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:88","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:87","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:52","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:51","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:95","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:33","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:36","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:31","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:18","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:16","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:35","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:36","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:21","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:45","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:40","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:62","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:63","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:49","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:19","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:37","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:50","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:45","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:52","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:60","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:61","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:65","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:64","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:59","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:43","packages/ds-material/src/Component/ListButton/ListButton.tsx:40","packages/ds-material/src/Component/ListButton/ListButton.tsx:39","packages/ds-material/src/Component/ListButton/ListButton.tsx:34","packages/ds-material/src/Component/ListButton/ListButton.tsx:51","packages/ds-material/src/Component/ListButton/ListButton.tsx:46","packages/ds-material/src/Component/ListButton/ListButton.tsx:32","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:28","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:27","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:41","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:35","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:31","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:39","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:37","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:29","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:17","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:22","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:16","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:9","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:10","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:11","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:12","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:8","packages/ds-material/src/Grid/Grid.tsx:38","packages/ds-material/src/Grid/Grid.tsx:72","packages/ds-material/src/Grid/Grid.tsx:75","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:132","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:115","packages/ds-material/src/Widgets/Card/Card.tsx:25","packages/ds-material/src/Widgets/Card/Card.tsx:20","packages/ds-material/src/Widgets/Card/Card.tsx:30","packages/ds-material/src/Widgets/Card/Card.tsx:28","packages/ds-material/src/Widgets/Card/Card.tsx:18","packages/ds-material/src/Widgets/Card/Card.tsx:13","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:31","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:30","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:39","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:33","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:23","packages/ds-material/src/Widgets/GenericList/GenericList.tsx:31","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:27","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:22","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:31","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:11","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:246","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:32","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:80","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:68","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:82","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:65","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:115","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:117","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:114","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:125","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:124","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:133","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:109","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:35","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:37","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:34","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:44","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:76","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:29","packages/ds-material/src/Widgets/Select/Select.tsx:38","packages/ds-material/src/Widgets/Select/Select.tsx:46","packages/ds-material/src/Widgets/Select/Select.tsx:39","packages/ds-material/src/Widgets/Select/Select.tsx:86","packages/ds-material/src/Widgets/Select/Select.tsx:32","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:44","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:50","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:45","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:97","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:38","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:29","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:28","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:32","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:72","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:27","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:38","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:37","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:59","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:60","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:46","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:36","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:101","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:100","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:106","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:105","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:116","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:114","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:149","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:133","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:156","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:131","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:90","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:175","packages/ds-material/src/Widgets/Table/Table.tsx:13","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:15","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:14","packages/ds-material/src/Widgets/TextField/TextField.tsx:74","packages/ds-material/src/Widgets/TextField/TextField.tsx:73","packages/ds-material/src/Widgets/TextField/TextField.tsx:82","packages/ds-material/src/Widgets/TextField/TextField.tsx:83","packages/ds-material/src/Widgets/TextField/TextField.tsx:81","packages/ds-material/src/Widgets/TextField/TextField.tsx:139","packages/ds-material/src/Widgets/TextField/TextField.tsx:80","packages/ds-material/src/Widgets/TextField/TextField.tsx:146","packages/ds-material/src/Widgets/TextField/TextField.tsx:174","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:98","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:97","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:147","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:100","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:155","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:96","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:163","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:179","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:66","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:65","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:74","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:75","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:73","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:126","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:72","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:138","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:166","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:31","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:40","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:49","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:33","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:45","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:46","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:43","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:49","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:32","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:31","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:36","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:63","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:46","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:67","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:35","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:97","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:109","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:115","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:107","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:123","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:96","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:36","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:54","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:57","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:55","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:61","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:35","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:34","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:74","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:84","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:41","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:65","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:68","packages/ds-material/src/GroupRenderer/GroupRenderer.tsx:17","packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx:30","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:46","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:45","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:46","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:45","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:47","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:46","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:61","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:56","packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx:42","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:18","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:13","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:12","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:11","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:46","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:41","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:49","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:61","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:57","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:79","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:80","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:75","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:73","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:40","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:41","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:36","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:44","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:56","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:52","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:74","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:75","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:70","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:68","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:34","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:45","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:40","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:48","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:72","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:73","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:60","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:58","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:38","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:91","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:85","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:109","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:94","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:124","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:112","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:74","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:62","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:88","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:81","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:111","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:106","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:114","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:91","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:129","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:117","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:67","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:56","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:21","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:20","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:46","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:50","packages/ds-bootstrap/src/Component/Required/Required.tsx:3","packages/ds-bootstrap/src/Grid/Grid.tsx:47","packages/ds-bootstrap/src/Grid/Grid.tsx:51","packages/ds-bootstrap/src/Grid/Grid.tsx:50","packages/ds-bootstrap/src/Grid/Grid.tsx:31","packages/ds-bootstrap/src/Grid/Grid.tsx:39","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:26","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:46","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:47","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:45","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:49","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:25","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:91","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:92","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:90","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:94","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:107","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:89","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:59","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:60","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:58","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:84","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:57","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:30","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:31","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:29","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:33","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:68","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:28","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:52","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:53","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:51","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:55","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:78","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:50","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:93","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:83","packages/ao-screen-host/src/index.tsx:66","packages/ao-screen-host/src/index.tsx:70","packages/ao-screen-host/src/index.tsx:71","packages/ao-screen-host/src/index.tsx:72","packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx:35","packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx:52","packages/react/src/UIStore/extractValidity.tsx:17","packages/react/src/UIStore/extractValue.tsx:15","packages/react/src/WidgetEngine/NextPlugin.tsx:77","packages/react/src/DependentHandler/DependentHandler.tsx:56","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:26","packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:26","packages/react/src/SchemaPluginsAdapter/SchemaPluginsAdapter.tsx:21","packages/ds-material/src/BaseComponents/Table/TableContext.tsx:17","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:39","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:46","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:38","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:37","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:91","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:69","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:84","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:83","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:99","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:76","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:74","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:68","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:40","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:46","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:51","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:55","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:64","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:63","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:50","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:70","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:69","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:76","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:83","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:67","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:45","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:117","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:103","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:102","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:107","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:188","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:189","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:174","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:106","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:194","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:101","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:49","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:66","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:46","packages/ds-material/src/Widgets/Select/Select.tsx:76","packages/ds-material/src/Widgets/Select/Select.tsx:70","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:86","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:87","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:80","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:36","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:34","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:51","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:49","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:64","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:70","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:62","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:48","packages/material-dnd/src/DndListRenderer/DndListRenderer.tsx:67","packages/material-dnd/src/injectBlock/injectBlock.tsx:35","packages/ds-bootstrap/src/Binding/Components/Components.tsx:8","packages/ds-bootstrap/src/Binding/Components/Components.tsx:9","packages/ds-bootstrap/src/Binding/Components/Components.tsx:10","packages/ds-bootstrap/src/Binding/Components/Components.tsx:7","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:31","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:41","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:35","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:75","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:63","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:55","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:34","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:35","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:33","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:37","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:73","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:32","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:23","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:24","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:22","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:60","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:59","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:26","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:74","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:21","packages/react/src/UIMeta/UIMeta.tsx:48","packages/ao-screen-host/src/index.tsx:94","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:50","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:49","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:38","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:34","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:24","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:15","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:14","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:21","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:20","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:47","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:65","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:41","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:16","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:34","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:13","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:62","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:35","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:32","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:44","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:43","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:28","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:84","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:64","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:38","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:33","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:15","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:24","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:14","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:33","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:31"]}
+//! @ports {"id":"@mui/x-date-pickers/LocalizationProvider.value.LocalizationProvider","kind":"value","out":"function","sites":["packages/ao-screen-host/src/index.tsx:142"]}
 //! @ports {"id":"react.value.Component","kind":"value","out":"function","sites":["packages/react/src/WidgetEngine/WidgetEngineErrorBoundary.tsx:6"]}
-//! @ports {"id":"js.globalNamed","kind":"call","out":"unknown","sites":["packages/ao-screen-host/src/index.tsx:211","packages/ao-screen-host/src/index.tsx:264","packages/ao-screen-host/src/index.tsx:312"]}
+//! @ports {"id":"js.globalNamed","kind":"call","out":"unknown","sites":["packages/ao-screen-host/src/index.tsx:215","packages/ao-screen-host/src/index.tsx:268","packages/ao-screen-host/src/index.tsx:316"]}
 //! @ports {"id":"js.items","kind":"iterate","out":"list","sites":["packages/ao-screen-host/src/index.tsx:123","packages/react/src/UIStore/UIStore.ts:125","packages/react/src/UIStore/UIStoreProvider.tsx:23","packages/react/src/ReferencingHandler/schemaRefUtils.ts:24","packages/react/src/ReferencingHandler/schemaRefUtils.ts:29","packages/react/src/ReferencingHandler/schemaRefUtils.ts:37","packages/react/src/ReferencingHandler/schemaRefUtils.ts:39","packages/react/src/ReferencingHandler/schemaRefUtils.ts:51","packages/react/src/ReferencingHandler/schemaRefUtils.ts:53","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:40","packages/ao-screen-host/src/index.tsx:86","packages/json-schema/src/Validator/Validator.ts:148","packages/json-schema/src/Validator/Validator.ts:161","packages/json-schema/src/StandardValidators/StandardValidators.ts:36","packages/json-schema/src/StandardValidators/StandardValidators.ts:41","packages/json-schema/src/StandardValidators/StandardValidators.ts:58","packages/json-schema/src/StandardValidators/StandardValidators.ts:70","packages/json-schema/src/StandardValidators/StandardValidators.ts:95","packages/json-schema/src/StandardValidators/StandardValidators.ts:104","packages/json-schema/src/StandardValidators/StandardValidators.ts:118","packages/json-schema/src/StandardValidators/StandardValidators.ts:134","packages/json-schema/src/StandardValidators/StandardValidators.ts:147","packages/json-schema/src/StandardValidators/StandardValidators.ts:161","packages/json-schema/src/StandardValidators/StandardValidators.ts:327","packages/json-schema/src/StandardValidators/StandardValidators.ts:344","packages/json-schema/src/StandardValidators/StandardValidators.ts:349","packages/json-schema/src/StandardValidators/StandardValidators.ts:359","packages/json-schema/src/StandardValidators/StandardValidators.ts:364","packages/json-schema/src/StandardValidators/StandardValidators.ts:376","packages/json-schema/src/StandardValidators/StandardValidators.ts:386","packages/json-schema/src/StandardValidators/StandardValidators.ts:391","packages/json-schema/src/StandardValidators/StandardValidators.ts:415","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:396","packages/json-schema/src/StandardValidators/StandardValidators.ts:239","packages/json-schema/src/StandardValidators/StandardValidators.ts:250","packages/json-schema/src/StandardValidators/StandardValidators.ts:260","packages/json-schema/src/StandardValidators/StandardValidators.ts:479","packages/json-schema/src/StandardValidators/StandardValidators.ts:486","packages/ui-schema/src/SchemaResource/Canonical.ts:168","packages/ui-schema/src/SchemaResource/Canonical.ts:203","packages/ui-schema/src/SchemaResource/SchemaResource.ts:163","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:50","packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts:29","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:185","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:189","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:206","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:207","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:208","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:242","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:253","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:67","packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts:23","packages/json-schema/src/StandardValidators/StandardValidators.ts:495","packages/pro/src/UIStorePro/UIStorePro.ts:154","packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts:44","packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts:69","packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts:70","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:100","packages/ui-schema/src/SchemaResource/walkBranch.ts:22","packages/ui-schema/src/SchemaResource/walkBranch.ts:23"]}
 //! @ports {"id":"js.objectRest","kind":"call","out":"unknown","sites":["packages/react/src/UIMeta/UIMeta.tsx:53","packages/react/src/UIStore/UIStoreProvider.tsx:33","packages/react/src/WidgetEngine/WidgetEngine.tsx:94","packages/react/src/WidgetEngine/WidgetEngine.tsx:105","packages/ds-material/src/GridContainer/GridContainer.tsx:12","packages/react/src/UIStore/UIStoreProvider.tsx:20","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:37","packages/react/src/CombiningHandler/CombiningHandler.tsx:9","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:17","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:15","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:17","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:36","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:22","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:24","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:154","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:39","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:107","packages/ds-material/src/Widgets/GenericList/GenericList.tsx:18","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:202","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:172","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:9","packages/ds-material/src/Widgets/TextField/TextField.tsx:145","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:162","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:135","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:29","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:38","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:47","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:71","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:24","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:23","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:27","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:92","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:82","packages/ao-screen-host/src/index.tsx:64","packages/react/src/DependentHandler/DependentHandler.tsx:12","packages/react/src/SchemaPluginsAdapter/SchemaPluginsAdapter.tsx:9","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:27","packages/react/src/UIMeta/UIMeta.tsx:48","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:22"]}
 //! @ports {"id":"immutable.List","kind":"call","out":"host","sites":["packages/react/src/WidgetEngine/WidgetEngine.tsx:112","packages/react/src/WidgetEngine/WidgetEngine.tsx:117","packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts:25","packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts:51","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:20","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:23","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:37","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:42","packages/react/src/TranslateTitle/TranslateTitle.tsx:21","packages/react/src/UIStore/UIStore.ts:109","packages/react/src/UIStore/UIStore.ts:164","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:36","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:25","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:33","packages/pro/src/UIStorePro/UIStorePro.ts:38","packages/pro/src/UIStorePro/UIStorePro.ts:52","packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts:8","packages/ui-schema/src/createMap/createMap.ts:69","packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts:15","packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts:40","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:13","packages/react/src/storeScopeUpdater/scopeUpdaterValues.ts:17","packages/react/src/ReferencingHandler/parseRefs.ts:181","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:102","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:106","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:34","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:28","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:38","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:74","packages/ds-material/src/Widgets/Table/Table.tsx:10","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:54","packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts:7","packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts:26","packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts:38","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:77","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:78","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:53","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:30","packages/react/src/storeUpdater/storeUpdater.ts:83","packages/react/src/storeUpdater/storeUpdater.ts:96","packages/react/src/storeUpdater/storeUpdater.ts:102","packages/react/src/storeUpdater/storeUpdater.ts:134","packages/react/src/storeUpdater/storeUpdater.ts:156","packages/kit-dnd/src/useDraggable/useDraggable.ts:99","packages/kit-dnd/src/useDraggable/useDraggable.ts:102","packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:118","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:68","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:60","packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts:52","packages/json-schema/src/Validators/ValueValidator/valueValidatorConst.ts:10","packages/json-schema/src/Validators/ValueValidator/valueValidatorEnum.ts:9","packages/json-schema/src/Validators/ValueValidator/valueValidatorEnum.ts:14","packages/react/src/DependentHandler/DependentHandler.tsx:44","packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.ts:12","packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.ts:19","packages/ui-schema/src/getFields/getFields.ts:109","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:167","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:182","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:60","packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:166","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:50","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:67","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:109","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:247","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:265","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:309","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:310","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:314","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:326","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:327","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:331","packages/react/src/storeUpdater/storeUpdater.ts:121","packages/react/src/storeUpdater/storeUpdater.ts:140","packages/react/src/storeUpdater/storeUpdater.ts:164","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:55","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:240","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:280","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:75","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:202","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:222","packages/ui-schema/src/getFields/getFields.ts:458"]}
@@ -1191,6 +1191,8 @@
 //! @ports {"id":"react-dnd.isDragging","kind":"method","out":"unknown","sites":["packages/kit-dnd/src/useDraggable/useDraggable.ts:87"]}
 //! @ports {"id":"react-dnd.canDrag","kind":"method","out":"unknown","sites":["packages/kit-dnd/src/useDraggable/useDraggable.ts:88"]}
 //! @ports {"id":"react-dnd.getItem","kind":"method","out":"unknown","sites":["packages/kit-dnd/src/useDraggable/useDraggable.ts:95"]}
+//! @ports {"id":"js.new.Date","kind":"new","out":"host","sites":["packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:256"]}
+//! @ports {"id":"js.getTime","kind":"method","out":"unknown","sites":["packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:256"]}
 //! @ports {"id":"js.Symbol","kind":"call","out":"unknown","sites":["packages/json-schema/src/Validator/Validator.ts:69"]}
 //! @ports {"id":"js.set","kind":"method","out":"host","sites":["packages/json-schema/src/Validator/Validator.ts:69"]}
 //! @ports {"id":"js.values","kind":"method","out":"unknown","sites":["packages/json-schema/src/Validator/Validator.ts:72"]}
@@ -1220,7 +1222,6 @@
 //! @ports {"id":"js.global.Math","kind":"value","out":"unknown","sites":["TimeClock/ClockNumber.js:82","TimeClock/ClockNumber.js:84","TimeClock/ClockNumber.js:85","modern/TimeClock/ClockNumber.js:82","modern/TimeClock/ClockNumber.js:84","modern/TimeClock/ClockNumber.js:85","TimeClock/shared.js:17","modern/TimeClock/shared.js:17","node/TimeClock/ClockNumber.js:90","node/TimeClock/ClockNumber.js:92","node/TimeClock/ClockNumber.js:93","node/TimeClock/shared.js:19","node/TimeClock/shared.js:23","TimeClock/shared.js:13","modern/TimeClock/shared.js:13"],"library":"js"}
 //! @ports {"id":"js.global.navigator","kind":"value","out":"unknown","sites":["internals/hooks/useField/useField.utils.js:511","modern/internals/hooks/useField/useField.utils.js:511","node/internals/hooks/useDefaultReduceAnimations.js:12","node/internals/hooks/useField/useField.utils.js:536","internals/hooks/useDefaultReduceAnimations.js:5","modern/internals/hooks/useDefaultReduceAnimations.js:5"],"library":"js"}
 //! @ports {"id":"js.global.document","kind":"value","out":"unknown","sites":["internals/hooks/useField/useFieldV6TextField.js:319","internals/utils/utils.js:25","internals/utils/utils.js:44","modern/internals/hooks/useField/useFieldV6TextField.js:319","modern/internals/utils/utils.js:25","modern/internals/utils/utils.js:44","internals/components/PickersPopper.js:233","internals/components/PickersPopper.js:244","internals/hooks/useField/useFieldV6TextField.js:301","internals/hooks/useField/useFieldV7TextField.js:207","modern/internals/components/PickersPopper.js:233","modern/internals/components/PickersPopper.js:244","modern/internals/hooks/useField/useFieldV6TextField.js:301","modern/internals/hooks/useField/useFieldV7TextField.js:207","node/internals/hooks/useField/useFieldV6TextField.js:328","node/internals/utils/utils.js:35","node/internals/utils/utils.js:55","internals/components/PickersPopper.js:235","internals/components/PickersPopper.js:77","internals/components/PickersPopper.js:78","internals/hooks/useField/useFieldV6TextField.js:91","internals/hooks/useField/useFieldV6TextField.js:104","internals/hooks/useField/useFieldV6TextField.js:135","internals/hooks/useField/useFieldV6TextField.js:142","internals/hooks/useField/useFieldV7TextField.js:51","internals/hooks/useField/useFieldV7TextField.js:67","internals/hooks/useField/useFieldV7TextField.js:88","internals/hooks/useField/useFieldV7TextField.js:114","internals/hooks/useField/useFieldV7TextField.js:141","internals/hooks/useField/useFieldV7TextField.js:218","modern/internals/components/PickersPopper.js:235","modern/internals/components/PickersPopper.js:77","modern/internals/components/PickersPopper.js:78","modern/internals/hooks/useField/useFieldV6TextField.js:91","modern/internals/hooks/useField/useFieldV6TextField.js:104","modern/internals/hooks/useField/useFieldV6TextField.js:135","modern/internals/hooks/useField/useFieldV6TextField.js:142","modern/internals/hooks/useField/useFieldV7TextField.js:51","modern/internals/hooks/useField/useFieldV7TextField.js:67","modern/internals/hooks/useField/useFieldV7TextField.js:88","modern/internals/hooks/useField/useFieldV7TextField.js:114","modern/internals/hooks/useField/useFieldV7TextField.js:141","modern/internals/hooks/useField/useFieldV7TextField.js:218","node/internals/components/PickersPopper.js:241","node/internals/components/PickersPopper.js:252","node/internals/components/PickersPopper.js:85","node/internals/components/PickersPopper.js:86","node/internals/hooks/useField/useFieldV6TextField.js:310","node/internals/hooks/useField/useFieldV7TextField.js:215","internals/components/PickersPopper.js:80","internals/components/PickersPopper.js:81","internals/hooks/useField/useFieldV6TextField.js:112","modern/internals/components/PickersPopper.js:80","modern/internals/components/PickersPopper.js:81","modern/internals/hooks/useField/useFieldV6TextField.js:112","node/internals/components/PickersPopper.js:243","node/internals/components/PickersPopper.js:88","node/internals/components/PickersPopper.js:89","node/internals/hooks/useField/useFieldV6TextField.js:100","node/internals/hooks/useField/useFieldV6TextField.js:113","node/internals/hooks/useField/useFieldV6TextField.js:144","node/internals/hooks/useField/useFieldV6TextField.js:151","node/internals/hooks/useField/useFieldV7TextField.js:59","node/internals/hooks/useField/useFieldV7TextField.js:75","node/internals/hooks/useField/useFieldV7TextField.js:96","node/internals/hooks/useField/useFieldV7TextField.js:122","node/internals/hooks/useField/useFieldV7TextField.js:149","node/internals/hooks/useField/useFieldV7TextField.js:226","node/internals/hooks/useField/useFieldV6TextField.js:121"],"library":"js"}
-//! @ports {"id":"js.new.Date","kind":"new","out":"host","sites":["AdapterDateFnsBase/AdapterDateFnsBase.js:240","AdapterDateFnsBase/AdapterDateFnsBase.js:242","AdapterDayjs/AdapterDayjs.js:288","AdapterLuxon/AdapterLuxon.js:202","AdapterMoment/AdapterMoment.js:213","modern/AdapterDateFnsBase/AdapterDateFnsBase.js:240","modern/AdapterDateFnsBase/AdapterDateFnsBase.js:242","modern/AdapterDayjs/AdapterDayjs.js:288","modern/AdapterLuxon/AdapterLuxon.js:202","modern/AdapterMoment/AdapterMoment.js:213","node/AdapterDateFnsBase/AdapterDateFnsBase.js:247","node/AdapterDateFnsBase/AdapterDateFnsBase.js:249","node/AdapterDayjs/AdapterDayjs.js:296","node/AdapterLuxon/AdapterLuxon.js:210","node/AdapterMoment/AdapterMoment.js:221"],"library":"js"}
 //! @ports {"id":"js.Math.floor","kind":"call","out":"number","sites":["AdapterDateFns/AdapterDateFns.js:257","AdapterDateFnsJalali/AdapterDateFnsJalali.js:301","AdapterDateFnsJalaliV3/AdapterDateFnsJalaliV3.js:308","AdapterDateFnsV3/AdapterDateFnsV3.js:265","AdapterDayjs/AdapterDayjs.js:522","AdapterMoment/AdapterMoment.js:436","TimeClock/shared.js:21","modern/AdapterDateFns/AdapterDateFns.js:257","modern/AdapterDateFnsJalali/AdapterDateFnsJalali.js:301","modern/AdapterDateFnsJalaliV3/AdapterDateFnsJalaliV3.js:308","modern/AdapterDateFnsV3/AdapterDateFnsV3.js:265","modern/AdapterDayjs/AdapterDayjs.js:522","modern/AdapterMoment/AdapterMoment.js:436","modern/TimeClock/shared.js:21","node/TimeClock/shared.js:27","node/AdapterDateFns/AdapterDateFns.js:266","node/AdapterDateFnsJalali/AdapterDateFnsJalali.js:310","node/AdapterDateFnsJalaliV3/AdapterDateFnsJalaliV3.js:316","node/AdapterDateFnsV3/AdapterDateFnsV3.js:273","node/AdapterDayjs/AdapterDayjs.js:530","node/AdapterMoment/AdapterMoment.js:444"],"library":"js"}
 //! @ports {"id":"js.global.Intl","kind":"value","out":"unknown","sites":["AdapterLuxon/AdapterLuxon.js:232","AdapterLuxon/AdapterLuxon.js:235","modern/AdapterLuxon/AdapterLuxon.js:232","modern/AdapterLuxon/AdapterLuxon.js:235","node/AdapterLuxon/AdapterLuxon.js:240","node/AdapterLuxon/AdapterLuxon.js:243"],"library":"js"}
 //! @ports {"id":"js.Math.sqrt","kind":"call","out":"number","sites":["TimeClock/shared.js:23","modern/TimeClock/shared.js:23","node/TimeClock/shared.js:29"],"library":"js"}
@@ -1464,13 +1465,13 @@
 //! @inits {"module":"@mui/x-date-pickers/validation/validateDateTime.js","process":"validation_validateDateTime_top_level","joined":true}
 //! @inits {"module":"@mui/x-date-pickers/validation/validateTime.js","process":"validation_validateTime_top_level","joined":true}
 //! @inits {"module":"@mui/x-date-pickers/validation/validateDate.js","process":"validation_validateDate_top_level","joined":true}
-//! @translatedLibraries {"name":"@mui/x-date-pickers","version":"7.29.4","licence":"MIT","dir":"/tmp/uis-b7/node_modules/@mui/x-date-pickers"}
-//! @translatedLibraries {"name":"react-dnd","version":"14.0.5","licence":"MIT","dir":"/tmp/uis-b7/node_modules/react-dnd"}
-//! @translatedLibraries {"name":"react-dnd-multi-backend","version":"7.1.3","licence":"MIT","dir":"/tmp/uis-b7/node_modules/react-dnd-multi-backend"}
-//! @translatedLibraries {"name":"rdndmb-html5-to-touch","version":"7.1.3","licence":"MIT","dir":"/tmp/uis-b7/node_modules/rdndmb-html5-to-touch"}
-//! @translatedLibraries {"name":"clsx","version":"2.1.1","licence":"MIT","dir":"/tmp/uis-b7/node_modules/clsx"}
-//! @translatedLibraries {"name":"@babel/runtime","version":"7.28.2","licence":"MIT","dir":"/tmp/uis-b7/node_modules/@babel/runtime"}
-//! @translatedLibraries {"name":"luxon","version":"3.7.1","licence":"MIT","dir":"/tmp/uis-b7/node_modules/luxon"}
+//! @translatedLibraries {"name":"@mui/x-date-pickers","version":"7.29.4","licence":"MIT"}
+//! @translatedLibraries {"name":"react-dnd","version":"14.0.5","licence":"MIT"}
+//! @translatedLibraries {"name":"react-dnd-multi-backend","version":"7.1.3","licence":"MIT"}
+//! @translatedLibraries {"name":"rdndmb-html5-to-touch","version":"7.1.3","licence":"MIT"}
+//! @translatedLibraries {"name":"clsx","version":"2.1.1","licence":"MIT"}
+//! @translatedLibraries {"name":"@babel/runtime","version":"7.28.2","licence":"MIT"}
+//! @translatedLibraries {"name":"luxon","version":"3.7.1","licence":"MIT"}
 //! @libraryClasses ["@mui/x-date-pickers/AdapterLuxon/AdapterLuxon.AdapterLuxon","AdapterLuxon_AdapterLuxon_AdapterLuxon"]
 //! @libraryClasses ["@mui/x-date-pickers/AdapterLuxon.AdapterLuxon","AdapterLuxon_AdapterLuxon_AdapterLuxon"]
 //! @libraryClasses ["luxon.DateTime","datetime_DateTime"]
@@ -1616,7 +1617,7 @@
 //! @libraryPorts ["@babel/runtime/helpers/esm/objectWithoutPropertiesLoose._objectWithoutPropertiesLoose","esm_objectWithoutPropertiesLoose__objectWithoutPropertiesLoose"]
 //! @libraryPorts ["luxon.VERSION","luxon_VERSION_value","call-value"]
 //! @libraryPorts ["luxon.value.VERSION","luxon_VERSION_value"]
-//! @effects= {"version":1,"over":"1835:a490a0bdc7d53939","world":""}
+//! @effects= {"version":1,"over":"1835:dde48889eaab78e1","layer":"proven","world":""}
 use crate::rt::*;
 use crate::adapters;
 
@@ -1782,161 +1783,6 @@ impl crate::rt::ReuseArg for R_AreaRendererAreaRendererBase_ItemAllowedTypesRefR
     fn member(&self, key: &str) -> V { self.get_dyn(key) }
 }
 // typed record R_AreaRendererAreaRendererBase_ItemAllowedTypesRefRoot }
-// typed record R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-/// the library's own record DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue (typed regions): declared keys as fields, the rest in extra
-#[derive(Clone)]
-// C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
-// read as another of the same shape) reads the fields where the callee wrote them
-#[repr(C)]
-pub struct R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-    pub f_storeKeys: Option<V>,
-    pub f_type: Option<V>,
-    pub f_itemValue: Option<V>,
-    pub extra: Vec<(std::rc::Rc<str>, V)>,
-    /// the keys in the order they were set: a declared key by its place (below 3), an extra key by 3 + its place
-    pub order: std::rc::Rc<[u16]>,
-    /// the plain object this record answers as, made the first time something general asks for it (a record is never
-    /// changed after it is made and its identity is never seen, so one object serves every asker)
-    pub view: std::cell::OnceCell<V>,
-}
-impl Default for R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-    // (the empty key order is one shared list: a record made empty allocates nothing for it)
-    fn default() -> Self { R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue { f_storeKeys: None, f_type: None, f_itemValue: None, extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() } }
-}
-impl R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-    pub const KEYS: [&'static str; 3] = ["storeKeys", "type", "itemValue"];
-    /// a fresh view of this record holds its parts once more than the record does, and nothing else holds them through
-    /// it: false when a field holds another record, whose own view (kept in that record) the caller may still reach
-    pub const LENDS: bool = true;
-    fn field_v(&self, i: usize) -> Option<V> {
-        match i {
-            0 => self.f_storeKeys.as_ref().map(|x| (*x).clone()),
-            1 => self.f_type.as_ref().map(|x| (*x).clone()),
-            2 => self.f_itemValue.as_ref().map(|x| (*x).clone()),
-            _ => None,
-        }
-    }
-    /// a key read by its text (a key the code computes, or one the types don't declare)
-    pub fn get_dyn(&self, k: &str) -> V {
-        if let Some(i) = Self::KEYS.iter().position(|x| *x == k) { return self.field_v(i).unwrap_or(V::Undef); }
-        self.extra.iter().find(|(x, _)| &**x == k).map_or(V::Undef, |(_, v)| v.clone())
-    }
-    /// answer reuse (rt::RecordWays): the fields holding a general value, with their keys
-    pub fn reuse_lists(&self, each: &mut dyn FnMut(&str, &V)) {
-        if let Some(x) = &self.f_storeKeys { each("storeKeys", x); }
-        if let Some(x) = &self.f_type { each("type", x); }
-        if let Some(x) = &self.f_itemValue { each("itemValue", x); }
-        for (k, x) in &self.extra { each(k, x); }
-    }
-    /// answer reuse: a new record like this one, each general value through `each` (keyed at this level only when
-    /// `top`), nested records copied the same way; None when a value isn't copied
-    pub fn reuse_fresh(&self, top: bool, each: &mut dyn FnMut(Option<&str>, &V) -> Option<V>) -> Option<std::rc::Rc<Self>> {
-        Some(std::rc::Rc::new(R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-            f_storeKeys: match &self.f_storeKeys { Some(x) => Some(each(if top { Some("storeKeys") } else { None }, x)?), None => None },
-            f_type: match &self.f_type { Some(x) => Some(each(if top { Some("type") } else { None }, x)?), None => None },
-            f_itemValue: match &self.f_itemValue { Some(x) => Some(each(if top { Some("itemValue") } else { None }, x)?), None => None },
-            extra: self.extra.iter().map(|(k, x)| Some((k.clone(), each(if top { Some(k) } else { None }, x)?))).collect::<Option<Vec<_>>>()?,
-            order: self.order.clone(),
-            view: Default::default(),
-        }))
-    }
-    pub const WAYS: crate::rt::RecordWays<Self> = crate::rt::RecordWays { lists: |r, e| r.reuse_lists(e), fresh: |r, e| r.reuse_fresh(true, e) };
-    pub fn set_extra(&mut self, k: &str, v: V) {
-        if let Some(i) = self.extra.iter().position(|(x, _)| &**x == k) { self.extra[i].1 = v; return; }
-        self.extra.push((crate::rt::key_text(k), v));
-        self.order = crate::rt::order_add(&self.order, &[(3 + self.extra.len() - 1) as u16]);
-    }
-    /// the record as a plain object, its keys in the order they were set (a new object each time: the model proved
-    /// its identity is never seen)
-    pub fn to_v(self: &std::rc::Rc<Self>) -> V {
-        if let Some(v) = self.view.get() { return v.clone(); }
-        let v = self.view.get_or_init(|| self.make_view()).clone();
-        crate::rt::view_back_put(&v, self.clone());
-        v
-    }
-    pub fn make_view(&self) -> V {
-        // the keys of one order are one shared list (objects of one shape share their keys, as the runtime's spreads do)
-        if self.extra.is_empty() {
-            thread_local! { static K: std::cell::RefCell<Option<(std::rc::Rc<[u16]>, Vec<u16>, std::rc::Rc<Vec<std::rc::Rc<str>>>)>> = std::cell::RefCell::new(None); }
-            let mut vals: Vec<V> = Vec::with_capacity(self.order.len()); let mut have: Vec<u16> = Vec::with_capacity(self.order.len());
-            for &c in self.order.iter() { if let Some(v) = self.field_v(c as usize) { vals.push(v); have.push(c); } }
-            let keys = K.with(|k| {
-                let mut k = k.borrow_mut();
-                if let Some((o, h, ks)) = &*k { if std::rc::Rc::ptr_eq(o, &self.order) && *h == have { return ks.clone(); } }
-                let ks: std::rc::Rc<Vec<std::rc::Rc<str>>> = std::rc::Rc::new(have.iter().map(|&c| crate::rt::lit_key(Self::KEYS[c as usize])).collect());
-                *k = Some((self.order.clone(), have.clone(), ks.clone()));
-                ks
-            });
-            return crate::rt::obj_shared(&keys, vals);
-        }
-        let mut kv: Vec<(std::rc::Rc<str>, V)> = Vec::with_capacity(self.order.len());
-        for &c in self.order.iter() {
-            let c = c as usize;
-            if c < 3 { if let Some(v) = self.field_v(c) { kv.push((crate::rt::lit_key(Self::KEYS[c]), v)); } }
-            else if let Some((k, v)) = self.extra.get(c - 3) { kv.push((k.clone(), v.clone())); }
-        }
-        crate::rt::obj_of(kv)
-    }
-    /// a plain object read as this record: None for anything else (a class instance, an object with accessors or a
-    /// prototype, a declared key holding a value of another kind), which takes the general path
-    pub fn from_v(v: &V) -> Option<std::rc::Rc<Self>> {
-        // a view this record (or one like it) made, read back: the record itself
-        if let Some(r) = crate::rt::view_back_get::<Self>(v) { return Some(r); }
-        let V::Obj(o) = v else { return None };
-        let o = o.try_borrow().ok()?;
-        if o.class.is_some() || o.proto.is_some() || o.pobj.is_some() || !o.getters.is_empty() || o.class_of.is_some() || o.proto_of.is_some() { return None; }
-        let mut r = Self::default();
-        // one key list read before: its field codes and order are kept (objects of one shape share their key list)
-        thread_local! { static LAST: std::cell::RefCell<Vec<Option<(std::rc::Rc<Vec<std::rc::Rc<str>>>, std::rc::Rc<[u16]>, std::rc::Rc<[u16]>)>>> = std::cell::RefCell::new(vec![None; 64]); }
-        let slot = |kr: &std::rc::Rc<Vec<std::rc::Rc<str>>>| (std::rc::Rc::as_ptr(kr) as usize >> 4) & 63;
-        let known = o.keys.rc().and_then(|kr| LAST.with(|l| l.borrow()[slot(kr)].as_ref().filter(|(k, _, _)| std::rc::Rc::ptr_eq(k, kr)).map(|(_, c, ord)| (c.clone(), ord.clone()))));
-        if let Some((codes, ord)) = known {
-            for (&c, x) in codes.iter().zip(&o.vals) {
-                match c {
-                    0 => { r.f_storeKeys = Some(x.clone()); }
-                    1 => { r.f_type = Some(x.clone()); }
-                    2 => { r.f_itemValue = Some(x.clone()); }
-                    _ => {}
-                }
-            }
-            r.order = ord;
-            let _ = r.view.set(v.clone());
-            let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone());
-            return Some(r);
-        }
-        let mut order: Vec<u16> = Vec::with_capacity(o.keys.len());
-        for (k, x) in o.keys.iter().zip(&o.vals) {
-            match Self::KEYS.iter().position(|y| *y == &**k) {
-                Some(0) => { r.f_storeKeys = Some(x.clone()); order.push(0); }
-                Some(1) => { r.f_type = Some(x.clone()); order.push(1); }
-                Some(2) => { r.f_itemValue = Some(x.clone()); order.push(2); }
-                _ => { r.extra.push((k.clone(), x.clone())); order.push((3 + r.extra.len() - 1) as u16); }
-            }
-        }
-        r.order = crate::rt::order_shared(order);
-        let _ = r.view.set(v.clone());
-        if r.extra.is_empty() { if let Some(kr) = o.keys.rc() { LAST.with(|l| l.borrow_mut()[slot(kr)] = Some((kr.clone(), o.keys.iter().map(|k| Self::KEYS.iter().position(|y| *y == &**k).unwrap_or(0) as u16).collect(), r.order.clone()))); } }
-        { let r = std::rc::Rc::new(r); crate::rt::view_back_put(v, r.clone()); Some(r) }
-    }
-}
-/// answer reuse reads the record in place when it is lent to a call (no view made; a location field as its parent and
-/// keys): its fields in the order the view lists them
-impl crate::rt::ReuseArg for R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue {
-    fn fields(&self, each: &mut dyn FnMut(crate::rt::Key<'_>, crate::rt::Field<'_>) -> bool) -> bool {
-        for &c in self.order.iter() {
-            let ok = match c as usize {
-                0 => match &self.f_storeKeys { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[0]), x.into()), None => true },
-                1 => match &self.f_type { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[1]), x.into()), None => true },
-                2 => match &self.f_itemValue { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[2]), x.into()), None => true },
-                c => match self.extra.get(c - 3) { Some((k, x)) => each(crate::rt::Key::Rc(k), crate::rt::Field::V(x)), None => true },
-            };
-            if !ok { return false; }
-        }
-        true
-    }
-    fn member(&self, key: &str) -> V { self.get_dyn(key) }
-}
-// typed record R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue }
 // typed record R_aoscreen_EdgeSize {
 /// the library's own record aoscreen_EdgeSize (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
@@ -2754,7 +2600,7 @@ pub fn t_calcIntentPos_calcIntentPos(bound: &[V], a_0: &std::rc::Rc<R_useOnInten
     let mut v_value_23 = crate::rt::Lv::undef();
     let mut v_value_24 = crate::rt::Lv::undef();
     if (t_options.is_none() && matches!(*g_options, V::Undef)) {
-        t_options = Some({ let mut r: R_useOnIntentuseOnIntent_ColsEdgeSize = R_useOnIntentuseOnIntent_ColsEdgeSize { f_cols: None, f_edgeSize: None, ..Default::default() }; std::rc::Rc::new(r) });
+        t_options = Some({ let mut r: R_useOnIntentuseOnIntent_ColsEdgeSize = R_useOnIntentuseOnIntent_ColsEdgeSize { f_cols: None, f_edgeSize: None, extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() }; std::rc::Rc::new(r) });
     }
     let mut v_check_1 = crate::rt::Lv::of(destructure(&(match &t_event { Some(r) => r.to_v(), None => g_event.clone() }), &crate::lit!("clientY"), &crate::lit!("event"))?);
     let mut v_clientY = crate::rt::Lv::of(((match &t_event { Some(r) => r.f_clientY.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_event, "clientY")? })));
@@ -2835,8 +2681,6 @@ pub fn t_calcIntentPos_calcIntentPos(bound: &[V], a_0: &std::rc::Rc<R_useOnInten
         let _ = put(&*v_intent, &crate::lit!("y"), member_lit(&*v_value_24, "up")?).map(|_| V::Null)?;
     }
     return Ok(v_intent.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// calcIntentPos (packages/kit-dnd/src/calcIntentPos/calcIntentPos.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/calcIntentPos/calcIntentPos.ts:21#calcIntentPos
@@ -2846,7 +2690,7 @@ pub fn t_calcIntentPos_calcIntentPos(bound: &[V], a_0: &std::rc::Rc<R_useOnInten
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["event","options"],"assumed":[],"calls":["KitDnd_DndIntents_value"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":72,"acts":false,"from":{"check_1":["event"],"part_2":["event"],"clientY":["event"],"part_3":["event"],"clientX":["event"],"part_4":["event"],"initialClientX":["event"],"part_5":["event"],"initialClientY":["event"],"part_6":["event"],"targetWidth":["event"],"part_7":["event"],"targetHeight":["event"],"part_8":["event"],"targetX":["event"],"part_9":["event"],"targetY":["event"],"check_10":["options"],"part_11":["options"],"cols":["options"],"part_12":["options"],"edgeSize":["options"],"value_13":[],"value_14":[],"intent":[],"offsetX":["event"],"offsetY":["event"],"called_15":["*","event","options"],"port_16":["*","event","options"],"port_17":["*","event","options"],"called_18":["*","event","options"],"port_19":["*","event","options"],"port_20":["*","event","options"],"value_21":["event"],"value_22":["event"],"value_23":["event"],"value_24":["event"],"@answer":[]},"leaves":[]}
 pub fn p_calcIntentPos_calcIntentPos(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_0) = R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
             let Some(a_1) = R_useOnIntentuseOnIntent_ColsEdgeSize::from_v(args.get(1).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_calcIntentPos_calcIntentPos(bound, &a_0, &a_1);
@@ -2940,8 +2784,6 @@ pub fn p_calcIntentPos_calcIntentPos(bound: &[V], args: &[V]) -> R {
         let _ = put(&*v_intent, &crate::lit!("y"), member_lit(&*v_value_24, "up")?).map(|_| V::Null)?;
     }
     return Ok(v_intent.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of calcIntentDataKeys_calcIntentDataKeys (&std::rc::Rc<R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys>) -> R (typed regions)
@@ -3001,8 +2843,6 @@ pub fn t_calcIntentDataKeys_calcIntentDataKeys(bound: &[V], a_0: &std::rc::Rc<R_
             return Ok(obj_lit(vec![("wasBeforeRelative", v_wasBeforeRelative.clone()), ("level", member_lit(&*v_value_23, "same")?), ("container", v_t_26.clone())]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// calcIntentDataKeys (packages/kit-dnd/src/calcIntentDataKeys/calcIntentDataKeys.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/calcIntentDataKeys/calcIntentDataKeys.ts:11#calcIntentDataKeys
@@ -3011,7 +2851,7 @@ pub fn t_calcIntentDataKeys_calcIntentDataKeys(bound: &[V], a_0: &std::rc::Rc<R_
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["changes called_2, which it didn't make (reverse) in duration_reverseUnits_value"],"code":["calls toRelativeLeadingKeys.last, whose code the model can't see","calls a function value"],"changes":["arg_0"],"reads":["arg_0"],"assumed":["js.global.NaN makes a new value (by its name)"],"calls":["datetime_DateTime_equals","duration_Duration_equals","interval_Interval_equals","zone_Zone_equals","fixedOffsetZone_FixedOffsetZone_equals","IANAZone_IANAZone_equals","invalidZone_InvalidZone_equals","systemZone_SystemZone_equals","locale_Locale_equals","KitDnd_DndIntents_value"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":1109,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"toIndex":["arg_0"],"part_3":["arg_0"],"toDataKeys":["arg_0"],"part_4":["arg_0"],"fromIndex":["arg_0"],"part_5":["arg_0"],"fromDataKeys":["arg_0"],"called_6":["*","arg_0"],"toRelativeLeadingKeys":["*","arg_0"],"called_7":["*","arg_0"],"toIndexRelativeFirst":["*","arg_0"],"called_9":["*","arg_0"],"called_8":["*","arg_0"],"willBeParent":["*","arg_0"],"t_12":["*","arg_0"],"called_10":["*","arg_0"],"called_11":["*","arg_0"],"wasBeforeRelative":["*","arg_0"],"value_13":["arg_0"],"@answer":["*","arg_0"],"t_15":["arg_0"],"called_14":["*","arg_0"],"called_17":["*","arg_0"],"called_16":["*","arg_0"],"called_19":["*","arg_0"],"called_18":["*","arg_0"],"willBeDirectRoot":["*","arg_0"],"value_20":["arg_0"],"called_21":["*","arg_0"],"hasSameDirectRoot":["*","arg_0"],"value_22":["*","arg_0"],"value_23":["*","arg_0"],"value_24":["*","arg_0"],"t_26":["*","arg_0"],"value_25":["*","arg_0"]},"leaves":[]}
 pub fn p_calcIntentDataKeys_calcIntentDataKeys(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_0) = R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_calcIntentDataKeys_calcIntentDataKeys(bound, &a_0);
         }
@@ -3068,28 +2908,8 @@ pub fn p_calcIntentDataKeys_calcIntentDataKeys(bound: &[V], args: &[V]) -> R {
             return Ok(obj_lit(vec![("wasBeforeRelative", v_wasBeforeRelative.clone()), ("level", member_lit(&*v_value_23, "same")?), ("container", v_t_26.clone())]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of genId_genId (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_genId_genId(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_genId_genId(bound, a_0, a_1)); }
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut v_length = arg(args, 0);
-    let mut v_prefix = arg(args, 1);
-    if matches!(v_length, V::Undef) {
-        crate::rt::put_v(&mut v_length, n(9.0_f64));
-    }
-    if matches!(v_prefix, V::Undef) {
-        crate::rt::put_v(&mut v_prefix, crate::lit!("_"));
-    }
-    return Ok(add(&(v_prefix.clone()), &(method_call(&(method_call(&(adapters::port("js.Math.random", &[], "Math.random")?), &crate::lit!("toString"), &[n(36.0_f64)], false, false, "Math.random(...).toString")?), &crate::lit!("slice"), &[n(2.0_f64), v_length.clone()], false, false, "Math.random(...).toString(...).slice")?))?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// genId (packages/kit-dnd/src/genId/genId.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/genId/genId.ts:19#genId
 /// @p defaults= ["length","prefix"]
@@ -3106,8 +2926,6 @@ pub fn p_genId_genId(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut v_prefix, crate::lit!("_"));
     }
     return Ok(add(&(v_prefix.clone()), &(method_call(&(method_call(&(adapters::port("js.Math.random", &[], "Math.random")?), &crate::lit!("toString"), &[n(36.0_f64)], false, false, "Math.random(...).toString")?), &crate::lit!("slice"), &[n(2.0_f64), v_length.clone()], false, false, "Math.random(...).toString(...).slice")?))?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// DndIntents (made once)
@@ -3129,8 +2947,6 @@ fn p_KitDnd_DndIntents_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("KitDnd_DndIntents_value"), obj_lit(vec![("switch", crate::lit!("switch")), ("same", crate::lit!("same")), ("up", crate::lit!("up")), ("down", crate::lit!("down")), ("left", crate::lit!("left")), ("right", crate::lit!("right"))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("KitDnd_DndIntents_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// KitDndProviderContext (made once)
@@ -3147,8 +2963,6 @@ pub fn p_KitDndProvider_KitDndProviderContext_value(bound: &[V], args: &[V]) -> 
         let _ = put(&v_app, &crate::lit!("KitDndProvider_KitDndProviderContext_value"), v_port_1.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("KitDndProvider_KitDndProviderContext_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of KitDndProvider_useKitDnd () -> R (typed regions)
@@ -3156,8 +2970,6 @@ pub fn p_KitDndProvider_KitDndProviderContext_value(bound: &[V], args: &[V]) -> 
 pub fn t_KitDndProvider_useKitDnd(bound: &[V]) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_KitDndProvider_useKitDnd(bound)); }
     return Ok((adapters::context_read(&[(p_KitDndProvider_KitDndProviderContext_value(&[], &[])?)]) /* state.read */?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// useKitDnd (packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx)
 /// @origin @ui-schema/kit-dnd@0.0.0/KitDndProvider/KitDndProvider.tsx:14#useKitDnd
@@ -3166,14 +2978,12 @@ pub fn t_KitDndProvider_useKitDnd(bound: &[V]) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useContext)","calls outside code (react.createContext)"],"shared":[],"code":[],"changes":[],"reads":[],"assumed":[],"calls":["KitDndProvider_KitDndProviderContext_value"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":5,"acts":false,"from":{"value_1":["*"],"port_2":["*"],"@answer":["*"]},"leaves":[]}
 pub fn p_KitDndProvider_useKitDnd(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_KitDndProvider_useKitDnd(bound);
         }
     }
     return Ok((adapters::context_read(&[(p_KitDndProvider_KitDndProviderContext_value(&[], &[])?)]) /* state.read */?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of KitDndProvider_KitDndProvider (&V) -> R (typed regions)
@@ -3187,8 +2997,6 @@ pub fn t_KitDndProvider_KitDndProvider(bound: &[V], a_0: &V) -> R {
     let mut v_scope = crate::rt::Lv::of((member_lit(v_arg_0, "scope")?));
     let mut v_ctx = crate::rt::Lv::of((adapters::derived(&[proc_value(p_KitDndProvider_KitDndProvider_lambda_156, vec![v_onMove.clone(), v_scope.clone()], ""), arr(vec![v_onMove.clone(), v_scope.clone()])]) /* state.derived */?));
     return Ok((adapters::element(member_lit(&(p_KitDndProvider_KitDndProviderContext_value(&[], &[])?), "Provider")?, &[("value", v_ctx.clone())], &[v_children.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// KitDndProvider (packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx)
 /// @origin @ui-schema/kit-dnd@0.0.0/KitDndProvider/KitDndProvider.tsx:16#KitDndProvider
@@ -3197,7 +3005,7 @@ pub fn t_KitDndProvider_KitDndProvider(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useMemo)","calls outside code (framework.element)","calls outside code (react.createContext)"],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":[],"calls":["KitDndProvider_KitDndProvider_lambda_156","KitDndProvider_KitDndProviderContext_value"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":8,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"children":["arg_0"],"part_3":["arg_0"],"onMove":["arg_0"],"part_4":["arg_0"],"scope":["arg_0"],"port_5":["*","arg_0"],"ctx":["*","arg_0"],"value_6":["*"],"port_7":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_KitDndProvider_KitDndProvider(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_KitDndProvider_KitDndProvider(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -3209,8 +3017,6 @@ pub fn p_KitDndProvider_KitDndProvider(bound: &[V], args: &[V]) -> R {
     let mut v_scope = crate::rt::Lv::of((member_lit(v_arg_0, "scope")?));
     let mut v_ctx = crate::rt::Lv::of((adapters::derived(&[proc_value(p_KitDndProvider_KitDndProvider_lambda_156, vec![v_onMove.clone(), v_scope.clone()], ""), arr(vec![v_onMove.clone(), v_scope.clone()])]) /* state.derived */?));
     return Ok((adapters::element(member_lit(&(p_KitDndProvider_KitDndProviderContext_value(&[], &[])?), "Provider")?, &[("value", v_ctx.clone())], &[v_children.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of useDraggable_useDraggable (&std::rc::Rc<R_AreaRendererAreaRendererBase_ItemAllowedTypesRefRoot>) -> R (typed regions)
@@ -3328,8 +3134,6 @@ pub fn t_useDraggable_useDraggable(bound: &[V], a_0: &std::rc::Rc<R_AreaRenderer
         crate::rt::put_v(&mut *v_port_41, adapters::port("js.iteratorClose", &[v_port_30.clone()], "")?);
     }
     return Ok(obj_lit(vec![("isOver", v_isOver.clone()), ("canDrop", v_canDrop.clone()), ("drop", v_drop.clone()), ("isDragging", v_isDragging.clone()), ("drag", v_drag.clone()), ("preview", v_preview.clone()), ("setDisableDrag", v_setDisableDrag.clone()), ("canDrag", (if (truthy(&*v_canDrag)) { not(&V::Bool(truthy(&*v_disableDrag))) } else { v_canDrag.clone() }))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// useDraggable (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:25#useDraggable
@@ -3338,7 +3142,7 @@ pub fn t_useDraggable_useDraggable(bound: &[V], a_0: &std::rc::Rc<R_AreaRenderer
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useState)","calls outside code (react-dnd.useDrop)","calls outside code (react-dnd.useDrag)","calls outside code (react.useContext)","calls outside code (react.createContext)"],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":[],"calls":["KitDndProvider_useKitDnd","useDraggable_useDraggable_lambda_157","useDraggable_useDraggable_lambda_158"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":66,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"item":["arg_0"],"part_3":["arg_0"],"allowedTypes":["arg_0"],"part_4":["arg_0"],"localScope":["arg_0"],"part_5":["arg_0"],"refRoot":["arg_0"],"port_6":["*"],"port_7":["*"],"done_8":["*"],"part_9":["*"],"port_10":["*"],"disableDrag":["*"],"part_11":["*"],"port_12":["*"],"setDisableDrag":["*"],"port_13":["*"],"r_14":["*"],"check_15":["*"],"part_16":["*"],"onMove":["*"],"part_17":["*"],"scope":["*"],"port_18":["*","arg_0"],"port_19":["*","arg_0"],"done_20":["*","arg_0"],"part_21":["*","arg_0"],"port_22":["*","arg_0"],"check_23":["*","arg_0"],"part_24":["*","arg_0"],"isOver":["*","arg_0"],"part_25":["*","arg_0"],"canDrop":["*","arg_0"],"part_26":["*","arg_0"],"port_27":["*","arg_0"],"drop":["*","arg_0"],"port_28":["*","arg_0"],"port_29":["*","arg_0"],"port_30":["*","arg_0"],"done_31":["*","arg_0"],"part_32":["*","arg_0"],"port_33":["*","arg_0"],"check_34":["*","arg_0"],"part_35":["*","arg_0"],"canDrag":["*","arg_0"],"part_36":["*","arg_0"],"isDragging":["*","arg_0"],"part_37":["*","arg_0"],"port_38":["*","arg_0"],"drag":["*","arg_0"],"part_39":["*","arg_0"],"port_40":["*","arg_0"],"preview":["*","arg_0"],"port_41":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_useDraggable_useDraggable(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_0) = R_AreaRendererAreaRendererBase_ItemAllowedTypesRefRoot::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_useDraggable_useDraggable(bound, &a_0);
         }
@@ -3453,8 +3257,6 @@ pub fn p_useDraggable_useDraggable(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_port_41, adapters::port("js.iteratorClose", &[v_port_30.clone()], "")?);
     }
     return Ok(obj_lit(vec![("isOver", v_isOver.clone()), ("canDrop", v_canDrop.clone()), ("drop", v_drop.clone()), ("isDragging", v_isDragging.clone()), ("drag", v_drag.clone()), ("preview", v_preview.clone()), ("setDisableDrag", v_setDisableDrag.clone()), ("canDrag", (if (truthy(&*v_canDrag)) { not(&V::Bool(truthy(&*v_disableDrag))) } else { v_canDrag.clone() }))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of useOnIntent_useOnIntent (&std::rc::Rc<R_aoscreen_EdgeSize>) -> R (typed regions)
@@ -3464,7 +3266,7 @@ pub fn t_useOnIntent_useOnIntent(bound: &[V], a_0: &std::rc::Rc<R_aoscreen_EdgeS
     let mut t_arg_0: Option<std::rc::Rc<R_aoscreen_EdgeSize>> = Some(a_0.clone());
     let mut g_arg_0 = crate::rt::Lv::undef();
     if (t_arg_0.is_none() && matches!(*g_arg_0, V::Undef)) {
-        t_arg_0 = Some({ let mut r: R_aoscreen_EdgeSize = R_aoscreen_EdgeSize { f_edgeSize: None, ..Default::default() }; std::rc::Rc::new(r) });
+        t_arg_0 = Some({ let mut r: R_aoscreen_EdgeSize = R_aoscreen_EdgeSize { f_edgeSize: None, extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() }; std::rc::Rc::new(r) });
     }
     let mut v_check_1 = crate::rt::Lv::of(destructure(&(match &t_arg_0 { Some(r) => r.to_v(), None => g_arg_0.clone() }), &crate::lit!("cols"), &V::Null)?);
     let mut v_cols = crate::rt::Lv::of(((match &t_arg_0 { Some(r) => r.get_dyn("cols"), None => member_lit(&*g_arg_0, "cols")? })));
@@ -3472,8 +3274,6 @@ pub fn t_useOnIntent_useOnIntent(bound: &[V], a_0: &std::rc::Rc<R_aoscreen_EdgeS
     let mut v_initialHoverClientOffset = crate::rt::Lv::of((adapters::ref_cell(&[V::Undef]) /* state.ref */?));
     let mut v_onIntent = crate::rt::Lv::of((adapters::derived_fn(&[proc_value(p_useOnIntent_useOnIntent_lambda_159, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone()], ""), arr(vec![v_cols.clone(), v_edgeSize.clone()])]) /* state.derived-function */?));
     return Ok(obj_lit(vec![("onIntent", v_onIntent.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// useOnIntent (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:21#useOnIntent
@@ -3483,7 +3283,7 @@ pub fn t_useOnIntent_useOnIntent(bound: &[V], a_0: &std::rc::Rc<R_aoscreen_EdgeS
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useRef)","calls outside code (react.useCallback)"],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":[],"calls":["useOnIntent_useOnIntent_lambda_159"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":7,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"cols":["arg_0"],"part_3":["arg_0"],"edgeSize":["arg_0"],"port_4":["*"],"initialHoverClientOffset":["*"],"port_5":["*","arg_0"],"onIntent":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_useOnIntent_useOnIntent(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_0) = R_aoscreen_EdgeSize::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_useOnIntent_useOnIntent(bound, &a_0);
         }
@@ -3498,40 +3298,14 @@ pub fn p_useOnIntent_useOnIntent(bound: &[V], args: &[V]) -> R {
     let mut v_initialHoverClientOffset = crate::rt::Lv::of((adapters::ref_cell(&[V::Undef]) /* state.ref */?));
     let mut v_onIntent = crate::rt::Lv::of((adapters::derived_fn(&[proc_value(p_useOnIntent_useOnIntent_lambda_159, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone()], ""), arr(vec![v_cols.clone(), v_edgeSize.clone()])]) /* state.derived-function */?));
     return Ok(obj_lit(vec![("onIntent", v_onIntent.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of addNestKey_addNestKey (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_addNestKey_addNestKey(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_addNestKey_addNestKey(bound, a_0, a_1)); }
-    let v_nestKey: &V = a_0;
-    let v_keys: &V = a_1;
-    let mut v_port_1 = crate::rt::Lv::undef();
-    let mut v_t_3 = crate::rt::Lv::undef();
-    if (truthy(v_nestKey)) {
-        crate::rt::put_v(&mut *v_port_1, adapters::port("immutable.List", &[arr(vec![])], "List")?);
-        crate::rt::put_v(&mut *v_t_3, (adapters::walk_direct("immutable.reduce", &(*v_keys).clone(), p_addNestKey_addNestKey_lambda_160, &[(*v_nestKey).clone()], &[v_port_1.clone()], "keys.reduce")?));
-    } else {
-        crate::rt::put_v(&mut *v_t_3, (*v_keys).clone());
-    }
-    return Ok(v_t_3.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// addNestKey (packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/Utils/addNestKey/addNestKey.ts:3#addNestKey
 /// @p abstractTypes= {"params":{"nestKey":{"kind":"text"},"keys":{"kind":"list","element":{"kind":"named","source":"D"},"immutable":true,"name":"List","module":"lib:immutable"}},"result":{"kind":"list","element":{"kind":"named","source":"D"},"immutable":true,"name":"List","module":"lib:immutable"},"answers":{"port_1":{"kind":"list","element":{"kind":"named","source":"D"},"immutable":true,"name":"List","module":"lib:immutable"},"port_2":{"kind":"list","element":{"kind":"named","source":"D"},"immutable":true,"name":"List","module":"lib:immutable"}}}
 /// @p signature= "<D>(nestKey: string, keys: List<D>) => List<D>"
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["nestKey","keys"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["addNestKey_addNestKey_lambda_160"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":7,"acts":false,"from":{"port_1":["nestKey"],"port_2":["keys","nestKey"],"t_3":["keys","nestKey"],"@answer":["keys","nestKey"]},"leaves":[]}
 pub fn p_addNestKey_addNestKey(bound: &[V], args: &[V]) -> R {
-    'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
-            
-            return t_addNestKey_addNestKey(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef));
-        }
-    }
     let v_nestKey = args.get(0).unwrap_or(&V::Undef);
     let v_keys = args.get(1).unwrap_or(&V::Undef);
     let mut v_port_1 = crate::rt::Lv::undef();
@@ -3543,8 +3317,6 @@ pub fn p_addNestKey_addNestKey(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_t_3, (*v_keys).clone());
     }
     return Ok(v_t_3.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of checkIsOtherTarget_checkIsOtherTarget (&std::rc::Rc<R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex>) -> R (typed regions)
@@ -3560,8 +3332,6 @@ pub fn t_checkIsOtherTarget_checkIsOtherTarget(bound: &[V], a_0: &std::rc::Rc<R_
     let mut v_fromDataKeys = crate::rt::Lv::of(((match &t_arg_0 { Some(r) => r.f_fromDataKeys.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_arg_0, "fromDataKeys")? })));
     let mut v_sameKeys = crate::rt::Lv::of((method_call(&*v_fromDataKeys, &crate::lit!("equals"), &[v_toDataKeys.clone()], false, false, "fromDataKeys.equals")?));
     return Ok({ let t = not(&V::Bool(truthy(&*v_sameKeys))); if truthy(&t) { t } else { (match (&*v_toIndex, &*v_fromIndex,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) != (*scalar_1))), _ => V::Bool(!strict_eq(&*v_toIndex, &*v_fromIndex)) }) } });
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// checkIsOtherTarget (packages/kit-dnd/src/Utils/checkIsOtherTarget/checkIsOtherTarget.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/Utils/checkIsOtherTarget/checkIsOtherTarget.ts:3#checkIsOtherTarget
@@ -3570,7 +3340,7 @@ pub fn t_checkIsOtherTarget_checkIsOtherTarget(bound: &[V], a_0: &std::rc::Rc<R_
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["changes called_2, which it didn't make (reverse) in duration_reverseUnits_value"],"code":["calls a function value"],"changes":[],"reads":["arg_0"],"assumed":["js.global.NaN makes a new value (by its name)"],"calls":["datetime_DateTime_equals","duration_Duration_equals","interval_Interval_equals","zone_Zone_equals","fixedOffsetZone_FixedOffsetZone_equals","IANAZone_IANAZone_equals","invalidZone_InvalidZone_equals","systemZone_SystemZone_equals","locale_Locale_equals"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":215,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"toIndex":["arg_0"],"part_3":["arg_0"],"toDataKeys":["arg_0"],"part_4":["arg_0"],"fromIndex":["arg_0"],"part_5":["arg_0"],"fromDataKeys":["arg_0"],"called_6":["*","arg_0"],"sameKeys":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_checkIsOtherTarget_checkIsOtherTarget(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_0) = R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_checkIsOtherTarget_checkIsOtherTarget(bound, &a_0);
         }
@@ -3583,8 +3353,6 @@ pub fn p_checkIsOtherTarget_checkIsOtherTarget(bound: &[V], args: &[V]) -> R {
     let mut v_fromDataKeys = crate::rt::Lv::of((member_lit(v_arg_0, "fromDataKeys")?));
     let mut v_sameKeys = crate::rt::Lv::of((method_call(&*v_fromDataKeys, &crate::lit!("equals"), &[v_toDataKeys.clone()], false, false, "fromDataKeys.equals")?));
     return Ok({ let t = not(&V::Bool(truthy(&*v_sameKeys))); if truthy(&t) { t } else { (match (&*v_toIndex, &*v_fromIndex,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Bool(((*scalar_0) != (*scalar_1))), _ => V::Bool(!strict_eq(&*v_toIndex, &*v_fromIndex)) }) } });
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// moveDraggedValue (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
@@ -3602,25 +3370,8 @@ pub fn p_moveDraggedValue_moveDraggedValue(bound: &[V], args: &[V]) -> R {
     let mut v_item = crate::rt::Lv::of((adapters::lib_method("immutable.getIn", &[v_store.clone(), v_port_1.clone()], "store.getIn")?));
     v_store = (adapters::lib_method("immutable.updateIn", &[(adapters::lib_method("immutable.updateIn", &[v_store.clone(), (*v_fromKeys).clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_161, vec![(*v_fromIndex).clone(), (*v_fromKeys).clone()], "")], "store.updateIn")?), (*v_toKeys).clone(), proc_value(p_moveDraggedValue_moveDraggedValue_lambda_162, vec![(*v_toIndex).clone(), v_item.clone(), (*v_toKeys).clone()], "")], "store.updateIn(...).updateIn")?);
     return Ok(v_store.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of KitDndProvider_KitDndProvider_lambda_156 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_KitDndProvider_KitDndProvider_lambda_156(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_KitDndProvider_KitDndProvider_lambda_156(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_onMove = V::Undef;
-    let v_onMove: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onMove) };
-    let mut ao_h_scope = V::Undef;
-    let v_scope: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope) };
-    return Ok(obj_lit(vec![("onMove", v_onMove.clone()), ("scope", v_scope.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// KitDndProvider_KitDndProvider_lambda_156 (packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx)
 /// @origin @ui-schema/kit-dnd@0.0.0/KitDndProvider/KitDndProvider.tsx:23#KitDndProvider_KitDndProvider_lambda_156
 /// @p abstractTypes= {"params":{"onMove":{"kind":"unknown"},"scope":{"kind":"unknown"}},"result":{"kind":"named","source":"CX"}}
@@ -3633,34 +3384,8 @@ pub fn p_KitDndProvider_KitDndProvider_lambda_156(bound: &[V], args: &[V]) -> R 
     let mut ao_h_scope = V::Undef;
     let v_scope: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope) };
     return Ok(obj_lit(vec![("onMove", v_onMove.clone()), ("scope", v_scope.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of useDraggable_useDraggable_lambda_157 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_useDraggable_useDraggable_lambda_157(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useDraggable_useDraggable_lambda_157(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_localScope = V::Undef;
-    let v_localScope: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_localScope) };
-    let mut ao_h_scope = V::Undef;
-    let v_scope: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope) };
-    let mut ao_h_item = V::Undef;
-    let v_item: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_item) };
-    let mut ao_h_allowedTypes = V::Undef;
-    let v_allowedTypes: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_allowedTypes) };
-    let mut ao_h_onMove = V::Undef;
-    let v_onMove: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_onMove) };
-    let mut ao_h_refRoot = V::Undef;
-    let v_refRoot: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 5, &mut ao_h_refRoot) };
-    let mut v_method_1 = crate::rt::Lv::of(proc_value(p_useDraggable_useDraggable_lambda_157_lambda_281, vec![v_onMove.clone(), v_refRoot.clone(), v_item.clone()], "hover"));
-    return Ok(obj_lit(vec![("accept", (if (truthy(&v_localScope)) { v_localScope.clone() } else { (if (truthy(&v_scope)) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("options", obj(vec![])), ("collect", crate::rt::with_typed(proc_value(p_useDraggable_useDraggable_lambda_157_lambda_279, vec![], "collect"), 4124473496, t_useDraggable_useDraggable_lambda_157_lambda_279 as usize)), ("canDrop", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_280, vec![v_item.clone(), v_allowedTypes.clone()], "canDrop")), ("hover", v_method_1.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// useDraggable_useDraggable_lambda_157 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:51#useDraggable_useDraggable_lambda_157
 /// @p abstractTypes= {"params":{"localScope":{"kind":"unknown"},"scope":{"kind":"unknown"},"item":{"kind":"unknown"},"allowedTypes":{"kind":"unknown"},"onMove":{"kind":"unknown"},"refRoot":{"kind":"unknown"}},"result":{"kind":"record","fields":{"accept":{"kind":"text"},"options":{"kind":"record","fields":{}},"collect":{"kind":"function","params":[{"name":"monitor","type":{"kind":"named","name":"DropTargetMonitor","module":"lib:react-dnd","args":[{"kind":"dom","node":"element"},{"kind":"unknown","source":"unknown"}]},"optional":false,"rest":false}],"result":{"kind":"record","fields":{"isOver":{"kind":"boolean"},"canDrop":{"kind":"boolean"},"handlerId":{"kind":"union","members":[{"kind":"null"},{"kind":"text"},{"kind":"unknown"}]}}}},"canDrop":{"kind":"function","params":[{"name":"fromItem","type":{"kind":"named","source":"S"},"optional":false,"rest":false},{"name":"monitor","type":{"kind":"unknown","cut":true},"optional":false,"rest":false}],"result":{"kind":"boolean"}},"hover":{"kind":"unknown","cut":true}}}}
@@ -3672,39 +3397,14 @@ pub fn p_useDraggable_useDraggable_lambda_157(bound: &[V], args: &[V]) -> R {
     let v_localScope: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_localScope) };
     let mut ao_h_scope = V::Undef;
     let v_scope: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope) };
-    let mut ao_h_item = V::Undef;
-    let v_item: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_item) };
-    let mut ao_h_allowedTypes = V::Undef;
-    let v_allowedTypes: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_allowedTypes) };
-    let mut ao_h_onMove = V::Undef;
-    let v_onMove: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_onMove) };
-    let mut ao_h_refRoot = V::Undef;
-    let v_refRoot: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 5, &mut ao_h_refRoot) };
+    let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_allowedTypes = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
+    let mut v_onMove = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 4) };
+    let mut v_refRoot = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 5) };
     let mut v_method_1 = crate::rt::Lv::of(proc_value(p_useDraggable_useDraggable_lambda_157_lambda_281, vec![v_onMove.clone(), v_refRoot.clone(), v_item.clone()], "hover"));
-    return Ok(obj_lit(vec![("accept", (if (truthy(&v_localScope)) { v_localScope.clone() } else { (if (truthy(&v_scope)) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("options", obj(vec![])), ("collect", crate::rt::with_typed(proc_value(p_useDraggable_useDraggable_lambda_157_lambda_279, vec![], "collect"), 4124473496, t_useDraggable_useDraggable_lambda_157_lambda_279 as usize)), ("canDrop", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_280, vec![v_item.clone(), v_allowedTypes.clone()], "canDrop")), ("hover", v_method_1.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
+    return Ok(obj_lit(vec![("accept", (if (truthy(&v_localScope)) { v_localScope.clone() } else { (if (truthy(&v_scope)) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("options", obj(vec![])), ("collect", crate::rt::with_typed(proc_value(p_useDraggable_useDraggable_lambda_157_lambda_279, vec![], "collect"), 2209869151, t_useDraggable_useDraggable_lambda_157_lambda_279 as usize)), ("canDrop", proc_value(p_useDraggable_useDraggable_lambda_157_lambda_280, vec![v_item.clone(), v_allowedTypes.clone()], "canDrop")), ("hover", v_method_1.clone())]));
 }
 
-/// typed entry of useDraggable_useDraggable_lambda_158 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_useDraggable_useDraggable_lambda_158(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useDraggable_useDraggable_lambda_158(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_localScope = V::Undef;
-    let v_localScope: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_localScope) };
-    let mut ao_h_scope = V::Undef;
-    let v_scope: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope) };
-    let mut ao_h_item = V::Undef;
-    let v_item: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_item) };
-    let mut ao_h_disableDrag = V::Undef;
-    let v_disableDrag: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_disableDrag) };
-    return Ok(obj_lit(vec![("type", (if (truthy(&v_localScope)) { v_localScope.clone() } else { (if (truthy(&v_scope)) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("item", merge_list(&[v_item.clone()])?), ("collect", crate::rt::with_typed(proc_value(p_useDraggable_useDraggable_lambda_158_lambda_282, vec![], "collect"), 4124473496, t_useDraggable_useDraggable_lambda_158_lambda_282 as usize)), ("canDrag", proc_value(p_useDraggable_useDraggable_lambda_158_lambda_283, vec![v_disableDrag.clone()], "canDrag")), ("isDragging", crate::rt::with_typed(proc_value(p_useDraggable_useDraggable_lambda_158_lambda_284, vec![v_item.clone()], "isDragging"), 4124473496, t_useDraggable_useDraggable_lambda_158_lambda_284 as usize))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// useDraggable_useDraggable_lambda_158 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:83#useDraggable_useDraggable_lambda_158
 /// @p abstractTypes= {"params":{"localScope":{"kind":"unknown"},"scope":{"kind":"unknown"},"item":{"kind":"unknown"},"disableDrag":{"kind":"unknown"}},"result":{"kind":"record","fields":{"type":{"kind":"text"},"item":{"kind":"named","source":"S"},"collect":{"kind":"unknown","cut":true},"canDrag":{"kind":"unknown","cut":true},"isDragging":{"kind":"unknown","cut":true}}}}
@@ -3716,68 +3416,24 @@ pub fn p_useDraggable_useDraggable_lambda_158(bound: &[V], args: &[V]) -> R {
     let v_localScope: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_localScope) };
     let mut ao_h_scope = V::Undef;
     let v_scope: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope) };
-    let mut ao_h_item = V::Undef;
-    let v_item: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_item) };
-    let mut ao_h_disableDrag = V::Undef;
-    let v_disableDrag: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_disableDrag) };
-    return Ok(obj_lit(vec![("type", (if (truthy(&v_localScope)) { v_localScope.clone() } else { (if (truthy(&v_scope)) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("item", merge_list(&[v_item.clone()])?), ("collect", crate::rt::with_typed(proc_value(p_useDraggable_useDraggable_lambda_158_lambda_282, vec![], "collect"), 4124473496, t_useDraggable_useDraggable_lambda_158_lambda_282 as usize)), ("canDrag", proc_value(p_useDraggable_useDraggable_lambda_158_lambda_283, vec![v_disableDrag.clone()], "canDrag")), ("isDragging", crate::rt::with_typed(proc_value(p_useDraggable_useDraggable_lambda_158_lambda_284, vec![v_item.clone()], "isDragging"), 4124473496, t_useDraggable_useDraggable_lambda_158_lambda_284 as usize))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
+    let mut v_item = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
+    let mut v_disableDrag = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 3) };
+    return Ok(obj_lit(vec![("type", (if (truthy(&v_localScope)) { v_localScope.clone() } else { (if (truthy(&v_scope)) { add(&crate::lit!("_"), &v_scope)? } else { crate::lit!("_") }) })), ("item", merge_list(&[v_item.clone()])?), ("collect", crate::rt::with_typed(proc_value(p_useDraggable_useDraggable_lambda_158_lambda_282, vec![], "collect"), 2209869151, t_useDraggable_useDraggable_lambda_158_lambda_282 as usize)), ("canDrag", proc_value(p_useDraggable_useDraggable_lambda_158_lambda_283, vec![v_disableDrag.clone()], "canDrag")), ("isDragging", proc_value(p_useDraggable_useDraggable_lambda_158_lambda_284, vec![v_item.clone()], "isDragging"))]));
 }
 
-/// typed entry of useOnIntent_useOnIntent_lambda_159 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_useOnIntent_useOnIntent_lambda_159(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useOnIntent_useOnIntent_lambda_159(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_cb: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_initialHoverClientOffset = V::Undef;
-    let v_initialHoverClientOffset: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_initialHoverClientOffset) };
-    let mut ao_h_cols = V::Undef;
-    let v_cols: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_cols) };
-    let mut ao_h_edgeSize = V::Undef;
-    let v_edgeSize: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_edgeSize) };
-    return Ok(crate::rt::with_typed(proc_value(p_useOnIntent_useOnIntent_lambda_159_lambda_285, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone(), v_cb.clone()], ""), 2209869151, t_useOnIntent_useOnIntent_lambda_159_lambda_285 as usize));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// useOnIntent_useOnIntent_lambda_159 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:29#useOnIntent_useOnIntent_lambda_159
 /// @p abstractTypes= {"params":{"cb":{"kind":"function","params":[{"name":"details","type":{"kind":"record","fields":{"toItem":{"kind":"named","source":"S"},"fromItem":{"kind":"named","source":"S"},"targetElement":{"kind":"named","source":"C"},"monitor":{"kind":"unknown","cut":true}},"name":"OnMovedEvent","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts"},"optional":false,"rest":false},{"name":"intent","type":{"kind":"unknown","cut":true},"optional":false,"rest":false},{"name":"intentKeys","type":{"kind":"unknown","cut":true},"optional":false,"rest":false},{"name":"done","type":{"kind":"unknown","cut":true},"optional":false,"rest":false}],"result":{"kind":"void"}},"initialHoverClientOffset":{"kind":"unknown"},"cols":{"kind":"unknown"},"edgeSize":{"kind":"unknown"}},"result":{"kind":"function","params":[{"name":"details","type":{"kind":"record","fields":{"toItem":{"kind":"named","source":"S"},"fromItem":{"kind":"named","source":"S"},"targetElement":{"kind":"named","source":"C"},"monitor":{"kind":"unknown","cut":true}},"name":"OnMovedEvent","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts"},"optional":false,"rest":false}],"result":{"kind":"void"}}}
 /// @p signature= "(cb: any) => any"
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["cb","initialHoverClientOffset","cols","edgeSize"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":0,"acts":false,"from":{"@answer":["cb","cols","edgeSize","initialHoverClientOffset"]},"leaves":[]}
 pub fn p_useOnIntent_useOnIntent_lambda_159(bound: &[V], args: &[V]) -> R {
-    let ao_undef = V::Undef;
-    let v_cb: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_initialHoverClientOffset = V::Undef;
-    let v_initialHoverClientOffset: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_initialHoverClientOffset) };
-    let mut ao_h_cols = V::Undef;
-    let v_cols: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_cols) };
-    let mut ao_h_edgeSize = V::Undef;
-    let v_edgeSize: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_edgeSize) };
+    let mut v_cb = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let mut v_initialHoverClientOffset = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut v_cols = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 1) };
+    let mut v_edgeSize = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 2) };
     return Ok(crate::rt::with_typed(proc_value(p_useOnIntent_useOnIntent_lambda_159_lambda_285, vec![v_initialHoverClientOffset.clone(), v_cols.clone(), v_edgeSize.clone(), v_cb.clone()], ""), 2209869151, t_useOnIntent_useOnIntent_lambda_159_lambda_285 as usize));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of addNestKey_addNestKey_lambda_160 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_addNestKey_addNestKey_lambda_160(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_addNestKey_addNestKey_lambda_160(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_nk: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_sk: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_nestKey = V::Undef;
-    let v_nestKey: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_nestKey) };
-    let mut v_port_1 = crate::rt::Lv::of(adapters::port("immutable.List", &[arr(vec![v_nestKey.clone()])], "List")?);
-    return Ok((adapters::lib_method("immutable.concat", &[v_nk.clone(), v_sk.clone(), v_port_1.clone()], "nk.concat")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// addNestKey_addNestKey_lambda_160 (packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/Utils/addNestKey/addNestKey.ts:6#addNestKey_addNestKey_lambda_160
 /// @p abstractTypes= {"params":{"nk":{"kind":"list","element":{"kind":"named","source":"D"},"immutable":true,"name":"List","module":"lib:immutable"},"sk":{"kind":"named","source":"D"},"nestKey":{"kind":"unknown"}},"result":{"kind":"list","element":{"kind":"named","source":"D"},"immutable":true,"name":"List","module":"lib:immutable"},"answers":{"port_1":{"kind":"list","element":{"kind":"named","source":"D"},"immutable":true,"name":"List","module":"lib:immutable"},"port_2":{"kind":"list","element":{"kind":"named","source":"D"},"immutable":true,"name":"List","module":"lib:immutable"}}}
@@ -3791,33 +3447,8 @@ pub fn p_addNestKey_addNestKey_lambda_160(bound: &[V], args: &[V]) -> R {
     let v_nestKey: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_nestKey) };
     let mut v_port_1 = crate::rt::Lv::of(adapters::port("immutable.List", &[arr(vec![v_nestKey.clone()])], "List")?);
     return Ok((adapters::lib_method("immutable.concat", &[v_nk.clone(), v_sk.clone(), v_port_1.clone()], "nk.concat")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of moveDraggedValue_moveDraggedValue_lambda_161 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_moveDraggedValue_moveDraggedValue_lambda_161(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_moveDraggedValue_moveDraggedValue_lambda_161(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut v_list = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut ao_h_fromIndex = V::Undef;
-    let v_fromIndex: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_fromIndex) };
-    let mut ao_h_fromKeys = V::Undef;
-    let v_fromKeys: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_fromKeys) };
-    if matches!(v_list, V::Undef) {
-        crate::rt::put_v(&mut v_list, (adapters::port("immutable.List", &[], "List")?));
-    }
-    if truthy(&has_property(&v_list, &crate::lit!("splice"))?) {
-        return Ok((adapters::lib_method("immutable.splice", &[v_list.clone(), v_fromIndex.clone(), n(1.0_f64)], "list.splice")?));
-    } else {
-        return Err((adapters::port("js.new.Error", &[add(&crate::lit!("try to move item from list, which is not of type list "), &string_join(&(adapters::lib_method("immutable.toJS", &[(adapters::lib_method("immutable.push", &[v_fromKeys.clone(), v_fromIndex.clone()], "fromKeys.push")?)], "fromKeys.push(...).toJS")?), &crate::lit!("."))?)?], "")?));
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// moveDraggedValue_moveDraggedValue_lambda_161 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:26#moveDraggedValue_moveDraggedValue_lambda_161
 /// @p defaults= ["list"]
@@ -3839,35 +3470,8 @@ pub fn p_moveDraggedValue_moveDraggedValue_lambda_161(bound: &[V], args: &[V]) -
     } else {
         return Err((adapters::port("js.new.Error", &[add(&crate::lit!("try to move item from list, which is not of type list "), &string_join(&(adapters::lib_method("immutable.toJS", &[(adapters::lib_method("immutable.push", &[v_fromKeys.clone(), v_fromIndex.clone()], "fromKeys.push")?)], "fromKeys.push(...).toJS")?), &crate::lit!("."))?)?], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of moveDraggedValue_moveDraggedValue_lambda_162 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_moveDraggedValue_moveDraggedValue_lambda_162(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_moveDraggedValue_moveDraggedValue_lambda_162(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut v_list = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut ao_h_toIndex = V::Undef;
-    let v_toIndex: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_toIndex) };
-    let mut ao_h_item = V::Undef;
-    let v_item: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_item) };
-    let mut ao_h_toKeys = V::Undef;
-    let v_toKeys: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_toKeys) };
-    if matches!(v_list, V::Undef) {
-        crate::rt::put_v(&mut v_list, (adapters::port("immutable.List", &[], "List")?));
-    }
-    if truthy(&has_property(&v_list, &crate::lit!("splice"))?) {
-        return Ok((adapters::lib_method("immutable.splice", &[v_list.clone(), v_toIndex.clone(), n(0.0_f64), v_item.clone()], "list.splice")?));
-    } else {
-        return Err((adapters::port("js.new.Error", &[add(&crate::lit!("try to move item to list, which is not of type list "), &string_join(&(adapters::lib_method("immutable.toJS", &[(adapters::lib_method("immutable.push", &[v_toKeys.clone(), v_toIndex.clone()], "toKeys.push")?)], "toKeys.push(...).toJS")?), &crate::lit!("."))?)?], "")?));
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// moveDraggedValue_moveDraggedValue_lambda_162 (packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/Utils/moveDraggedValue/moveDraggedValue.ts:38#moveDraggedValue_moveDraggedValue_lambda_162
 /// @p defaults= ["list"]
@@ -3891,22 +3495,17 @@ pub fn p_moveDraggedValue_moveDraggedValue_lambda_162(bound: &[V], args: &[V]) -
     } else {
         return Err((adapters::port("js.new.Error", &[add(&crate::lit!("try to move item to list, which is not of type list "), &string_join(&(adapters::lib_method("immutable.toJS", &[(adapters::lib_method("immutable.push", &[v_toKeys.clone(), v_toIndex.clone()], "toKeys.push")?)], "toKeys.push(...).toJS")?), &crate::lit!("."))?)?], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of useDraggable_useDraggable_lambda_157_lambda_279 (&std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>) -> R (typed regions)
+/// typed entry of useDraggable_useDraggable_lambda_157_lambda_279 (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
-pub fn t_useDraggable_useDraggable_lambda_157_lambda_279(bound: &[V], a_0: &std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>) -> R {
+pub fn t_useDraggable_useDraggable_lambda_157_lambda_279(bound: &[V], a_0: &V) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useDraggable_useDraggable_lambda_157_lambda_279(bound, a_0)); }
-    let mut t_monitor: Option<std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>> = Some(a_0.clone());
-    let mut g_monitor = crate::rt::Lv::undef();
-    let mut v_port_1 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.isOver", &[(match &t_monitor { Some(r) => r.to_v(), None => g_monitor.clone() }), obj_lit(vec![("shallow", V::Bool(true))])], "monitor.isOver")?);
-    let mut v_port_2 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.canDrop", &[(match &t_monitor { Some(r) => r.to_v(), None => g_monitor.clone() })], "monitor.canDrop")?);
-    let mut v_port_3 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.getHandlerId", &[(match &t_monitor { Some(r) => r.to_v(), None => g_monitor.clone() })], "monitor.getHandlerId")?);
+    let v_monitor: &V = a_0;
+    let mut v_port_1 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.isOver", &[(*v_monitor).clone(), obj_lit(vec![("shallow", V::Bool(true))])], "monitor.isOver")?);
+    let mut v_port_2 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.canDrop", &[(*v_monitor).clone()], "monitor.canDrop")?);
+    let mut v_port_3 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.getHandlerId", &[(*v_monitor).clone()], "monitor.getHandlerId")?);
     return Ok(obj_lit(vec![("isOver", v_port_1.clone()), ("canDrop", v_port_2.clone()), ("handlerId", v_port_3.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// useDraggable_useDraggable_lambda_157_lambda_279 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:54#useDraggable_useDraggable_lambda_157_lambda_279
@@ -3915,9 +3514,9 @@ pub fn t_useDraggable_useDraggable_lambda_157_lambda_279(bound: &[V], a_0: &std:
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react-dnd.canDrop)","calls outside code (react-dnd.getHandlerId)"],"shared":[],"code":[],"changes":[],"reads":["monitor"],"assumed":["react-dnd.isOver only reads (by its name)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":3,"acts":false,"from":{"port_1":["monitor"],"port_2":["*","monitor"],"port_3":["*","monitor"],"@answer":["*","monitor"]},"leaves":[]}
 pub fn p_useDraggable_useDraggable_lambda_157_lambda_279(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
-            let Some(a_0) = R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
-            return t_useDraggable_useDraggable_lambda_157_lambda_279(bound, &a_0);
+        if !crate::rt::tracing() {
+            
+            return t_useDraggable_useDraggable_lambda_157_lambda_279(bound, args.get(0).unwrap_or(&V::Undef));
         }
     }
     let v_monitor = args.get(0).unwrap_or(&V::Undef);
@@ -3925,45 +3524,8 @@ pub fn p_useDraggable_useDraggable_lambda_157_lambda_279(bound: &[V], args: &[V]
     let mut v_port_2 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.canDrop", &[(*v_monitor).clone()], "monitor.canDrop")?);
     let mut v_port_3 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.getHandlerId", &[(*v_monitor).clone()], "monitor.getHandlerId")?);
     return Ok(obj_lit(vec![("isOver", v_port_1.clone()), ("canDrop", v_port_2.clone()), ("handlerId", v_port_3.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of useDraggable_useDraggable_lambda_157_lambda_280 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_useDraggable_useDraggable_lambda_157_lambda_280(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useDraggable_useDraggable_lambda_157_lambda_280(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_fromItem: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_monitor: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_item = V::Undef;
-    let v_item: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_item) };
-    let mut ao_h_allowedTypes = V::Undef;
-    let v_allowedTypes: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_allowedTypes) };
-    let mut v_port_2 = crate::rt::Lv::undef();
-    let mut v_port_3 = crate::rt::Lv::undef();
-    let mut v_t_7 = crate::rt::Lv::undef();
-    let mut v_t_6 = crate::rt::Lv::undef();
-    if !(truthy(&(adapters::dnd_port("react-dnd.isOver", &[v_monitor.clone(), obj_lit(vec![("shallow", V::Bool(true))])], "monitor.isOver")?))) {
-        return Ok(V::Bool(false));
-    } else {
-        crate::rt::put_v(&mut *v_port_2, adapters::lib_method("immutable.push", &[member_lit(&v_fromItem, "dataKeys")?, member_lit(&v_fromItem, "index")?], "fromItem.dataKeys.push")?);
-        crate::rt::put_v(&mut *v_port_3, adapters::lib_method("immutable.push", &[member_lit(&v_item, "dataKeys")?, member_lit(&v_item, "index")?], "item.dataKeys.push")?);
-        crate::rt::put_v(&mut *v_t_7, { let t = not(&V::Bool(truthy(&(adapters::lib_method("immutable.equals", &[v_port_2.clone(), v_port_3.clone()], "fromItem.dataKeys.push(...).equals")?)))); if truthy(&t) { V::Bool(!strict_eq(&member_lit(&v_fromItem, "id")?, &member_lit(&v_item, "id")?)) } else { t } });
-        if truthy(&*v_t_7) {
-            crate::rt::put_v(&mut *v_t_6, not(&V::Bool(truthy(&v_allowedTypes))));
-            if truthy(&not(&*v_t_6)) {
-                crate::rt::put_v(&mut *v_t_6, V::Bool(!strict_eq(&(adapters::lib_method("immutable.indexOf", &[v_allowedTypes.clone(), member_lit(&v_fromItem, "type")?], "allowedTypes.indexOf")?), &n(-1.0_f64))));
-            }
-            crate::rt::put_v(&mut *v_t_7, v_t_6.clone());
-        }
-        return Ok(v_t_7.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// useDraggable_useDraggable_lambda_157_lambda_280 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:59#useDraggable_useDraggable_lambda_157_lambda_280
 /// @p abstractTypes= {"params":{"fromItem":{"kind":"named","source":"S","name":"S","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"},"monitor":{"kind":"named","source":"DropTargetMonitor<C>","name":"DropTargetMonitor","module":"lib:react-dnd","args":[{"kind":"named","source":"C","name":"C","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"}]},"item":{"kind":"named","source":"S","name":"S","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"},"allowedTypes":{"kind":"named","source":"DropTargetMonitor<C>","name":"DropTargetMonitor","module":"lib:react-dnd","args":[{"kind":"named","source":"C","name":"C","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"}]}},"result":{"kind":"boolean"},"answers":{"port_1":{"kind":"boolean"},"port_2":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"port_3":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"port_4":{"kind":"boolean"},"port_5":{"kind":"number"}}}
@@ -3996,33 +3558,8 @@ pub fn p_useDraggable_useDraggable_lambda_157_lambda_280(bound: &[V], args: &[V]
         }
         return Ok(v_t_7.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of useDraggable_useDraggable_lambda_157_lambda_281 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_useDraggable_useDraggable_lambda_157_lambda_281(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useDraggable_useDraggable_lambda_157_lambda_281(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_fromItem: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_monitor: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_onMove = V::Undef;
-    let v_onMove: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onMove) };
-    let mut ao_h_refRoot = V::Undef;
-    let v_refRoot: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_refRoot) };
-    let mut ao_h_item = V::Undef;
-    let v_item: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_item) };
-    let mut v_called_2 = crate::rt::Lv::undef();
-    if (truthy(&(adapters::dnd_port("react-dnd.canDrop", &[v_monitor.clone()], "monitor.canDrop")?))) {
-        crate::rt::put_v(&mut *v_called_2, call_text(&v_onMove, &[obj_lit(vec![("targetElement", member_lit(&v_refRoot, "current")?), ("toItem", v_item.clone()), ("fromItem", v_fromItem.clone()), ("monitor", v_monitor.clone())])], "onMove")?);
-    }
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// useDraggable_useDraggable_lambda_157_lambda_281 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:71#useDraggable_useDraggable_lambda_157_lambda_281
 /// @p abstractTypes= {"params":{"fromItem":{"kind":"named","source":"S","name":"S","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"},"monitor":{"kind":"named","source":"DropTargetMonitor<C>","name":"DropTargetMonitor","module":"lib:react-dnd","args":[{"kind":"named","source":"C","name":"C","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"}]},"onMove":{"kind":"unknown"},"refRoot":{"kind":"named","source":"S","name":"S","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"},"item":{"kind":"named","source":"DropTargetMonitor<C>","name":"DropTargetMonitor","module":"lib:react-dnd","args":[{"kind":"named","source":"C","name":"C","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"}]}},"result":{"kind":"void"},"answers":{"port_1":{"kind":"boolean"},"called_2":{"kind":"void"}}}
@@ -4043,21 +3580,16 @@ pub fn p_useDraggable_useDraggable_lambda_157_lambda_281(bound: &[V], args: &[V]
         crate::rt::put_v(&mut *v_called_2, call_text(&v_onMove, &[obj_lit(vec![("targetElement", member_lit(&v_refRoot, "current")?), ("toItem", v_item.clone()), ("fromItem", v_fromItem.clone()), ("monitor", v_monitor.clone())])], "onMove")?);
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of useDraggable_useDraggable_lambda_158_lambda_282 (&std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>) -> R (typed regions)
+/// typed entry of useDraggable_useDraggable_lambda_158_lambda_282 (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
-pub fn t_useDraggable_useDraggable_lambda_158_lambda_282(bound: &[V], a_0: &std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>) -> R {
+pub fn t_useDraggable_useDraggable_lambda_158_lambda_282(bound: &[V], a_0: &V) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useDraggable_useDraggable_lambda_158_lambda_282(bound, a_0)); }
-    let mut t_monitor: Option<std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>> = Some(a_0.clone());
-    let mut g_monitor = crate::rt::Lv::undef();
-    let mut v_port_1 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.isDragging", &[(match &t_monitor { Some(r) => r.to_v(), None => g_monitor.clone() })], "monitor.isDragging")?);
-    let mut v_port_2 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.canDrag", &[(match &t_monitor { Some(r) => r.to_v(), None => g_monitor.clone() })], "monitor.canDrag")?);
+    let v_monitor: &V = a_0;
+    let mut v_port_1 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.isDragging", &[(*v_monitor).clone()], "monitor.isDragging")?);
+    let mut v_port_2 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.canDrag", &[(*v_monitor).clone()], "monitor.canDrag")?);
     return Ok(obj_lit(vec![("isDragging", v_port_1.clone()), ("canDrag", v_port_2.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// useDraggable_useDraggable_lambda_158_lambda_282 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:86#useDraggable_useDraggable_lambda_158_lambda_282
@@ -4066,32 +3598,17 @@ pub fn t_useDraggable_useDraggable_lambda_158_lambda_282(bound: &[V], a_0: &std:
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react-dnd.canDrag)"],"shared":[],"code":[],"changes":[],"reads":["monitor"],"assumed":["react-dnd.isDragging only reads (by its name)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":2,"acts":false,"from":{"port_1":["monitor"],"port_2":["*","monitor"],"@answer":["*","monitor"]},"leaves":[]}
 pub fn p_useDraggable_useDraggable_lambda_158_lambda_282(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
-            let Some(a_0) = R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
-            return t_useDraggable_useDraggable_lambda_158_lambda_282(bound, &a_0);
+        if !crate::rt::tracing() {
+            
+            return t_useDraggable_useDraggable_lambda_158_lambda_282(bound, args.get(0).unwrap_or(&V::Undef));
         }
     }
     let v_monitor = args.get(0).unwrap_or(&V::Undef);
     let mut v_port_1 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.isDragging", &[(*v_monitor).clone()], "monitor.isDragging")?);
     let mut v_port_2 = crate::rt::Lv::of(adapters::dnd_port("react-dnd.canDrag", &[(*v_monitor).clone()], "monitor.canDrag")?);
     return Ok(obj_lit(vec![("isDragging", v_port_1.clone()), ("canDrag", v_port_2.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of useDraggable_useDraggable_lambda_158_lambda_283 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_useDraggable_useDraggable_lambda_158_lambda_283(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useDraggable_useDraggable_lambda_158_lambda_283(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_disableDrag = V::Undef;
-    let v_disableDrag: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_disableDrag) };
-    return Ok(not(&V::Bool(truthy(&v_disableDrag))));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// useDraggable_useDraggable_lambda_158_lambda_283 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:90#useDraggable_useDraggable_lambda_158_lambda_283
 /// @p abstractTypes= {"params":{"disableDrag":{"kind":"unknown"}},"result":{"kind":"boolean"}}
@@ -4102,50 +3619,8 @@ pub fn p_useDraggable_useDraggable_lambda_158_lambda_283(bound: &[V], args: &[V]
     let mut ao_h_disableDrag = V::Undef;
     let v_disableDrag: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_disableDrag) };
     return Ok(not(&V::Bool(truthy(&v_disableDrag))));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of useDraggable_useDraggable_lambda_158_lambda_284 (&std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_useDraggable_useDraggable_lambda_158_lambda_284(bound: &[V], a_0: &std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useDraggable_useDraggable_lambda_158_lambda_284(bound, a_0)); }
-    let mut t_monitor: Option<std::rc::Rc<R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue>> = Some(a_0.clone());
-    let mut g_monitor = crate::rt::Lv::undef();
-    let mut ao_h_item = V::Undef;
-    let v_item: &V = bound_lent(bound, 0, &mut ao_h_item);
-    let mut v_itemDataKeys = crate::rt::Lv::undef();
-    let mut v_port_7 = crate::rt::Lv::undef();
-    let mut v_port_8 = crate::rt::Lv::undef();
-    let mut v_t_14 = crate::rt::Lv::undef();
-    let mut v_t_12 = crate::rt::Lv::undef();
-    let mut v_check_1 = crate::rt::Lv::of(destructure(&v_item, &crate::lit!("index"), &crate::lit!("item"))?);
-    let mut v_index = crate::rt::Lv::of((member_lit(&v_item, "index")?));
-    let mut v_dataKeys = crate::rt::Lv::of((member_lit(&v_item, "dataKeys")?));
-    let mut v_tmpItem = crate::rt::Lv::of((adapters::dnd_port("react-dnd.getItem", &[(match &t_monitor { Some(r) => r.to_v(), None => g_monitor.clone() })], "monitor.getItem")?));
-    if !(truthy(&*v_tmpItem)) {
-        return Ok(V::Bool(false));
-    } else {
-        crate::rt::put_v(&mut *v_itemDataKeys, member_lit(&*v_tmpItem, "dataKeys")?);
-        if !(truthy(&(adapters::is_list_of(&*v_itemDataKeys)?))) {
-            *v_itemDataKeys = (adapters::port("immutable.List", &[v_itemDataKeys.clone()], "List")?);
-        }
-        crate::rt::put_v(&mut *v_port_7, adapters::lib_method("immutable.push", &[member_lit(&*v_tmpItem, "dataKeys")?, member_lit(&*v_tmpItem, "index")?], "tmpItem.dataKeys.push")?);
-        crate::rt::put_v(&mut *v_port_8, adapters::lib_method("immutable.push", &[v_dataKeys.clone(), v_index.clone()], "dataKeys.push")?);
-        crate::rt::put_v(&mut *v_t_14, (adapters::lib_method("immutable.equals", &[v_port_7.clone(), v_port_8.clone()], "tmpItem.dataKeys.push(...).equals")?));
-        if (truthy(&*v_t_14)) {
-            if !(truthy(&(adapters::is_list_of(&*v_dataKeys)?))) {
-                crate::rt::put_v(&mut *v_t_12, (adapters::port("immutable.List", &[v_dataKeys.clone()], "List")?));
-            } else {
-                crate::rt::put_v(&mut *v_t_12, v_dataKeys.clone());
-            }
-            crate::rt::put_v(&mut *v_t_14, (adapters::lib_method("immutable.equals", &[v_itemDataKeys.clone(), v_t_12.clone()], "itemDataKeys.equals")?));
-        }
-        return Ok(v_t_14.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// useDraggable_useDraggable_lambda_158_lambda_284 (packages/kit-dnd/src/useDraggable/useDraggable.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useDraggable/useDraggable.ts:93#useDraggable_useDraggable_lambda_158_lambda_284
 /// @p abstractTypes= {"params":{"monitor":{"kind":"named","source":"DragSourceMonitor<S>","name":"DragSourceMonitor","module":"lib:react-dnd","args":[{"kind":"named","source":"S","name":"S","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"}]},"item":{"kind":"named","source":"DragSourceMonitor<S>","name":"DragSourceMonitor","module":"lib:react-dnd","args":[{"kind":"named","source":"S","name":"S","module":"packages/kit-dnd/src/useDraggable/useDraggable.ts"}]}},"result":{"kind":"boolean"},"locals":{"index":{"kind":"number"},"dataKeys":{"kind":"record","fields":{"size":{"kind":"number"},"set":{"kind":"function","params":[{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"set","module":"lib:immutable"},"delete":{"kind":"function","params":[{"name":"index","type":{"kind":"number"},"optional":false,"rest":false}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"delete","module":"lib:immutable"},"remove":{"kind":"function","params":[{"name":"index","type":{"kind":"number"},"optional":false,"rest":false}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"remove","module":"lib:immutable"},"insert":{"kind":"function","params":[{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"insert","module":"lib:immutable"},"clear":{"kind":"function","params":[],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"clear","module":"lib:immutable"},"push":{"kind":"function","params":[{"name":"values","type":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"optional":false,"rest":true}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"push","module":"lib:immutable"},"pop":{"kind":"function","params":[],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"pop","module":"lib:immutable"},"unshift":{"kind":"function","params":[{"name":"values","type":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"optional":false,"rest":true}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"unshift","module":"lib:immutable"},"shift":{"kind":"function","params":[],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"shift","module":"lib:immutable"},"update":{"kind":"function","params":[{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"notSetValue","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false},{"name":"updater","type":{"kind":"function","params":[{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"optional":false,"rest":false}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"update","module":"lib:immutable"},"setSize":{"kind":"function","params":[{"name":"size","type":{"kind":"number"},"optional":false,"rest":false}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"setSize","module":"lib:immutable"},"setIn":{"kind":"function","params":[{"name":"keyPath","type":{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"unknown","source":"unknown"}]},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"setIn","module":"lib:immutable"},"deleteIn":{"kind":"function","params":[{"name":"keyPath","type":{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"unknown","source":"unknown"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"deleteIn","module":"lib:immutable"},"removeIn":{"kind":"function","params":[{"name":"keyPath","type":{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"unknown","source":"unknown"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"removeIn","module":"lib:immutable"},"updateIn":{"kind":"function","params":[{"name":"keyPath","type":{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"unknown","source":"unknown"}]},"optional":false,"rest":false},{"name":"notSetValue","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false},{"name":"updater","type":{"kind":"function","params":[{"name":"value","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false}],"result":{"kind":"unknown","source":"unknown"}},"optional":false,"rest":false}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"updateIn","module":"lib:immutable"},"mergeIn":{"kind":"function","params":[{"name":"keyPath","type":{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"unknown","source":"unknown"}]},"optional":false,"rest":false},{"name":"collections","type":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"optional":false,"rest":true}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"mergeIn","module":"lib:immutable"},"mergeDeepIn":{"kind":"function","params":[{"name":"keyPath","type":{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"unknown","source":"unknown"}]},"optional":false,"rest":false},{"name":"collections","type":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"optional":false,"rest":true}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"mergeDeepIn","module":"lib:immutable"},"withMutations":{"kind":"function","params":[{"name":"mutator","type":{"kind":"function","params":[{"name":"mutable","type":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"optional":false,"rest":false}],"result":{"kind":"unknown","source":"unknown"}},"optional":false,"rest":false}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"withMutations","module":"lib:immutable"},"asMutable":{"kind":"function","params":[],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"asMutable","module":"lib:immutable"},"wasAltered":{"kind":"function","params":[],"result":{"kind":"boolean"},"name":"wasAltered","module":"lib:immutable"},"asImmutable":{"kind":"function","params":[],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"asImmutable","module":"lib:immutable"},"concat":{"kind":"function","params":[{"name":"valuesOrCollections","type":{"kind":"list","element":{"kind":"union","members":[{"kind":"named","source":"C"},{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"named","source":"C"}]}]}},"optional":false,"rest":true}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"},{"kind":"named","source":"C"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"concat","module":"lib:immutable"},"merge":{"kind":"function","params":[{"name":"collections","type":{"kind":"list","element":{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"named","source":"C"}]}},"optional":false,"rest":true}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"},{"kind":"named","source":"C"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"merge","module":"lib:immutable"},"map":{"kind":"function","params":[{"name":"mapper","type":{"kind":"function","params":[{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false},{"name":"key","type":{"kind":"number"},"optional":false,"rest":false},{"name":"iter","type":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"optional":false,"rest":false}],"result":{"kind":"named","source":"M"}},"optional":false,"rest":false},{"name":"context","type":{"kind":"unknown","source":"unknown"},"optional":true,"rest":false}],"result":{"kind":"list","element":{"kind":"named","source":"M"},"immutable":true,"name":"List","module":"lib:immutable"},"name":"map","module":"lib:immutable"},"flatMap":{"kind":"function","params":[{"name":"mapper","type":{"kind":"function","params":[{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false},{"name":"key","type":{"kind":"number"},"optional":false,"rest":false},{"name":"iter","type":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"optional":false,"rest":false}],"result":{"kind":"named","name":"Iterable","module":"lib:js","args":[{"kind":"named","source":"M"}]}},"optional":false,"rest":false},{"name":"context","type":{"kind":"unknown","source":"unknown"},"optional":true,"rest":false}],"result":{"kind":"list","element":{"kind":"named","source":"M"},"immutable":true,"name":"List","module":"lib:immutable"},"name":"flatMap","module":"lib:immutable"},"filter":{"kind":"function","params":[{"name":"predicate","type":{"kind":"function","params":[{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false},{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"iter","type":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"optional":false,"rest":false}],"result":{"kind":"boolean"}},"optional":false,"rest":false},{"name":"context","type":{"kind":"unknown","source":"unknown"},"optional":true,"rest":false}],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"filter","module":"lib:immutable"},"partition":{"kind":"function","params":[{"name":"predicate","type":{"kind":"function","params":[{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false},{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"iter","type":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"optional":false,"rest":false}],"result":{"kind":"boolean"}},"optional":false,"rest":false},{"name":"context","type":{"kind":"union","members":[{"kind":"undefined"},{"kind":"named","source":"C"}]},"optional":true,"rest":false}],"result":{"kind":"tuple","members":[{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"}]},"name":"partition","module":"lib:immutable"},"zip":{"kind":"function","params":[{"name":"other","type":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"lazy":true,"name":"Collection","module":"lib:immutable"},"optional":false,"rest":false}],"result":{"kind":"list","element":{"kind":"tuple","members":[{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},{"kind":"named","source":"U"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"zip","module":"lib:immutable"},"zipAll":{"kind":"function","params":[{"name":"other","type":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"lazy":true,"name":"Collection","module":"lib:immutable"},"optional":false,"rest":false}],"result":{"kind":"list","element":{"kind":"tuple","members":[{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},{"kind":"named","source":"U"}]},"immutable":true,"name":"List","module":"lib:immutable"},"name":"zipAll","module":"lib:immutable"},"zipWith":{"kind":"function","params":[{"name":"zipper","type":{"kind":"function","params":[{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false},{"name":"otherValue","type":{"kind":"named","source":"U"},"optional":false,"rest":false}],"result":{"kind":"named","source":"Z"}},"optional":false,"rest":false},{"name":"otherCollection","type":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"lazy":true,"name":"Collection","module":"lib:immutable"},"optional":false,"rest":false}],"result":{"kind":"list","element":{"kind":"named","source":"Z"},"immutable":true,"name":"List","module":"lib:immutable"},"name":"zipWith","module":"lib:immutable"},"shuffle":{"kind":"function","params":[{"name":"random","type":{"kind":"union","members":[{"kind":"undefined"},{"kind":"function","params":[],"result":{"kind":"number"}}]},"optional":true,"rest":false}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"shuffle","module":"lib:immutable"},"toJS":{"kind":"function","params":[],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"name":"toJS","module":"lib:immutable"},"toJSON":{"kind":"function","params":[],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"name":"toJSON","module":"lib:immutable"},"toArray":{"kind":"function","params":[],"result":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"name":"toArray","module":"lib:immutable"},"get":{"kind":"function","params":[{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"notSetValue","type":{"kind":"named","source":"NSV"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"text"},{"kind":"number"},{"kind":"named","source":"NSV"}]},"name":"get","module":"lib:immutable"},"toSeq":{"kind":"function","params":[],"result":{"kind":"named","name":"Indexed","module":"lib:immutable","args":[{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}]},"name":"toSeq","module":"lib:immutable"},"fromEntrySeq":{"kind":"function","params":[],"result":{"kind":"named","name":"Keyed","module":"lib:immutable","args":[{"kind":"unknown","source":"unknown"},{"kind":"unknown","source":"unknown"}]},"name":"fromEntrySeq","module":"lib:immutable"},"interpose":{"kind":"function","params":[{"name":"separator","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"interpose","module":"lib:immutable"},"interleave":{"kind":"function","params":[{"name":"collections","type":{"kind":"list","element":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"lazy":true,"name":"Collection","module":"lib:immutable"}},"optional":false,"rest":true}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"interleave","module":"lib:immutable"},"splice":{"kind":"function","params":[{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"removeNum","type":{"kind":"number"},"optional":false,"rest":false},{"name":"values","type":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"optional":false,"rest":true}],"result":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"name":"splice","module":"lib:immutable"},"indexOf":{"kind":"function","params":[{"name":"searchValue","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false}],"result":{"kind":"number"},"name":"indexOf","module":"lib:immutable"},"lastIndexOf":{"kind":"function","params":[{"name":"searchValue","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false}],"result":{"kind":"number"},"name":"lastIndexOf","module":"lib:immutable"},"findIndex":{"kind":"function","params":[{"name":"predicate","type":{"kind":"function","params":[{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false},{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"iter","type":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"optional":false,"rest":false}],"result":{"kind":"boolean"}},"optional":false,"rest":false},{"name":"context","type":{"kind":"unknown","source":"unknown"},"optional":true,"rest":false}],"result":{"kind":"number"},"name":"findIndex","module":"lib:immutable"},"findLastIndex":{"kind":"function","params":[{"name":"predicate","type":{"kind":"function","params":[{"name":"value","type":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"optional":false,"rest":false},{"name":"index","type":{"kind":"number"},"optional":false,"rest":false},{"name":"iter","type":{"kind":"named","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts","recursive":true},"optional":false,"rest":false}],"result":{"kind":"boolean"}},"optional":false,"rest":false},{"name":"context","type":{"kind":"unknown","source":"unknown"},"optional":true,"rest":false}],"result":{"kind":"number"},"name":"findLastIndex","module":"lib:immutable"},"[Symbol.iterator]":{"kind":"function","params":[],"result":{"kind":"iterator","value":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}},"equals":{"kind":"function","params":[{"name":"other","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false}],"result":{"kind":"boolean"},"name":"equals","module":"lib:immutable"},"hashCode":{"kind":"unknown","cut":true},"has":{"kind":"unknown","cut":true},"includes":{"kind":"unknown","cut":true},"contains":{"kind":"unknown","cut":true},"first":{"kind":"unknown","cut":true},"last":{"kind":"unknown","cut":true},"getIn":{"kind":"unknown","cut":true},"hasIn":{"kind":"unknown","cut":true},"toObject":{"kind":"unknown","cut":true},"toMap":{"kind":"unknown","cut":true},"toOrderedMap":{"kind":"unknown","cut":true},"toSet":{"kind":"unknown","cut":true},"toOrderedSet":{"kind":"unknown","cut":true},"toList":{"kind":"unknown","cut":true},"toStack":{"kind":"unknown","cut":true},"toKeyedSeq":{"kind":"unknown","cut":true},"toIndexedSeq":{"kind":"unknown","cut":true}},"name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/KitDnd.ts"},"tmpItem":{"kind":"named","source":"S"},"itemDataKeys":{"kind":"list","element":{"kind":"number"},"immutable":true,"name":"List","module":"lib:immutable"}},"answers":{"port_4":{"kind":"named","source":"S"},"port_5":{"kind":"boolean"},"port_6":{"kind":"list","element":{"kind":"number"},"immutable":true,"name":"List","module":"lib:immutable"},"port_7":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"port_8":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"port_9":{"kind":"boolean"},"port_10":{"kind":"boolean"},"port_11":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_13":{"kind":"boolean"}}}
@@ -4153,12 +3628,6 @@ pub fn t_useDraggable_useDraggable_lambda_158_lambda_284(bound: &[V], a_0: &std:
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react-dnd.getItem)"],"shared":[],"code":[],"changes":[],"reads":["monitor","item"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":21,"acts":false,"from":{"check_1":["item"],"part_2":["item"],"index":["item"],"part_3":["item"],"dataKeys":["item"],"port_4":["*","monitor"],"tmpItem":["*","monitor"],"@answer":["*","item","monitor"],"itemDataKeys":["*","monitor"],"port_5":["*","monitor"],"port_6":["*","monitor"],"port_7":["*","monitor"],"port_8":["*","item","monitor"],"port_9":["*","item","monitor"],"t_14":["*","item","monitor"],"port_10":["*","item","monitor"],"port_11":["*","item","monitor"],"t_12":["*","item","monitor"],"port_13":["*","item","monitor"]},"leaves":[]}
 pub fn p_useDraggable_useDraggable_lambda_158_lambda_284(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
-    'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
-            let Some(a_0) = R_DragDropAreaDragDropAreaBase_StoreKeysTypeItemValue::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
-            return t_useDraggable_useDraggable_lambda_158_lambda_284(bound, &a_0);
-        }
-    }
     let v_monitor: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut ao_h_item = V::Undef;
     let v_item: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_item) };
@@ -4191,8 +3660,6 @@ pub fn p_useDraggable_useDraggable_lambda_158_lambda_284(bound: &[V], args: &[V]
         }
         return Ok(v_t_14.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of useOnIntent_useOnIntent_lambda_159_lambda_285 (&V) -> R (typed regions)
@@ -4200,8 +3667,7 @@ pub fn p_useDraggable_useDraggable_lambda_158_lambda_284(bound: &[V], args: &[V]
 pub fn t_useOnIntent_useOnIntent_lambda_159_lambda_285(bound: &[V], a_0: &V) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useOnIntent_useOnIntent_lambda_159_lambda_285(bound, a_0)); }
     let v_details: &V = a_0;
-    let mut ao_h_initialHoverClientOffset = V::Undef;
-    let v_initialHoverClientOffset: &V = bound_lent(bound, 0, &mut ao_h_initialHoverClientOffset);
+    let mut v_initialHoverClientOffset = if bound.is_empty() { V::Undef } else { bound_arg(bound, 0) };
     let mut ao_h_cols = V::Undef;
     let v_cols: &V = bound_lent(bound, 1, &mut ao_h_cols);
     let mut ao_h_edgeSize = V::Undef;
@@ -4246,7 +3712,7 @@ pub fn t_useOnIntent_useOnIntent_lambda_159_lambda_285(bound: &[V], a_0: &V) -> 
         crate::rt::put_v(&mut *v_t_14, (if ((strict_eq(&*v_clientOffset, &V::Null)) || matches!(*v_clientOffset, V::Undef)) { V::Undef } else { member_lit(&*v_clientOffset, "y")? }));
         let _ = put(&v_initialHoverClientOffset, &crate::lit!("current"), obj_lit(vec![("x", (if (truthy(&*v_t_13)) { v_t_13.clone() } else { n(0.0_f64) })), ("y", (if (truthy(&*v_t_14)) { v_t_14.clone() } else { n(0.0_f64) }))])).map(|_| V::Null)?;
     }
-    if !(truthy(&(t_checkIsOtherTarget_checkIsOtherTarget(&[], &{ let s0 = v_toIndex.clone(); let s1 = v_toDataKeys.clone(); let s2 = v_fromIndex.clone(); let s3 = v_fromDataKeys.clone(); let mut r: R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex = R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex { f_toIndex: Some(s0), f_toDataKeys: Some(s1), f_fromIndex: Some(s2), f_fromDataKeys: Some(s3), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1, 2, 3]), ..Default::default() }; std::rc::Rc::new(r) })?))) {
+    if !(truthy(&(t_checkIsOtherTarget_checkIsOtherTarget(&[], &{ let s0 = v_toIndex.clone(); let s1 = v_toDataKeys.clone(); let s2 = v_fromIndex.clone(); let s3 = v_fromDataKeys.clone(); let mut r: R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex = R_useOnIntentuseOnIntent_ToIndexToDataKeysFromIndex { f_toIndex: Some(s0), f_toDataKeys: Some(s1), f_fromIndex: Some(s2), f_fromDataKeys: Some(s3), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1, 2, 3]), view: Default::default() }; std::rc::Rc::new(r) })?))) {
         crate::rt::put_v(&mut *v_t_16, (if ((strict_eq(&*v_clientOffset, &V::Null)) || matches!(*v_clientOffset, V::Undef)) { V::Undef } else { member_lit(&*v_clientOffset, "x")? }));
         crate::rt::put_v(&mut *v_t_17, (if ((strict_eq(&*v_clientOffset, &V::Null)) || matches!(*v_clientOffset, V::Undef)) { V::Undef } else { member_lit(&*v_clientOffset, "y")? }));
         let _ = put(&v_initialHoverClientOffset, &crate::lit!("current"), obj_lit(vec![("x", (if (truthy(&*v_t_16)) { v_t_16.clone() } else { n(0.0_f64) })), ("y", (if (truthy(&*v_t_17)) { v_t_17.clone() } else { n(0.0_f64) }))])).map(|_| V::Null)?;
@@ -4267,15 +3733,13 @@ pub fn t_useOnIntent_useOnIntent_lambda_159_lambda_285(bound: &[V], a_0: &V) -> 
         crate::rt::put_v(&mut *v_t_25, (if ((strict_eq(&*v_boundingClientRect, &V::Null)) || matches!(*v_boundingClientRect, V::Undef)) { V::Undef } else { member_lit(&*v_boundingClientRect, "width")? }));
         crate::rt::put_v(&mut *v_t_26, (if ((strict_eq(&*v_boundingClientRect, &V::Null)) || matches!(*v_boundingClientRect, V::Undef)) { V::Undef } else { member_lit(&*v_boundingClientRect, "x")? }));
         crate::rt::put_v(&mut *v_t_27, (if ((strict_eq(&*v_boundingClientRect, &V::Null)) || matches!(*v_boundingClientRect, V::Undef)) { V::Undef } else { member_lit(&*v_boundingClientRect, "y")? }));
-        t_intentNumbers = Some({ let s0 = (if (truthy(&*v_t_20)) { v_t_20.clone() } else { n(-1.0_f64) }); let s1 = (if (truthy(&*v_t_21)) { v_t_21.clone() } else { n(-1.0_f64) }); let s2 = (if (truthy(&*v_t_22)) { v_t_22.clone() } else { n(-1.0_f64) }); let s3 = (if (truthy(&*v_t_23)) { v_t_23.clone() } else { n(-1.0_f64) }); let s4 = (if (truthy(&*v_t_24)) { v_t_24.clone() } else { n(-1.0_f64) }); let s5 = (if (truthy(&*v_t_25)) { v_t_25.clone() } else { n(-1.0_f64) }); let s6 = (if (truthy(&*v_t_26)) { v_t_26.clone() } else { n(-1.0_f64) }); let s7 = (if (truthy(&*v_t_27)) { v_t_27.clone() } else { n(-1.0_f64) }); let mut r: R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX = R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX { f_initialClientX: Some(s0), f_initialClientY: Some(s1), f_clientX: Some(s2), f_clientY: Some(s3), f_targetHeight: Some(s4), f_targetWidth: Some(s5), f_targetX: Some(s6), f_targetY: Some(s7), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1, 2, 3, 4, 5, 6, 7]), ..Default::default() }; std::rc::Rc::new(r) });
-        crate::rt::put_v(&mut *v_intent, ((match &t_intentNumbers { Some(ra0) => t_calcIntentPos_calcIntentPos(&[], ra0, &{ let s0 = v_cols.clone(); let s1 = v_edgeSize.clone(); let mut r: R_useOnIntentuseOnIntent_ColsEdgeSize = R_useOnIntentuseOnIntent_ColsEdgeSize { f_cols: Some(s0), f_edgeSize: Some(s1), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1]), ..Default::default() }; std::rc::Rc::new(r) }), None => p_calcIntentPos_calcIntentPos(&[], &[(match &t_intentNumbers { Some(r) => r.to_v(), None => g_intentNumbers.clone() }), obj_lit(vec![("cols", v_cols.clone()), ("edgeSize", v_edgeSize.clone())])]) })?));
-        crate::rt::put_v(&mut *v_intentKeys, (t_calcIntentDataKeys_calcIntentDataKeys(&[], &{ let s0 = v_toIndex.clone(); let s1 = v_toDataKeys.clone(); let s2 = v_fromDataKeys.clone(); let s3 = v_fromIndex.clone(); let mut r: R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys = R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys { f_toIndex: Some(s0), f_toDataKeys: Some(s1), f_fromDataKeys: Some(s2), f_fromIndex: Some(s3), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1, 2, 3]), ..Default::default() }; std::rc::Rc::new(r) })?));
+        t_intentNumbers = Some({ let s0 = (if (truthy(&*v_t_20)) { v_t_20.clone() } else { n(-1.0_f64) }); let s1 = (if (truthy(&*v_t_21)) { v_t_21.clone() } else { n(-1.0_f64) }); let s2 = (if (truthy(&*v_t_22)) { v_t_22.clone() } else { n(-1.0_f64) }); let s3 = (if (truthy(&*v_t_23)) { v_t_23.clone() } else { n(-1.0_f64) }); let s4 = (if (truthy(&*v_t_24)) { v_t_24.clone() } else { n(-1.0_f64) }); let s5 = (if (truthy(&*v_t_25)) { v_t_25.clone() } else { n(-1.0_f64) }); let s6 = (if (truthy(&*v_t_26)) { v_t_26.clone() } else { n(-1.0_f64) }); let s7 = (if (truthy(&*v_t_27)) { v_t_27.clone() } else { n(-1.0_f64) }); let mut r: R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX = R_useOnIntentuseOnIntent_InitialClientXInitialClientYClientX { f_initialClientX: Some(s0), f_initialClientY: Some(s1), f_clientX: Some(s2), f_clientY: Some(s3), f_targetHeight: Some(s4), f_targetWidth: Some(s5), f_targetX: Some(s6), f_targetY: Some(s7), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1, 2, 3, 4, 5, 6, 7]), view: Default::default() }; std::rc::Rc::new(r) });
+        crate::rt::put_v(&mut *v_intent, ((match &t_intentNumbers { Some(ra0) => t_calcIntentPos_calcIntentPos(&[], ra0, &{ let s0 = v_cols.clone(); let s1 = v_edgeSize.clone(); let mut r: R_useOnIntentuseOnIntent_ColsEdgeSize = R_useOnIntentuseOnIntent_ColsEdgeSize { f_cols: Some(s0), f_edgeSize: Some(s1), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1]), view: Default::default() }; std::rc::Rc::new(r) }), None => p_calcIntentPos_calcIntentPos(&[], &[(match &t_intentNumbers { Some(r) => r.to_v(), None => g_intentNumbers.clone() }), obj_lit(vec![("cols", v_cols.clone()), ("edgeSize", v_edgeSize.clone())])]) })?));
+        crate::rt::put_v(&mut *v_intentKeys, (t_calcIntentDataKeys_calcIntentDataKeys(&[], &{ let s0 = v_toIndex.clone(); let s1 = v_toDataKeys.clone(); let s2 = v_fromDataKeys.clone(); let s3 = v_fromIndex.clone(); let mut r: R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys = R_useOnIntentuseOnIntent_ToIndexToDataKeysFromDataKeys { f_toIndex: Some(s0), f_toDataKeys: Some(s1), f_fromDataKeys: Some(s2), f_fromIndex: Some(s3), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1, 2, 3]), view: Default::default() }; std::rc::Rc::new(r) })?));
         crate::rt::put_v(&mut *v_done, proc_value(p_useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354, vec![v_initialHoverClientOffset.clone(), v_clientOffset.clone(), v_fromItem.clone(), v_toDataKeys.clone(), v_toIndex.clone()], "done"));
         crate::rt::put_v(&mut *v_called_30, call_text(&v_cb, &[v_details.clone(), v_intent.clone(), v_intentKeys.clone(), v_done.clone()], "cb")?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// useOnIntent_useOnIntent_lambda_159_lambda_285 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:30#useOnIntent_useOnIntent_lambda_159_lambda_285
@@ -4285,14 +3749,13 @@ pub fn t_useOnIntent_useOnIntent_lambda_159_lambda_285(bound: &[V], a_0: &V) -> 
 pub fn p_useOnIntent_useOnIntent_lambda_159_lambda_285(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_useOnIntent_useOnIntent_lambda_159_lambda_285(bound, args.get(0).unwrap_or(&V::Undef));
         }
     }
     let v_details: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_initialHoverClientOffset = V::Undef;
-    let v_initialHoverClientOffset: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_initialHoverClientOffset) };
+    let mut v_initialHoverClientOffset = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
     let mut ao_h_cols = V::Undef;
     let v_cols: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_cols) };
     let mut ao_h_edgeSize = V::Undef;
@@ -4364,37 +3827,8 @@ pub fn p_useOnIntent_useOnIntent_lambda_159_lambda_285(bound: &[V], args: &[V]) 
         crate::rt::put_v(&mut *v_called_30, call_text(&v_cb, &[v_details.clone(), v_intent.clone(), v_intentKeys.clone(), v_done.clone()], "cb")?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef, V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut v_keys = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let v_ix: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_initialHoverClientOffset = V::Undef;
-    let v_initialHoverClientOffset: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_initialHoverClientOffset) };
-    let mut v_clientOffset = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 1) };
-    let mut ao_h_fromItem = V::Undef;
-    let v_fromItem: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_fromItem) };
-    let mut ao_h_toDataKeys = V::Undef;
-    let v_toDataKeys: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_toDataKeys) };
-    let mut ao_h_toIndex = V::Undef;
-    let v_toIndex: &V = if bound.is_empty() { args.get(6).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_toIndex) };
-    let mut v_t_1 = crate::rt::Lv::of((if ((strict_eq(&v_clientOffset, &V::Null)) || matches!(v_clientOffset, V::Undef)) { V::Undef } else { member_lit(&v_clientOffset, "x")? }));
-    let mut v_t_2 = crate::rt::Lv::of((if ((strict_eq(&v_clientOffset, &V::Null)) || matches!(v_clientOffset, V::Undef)) { V::Undef } else { member_lit(&v_clientOffset, "y")? }));
-    let _ = put(&v_initialHoverClientOffset, &crate::lit!("current"), obj_lit(vec![("x", (if (truthy(&*v_t_1)) { v_t_1.clone() } else { n(0.0_f64) })), ("y", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { n(0.0_f64) }))])).map(|_| V::Null)?;
-    let _ = put(&v_fromItem, &crate::lit!("dataKeys"), (if matches!(v_keys, V::Undef) { v_toDataKeys.clone() } else { v_keys.clone() })).map(|_| V::Null)?;
-    let _ = put(&v_fromItem, &crate::lit!("index"), (if matches!(v_keys, V::Undef) { v_toIndex.clone() } else { (if (type_is(&v_ix, "number")) { v_ix.clone() } else { v_toIndex.clone() }) })).map(|_| V::Null)?;
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354 (packages/kit-dnd/src/useOnIntent/useOnIntent.ts)
 /// @origin @ui-schema/kit-dnd@0.0.0/useOnIntent/useOnIntent.ts:82#useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354
 /// @p abstractTypes= {"params":{"keys":{"kind":"named","source":"DataKeys","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/index.ts","optional":true},"ix":{"kind":"number","optional":true},"initialHoverClientOffset":{"kind":"unknown"},"clientOffset":{"kind":"unknown"},"fromItem":{"kind":"unknown"},"toDataKeys":{"kind":"named","source":"DataKeys","name":"DataKeys","module":"packages/kit-dnd/src/KitDnd/index.ts","optional":true},"toIndex":{"kind":"number","optional":true}},"result":{"kind":"void"}}
@@ -4402,11 +3836,12 @@ pub fn t_useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354(bound: &[V], a
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["initialHoverClientOffset","fromItem"],"reads":["keys","ix","initialHoverClientOffset","clientOffset","fromItem","toDataKeys","toIndex"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":4,"acts":true,"from":{"t_1":["clientOffset"],"t_2":["clientOffset"],"@answer":[]},"leaves":[]}
 pub fn p_useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
-    let mut v_keys = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
+    let v_keys: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let v_ix: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
     let mut ao_h_initialHoverClientOffset = V::Undef;
     let v_initialHoverClientOffset: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_initialHoverClientOffset) };
-    let mut v_clientOffset = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 1) };
+    let mut ao_h_clientOffset = V::Undef;
+    let v_clientOffset: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_clientOffset) };
     let mut ao_h_fromItem = V::Undef;
     let v_fromItem: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_fromItem) };
     let mut ao_h_toDataKeys = V::Undef;
@@ -4419,8 +3854,6 @@ pub fn p_useOnIntent_useOnIntent_lambda_159_lambda_285_lambda_354(bound: &[V], a
     let _ = put(&v_fromItem, &crate::lit!("dataKeys"), (if matches!(v_keys, V::Undef) { v_toDataKeys.clone() } else { v_keys.clone() })).map(|_| V::Null)?;
     let _ = put(&v_fromItem, &crate::lit!("index"), (if matches!(v_keys, V::Undef) { v_toIndex.clone() } else { (if (type_is(&v_ix, "number")) { v_ix.clone() } else { v_toIndex.clone() }) })).map(|_| V::Null)?;
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// every process by its model id, with its parameter names
@@ -4473,6 +3906,14 @@ pub fn react_error_handler(id: &str) -> Option<ProcFn> {
         _ => None,
     }
 }
+
+/// the keys of its one parameter a process's answer can depend on, where a key it reads never matters: (true, keys)
+/// these keys only, (false, keys) every key but these
+pub static PARAM_KEYS: &[(ProcFn, bool, &[&str])] = &[
+
+];
+/// the row of PARAM_KEYS for a process, by its code's address
+pub fn param_keys(f: usize) -> Option<(bool, &'static [&'static str])> { PARAM_KEYS.iter().find(|(p, _, _)| *p as usize == f).map(|(_, only, keys)| (*only, *keys)) }
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live

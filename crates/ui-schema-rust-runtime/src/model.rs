@@ -13,6 +13,7 @@ pub struct Model {
     pub class: fn(&str) -> Option<Rc<Class>>,
     pub library_class: fn(&str) -> Option<(&'static str, &str)>,
     pub react_error_handler: fn(&str) -> Option<ProcFn>,
+    pub param_keys: fn(usize) -> Option<(bool, &'static [&'static str])>,
     pub live_objects: bool,
     pub init_library: fn() -> Result<(), V>,
     pub init_module: fn(&str) -> Result<(), V>,
@@ -29,6 +30,8 @@ pub fn class(id: &str) -> Option<Rc<Class>> { models().iter().find_map(|m| (m.cl
 pub fn library_class(port: &str) -> Option<(&'static str, &str)> { models().iter().find_map(|m| (m.library_class)(port)) }
 /// a React class component's error boundary handler (static getDerivedStateFromError), from the model that holds it
 pub fn react_error_handler(id: &str) -> Option<ProcFn> { models().iter().find_map(|m| (m.react_error_handler)(id)) }
+/// the keys of its one parameter a process's answer can depend on (a model's PARAM_KEYS), by its code's address
+pub fn param_keys(f: usize) -> Option<(bool, &'static [&'static str])> { MODELS.with(|ms| ms.borrow().iter().find_map(|(m, _)| (m.param_keys)(f))) }
 pub fn live_objects() -> bool { models().iter().any(|m| m.live_objects) }
 /// each registered model's top levels, once, in the order the models joined (dependencies first)
 pub fn init_library() -> Result<(), V> {

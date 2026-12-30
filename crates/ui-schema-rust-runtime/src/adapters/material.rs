@@ -418,8 +418,11 @@ fn check(ui: &mut Ui, props: &Props, kids: &[Node], label: Option<String>) -> Re
 fn mui_switch(ui: &mut Ui, on: &mut bool, label: &str, enabled: bool, small: bool) -> Response {
     let (bw, bh, tw, th, d): (f32, f32, f32, f32, f32) = if small { (40.0, 24.0, 26.0, 10.0, 16.0) } else { (58.0, 38.0, 34.0, 14.0, 20.0) };
     let ink = eg::Color32::from_black_alpha(222);
-    let galley = ui.fonts_mut(|f| f.layout_no_wrap(label.to_owned(), eg::FontId::proportional(16.0), if enabled { ink } else { eg::Color32::from_black_alpha(97) }));
     let over: f32 = if label.is_empty() { 0.0 } else { 11.0 };
+    // the label wraps in the room left beside the box, as FormControlLabel's text wraps in its container (a long label
+    // never runs past the panel's edge), the box centred on its lines
+    let room = (ui.available_width() - (bw - over)).max(bw);
+    let galley = ui.fonts_mut(|f| f.layout(label.to_owned(), eg::FontId::proportional(16.0), if enabled { ink } else { eg::Color32::from_black_alpha(97) }, room));
     let size = eg::vec2(bw - over + galley.size().x, bh.max(galley.size().y));
     let (rect, mut r) = ui.allocate_exact_size(size, if enabled { Sense::click() } else { Sense::hover() });
     if r.clicked() && enabled { *on = !*on; r.mark_changed(); }
@@ -532,7 +535,12 @@ fn small_field(ui: &mut Ui, value: &mut String, spec: &FieldSpec) -> Response {
     let label = required_mark(&spec.label, spec.required);
     let up = focused || !value.is_empty() || !spec.placeholder.is_empty();
     let label_c = if spec.error { red } else if focused { primary } else { eg::Color32::from_black_alpha(153) };
-    let lg = if label.is_empty() { None } else { Some(ui.fonts_mut(|f| f.layout_no_wrap(label.clone(), eg::FontId::proportional(if up { 12.0 } else { 16.0 }), label_c))) };
+    // (one row inside the outline, cut with an ellipsis, as the label's text-overflow: ellipsis keeps it in the field)
+    let lg = if label.is_empty() { None } else {
+        let mut job = eg::text::LayoutJob::simple_singleline(label.clone(), eg::FontId::proportional(if up { 12.0 } else { 16.0 }), label_c);
+        job.wrap = eg::text::TextWrapping { max_width: (rect.width() - 28.0).max(1.0), max_rows: 1, break_anywhere: true, overflow_character: Some('\u{2026}') };
+        Some(ui.fonts_mut(|f| f.layout_job(job)))
+    };
     p.rect_stroke(rect.shrink(stroke_w / 2.0), 4.0, eg::Stroke::new(stroke_w, stroke_c), eg::StrokeKind::Inside);
     if let Some(g) = lg {
         if up {

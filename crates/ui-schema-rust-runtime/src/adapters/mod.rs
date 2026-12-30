@@ -9,6 +9,8 @@ pub mod standard;
 pub mod later;
 // which values a rendered subtree read (rt::read and Immutable get/getIn/has), so a subtree whose reads still hold is reused
 pub mod reads;
+// places in a component tree as ids, made once and shared (react.rs)
+pub mod place;
 // styling and popups: Emotion, stylis, dom-helpers, Popper (styling.rs) over pure cores held to the originals' answers
 pub mod styling;
 pub mod css;
@@ -197,13 +199,28 @@ pub fn im_has(c: &V, k: &V, text: &str) -> R {
 /// prepared form when it has one, the general way otherwise
 #[inline]
 pub fn im_get_slot(c: &V, slot: u8, k: &V, text: &str) -> R {
+    if let Some(x) = immutable::slot_prepared(c, slot) { if !crate::rt::reads_tracked() && !crate::adapters::reads::active() { return Ok(x.cloned().unwrap_or(V::Undef)); } }
     if !crate::rt::reads_tracked() && !crate::adapters::reads::active() { if let Some(x) = immutable::coll_ready(c).and_then(|c| immutable::slot_get(c, slot)) { return Ok(x.cloned().unwrap_or(V::Undef)); } }
     im_get(c, k, text)
 }
 #[inline]
 pub fn im_has_slot(c: &V, slot: u8, k: &V, text: &str) -> R {
+    if let Some(x) = immutable::slot_prepared(c, slot) { if !crate::rt::reads_tracked() && !crate::adapters::reads::active() { return Ok(V::Bool(x.is_some())); } }
     if !crate::rt::reads_tracked() && !crate::adapters::reads::active() { if let Some(x) = immutable::coll_ready(c).and_then(|c| immutable::slot_get(c, slot)) { return Ok(V::Bool(x.is_some())); } }
     im_has(c, k, text)
+}
+/// x.get("k") / x.has("k") with the key written in the code, on a value whose kind the code doesn't know (keySlots): a
+/// data-library collection (not a record) that keeps its prepared form answers from the key's slot; any other value
+/// takes the method call as written
+#[inline]
+pub fn written_key(has: bool, c: &V, slot: u8, k: &V, text: &str) -> R {
+    if let Some(x) = immutable::slot_prepared(c, slot) { if !crate::rt::reads_tracked() && !crate::adapters::reads::active() { return Ok(if has { V::Bool(x.is_some()) } else { x.cloned().unwrap_or(V::Undef) }); } }
+    if !crate::rt::reads_tracked() && !crate::adapters::reads::active() {
+        if let Some(x) = immutable::coll_ready(c).filter(|x| x.kind != immutable::Kind::Record).and_then(|c| immutable::slot_get(c, slot)) {
+            return Ok(if has { V::Bool(x.is_some()) } else { x.cloned().unwrap_or(V::Undef) });
+        }
+    }
+    crate::rt::method_call(c, &(if has { crate::lit!("has") } else { crate::lit!("get") }), std::slice::from_ref(k), false, false, text)
 }
 pub fn lib_method(id: &str, args: &[V], text: &str) -> R {
     if let (Some(name), Some(recv)) = (id.strip_prefix("immutable."), args.first()) {
@@ -237,8 +254,6 @@ pub fn for_of(args: &[V], text: &str) -> Result<ForOf, V> {
 /// a list spread into a list literal ([...a, x], read by concat_then): a list is handed back as itself (the join copies
 /// its items as it reads them, so no copy of its own is made first); anything else iterable is copied as loop_port does
 pub fn spread_src(args: &[V], text: &str) -> R { if let [V::Arr(_)] = args { return Ok(args[0].clone()); } loop_port("items", args, text) }
-/// for_of where the model's next() step names the same source as its iterator (the writer keeps which one in the name)
-pub fn for_of_named(args: &[V], text: &str) -> Result<ForOf, V> { for_of(args, text) }
 pub fn loop_port(name: &str, args: &[V], text: &str) -> R {
     // [...list]: an array's items copied as they stand, before the name is looked up among the globals' ports
     if let [V::Arr(xs)] = args { if name == "items" { return Ok(crate::rt::arr(xs.borrow().clone())); } }
@@ -390,7 +405,7 @@ pub fn port(id: &str, args: &[V], text: &str) -> R {
 }
 /// JavaScript members and methods the reader writes as js.<name> ports on a receiver (convert/src/adapters/js-globals.mjs)
 const JS_MEMBERS: &[&str] = &["origin", "pathname", "href", "search", "hash", "host", "hostname", "protocol", "size", "message", "name"];
-const JS_METHODS: &[&str] = &["get", "set", "has", "delete", "add", "toString", "test", "exec", "keys", "values", "entries", "forEach", "clear"];
+const JS_METHODS: &[&str] = &["get", "set", "has", "delete", "add", "toString", "test", "exec", "keys", "values", "entries", "forEach", "clear", "getTime", "valueOf"];
 
 /// a host value an adapter hands to another engine live (by number, read and called through a stand-in): its class name
 pub fn live_kind(v: &V) -> Option<String> {
@@ -579,6 +594,15 @@ pub fn walk_direct(id: &str, recv: &V, f: crate::rt::ProcFn, bound: &[V], rest: 
             ("immutable.find", 0) => { for i in 0..len { let x = item(i).unwrap_or(V::Undef); if crate::rt::truthy(&f(bound, &[x.clone(), idx(i), recv.clone()])?) { return Ok(x); } } return Ok(V::Undef); }
             ("immutable.forEach", 0) => { for i in 0..len { let Some(x) = item(i) else { break }; f(bound, &[x, idx(i), recv.clone()])?; } return Ok(V::Undef); }
             _ => {}
+        }
+    }
+    // a data-library collection (not a record) walked by forEach: its entries in order, each (value, key, collection),
+    // stopping at an answer of false, answering the count, as the library's forEach does; no function value made
+    if id == "immutable.forEach" && rest.is_empty() && !crate::rt::reads_tracked() && !reads::active() {
+        if let Some(c) = immutable::coll_ready(recv).filter(|c| c.kind != immutable::Kind::Record) {
+            let mut k = 0usize;
+            for (key, x) in immutable::pairs(c) { k += 1; if matches!(f(bound, &[x, key, recv.clone()])?, V::Bool(false)) { break; } }
+            return Ok(n(k as f64));
         }
     }
     let mut args = Vec::with_capacity(2 + rest.len());

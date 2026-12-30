@@ -4953,7 +4953,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust-json-pointer",
  "ui-schema-rust-runtime",
@@ -4961,7 +4961,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-code-editor"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "egui 0.37.0",
  "egui 0.38.1",
@@ -4969,7 +4969,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-dictionary"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust",
  "ui-schema-rust-json-schema",
@@ -4978,7 +4978,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-ds-bootstrap"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust",
  "ui-schema-rust-engine",
@@ -4987,7 +4987,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-ds-material"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust",
  "ui-schema-rust-engine",
@@ -5031,7 +5031,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-engine"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust",
  "ui-schema-rust-json-schema",
@@ -5040,7 +5040,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-form"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "eframe 0.37.0",
  "eframe 0.38.1",
@@ -5064,14 +5064,14 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-json-pointer"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust-runtime",
 ]
 
 [[package]]
 name = "ui-schema-rust-json-schema"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust",
  "ui-schema-rust-json-pointer",
@@ -5080,14 +5080,14 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-kit-dnd"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust-runtime",
 ]
 
 [[package]]
 name = "ui-schema-rust-material-dnd"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust",
  "ui-schema-rust-ds-material",
@@ -5098,7 +5098,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-material-pickers"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust-engine",
  "ui-schema-rust-runtime",
@@ -5106,7 +5106,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-pro"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "ui-schema-rust",
  "ui-schema-rust-engine",
@@ -5115,7 +5115,7 @@ dependencies = [
 
 [[package]]
 name = "ui-schema-rust-runtime"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "egui 0.37.0",
  "egui 0.38.1",

@@ -72,10 +72,18 @@ mod web {
         start: Option<(f64, f64, f64)>, moved: bool, node: Option<u64>, selecting: bool,
         // a one-finger drag scrolls what is under it, as on a web page: the last point and time, and the speed (points per ms)
         dragging: bool, last: Option<(Pos2, f64)>, speed: Vec2,
+        // where the scroll began: the wheel turns there for the whole drag and its fling, so what began scrolling keeps
+        // scrolling wherever the finger goes (a page latches a scroll to its scroller until the finger lifts)
+        anchor: Option<Pos2>,
+        // which scroller the drag latched to, decided once at its start as a page does: the form (Some(false)), or,
+        // when the form doesn't move under the first scroll (at its end that way), what holds the page (Some(true));
+        // the scroll owed to the page until that is decided
+        latch: Option<bool>,
+        owed: Vec2,
     }
 
     /// This layer's version, on its root element as `data-build`; raised with every change a person could notice.
-    pub const BUILD: &str = "12";
+    pub const BUILD: &str = "15";
 
     struct Mirror {
         ctx: Context,
@@ -112,6 +120,10 @@ mod web {
         log_last: String,
         // a finger's scroll still moving after the lift, as a page's does: (points per ms, last frame's time, where)
         fling: Option<(Vec2, f64, Pos2)>,
+        // the fling is the page's (its drag latched to the page), not the form's
+        fling_page: bool,
+        // this frame's input held a drag's wheel turn (whether egui consumed it decides the drag's latch)
+        wheeled: bool,
         // the field and keyboard height the focused field was last lifted above the keyboard for
         lifted: Option<(u64, i64)>,
         // the form's edges in the page: an input just before the first field the app drew and one just after the last.
@@ -126,6 +138,16 @@ mod web {
         edge_end: Option<(i32, u64)>,
         // each node's parent in the last tree
         parents: HashMap<u64, NodeId>,
+        // the focused field whose row the app no longer draws (scrolled far out of a list that draws only the rows on
+        // screen): its input stays, with the focus and the keyboard, as a web page's field does wherever it is scrolled.
+        // (field, where it was last drawn, in page pixels)
+        held: Option<(u64, ::egui::Rect)>,
+        // typing into a held field: the form scrolls back until the app draws it again, as a page scrolls the caret into
+        // view on typing; (field, its value typed meanwhile, since when the form hasn't moved, the watched top, frames)
+        returning: Option<(u64, String, u64, f64, u32)>,
+        // a value typed while held that egui has not taken yet (its text is not written over it until it has)
+        pending: Option<(u64, String)>,
+        held_last: Option<(u64, ::egui::Rect)>,
         _listeners: Vec<Closure<dyn FnMut(web_sys::Event)>>,
     }
 
@@ -162,7 +184,7 @@ mod web {
         let mut mirror = Mirror {
             ctx: ctx.clone(), canvas: canvas.clone(), root: root.clone(), items: HashMap::new(), order: Vec::new(),
             nodes: HashMap::new(), tree_root: None, queue: Vec::new(), active: None, composing: false, left: None, pull_selection: None,
-            touching: Touching::default(), fingers: Vec::new(), pinch: None, pinching: false, page_pinch: false, pressed: None, tapped: None, log_on: false, log_el: None, log_last: String::new(), fling: None, lifted: None, edges: None, stepping: None, last_active: None, edge_end: None, parents: HashMap::new(), _listeners: Vec::new(),
+            touching: Touching::default(), fingers: Vec::new(), pinch: None, pinching: false, page_pinch: false, pressed: None, tapped: None, log_on: false, log_el: None, log_last: String::new(), fling: None, fling_page: false, wheeled: false, lifted: None, edges: None, stepping: None, last_active: None, edge_end: None, parents: HashMap::new(), held: None, returning: None, pending: None, held_last: None, _listeners: Vec::new(),
         };
         mirror._listeners = listen(&doc, &root);
         if let Ok(edges) = make_edges(&doc, &root) {
@@ -340,6 +362,16 @@ mod web {
         on(root_t, "input", true, Box::new(|e| with(|m| {
             let Some((id, el)) = node_of(e.target()) else { return };
             let Some(v) = text_value(&el) else { return };
+            // a held field (its row isn't drawn): the value waits, and the form scrolls back to it
+            if m.held.is_some_and(|(h, _)| h == id) {
+                if m.log_on { m.log("typing into a field scrolled out of the drawn rows: scrolling back to it"); }
+                m.pending = Some((id, v.clone()));
+                m.returning = Some((id, v, 0, f64::NAN, 0));
+                m.ctx.request_repaint();
+                return;
+            }
+            // (a value still waiting from while it was held is this one now)
+            if m.pending.as_ref().is_some_and(|(p, _)| *p == id) { m.pending = Some((id, v.clone())); }
             m.push(action(id, Action::SetValue, Some(ActionData::Value(v.into()))));
         })));
         on(root_t, "compositionstart", true, Box::new(|_| with(|m| m.composing = true)));
@@ -549,7 +581,10 @@ mod web {
                 ::egui::TouchPhase::Start if primary => {
                     // a finger down stops a scroll still moving, as on a web page
                     if m.fling.take().is_some() { m.queue.push(Event::PointerGone); }
-                    m.touching = Touching { start: Some((x, y, now)), moved: false, node, selecting: false, dragging: false, last: Some((pos, now)), speed: Vec2::ZERO };
+                    // and ends egui's scroll: what was left of the last one (a quick flick's wheel turns egui spreads over
+                    // frames) never carries into this touch
+                    m.queue.push(wheel(Vec2::ZERO, ::egui::TouchPhase::End));
+                    m.touching = Touching { start: Some((x, y, now)), moved: false, node, selecting: false, dragging: false, last: Some((pos, now)), speed: Vec2::ZERO, anchor: None, latch: None, owed: Vec2::ZERO };
                     m.pressed = node.map(|n| (n, now));
                     m.queue.push(Event::PointerMoved(pos));
                     m.queue.push(Event::PointerButton { pos, button: ::egui::PointerButton::Primary, pressed: true, modifiers: ::egui::Modifiers::NONE });
@@ -573,16 +608,26 @@ mod web {
                     if m.touching.moved && !m.touching.selecting {
                         if !m.touching.dragging {
                             m.touching.dragging = true;
+                            m.touching.anchor = m.touching.start.map(|(x0, y0, _)| m.point(x0, y0));
                             let far = Pos2::new(-1.0e6, -1.0e6);
                             m.queue.push(Event::PointerMoved(far));
                             m.queue.push(Event::PointerButton { pos: far, button: ::egui::PointerButton::Primary, pressed: false, modifiers: ::egui::Modifiers::NONE });
+                            // a finger's scroll: egui moves by each turn as it comes (no smoothing, which would leave part
+                            // of a fast swipe for later frames), until the touch's scroll ends
+                            m.queue.push(wheel(Vec2::ZERO, ::egui::TouchPhase::Start));
                         }
                         if let Some((last, t)) = m.touching.last {
                             let d = pos - last;
                             let dt = (now - t).max(1.0) as f32;
                             m.touching.speed = m.touching.speed * 0.4 + (d / dt) * 0.6;
-                            m.queue.push(Event::PointerMoved(pos));
-                            m.queue.push(Event::MouseWheel { unit: ::egui::MouseWheelUnit::Point, delta: d, modifiers: ::egui::Modifiers::NONE, phase: ::egui::TouchPhase::Move, source: ::egui::MouseWheelSource::Unknown });
+                            if m.touching.latch == Some(true) {
+                                let z = m.ctx.zoom_factor();
+                                page_scroll(&m.canvas, -d * z);
+                            } else {
+                                m.queue.push(Event::PointerMoved(m.touching.anchor.unwrap_or(pos)));
+                                m.queue.push(wheel(d, ::egui::TouchPhase::Move));
+                                if m.touching.latch.is_none() { m.touching.owed += d; }
+                            }
                         }
                         m.touching.last = Some((pos, now));
                         m.ctx.request_repaint();
@@ -596,7 +641,10 @@ mod web {
                     // scrolls until it stops)
                     let fresh = m.touching.last.is_some_and(|(_, t)| now - t < 80.0);
                     let v = if fresh && phase == ::egui::TouchPhase::End { m.touching.speed } else { Vec2::ZERO };
-                    if v.length() > 0.05 { m.fling = Some((v, now, m.touching.last.map(|l| l.0).unwrap_or(pos))); } else { m.queue.push(Event::PointerGone); }
+                    m.fling_page = m.touching.latch == Some(true);
+                    if v.length() > 0.05 { m.fling = Some((v, now, m.touching.anchor.or(m.touching.last.map(|l| l.0)).unwrap_or(pos))); } else { m.queue.push(Event::PointerGone); }
+                    // egui's scroll ends with the finger, or, flinging the form, when the fling stops
+                    if m.fling.is_none() || m.fling_page { m.queue.push(wheel(Vec2::ZERO, ::egui::TouchPhase::End)); }
                     m.touching = Touching::default();
                 }
                 ::egui::TouchPhase::End | ::egui::TouchPhase::Cancel if primary => {
@@ -671,7 +719,18 @@ mod web {
 
     impl Mirror {
         fn before_pass(&mut self, ctx: &Context, input: &mut RawInput) {
+            // a scroll's end in the same frame as its last turns would drop them (egui clears the frame's scroll at an
+            // end): a quick swipe's last moves and its lift often come together, so the end waits for the next frame
+            let cut = self.queue.iter().position({ let mut turned = false; move |e| match e {
+                Event::MouseWheel { phase: ::egui::TouchPhase::End | ::egui::TouchPhase::Cancel, .. } => turned,
+                Event::MouseWheel { delta, .. } => { if *delta != Vec2::ZERO { turned = true; } false }
+                _ => false,
+            } });
+            let later = cut.map(|i| self.queue.split_off(i)).unwrap_or_default();
+            if !later.is_empty() { ctx.request_repaint(); }
+            self.wheeled = self.touching.dragging && self.queue.iter().any(|e| matches!(e, Event::MouseWheel { .. }));
             input.events.append(&mut self.queue);
+            self.queue = later;
             // a scroll still moving after the finger lifted: as far as its speed carries it since the last frame, slowing
             if let Some((v, t, at)) = self.fling {
                 let now = js_sys::Date::now();
@@ -679,10 +738,13 @@ mod web {
                 let v2 = v * 0.95f32.powf(dt / 16.0);
                 if v2.length() < 0.02 {
                     self.fling = None;
+                    if !self.fling_page { input.events.push(wheel(Vec2::ZERO, ::egui::TouchPhase::End)); }
                     input.events.push(Event::PointerGone);
                 } else {
-                    input.events.push(Event::PointerMoved(at));
-                    input.events.push(Event::MouseWheel { unit: ::egui::MouseWheelUnit::Point, delta: v * dt, modifiers: ::egui::Modifiers::NONE, phase: ::egui::TouchPhase::Move, source: ::egui::MouseWheelSource::Unknown });
+                    if self.fling_page { page_scroll(&self.canvas, -v * dt * ctx.zoom_factor()); } else {
+                        input.events.push(Event::PointerMoved(at));
+                        input.events.push(wheel(v * dt, ::egui::TouchPhase::Move));
+                    }
                     self.fling = Some((v2, now, at));
                     ctx.request_repaint();
                 }
@@ -802,6 +864,83 @@ mod web {
             ctx.request_repaint();
         }
 
+        // typing into a held field: scroll the form toward where it went, over where it was, until the app draws it again;
+        // then its typed value goes to egui (egui then keeps its caret in view). If the form stops moving, it stays held
+        fn scroll_back_to_held(&mut self, ctx: &Context) {
+            // remember each drawn field's place, for when it goes
+            if let Some(a) = self.active_field() { if let Some(r) = self.items.get(&a).and_then(|i| i.hit) { self.held_last = Some((a, r)); } }
+            // a value typed while held goes to egui each frame the field is drawn until egui has it (the scroll back may
+            // still be easing, and carry the field out again for a frame)
+            if let Some((pid, pv)) = self.pending.clone() {
+                let drawn = self.held.is_none_or(|h| h.0 != pid) && self.items.contains_key(&pid);
+                let has = self.nodes.get(&NodeId(pid)).and_then(|n| n.value().map(|v| v.to_string()));
+                if drawn && self.returning.is_none() && has.as_deref() != Some(pv.as_str()) {
+                    self.queue.push(action(pid, Action::SetValue, Some(ActionData::Value(pv.into()))));
+                    ctx.request_repaint();
+                }
+            }
+            let Some((id, value, still, top, frames)) = self.returning.clone() else {
+                // a value still waiting, and the field scrolled out again: back to it again
+                if let Some((pid, pv)) = self.pending.clone() {
+                    if self.held.is_some_and(|h| h.0 == pid) { self.returning = Some((pid, pv, 0, f64::NAN, 0)); ctx.request_repaint(); }
+                }
+                return;
+            };
+            // back once it shows (drawn in the tree is not enough: it may be cut by the list's edge)
+            let shown = self.held.is_none_or(|h| h.0 != id) && self.items.get(&id).is_some_and(|i| i.hit.is_some());
+            if shown {
+                self.returning = None;
+                if self.items.contains_key(&id) {
+                    self.queue.push(action(id, Action::SetValue, Some(ActionData::Value(value.into()))));
+                    if self.log_on { self.log("the field is drawn again: its typed value goes to egui"); }
+                }
+                ctx.request_repaint();
+                return;
+            }
+            let Some(r) = self.held.filter(|h| h.0 == id).map(|h| h.1).or(self.held_last.filter(|h| h.0 == id).map(|h| h.1)) else { return };
+            let c: &HtmlElement = self.canvas.as_ref();
+            let h = c.client_height() as f32;
+            // which way: it went above the drawing or below it
+            let dir: f32 = if r.center().y < h / 2.0 { 1.0 } else { -1.0 };
+            // watched: the first drawn field's top (the form moving at all)
+            let now_top = self.order.first().and_then(|n| self.items.get(n)).map(|i| i.el.get_bounding_client_rect().top()).unwrap_or(f64::NAN);
+            let t = js_sys::Date::now();
+            let still = if frames > 0 && (now_top - top).abs() < 0.5 { if still == 0 { t as u64 } else { still } } else { 0 };
+            if (still != 0 && t - still as f64 > 400.0) || frames > 900 {
+                self.returning = None;
+                if self.log_on { self.log("the form doesn't scroll back to the field: it stays out of view"); }
+                return;
+            }
+            let zoom = ctx.zoom_factor();
+            let at = Pos2::new(r.center().x, r.center().y.clamp(24.0, (h - 24.0).max(24.0)));
+            self.queue.push(Event::PointerMoved(Pos2::new(at.x / zoom, at.y / zoom)));
+            self.queue.push(Event::MouseWheel { unit: ::egui::MouseWheelUnit::Point, delta: Vec2::new(0.0, dir * 120.0 / zoom), modifiers: ::egui::Modifiers::NONE, phase: ::egui::TouchPhase::Move, source: ::egui::MouseWheelSource::Unknown });
+            self.returning = Some((id, value, still, now_top, frames + 1));
+            ctx.request_repaint();
+        }
+
+        // a drag's first scroll went to the form: if a scroll area of the form took it, the drag stays the form's; if
+        // none did (at its end that way, or nothing to scroll), the drag is the page's from then on, as a page hands a
+        // scroll that starts at a scroller's end to the one around it, and the scroll owed goes to the page. (egui
+        // leaves the frame's wheel delta in place unless a scroll area consumed it)
+        fn latch_drag(&mut self, ctx: &Context) {
+            if !self.touching.dragging || self.touching.latch.is_some() || self.touching.owed == Vec2::ZERO { return; }
+            if !std::mem::take(&mut self.wheeled) { return; }
+            // judged along the drag's main direction only: a finger never moves straight, and a list that scrolls up
+            // and down leaves the sideways part of each turn to whatever is around it
+            let left = ctx.input(|i| i.smooth_scroll_delta());
+            let owed = self.touching.owed;
+            let axis = if owed.y.abs() >= owed.x.abs() { 1 } else { 0 };
+            if left[axis].abs() > 0.01 && left[axis].signum() == owed[axis].signum() {
+                self.touching.latch = Some(true);
+                let owed = std::mem::take(&mut self.touching.owed);
+                page_scroll(&self.canvas, -owed * ctx.zoom_factor());
+                if self.log_on { self.log("the form is at its end this way: the drag scrolls the page"); }
+            } else {
+                self.touching.latch = Some(false);
+            }
+        }
+
         fn focused_now(&self) -> bool {
             let Some(doc) = web_sys::window().and_then(|w| w.document()) else { return false };
             doc.active_element().is_some_and(|a| self.is_ours(&a))
@@ -875,7 +1014,31 @@ mod web {
             let reachable: std::collections::HashSet<NodeId> = walk.iter().copied().collect();
             self.nodes.retain(|id, _| reachable.contains(id));
             let Some(doc) = web_sys::window().and_then(|w| w.document()) else { return };
-            let keep: std::collections::HashSet<u64> = wanted.iter().map(|w| w.0).collect();
+            let mut keep: std::collections::HashSet<u64> = wanted.iter().map(|w| w.0).collect();
+            // the focused field stays when its row is no longer drawn (held); it is let go once it loses the focus
+            let active = self.active_field();
+            let was_held = self.held.map(|h| h.0);
+            self.held = None;
+            if let Some(a) = active.filter(|a| !keep.contains(a)) {
+                let last = self.items.get(&a).and_then(|i| i.hit).or_else(|| self.held_last.filter(|h| h.0 == a).map(|h| h.1));
+                if let (Some(r), Some(el)) = (last, self.items.get(&a).map(|i| i.el.clone())) {
+                    keep.insert(a);
+                    self.held = Some((a, r));
+                    if was_held != Some(a) {
+                        // out of reach (no taps), inside the drawing (a page has nothing to scroll to), still focused
+                        let c: &HtmlElement = self.canvas.as_ref();
+                        let top = (r.min.y as f64).clamp(0.0, (c.client_height() as f64 - r.height() as f64).max(0.0));
+                        let st = el.style();
+                        let _ = st.set_property("pointer-events", "none");
+                        let _ = st.set_property("top", &format!("{top}px"));
+                        if let Some(item) = self.items.get_mut(&a) { item.hit = None; item.shown = String::new(); }
+                        if self.log_on { self.log(&format!("{} scrolled out of the drawn rows: its input stays focused", describe(Some(el.into())))); }
+                    }
+                }
+            }
+            // (a field that lost the focus is neither scrolled back to nor waited on)
+            if self.returning.as_ref().is_some_and(|r| active != Some(r.0)) { self.returning = None; }
+            if self.pending.as_ref().is_some_and(|p| active != Some(p.0)) { self.pending = None; }
             for (id, item) in self.items.iter() { if !keep.contains(id) { item.el.remove(); } }
             self.items.retain(|id, _| keep.contains(id));
             let zoom = ctx.zoom_factor();
@@ -889,13 +1052,19 @@ mod web {
                 }
                 self.update_item(ctx, *id, &node, zoom);
             }
-            // put the elements in reading order, moving only those out of place (moving the focused one would blur it)
+            // put the elements in reading order, moving only those out of place and never the focused one (moving it
+            // would blur it, and close the keyboard): the others are placed around it
             let order: Vec<u64> = wanted.iter().map(|w| w.0).collect();
             if order != self.order {
-                let kids = self.root.children();
-                for (i, id) in order.iter().enumerate() {
+                let focused = doc.active_element();
+                let mut prev: Option<web_sys::Node> = None;
+                for id in order.iter() {
                     let el: &Element = self.items[id].el.as_ref();
-                    if kids.item(i as u32).as_ref() != Some(el) { let _ = self.root.insert_before(el, kids.item(i as u32).as_ref().map(|e| e.as_ref())); }
+                    if focused.as_ref() == Some(el) { prev = Some(el.clone().into()); continue; }
+                    let at = match &prev { Some(p) => p.next_sibling(), None => self.root.first_child() };
+                    let node: &web_sys::Node = el.as_ref();
+                    if at.as_ref() != Some(node) { let _ = self.root.insert_before(node, at.as_ref()); }
+                    prev = Some(node.clone());
                 }
                 self.order = order;
             }
@@ -908,6 +1077,8 @@ mod web {
                 if now != self.log_last { self.log_last = now.clone(); self.log(&now); }
             }
             self.follow_egui_focus(ctx);
+            self.latch_drag(ctx);
+            self.scroll_back_to_held(ctx);
             self.step_past_edge(ctx);
             self.sync_selection(ctx);
             self.keep_above_keyboard();
@@ -1044,8 +1215,11 @@ mod web {
             // the field's text: egui's, except while the page is the one editing it (focused and composing, or about
             // to send this same text); a password's AccessKit value is never its text, so it is never written back
             if kind != Kind::Other && node.role() != Role::PasswordInput {
+                // (a value typed while the field was held waits until egui has it)
+                if self.pending.as_ref().is_some_and(|(p, v)| *p == id && *v == value) { self.pending = None; }
+                let waiting = self.pending.as_ref().is_some_and(|(p, _)| *p == id);
                 if let Some(now) = text_value(&el) {
-                    if now != value && !(is_active && self.composing) {
+                    if now != value && !(is_active && self.composing) && !waiting {
                         let sel = selection(&el);
                         set_text_value(&el, &value);
                         if is_active { if let Some((a, b, back)) = sel { let n = value.encode_utf16().count() as u32; set_selection(&el, a.min(n), b.min(n), back); } }
@@ -1191,6 +1365,24 @@ mod web {
         if !factor.is_finite() || factor <= 0.0 { return; }
         let z = (ctx.zoom_factor() * factor).clamp(MIN_ZOOM, MAX_ZOOM);
         if (z - ctx.zoom_factor()).abs() > 1e-4 { ctx.set_zoom_factor(z); }
+    }
+
+    // scroll what holds the form (the nearest scrolling box around the canvas, else the page) by CSS pixels
+    // a wheel turn from a finger's scroll (Start, Move by delta, End)
+    fn wheel(delta: Vec2, phase: ::egui::TouchPhase) -> Event {
+        Event::MouseWheel { unit: ::egui::MouseWheelUnit::Point, delta, modifiers: ::egui::Modifiers::NONE, phase, source: ::egui::MouseWheelSource::Unknown }
+    }
+
+    fn page_scroll(canvas: &HtmlCanvasElement, by: Vec2) {
+        if by.length() == 0.0 { return; }
+        let Some(w) = web_sys::window() else { return };
+        let mut at = canvas.parent_element();
+        while let Some(el) = at {
+            let scrolls = w.get_computed_style(&el).ok().flatten().and_then(|st| st.get_property_value("overflow-y").ok()).is_some_and(|o| o == "auto" || o == "scroll");
+            if scrolls && el.scroll_height() > el.client_height() { el.scroll_by_with_x_and_y(by.x as f64, by.y as f64); return; }
+            at = el.parent_element();
+        }
+        w.scroll_by_with_x_and_y(by.x as f64, by.y as f64);
     }
 
     fn focus_without_scroll(el: &HtmlElement) -> Result<(), JsValue> {

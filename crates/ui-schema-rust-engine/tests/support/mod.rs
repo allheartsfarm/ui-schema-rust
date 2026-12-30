@@ -260,6 +260,25 @@ pub fn port_call(id: &str, args: &[V]) -> R {
         }
         // test.spy-on (jest.spyOn): the object's member, or its getter or setter, replaced by a spy answering as the
         // implementation given, else as the member's own (called on the object)
+        // test.find-test-id (cases.mjs: screen.getByTestId(id) ...): the page's elements under document.body whose
+        // data-testid is id, answered as testing-library's query does: how = {all, missing: "throw" | "null", wait}
+        "test.find-test-id" => {
+            let id = rt::to_str(&a(0))?;
+            let how = a(1);
+            let flag = |k: &str| rt::property(&how, &s(k)).map(|v| rt::truthy(&v)).unwrap_or(false);
+            let (all, wait) = (flag("all"), flag("wait"));
+            let quiet = rt::property(&how, &s("missing")).ok().and_then(|v| rt::to_str(&v).ok()).as_deref() == Some("null");
+            let body = rt::property(&t::port("js.global.document", &[])?, &s("body"))?;
+            let sel = format!("[data-testid=\"{}\"]", id.replace('\\', "\\\\").replace('"', "\\\""));
+            let found = items(&t::method(&body, "querySelectorAll", &[s(&sel)])?)?;
+            let said = format!("[data-testid=\"{id}\"]");
+            let answer: R = if found.is_empty() {
+                if quiet { Ok(if all { arr(vec![]) } else { V::Null }) } else { Err(rt::error("TestingLibraryElementError", &format!("Unable to find an element by: {said}"))) }
+            } else if !all && found.len() > 1 {
+                Err(rt::error("TestingLibraryElementError", &format!("Found multiple elements by: {said}")))
+            } else if all { Ok(arr(found)) } else { Ok(found[0].clone()) };
+            Ok(if wait { match answer { Ok(v) => settled(v), Err(e) => rejected(e) } } else { answer? })
+        }
         // test.event (cases.mjs: fireEvent.<name>(el, init)): the event @testing-library/dom's createEvent makes, its
         // init the name's defaults and the test's, a target's values set on the element first, made by the page's own
         // constructor of that kind (its Event when the page has none), the data transfer kept on it

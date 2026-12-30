@@ -3,7 +3,7 @@
 #![allow(unused_mut, unused_variables, unused_assignments, unreachable_code, non_snake_case, dead_code, unused_parens, unused_braces)]
 //! @name= "@ui-schema/json-pointer"
 //! @language= "typescript"
-//! @package= {"name":"@ui-schema/json-pointer","version":"0.5.0-alpha.2","licence":"MIT","notice":"MIT: see LICENSE in the original","source":"packages/json-pointer/src","manifest":{"main":"./index.cjs","module":"./esm/index.js","types":"./index.d.ts","exports":{".":{"types":"./index.d.ts","import":"./esm/index.js","require":"./index.cjs"},"./*":{"types":"./*/index.d.ts","import":"./esm/*/index.js","require":"./*/index.cjs"},"./package.json":"./package.json","./esm":null},"sideEffects":false,"dependencies":{},"peerDependencies":{"immutable":"^4.0.0 || ^5.0.0"},"description":"JSON-Pointer implementation.","keywords":["json-pointer"],"license":"MIT","author":"Michael Becker <michael@bemit.codes> (https://bemit.codes)","repository":{"type":"git","url":"https://github.com/ui-schema/ui-schema.git","directory":"packages/json-pointer"},"bugs":{"url":"https://github.com/ui-schema/ui-schema/issues"},"homepage":"https://ui-schema.bemit.codes"}}
+//! @package= {"name":"@ui-schema/json-pointer","version":"0.5.0-alpha.2","licence":"MIT","notice":"MIT: see LICENSE in the original","source":"packages/json-pointer/src","manifest":{"main":"./index.cjs","module":"./esm/index.js","types":"./index.d.ts","exports":{".":{"types":"./index.d.ts","import":"./esm/index.js","require":"./index.cjs"},"./*":{"types":"./*/index.d.ts","import":"./esm/*/index.js","require":"./*/index.cjs"},"./package.json":"./package.json","./esm":null},"sideEffects":false,"dependencies":{},"peerDependencies":{"immutable":"^4.0.0 || ^5.0.0"},"description":"JSON-Pointer implementation.","keywords":["json-pointer"],"license":"MIT","author":"Michael Becker <michael@bemit.codes> (https://bemit.codes)","repository":{"type":"git","url":"https://github.com/ui-schema/ui-schema.git","directory":"packages/json-pointer"},"bugs":{"url":"https://github.com/ui-schema/ui-schema/issues"},"homepage":"https://ui-schema.bemit.codes"},"notices":{"LICENSE":"MIT License\n\nCopyright (c) 2025 Michael Becker <michael@bemit.codes> (https://bemit.codes)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"}}
 //! @reexports {"module":"packages/json-pointer/src/index.ts","from":"packages/json-pointer/src/escapePointer/index.ts","names":"*"}
 //! @reexports {"module":"packages/json-pointer/src/index.ts","from":"packages/json-pointer/src/pointerToKeySeq/index.ts","names":"*"}
 //! @reexports {"module":"packages/json-pointer/src/index.ts","from":"packages/json-pointer/src/resolvePointer/index.ts","names":"*"}
@@ -450,11 +450,9 @@
 //! @ports {"id":"immutable.updateIn","kind":"method","out":"host","sites":["packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:199","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:219"]}
 //! @classes {"id":"ErrorNoWidgetMatches_ErrorNoWidgetMatches","name":"ErrorNoWidgetMatches","module":"packages/ui-schema/src/matchWidget/ErrorNoWidgetMatches.ts","origin":"@ui-schema/ui-schema@0.5.0-alpha.3/matchWidget/ErrorNoWidgetMatches.ts:1#ErrorNoWidgetMatches","extends":"js.Error","super":"ErrorNoWidgetMatches_ErrorNoWidgetMatches_super","init":"ErrorNoWidgetMatches_ErrorNoWidgetMatches_init","params":["scope","widgetId"],"methods":{}}
 //! @classes {"id":"ValidatorOutput_ValidatorOutput","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","origin":"@ui-schema/ui-schema@0.5.0-alpha.3/ValidatorOutput/ValidatorOutput.ts:57#ValidatorOutput","init":"ValidatorOutput_ValidatorOutput_init","params":[],"methods":{"addError":"ValidatorOutput_ValidatorOutput_addError"}}
-//! @effects= {"version":1,"over":"255:d33d94b9445bd9df","world":""}
+//! @effects= {"version":1,"over":"255:d33d94b9445bd9df","layer":"proven","world":""}
 use crate::rt::*;
 use crate::adapters;
-#[allow(unused_imports)]
-pub use ui_schema_rust::model::R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation;
 #[allow(unused_imports)]
 pub use ui_schema_rust::model::R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey;
 #[allow(unused_imports)]
@@ -1499,8 +1497,6 @@ pub fn p_InheritKeywords_InheritKeywords(bound: &[V], args: &[V]) -> R {
     let v_keywords = args.get(0).unwrap_or(&V::Undef);
     let v_should = args.get(1).unwrap_or(&V::Undef);
     return Ok(obj_lit(vec![("handle", proc_value(p_InheritKeywords_InheritKeywords_lambda_1, vec![(*v_should).clone(), (*v_keywords).clone()], "handle"))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// requiredPlugin (made once)
@@ -1522,8 +1518,6 @@ fn p_RequiredPlugin_requiredPlugin_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("RequiredPlugin_requiredPlugin_value"), obj_lit(vec![("handle", crate::rt::with_typed(export_value(p_RequiredPlugin_requiredPlugin_value_lambda_2, "handle", "RequiredPlugin_requiredPlugin_value_lambda_2"), 2209869151, t_RequiredPlugin_requiredPlugin_value_lambda_2 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("RequiredPlugin_requiredPlugin_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// SortPlugin (made once)
@@ -1545,8 +1539,6 @@ fn p_SortPlugin_SortPlugin_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("SortPlugin_SortPlugin_value"), obj_lit(vec![("handle", crate::rt::with_typed(export_value(p_SortPlugin_SortPlugin_value_lambda_3, "handle", "SortPlugin_SortPlugin_value_lambda_3"), 2209869151, t_SortPlugin_SortPlugin_value_lambda_3 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("SortPlugin_SortPlugin_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// standardValidators (made once)
@@ -1605,8 +1597,6 @@ pub fn p_StandardValidators_standardValidators_value(bound: &[V], args: &[V]) ->
         let _ = put(&v_app, &crate::lit!("StandardValidators_standardValidators_value"), arr(vec![v_item_6.clone(), v_item_7.clone(), v_item_8.clone(), v_item_9.clone(), v_item_10.clone(), v_item_11.clone(), v_item_12.clone(), v_item_13.clone(), v_item_14.clone(), v_item_15.clone(), v_item_16.clone(), v_item_17.clone(), v_value_1.clone(), v_item_18.clone(), v_value_2.clone(), v_value_3.clone(), v_value_4.clone(), v_item_19.clone(), v_value_5.clone(), v_item_20.clone(), v_item_21.clone(), v_item_22.clone()])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("StandardValidators_standardValidators_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// getValueType (packages/json-schema/src/Validator/getValueType.ts)
@@ -1635,24 +1625,22 @@ pub fn p_getValueType_getValueType(bound: &[V], args: &[V]) -> R {
                 return Ok((if (kind_is(v_value, "list")) { crate::lit!("array") } else { crate::lit!("object") }));
             } else {
                 crate::rt::put_v(&mut *v_type, type_of(v_value));
-                crate::rt::put_v(&mut *v_left_6, v_type.clone());
-                if truthy(&has_property(&(p_getValueType_jsonTypes_value(&[], &[])?), &*v_left_6)?) {
-                    return Ok(member(&(p_getValueType_jsonTypes_value(&[], &[])?), &*v_type)?);
+                crate::rt::put_v(&mut *v_left_6, std::mem::take(&mut *v_type));
+                if truthy(&(match type_word(v_value) { "string" => V::Bool(true), "number" => V::Bool(true), "boolean" => V::Bool(true), _ => V::Bool(false) })) {
+                    return Ok((match type_word(v_value) { "string" => crate::lit!("string"), "number" => crate::lit!("number"), "boolean" => crate::lit!("boolean"), _ => V::Undef }));
                 } else {
                     return Ok(V::Undef);
                 }
             }
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Validator_createRegister (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_Validator_createRegister(bound: &[V], a_0: &V) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_Validator_createRegister(bound, a_0)); }
-    let v_validators: &V = a_0;
+    let mut v_validators = a_0.clone();
     let mut v_register = crate::rt::Lv::undef();
     let mut v_validator = crate::rt::Lv::undef();
     let mut v_ret_6 = crate::rt::Lv::undef();
@@ -1661,7 +1649,7 @@ pub fn t_Validator_createRegister(bound: &[V], a_0: &V) -> R {
     let mut t_scope_1: Option<std::rc::Rc<R_ValidatorcreateRegister>> = None;
     let mut g_scope_1 = crate::rt::Lv::undef();
     let late_v_register = late_cell();
-    t_scope_1 = Some({ let mut r: R_ValidatorcreateRegister = R_ValidatorcreateRegister { ..Default::default() }; std::rc::Rc::new(r) });
+    t_scope_1 = Some({ let mut r: R_ValidatorcreateRegister = R_ValidatorcreateRegister { extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() }; std::rc::Rc::new(r) });
     let mut v_r_2 = crate::rt::Lv::of(t_Validator_deduplicateByLast(&[], &v_validators)?);
     let mut v_port_4 = crate::rt::Lv::of(adapters::port("js.new.Map", &[], "")?);
     let mut v_method_5 = crate::rt::Lv::of(crate::rt::with_typed(proc_value(p_Validator_createRegister_lambda_21, vec![late_cap(&*v_register, &late_v_register), v_validators.clone()], "toJSON"), 2876370679, t_Validator_createRegister_lambda_21 as usize));
@@ -1690,8 +1678,6 @@ pub fn t_Validator_createRegister(bound: &[V], a_0: &V) -> R {
     *v_register = v_register.clone();
     late_set(&late_v_register, &*v_register);
     return Ok(v_register.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// createRegister (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:75#createRegister
@@ -1700,7 +1686,7 @@ pub fn t_Validator_createRegister(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["changes member(register, \"handlers\"), which it didn't make (push)","changes map, which it didn't make (js.set) in Validator_deduplicateByLast","Validator_createRegister_lambda_22 changes its register (register)"],"code":[],"changes":[],"reads":["validators"],"assumed":[],"calls":["Validator_deduplicateByLast","Validator_createRegister_lambda_22"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":32,"acts":true,"from":{"scope_1":[],"r_2":["*","validators"],"port_4":[],"method_5":["*","validators"],"register":["*","validators"],"i_3":["*","validators"],"validator":["*","validators"],"ret_6":["*","validators"],"opt_8":["*","validators"],"called_7":["*","validators"],"called_9":["*","validators"],"@answer":["*","validators"]},"leaves":[]}
 pub fn p_Validator_createRegister(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_0) = Some(args.get(0).unwrap_or(&V::Undef).clone()) else { break 'typed; };
             return t_Validator_createRegister(bound, &a_0);
         }
@@ -1741,8 +1727,6 @@ pub fn p_Validator_createRegister(bound: &[V], args: &[V]) -> R {
     *v_register = v_register.clone();
     late_set(&late_v_register, &*v_register);
     return Ok(v_register.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// makeParams (packages/json-schema/src/Validator/Validator.ts)
@@ -1752,29 +1736,8 @@ pub fn p_Validator_createRegister(bound: &[V], args: &[V]) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":[],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":0,"acts":false,"from":{"@answer":[]},"leaves":[]}
 pub fn p_Validator_makeParams(bound: &[V], args: &[V]) -> R {
     return Ok(obj_lit(vec![("instanceLocation", arr(vec![])), ("keywordLocation", arr(vec![]))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of Validator_Validator (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_Validator_Validator(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_Validator_Validator(bound, a_0)); }
-    let ao_typed_args = [a_0.clone()];
-    let args: &[V] = &ao_typed_args;
-    let v_validators = args.get(0).unwrap_or(&V::Undef);
-    let mut v_scope_1 = crate::rt::Lv::of(obj(vec![]));
-    let mut v_register = crate::rt::Lv::of((traced("Validator_createRegister", &[(*v_validators).clone()], p_Validator_createRegister)?));
-    let _ = put(&*v_scope_1, &crate::lit!("validate"), crate::rt::with_typed(proc_value(p_Validator_Validator_lambda_23, vec![v_register.clone(), (*v_validators).clone(), v_scope_1.clone()], "validate"), 3009818340, t_Validator_Validator_lambda_23 as usize)).map(|_| V::Null)?;
-    let _ = put(&*v_scope_1, &crate::lit!("validateValue"), proc_value(p_Validator_Validator_lambda_24, vec![v_scope_1.clone()], "validateValue")).map(|_| V::Null)?;
-    let mut v_obj_3 = crate::rt::Lv::of(member_lit(&*v_scope_1, "validateValue")?);
-    let _ = put(&*v_obj_3, &crate::lit!("errors"), arr(vec![])).map(|_| V::Null)?;
-    let mut v_obj_4 = crate::rt::Lv::of(member_lit(&*v_scope_1, "validateValue")?);
-    let _ = put(&*v_obj_4, &crate::lit!("annotations"), arr(vec![])).map(|_| V::Null)?;
-    return Ok(obj_lit(vec![("validateValue", member_lit(&*v_scope_1, "validateValue")?), ("validate", member_lit(&*v_scope_1, "validate")?)]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// Validator (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:124#Validator
 /// @p abstractTypes= {"params":{"validators":{"kind":"list","element":{"kind":"record","fields":{"id":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"types":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"union","members":[{"kind":"literal","value":"string"},{"kind":"literal","value":"number"},{"kind":"literal","value":"boolean"},{"kind":"literal","value":"object"},{"kind":"literal","value":"integer"},{"kind":"literal","value":"null"},{"kind":"literal","value":"array"}]}}],"optional":true},"validate":{"kind":"function","params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"params","type":{"kind":"record","fields":{"instanceLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"keywordLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"instanceKey":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}],"optional":true},"canonicalUri":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"parentSchema":{"kind":"unknown","source":"any","optional":true},"failFast":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"recursive":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"validate":{"kind":"function","params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false},{"name":"params","type":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"instanceLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"keywordLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"instanceKey":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}],"optional":true},"canonicalUri":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"parentSchema":{"kind":"unknown","source":"any","optional":true},"failFast":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"recursive":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"validate":{"kind":"union","members":[{"kind":"undefined"},{"kind":"named","name":"ValidateFn","module":"packages/ui-schema/src/Validate/Validate.ts","recursive":true}],"optional":true},"root":{"kind":"unknown","source":"any","optional":true},"resource":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"findRef":{"kind":"function","params":[{"name":"canonicalRef","type":{"kind":"text"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}]}}}}],"optional":true},"output":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"unknown","cut":true,"optional":true},"error":{"kind":"unknown","cut":true},"keywordLocation":{"kind":"unknown","cut":true,"optional":true},"instanceLocation":{"kind":"unknown","cut":true,"optional":true},"absoluteKeywordLocation":{"kind":"unknown","cut":true,"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}],"optional":true},"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"unknown","cut":true},"value":{"kind":"unknown","cut":true}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}}],"optional":true}},"name":"ValidateLocationParams","module":"packages/ui-schema/src/Validate/Validate.ts"}]},"optional":true,"rest":false}],"result":{"kind":"union","members":[{"kind":"record","fields":{"valid":{"kind":"literal","value":false},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"},{"kind":"record","fields":{"valid":{"kind":"literal","value":true},"value":{"kind":"named","source":"TData"},"errors":{"kind":"undefined","optional":true},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"}]},"name":"ValidateFn","module":"packages/ui-schema/src/Validate/Validate.ts"},"root":{"kind":"unknown","source":"any","optional":true},"resource":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"findRef":{"kind":"function","params":[{"name":"canonicalRef","type":{"kind":"text"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"value":{"kind":"function","params":[],"result":{"kind":"unknown","source":"any"}}}}]}}}}],"optional":true},"output":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"},"context":{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"unknown","source":"any"}}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}}},"name":"ValidateLocationParams","module":"packages/ui-schema/src/Validate/Validate.ts"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"void"},{"kind":"record","fields":{"open":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true},"deferred":{"kind":"unknown","source":"any","optional":true},"afterAll":{"kind":"union","members":[{"kind":"undefined"},{"kind":"function","params":[{"name":"partialResult","type":{"kind":"record","fields":{"context":{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"unknown","cut":true}}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}},"output":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"unknown","cut":true,"optional":true},"error":{"kind":"unknown","cut":true},"keywordLocation":{"kind":"unknown","cut":true,"optional":true},"instanceLocation":{"kind":"unknown","cut":true,"optional":true},"absoluteKeywordLocation":{"kind":"unknown","cut":true,"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}}},"optional":false,"rest":false}],"result":{"kind":"void"},"name":"AfterAllValidator","module":"packages/json-schema/src/Validator/Validator.ts"}],"optional":true},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"}]}}},"name":"ValidatorHandler","module":"packages/json-schema/src/Validator/Validator.ts"}}},"result":{"kind":"record","fields":{"validate":{"kind":"function","params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false},{"name":"params","type":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"instanceLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"keywordLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"instanceKey":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}],"optional":true},"canonicalUri":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"parentSchema":{"kind":"unknown","source":"any","optional":true},"failFast":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"recursive":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"validate":{"kind":"union","members":[{"kind":"undefined"},{"kind":"named","name":"ValidateFn","module":"packages/ui-schema/src/Validate/Validate.ts","recursive":true}],"optional":true},"root":{"kind":"unknown","source":"any","optional":true},"resource":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"findRef":{"kind":"function","params":[{"name":"canonicalRef","type":{"kind":"text"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"value":{"kind":"function","params":[],"result":{"kind":"unknown","source":"any"}}}}]}}}}],"optional":true},"output":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}],"optional":true},"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"unknown","source":"any"}}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}}],"optional":true}},"name":"ValidateLocationParams","module":"packages/ui-schema/src/Validate/Validate.ts"}]},"optional":true,"rest":false}],"result":{"kind":"union","members":[{"kind":"record","fields":{"valid":{"kind":"literal","value":false},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"},{"kind":"record","fields":{"valid":{"kind":"literal","value":true},"value":{"kind":"named","source":"TData"},"errors":{"kind":"undefined","optional":true},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"}]},"name":"ValidateFn","module":"packages/ui-schema/src/Validate/Validate.ts"},"validateValue":{"kind":"record","fields":{"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}}},"name":"ValidateFnTypeAssert","module":"packages/json-schema/src/Validator/Validator.ts"}}},"types":{"packages/json-schema/src/Validator/Validator.ts#ValidatorParams":{"kind":"named","source":"ValidateParams","name":"ValidateParams","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorParams","aliasModule":"packages/json-schema/src/Validator/Validator.ts"},"packages/json-schema/src/Validator/Validator.ts#ValidatorStateNested":{"kind":"named","source":"ValidateStateNested","name":"ValidateStateNested","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorStateNested","aliasModule":"packages/json-schema/src/Validator/Validator.ts"},"packages/json-schema/src/Validator/Validator.ts#ValidatorStateOutput":{"kind":"named","source":"ValidateStateOutput","name":"ValidateStateOutput","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorStateOutput","aliasModule":"packages/json-schema/src/Validator/Validator.ts"},"packages/json-schema/src/Validator/Validator.ts#ValidatorState":{"kind":"intersection","members":[{"kind":"named","source":"ValidateStateNested","name":"ValidateStateNested","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorStateNested","aliasModule":"packages/json-schema/src/Validator/Validator.ts"},{"kind":"named","source":"ValidateStateOutput","name":"ValidateStateOutput","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorStateOutput","aliasModule":"packages/json-schema/src/Validator/Validator.ts"}],"name":"ValidatorState","module":"packages/json-schema/src/Validator/Validator.ts"},"packages/json-schema/src/Validator/Validator.ts#AfterAllValidator":{"kind":"function","source":"(partialResult: { context: ValidatorState['context'], output: ValidatorState['output'] }) => void","params":[{"name":"partialResult","type":{"kind":"record","source":"{ context: ValidatorState['context'], output: ValidatorState['output'] }","fields":{"context":{"kind":"unknown","source":"ValidatorState['context']","optional":false,"readonly":false},"output":{"kind":"unknown","source":"ValidatorState['output']","optional":false,"readonly":false}}},"optional":false,"rest":false}],"result":{"kind":"void"},"name":"AfterAllValidator","module":"packages/json-schema/src/Validator/Validator.ts"},"packages/json-schema/src/Validator/Validator.ts#ValidatorHandler":{"kind":"record","source":"{\n    /**\n     * unique ID of a validator, only the last one will be kept\n     */\n    id?: string\n    types?: TTypes\n    validate: (\n        schema: any,\n        value: any,\n        // value: TTypes extends undefined ? any : MappedType<Exclude<TTypes, undefined>>,\n        params: ValidatorParams & ValidatorState,\n    ) => void | ({\n        // not yet evaluated nested\n        // todo: implement\n        open?: any[]\n        // depending on resolving of another schema\n        // todo: implement\n        deferred?: any\n        afterAll?: AfterAllValidator\n    } & ValidationDetails)\n}","fields":{"id":{"kind":"text","optional":true,"readonly":false},"types":{"kind":"union","members":[{"kind":"list","element":{"kind":"named","source":"JsonSchemaKeywordType","name":"JsonSchemaKeywordType","module":"packages/json-schema/src/Definitions/index.ts"}},{"kind":"undefined"}],"optional":true,"readonly":false},"validate":{"kind":"function","source":"(\n        schema: any,\n        value: any,\n        // value: TTypes extends undefined ? any : MappedType<Exclude<TTypes, undefined>>,\n        params: ValidatorParams & ValidatorState,\n    ) => void | ({\n        // not yet evaluated nested\n        // todo: implement\n        open?: any[]\n        // depending on resolving of another schema\n        // todo: implement\n        deferred?: any\n        afterAll?: AfterAllValidator\n    } & ValidationDetails)","params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"params","type":{"kind":"intersection","members":[{"kind":"named","source":"ValidateParams","name":"ValidateParams","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorParams","aliasModule":"packages/json-schema/src/Validator/Validator.ts"},{"kind":"intersection","members":[{"kind":"named","source":"ValidateStateNested","name":"ValidateStateNested","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorStateNested","aliasModule":"packages/json-schema/src/Validator/Validator.ts"},{"kind":"named","source":"ValidateStateOutput","name":"ValidateStateOutput","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorStateOutput","aliasModule":"packages/json-schema/src/Validator/Validator.ts"}],"name":"ValidatorState","module":"packages/json-schema/src/Validator/Validator.ts"}]},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"void"},{"kind":"intersection","members":[{"kind":"record","source":"{\n        // not yet evaluated nested\n        // todo: implement\n        open?: any[]\n        // depending on resolving of another schema\n        // todo: implement\n        deferred?: any\n        afterAll?: AfterAllValidator\n    }","fields":{"open":{"kind":"list","element":{"kind":"unknown","source":"any"},"optional":true,"readonly":false},"deferred":{"kind":"unknown","source":"any","optional":true,"readonly":false},"afterAll":{"kind":"function","source":"(partialResult: { context: ValidatorState['context'], output: ValidatorState['output'] }) => void","params":[{"name":"partialResult","type":{"kind":"record","source":"{ context: ValidatorState['context'], output: ValidatorState['output'] }","fields":{"context":{"kind":"unknown","source":"ValidatorState['context']","optional":false,"readonly":false},"output":{"kind":"unknown","source":"ValidatorState['output']","optional":false,"readonly":false}}},"optional":false,"rest":false}],"result":{"kind":"void"},"name":"AfterAllValidator","module":"packages/json-schema/src/Validator/Validator.ts","optional":true,"readonly":false}}},{"kind":"named","source":"ValidationDetails","name":"ValidationDetails","module":"packages/ui-schema/src/Validate/index.ts"}]}]},"optional":false,"readonly":false}},"name":"ValidatorHandler","module":"packages/json-schema/src/Validator/Validator.ts"},"packages/json-schema/src/Validator/Validator.ts#ValidateFnTypeAssert":{"kind":"record","source":"{\n    <TData = unknown>(\n        schema: any,\n        value: unknown,\n        params?: ValidatorParams,\n    ): value is TData\n\n    errors: ValidatorOutput['errors']\n    annotations: unknown[]\n}","fields":{"errors":{"kind":"unknown","source":"ValidatorOutput['errors']","optional":false,"readonly":false},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"optional":false,"readonly":false}},"call":{"params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false},{"name":"value","type":{"kind":"unknown","source":"unknown"},"optional":false},{"name":"params","type":{"kind":"named","source":"ValidateParams","name":"ValidateParams","module":"packages/ui-schema/src/Validate/index.ts","alias":"ValidatorParams","aliasModule":"packages/json-schema/src/Validator/Validator.ts"},"optional":true}],"result":{"kind":"boolean","source":": value is TData"}},"name":"ValidateFnTypeAssert","module":"packages/json-schema/src/Validator/Validator.ts"}}}
@@ -1792,88 +1755,8 @@ pub fn p_Validator_Validator(bound: &[V], args: &[V]) -> R {
     let mut v_obj_4 = crate::rt::Lv::of(member_lit(&*v_scope_1, "validateValue")?);
     let _ = put(&*v_obj_4, &crate::lit!("annotations"), arr(vec![])).map(|_| V::Null)?;
     return Ok(obj_lit(vec![("validateValue", member_lit(&*v_scope_1, "validateValue")?), ("validate", member_lit(&*v_scope_1, "validate")?)]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_findLeastCommonMultiple (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_findLeastCommonMultiple(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_findLeastCommonMultiple(bound, a_0)); }
-    let ao_typed_args = [a_0.clone()];
-    let args: &[V] = &ao_typed_args;
-    let mut v_values = arr(args.get(0..).map(|a| a.to_vec()).unwrap_or_default());
-    let mut v_holds_2 = crate::rt::Lv::undef();
-    let mut v_i_1 = crate::rt::Lv::undef();
-    let mut v_acc_9 = crate::rt::Lv::undef();
-    let mut v_i_8 = crate::rt::Lv::undef();
-    let mut v_scaleFactors = crate::rt::Lv::undef();
-    let mut v_a = crate::rt::Lv::undef();
-    let mut v_i_13 = crate::rt::Lv::undef();
-    let mut v_b = crate::rt::Lv::undef();
-    let mut v_overallScale = crate::rt::Lv::undef();
-    let mut v_acc_15 = crate::rt::Lv::undef();
-    let mut v_i_14 = crate::rt::Lv::undef();
-    let mut v_v = crate::rt::Lv::undef();
-    let mut v_intValues = crate::rt::Lv::undef();
-    let mut v_port_20 = crate::rt::Lv::undef();
-    if (!(kind_is(&v_values, "list")) && !(kind_is(&property(&v_values, &crate::lit!("every"))?, "function"))) {
-        return Err((adapters::port("js.new.TypeError", &[crate::lit!("values.every is not a function")], "values.every")?));
-    } else {
-        crate::rt::put_v(&mut *v_holds_2, V::Bool(true));
-        crate::rt::put_v(&mut *v_i_1, n(1.0_f64));
-        while truthy(&compare("le", &*v_i_1, &count(&coalesce(&v_values, &arr(vec![])))?)?) {
-            if !(truthy(&(p_ValidatorPlugin_isFiniteNumber(&[], &[(at(&v_values, &*v_i_1)?)])?))) {
-                crate::rt::put_v(&mut *v_holds_2, V::Bool(false));
-            } else {
-                *v_i_1 = add(&*v_i_1, &n(1.0_f64))?;
-                continue;
-            }
-            break;
-        }
-        if truthy(&not(&*v_holds_2)) {
-            return Err((adapters::port("js.new.Error", &[crate::lit!("Non-finite input")], "")?));
-        } else {
-            if (truthy(&(method_call(&v_values, &crate::lit!("includes"), &[n(0.0_f64)], false, false, "values.includes")?))) {
-                return Ok(n(0.0_f64));
-            } else if (!(kind_is(&v_values, "list")) && !(kind_is(&property(&v_values, &crate::lit!("map"))?, "function"))) {
-                return Err((adapters::port("js.new.TypeError", &[crate::lit!("values.map is not a function")], "values.map")?));
-            } else {
-                crate::rt::put_v(&mut *v_acc_9, arr(vec![]));
-                crate::rt::put_v(&mut *v_i_8, n(1.0_f64));
-                while truthy(&compare("le", &*v_i_8, &count(&coalesce(&v_values, &arr(vec![])))?)?) {
-                    append_in_place(&mut *v_acc_9, &[(p_ValidatorPlugin_getScale(&[], &[(at(&v_values, &*v_i_8)?)])?)])?;
-                    *v_i_8 = add(&*v_i_8, &n(1.0_f64))?;
-                }
-                crate::rt::put_v(&mut *v_scaleFactors, v_acc_9.clone());
-                crate::rt::put_v(&mut *v_a, n(1.0_f64));
-                crate::rt::put_v(&mut *v_i_13, n(1.0_f64));
-                while truthy(&compare("le", &*v_i_13, &count(&coalesce(&*v_scaleFactors, &arr(vec![])))?)?) {
-                    crate::rt::put_v(&mut *v_b, at(&*v_scaleFactors, &*v_i_13)?);
-                    *v_a = (match (&*v_a, &*v_b,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Num(((*scalar_0) * (*scalar_1))), _ => arith("mul", &*v_a, &*v_b)? });
-                    *v_i_13 = add(&*v_i_13, &n(1.0_f64))?;
-                }
-                crate::rt::put_v(&mut *v_overallScale, v_a.clone());
-                if (!(kind_is(&v_values, "list")) && !(kind_is(&property(&v_values, &crate::lit!("map"))?, "function"))) {
-                    return Err((adapters::port("js.new.TypeError", &[crate::lit!("values.map is not a function")], "values.map")?));
-                } else {
-                    crate::rt::put_v(&mut *v_acc_15, arr(vec![]));
-                    crate::rt::put_v(&mut *v_i_14, n(1.0_f64));
-                    while truthy(&compare("le", &*v_i_14, &count(&coalesce(&v_values, &arr(vec![])))?)?) {
-                        crate::rt::put_v(&mut *v_v, at(&v_values, &*v_i_14)?);
-                        append_in_place(&mut *v_acc_15, &[(adapters::port("js.BigInt", &[(adapters::port("js.Math.round", &[(match (&*v_v, &*v_overallScale,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Num(((*scalar_0) * (*scalar_1))), _ => arith("mul", &*v_v, &*v_overallScale)? })], "Math.round")?)], "BigInt")?)])?;
-                        *v_i_14 = add(&*v_i_14, &n(1.0_f64))?;
-                    }
-                    crate::rt::put_v(&mut *v_intValues, v_acc_15.clone());
-                    crate::rt::put_v(&mut *v_port_20, adapters::port("js.Number", &[(adapters::lib_method("immutable.reduce", &[v_intValues.clone(), crate::rt::with_typed(proc_value(p_ValidatorPlugin_findLeastCommonMultiple_lambda_25, vec![], ""), 591552515, t_ValidatorPlugin_findLeastCommonMultiple_lambda_25 as usize)], "intValues.reduce")?)], "Number")?);
-                    return Ok((match (&*v_port_20, &*v_overallScale,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Num(((*scalar_0) / (*scalar_1))), _ => arith("div", &*v_port_20, &*v_overallScale)? }));
-                }
-            }
-        }
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// findLeastCommonMultiple (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:40#findLeastCommonMultiple
 /// @p abstractTypes= {"params":{"values":{"kind":"list","element":{"kind":"number"},"rest":true}},"result":{"kind":"number"},"locals":{"scaleFactors":{"kind":"list","element":{"kind":"number"}},"overallScale":{"kind":"number"},"intValues":{"kind":"list","element":{"kind":"bigint"}}},"answers":{"port_5":{"kind":"boolean"},"port_6":{"kind":"record","name":"Error","module":"lib:js","fields":{"name":{"kind":"text"},"message":{"kind":"text"},"stack":{"kind":"text","optional":true}}},"called_7":{"kind":"boolean"},"port_12":{"kind":"list","element":{"kind":"number"}},"port_16":{"kind":"list","element":{"kind":"bigint"}},"port_17":{"kind":"number"},"port_18":{"kind":"bigint"},"port_19":{"kind":"bigint"},"port_20":{"kind":"number"}}}
@@ -1949,59 +1832,8 @@ pub fn p_ValidatorPlugin_findLeastCommonMultiple(bound: &[V], args: &[V]) -> R {
             }
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_mergeSchemas (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_mergeSchemas(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_mergeSchemas(bound, a_0, a_1)); }
-    let ao_typed_args = [a_0.clone(), a_1.clone()];
-    let args: &[V] = &ao_typed_args;
-    let v_baseSchema = args.get(0).unwrap_or(&V::Undef);
-    let mut v_appliedSchemas = arr(args.get(1..).map(|a| a.to_vec()).unwrap_or_default());
-    let mut v_t_4 = crate::rt::Lv::undef();
-    let mut v_appliedSchema = crate::rt::Lv::undef();
-    let mut v_scope_8 = crate::rt::Lv::undef();
-    let mut v_t_11 = crate::rt::Lv::undef();
-    let mut v_port_12 = crate::rt::Lv::undef();
-    let mut v_scope_1 = crate::rt::Lv::of(obj(vec![]));
-    let mut v_mergedSchema = crate::rt::Lv::undef();
-    if truthy(&(adapters::port("immutable.instanceof.Map", &[(*v_baseSchema).clone()], "")?)) {
-        crate::rt::put_v(&mut *v_mergedSchema, (*v_baseSchema).clone());
-    } else {
-        if (truthy(&(if (truthy(v_baseSchema)) { V::Bool(type_is(v_baseSchema, "object")) } else { (*v_baseSchema).clone() }))) {
-            crate::rt::put_v(&mut *v_t_4, (traced("createMap_fromJSOrdered", &[(*v_baseSchema).clone()], p_createMap_fromJSOrdered)?));
-        } else {
-            crate::rt::put_v(&mut *v_t_4, V::Undef);
-        }
-        crate::rt::put_v(&mut *v_mergedSchema, v_t_4.clone());
-    }
-    if (truthy(&(adapters::im_has_slot(&*v_mergedSchema, crate::slot!("allOf"), &crate::lit!("allOf"), "mergedSchema.has")?))) {
-        *v_mergedSchema = (adapters::lib_method("immutable.remove", &[v_mergedSchema.clone(), crate::lit!("allOf")], "mergedSchema.remove")?);
-    }
-    let _ = put(&*v_scope_1, &crate::lit!("typeConflict"), V::Bool(false)).map(|_| V::Null)?;
-    let mut v_i_7 = crate::rt::Lv::of(n(1.0_f64));
-    while truthy(&compare("le", &*v_i_7, &count(&v_appliedSchemas)?)?) {
-        crate::rt::put_v(&mut *v_appliedSchema, at(&v_appliedSchemas, &*v_i_7)?);
-        crate::rt::put_v(&mut *v_scope_8, obj(vec![]));
-        crate::rt::put_v(&mut *v_t_11, not(&V::Bool(truthy(&*v_appliedSchema))));
-        if truthy(&not(&*v_t_11)) {
-            crate::rt::put_v(&mut *v_t_11, not(&V::Bool(truthy(&(traced("CommonTypings_isSomeSchema", &[v_appliedSchema.clone()], p_CommonTypings_isSomeSchema)?)))));
-        }
-        if (truthy(&*v_t_11)) {
-        } else {
-            let _ = put(&*v_scope_8, &crate::lit!("tmpSchema$9"), v_mergedSchema.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_12, adapters::walk_direct("immutable.forEach", &v_appliedSchema.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26, &[v_scope_8.clone(), v_scope_1.clone()], &[], "appliedSchema.forEach")?);
-            crate::rt::put_v(&mut *v_mergedSchema, member_lit(&*v_scope_8, "tmpSchema$9")?);
-        }
-        *v_i_7 = add(&*v_i_7, &n(1.0_f64))?;
-    }
-    return Ok(v_mergedSchema.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// mergeSchemas (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:81#mergeSchemas
 /// @p abstractTypes= {"params":{"baseSchema":{"kind":"unknown","source":"any"},"appliedSchemas":{"kind":"list","element":{"kind":"unknown","source":"any"},"rest":true}},"result":{"kind":"unknown","source":"any"},"answers":{"port_12":{"kind":"number"}}}
@@ -2048,8 +1880,6 @@ pub fn p_ValidatorPlugin_mergeSchemas(bound: &[V], args: &[V]) -> R {
         *v_i_7 = add(&*v_i_7, &n(1.0_f64))?;
     }
     return Ok(v_mergedSchema.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validatorPlugin (made once)
@@ -2071,8 +1901,6 @@ fn p_ValidatorPlugin_validatorPlugin_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("ValidatorPlugin_validatorPlugin_value"), obj_lit(vec![("handle", crate::rt::with_typed(export_value(p_ValidatorPlugin_validatorPlugin_value_lambda_27, "handle", "ValidatorPlugin_validatorPlugin_value_lambda_27"), 2209869151, t_ValidatorPlugin_validatorPlugin_value_lambda_27 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ValidatorPlugin_validatorPlugin_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_DUPLICATE_ITEMS (made once)
@@ -2094,8 +1922,6 @@ fn p_ArrayValidator_ERROR_DUPLICATE_ITEMS_value_made(bound: &[V], args: &[V]) ->
         let _ = put(&v_app, &crate::lit!("ArrayValidator_ERROR_DUPLICATE_ITEMS_value"), crate::lit!("duplicate-items")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_ERROR_DUPLICATE_ITEMS_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_NOT_FOUND_CONTAINS (made once)
@@ -2117,8 +1943,6 @@ fn p_ArrayValidator_ERROR_NOT_FOUND_CONTAINS_value_made(bound: &[V], args: &[V])
         let _ = put(&v_app, &crate::lit!("ArrayValidator_ERROR_NOT_FOUND_CONTAINS_value"), crate::lit!("not-found-contains")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_ERROR_NOT_FOUND_CONTAINS_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_MIN_CONTAINS (made once)
@@ -2140,8 +1964,6 @@ fn p_ArrayValidator_ERROR_MIN_CONTAINS_value_made(bound: &[V], args: &[V]) -> R 
         let _ = put(&v_app, &crate::lit!("ArrayValidator_ERROR_MIN_CONTAINS_value"), crate::lit!("min-contains")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_ERROR_MIN_CONTAINS_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_MAX_CONTAINS (made once)
@@ -2163,8 +1985,6 @@ fn p_ArrayValidator_ERROR_MAX_CONTAINS_value_made(bound: &[V], args: &[V]) -> R 
         let _ = put(&v_app, &crate::lit!("ArrayValidator_ERROR_MAX_CONTAINS_value"), crate::lit!("max-contains")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_ERROR_MAX_CONTAINS_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_ADDITIONAL_ITEMS (made once)
@@ -2186,8 +2006,6 @@ fn p_ArrayValidator_ERROR_ADDITIONAL_ITEMS_value_made(bound: &[V], args: &[V]) -
         let _ = put(&v_app, &crate::lit!("ArrayValidator_ERROR_ADDITIONAL_ITEMS_value"), crate::lit!("additional-items")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_ERROR_ADDITIONAL_ITEMS_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ArrayValidator_validateUniqueItems (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -2244,8 +2062,6 @@ pub fn t_ArrayValidator_validateUniqueItems(bound: &[V], a_0: &V, a_1: &V, a_2: 
             return Ok(V::Bool(strict_eq(&length_of(&*v_duplicates), &n(0.0_f64))));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// validateUniqueItems (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:52#validateUniqueItems
@@ -2254,7 +2070,7 @@ pub fn t_ArrayValidator_validateUniqueItems(bound: &[V], a_0: &V, a_1: &V, a_2: 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls a function value"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ArrayValidator_findDuplicates","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":90,"acts":true,"from":{"port_1":["schema"],"uniqueItems":["schema"],"@answer":["*","params","schema","value"],"port_2":["schema"],"r_3":["*","schema","value"],"duplicates":["*","schema","value"],"t_4":["*","schema","value"],"port_6":["*","params","schema","value"],"r_7":["*","params","schema","value"],"r_8":["*","params","schema","value"],"port_11":["*","params","schema","value"],"acc_10":["*","params","schema","value"],"i_9":["*","params","schema","value"],"d":["*","params","schema","value"],"called_5":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(uniqueItems))","from":["schema"],"answer":"true","needs":["port_1","uniqueItems"]}]}
 pub fn p_ArrayValidator_validateUniqueItems(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_validateUniqueItems(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -2306,8 +2122,6 @@ pub fn p_ArrayValidator_validateUniqueItems(bound: &[V], args: &[V]) -> R {
             return Ok(V::Bool(strict_eq(&length_of(&*v_duplicates), &n(0.0_f64))));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ArrayValidator_validateItemsAgainstSchema (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -2332,7 +2146,7 @@ pub fn t_ArrayValidator_validateItemsAgainstSchema(bound: &[V], a_0: &V, a_1: &V
         crate::rt::put_v(&mut *v_val, ao_x);
         crate::rt::put_v(&mut *v_port_4, adapters::spread_src(&[(match &t_params { Some(r) => r.f_instanceLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "instanceLocation")? })], "params.instanceLocation")?);
         crate::rt::put_v(&mut *v_made_5, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-        { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &v_schemaToValidate; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &*v_val, &{ let s0 = concat_then(&[v_port_4.clone()], [v_i.clone()]); let s1 = v_i.clone(); let s2 = v_made_5.clone(); let s3 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: (*rb2).f_keywordLocation.clone(), f_instanceLocation: Some(s0), f_instanceKey: Some(s1), f_output: Some(s2), f_context: Some(s3), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[1, 2, 3, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schemaToValidate.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("instanceLocation", concat_then(&[v_port_4.clone()], [v_i.clone()])), ("instanceKey", v_i.clone()), ("output", v_made_5.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schemaToValidate.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("instanceLocation", concat_then(&[v_port_4.clone()], [v_i.clone()])), ("instanceKey", v_i.clone()), ("output", v_made_5.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_3 = Some(r); } None => { t_called_3 = None; *g_called_3 = x; } } }
+        { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &v_schemaToValidate; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &*v_val, &{ let s0 = concat_then(&[v_port_4.clone()], [v_i.clone()]); let s1 = v_i.clone(); let s2 = v_made_5.clone(); let s3 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: (*rb2).f_keywordLocation.clone(), f_instanceLocation: Some(s0), f_instanceKey: Some(s1), f_output: Some(s2), f_context: Some(s3), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[1, 2, 3, 4]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schemaToValidate.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("instanceLocation", concat_then(&[v_port_4.clone()], [v_i.clone()])), ("instanceKey", v_i.clone()), ("output", v_made_5.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schemaToValidate.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("instanceLocation", concat_then(&[v_port_4.clone()], [v_i.clone()])), ("instanceKey", v_i.clone()), ("output", v_made_5.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_3 = Some(r); } None => { t_called_3 = None; *g_called_3 = x; } } }
         t_result = t_called_3.clone(); *g_result = g_called_3.clone();
         if (truthy(&(match &t_result { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "valid")? }))) {
             *v_found = increment(&to_numeric(&*v_found)?)?;
@@ -2341,8 +2155,6 @@ pub fn t_ArrayValidator_validateItemsAgainstSchema(bound: &[V], a_0: &V, a_1: &V
         continue;
     }
     return Ok(obj_lit(vec![("found", v_found.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// validateItemsAgainstSchema (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:86#validateItemsAgainstSchema
@@ -2351,7 +2163,7 @@ pub fn t_ArrayValidator_validateItemsAgainstSchema(bound: &[V], a_0: &V, a_1: &V
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":[],"reads":["itemsToValidate","schemaToValidate","params"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":13,"acts":false,"from":{"found":["*","itemsToValidate","params","schemaToValidate"],"i":["itemsToValidate"],"port_1":["itemsToValidate"],"port_2":["itemsToValidate"],"val":["itemsToValidate"],"port_4":["itemsToValidate","params"],"made_5":["itemsToValidate"],"called_3":["*","itemsToValidate","params","schemaToValidate"],"result":["*","itemsToValidate","params","schemaToValidate"],"@answer":["*","itemsToValidate","params","schemaToValidate"]},"leaves":[]}
 pub fn p_ArrayValidator_validateItemsAgainstSchema(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_validateItemsAgainstSchema(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -2379,8 +2191,6 @@ pub fn p_ArrayValidator_validateItemsAgainstSchema(bound: &[V], args: &[V]) -> R
         continue;
     }
     return Ok(obj_lit(vec![("found", v_found.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ArrayValidator_validateItems (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -2439,7 +2249,7 @@ pub fn t_ArrayValidator_validateItems(bound: &[V], a_0: &V, a_1: &V, a_2: &std::
                     crate::rt::put_v(&mut *v_t_22, concat_then(&[v_port_21.clone()], [v_keyword.clone()]));
                 }
                 crate::rt::put_v(&mut *v_port_23, adapters::spread_src(&[(match &t_params { Some(r) => r.f_instanceLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "instanceLocation")? })], "params.instanceLocation")?);
-                crate::rt::put_v(&mut *v_called_17, (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_itemSchema; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &*v_val, &{ let s0 = v_t_22.clone(); let s1 = concat_then(&[v_port_23.clone()], [v_i.clone()]); let s2 = v_i.clone(); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: Some(s1), f_instanceKey: Some(s2), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 1, 2]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate") })?);
+                crate::rt::put_v(&mut *v_called_17, (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_itemSchema; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &*v_val, &{ let s0 = v_t_22.clone(); let s1 = concat_then(&[v_port_23.clone()], [v_i.clone()]); let s2 = v_i.clone(); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: Some(s1), f_instanceKey: Some(s2), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 1, 2]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate") })?);
             }
             *v_i = increment(&to_numeric(&*v_i)?)?;
             continue;
@@ -2478,14 +2288,12 @@ pub fn t_ArrayValidator_validateItems(bound: &[V], a_0: &V, a_1: &V, a_2: &std::
                 crate::rt::put_v(&mut *v_t_22, concat_then(&[v_port_21.clone()], [v_keyword.clone()]));
             }
             crate::rt::put_v(&mut *v_port_23, adapters::spread_src(&[(match &t_params { Some(r) => r.f_instanceLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "instanceLocation")? })], "params.instanceLocation")?);
-            crate::rt::put_v(&mut *v_called_17, (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_itemSchema; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &*v_val, &{ let s0 = v_t_22.clone(); let s1 = concat_then(&[v_port_23.clone()], [v_i.clone()]); let s2 = v_i.clone(); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: Some(s1), f_instanceKey: Some(s2), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 1, 2]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate") })?);
+            crate::rt::put_v(&mut *v_called_17, (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_itemSchema; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &*v_val, &{ let s0 = v_t_22.clone(); let s1 = concat_then(&[v_port_23.clone()], [v_i.clone()]); let s2 = v_i.clone(); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: Some(s1), f_instanceKey: Some(s2), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 1, 2]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate") })?);
         }
         *v_i = increment(&to_numeric(&*v_i)?)?;
         continue;
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// validateItems (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:159#validateItems
@@ -2494,7 +2302,7 @@ pub fn t_ArrayValidator_validateItems(bound: &[V], a_0: &V, a_1: &V, a_2: &std::
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see","calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ArrayValidator_normalizeArraySchema","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":119,"acts":true,"from":{"r_1":["schema"],"check_2":["schema"],"part_3":["schema"],"prefixItems":["schema"],"part_4":["schema"],"items":["schema"],"part_5":["schema"],"additionalItemsAllowed":["schema"],"t_6":["schema"],"prefixItemsCount":["schema"],"i":["params","schema","value"],"port_7":["value"],"port_8":["value"],"val":["value"],"itemSchema":["params","schema","value"],"keyword":["params","schema","value"],"port_9":["params","schema","value"],"port_10":["params","schema","value"],"opt_19":["params","schema","value"],"port_18":["params","schema","value"],"port_20":["params","schema","value"],"t_22":["params","schema","value"],"port_21":["params","schema","value"],"port_23":["params","schema","value"],"called_17":["*","params","schema","value"],"port_12":["params","schema","value"],"port_13":["schema","value"],"r_14":["params","schema","value"],"port_15":["params","schema","value"],"r_16":["params","schema","value"],"called_11":["*","params","schema","value"],"@answer":["params","schema","value"]},"leaves":[]}
 pub fn p_ArrayValidator_validateItems(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_validateItems(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -2594,8 +2402,6 @@ pub fn p_ArrayValidator_validateItems(bound: &[V], args: &[V]) -> R {
         continue;
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ArrayValidator_validateContains (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -2628,7 +2434,7 @@ pub fn t_ArrayValidator_validateContains(bound: &[V], a_0: &V, a_1: &V, a_2: &st
         crate::rt::put_v(&mut *v_port_2, adapters::im_get_slot(&v_schema, crate::slot!("minContains"), &crate::lit!("minContains"), "schema.get")?);
         crate::rt::put_v(&mut *v_minContains, (if ((strict_eq(&*v_port_2, &V::Null)) || matches!(*v_port_2, V::Undef)) { n(1.0_f64) } else { v_port_2.clone() }));
         crate::rt::put_v(&mut *v_maxContains, (adapters::im_get_slot(&v_schema, crate::slot!("maxContains"), &crate::lit!("maxContains"), "schema.get")?));
-        { let x = (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ArrayValidator_validateItemsAgainstSchema", &[v_value.clone(), v_containsSchema.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItemsAgainstSchema) } else { t_ArrayValidator_validateItemsAgainstSchema(&[], &v_value, &*v_containsSchema, ra2) }), None => traced("ArrayValidator_validateItemsAgainstSchema", &[v_value.clone(), v_containsSchema.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItemsAgainstSchema) })?; match R_ArrayValidatorvalidateItemsAgainstSchema_Found::from_v(&x) { Some(r) => { t_r_4 = Some(r); } None => { t_r_4 = None; *g_r_4 = x; } } }
+        { let x = (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ArrayValidator_validateItemsAgainstSchema", &[v_value.clone(), v_containsSchema.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItemsAgainstSchema) } else { t_ArrayValidator_validateItemsAgainstSchema(&[], &v_value, &*v_containsSchema, ra2) }), None => traced("ArrayValidator_validateItemsAgainstSchema", &[v_value.clone(), v_containsSchema.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItemsAgainstSchema) })?; match R_ArrayValidatorvalidateItemsAgainstSchema_Found::from_v(&x) { Some(r) => { t_r_4 = Some(r); } None => { t_r_4 = None; *g_r_4 = x; } } }
         crate::rt::put_v(&mut *v_check_5, destructure(&(match &t_r_4 { Some(r) => r.to_v(), None => g_r_4.clone() }), &crate::lit!("found"), &V::Null)?);
         crate::rt::put_v(&mut *v_found, ((match &t_r_4 { Some(r) => r.f_found.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_r_4, "found")? })));
         if (match (&*v_found, &*v_minContains,) { (V::Num(scalar_0), V::Num(scalar_1),) => ((*scalar_0) < (*scalar_1)), _ => truthy(&compare("lt", &*v_found, &*v_minContains)?) }) {
@@ -2664,8 +2470,6 @@ pub fn t_ArrayValidator_validateContains(bound: &[V], a_0: &V, a_1: &V, a_2: &st
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// validateContains (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:220#validateContains
@@ -2674,7 +2478,7 @@ pub fn t_ArrayValidator_validateContains(bound: &[V], a_0: &V, a_1: &V, a_2: &st
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ArrayValidator_validateItemsAgainstSchema","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":129,"acts":true,"from":{"port_1":["schema"],"containsSchema":["schema"],"@answer":["*","params","schema","value"],"port_2":["schema"],"minContains":["schema"],"port_3":["schema"],"maxContains":["schema"],"r_4":["*","params","schema","value"],"check_5":["*","params","schema","value"],"part_6":["*","params","schema","value"],"found":["*","params","schema","value"],"t_8":["*","params","schema","value"],"port_7":["*","params","schema","value"],"isDefaultMinContains":["*","params","schema","value"],"port_10":["*","params","schema","value"],"r_11":["*","params","schema","value"],"r_12":["*","params","schema","value"],"called_9":["*","params","schema","value"],"port_14":["*","params","schema","value"],"r_15":["*","params","schema","value"],"r_16":["*","params","schema","value"],"called_13":["*","params","schema","value"]},"leaves":[{"when":"((not(type of(containsSchema) = \"object\")) or (containsSchema = null))","from":["schema"],"answer":"undefined()","needs":["containsSchema","port_1"]}]}
 pub fn p_ArrayValidator_validateContains(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_validateContains(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -2739,8 +2543,6 @@ pub fn p_ArrayValidator_validateContains(bound: &[V], args: &[V]) -> R {
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// arrayItemsValidator (made once)
@@ -2762,8 +2564,6 @@ fn p_ArrayValidator_arrayItemsValidator_value_made(bound: &[V], args: &[V]) -> R
         let _ = put(&v_app, &crate::lit!("ArrayValidator_arrayItemsValidator_value"), obj_lit(vec![("id", crate::lit!("arrayItems")), ("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value(p_ArrayValidator_arrayItemsValidator_value_lambda_28, "validate", "ArrayValidator_arrayItemsValidator_value_lambda_28"), 3009818340, t_ArrayValidator_arrayItemsValidator_value_lambda_28 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_arrayItemsValidator_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// arrayContainsValidator (made once)
@@ -2785,8 +2585,6 @@ fn p_ArrayValidator_arrayContainsValidator_value_made(bound: &[V], args: &[V]) -
         let _ = put(&v_app, &crate::lit!("ArrayValidator_arrayContainsValidator_value"), obj_lit(vec![("id", crate::lit!("arrayContains")), ("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value_if(p_ArrayValidator_arrayContainsValidator_value_lambda_29, "validate", "ArrayValidator_arrayContainsValidator_value_lambda_29", &[crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), 3009818340, t_ArrayValidator_arrayContainsValidator_value_lambda_29 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_arrayContainsValidator_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// arrayUniqueValidator (made once)
@@ -2808,8 +2606,6 @@ fn p_ArrayValidator_arrayUniqueValidator_value_made(bound: &[V], args: &[V]) -> 
         let _ = put(&v_app, &crate::lit!("ArrayValidator_arrayUniqueValidator_value"), obj_lit(vec![("id", crate::lit!("arrayUnique")), ("types", arr(vec![crate::lit!("array")])), ("validate", crate::rt::with_typed(export_value_if(p_ArrayValidator_arrayUniqueValidator_value_lambda_30, "validate", "ArrayValidator_arrayUniqueValidator_value_lambda_30", &[crate::lit!("uniqueItems")]), 3009818340, t_ArrayValidator_arrayUniqueValidator_value_lambda_30 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ArrayValidator_arrayUniqueValidator_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_EMAIL_INVALID (made once)
@@ -2831,8 +2627,6 @@ fn p_EmailValidator_ERROR_EMAIL_INVALID_value_made(bound: &[V], args: &[V]) -> R
         let _ = put(&v_app, &crate::lit!("EmailValidator_ERROR_EMAIL_INVALID_value"), crate::lit!("email-invalid")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("EmailValidator_ERROR_EMAIL_INVALID_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateEmail (packages/json-schema/src/Validators/EmailValidator/EmailValidator.ts)
@@ -2851,8 +2645,6 @@ pub fn p_EmailValidator_validateEmail(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok(V::Bool(true));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// emailValidator (made once)
@@ -2874,8 +2666,6 @@ fn p_EmailValidator_emailValidator_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("EmailValidator_emailValidator_value"), obj_lit(vec![("id", crate::lit!("format:email")), ("types", arr(vec![crate::lit!("string")])), ("validate", crate::rt::with_typed(export_value(p_EmailValidator_emailValidator_value_lambda_31, "validate", "EmailValidator_emailValidator_value_lambda_31"), 3009818340, t_EmailValidator_emailValidator_value_lambda_31 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("EmailValidator_emailValidator_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_MIN_LENGTH (made once)
@@ -2897,8 +2687,6 @@ fn p_MinMaxValidatorErrorCodes_ERROR_MIN_LENGTH_value_made(bound: &[V], args: &[
         let _ = put(&v_app, &crate::lit!("MinMaxValidatorErrorCodes_ERROR_MIN_LENGTH_value"), crate::lit!("min-length")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("MinMaxValidatorErrorCodes_ERROR_MIN_LENGTH_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_MAX_LENGTH (made once)
@@ -2920,8 +2708,6 @@ fn p_MinMaxValidatorErrorCodes_ERROR_MAX_LENGTH_value_made(bound: &[V], args: &[
         let _ = put(&v_app, &crate::lit!("MinMaxValidatorErrorCodes_ERROR_MAX_LENGTH_value"), crate::lit!("max-length")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("MinMaxValidatorErrorCodes_ERROR_MAX_LENGTH_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateMinMaxArray (packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorArray.ts)
@@ -2973,8 +2759,6 @@ pub fn p_MinMaxValidatorArray_validateMinMaxArray(bound: &[V], args: &[V]) -> R 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateMinMaxNumber (packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorNumber.ts)
@@ -3002,10 +2786,10 @@ pub fn p_MinMaxValidatorNumber_validateMinMaxNumber(bound: &[V], args: &[V]) -> 
     let mut v_called_11 = crate::rt::Lv::undef();
     let mut v_called_12 = crate::rt::Lv::undef();
     {
-        crate::rt::put_v(&mut *v_minimum, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("minimum")], false, false, "schema.get")?));
-        crate::rt::put_v(&mut *v_exclusiveMinimum, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("exclusiveMinimum")], false, false, "schema.get")?));
-        crate::rt::put_v(&mut *v_maximum, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("maximum")], false, false, "schema.get")?));
-        crate::rt::put_v(&mut *v_exclusiveMaximum, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("exclusiveMaximum")], false, false, "schema.get")?));
+        crate::rt::put_v(&mut *v_minimum, (adapters::written_key(false, v_schema, crate::slot!("minimum"), &crate::lit!("minimum"), "schema.get")?));
+        crate::rt::put_v(&mut *v_exclusiveMinimum, (adapters::written_key(false, v_schema, crate::slot!("exclusiveMinimum"), &crate::lit!("exclusiveMinimum"), "schema.get")?));
+        crate::rt::put_v(&mut *v_maximum, (adapters::written_key(false, v_schema, crate::slot!("maximum"), &crate::lit!("maximum"), "schema.get")?));
+        crate::rt::put_v(&mut *v_exclusiveMaximum, (adapters::written_key(false, v_schema, crate::slot!("exclusiveMaximum"), &crate::lit!("exclusiveMaximum"), "schema.get")?));
         if (type_is(v_value, "number")) {
             if (type_is(&*v_minimum, "number")) {
                 if (type_is(&*v_exclusiveMinimum, "boolean")) {
@@ -3042,8 +2826,6 @@ pub fn p_MinMaxValidatorNumber_validateMinMaxNumber(bound: &[V], args: &[V]) -> 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateMinMaxString (packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorString.ts)
@@ -3064,8 +2846,8 @@ pub fn p_MinMaxValidatorString_validateMinMaxString(bound: &[V], args: &[V]) -> 
     let mut v_called_4 = crate::rt::Lv::undef();
     {
         if (type_is(v_value, "string")) {
-            crate::rt::put_v(&mut *v_minLength, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("minLength")], false, false, "schema.get")?));
-            crate::rt::put_v(&mut *v_maxLength, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("maxLength")], false, false, "schema.get")?));
+            crate::rt::put_v(&mut *v_minLength, (adapters::written_key(false, v_schema, crate::slot!("minLength"), &crate::lit!("minLength"), "schema.get")?));
+            crate::rt::put_v(&mut *v_maxLength, (adapters::written_key(false, v_schema, crate::slot!("maxLength"), &crate::lit!("maxLength"), "schema.get")?));
             if ((truthy(&*v_minLength)) && truthy(&(match (&*v_minLength,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) > 0.0_f64)), _ => compare("gt", &*v_minLength, &n(0.0_f64))? }))) {
                 if truthy(&compare("lt", &member_lit(v_value, "length")?, &*v_minLength)?) {
                     crate::rt::put_v(&mut *v_called_3, method_call(v_output, &crate::lit!("addError"), &[obj_lit(vec![("error", crate::lit!("min-length")), ("context", obj_lit(vec![("min", v_minLength.clone())]))])], false, false, "output.addError")?);
@@ -3079,8 +2861,6 @@ pub fn p_MinMaxValidatorString_validateMinMaxString(bound: &[V], args: &[V]) -> 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateMinMaxObject (packages/json-schema/src/Validators/MinMaxValidator/MinMaxValidatorObject.ts)
@@ -3142,8 +2922,6 @@ pub fn p_MinMaxValidatorObject_validateMinMaxObject(bound: &[V], args: &[V]) -> 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_MULTIPLE_OF (made once)
@@ -3165,8 +2943,6 @@ fn p_MultipleOfValidator_ERROR_MULTIPLE_OF_value_made(bound: &[V], args: &[V]) -
         let _ = put(&v_app, &crate::lit!("MultipleOfValidator_ERROR_MULTIPLE_OF_value"), crate::lit!("multiple-of")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("MultipleOfValidator_ERROR_MULTIPLE_OF_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateMultipleOf (packages/json-schema/src/Validators/MultipleOfValidator/MultipleOfValidator.ts)
@@ -3201,8 +2977,6 @@ pub fn p_MultipleOfValidator_validateMultipleOf(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok(V::Bool(true));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_ADDITIONAL_PROPERTIES (made once)
@@ -3224,16 +2998,14 @@ fn p_ObjectValidator_ERROR_ADDITIONAL_PROPERTIES_value_made(bound: &[V], args: &
         let _ = put(&v_app, &crate::lit!("ObjectValidator_ERROR_ADDITIONAL_PROPERTIES_value"), crate::lit!("additional-properties")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ObjectValidator_ERROR_ADDITIONAL_PROPERTIES_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ObjectValidator_validateObject (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_ObjectValidator_validateObject(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ObjectValidator_validateObject(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
-    let v_value: &V = a_1;
+    let mut v_schema = a_0.clone();
+    let mut v_value = a_1.clone();
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_t_3 = crate::rt::Lv::undef();
@@ -3324,8 +3096,6 @@ pub fn t_ObjectValidator_validateObject(bound: &[V], a_0: &V, a_1: &V, a_2: &std
         crate::rt::put_v(&mut *v_opt_36, (adapters::lib_method("immutable.forEach", &[v_properties.clone(), crate::rt::with_typed(proc_value(p_ObjectValidator_validateObject_lambda_35, vec![(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], ""), 591552515, t_ObjectValidator_validateObject_lambda_35 as usize)], "properties?.forEach")?));
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// validateObject (packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ObjectValidator/ObjectValidator.ts:8#validateObject
@@ -3334,7 +3104,7 @@ pub fn t_ObjectValidator_validateObject(bound: &[V], a_0: &V, a_1: &V, a_2: &std
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ObjectValidator_validateObject_lambda_32","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError","ObjectValidator_validateObject_lambda_33","ObjectValidator_validateObject_lambda_34","ObjectValidator_validateObject_lambda_35"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":156,"acts":true,"from":{"scope_1":[],"t_6":["value"],"t_3":["value"],"port_2":["value"],"t_5":["value"],"port_4":["value"],"t_8":["value"],"port_7":["value"],"isRealObject":["value"],"port_9":["schema"],"properties":["schema"],"port_10":["schema"],"t_11":["schema"],"t_12":["schema"],"port_13":["schema","value"],"t_15":["schema","value"],"port_14":["schema","value"],"port_16":["schema","value"],"port_17":["schema","value"],"t_18":["schema","value"],"valueProperties":["schema","value"],"port_19":["schema","value"],"schemaProperties":["schema","value"],"port_20":["schema","value"],"port_22":["params","schema","value"],"r_23":["params","schema","value"],"@answer":["params","schema","value"],"r_24":["params","schema","value"],"called_21":["*","params","schema","value"],"port_25":["schema"],"propertyNames":["schema"],"port_26":["schema","value"],"t_28":["schema","value"],"port_27":["schema","value"],"port_29":["schema","value"],"port_30":["schema","value"],"t_31":["schema","value"],"keys":["schema","value"],"port_32":["*","params","schema","value"],"t_33":["params"],"port_34":["*","params","schema","value"],"opt_36":["params","schema"],"port_35":["params","schema"]},"leaves":[]}
 pub fn p_ObjectValidator_validateObject(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ObjectValidator_validateObject(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -3430,8 +3200,6 @@ pub fn p_ObjectValidator_validateObject(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_opt_36, (adapters::lib_method("immutable.forEach", &[v_properties.clone(), crate::rt::with_typed(proc_value(p_ObjectValidator_validateObject_lambda_35, vec![(*v_params).clone()], ""), 591552515, t_ObjectValidator_validateObject_lambda_35 as usize)], "properties?.forEach")?));
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// objectValidator (made once)
@@ -3453,8 +3221,6 @@ fn p_ObjectValidator_objectValidator_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("ObjectValidator_objectValidator_value"), obj_lit(vec![("types", arr(vec![crate::lit!("object")])), ("validate", crate::rt::with_typed(export_value(p_ObjectValidator_objectValidator_value_lambda_36, "validate", "ObjectValidator_objectValidator_value_lambda_36"), 3009818340, t_ObjectValidator_objectValidator_value_lambda_36 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ObjectValidator_objectValidator_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_ONE_OF_INVALID (made once)
@@ -3476,8 +3242,6 @@ fn p_OneOfValidator_ERROR_ONE_OF_INVALID_value_made(bound: &[V], args: &[V]) -> 
         let _ = put(&v_app, &crate::lit!("OneOfValidator_ERROR_ONE_OF_INVALID_value"), crate::lit!("one-of-is-invalid")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("OneOfValidator_ERROR_ONE_OF_INVALID_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of OneOfValidator_validateOneOf (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -3512,7 +3276,7 @@ pub fn t_OneOfValidator_validateOneOf(bound: &[V], a_0: &V, a_1: &V, a_2: &std::
             crate::rt::put_v(&mut *v_schema, at(&*v_port_3, &*v_i_4)?);
             crate::rt::put_v(&mut *v_port_6, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
             crate::rt::put_v(&mut *v_made_7, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-            { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_schema; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")]); let s1 = v_made_7.clone(); let s2 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: Some(s1), f_context: Some(s2), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 3, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")])), ("output", v_made_7.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")])), ("output", v_made_7.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_5 = Some(r); } None => { t_called_5 = None; *g_called_5 = x; } } }
+            { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_schema; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")]); let s1 = v_made_7.clone(); let s2 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: Some(s1), f_context: Some(s2), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 3, 4]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")])), ("output", v_made_7.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")])), ("output", v_made_7.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_5 = Some(r); } None => { t_called_5 = None; *g_called_5 = x; } } }
             t_result = t_called_5.clone(); *g_result = g_called_5.clone();
             if (truthy(&(match &t_result { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "valid")? }))) {
                 crate::rt::put_v(&mut *v_errorCount, n(0.0_f64));
@@ -3540,8 +3304,6 @@ pub fn t_OneOfValidator_validateOneOf(bound: &[V], a_0: &V, a_1: &V, a_2: &std::
         }
     }
     return Ok(obj_lit(vec![("errorCount", v_errorCount.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// validateOneOf (packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/OneOfValidator/OneOfValidator.ts:8#validateOneOf
@@ -3550,7 +3312,7 @@ pub fn t_OneOfValidator_validateOneOf(bound: &[V], a_0: &V, a_1: &V, a_2: &std::
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["OneOfValidator_validateOneOf_lambda_37 changes its output (output)"],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["oneOfSchemas","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["OneOfValidator_validateOneOf_lambda_37","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":32,"acts":true,"from":{"errorCount":["*","oneOfSchemas","params","value"],"made_1":[],"output":[],"port_2":["oneOfSchemas"],"port_3":["oneOfSchemas"],"i_4":["*","oneOfSchemas","params","value"],"schema":["*","oneOfSchemas","params","value"],"port_6":["*","oneOfSchemas","params","value"],"made_7":["*","oneOfSchemas","params","value"],"called_5":["*","oneOfSchemas","params","value"],"result":["*","oneOfSchemas","params","value"],"port_8":["*","oneOfSchemas","params","value"],"list_9":["*","oneOfSchemas","params","value"],"port_12":["*","oneOfSchemas","params","value"],"@answer":["*","oneOfSchemas","params","value"],"acc_11":["*","oneOfSchemas","params","value"],"i_10":["*","oneOfSchemas","params","value"],"err":["*","oneOfSchemas","params","value"],"called_13":["*","oneOfSchemas","params","value"]},"leaves":[]}
 pub fn p_OneOfValidator_validateOneOf(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_OneOfValidator_validateOneOf(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -3606,8 +3368,6 @@ pub fn p_OneOfValidator_validateOneOf(bound: &[V], args: &[V]) -> R {
         }
     }
     return Ok(obj_lit(vec![("errorCount", v_errorCount.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// oneOfValidator (made once)
@@ -3629,8 +3389,6 @@ fn p_OneOfValidator_oneOfValidator_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("OneOfValidator_oneOfValidator_value"), obj_lit(vec![("validate", crate::rt::with_typed(export_value(p_OneOfValidator_oneOfValidator_value_lambda_38, "validate", "OneOfValidator_oneOfValidator_value_lambda_38"), 3009818340, t_OneOfValidator_oneOfValidator_value_lambda_38 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("OneOfValidator_oneOfValidator_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_PATTERN (made once)
@@ -3652,8 +3410,6 @@ fn p_PatternValidator_ERROR_PATTERN_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("PatternValidator_ERROR_PATTERN_value"), crate::lit!("pattern-not-matching")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("PatternValidator_ERROR_PATTERN_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validatePattern (packages/json-schema/src/Validators/PatternValidator/PatternValidator.ts)
@@ -3669,8 +3425,6 @@ pub fn p_PatternValidator_validatePattern(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok(V::Bool(true));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_NOT_SET (made once)
@@ -3692,8 +3446,6 @@ fn p_RequiredValidator_ERROR_NOT_SET_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("RequiredValidator_ERROR_NOT_SET_value"), crate::lit!("required-not-set")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("RequiredValidator_ERROR_NOT_SET_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// checkValueExists (packages/json-schema/src/Validators/RequiredValidator/RequiredValidator.ts)
@@ -3706,25 +3458,23 @@ pub fn p_RequiredValidator_checkValueExists(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(1).unwrap_or(&V::Undef);
     let mut v_t_3 = crate::rt::Lv::undef();
     let mut v_valType = crate::rt::Lv::of(type_of(v_value));
-    if (strict_eq(&*v_valType, &crate::lit!("undefined"))) {
+    if (crate::rt::text_is(&*v_valType, "undefined")) {
         return Ok(V::Bool(false));
     } else {
-        if ((truthy(&(traced("schemaTypeIs_schemaTypeIs", &[(*v_type).clone(), crate::lit!("string")], p_schemaTypeIs_schemaTypeIs)?))) && (strict_eq(&*v_valType, &crate::lit!("string")))) {
-            return Ok(V::Bool(!strict_eq(v_value, &crate::lit!(""))));
+        if ((truthy(&(traced("schemaTypeIs_schemaTypeIs", &[(*v_type).clone(), crate::lit!("string")], p_schemaTypeIs_schemaTypeIs)?))) && (crate::rt::text_is(&*v_valType, "string"))) {
+            return Ok(V::Bool(!crate::rt::text_is(v_value, "")));
         } else {
-            crate::rt::put_v(&mut *v_t_3, V::Bool(strict_eq(&*v_valType, &crate::lit!("string"))));
+            crate::rt::put_v(&mut *v_t_3, V::Bool(crate::rt::text_is(&*v_valType, "string")));
             if truthy(&*v_t_3) {
                 crate::rt::put_v(&mut *v_t_3, (traced("schemaTypeIs_schemaTypeIsNumeric", &[(*v_type).clone()], p_schemaTypeIs_schemaTypeIsNumeric)?));
             }
             if (truthy(&*v_t_3)) {
-                return Ok(V::Bool(!strict_eq(v_value, &crate::lit!(""))));
+                return Ok(V::Bool(!crate::rt::text_is(v_value, "")));
             } else {
                 return Ok(V::Bool(true));
             }
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// requiredValidator (made once)
@@ -3746,8 +3496,6 @@ fn p_RequiredValidator_requiredValidator_value_made(bound: &[V], args: &[V]) -> 
         let _ = put(&v_app, &crate::lit!("RequiredValidator_requiredValidator_value"), obj_lit(vec![("handle", crate::rt::with_typed(export_value(p_RequiredValidator_requiredValidator_value_lambda_39, "handle", "RequiredValidator_requiredValidator_value_lambda_39"), 2209869151, t_RequiredValidator_requiredValidator_value_lambda_39 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("RequiredValidator_requiredValidator_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// requiredValidatorLegacy (made once)
@@ -3769,8 +3517,6 @@ fn p_RequiredValidatorLegacy_requiredValidatorLegacy_value_made(bound: &[V], arg
         let _ = put(&v_app, &crate::lit!("RequiredValidatorLegacy_requiredValidatorLegacy_value"), obj_lit(vec![("id", crate::lit!("required")), ("validate", crate::rt::with_typed(export_value(p_RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40, "validate", "RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40"), 3009818340, t_RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40 as usize))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("RequiredValidatorLegacy_requiredValidatorLegacy_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_WRONG_TYPE (made once)
@@ -3792,8 +3538,6 @@ fn p_TypeValidator_ERROR_WRONG_TYPE_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("TypeValidator_ERROR_WRONG_TYPE_value"), crate::lit!("wrong-type")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("TypeValidator_ERROR_WRONG_TYPE_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateType (packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts)
@@ -3814,25 +3558,25 @@ pub fn p_TypeValidator_validateType(bound: &[V], args: &[V]) -> R {
     if (truthy(&is_undefined(v_value)) || truthy(&is_undefined(v_type))) {
         return Ok(V::Bool(true));
     } else {
-        if (strict_eq(v_type, &crate::lit!("string"))) {
+        if (crate::rt::text_is(v_type, "string")) {
             return Ok((p_TypeValidator_validateType_lambda_41(&[], &[(*v_value).clone(), crate::lit!("string")])?));
-        } else if (strict_eq(v_type, &crate::lit!("number"))) {
+        } else if (crate::rt::text_is(v_type, "number")) {
             return Ok((p_TypeValidator_validateType_lambda_41(&[], &[(*v_value).clone(), crate::lit!("number")])?));
-        } else if (strict_eq(v_type, &crate::lit!("integer"))) {
+        } else if (crate::rt::text_is(v_type, "integer")) {
             crate::rt::put_v(&mut *v_t_6, not(&V::Bool(truthy(&(adapters::port("js.isNaN", &[(adapters::port("js.Number", &[(*v_value).clone()], "Number")?)], "isNaN")?)))));
             if truthy(&*v_t_6) {
                 crate::rt::put_v(&mut *v_t_6, (adapters::port("js.Number.isInteger", &[(*v_value).clone()], "Number.isInteger")?));
             }
             return Ok(v_t_6.clone());
-        } else if (strict_eq(v_type, &crate::lit!("boolean"))) {
+        } else if (crate::rt::text_is(v_type, "boolean")) {
             return Ok((p_TypeValidator_validateType_lambda_41(&[], &[(*v_value).clone(), crate::lit!("boolean")])?));
-        } else if (strict_eq(v_type, &crate::lit!("array"))) {
+        } else if (crate::rt::text_is(v_type, "array")) {
             crate::rt::put_v(&mut *v_t_9, V::Bool(kind_is(v_value, "list")));
             if truthy(&not(&*v_t_9)) {
                 crate::rt::put_v(&mut *v_t_9, (adapters::is_list_of(&(*v_value))?));
             }
             return Ok(v_t_9.clone());
-        } else if (strict_eq(v_type, &crate::lit!("object"))) {
+        } else if (crate::rt::text_is(v_type, "object")) {
             crate::rt::put_v(&mut *v_t_17, V::Bool(!strict_eq(&V::Null, v_value)));
             if truthy(&*v_t_17) {
                 crate::rt::put_v(&mut *v_t_11, V::Bool(kind_is(v_value, "list")));
@@ -3854,14 +3598,12 @@ pub fn p_TypeValidator_validateType(bound: &[V], args: &[V]) -> R {
                 crate::rt::put_v(&mut *v_t_17, v_t_16.clone());
             }
             return Ok(v_t_17.clone());
-        } else if (strict_eq(v_type, &crate::lit!("null"))) {
+        } else if (crate::rt::text_is(v_type, "null")) {
             return Ok(V::Bool(strict_eq(&V::Null, v_value)));
         } else {
             return Ok(V::Bool(false));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateTypes (packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts)
@@ -3883,8 +3625,6 @@ fn p_TypeValidator_validateTypes_run(bound: &[V], args: &[V]) -> R {
         }
         return Ok((adapters::walk_direct("immutable.reduce", &v_type.clone(), p_TypeValidator_validateTypes_lambda_42, &[(*v_value).clone()], &[V::Bool(false)], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_CONST_MISMATCH (made once)
@@ -3906,8 +3646,6 @@ fn p_valueValidatorConst_ERROR_CONST_MISMATCH_value_made(bound: &[V], args: &[V]
         let _ = put(&v_app, &crate::lit!("valueValidatorConst_ERROR_CONST_MISMATCH_value"), crate::lit!("const-mismatch")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("valueValidatorConst_ERROR_CONST_MISMATCH_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateConst (packages/json-schema/src/Validators/ValueValidator/valueValidatorConst.ts)
@@ -3957,8 +3695,6 @@ pub fn p_valueValidatorConst_validateConst(bound: &[V], args: &[V]) -> R {
         }
         return Ok((traced("isEqual_isEqual", &[v_tValue.clone(), v__const.clone()], p_isEqual_isEqual)?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// ERROR_ENUM_MISMATCH (made once)
@@ -3980,8 +3716,6 @@ fn p_valueValidatorEnum_ERROR_ENUM_MISMATCH_value_made(bound: &[V], args: &[V]) 
         let _ = put(&v_app, &crate::lit!("valueValidatorEnum_ERROR_ENUM_MISMATCH_value"), crate::lit!("enum-mismatch")).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("valueValidatorEnum_ERROR_ENUM_MISMATCH_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validateEnum (packages/json-schema/src/Validators/ValueValidator/valueValidatorEnum.ts)
@@ -4041,8 +3775,6 @@ fn p_valueValidatorEnum_validateEnum_run(bound: &[V], args: &[V]) -> R {
         }
         return Ok(V::Bool(true));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// newMockStateNested (packages/json-schema/tests/mocks/ValidatorState.mock.ts)
@@ -4052,8 +3784,6 @@ fn p_valueValidatorEnum_validateEnum_run(bound: &[V], args: &[V]) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["changes obj_3, which it didn't make (sets errors) in Validator_Validator","changes obj_4, which it didn't make (sets annotations) in Validator_Validator","changes member(register, \"handlers\"), which it didn't make (push) in Validator_createRegister","changes map, which it didn't make (js.set) in Validator_deduplicateByLast","Validator_createRegister_lambda_22 changes its register (register) in Validator_createRegister"],"code":[],"changes":[],"reads":[],"assumed":[],"calls":["ValidatorState_mock_validate_value"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":67,"acts":true,"from":{"value_1":["*"],"@answer":["*"]},"leaves":[]}
 pub fn p_ValidatorState_mock_newMockStateNested(bound: &[V], args: &[V]) -> R {
     return Ok(obj_lit(vec![("validate", (p_ValidatorState_mock_validate_value(&[], &[])?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// newMockState (packages/json-schema/tests/mocks/ValidatorState.mock.ts)
@@ -4065,84 +3795,8 @@ pub fn p_ValidatorState_mock_newMockState(bound: &[V], args: &[V]) -> R {
     let mut v_made_1 = crate::rt::Lv::of(class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
     let mut v_value_2 = crate::rt::Lv::of(p_ValidatorState_mock_validate_value(&[], &[])?);
     return Ok(obj_lit(vec![("output", v_made_1.clone()), ("validate", v_value_2.clone()), ("context", obj(vec![]))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of InheritKeywords_InheritKeywords_lambda_1 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_InheritKeywords_InheritKeywords_lambda_1(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_InheritKeywords_InheritKeywords_lambda_1(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_props: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_should = V::Undef;
-    let v_should: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_should) };
-    let mut ao_h_keywords = V::Undef;
-    let v_keywords: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_keywords) };
-    let mut v_check_4 = crate::rt::Lv::undef();
-    let mut v_parentSchema = crate::rt::Lv::undef();
-    let mut v_schema = crate::rt::Lv::undef();
-    let mut v_acc_8 = crate::rt::Lv::undef();
-    let mut v_i_7 = crate::rt::Lv::undef();
-    let mut v_keyword = crate::rt::Lv::undef();
-    let mut v_ret_10 = crate::rt::Lv::undef();
-    let mut v_t_13 = crate::rt::Lv::undef();
-    let mut v_foundKeyword = crate::rt::Lv::undef();
-    let mut v_was_14 = crate::rt::Lv::undef();
-    let mut v_t_18 = crate::rt::Lv::undef();
-    let mut v_scope_1 = crate::rt::Lv::of(obj(vec![]));
-    let mut v_t_3 = crate::rt::Lv::of(v_should.clone());
-    if (truthy(&*v_t_3)) {
-        crate::rt::put_v(&mut *v_t_3, not(&V::Bool(truthy(&(call_text(&v_should, &[v_props.clone()], "should")?)))));
-    }
-    if (truthy(&*v_t_3)) {
-        return Ok(V::Null);
-    } else {
-        crate::rt::put_v(&mut *v_check_4, destructure(&v_props, &crate::lit!("parentSchema"), &crate::lit!("props"))?);
-        crate::rt::put_v(&mut *v_parentSchema, (member_lit(&v_props, "parentSchema")?));
-        crate::rt::put_v(&mut *v_schema, (member_lit(&v_props, "schema")?));
-        let _ = put(&*v_scope_1, &crate::lit!("newSchema"), v_schema.clone()).map(|_| V::Null)?;
-        if (truthy(&*v_parentSchema)) {
-            if (!(kind_is(&v_keywords, "list")) && !(kind_is(&property(&v_keywords, &crate::lit!("forEach"))?, "function"))) {
-                return Err((adapters::port("js.new.TypeError", &[crate::lit!("keywords.forEach is not a function")], "keywords.forEach")?));
-            } else {
-                crate::rt::put_v(&mut *v_acc_8, V::Undef);
-                crate::rt::put_v(&mut *v_i_7, n(1.0_f64));
-                while truthy(&compare("le", &*v_i_7, &count(&coalesce(&v_keywords, &arr(vec![])))?)?) {
-                    crate::rt::put_v(&mut *v_keyword, at(&v_keywords, &*v_i_7)?);
-                    crate::rt::put_v(&mut *v_ret_10, V::Null);
-                    if (true) {
-                        if (kind_is(&*v_keyword, "list")) {
-                            crate::rt::put_v(&mut *v_t_13, (adapters::lib_method("immutable.getIn", &[v_parentSchema.clone(), v_keyword.clone()], "parentSchema.getIn")?));
-                        } else {
-                            crate::rt::put_v(&mut *v_t_13, (adapters::im_get(&*v_parentSchema, &*v_keyword, "parentSchema.get")?));
-                        }
-                        crate::rt::put_v(&mut *v_foundKeyword, v_t_13.clone());
-                        if truthy(&not(&is_undefined(&*v_foundKeyword))) {
-                            crate::rt::put_v(&mut *v_was_14, member_lit(&*v_scope_1, "newSchema")?);
-                            if !(truthy(&*v_was_14)) {
-                                crate::rt::put_v(&mut *v_was_14, (adapters::port("immutable.OrderedMap", &[], "OrderedMap")?));
-                                let _ = put(&*v_scope_1, &crate::lit!("newSchema"), v_was_14.clone()).map(|_| V::Null)?;
-                            }
-                            if (kind_is(&*v_keyword, "list")) {
-                                crate::rt::put_v(&mut *v_t_18, (adapters::lib_method("immutable.setIn", &[member_lit(&*v_scope_1, "newSchema")?, v_keyword.clone(), v_foundKeyword.clone()], "newSchema.setIn")?));
-                            } else {
-                                crate::rt::put_v(&mut *v_t_18, (adapters::lib_method("immutable.set", &[member_lit(&*v_scope_1, "newSchema")?, v_keyword.clone(), v_foundKeyword.clone()], "newSchema.set")?));
-                            }
-                            let _ = put(&*v_scope_1, &crate::lit!("newSchema"), v_t_18.clone()).map(|_| V::Null)?;
-                        }
-                    }
-                    *v_i_7 = add(&*v_i_7, &n(1.0_f64))?;
-                }
-            }
-        }
-        return Ok(obj_lit(vec![("schema", member_lit(&*v_scope_1, "newSchema")?)]));
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// InheritKeywords_InheritKeywords_lambda_1 (packages/json-schema/src/InheritKeywords/InheritKeywords.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/InheritKeywords/InheritKeywords.ts:9#InheritKeywords_InheritKeywords_lambda_1
 /// @p abstractTypes= {"params":{"props":{"kind":"named","source":"Partial<TProps>","name":"Partial","module":"packages/json-schema/src/InheritKeywords/InheritKeywords.ts","args":[{"kind":"named","source":"TProps","name":"TProps","module":"packages/json-schema/src/InheritKeywords/InheritKeywords.ts"}]},"should":{"kind":"unknown"},"keywords":{"kind":"named","source":"Partial<TProps>","name":"Partial","module":"packages/json-schema/src/InheritKeywords/InheritKeywords.ts","args":[{"kind":"named","source":"TProps","name":"TProps","module":"packages/json-schema/src/InheritKeywords/InheritKeywords.ts"}]}},"result":{"kind":"union","members":[{"kind":"null"},{"kind":"record","fields":{"schema":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown"}]}}}]},"locals":{"parentSchema":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown"}]},"schema":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown"}]}},"answers":{"called_2":{"kind":"boolean"},"port_9":{"kind":"void"},"port_15":{"kind":"map","key":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"}}}
@@ -4214,8 +3868,6 @@ pub fn p_InheritKeywords_InheritKeywords_lambda_1(bound: &[V], args: &[V]) -> R 
         }
         return Ok(obj_lit(vec![("schema", member_lit(&*v_scope_1, "newSchema")?)]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of RequiredPlugin_requiredPlugin_value_lambda_2 (&V) -> R (typed regions)
@@ -4249,8 +3901,6 @@ pub fn t_RequiredPlugin_requiredPlugin_value_lambda_2(bound: &[V], a_0: &V) -> R
         }
         return Ok(obj_lit(vec![("required", v_t_10.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// RequiredPlugin_requiredPlugin_value_lambda_2 (packages/json-schema/src/RequiredPlugin/RequiredPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/RequiredPlugin/RequiredPlugin.ts:12#RequiredPlugin_requiredPlugin_value_lambda_2
@@ -4259,7 +3909,7 @@ pub fn t_RequiredPlugin_requiredPlugin_value_lambda_2(bound: &[V], a_0: &V) -> R
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":15,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"parentSchema":["arg_0"],"part_3":["arg_0"],"storeKeys":["arg_0"],"opt_5":["arg_0"],"port_4":["arg_0"],"requiredList":["arg_0"],"t_7":["arg_0"],"port_6":["arg_0"],"@answer":["arg_0"],"port_8":["arg_0"],"ownKey":["arg_0"],"t_10":["arg_0"],"port_9":["arg_0"]},"leaves":[]}
 pub fn p_RequiredPlugin_requiredPlugin_value_lambda_2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_RequiredPlugin_requiredPlugin_value_lambda_2(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -4291,8 +3941,6 @@ pub fn p_RequiredPlugin_requiredPlugin_value_lambda_2(bound: &[V], args: &[V]) -
         }
         return Ok(obj_lit(vec![("required", v_t_10.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of SortPlugin_SortPlugin_value_lambda_3 (&V) -> R (typed regions)
@@ -4336,8 +3984,6 @@ pub fn t_SortPlugin_SortPlugin_value_lambda_3(bound: &[V], a_0: &V) -> R {
             return Ok(obj_lit(vec![("schema", (adapters::lib_method("immutable.set", &[v_schema.clone(), crate::lit!("properties"), v_port_12.clone()], "schema.set")?))]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// SortPlugin_SortPlugin_value_lambda_3 (packages/json-schema/src/SortPlugin/SortPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/SortPlugin/SortPlugin.ts:6#SortPlugin_SortPlugin_value_lambda_3
@@ -4346,7 +3992,7 @@ pub fn t_SortPlugin_SortPlugin_value_lambda_3(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["SortPlugin_SortPlugin_value_lambda_3_lambda_55","SortPlugin_SortPlugin_value_lambda_3_lambda_56","SortPlugin_SortPlugin_value_lambda_3_lambda_57"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":25,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"schema":["arg_0"],"opt_4":["arg_0"],"port_3":["arg_0"],"sortOrder":["arg_0"],"@answer":["arg_0"],"port_5":["arg_0"],"opt_7":["arg_0"],"port_6":["arg_0"],"keys":["arg_0"],"port_8":["arg_0"],"nonSortedProps":["arg_0"],"port_9":["arg_0"],"port_10":["arg_0"],"port_11":["arg_0"],"port_12":["arg_0"],"port_13":["arg_0"]},"leaves":[]}
 pub fn p_SortPlugin_SortPlugin_value_lambda_3(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_SortPlugin_SortPlugin_value_lambda_3(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -4388,8 +4034,6 @@ pub fn p_SortPlugin_SortPlugin_value_lambda_3(bound: &[V], args: &[V]) -> R {
             return Ok(obj_lit(vec![("schema", (adapters::lib_method("immutable.set", &[v_schema.clone(), crate::lit!("properties"), v_port_12.clone()], "schema.set")?))]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_4 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -4427,7 +4071,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_4(bound: &[V], a_0: 
         if (truthy(&*v_refSchema)) {
             crate::rt::put_v(&mut *v_called_6, method_call(&*v_refSchema, &crate::lit!("value"), &[], false, false, "refSchema.value")?);
             crate::rt::put_v(&mut *v_port_7, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
-            { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_called_6; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_7.clone()], [crate::lit!("$ref")]); let s1 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_called_6.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_7.clone()], [crate::lit!("$ref")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_called_6.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_7.clone()], [crate::lit!("$ref")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_5 = Some(r); } None => { t_called_5 = None; *g_called_5 = x; } } }
+            { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_called_6; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_7.clone()], [crate::lit!("$ref")]); let s1 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_called_6.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_7.clone()], [crate::lit!("$ref")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_called_6.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_7.clone()], [crate::lit!("$ref")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_5 = Some(r); } None => { t_called_5 = None; *g_called_5 = x; } } }
             t_result = t_called_5.clone(); *g_result = g_called_5.clone();
             crate::rt::put_v(&mut *v_called_8, method_call(&*v_applied, &crate::lit!("push"), &[(method_call(&*v_refSchema, &crate::lit!("value"), &[], false, false, "refSchema.value")?)], false, false, "applied.push")?);
             crate::rt::put_v(&mut *v_t_11, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "applied")? }));
@@ -4435,8 +4079,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_4(bound: &[V], a_0: 
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_4 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:26#StandardValidators_standardValidators_value_lambda_4
@@ -4445,7 +4087,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_4(bound: &[V], a_0: 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls member(params, \"resource\").findRef, whose code the model can't see","calls refSchema.value, whose code the model can't see","calls params.validate, whose code the model can't see","calls refSchema.value, whose code the model can't see"],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":18,"acts":false,"from":{"port_1":["schema"],"@answer":["schema"],"opt_4":["*","params","schema"],"port_3":["params","schema"],"called_2":["*","params","schema"],"refSchema":["*","params","schema"],"applied":["schema"],"called_6":["*","params","schema"],"port_7":["*","params","schema"],"called_5":["*","params","schema","value"],"result":["*","params","schema","value"],"called_9":["*","params","schema"],"called_8":["*","params","schema"],"t_11":["*","params","schema","value"],"port_12":["*","params","schema","value"],"called_10":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_4(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_4(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -4484,8 +4126,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_4(bound: &[V], args:
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_5 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -4547,8 +4187,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_5(bound: &[V], a_0: 
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_5 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:51#StandardValidators_standardValidators_value_lambda_5
@@ -4557,7 +4195,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_5(bound: &[V], a_0: 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls a function value"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError","TypeValidator_validateTypes","getValueType_getValueType"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":178,"acts":true,"from":{"port_1":["schema"],"type":["schema"],"@answer":["*","params","schema","value"],"t_2":["schema","value"],"t_3":["schema","value"],"port_5":["params","schema","value"],"r_6":["params","schema","value"],"r_7":["params","schema","value"],"called_4":["*","params","schema","value"],"t_9":["*","params","schema","value"],"r_8":["*","params","schema","value"],"port_11":["*","params","schema","value"],"r_12":["*","params","schema","value"],"r_13":["*","params","schema","value"],"r_14":["*","params","schema","value"],"called_10":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(type))","from":["schema"],"answer":"undefined()","needs":["port_1","type"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_5(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_5(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -4614,8 +4252,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_5(bound: &[V], args:
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_6 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -4623,7 +4259,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_5(bound: &[V], args:
 pub fn t_StandardValidators_standardValidators_value_lambda_6(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_6(bound, a_0, a_1, a_2)); }
     let v_schema: &V = a_0;
-    let mut v_value = a_1.clone();
+    let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_port_3 = crate::rt::Lv::undef();
@@ -4641,7 +4277,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_6(bound: &[V], a_0: 
     } else {
         crate::rt::put_v(&mut *v_port_3, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
         crate::rt::put_v(&mut *v_made_4, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-        { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_not_; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_3.clone()], [crate::lit!("not")]); let s1 = V::Undef; let s2 = v_made_4.clone(); let s3 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: Some(s2), f_context: Some(s3), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7, 3, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_not_.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("not")])), ("parentSchema", V::Undef), ("output", v_made_4.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_not_.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("not")])), ("parentSchema", V::Undef), ("output", v_made_4.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_2 = Some(r); } None => { t_called_2 = None; *g_called_2 = x; } } }
+        { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_not_; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_3.clone()], [crate::lit!("not")]); let s1 = V::Undef; let s2 = v_made_4.clone(); let s3 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: Some(s2), f_context: Some(s3), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7, 3, 4]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_not_.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("not")])), ("parentSchema", V::Undef), ("output", v_made_4.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_not_.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("not")])), ("parentSchema", V::Undef), ("output", v_made_4.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_2 = Some(r); } None => { t_called_2 = None; *g_called_2 = x; } } }
         t_tmpNot = t_called_2.clone(); *g_tmpNot = g_called_2.clone();
         if (truthy(&(match &t_tmpNot { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_tmpNot, "valid")? }))) {
             crate::rt::put_v(&mut *v_r_7, traced("toPointer_toPointer", &[concat_then(&[(adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?)], [crate::lit!("not")])], p_toPointer_toPointer)?);
@@ -4658,8 +4294,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_6(bound: &[V], a_0: 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_6 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:81#StandardValidators_standardValidators_value_lambda_6
@@ -4668,7 +4302,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_6(bound: &[V], a_0: 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":58,"acts":true,"from":{"port_1":["schema"],"not_":["schema"],"@answer":["*","params","schema","value"],"port_3":["params","schema","value"],"made_4":["schema","value"],"called_2":["*","params","schema","value"],"tmpNot":["*","params","schema","value"],"port_6":["*","params","schema","value"],"r_7":["*","params","schema","value"],"r_8":["*","params","schema","value"],"called_5":["*","params","schema","value"]},"leaves":[{"when":"((not(is truthy(not_))) or (is undefined(value)))","from":["schema","value"],"answer":"undefined()","needs":["not_","port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_6(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_6(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -4704,8 +4338,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_6(bound: &[V], args:
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_7 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -4743,8 +4375,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_7(bound: &[V], a_0: 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_7 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:113#StandardValidators_standardValidators_value_lambda_7
@@ -4753,7 +4383,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_7(bound: &[V], a_0: 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["PatternValidator_validatePattern","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":60,"acts":true,"from":{"port_1":["schema"],"@answer":["params","schema","value"],"port_2":["schema"],"r_3":["schema","value"],"port_5":["params","schema","value"],"r_6":["params","schema","value"],"r_7":["params","schema","value"],"port_8":["params","schema","value"],"port_9":["params","schema","value"],"called_4":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_7(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_7(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -4788,8 +4418,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_7(bound: &[V], args:
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_8 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -4823,8 +4451,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_8(bound: &[V], a_0: 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_8 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:129#StandardValidators_standardValidators_value_lambda_8
@@ -4833,7 +4459,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_8(bound: &[V], a_0: 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["valueValidatorConst_validateConst","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":95,"acts":true,"from":{"port_1":["schema"],"@answer":["params","schema","value"],"port_2":["schema"],"r_3":["schema","value"],"port_5":["params","schema","value"],"r_6":["params","schema","value"],"r_7":["params","schema","value"],"port_8":["params","schema","value"],"called_4":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_8(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_8(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -4864,8 +4490,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_8(bound: &[V], args:
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_9 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -4899,8 +4523,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_9(bound: &[V], a_0: 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_9 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:142#StandardValidators_standardValidators_value_lambda_9
@@ -4909,7 +4531,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_9(bound: &[V], a_0: 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["valueValidatorEnum_validateEnum","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":92,"acts":true,"from":{"port_1":["schema"],"@answer":["params","schema","value"],"port_2":["schema"],"r_3":["schema","value"],"port_5":["params","schema","value"],"r_6":["params","schema","value"],"r_7":["params","schema","value"],"port_8":["params","schema","value"],"called_4":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_9(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_9(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -4940,8 +4562,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_9(bound: &[V], args:
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_10 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -4975,8 +4595,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_10(bound: &[V], a_0:
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_10 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:156#StandardValidators_standardValidators_value_lambda_10
@@ -4985,7 +4603,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_10(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["MultipleOfValidator_validateMultipleOf","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":76,"acts":true,"from":{"port_1":["schema"],"@answer":["params","schema","value"],"port_2":["schema"],"r_3":["schema","value"],"port_5":["params","schema","value"],"r_6":["params","schema","value"],"r_7":["params","schema","value"],"port_8":["params","schema","value"],"called_4":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_10(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_10(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5016,27 +4634,23 @@ pub fn p_StandardValidators_standardValidators_value_lambda_10(bound: &[V], args
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_11 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_11(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_11(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), p_StandardValidators_standardValidators_value_lambda_11_lambda_58, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), p_StandardValidators_standardValidators_value_lambda_11_lambda_58, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorString_validateMinMaxString", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? })], p_MinMaxValidatorString_validateMinMaxString)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_11 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:170#StandardValidators_standardValidators_value_lambda_11
@@ -5045,7 +4659,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_11(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["MinMaxValidatorString_validateMinMaxString changes its output (member(params, \"output\"))"],"code":[],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["StandardValidators_standardValidators_value_lambda_11_lambda_58","MinMaxValidatorString_validateMinMaxString"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":20,"acts":true,"from":{"port_1":["schema"],"@answer":["schema"],"r_2":["params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_11(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_11(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5060,27 +4674,23 @@ pub fn p_StandardValidators_standardValidators_value_lambda_11(bound: &[V], args
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorString_validateMinMaxString", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorString_validateMinMaxString)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_12 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_12(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_12(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), p_StandardValidators_standardValidators_value_lambda_12_lambda_59, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), p_StandardValidators_standardValidators_value_lambda_12_lambda_59, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorNumber_validateMinMaxNumber", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? })], p_MinMaxValidatorNumber_validateMinMaxNumber)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_12 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:180#StandardValidators_standardValidators_value_lambda_12
@@ -5089,7 +4699,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_12(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["MinMaxValidatorNumber_validateMinMaxNumber changes its output (member(params, \"output\"))"],"code":[],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["StandardValidators_standardValidators_value_lambda_12_lambda_59","MinMaxValidatorNumber_validateMinMaxNumber"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":52,"acts":true,"from":{"port_1":["schema"],"@answer":["schema"],"r_2":["params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_12(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_12(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5104,27 +4714,23 @@ pub fn p_StandardValidators_standardValidators_value_lambda_12(bound: &[V], args
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorNumber_validateMinMaxNumber", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorNumber_validateMinMaxNumber)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_13 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_13(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_13(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), p_StandardValidators_standardValidators_value_lambda_13_lambda_60, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), p_StandardValidators_standardValidators_value_lambda_13_lambda_60, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorArray_validateMinMaxArray", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? })], p_MinMaxValidatorArray_validateMinMaxArray)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_13 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:190#StandardValidators_standardValidators_value_lambda_13
@@ -5133,7 +4739,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_13(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["MinMaxValidatorArray_validateMinMaxArray changes its output (member(params, \"output\"))"],"code":[],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["StandardValidators_standardValidators_value_lambda_13_lambda_60","MinMaxValidatorArray_validateMinMaxArray"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":35,"acts":true,"from":{"port_1":["schema"],"@answer":["schema"],"r_2":["params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_13(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_13(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5148,27 +4754,23 @@ pub fn p_StandardValidators_standardValidators_value_lambda_13(bound: &[V], args
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorArray_validateMinMaxArray", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorArray_validateMinMaxArray)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_14 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_14(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_14(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), p_StandardValidators_standardValidators_value_lambda_14_lambda_61, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), p_StandardValidators_standardValidators_value_lambda_14_lambda_61, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorObject_validateMinMaxObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? })], p_MinMaxValidatorObject_validateMinMaxObject)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_14 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:200#StandardValidators_standardValidators_value_lambda_14
@@ -5177,7 +4779,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_14(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["MinMaxValidatorObject_validateMinMaxObject changes its output (member(params, \"output\"))"],"code":[],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["StandardValidators_standardValidators_value_lambda_14_lambda_61","MinMaxValidatorObject_validateMinMaxObject"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":47,"acts":true,"from":{"port_1":["schema"],"@answer":["schema"],"r_2":["params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_14(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_14(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5192,15 +4794,13 @@ pub fn p_StandardValidators_standardValidators_value_lambda_14(bound: &[V], args
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorObject_validateMinMaxObject", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorObject_validateMinMaxObject)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_15 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_15(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_15(bound, a_0, a_1, a_2)); }
-    let mut v_schema = a_0.clone();
+    let v_schema: &V = a_0;
     let mut v_value = a_1.clone();
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
@@ -5237,8 +4837,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15(bound: &[V], a_0:
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_15 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:226#StandardValidators_standardValidators_value_lambda_15
@@ -5247,7 +4845,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["StandardValidators_standardValidators_value_lambda_15_lambda_62","StandardValidators_standardValidators_value_lambda_15_lambda_63","StandardValidators_standardValidators_value_lambda_15_lambda_64"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":172,"acts":true,"from":{"opt_2":["schema"],"port_1":["schema"],"requiredList":["schema"],"t_4":["params","schema","value"],"t_3":["params","schema","value"],"@answer":["params","schema","value"],"port_5":["params","schema","value"],"t_7":["params","schema","value"],"port_6":["params","schema","value"],"port_8":["params","schema","value"],"port_9":["params","schema","value"],"port_10":["params","schema","value"]},"leaves":[]}
 pub fn p_StandardValidators_standardValidators_value_lambda_15(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_15(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5288,8 +4886,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15(bound: &[V], args
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_16 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -5297,7 +4893,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15(bound: &[V], args
 pub fn t_StandardValidators_standardValidators_value_lambda_16(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_16(bound, a_0, a_1, a_2)); }
     let v_schema: &V = a_0;
-    let v_value: &V = a_1;
+    let mut v_value = a_1.clone();
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_t_3 = crate::rt::Lv::of(V::Bool(strict_eq(&(adapters::im_get_slot(&v_schema, crate::slot!("unevaluatedProperties"), &crate::lit!("unevaluatedProperties"), "schema.get")?), &V::Bool(false))));
@@ -5305,12 +4901,10 @@ pub fn t_StandardValidators_standardValidators_value_lambda_16(bound: &[V], a_0:
         crate::rt::put_v(&mut *v_t_3, (adapters::is_map_of(&v_value)?));
     }
     if ((truthy(&*v_t_3)) && (truthy(&member_lit(&v_value, "size")?))) {
-        return Ok(obj_lit(vec![("afterAll", (crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_16_lambda_65, vec![v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], "afterAll"), 2530606009, t_StandardValidators_standardValidators_value_lambda_16_lambda_65 as usize)))]));
+        return Ok(obj_lit(vec![("afterAll", (crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_16_lambda_65, vec![v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], "afterAll"), 2209869151, t_StandardValidators_standardValidators_value_lambda_16_lambda_65 as usize)))]));
     } else {
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_16 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:272#StandardValidators_standardValidators_value_lambda_16
@@ -5319,7 +4913,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_16(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":7,"acts":false,"from":{"port_1":["schema"],"t_3":["schema","value"],"port_2":["schema","value"],"field_4":["params","schema","value"],"@answer":["params","schema","value"]},"leaves":[]}
 pub fn p_StandardValidators_standardValidators_value_lambda_16(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_16(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5332,12 +4926,10 @@ pub fn p_StandardValidators_standardValidators_value_lambda_16(bound: &[V], args
         crate::rt::put_v(&mut *v_t_3, (adapters::is_map_of(&(*v_value))?));
     }
     if ((truthy(&*v_t_3)) && (truthy(&member_lit(v_value, "size")?))) {
-        return Ok(obj_lit(vec![("afterAll", (crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_16_lambda_65, vec![(*v_value).clone(), (*v_params).clone()], "afterAll"), 2530606009, t_StandardValidators_standardValidators_value_lambda_16_lambda_65 as usize)))]));
+        return Ok(obj_lit(vec![("afterAll", (crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_16_lambda_65, vec![(*v_value).clone(), (*v_params).clone()], "afterAll"), 2209869151, t_StandardValidators_standardValidators_value_lambda_16_lambda_65 as usize)))]));
     } else {
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_17 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -5345,7 +4937,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_16(bound: &[V], args
 pub fn t_StandardValidators_standardValidators_value_lambda_17(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_17(bound, a_0, a_1, a_2)); }
     let v_schema: &V = a_0;
-    let mut v_value = a_1.clone();
+    let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_keyThen = crate::rt::Lv::undef();
@@ -5376,12 +4968,12 @@ pub fn t_StandardValidators_standardValidators_value_lambda_17(bound: &[V], a_0:
         crate::rt::put_v(&mut *v_keyElse, (adapters::im_get_slot(&v_schema, crate::slot!("else"), &crate::lit!("else"), "schema.get")?));
         crate::rt::put_v(&mut *v_port_5, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
         crate::rt::put_v(&mut *v_made_6, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-        { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_keyIf; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_5.clone()], [crate::lit!("if")]); let s1 = arr(vec![]); let s2 = V::Undef; let s3 = V::Undef; let s4 = V::Bool(true); let s5 = v_made_6.clone(); let s6 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: Some(s1), f_instanceKey: Some(s2), f_output: Some(s5), f_context: Some(s6), f_validate: (*rb2).f_validate.clone(), f_recursive: Some(s4), f_parentSchema: Some(s3), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 1, 2, 7, 6, 3, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyIf.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_5.clone()], [crate::lit!("if")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_6.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyIf.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_5.clone()], [crate::lit!("if")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_6.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_4 = Some(r); } None => { t_called_4 = None; *g_called_4 = x; } } }
+        { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_keyIf; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_5.clone()], [crate::lit!("if")]); let s1 = arr(vec![]); let s2 = V::Undef; let s3 = V::Undef; let s4 = V::Bool(true); let s5 = v_made_6.clone(); let s6 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: Some(s1), f_instanceKey: Some(s2), f_output: Some(s5), f_context: Some(s6), f_validate: (*rb2).f_validate.clone(), f_recursive: Some(s4), f_parentSchema: Some(s3), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 1, 2, 7, 6, 3, 4]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyIf.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_5.clone()], [crate::lit!("if")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_6.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyIf.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_5.clone()], [crate::lit!("if")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_6.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_4 = Some(r); } None => { t_called_4 = None; *g_called_4 = x; } } }
         t_tmpIf = t_called_4.clone(); *g_tmpIf = g_called_4.clone();
         if (truthy(&(match &t_tmpIf { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_tmpIf, "valid")? }))) {
             if (truthy(&*v_keyThen)) {
                 crate::rt::put_v(&mut *v_port_8, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
-                { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_keyThen; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_8.clone()], [crate::lit!("then")]); let s1 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyThen.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("then")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyThen.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("then")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_7 = Some(r); } None => { t_called_7 = None; *g_called_7 = x; } } }
+                { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_keyThen; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_8.clone()], [crate::lit!("then")]); let s1 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyThen.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("then")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyThen.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("then")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_7 = Some(r); } None => { t_called_7 = None; *g_called_7 = x; } } }
                 t_result = t_called_7.clone(); *g_result = g_called_7.clone();
                 crate::rt::put_v(&mut *v_t_9, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "applied")? }));
                 crate::rt::put_v(&mut *v_port_10, adapters::loop_port("items", &[(if (truthy(&*v_t_9)) { v_t_9.clone() } else { arr(vec![]) })], "")?);
@@ -5389,7 +4981,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_17(bound: &[V], a_0:
             }
         } else if (truthy(&*v_keyElse)) {
             crate::rt::put_v(&mut *v_port_12, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
-            { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_keyElse; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_12.clone()], [crate::lit!("else")]); let s1 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyElse.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("else")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyElse.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("else")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_11 = Some(r); } None => { t_called_11 = None; *g_called_11 = x; } } }
+            { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_keyElse; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_12.clone()], [crate::lit!("else")]); let s1 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyElse.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("else")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_keyElse.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("else")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_11 = Some(r); } None => { t_called_11 = None; *g_called_11 = x; } } }
             t_result = t_called_11.clone(); *g_result = g_called_11.clone();
             crate::rt::put_v(&mut *v_t_13, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "applied")? }));
             crate::rt::put_v(&mut *v_port_14, adapters::loop_port("items", &[(if (truthy(&*v_t_13)) { v_t_13.clone() } else { arr(vec![]) })], "")?);
@@ -5397,8 +4989,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_17(bound: &[V], a_0:
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_17 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:306#StandardValidators_standardValidators_value_lambda_17
@@ -5407,7 +4997,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_17(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see","calls params.validate, whose code the model can't see","calls params.validate, whose code the model can't see"],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":22,"acts":false,"from":{"port_1":["schema"],"keyIf":["schema"],"@answer":["*","params","schema","value"],"port_2":["schema","value"],"keyThen":["schema","value"],"port_3":["schema","value"],"keyElse":["schema","value"],"port_5":["params","schema","value"],"made_6":["schema","value"],"called_4":["*","params","schema","value"],"tmpIf":["*","params","schema","value"],"port_8":["*","params","schema","value"],"called_7":["*","params","schema","value"],"result":["*","params","schema","value"],"t_9":["*","params","schema","value"],"port_10":["*","params","schema","value"],"port_12":["*","params","schema","value"],"called_11":["*","params","schema","value"],"t_13":["*","params","schema","value"],"port_14":["*","params","schema","value"]},"leaves":[{"when":"((not(is truthy(keyIf))) or (is undefined(value)))","from":["schema","value"],"answer":"undefined()","needs":["keyIf","port_1"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_17(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_17(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5453,8 +5043,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_17(bound: &[V], args
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_18 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -5488,7 +5076,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_18(bound: &[V], a_0:
             while truthy(&compare("le", &*v_i_7, &count(&*v_port_6)?)?) {
                 crate::rt::put_v(&mut *v_schema_5, at(&*v_port_6, &*v_i_7)?);
                 crate::rt::put_v(&mut *v_port_9, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
-                { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_schema_5; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_9.clone()], [crate::lit!("allOf")]); let s1 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema_5.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_9.clone()], [crate::lit!("allOf")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema_5.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_9.clone()], [crate::lit!("allOf")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_8 = Some(r); } None => { t_called_8 = None; *g_called_8 = x; } } }
+                { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_schema_5; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_9.clone()], [crate::lit!("allOf")]); let s1 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema_5.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_9.clone()], [crate::lit!("allOf")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema_5.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_9.clone()], [crate::lit!("allOf")])), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_8 = Some(r); } None => { t_called_8 = None; *g_called_8 = x; } } }
                 t_result = t_called_8.clone(); *g_result = g_called_8.clone();
                 crate::rt::put_v(&mut *v_t_10, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "applied")? }));
                 crate::rt::put_v(&mut *v_port_11, adapters::loop_port("items", &[(if (truthy(&*v_t_10)) { v_t_10.clone() } else { arr(vec![]) })], "")?);
@@ -5498,8 +5086,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_18(bound: &[V], a_0:
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_18 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:373#StandardValidators_standardValidators_value_lambda_18
@@ -5508,7 +5094,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_18(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":18,"acts":false,"from":{"port_1":["schema"],"schemas":["schema"],"@answer":["schema"],"port_2":["schema"],"port_3":["schema"],"applied":["schema"],"port_4":["schema"],"port_6":["schema"],"i_7":["schema"],"schema_5":["schema"],"port_9":["params","schema"],"called_8":["*","params","schema","value"],"result":["*","params","schema","value"],"t_10":["*","params","schema","value"],"port_11":["*","params","schema","value"],"port_12":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(schemas))","from":["schema"],"answer":"undefined()","needs":["port_1","schemas"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_18(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_18(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5545,8 +5131,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_18(bound: &[V], args
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_19 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -5591,7 +5175,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_19(bound: &[V], a_0:
                 crate::rt::put_v(&mut *v_context, obj(vec![]));
                 crate::rt::put_v(&mut *v_port_8, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
                 crate::rt::put_v(&mut *v_made_9, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-                { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_schema_4; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")]); let s1 = V::Undef; let s2 = V::Bool(true); let s3 = v_made_9.clone(); let s4 = v_context.clone(); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: Some(s3), f_context: Some(s4), f_validate: (*rb2).f_validate.clone(), f_recursive: Some(s2), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7, 6, 3, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema_4.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")])), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_9.clone()), ("context", v_context.clone())])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema_4.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")])), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_9.clone()), ("context", v_context.clone())])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_7 = Some(r); } None => { t_called_7 = None; *g_called_7 = x; } } }
+                { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_schema_4; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")]); let s1 = V::Undef; let s2 = V::Bool(true); let s3 = v_made_9.clone(); let s4 = v_context.clone(); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: Some(s3), f_context: Some(s4), f_validate: (*rb2).f_validate.clone(), f_recursive: Some(s2), f_parentSchema: Some(s1), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 7, 6, 3, 4]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema_4.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")])), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_9.clone()), ("context", v_context.clone())])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_schema_4.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")])), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_9.clone()), ("context", v_context.clone())])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_7 = Some(r); } None => { t_called_7 = None; *g_called_7 = x; } } }
                 t_result = t_called_7.clone(); *g_result = g_called_7.clone();
                 if (truthy(&(match &t_result { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "valid")? }))) {
                     crate::rt::put_v(&mut *v_errorCount, n(0.0_f64));
@@ -5621,8 +5205,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_19(bound: &[V], a_0:
         }
         return Ok(obj_lit(vec![("applied", arr(vec![v_appliedSchema.clone()]))]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_19 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:401#StandardValidators_standardValidators_value_lambda_19
@@ -5631,7 +5213,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_19(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["StandardValidators_standardValidators_value_lambda_19_lambda_66 changes its output (output)"],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["StandardValidators_standardValidators_value_lambda_19_lambda_66","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":35,"acts":true,"from":{"port_1":["schema"],"schemas":["schema"],"@answer":["*","params","schema","value"],"errorCount":["*","params","schema","value"],"appliedSchema":["*","params","schema","value"],"made_2":["schema"],"output":["schema"],"port_3":["schema"],"port_5":["schema"],"i_6":["*","params","schema","value"],"schema_4":["*","params","schema","value"],"context":["*","params","schema","value"],"port_8":["*","params","schema","value"],"made_9":["*","params","schema","value"],"called_7":["*","params","schema","value"],"result":["*","params","schema","value"],"port_10":["*","params","schema","value"],"list_11":["*","params","schema","value"],"port_14":["*","params","schema","value"],"acc_13":["*","params","schema","value"],"i_12":["*","params","schema","value"],"err":["*","params","schema","value"],"called_15":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(schemas))","from":["schema"],"answer":"undefined()","needs":["port_1","schemas"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_19(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_19(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5699,8 +5281,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_19(bound: &[V], args
         }
         return Ok(obj_lit(vec![("applied", arr(vec![v_appliedSchema.clone()]))]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_20 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -5708,7 +5288,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_19(bound: &[V], args
 pub fn t_StandardValidators_standardValidators_value_lambda_20(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_20(bound, a_0, a_1, a_2)); }
     let v_schema: &V = a_0;
-    let v_value: &V = a_1;
+    let mut v_value = a_1.clone();
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_applied = crate::rt::Lv::undef();
@@ -5725,8 +5305,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_20(bound: &[V], a_0:
         crate::rt::put_v(&mut *v_port_6, adapters::lib_method("immutable.forEach", &[(adapters::lib_method("immutable.keySeq", &[v_value.clone()], "value.keySeq")?), crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_20_lambda_67, vec![v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_value.clone(), v_applied.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], ""), 2209869151, t_StandardValidators_standardValidators_value_lambda_20_lambda_67 as usize)], "value.keySeq(...).forEach")?);
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_20 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:448#StandardValidators_standardValidators_value_lambda_20
@@ -5735,7 +5313,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_20(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["StandardValidators_standardValidators_value_lambda_20_lambda_67"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":94,"acts":true,"from":{"port_1":["schema"],"dependencies":["schema"],"port_2":["schema"],"dependentSchemas":["schema"],"port_3":["schema"],"dependentRequired":["schema"],"port_4":["value"],"@answer":["schema","value"],"applied":["schema","value"],"port_5":["schema","value"],"port_6":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(port_4))","from":["value"],"answer":"undefined()","needs":["port_4"]},{"when":"((((not(is truthy(dependencies))) and (not(is truthy(dependentSchemas))))) and (not(is truthy(dependentRequired))))","from":["schema"],"answer":"undefined()","needs":["dependencies","dependentRequired","dependentSchemas","port_1","port_2","port_3"]}]}
 pub fn p_StandardValidators_standardValidators_value_lambda_20(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_20(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -5757,8 +5335,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_20(bound: &[V], args
         crate::rt::put_v(&mut *v_port_6, adapters::lib_method("immutable.forEach", &[(adapters::lib_method("immutable.keySeq", &[(*v_value).clone()], "value.keySeq")?), crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_20_lambda_67, vec![v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), (*v_value).clone(), v_applied.clone(), (*v_params).clone()], ""), 2209869151, t_StandardValidators_standardValidators_value_lambda_20_lambda_67 as usize)], "value.keySeq(...).forEach")?);
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// jsonTypes (made once)
@@ -5780,8 +5356,6 @@ fn p_getValueType_jsonTypes_value_made(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("getValueType_jsonTypes_value"), obj_lit(vec![("string", crate::lit!("string")), ("number", crate::lit!("number")), ("boolean", crate::lit!("boolean"))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("getValueType_jsonTypes_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Validator_deduplicateByLast (&V) -> R (typed regions)
@@ -5806,8 +5380,6 @@ pub fn t_Validator_deduplicateByLast(bound: &[V], a_0: &V) -> R {
         *v_i_2 = add(&*v_i_2, &n(1.0_f64))?;
     }
     return Ok((adapters::port("js.Array.from", &[(adapters::port("js.values", &[v_map.clone()], "map.values")?)], "Array.from")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// deduplicateByLast (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:65#deduplicateByLast
@@ -5831,8 +5403,6 @@ pub fn p_Validator_deduplicateByLast(bound: &[V], args: &[V]) -> R {
         *v_i_2 = add(&*v_i_2, &n(1.0_f64))?;
     }
     return Ok((adapters::port("js.Array.from", &[(adapters::port("js.values", &[v_map.clone()], "map.values")?)], "Array.from")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Validator_createRegister_lambda_21 () -> R (typed regions)
@@ -5851,8 +5421,6 @@ pub fn t_Validator_createRegister_lambda_21(bound: &[V]) -> R {
     } else {
         return Ok((match &t_r_1 { Some(r) => r.to_v(), None => g_r_1.clone() }));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// Validator_createRegister_lambda_21 (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:95#Validator_createRegister_lambda_21
@@ -5862,7 +5430,7 @@ pub fn t_Validator_createRegister_lambda_21(bound: &[V]) -> R {
 pub fn p_Validator_createRegister_lambda_21(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_Validator_createRegister_lambda_21(bound);
         }
@@ -5877,31 +5445,8 @@ pub fn p_Validator_createRegister_lambda_21(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok(v_r_1.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of Validator_createRegister_lambda_22 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_Validator_createRegister_lambda_22(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_Validator_createRegister_lambda_22(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_type: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_register = V::Undef;
-    let v_register: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_register) };
-    let mut ao_h_validator = V::Undef;
-    let v_validator: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_validator) };
-    let mut v_called_2 = crate::rt::Lv::undef();
-    if !(truthy(&(method_call(&member_lit(&v_register, "valueHandlers")?, &crate::lit!("has"), &[v_type.clone()], false, false, "register.valueHandlers.has")?))) {
-        crate::rt::put_v(&mut *v_called_2, method_call(&member_lit(&v_register, "valueHandlers")?, &crate::lit!("set"), &[v_type.clone(), arr(vec![])], false, false, "register.valueHandlers.set")?);
-    }
-    let mut v_called_4 = crate::rt::Lv::of(method_call(&(method_call(&member_lit(&v_register, "valueHandlers")?, &crate::lit!("get"), &[v_type.clone()], false, false, "register.valueHandlers.get")?), &crate::lit!("push"), &[member_lit(&v_validator, "validate")?], false, false, "register.valueHandlers.get(...).push")?);
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// Validator_createRegister_lambda_22 (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:80#Validator_createRegister_lambda_22
 /// @p abstractTypes= {"params":{"type":{"kind":"union","members":[{"kind":"literal","value":"string"},{"kind":"literal","value":"number"},{"kind":"literal","value":"boolean"},{"kind":"literal","value":"object"},{"kind":"literal","value":"integer"},{"kind":"literal","value":"null"},{"kind":"literal","value":"array"}]},"register":{"kind":"unknown"},"validator":{"kind":"unknown"}},"result":{"kind":"void"},"answers":{"called_1":{"kind":"boolean"},"called_2":{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"function","params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"params","type":{"kind":"record","fields":{"instanceLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"keywordLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"instanceKey":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}],"optional":true},"canonicalUri":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"parentSchema":{"kind":"unknown","source":"any","optional":true},"failFast":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"recursive":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"validate":{"kind":"function","params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false},{"name":"params","type":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"instanceLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"keywordLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"instanceKey":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}],"optional":true},"canonicalUri":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"parentSchema":{"kind":"unknown","source":"any","optional":true},"failFast":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"recursive":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"validate":{"kind":"union","members":[{"kind":"undefined"},{"kind":"named","name":"ValidateFn","module":"packages/ui-schema/src/Validate/Validate.ts","recursive":true}],"optional":true},"root":{"kind":"unknown","source":"any","optional":true},"resource":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"findRef":{"kind":"function","params":[{"name":"canonicalRef","type":{"kind":"text"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}]}}}}],"optional":true},"output":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"unknown","cut":true,"optional":true},"error":{"kind":"unknown","cut":true},"keywordLocation":{"kind":"unknown","cut":true,"optional":true},"instanceLocation":{"kind":"unknown","cut":true,"optional":true},"absoluteKeywordLocation":{"kind":"unknown","cut":true,"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}],"optional":true},"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"unknown","cut":true},"value":{"kind":"unknown","cut":true}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}}],"optional":true}},"name":"ValidateLocationParams","module":"packages/ui-schema/src/Validate/Validate.ts"}]},"optional":true,"rest":false}],"result":{"kind":"union","members":[{"kind":"record","fields":{"valid":{"kind":"literal","value":false},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"},{"kind":"record","fields":{"valid":{"kind":"literal","value":true},"value":{"kind":"named","source":"TData"},"errors":{"kind":"undefined","optional":true},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"}]},"name":"ValidateFn","module":"packages/ui-schema/src/Validate/Validate.ts"},"root":{"kind":"unknown","source":"any","optional":true},"resource":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"findRef":{"kind":"function","params":[{"name":"canonicalRef","type":{"kind":"text"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"value":{"kind":"function","params":[],"result":{"kind":"unknown","source":"any"}}}}]}}}}],"optional":true},"output":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"},"context":{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"unknown","source":"any"}}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}}},"name":"ValidateLocationParams","module":"packages/ui-schema/src/Validate/Validate.ts"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"void"},{"kind":"record","fields":{"open":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true},"deferred":{"kind":"unknown","source":"any","optional":true},"afterAll":{"kind":"union","members":[{"kind":"undefined"},{"kind":"function","params":[{"name":"partialResult","type":{"kind":"record","fields":{"context":{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"unknown","cut":true}}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}},"output":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"unknown","cut":true,"optional":true},"error":{"kind":"unknown","cut":true},"keywordLocation":{"kind":"unknown","cut":true,"optional":true},"instanceLocation":{"kind":"unknown","cut":true,"optional":true},"absoluteKeywordLocation":{"kind":"unknown","cut":true,"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}}},"optional":false,"rest":false}],"result":{"kind":"void"},"name":"AfterAllValidator","module":"packages/json-schema/src/Validator/Validator.ts"}],"optional":true},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"}]}}}},"called_3":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"function","params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"params","type":{"kind":"record","fields":{"instanceLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"keywordLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"instanceKey":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}],"optional":true},"canonicalUri":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"parentSchema":{"kind":"unknown","source":"any","optional":true},"failFast":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"recursive":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"validate":{"kind":"function","params":[{"name":"schema","type":{"kind":"unknown","source":"any"},"optional":false,"rest":false},{"name":"value","type":{"kind":"unknown","source":"unknown"},"optional":false,"rest":false},{"name":"params","type":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"instanceLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"keywordLocation":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}},"instanceKey":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]}}],"optional":true},"canonicalUri":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"parentSchema":{"kind":"unknown","source":"any","optional":true},"failFast":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"recursive":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"validate":{"kind":"union","members":[{"kind":"undefined"},{"kind":"named","name":"ValidateFn","module":"packages/ui-schema/src/Validate/Validate.ts","recursive":true}],"optional":true},"root":{"kind":"unknown","source":"any","optional":true},"resource":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"findRef":{"kind":"function","params":[{"name":"canonicalRef","type":{"kind":"text"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}]}}}}],"optional":true},"output":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"unknown","cut":true,"optional":true},"error":{"kind":"unknown","cut":true},"keywordLocation":{"kind":"unknown","cut":true,"optional":true},"instanceLocation":{"kind":"unknown","cut":true,"optional":true},"absoluteKeywordLocation":{"kind":"unknown","cut":true,"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}],"optional":true},"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"unknown","cut":true},"value":{"kind":"unknown","cut":true}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}}],"optional":true}},"name":"ValidateLocationParams","module":"packages/ui-schema/src/Validate/Validate.ts"}]},"optional":true,"rest":false}],"result":{"kind":"union","members":[{"kind":"record","fields":{"valid":{"kind":"literal","value":false},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"},{"kind":"record","fields":{"valid":{"kind":"literal","value":true},"value":{"kind":"named","source":"TData"},"errors":{"kind":"undefined","optional":true},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"}]},"name":"ValidateFn","module":"packages/ui-schema/src/Validate/Validate.ts"},"root":{"kind":"unknown","source":"any","optional":true},"resource":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"findRef":{"kind":"function","params":[{"name":"canonicalRef","type":{"kind":"text"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"undefined"},{"kind":"record","fields":{"value":{"kind":"function","params":[],"result":{"kind":"unknown","source":"any"}}}}]}}}}],"optional":true},"output":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"},"context":{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"unknown","source":"any"}}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}}},"name":"ValidateLocationParams","module":"packages/ui-schema/src/Validate/Validate.ts"},"optional":false,"rest":false}],"result":{"kind":"union","members":[{"kind":"void"},{"kind":"record","fields":{"open":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true},"deferred":{"kind":"unknown","source":"any","optional":true},"afterAll":{"kind":"union","members":[{"kind":"undefined"},{"kind":"function","params":[{"name":"partialResult","type":{"kind":"record","fields":{"context":{"kind":"record","fields":{"evaluatedProperties":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"unknown","cut":true}}}],"optional":true},"evaluatedItems":{"kind":"unknown","source":"unknown","optional":true}}},"output":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"unknown","cut":true},{"kind":"unknown","cut":true}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"unknown","cut":true,"optional":true},"error":{"kind":"unknown","cut":true},"keywordLocation":{"kind":"unknown","cut":true,"optional":true},"instanceLocation":{"kind":"unknown","cut":true,"optional":true},"absoluteKeywordLocation":{"kind":"unknown","cut":true,"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}}},"optional":false,"rest":false}],"result":{"kind":"void"},"name":"AfterAllValidator","module":"packages/json-schema/src/Validator/Validator.ts"}],"optional":true},"applied":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"}}],"optional":true}},"name":"ValidationDetails","module":"packages/ui-schema/src/Validate/Validate.ts"}]}}}]},"called_4":{"kind":"number"}}}
@@ -5920,8 +5465,6 @@ pub fn p_Validator_createRegister_lambda_22(bound: &[V], args: &[V]) -> R {
     }
     let mut v_called_4 = crate::rt::Lv::of(method_call(&(method_call(&member_lit(&v_register, "valueHandlers")?, &crate::lit!("get"), &[v_type.clone()], false, false, "register.valueHandlers.get")?), &crate::lit!("push"), &[member_lit(&v_validator, "validate")?], false, false, "register.valueHandlers.get(...).push")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Validator_Validator_lambda_23 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -5956,10 +5499,10 @@ fn t_Validator_Validator_lambda_23_run(bound: &[V], a_0: &V, a_1: &V, a_2: &std:
     let mut v_afterAllValidator = crate::rt::Lv::undef();
     let mut v_ret_26 = crate::rt::Lv::undef();
     let mut v_called_27 = crate::rt::Lv::undef();
-    let mut t_r_1: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = None;
-    let mut g_r_1 = crate::rt::Lv::undef();
     let mut t_scopedParams: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = None;
     let mut g_scopedParams = crate::rt::Lv::undef();
+    let mut t_r_1: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = None;
+    let mut g_r_1 = crate::rt::Lv::undef();
     if (t_params.is_none() && matches!(*g_params, V::Undef)) {
         { let x = traced("Validator_makeParams", &[], p_Validator_makeParams)?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(&x) { Some(r) => { t_r_1 = Some(r); } None => { t_r_1 = None; *g_r_1 = x; } } }
         t_params = t_r_1.clone(); *g_params = g_r_1.clone();
@@ -5970,9 +5513,8 @@ fn t_Validator_Validator_lambda_23_run(bound: &[V], a_0: &V, a_1: &V, a_2: &std:
         crate::rt::put_v(&mut *v_t_4, (class_new(class_ValidatorOutput_ValidatorOutput(), &[])?));
     }
     let mut v_t_5 = crate::rt::Lv::of((match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }));
-    match t_params.clone() { Some(b) => { t_scopedParams = Some({ let s0 = (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) }); let s1 = v_t_4.clone(); let s2 = (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: b.f_keywordLocation.clone(), f_instanceLocation: b.f_instanceLocation.clone(), f_instanceKey: b.f_instanceKey.clone(), f_output: Some(s1), f_context: Some(s0), f_validate: Some(s2), f_recursive: b.f_recursive.clone(), f_parentSchema: b.f_parentSchema.clone(), extra: b.extra.clone(), order: crate::rt::order_add(&b.order, &[4, 3, 5]), ..Default::default() }; std::rc::Rc::new(r) }); } None => { let x = merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(&x) { Some(r) => { t_scopedParams = Some(r); } None => { t_scopedParams = None; *g_scopedParams = x; } } } }
+    match t_params.clone() { Some(b) => { t_scopedParams = Some({ let s0 = (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) }); let s1 = v_t_4.clone(); let s2 = (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: b.f_keywordLocation.clone(), f_instanceLocation: b.f_instanceLocation.clone(), f_instanceKey: b.f_instanceKey.clone(), f_output: Some(s1), f_context: Some(s0), f_validate: Some(s2), f_recursive: b.f_recursive.clone(), f_parentSchema: b.f_parentSchema.clone(), extra: b.extra.clone(), order: crate::rt::order_add(&b.order, &[4, 3, 5]), view: Default::default() }; std::rc::Rc::new(r) }); } None => { let x = merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(&x) { Some(r) => { t_scopedParams = Some(r); } None => { t_scopedParams = None; *g_scopedParams = x; } } } }
     let mut v_applied = crate::rt::Lv::undef();
-    vl_afterAll.clear();
     let mut ao_it_port_6 = adapters::for_of(&[member_lit(&v_register, "handlers")?], "register.handlers")?;
     let ao_skip_1 = crate::rt::SkipFirst::of(&v_schema);
     while let Some(ao_x) = ao_it_port_6.next_value()? {
@@ -6003,7 +5545,7 @@ fn t_Validator_Validator_lambda_23_run(bound: &[V], a_0: &V, a_1: &V, a_2: &std:
             }
         }
     }
-    if (!(crate::rt::vec_is_list(&vl_afterAll)) && !(crate::rt::vec_has_for_each(&vl_afterAll))) {
+    if (false) {
         return Err((adapters::port("js.new.TypeError", &[crate::lit!("afterAll.forEach is not a function")], "afterAll.forEach")?));
     } else {
         crate::rt::put_v(&mut *v_acc_24, V::Undef);
@@ -6011,7 +5553,7 @@ fn t_Validator_Validator_lambda_23_run(bound: &[V], a_0: &V, a_1: &V, a_2: &std:
             crate::rt::put_v(&mut *v_afterAllValidator, ao_e.clone());
             crate::rt::put_v(&mut *v_ret_26, V::Null);
             if (true) {
-                crate::rt::put_v(&mut *v_called_27, (match crate::rt::typed_entry(&*v_afterAllValidator, 2530606009) { Some((e, b)) => { let t: fn(&[V], &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation>) -> R>(e) }; t(b, &{ let s0 = (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "context")? }); let s1 = (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "output")? }); let mut r: R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation = R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation { f_error: None, f_keywordLocation: None, f_instanceLocation: None, f_context: Some(s0), f_output: Some(s1), order: crate::rt::order_add(&crate::rt::order_empty(), &[3, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } None => (match crate::rt::typed_entry(&*v_afterAllValidator, 2876370679) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_afterAllValidator, &[obj_lit(vec![("context", (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "context")? })), ("output", (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "output")? }))])], "afterAllValidator") }) })?);
+                crate::rt::put_v(&mut *v_called_27, (match crate::rt::typed_entry(&*v_afterAllValidator, 2209869151) { Some((e, b)) => { let ao_a0: &V = &obj_lit(vec![("context", (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "context")? })), ("output", (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "output")? }))]); if crate::rt::typed_skips(&*v_afterAllValidator, ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V) -> R>(e) }; t(b, ao_a0) } } None => (match crate::rt::typed_entry(&*v_afterAllValidator, 2876370679) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_afterAllValidator, &[obj_lit(vec![("context", (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "context")? })), ("output", (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "output")? }))])], "afterAllValidator") }) })?);
             }
         }
         if (truthy(&member_lit(&(match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_scopedParams, "output")? }), "errCount")?)) {
@@ -6020,8 +5562,6 @@ fn t_Validator_Validator_lambda_23_run(bound: &[V], a_0: &V, a_1: &V, a_2: &std:
             return Ok(obj_lit(vec![("valid", V::Bool(true)), ("value", v_value.clone()), ("applied", if matches!(*v_applied, V::Undef) { arr(vec![]) } else { v_applied.clone() })]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// Validator_Validator_lambda_23 (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:132#Validator_Validator_lambda_23
@@ -6038,7 +5578,7 @@ fn p_Validator_Validator_lambda_23_run(bound: &[V], args: &[V]) -> R {
     let mut vl_afterAll: Vec<V> = Vec::new();
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_Validator_Validator_lambda_23_run(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -6077,7 +5617,6 @@ fn p_Validator_Validator_lambda_23_run(bound: &[V], args: &[V]) -> R {
     let mut v_t_5 = crate::rt::Lv::of(member_lit(&v_params, "validate")?);
     let mut v_scopedParams = crate::rt::Lv::of(merge_then(&[v_params.clone()], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?);
     let mut v_applied = crate::rt::Lv::undef();
-    vl_afterAll.clear();
     let mut ao_it_port_6 = adapters::for_of(&[member_lit(&v_register, "handlers")?], "register.handlers")?;
     let ao_args_3 = [v_schema.clone(), v_value.clone(), v_scopedParams.clone()];
     let ao_args_3_rec = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(&ao_args_3[2]);
@@ -6110,7 +5649,7 @@ fn p_Validator_Validator_lambda_23_run(bound: &[V], args: &[V]) -> R {
             }
         }
     }
-    if (!(crate::rt::vec_is_list(&vl_afterAll)) && !(crate::rt::vec_has_for_each(&vl_afterAll))) {
+    if (false) {
         return Err((adapters::port("js.new.TypeError", &[crate::lit!("afterAll.forEach is not a function")], "afterAll.forEach")?));
     } else {
         crate::rt::put_v(&mut *v_acc_24, V::Undef);
@@ -6127,8 +5666,6 @@ fn p_Validator_Validator_lambda_23_run(bound: &[V], args: &[V]) -> R {
             return Ok(obj_lit(vec![("valid", V::Bool(true)), ("value", v_value.clone()), ("applied", if matches!(*v_applied, V::Undef) { arr(vec![]) } else { v_applied.clone() })]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// Validator_Validator_lambda_24 (packages/json-schema/src/Validator/Validator.ts)
@@ -6150,8 +5687,6 @@ pub fn p_Validator_Validator_lambda_24(bound: &[V], args: &[V]) -> R {
     let mut v_obj_3 = crate::rt::Lv::of(member_lit(&v_scope_1, "validateValue")?);
     let _ = put(&*v_obj_3, &crate::lit!("annotations"), member_lit(&*v_output, "annotations")?).map(|_| V::Null)?;
     return Ok(member_lit(&(call_text(&member_lit(&v_scope_1, "validate")?, &[v_schema.clone(), v_value.clone(), merge_then(&[obj_lit(vec![("instanceLocation", arr(vec![])), ("keywordLocation", arr(vec![]))]), (if (truthy(&v_params)) { v_params.clone() } else { obj(vec![]) })], vec![("output", v_output.clone())])?], "")?), "valid")?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// isFiniteNumber (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
@@ -6166,8 +5701,6 @@ pub fn p_ValidatorPlugin_isFiniteNumber(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_t_2, (adapters::port("js.Number.isFinite", &[(*v_n).clone()], "Number.isFinite")?));
     }
     return Ok(v_t_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// getScale (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
@@ -6179,8 +5712,6 @@ pub fn p_ValidatorPlugin_getScale(bound: &[V], args: &[V]) -> R {
     let v_n = args.get(0).unwrap_or(&V::Undef);
     let mut v_s = crate::rt::Lv::of(member(&split(&to_text(v_n)?, &crate::lit!("\\."))?, &n(1.0_f64))?);
     return Ok((if (truthy(&*v_s)) { arith("pow", &n(10.0_f64), &member_lit(&*v_s, "length")?)? } else { n(1.0_f64) }));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ValidatorPlugin_findLeastCommonMultiple_lambda_25 (&V, &V) -> R (typed regions)
@@ -6195,8 +5726,6 @@ pub fn t_ValidatorPlugin_findLeastCommonMultiple_lambda_25(bound: &[V], a_0: &V,
     } else {
         return Ok(v_r_1.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ValidatorPlugin_findLeastCommonMultiple_lambda_25 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:49#ValidatorPlugin_findLeastCommonMultiple_lambda_25
@@ -6205,7 +5734,7 @@ pub fn t_ValidatorPlugin_findLeastCommonMultiple_lambda_25(bound: &[V], a_0: &V,
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["a","b"],"assumed":[],"calls":["ValidatorPlugin_getLCM"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":12,"acts":false,"from":{"r_1":["a","b"],"@answer":["a","b"]},"leaves":[]}
 pub fn p_ValidatorPlugin_findLeastCommonMultiple_lambda_25(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ValidatorPlugin_findLeastCommonMultiple_lambda_25(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef));
         }
@@ -6218,346 +5747,8 @@ pub fn p_ValidatorPlugin_findLeastCommonMultiple_lambda_25(bound: &[V], args: &[
     } else {
         return Ok(v_r_1.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_mergeSchemas_lambda_26 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_mergeSchemas_lambda_26(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_value: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_key: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_scope_8 = V::Undef;
-    let v_scope_8: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_scope_8) };
-    let mut ao_h_scope_1 = V::Undef;
-    let v_scope_1: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope_1) };
-    let mut v_port_3 = crate::rt::Lv::undef();
-    let mut v_baseRequired = crate::rt::Lv::undef();
-    let mut v_appliedRequired = crate::rt::Lv::undef();
-    let mut v_port_5 = crate::rt::Lv::undef();
-    let mut v_port_6 = crate::rt::Lv::undef();
-    let mut v_port_8 = crate::rt::Lv::undef();
-    let mut v_port_9 = crate::rt::Lv::undef();
-    let mut v_baseEnum = crate::rt::Lv::undef();
-    let mut v_appliedEnum = crate::rt::Lv::undef();
-    let mut v_baseSet = crate::rt::Lv::undef();
-    let mut v_appliedSet = crate::rt::Lv::undef();
-    let mut v_port_14 = crate::rt::Lv::undef();
-    let mut v_port_15 = crate::rt::Lv::undef();
-    let mut v_port_16 = crate::rt::Lv::undef();
-    let mut v_baseType = crate::rt::Lv::undef();
-    let mut v_appliedType = crate::rt::Lv::undef();
-    let mut v_t_20 = crate::rt::Lv::undef();
-    let mut v_baseTypes = crate::rt::Lv::undef();
-    let mut v_t_24 = crate::rt::Lv::undef();
-    let mut v_appliedTypes = crate::rt::Lv::undef();
-    let mut v_port_29 = crate::rt::Lv::undef();
-    let mut v_port_30 = crate::rt::Lv::undef();
-    let mut v_port_32 = crate::rt::Lv::undef();
-    let mut v_port_33 = crate::rt::Lv::undef();
-    let mut v_r_35 = crate::rt::Lv::undef();
-    let mut v_port_36 = crate::rt::Lv::undef();
-    let mut v_r_38 = crate::rt::Lv::undef();
-    let mut v_port_39 = crate::rt::Lv::undef();
-    let mut v_baseMultipleOf = crate::rt::Lv::undef();
-    let mut v_r_41 = crate::rt::Lv::undef();
-    let mut v_port_42 = crate::rt::Lv::undef();
-    let mut v_port_43 = crate::rt::Lv::undef();
-    let mut v_port_44 = crate::rt::Lv::undef();
-    let mut v_port_45 = crate::rt::Lv::undef();
-    let mut v_port_46 = crate::rt::Lv::undef();
-    let mut v_baseProperties = crate::rt::Lv::undef();
-    let mut v_appliedProperties = crate::rt::Lv::undef();
-    let mut v_port_48 = crate::rt::Lv::undef();
-    let mut v_port_49 = crate::rt::Lv::undef();
-    let mut v_port_50 = crate::rt::Lv::undef();
-    let mut v_basePatterns = crate::rt::Lv::undef();
-    let mut v_appliedPatterns = crate::rt::Lv::undef();
-    let mut v_port_52 = crate::rt::Lv::undef();
-    let mut v_port_53 = crate::rt::Lv::undef();
-    let mut v_t_56 = crate::rt::Lv::undef();
-    let mut v_isTuple = crate::rt::Lv::undef();
-    let mut v_base = crate::rt::Lv::undef();
-    let mut v_t_59 = crate::rt::Lv::undef();
-    let mut v_merged = crate::rt::Lv::undef();
-    let mut v_port_61 = crate::rt::Lv::undef();
-    let mut v_t_64 = crate::rt::Lv::undef();
-    let mut v_port_66 = crate::rt::Lv::undef();
-    let mut v_port_67 = crate::rt::Lv::undef();
-    let mut v_port_68 = crate::rt::Lv::undef();
-    let mut v_port_69 = crate::rt::Lv::undef();
-    let mut v_t_72 = crate::rt::Lv::undef();
-    let mut v_baseAddProps = crate::rt::Lv::undef();
-    let mut v_port_76 = crate::rt::Lv::undef();
-    let mut v_port_77 = crate::rt::Lv::undef();
-    let mut v_port_78 = crate::rt::Lv::undef();
-    let mut v_port_80 = crate::rt::Lv::undef();
-    let mut v_t_84 = crate::rt::Lv::undef();
-    let mut v_port_85 = crate::rt::Lv::undef();
-    let mut v_port_86 = crate::rt::Lv::undef();
-    let mut v_port_87 = crate::rt::Lv::undef();
-    let mut v_baseAnyOf = crate::rt::Lv::undef();
-    let mut v_t_90 = crate::rt::Lv::undef();
-    let mut v_appliedAnyOf = crate::rt::Lv::undef();
-    let mut v_port_91 = crate::rt::Lv::undef();
-    let mut v_port_92 = crate::rt::Lv::undef();
-    let mut v_port_93 = crate::rt::Lv::undef();
-    let mut v_port_94 = crate::rt::Lv::undef();
-    let mut v_port_95 = crate::rt::Lv::undef();
-    let mut v_port_96 = crate::rt::Lv::undef();
-    let mut v_baseOneOf = crate::rt::Lv::undef();
-    let mut v_t_99 = crate::rt::Lv::undef();
-    let mut v_appliedOneOf = crate::rt::Lv::undef();
-    let mut v_port_100 = crate::rt::Lv::undef();
-    let mut v_port_101 = crate::rt::Lv::undef();
-    let mut v_port_102 = crate::rt::Lv::undef();
-    let mut v_port_103 = crate::rt::Lv::undef();
-    let mut v_port_104 = crate::rt::Lv::undef();
-    let mut v_t_108 = crate::rt::Lv::undef();
-    let mut v_t_110 = crate::rt::Lv::undef();
-    let mut v_port_112 = crate::rt::Lv::undef();
-    let mut v_port_113 = crate::rt::Lv::undef();
-    let mut v_port_114 = crate::rt::Lv::undef();
-    let mut v_scope_2 = crate::rt::Lv::of(obj(vec![]));
-    if (true) {
-        if (strict_eq(&v_key, &crate::lit!("required"))) {
-            crate::rt::put_v(&mut *v_port_3, adapters::port("immutable.List", &[], "List")?);
-            crate::rt::put_v(&mut *v_baseRequired, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("required"), v_port_3.clone()], "tmpSchema.get")?));
-            crate::rt::put_v(&mut *v_appliedRequired, v_value.clone());
-            crate::rt::put_v(&mut *v_port_5, adapters::lib_method("immutable.toSet", &[v_baseRequired.clone()], "baseRequired.toSet")?);
-            crate::rt::put_v(&mut *v_port_6, adapters::lib_method("immutable.toSet", &[v_appliedRequired.clone()], "appliedRequired.toSet")?);
-            crate::rt::put_v(&mut *v_port_8, adapters::lib_method("immutable.toList", &[(adapters::lib_method("immutable.union", &[v_port_5.clone(), v_port_6.clone()], "baseRequired.toSet(...).union")?)], "baseRequired.toSet(...).union(...).toList")?);
-            crate::rt::put_v(&mut *v_port_9, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("required"), v_port_8.clone()], "tmpSchema.set")?);
-            let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_9.clone()).map(|_| V::Null)?;
-        } else if (strict_eq(&v_key, &crate::lit!("enum"))) {
-            crate::rt::put_v(&mut *v_baseEnum, (adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("enum"), &crate::lit!("enum"), "tmpSchema.get")?));
-            crate::rt::put_v(&mut *v_appliedEnum, v_value.clone());
-            if (truthy(&*v_baseEnum)) {
-                crate::rt::put_v(&mut *v_baseSet, (adapters::lib_method("immutable.toSet", &[v_baseEnum.clone()], "baseEnum.toSet")?));
-                crate::rt::put_v(&mut *v_appliedSet, (adapters::lib_method("immutable.toSet", &[v_appliedEnum.clone()], "appliedEnum.toSet")?));
-                crate::rt::put_v(&mut *v_port_14, adapters::lib_method("immutable.toList", &[(adapters::lib_method("immutable.intersect", &[v_baseSet.clone(), v_appliedSet.clone()], "baseSet.intersect")?)], "baseSet.intersect(...).toList")?);
-                crate::rt::put_v(&mut *v_port_15, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("enum"), v_port_14.clone()], "tmpSchema.set")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_15.clone()).map(|_| V::Null)?;
-            } else {
-                crate::rt::put_v(&mut *v_port_16, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("enum"), v_appliedEnum.clone()], "tmpSchema.set")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_16.clone()).map(|_| V::Null)?;
-            }
-        } else if (strict_eq(&v_key, &crate::lit!("type"))) {
-            if (truthy(&member_lit(&v_scope_1, "typeConflict")?)) {
-            } else {
-                crate::rt::put_v(&mut *v_baseType, (adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("type"), &crate::lit!("type"), "tmpSchema.get")?));
-                crate::rt::put_v(&mut *v_appliedType, v_value.clone());
-                if (truthy(&(adapters::is_list_of(&*v_baseType)?))) {
-                    crate::rt::put_v(&mut *v_t_20, (adapters::lib_method("immutable.toArray", &[v_baseType.clone()], "baseType.toArray")?));
-                } else {
-                    crate::rt::put_v(&mut *v_t_20, arr(vec![v_baseType.clone()]));
-                }
-                crate::rt::put_v(&mut *v_baseTypes, (adapters::port("immutable.Set", &[v_t_20.clone()], "Set")?));
-                if (truthy(&(adapters::is_list_of(&*v_appliedType)?))) {
-                    crate::rt::put_v(&mut *v_t_24, (adapters::lib_method("immutable.toArray", &[v_appliedType.clone()], "appliedType.toArray")?));
-                } else {
-                    crate::rt::put_v(&mut *v_t_24, arr(vec![v_appliedType.clone()]));
-                }
-                crate::rt::put_v(&mut *v_appliedTypes, (adapters::port("immutable.Set", &[v_t_24.clone()], "Set")?));
-                if (truthy(&(adapters::im_has_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("type"), &crate::lit!("type"), "tmpSchema.has")?))) {
-                    *v_baseTypes = (adapters::lib_method("immutable.intersect", &[v_baseTypes.clone(), v_appliedTypes.clone()], "baseTypes.intersect")?);
-                } else {
-                    crate::rt::put_v(&mut *v_baseTypes, v_appliedTypes.clone());
-                }
-                if (strict_eq(&(adapters::port("immutable.size", &[v_baseTypes.clone()], "")?), &n(1.0_f64))) {
-                    crate::rt::put_v(&mut *v_port_29, adapters::lib_method("immutable.first", &[v_baseTypes.clone()], "baseTypes.first")?);
-                    crate::rt::put_v(&mut *v_port_30, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("type"), v_port_29.clone()], "tmpSchema.set")?);
-                    let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_30.clone()).map(|_| V::Null)?;
-                } else {
-                    if (strict_eq(&(adapters::port("immutable.size", &[v_baseTypes.clone()], "")?), &n(0.0_f64))) {
-                        let _ = put(&v_scope_1, &crate::lit!("typeConflict"), V::Bool(true)).map(|_| V::Null)?;
-                    } else {
-                        crate::rt::put_v(&mut *v_port_32, adapters::lib_method("immutable.toList", &[v_baseTypes.clone()], "baseTypes.toList")?);
-                        crate::rt::put_v(&mut *v_port_33, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("type"), v_port_32.clone()], "tmpSchema.set")?);
-                        let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_33.clone()).map(|_| V::Null)?;
-                    }
-                }
-            }
-        } else if truthy(&{ let t = { let t = { let t = V::Bool(strict_eq(&v_key, &crate::lit!("minLength"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("minItems"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("minimum"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("exclusiveMinimum"))) } }) {
-            crate::rt::put_v(&mut *v_r_35, p_ValidatorPlugin_findMax(&[], &[(adapters::im_get(&(member_lit(&v_scope_8, "tmpSchema$9")?), &v_key, "tmpSchema.get")?), v_value.clone()])?);
-            crate::rt::put_v(&mut *v_port_36, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_r_35.clone()], "tmpSchema.set")?);
-            let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_36.clone()).map(|_| V::Null)?;
-        } else if truthy(&{ let t = { let t = { let t = V::Bool(strict_eq(&v_key, &crate::lit!("maxLength"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("maxItems"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("maximum"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("exclusiveMaximum"))) } }) {
-            crate::rt::put_v(&mut *v_r_38, p_ValidatorPlugin_findMin(&[], &[(adapters::im_get(&(member_lit(&v_scope_8, "tmpSchema$9")?), &v_key, "tmpSchema.get")?), v_value.clone()])?);
-            crate::rt::put_v(&mut *v_port_39, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_r_38.clone()], "tmpSchema.set")?);
-            let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_39.clone()).map(|_| V::Null)?;
-        } else if (strict_eq(&v_key, &crate::lit!("multipleOf"))) {
-            crate::rt::put_v(&mut *v_baseMultipleOf, (adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("multipleOf"), &crate::lit!("multipleOf"), "tmpSchema.get")?));
-            if ((type_is(&*v_baseMultipleOf, "number")) && (type_is(&v_value, "number"))) {
-                crate::rt::put_v(&mut *v_r_41, traced("ValidatorPlugin_findLeastCommonMultiple", &[].into_iter().chain(spread(&arr(vec![v_baseMultipleOf.clone(), v_value.clone()]))).collect::<Vec<V>>(), p_ValidatorPlugin_findLeastCommonMultiple)?);
-                if (kind_is(&*v_r_41, "error")) {
-                    return Ok(v_r_41.clone());
-                } else {
-                    crate::rt::put_v(&mut *v_port_42, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("multipleOf"), v_r_41.clone()], "tmpSchema.set")?);
-                    let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_42.clone()).map(|_| V::Null)?;
-                }
-            } else {
-                crate::rt::put_v(&mut *v_port_43, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("multipleOf"), v_value.clone()], "tmpSchema.set")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_43.clone()).map(|_| V::Null)?;
-            }
-        } else if (strict_eq(&v_key, &crate::lit!("uniqueItems"))) {
-            crate::rt::put_v(&mut *v_port_44, adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("uniqueItems"), V::Bool(false)], "tmpSchema.get")?);
-            crate::rt::put_v(&mut *v_port_45, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("uniqueItems"), (if (truthy(&*v_port_44)) { v_port_44.clone() } else { v_value.clone() })], "tmpSchema.set")?);
-            let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_45.clone()).map(|_| V::Null)?;
-        } else if (strict_eq(&v_key, &crate::lit!("properties"))) {
-            crate::rt::put_v(&mut *v_port_46, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-            crate::rt::put_v(&mut *v_baseProperties, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("properties"), v_port_46.clone()], "tmpSchema.get")?));
-            crate::rt::put_v(&mut *v_appliedProperties, v_value.clone());
-            let _ = put(&*v_scope_2, &crate::lit!("newProperties"), v_baseProperties.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_48, adapters::walk_direct("immutable.forEach", &v_appliedProperties.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68, &[v_scope_2.clone()], &[], "appliedProperties.forEach")?);
-            crate::rt::put_v(&mut *v_port_49, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("properties"), member_lit(&*v_scope_2, "newProperties")?], "tmpSchema.set")?);
-            let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_49.clone()).map(|_| V::Null)?;
-        } else if (strict_eq(&v_key, &crate::lit!("patternProperties"))) {
-            crate::rt::put_v(&mut *v_port_50, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
-            crate::rt::put_v(&mut *v_basePatterns, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("patternProperties"), v_port_50.clone()], "tmpSchema.get")?));
-            crate::rt::put_v(&mut *v_appliedPatterns, v_value.clone());
-            let _ = put(&*v_scope_2, &crate::lit!("newPatterns"), v_basePatterns.clone()).map(|_| V::Null)?;
-            crate::rt::put_v(&mut *v_port_52, adapters::walk_direct("immutable.forEach", &v_appliedPatterns.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69, &[v_scope_2.clone()], &[], "appliedPatterns.forEach")?);
-            crate::rt::put_v(&mut *v_port_53, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("patternProperties"), member_lit(&*v_scope_2, "newPatterns")?], "tmpSchema.set")?);
-            let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_53.clone()).map(|_| V::Null)?;
-        } else if ((strict_eq(&v_key, &crate::lit!("items"))) || (strict_eq(&v_key, &crate::lit!("prefixItems")))) {
-            crate::rt::put_v(&mut *v_t_56, (adapters::is_list_of(&v_value)?));
-            if (truthy(&*v_t_56)) {
-                crate::rt::put_v(&mut *v_t_56, (adapters::lib_method("immutable.every", &[v_value.clone(), declared_value(export_value(p_CommonTypings_isSomeSchema, "isSomeSchema", "CommonTypings_isSomeSchema"), p_CommonTypings_isSomeSchema as ProcFn)], "value.every")?));
-            }
-            crate::rt::put_v(&mut *v_isTuple, v_t_56.clone());
-            crate::rt::put_v(&mut *v_base, (adapters::im_get(&(member_lit(&v_scope_8, "tmpSchema$9")?), &v_key, "tmpSchema.get")?));
-            crate::rt::put_v(&mut *v_t_59, v_isTuple.clone());
-            if (truthy(&*v_t_59)) {
-                crate::rt::put_v(&mut *v_t_59, (adapters::is_list_of(&*v_base)?));
-            }
-            if (truthy(&*v_t_59)) {
-                crate::rt::put_v(&mut *v_merged, (adapters::lib_method("immutable.map", &[v_base.clone(), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70, vec![v_value.clone()], "")], "base.map")?));
-                crate::rt::put_v(&mut *v_port_61, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_merged.clone()], "tmpSchema.set")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_61.clone()).map(|_| V::Null)?;
-            } else {
-                crate::rt::put_v(&mut *v_t_64, (adapters::is_map_of(&v_value)?));
-                if (truthy(&*v_t_64)) {
-                    crate::rt::put_v(&mut *v_t_64, (adapters::is_map_of(&*v_base)?));
-                }
-                if (truthy(&*v_t_64)) {
-                    crate::rt::put_v(&mut *v_port_66, adapters::port("immutable.OrderedMap", &[obj_lit(vec![("allOf", (adapters::port("immutable.List", &[arr(vec![v_base.clone(), v_value.clone()])], "List")?))])], "OrderedMap")?);
-                    crate::rt::put_v(&mut *v_port_67, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_port_66.clone()], "tmpSchema.set")?);
-                    let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_67.clone()).map(|_| V::Null)?;
-                } else {
-                    crate::rt::put_v(&mut *v_port_68, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_value.clone()], "tmpSchema.set")?);
-                    let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_68.clone()).map(|_| V::Null)?;
-                }
-            }
-        } else if (strict_eq(&v_key, &crate::lit!("additionalProperties"))) {
-            if (strict_eq(&v_value, &V::Bool(false))) {
-                crate::rt::put_v(&mut *v_port_69, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("additionalProperties"), V::Bool(false)], "tmpSchema.set")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_69.clone()).map(|_| V::Null)?;
-            } else {
-                crate::rt::put_v(&mut *v_t_72, (adapters::is_map_of(&v_value)?));
-                if (truthy(&*v_t_72)) {
-                    crate::rt::put_v(&mut *v_t_72, V::Bool(!strict_eq(&(adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("additionalProperties"), &crate::lit!("additionalProperties"), "tmpSchema.get")?), &V::Bool(false))));
-                }
-                if (truthy(&*v_t_72)) {
-                    crate::rt::put_v(&mut *v_baseAddProps, (adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("additionalProperties"), &crate::lit!("additionalProperties"), "tmpSchema.get")?));
-                    if (truthy(&(adapters::is_map_of(&*v_baseAddProps)?))) {
-                        crate::rt::put_v(&mut *v_port_76, adapters::port("immutable.OrderedMap", &[obj_lit(vec![("allOf", (adapters::port("immutable.List", &[arr(vec![v_baseAddProps.clone(), v_value.clone()])], "List")?))])], "OrderedMap")?);
-                        crate::rt::put_v(&mut *v_port_77, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("additionalProperties"), v_port_76.clone()], "tmpSchema.set")?);
-                        let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_77.clone()).map(|_| V::Null)?;
-                    } else {
-                        crate::rt::put_v(&mut *v_port_78, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("additionalProperties"), v_value.clone()], "tmpSchema.set")?);
-                        let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_78.clone()).map(|_| V::Null)?;
-                    }
-                } else {
-                    if !(truthy(&(adapters::im_has_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("additionalProperties"), &crate::lit!("additionalProperties"), "tmpSchema.has")?))) {
-                        crate::rt::put_v(&mut *v_port_80, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("additionalProperties"), v_value.clone()], "tmpSchema.set")?);
-                        let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_80.clone()).map(|_| V::Null)?;
-                    }
-                }
-            }
-        } else if (strict_eq(&v_key, &crate::lit!("const"))) {
-            crate::rt::put_v(&mut *v_t_84, (adapters::im_has_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("const"), &crate::lit!("const"), "tmpSchema.has")?));
-            if (truthy(&*v_t_84)) {
-                crate::rt::put_v(&mut *v_t_84, not(&V::Bool(truthy(&(adapters::port("immutable.is", &[(adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("const"), &crate::lit!("const"), "tmpSchema.get")?), v_value.clone()], "is")?)))));
-            }
-            if (truthy(&*v_t_84)) {
-                crate::rt::put_v(&mut *v_port_85, adapters::lib_method("immutable.update", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("allOf"), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_71, vec![v_value.clone()], "")], "tmpSchema.update")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_85.clone()).map(|_| V::Null)?;
-            } else {
-                crate::rt::put_v(&mut *v_port_86, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("const"), v_value.clone()], "tmpSchema.set")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_86.clone()).map(|_| V::Null)?;
-            }
-        } else if truthy(&{ let t = { let t = { let t = { let t = { let t = { let t = { let t = V::Bool(strict_eq(&v_key, &crate::lit!("allOf"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("not"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("if"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("then"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("else"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("dependentSchemas"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("$defs"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("definitions"))) } }) {
-        } else if (strict_eq(&v_key, &crate::lit!("anyOf"))) {
-            crate::rt::put_v(&mut *v_port_87, adapters::port("immutable.List", &[], "List")?);
-            crate::rt::put_v(&mut *v_baseAnyOf, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("anyOf"), v_port_87.clone()], "tmpSchema.get")?));
-            if (strict_eq(&v_key, &crate::lit!("anyOf"))) {
-                crate::rt::put_v(&mut *v_t_90, v_value.clone());
-            } else {
-                crate::rt::put_v(&mut *v_t_90, (adapters::port("immutable.List", &[], "List")?));
-            }
-            crate::rt::put_v(&mut *v_appliedAnyOf, v_t_90.clone());
-            if truthy(&compare("gt", &member_lit(&*v_appliedAnyOf, "size")?, &n(0.0_f64))?) {
-                if truthy(&compare("gt", &member_lit(&*v_baseAnyOf, "size")?, &n(0.0_f64))?) {
-                    crate::rt::put_v(&mut *v_port_91, adapters::port("immutable.OrderedMap", &[obj_lit(vec![("anyOf", v_baseAnyOf.clone())])], "OrderedMap")?);
-                    crate::rt::put_v(&mut *v_port_92, adapters::port("immutable.OrderedMap", &[obj_lit(vec![("anyOf", v_appliedAnyOf.clone())])], "OrderedMap")?);
-                    crate::rt::put_v(&mut *v_port_93, adapters::port("immutable.List", &[arr(vec![v_port_91.clone(), v_port_92.clone()])], "List")?);
-                    crate::rt::put_v(&mut *v_port_94, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("anyOf"), v_port_93.clone()], "tmpSchema.set")?);
-                    let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_94.clone()).map(|_| V::Null)?;
-                } else {
-                    crate::rt::put_v(&mut *v_port_95, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("anyOf"), v_appliedAnyOf.clone()], "tmpSchema.set")?);
-                    let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_95.clone()).map(|_| V::Null)?;
-                }
-            }
-        } else if (strict_eq(&v_key, &crate::lit!("oneOf"))) {
-            crate::rt::put_v(&mut *v_port_96, adapters::port("immutable.List", &[], "List")?);
-            crate::rt::put_v(&mut *v_baseOneOf, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("oneOf"), v_port_96.clone()], "tmpSchema.get")?));
-            if (strict_eq(&v_key, &crate::lit!("oneOf"))) {
-                crate::rt::put_v(&mut *v_t_99, v_value.clone());
-            } else {
-                crate::rt::put_v(&mut *v_t_99, (adapters::port("immutable.List", &[], "List")?));
-            }
-            crate::rt::put_v(&mut *v_appliedOneOf, v_t_99.clone());
-            if truthy(&compare("gt", &member_lit(&*v_appliedOneOf, "size")?, &n(0.0_f64))?) {
-                if truthy(&compare("gt", &member_lit(&*v_baseOneOf, "size")?, &n(0.0_f64))?) {
-                    crate::rt::put_v(&mut *v_port_100, adapters::port("immutable.OrderedMap", &[obj_lit(vec![("oneOf", v_baseOneOf.clone())])], "OrderedMap")?);
-                    crate::rt::put_v(&mut *v_port_101, adapters::port("immutable.OrderedMap", &[obj_lit(vec![("oneOf", v_appliedOneOf.clone())])], "OrderedMap")?);
-                    crate::rt::put_v(&mut *v_port_102, adapters::port("immutable.List", &[arr(vec![v_port_100.clone(), v_port_101.clone()])], "List")?);
-                    crate::rt::put_v(&mut *v_port_103, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("oneOf"), v_port_102.clone()], "tmpSchema.set")?);
-                    let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_103.clone()).map(|_| V::Null)?;
-                } else {
-                    crate::rt::put_v(&mut *v_port_104, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("oneOf"), v_appliedOneOf.clone()], "tmpSchema.set")?);
-                    let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_104.clone()).map(|_| V::Null)?;
-                }
-            }
-        } else if (strict_eq(&v_key, &crate::lit!("$ref"))) {
-        } else {
-            crate::rt::put_v(&mut *v_t_108, (adapters::im_has(&(member_lit(&v_scope_8, "tmpSchema$9")?), &v_key, "tmpSchema.has")?));
-            if (truthy(&*v_t_108)) {
-                crate::rt::put_v(&mut *v_t_108, (adapters::is_map_of(&((adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone()], "tmpSchema.get")?)))?));
-            }
-            crate::rt::put_v(&mut *v_t_110, v_t_108.clone());
-            if (truthy(&*v_t_110)) {
-                crate::rt::put_v(&mut *v_t_110, (adapters::is_map_of(&v_value)?));
-            }
-            if (truthy(&*v_t_110)) {
-                crate::rt::put_v(&mut *v_port_112, adapters::lib_method("immutable.mergeDeep", &[(adapters::im_get(&(member_lit(&v_scope_8, "tmpSchema$9")?), &v_key, "tmpSchema.get")?), v_value.clone()], "tmpSchema.get(...).mergeDeep")?);
-                crate::rt::put_v(&mut *v_port_113, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_port_112.clone()], "tmpSchema.set")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_113.clone()).map(|_| V::Null)?;
-            } else {
-                crate::rt::put_v(&mut *v_port_114, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_value.clone()], "tmpSchema.set")?);
-                let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_114.clone()).map(|_| V::Null)?;
-            }
-        }
-    }
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ValidatorPlugin_mergeSchemas_lambda_26 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:106#ValidatorPlugin_mergeSchemas_lambda_26
 /// @p abstractTypes= {"params":{"value":{"kind":"unknown","source":"any"},"key":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"scope_8":{"kind":"unknown"},"scope_1":{"kind":"unknown"}},"result":{"kind":"void"},"locals":{"appliedRequired":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"},"baseEnum":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"List","module":"lib:immutable"}]},"appliedEnum":{"kind":"list","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"List","module":"lib:immutable"},"baseSet":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"appliedSet":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"baseTypes":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"appliedTypes":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"baseProperties":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"appliedProperties":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"basePatterns":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"appliedPatterns":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"isTuple":{"kind":"boolean"},"merged":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"}},"answers":{"port_3":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_6":{"kind":"set","element":{"kind":"text"},"immutable":true,"name":"Set","module":"lib:immutable"},"port_11":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"port_12":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"port_13":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"port_14":{"kind":"list","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"List","module":"lib:immutable"},"port_18":{"kind":"boolean"},"port_19":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"port_21":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"port_22":{"kind":"boolean"},"port_23":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"port_25":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"port_27":{"kind":"set","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"Set","module":"lib:immutable"},"port_32":{"kind":"list","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"List","module":"lib:immutable"},"port_46":{"kind":"map","key":{"kind":"unknown","source":"unknown"},"value":{"kind":"unknown","source":"unknown"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_48":{"kind":"number"},"port_50":{"kind":"map","key":{"kind":"unknown","source":"unknown"},"value":{"kind":"unknown","source":"unknown"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_52":{"kind":"number"},"port_54":{"kind":"boolean"},"port_55":{"kind":"boolean"},"port_58":{"kind":"boolean"},"port_60":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_62":{"kind":"boolean"},"port_63":{"kind":"boolean"},"port_65":{"kind":"list","element":{"kind":"map","key":{"kind":"unknown","source":"unknown"},"value":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"Map","module":"lib:immutable"},"immutable":true,"name":"List","module":"lib:immutable"},"port_66":{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"map","key":{"kind":"unknown","source":"unknown"},"value":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"Map","module":"lib:immutable"},"immutable":true,"name":"List","module":"lib:immutable"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_70":{"kind":"boolean"},"port_74":{"kind":"boolean"},"port_75":{"kind":"list","element":{"kind":"map","key":{"kind":"unknown","source":"unknown"},"value":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"Map","module":"lib:immutable"},"immutable":true,"name":"List","module":"lib:immutable"},"port_76":{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"map","key":{"kind":"unknown","source":"unknown"},"value":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"Map","module":"lib:immutable"},"immutable":true,"name":"List","module":"lib:immutable"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_83":{"kind":"boolean"},"port_87":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_89":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_91":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_92":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_93":{"kind":"list","element":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"immutable":true,"name":"List","module":"lib:immutable"},"port_96":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_98":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_100":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_101":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_102":{"kind":"list","element":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"immutable":true,"name":"List","module":"lib:immutable"},"port_107":{"kind":"boolean"},"port_109":{"kind":"boolean"}}}
@@ -6565,7 +5756,7 @@ pub fn t_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], a_0: &V, a_1: &V) -
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["scope_8","scope_1"],"reads":["value","key","scope_8","scope_1"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ValidatorPlugin_findMax","ValidatorPlugin_findMin","ValidatorPlugin_findLeastCommonMultiple","ValidatorPlugin_mergeSchemas_lambda_26_lambda_68","ValidatorPlugin_mergeSchemas_lambda_26_lambda_69","CommonTypings_isSomeSchema","ValidatorPlugin_mergeSchemas_lambda_26_lambda_70","ValidatorPlugin_mergeSchemas_lambda_26_lambda_71"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":315,"acts":true,"from":{"scope_2":[],"port_3":["key"],"port_4":["key","scope_8"],"baseRequired":["key","scope_8"],"appliedRequired":["key","value"],"port_5":["key","scope_8"],"port_6":["key","value"],"port_7":["key","scope_8","value"],"port_8":["key","scope_8","value"],"port_9":["key","scope_8","value"],"port_10":["key","scope_8"],"baseEnum":["key","scope_8"],"appliedEnum":["key","value"],"port_11":["key","scope_8"],"baseSet":["key","scope_8"],"port_12":["key","scope_8","value"],"appliedSet":["key","scope_8","value"],"port_13":["key","scope_8","value"],"port_14":["key","scope_8","value"],"port_15":["key","scope_8","value"],"port_16":["key","scope_8","value"],"port_17":["key","scope_1","scope_8"],"baseType":["key","scope_1","scope_8"],"appliedType":["key","scope_1","value"],"port_18":["key","scope_1","scope_8"],"port_19":["key","scope_1","scope_8"],"t_20":["key","scope_1","scope_8"],"port_21":["key","scope_1","scope_8"],"baseTypes":["key","scope_1","scope_8","value"],"port_22":["key","scope_1","value"],"port_23":["key","scope_1","value"],"t_24":["key","scope_1","value"],"port_25":["key","scope_1","value"],"appliedTypes":["key","scope_1","value"],"port_26":["key","scope_1","scope_8"],"port_27":["key","scope_1","scope_8","value"],"port_28":["key","scope_1","scope_8","value"],"port_29":["key","scope_1","scope_8","value"],"port_30":["key","scope_1","scope_8","value"],"port_31":["key","scope_1","scope_8","value"],"port_32":["key","scope_1","scope_8","value"],"port_33":["key","scope_1","scope_8","value"],"port_34":["key","scope_8"],"r_35":["key","scope_8","value"],"port_36":["key","scope_8","value"],"port_37":["key","scope_8"],"r_38":["key","scope_8","value"],"port_39":["key","scope_8","value"],"port_40":["key","scope_8"],"baseMultipleOf":["key","scope_8"],"r_41":["key","scope_8","value"],"@answer":["key","scope_8","value"],"port_42":["key","scope_8","value"],"port_43":["key","scope_8","value"],"port_44":["key","scope_8"],"port_45":["key","scope_8","value"],"port_46":["key"],"port_47":["key","scope_8"],"baseProperties":["key","scope_8"],"appliedProperties":["key","value"],"port_48":["key","value"],"port_49":["key","scope_8"],"port_50":["key"],"port_51":["key","scope_8"],"basePatterns":["key","scope_8"],"appliedPatterns":["key","value"],"port_52":["key","value"],"port_53":["key","scope_8"],"port_54":["key","value"],"t_56":["key","value"],"port_55":["key","value"],"isTuple":["key","value"],"port_57":["key","scope_8"],"base":["key","scope_8"],"t_59":["key","scope_8","value"],"port_58":["key","scope_8","value"],"port_60":["key","scope_8","value"],"merged":["key","scope_8","value"],"port_61":["key","scope_8","value"],"port_62":["key","scope_8","value"],"t_64":["key","scope_8","value"],"port_63":["key","scope_8","value"],"port_65":["key","scope_8","value"],"port_66":["key","scope_8","value"],"port_67":["key","scope_8","value"],"port_68":["key","scope_8","value"],"port_69":["key","scope_8","value"],"port_70":["key","value"],"t_72":["key","scope_8","value"],"port_71":["key","scope_8","value"],"port_73":["key","scope_8","value"],"baseAddProps":["key","scope_8","value"],"port_74":["key","scope_8","value"],"port_75":["key","scope_8","value"],"port_76":["key","scope_8","value"],"port_77":["key","scope_8","value"],"port_78":["key","scope_8","value"],"port_79":["key","scope_8","value"],"port_80":["key","scope_8","value"],"port_81":["key","scope_8"],"t_84":["key","scope_8","value"],"port_82":["key","scope_8","value"],"port_83":["key","scope_8","value"],"port_85":["key","scope_8","value"],"port_86":["key","scope_8","value"],"port_87":["key"],"port_88":["key","scope_8"],"baseAnyOf":["key","scope_8"],"t_90":["key","value"],"port_89":["key"],"appliedAnyOf":["key","value"],"port_91":["key","scope_8","value"],"port_92":["key","scope_8","value"],"port_93":["key","scope_8","value"],"port_94":["key","scope_8","value"],"port_95":["key","scope_8","value"],"port_96":["key"],"port_97":["key","scope_8"],"baseOneOf":["key","scope_8"],"t_99":["key","value"],"port_98":["key"],"appliedOneOf":["key","value"],"port_100":["key","scope_8","value"],"port_101":["key","scope_8","value"],"port_102":["key","scope_8","value"],"port_103":["key","scope_8","value"],"port_104":["key","scope_8","value"],"port_105":["key","scope_8"],"t_108":["key","scope_8"],"port_106":["key","scope_8"],"port_107":["key","scope_8"],"t_110":["key","scope_8","value"],"port_109":["key","scope_8","value"],"port_111":["key","scope_8","value"],"port_112":["key","scope_8","value"],"port_113":["key","scope_8","value"],"port_114":["key","scope_8","value"]},"leaves":[]}
 pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
-    let v_value: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let mut v_value = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let v_key: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
     let mut ao_h_scope_8 = V::Undef;
     let v_scope_8: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_scope_8) };
@@ -6660,7 +5851,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
     let mut v_port_114 = crate::rt::Lv::undef();
     let mut v_scope_2 = crate::rt::Lv::of(obj(vec![]));
     if (true) {
-        if (strict_eq(&v_key, &crate::lit!("required"))) {
+        if (crate::rt::text_is(&v_key, "required")) {
             crate::rt::put_v(&mut *v_port_3, adapters::port("immutable.List", &[], "List")?);
             crate::rt::put_v(&mut *v_baseRequired, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("required"), v_port_3.clone()], "tmpSchema.get")?));
             crate::rt::put_v(&mut *v_appliedRequired, v_value.clone());
@@ -6669,7 +5860,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
             crate::rt::put_v(&mut *v_port_8, adapters::lib_method("immutable.toList", &[(adapters::lib_method("immutable.union", &[v_port_5.clone(), v_port_6.clone()], "baseRequired.toSet(...).union")?)], "baseRequired.toSet(...).union(...).toList")?);
             crate::rt::put_v(&mut *v_port_9, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("required"), v_port_8.clone()], "tmpSchema.set")?);
             let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_9.clone()).map(|_| V::Null)?;
-        } else if (strict_eq(&v_key, &crate::lit!("enum"))) {
+        } else if (crate::rt::text_is(&v_key, "enum")) {
             crate::rt::put_v(&mut *v_baseEnum, (adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("enum"), &crate::lit!("enum"), "tmpSchema.get")?));
             crate::rt::put_v(&mut *v_appliedEnum, v_value.clone());
             if (truthy(&*v_baseEnum)) {
@@ -6682,7 +5873,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
                 crate::rt::put_v(&mut *v_port_16, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("enum"), v_appliedEnum.clone()], "tmpSchema.set")?);
                 let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_16.clone()).map(|_| V::Null)?;
             }
-        } else if (strict_eq(&v_key, &crate::lit!("type"))) {
+        } else if (crate::rt::text_is(&v_key, "type")) {
             if (truthy(&member_lit(&v_scope_1, "typeConflict")?)) {
             } else {
                 crate::rt::put_v(&mut *v_baseType, (adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("type"), &crate::lit!("type"), "tmpSchema.get")?));
@@ -6718,15 +5909,15 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
                     }
                 }
             }
-        } else if truthy(&{ let t = { let t = { let t = V::Bool(strict_eq(&v_key, &crate::lit!("minLength"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("minItems"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("minimum"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("exclusiveMinimum"))) } }) {
+        } else if truthy(&{ let t = { let t = { let t = V::Bool(crate::rt::text_is(&v_key, "minLength")); if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "minItems")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "minimum")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "exclusiveMinimum")) } }) {
             crate::rt::put_v(&mut *v_r_35, p_ValidatorPlugin_findMax(&[], &[(adapters::im_get(&(member_lit(&v_scope_8, "tmpSchema$9")?), &v_key, "tmpSchema.get")?), v_value.clone()])?);
             crate::rt::put_v(&mut *v_port_36, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_r_35.clone()], "tmpSchema.set")?);
             let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_36.clone()).map(|_| V::Null)?;
-        } else if truthy(&{ let t = { let t = { let t = V::Bool(strict_eq(&v_key, &crate::lit!("maxLength"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("maxItems"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("maximum"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("exclusiveMaximum"))) } }) {
+        } else if truthy(&{ let t = { let t = { let t = V::Bool(crate::rt::text_is(&v_key, "maxLength")); if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "maxItems")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "maximum")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "exclusiveMaximum")) } }) {
             crate::rt::put_v(&mut *v_r_38, p_ValidatorPlugin_findMin(&[], &[(adapters::im_get(&(member_lit(&v_scope_8, "tmpSchema$9")?), &v_key, "tmpSchema.get")?), v_value.clone()])?);
             crate::rt::put_v(&mut *v_port_39, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, v_key.clone(), v_r_38.clone()], "tmpSchema.set")?);
             let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_39.clone()).map(|_| V::Null)?;
-        } else if (strict_eq(&v_key, &crate::lit!("multipleOf"))) {
+        } else if (crate::rt::text_is(&v_key, "multipleOf")) {
             crate::rt::put_v(&mut *v_baseMultipleOf, (adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("multipleOf"), &crate::lit!("multipleOf"), "tmpSchema.get")?));
             if ((type_is(&*v_baseMultipleOf, "number")) && (type_is(&v_value, "number"))) {
                 crate::rt::put_v(&mut *v_r_41, traced("ValidatorPlugin_findLeastCommonMultiple", &[].into_iter().chain(spread(&arr(vec![v_baseMultipleOf.clone(), v_value.clone()]))).collect::<Vec<V>>(), p_ValidatorPlugin_findLeastCommonMultiple)?);
@@ -6740,11 +5931,11 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
                 crate::rt::put_v(&mut *v_port_43, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("multipleOf"), v_value.clone()], "tmpSchema.set")?);
                 let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_43.clone()).map(|_| V::Null)?;
             }
-        } else if (strict_eq(&v_key, &crate::lit!("uniqueItems"))) {
+        } else if (crate::rt::text_is(&v_key, "uniqueItems")) {
             crate::rt::put_v(&mut *v_port_44, adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("uniqueItems"), V::Bool(false)], "tmpSchema.get")?);
             crate::rt::put_v(&mut *v_port_45, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("uniqueItems"), (if (truthy(&*v_port_44)) { v_port_44.clone() } else { v_value.clone() })], "tmpSchema.set")?);
             let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_45.clone()).map(|_| V::Null)?;
-        } else if (strict_eq(&v_key, &crate::lit!("properties"))) {
+        } else if (crate::rt::text_is(&v_key, "properties")) {
             crate::rt::put_v(&mut *v_port_46, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
             crate::rt::put_v(&mut *v_baseProperties, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("properties"), v_port_46.clone()], "tmpSchema.get")?));
             crate::rt::put_v(&mut *v_appliedProperties, v_value.clone());
@@ -6752,7 +5943,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
             crate::rt::put_v(&mut *v_port_48, adapters::walk_direct("immutable.forEach", &v_appliedProperties.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68, &[v_scope_2.clone()], &[], "appliedProperties.forEach")?);
             crate::rt::put_v(&mut *v_port_49, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("properties"), member_lit(&*v_scope_2, "newProperties")?], "tmpSchema.set")?);
             let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_49.clone()).map(|_| V::Null)?;
-        } else if (strict_eq(&v_key, &crate::lit!("patternProperties"))) {
+        } else if (crate::rt::text_is(&v_key, "patternProperties")) {
             crate::rt::put_v(&mut *v_port_50, adapters::port("immutable.OrderedMap", &[], "OrderedMap")?);
             crate::rt::put_v(&mut *v_basePatterns, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("patternProperties"), v_port_50.clone()], "tmpSchema.get")?));
             crate::rt::put_v(&mut *v_appliedPatterns, v_value.clone());
@@ -6760,7 +5951,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
             crate::rt::put_v(&mut *v_port_52, adapters::walk_direct("immutable.forEach", &v_appliedPatterns.clone(), p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69, &[v_scope_2.clone()], &[], "appliedPatterns.forEach")?);
             crate::rt::put_v(&mut *v_port_53, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("patternProperties"), member_lit(&*v_scope_2, "newPatterns")?], "tmpSchema.set")?);
             let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_53.clone()).map(|_| V::Null)?;
-        } else if ((strict_eq(&v_key, &crate::lit!("items"))) || (strict_eq(&v_key, &crate::lit!("prefixItems")))) {
+        } else if ((crate::rt::text_is(&v_key, "items")) || (crate::rt::text_is(&v_key, "prefixItems"))) {
             crate::rt::put_v(&mut *v_t_56, (adapters::is_list_of(&v_value)?));
             if (truthy(&*v_t_56)) {
                 crate::rt::put_v(&mut *v_t_56, (adapters::lib_method("immutable.every", &[v_value.clone(), declared_value(export_value(p_CommonTypings_isSomeSchema, "isSomeSchema", "CommonTypings_isSomeSchema"), p_CommonTypings_isSomeSchema as ProcFn)], "value.every")?));
@@ -6789,7 +5980,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
                     let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_68.clone()).map(|_| V::Null)?;
                 }
             }
-        } else if (strict_eq(&v_key, &crate::lit!("additionalProperties"))) {
+        } else if (crate::rt::text_is(&v_key, "additionalProperties")) {
             if (strict_eq(&v_value, &V::Bool(false))) {
                 crate::rt::put_v(&mut *v_port_69, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("additionalProperties"), V::Bool(false)], "tmpSchema.set")?);
                 let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_69.clone()).map(|_| V::Null)?;
@@ -6815,7 +6006,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
                     }
                 }
             }
-        } else if (strict_eq(&v_key, &crate::lit!("const"))) {
+        } else if (crate::rt::text_is(&v_key, "const")) {
             crate::rt::put_v(&mut *v_t_84, (adapters::im_has_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("const"), &crate::lit!("const"), "tmpSchema.has")?));
             if (truthy(&*v_t_84)) {
                 crate::rt::put_v(&mut *v_t_84, not(&V::Bool(truthy(&(adapters::port("immutable.is", &[(adapters::im_get_slot(&(member_lit(&v_scope_8, "tmpSchema$9")?), crate::slot!("const"), &crate::lit!("const"), "tmpSchema.get")?), v_value.clone()], "is")?)))));
@@ -6827,11 +6018,11 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
                 crate::rt::put_v(&mut *v_port_86, adapters::lib_method("immutable.set", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("const"), v_value.clone()], "tmpSchema.set")?);
                 let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_86.clone()).map(|_| V::Null)?;
             }
-        } else if truthy(&{ let t = { let t = { let t = { let t = { let t = { let t = { let t = V::Bool(strict_eq(&v_key, &crate::lit!("allOf"))); if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("not"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("if"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("then"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("else"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("dependentSchemas"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("$defs"))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_key, &crate::lit!("definitions"))) } }) {
-        } else if (strict_eq(&v_key, &crate::lit!("anyOf"))) {
+        } else if truthy(&{ let t = { let t = { let t = { let t = { let t = { let t = { let t = V::Bool(crate::rt::text_is(&v_key, "allOf")); if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "not")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "if")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "then")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "else")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "dependentSchemas")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "$defs")) } }; if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_key, "definitions")) } }) {
+        } else if (crate::rt::text_is(&v_key, "anyOf")) {
             crate::rt::put_v(&mut *v_port_87, adapters::port("immutable.List", &[], "List")?);
             crate::rt::put_v(&mut *v_baseAnyOf, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("anyOf"), v_port_87.clone()], "tmpSchema.get")?));
-            if (strict_eq(&v_key, &crate::lit!("anyOf"))) {
+            if (crate::rt::text_is(&v_key, "anyOf")) {
                 crate::rt::put_v(&mut *v_t_90, v_value.clone());
             } else {
                 crate::rt::put_v(&mut *v_t_90, (adapters::port("immutable.List", &[], "List")?));
@@ -6849,10 +6040,10 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
                     let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_95.clone()).map(|_| V::Null)?;
                 }
             }
-        } else if (strict_eq(&v_key, &crate::lit!("oneOf"))) {
+        } else if (crate::rt::text_is(&v_key, "oneOf")) {
             crate::rt::put_v(&mut *v_port_96, adapters::port("immutable.List", &[], "List")?);
             crate::rt::put_v(&mut *v_baseOneOf, (adapters::lib_method("immutable.get", &[member_lit(&v_scope_8, "tmpSchema$9")?, crate::lit!("oneOf"), v_port_96.clone()], "tmpSchema.get")?));
-            if (strict_eq(&v_key, &crate::lit!("oneOf"))) {
+            if (crate::rt::text_is(&v_key, "oneOf")) {
                 crate::rt::put_v(&mut *v_t_99, v_value.clone());
             } else {
                 crate::rt::put_v(&mut *v_t_99, (adapters::port("immutable.List", &[], "List")?));
@@ -6870,7 +6061,7 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
                     let _ = put(&v_scope_8, &crate::lit!("tmpSchema$9"), v_port_104.clone()).map(|_| V::Null)?;
                 }
             }
-        } else if (strict_eq(&v_key, &crate::lit!("$ref"))) {
+        } else if (crate::rt::text_is(&v_key, "$ref")) {
         } else {
             crate::rt::put_v(&mut *v_t_108, (adapters::im_has(&(member_lit(&v_scope_8, "tmpSchema$9")?), &v_key, "tmpSchema.has")?));
             if (truthy(&*v_t_108)) {
@@ -6891,8 +6082,6 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26(bound: &[V], args: &[V]) -> R {
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ValidatorPlugin_validatorPlugin_value_lambda_27 (&V) -> R (typed regions)
@@ -6933,8 +6122,6 @@ pub fn t_ValidatorPlugin_validatorPlugin_value_lambda_27(bound: &[V], a_0: &V) -
             return Ok(obj_lit(vec![("valid", V::Bool(false)), ("errors", v_errors.clone()), ("schema", v_applicableSchema.clone())]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ValidatorPlugin_validatorPlugin_value_lambda_27 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:380#ValidatorPlugin_validatorPlugin_value_lambda_27
@@ -6943,7 +6130,7 @@ pub fn t_ValidatorPlugin_validatorPlugin_value_lambda_27(bound: &[V], a_0: &V) -
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls props.validate, whose code the model can't see"],"changes":[],"reads":["props"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ValidatorPlugin_mergeSchemas","createMap_createOrdered"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":402,"acts":false,"from":{"@answer":["*","props"],"opt_2":["props"],"port_1":["props"],"ownKey":["props"],"opt_5":["props"],"port_4":["props"],"called_3":["*","props"],"result":["*","props"],"t_6":["*","props"],"port_7":["*","props"],"r_8":["*","props"],"applicableSchema":["*","props"],"r_9":["*","props"],"errors":["*","props"]},"leaves":[{"when":"not(is truthy(member(props, \"validate\")))","from":["props"],"answer":"{}","needs":[]}]}
 pub fn p_ValidatorPlugin_validatorPlugin_value_lambda_27(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ValidatorPlugin_validatorPlugin_value_lambda_27(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -6982,8 +6169,6 @@ pub fn p_ValidatorPlugin_validatorPlugin_value_lambda_27(bound: &[V], args: &[V]
             return Ok(obj_lit(vec![("valid", V::Bool(false)), ("errors", v_errors.clone()), ("schema", v_applicableSchema.clone())]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// findDuplicates (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
@@ -7004,7 +6189,7 @@ pub fn p_ArrayValidator_findDuplicates(bound: &[V], args: &[V]) -> R {
     let mut v_acc_11 = crate::rt::Lv::undef();
     let mut v_i_10 = crate::rt::Lv::undef();
     let mut v_scope_1 = crate::rt::Lv::of(obj(vec![]));
-    let mut v_arrInterop = crate::rt::Lv::of((if (kind_is(v_arr, "list")) { obj_lit(vec![("size", length_of(v_arr)), ("get", crate::rt::with_typed(proc_value(p_ArrayValidator_findDuplicates_lambda_72, vec![(*v_arr).clone()], "get"), 2530606009, t_ArrayValidator_findDuplicates_lambda_72 as usize))]) } else { (*v_arr).clone() }));
+    let mut v_arrInterop = crate::rt::Lv::of((if (kind_is(v_arr, "list")) { obj_lit(vec![("size", length_of(v_arr)), ("get", proc_value(p_ArrayValidator_findDuplicates_lambda_72, vec![(*v_arr).clone()], "get"))]) } else { (*v_arr).clone() }));
     let mut v_seen = crate::rt::Lv::of(arr(vec![]));
     let mut v_i_2 = crate::rt::Lv::of(n(0.0_f64));
     while (true) {
@@ -7052,8 +6237,6 @@ pub fn p_ArrayValidator_findDuplicates(bound: &[V], args: &[V]) -> R {
         }
         return Ok(v_acc_11.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// normalizeArraySchema (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
@@ -7095,8 +6278,6 @@ pub fn p_ArrayValidator_normalizeArraySchema(bound: &[V], args: &[V]) -> R {
         }
     }
     return Ok(obj_lit(vec![("prefixItems", v_prefixItems.clone()), ("items", v_items.clone()), ("additionalItemsAllowed", v_additionalItemsAllowed.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ArrayValidator_arrayItemsValidator_value_lambda_28 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -7113,15 +6294,13 @@ pub fn t_ArrayValidator_arrayItemsValidator_value_lambda_28(bound: &[V], a_0: &V
         return Ok(V::Undef);
     } else {
         if (truthy(&(match &t_params { Some(r) => r.f_recursive.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "recursive")? }))) {
-            crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ArrayValidator_validateItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItems) } else { t_ArrayValidator_validateItems(&[], &v_schema, &v_value, ra2) }), None => traced("ArrayValidator_validateItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItems) })?);
+            crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ArrayValidator_validateItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItems) } else { t_ArrayValidator_validateItems(&[], &v_schema, &v_value, ra2) }), None => traced("ArrayValidator_validateItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItems) })?);
             if (kind_is(&*v_r_2, "error")) {
                 return Ok(v_r_2.clone());
             }
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ArrayValidator_arrayItemsValidator_value_lambda_28 (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:266#ArrayValidator_arrayItemsValidator_value_lambda_28
@@ -7130,7 +6309,7 @@ pub fn t_ArrayValidator_arrayItemsValidator_value_lambda_28(bound: &[V], a_0: &V
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ArrayValidator_validateItems"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":124,"acts":true,"from":{"port_1":["value"],"@answer":["*","params","schema","value"],"r_2":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy((if is truthy(port_1) then port_1 else kind of(value) = \"list\")))","from":["value"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_ArrayValidator_arrayItemsValidator_value_lambda_28(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_arrayItemsValidator_value_lambda_28(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -7151,31 +6330,27 @@ pub fn p_ArrayValidator_arrayItemsValidator_value_lambda_28(bound: &[V], args: &
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ArrayValidator_arrayContainsValidator_value_lambda_29 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_ArrayValidator_arrayContainsValidator_value_lambda_29(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ArrayValidator_arrayContainsValidator_value_lambda_29(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
-        crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains) } else { t_ArrayValidator_validateContains(&[], &v_schema, &v_value, ra2) }), None => traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains) })?);
+        crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains) } else { t_ArrayValidator_validateContains(&[], &v_schema, &v_value, ra2) }), None => traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains) })?);
         if (kind_is(&*v_r_2, "error")) {
             return Ok(v_r_2.clone());
         } else {
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ArrayValidator_arrayContainsValidator_value_lambda_29 (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:286#ArrayValidator_arrayContainsValidator_value_lambda_29
@@ -7184,7 +6359,7 @@ pub fn t_ArrayValidator_arrayContainsValidator_value_lambda_29(bound: &[V], a_0:
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73","ArrayValidator_validateContains"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":134,"acts":true,"from":{"port_1":["schema"],"@answer":["*","params","schema","value"],"r_2":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_arrayContainsValidator_value_lambda_29(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -7203,8 +6378,6 @@ pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29(bound: &[V], args
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ArrayValidator_arrayUniqueValidator_value_lambda_30 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -7219,15 +6392,13 @@ pub fn t_ArrayValidator_arrayUniqueValidator_value_lambda_30(bound: &[V], a_0: &
     if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::im_has_slot(&v_schema, crate::slot!("uniqueItems"), &crate::lit!("uniqueItems"), "schema.has")?)))))? {
         return Ok(V::Undef);
     } else {
-        crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ArrayValidator_validateUniqueItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateUniqueItems) } else { t_ArrayValidator_validateUniqueItems(&[], &v_schema, &v_value, ra2) }), None => traced("ArrayValidator_validateUniqueItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateUniqueItems) })?);
+        crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ArrayValidator_validateUniqueItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateUniqueItems) } else { t_ArrayValidator_validateUniqueItems(&[], &v_schema, &v_value, ra2) }), None => traced("ArrayValidator_validateUniqueItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateUniqueItems) })?);
         if (kind_is(&*v_r_2, "error")) {
             return Ok(v_r_2.clone());
         } else {
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ArrayValidator_arrayUniqueValidator_value_lambda_30 (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:298#ArrayValidator_arrayUniqueValidator_value_lambda_30
@@ -7236,7 +6407,7 @@ pub fn t_ArrayValidator_arrayUniqueValidator_value_lambda_30(bound: &[V], a_0: &
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls a function value"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ArrayValidator_validateUniqueItems"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":94,"acts":true,"from":{"port_1":["schema"],"@answer":["*","params","schema","value"],"r_2":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(port_1))","from":["schema"],"answer":"undefined()","needs":["port_1"]}]}
 pub fn p_ArrayValidator_arrayUniqueValidator_value_lambda_30(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_arrayUniqueValidator_value_lambda_30(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -7255,8 +6426,6 @@ pub fn p_ArrayValidator_arrayUniqueValidator_value_lambda_30(bound: &[V], args: 
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of EmailValidator_emailValidator_value_lambda_31 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -7270,7 +6439,7 @@ pub fn t_EmailValidator_emailValidator_value_lambda_31(bound: &[V], a_0: &V, a_1
     let mut v_r_5 = crate::rt::Lv::undef();
     let mut v_r_6 = crate::rt::Lv::undef();
     let mut v_called_3 = crate::rt::Lv::undef();
-    if (!strict_eq(&(method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("format")], false, false, "schema.get")?), &crate::lit!("email"))) {
+    if (!crate::rt::text_is(&(adapters::written_key(false, &v_schema, crate::slot!("format"), &crate::lit!("format"), "schema.get")?), "email")) {
         return Ok(V::Undef);
     } else {
         if !(truthy(&(traced("EmailValidator_validateEmail", &[v_value.clone()], p_EmailValidator_validateEmail)?))) {
@@ -7288,8 +6457,6 @@ pub fn t_EmailValidator_emailValidator_value_lambda_31(bound: &[V], a_0: &V, a_1
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// EmailValidator_emailValidator_value_lambda_31 (packages/json-schema/src/Validators/EmailValidator/EmailValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/EmailValidator/EmailValidator.ts:22#EmailValidator_emailValidator_value_lambda_31
@@ -7298,7 +6465,7 @@ pub fn t_EmailValidator_emailValidator_value_lambda_31(bound: &[V], a_0: &V, a_1
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["changes port_1, which it didn't make (js.test) in EmailValidator_validateEmail"],"code":[],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["EmailValidator_validateEmail","toPointer_toPointer","ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":60,"acts":true,"from":{"called_1":["*","schema"],"@answer":["*","params","schema","value"],"r_2":["*","schema","value"],"port_4":["*","params","schema","value"],"r_5":["*","params","schema","value"],"r_6":["*","params","schema","value"],"called_3":["*","params","schema","value"]},"leaves":[]}
 pub fn p_EmailValidator_emailValidator_value_lambda_31(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_EmailValidator_emailValidator_value_lambda_31(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -7309,7 +6476,7 @@ pub fn p_EmailValidator_emailValidator_value_lambda_31(bound: &[V], args: &[V]) 
     let mut v_r_5 = crate::rt::Lv::undef();
     let mut v_r_6 = crate::rt::Lv::undef();
     let mut v_called_3 = crate::rt::Lv::undef();
-    if (!strict_eq(&(method_call(v_schema, &crate::lit!("get"), &[crate::lit!("format")], false, false, "schema.get")?), &crate::lit!("email"))) {
+    if (!crate::rt::text_is(&(adapters::written_key(false, v_schema, crate::slot!("format"), &crate::lit!("format"), "schema.get")?), "email")) {
         return Ok(V::Undef);
     } else {
         if !(truthy(&(traced("EmailValidator_validateEmail", &[(*v_value).clone()], p_EmailValidator_validateEmail)?))) {
@@ -7327,8 +6494,6 @@ pub fn p_EmailValidator_emailValidator_value_lambda_31(bound: &[V], args: &[V]) 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// getScale (packages/json-schema/src/Validators/MultipleOfValidator/MultipleOfValidator.ts)
@@ -7340,34 +6505,8 @@ pub fn p_MultipleOfValidator_getScale(bound: &[V], args: &[V]) -> R {
     let v_n = args.get(0).unwrap_or(&V::Undef);
     let mut v_s = crate::rt::Lv::of(member(&split(&to_text(v_n)?, &crate::lit!("\\."))?, &n(1.0_f64))?);
     return Ok((if (truthy(&*v_s)) { arith("pow", &n(10.0_f64), &member_lit(&*v_s, "length")?)? } else { n(1.0_f64) }));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ObjectValidator_validateObject_lambda_32 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ObjectValidator_validateObject_lambda_32(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ObjectValidator_validateObject_lambda_32(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_key: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut v_schemaProperties = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
-    let mut ao_h_scope_1 = V::Undef;
-    let v_scope_1: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope_1) };
-    let mut v_opt_2 = crate::rt::Lv::undef();
-    if ((strict_eq(&v_schemaProperties, &V::Null)) || matches!(v_schemaProperties, V::Undef)) {
-        crate::rt::put_v(&mut *v_opt_2, V::Undef);
-    } else {
-        crate::rt::put_v(&mut *v_opt_2, (adapters::lib_method("immutable.indexOf", &[v_schemaProperties.clone(), v_key.clone()], "schemaProperties?.indexOf")?));
-    }
-    if (strict_eq(&*v_opt_2, &n(-1.0_f64))) {
-        let _ = put(&v_scope_1, &crate::lit!("hasAdditional"), V::Bool(true)).map(|_| V::Null)?;
-    }
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ObjectValidator_validateObject_lambda_32 (packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ObjectValidator/ObjectValidator.ts:22#ObjectValidator_validateObject_lambda_32
 /// @p abstractTypes= {"params":{"key":{"kind":"unknown","source":"any"},"schemaProperties":{"kind":"unknown"},"scope_1":{"kind":"unknown"}},"result":{"kind":"void"},"answers":{"port_1":{"kind":"number"}}}
@@ -7376,7 +6515,8 @@ pub fn t_ObjectValidator_validateObject_lambda_32(bound: &[V], a_0: &V) -> R {
 pub fn p_ObjectValidator_validateObject_lambda_32(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     let v_key: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut v_schemaProperties = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut ao_h_schemaProperties = V::Undef;
+    let v_schemaProperties: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schemaProperties) };
     let mut ao_h_scope_1 = V::Undef;
     let v_scope_1: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope_1) };
     let mut v_opt_2 = crate::rt::Lv::undef();
@@ -7389,8 +6529,6 @@ pub fn p_ObjectValidator_validateObject_lambda_32(bound: &[V], args: &[V]) -> R 
         let _ = put(&v_scope_1, &crate::lit!("hasAdditional"), V::Bool(true)).map(|_| V::Null)?;
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ObjectValidator_validateObject_lambda_33 (&V) -> R (typed regions)
@@ -7405,10 +6543,8 @@ pub fn t_ObjectValidator_validateObject_lambda_33(bound: &[V], a_0: &V) -> R {
     let v_propertyNames: &V = bound_lent(bound, 1, &mut ao_h_propertyNames);
     let mut v_port_2 = crate::rt::Lv::of(adapters::lib_method("immutable.set", &[v_propertyNames.clone(), crate::lit!("type"), crate::lit!("string")], "propertyNames.set")?);
     let mut v_port_3 = crate::rt::Lv::of(adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
-    let mut v_called_1 = crate::rt::Lv::of((match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_port_2; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_key, &{ let s0 = concat_then(&[v_port_3.clone()], [crate::lit!("propertyNames")]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_port_2.clone(), v_key.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("propertyNames")]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_port_2.clone(), v_key.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("propertyNames")]))])?], false, false, "params.validate") })?);
+    let mut v_called_1 = crate::rt::Lv::of((match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_port_2; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_key, &{ let s0 = concat_then(&[v_port_3.clone()], [crate::lit!("propertyNames")]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_port_2.clone(), v_key.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("propertyNames")]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_port_2.clone(), v_key.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("propertyNames")]))])?], false, false, "params.validate") })?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ObjectValidator_validateObject_lambda_33 (packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ObjectValidator/ObjectValidator.ts:38#ObjectValidator_validateObject_lambda_33
@@ -7418,7 +6554,7 @@ pub fn t_ObjectValidator_validateObject_lambda_33(bound: &[V], a_0: &V) -> R {
 pub fn p_ObjectValidator_validateObject_lambda_33(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_ObjectValidator_validateObject_lambda_33(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -7432,8 +6568,6 @@ pub fn p_ObjectValidator_validateObject_lambda_33(bound: &[V], args: &[V]) -> R 
     let mut v_port_3 = crate::rt::Lv::of(adapters::spread_src(&[member_lit(&v_params, "keywordLocation")?], "params.keywordLocation")?);
     let mut v_called_1 = crate::rt::Lv::of(method_call(&v_params, &crate::lit!("validate"), &[v_port_2.clone(), v_key.clone(), merge_then(&[v_params.clone()], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("propertyNames")]))])?], false, false, "params.validate")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ObjectValidator_validateObject_lambda_34 (&V, &V) -> R (typed regions)
@@ -7482,7 +6616,7 @@ pub fn t_ObjectValidator_validateObject_lambda_34(bound: &[V], a_0: &V, a_1: &V)
         crate::rt::put_v(&mut *v_val, v_t_6.clone());
         crate::rt::put_v(&mut *v_port_8, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
         crate::rt::put_v(&mut *v_port_9, adapters::spread_src(&[(match &t_params { Some(r) => r.f_instanceLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "instanceLocation")? })], "params.instanceLocation")?);
-        crate::rt::put_v(&mut *v_called_7, (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &v_subSchema; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &*v_val, &{ let s0 = v_schema.clone(); let s1 = concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()]); let s2 = concat_then(&[v_port_9.clone()], [v_key.clone()]); let s3 = v_key.clone(); let s4 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s1), f_instanceLocation: Some(s2), f_instanceKey: Some(s3), f_output: (*rb2).f_output.clone(), f_context: Some(s4), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s0), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[7, 0, 1, 2, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_subSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("parentSchema", v_schema.clone()), ("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()])), ("instanceLocation", concat_then(&[v_port_9.clone()], [v_key.clone()])), ("instanceKey", v_key.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_subSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("parentSchema", v_schema.clone()), ("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()])), ("instanceLocation", concat_then(&[v_port_9.clone()], [v_key.clone()])), ("instanceKey", v_key.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?);
+        crate::rt::put_v(&mut *v_called_7, (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &v_subSchema; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &*v_val, &{ let s0 = v_schema.clone(); let s1 = concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()]); let s2 = concat_then(&[v_port_9.clone()], [v_key.clone()]); let s3 = v_key.clone(); let s4 = obj(vec![]); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s1), f_instanceLocation: Some(s2), f_instanceKey: Some(s3), f_output: (*rb2).f_output.clone(), f_context: Some(s4), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s0), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[7, 0, 1, 2, 4]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_subSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("parentSchema", v_schema.clone()), ("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()])), ("instanceLocation", concat_then(&[v_port_9.clone()], [v_key.clone()])), ("instanceKey", v_key.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_subSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("parentSchema", v_schema.clone()), ("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()])), ("instanceLocation", concat_then(&[v_port_9.clone()], [v_key.clone()])), ("instanceKey", v_key.clone()), ("context", obj(vec![]))])?], false, false, "params.validate") })?);
         crate::rt::put_v(&mut *v_obj_10, (match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "context")? }));
         crate::rt::put_v(&mut *v_was_11, member_lit(&*v_obj_10, "evaluatedProperties")?);
         if !(truthy(&*v_was_11)) {
@@ -7495,8 +6629,6 @@ pub fn t_ObjectValidator_validateObject_lambda_34(bound: &[V], a_0: &V, a_1: &V)
         crate::rt::put_v(&mut *v_port_16, adapters::lib_method("immutable.push", &[(adapters::im_get(&(member_lit(&(match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "context")? }), "evaluatedProperties")?), &v_key, "params.context.evaluatedProperties.get")?), v_subSchema.clone()], "params.context.evaluatedProperties.get(...).push")?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ObjectValidator_validateObject_lambda_34 (packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ObjectValidator/ObjectValidator.ts:51#ObjectValidator_validateObject_lambda_34
@@ -7506,7 +6638,7 @@ pub fn t_ObjectValidator_validateObject_lambda_34(bound: &[V], a_0: &V, a_1: &V)
 pub fn p_ObjectValidator_validateObject_lambda_34(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_ObjectValidator_validateObject_lambda_34(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef));
         }
@@ -7565,8 +6697,6 @@ pub fn p_ObjectValidator_validateObject_lambda_34(bound: &[V], args: &[V]) -> R 
         crate::rt::put_v(&mut *v_port_16, adapters::lib_method("immutable.push", &[(adapters::im_get(&(member_lit(&member_lit(&v_params, "context")?, "evaluatedProperties")?), &v_key, "params.context.evaluatedProperties.get")?), v_subSchema.clone()], "params.context.evaluatedProperties.get(...).push")?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ObjectValidator_validateObject_lambda_35 (&V, &V) -> R (typed regions)
@@ -7597,8 +6727,6 @@ pub fn t_ObjectValidator_validateObject_lambda_35(bound: &[V], a_0: &V, a_1: &V)
         crate::rt::put_v(&mut *v_port_7, adapters::lib_method("immutable.push", &[(adapters::im_get(&(member_lit(&(match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "context")? }), "evaluatedProperties")?), &v_key, "params.context.evaluatedProperties.get")?), v_subSchema.clone()], "params.context.evaluatedProperties.get(...).push")?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ObjectValidator_validateObject_lambda_35 (packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ObjectValidator/ObjectValidator.ts:83#ObjectValidator_validateObject_lambda_35
@@ -7608,7 +6736,7 @@ pub fn t_ObjectValidator_validateObject_lambda_35(bound: &[V], a_0: &V, a_1: &V)
 pub fn p_ObjectValidator_validateObject_lambda_35(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_ObjectValidator_validateObject_lambda_35(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef));
         }
@@ -7636,8 +6764,6 @@ pub fn p_ObjectValidator_validateObject_lambda_35(bound: &[V], args: &[V]) -> R 
         crate::rt::put_v(&mut *v_port_7, adapters::lib_method("immutable.push", &[(adapters::im_get(&(member_lit(&member_lit(&v_params, "context")?, "evaluatedProperties")?), &v_key, "params.context.evaluatedProperties.get")?), v_subSchema.clone()], "params.context.evaluatedProperties.get(...).push")?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ObjectValidator_objectValidator_value_lambda_36 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -7652,15 +6778,13 @@ pub fn t_ObjectValidator_objectValidator_value_lambda_36(bound: &[V], a_0: &V, a
     if !(truthy(&v_schema)) {
         return Ok(V::Undef);
     } else {
-        crate::rt::put_v(&mut *v_r_1, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ObjectValidator_validateObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ObjectValidator_validateObject) } else { t_ObjectValidator_validateObject(&[], &v_schema, &v_value, ra2) }), None => traced("ObjectValidator_validateObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ObjectValidator_validateObject) })?);
+        crate::rt::put_v(&mut *v_r_1, (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ObjectValidator_validateObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ObjectValidator_validateObject) } else { t_ObjectValidator_validateObject(&[], &v_schema, &v_value, ra2) }), None => traced("ObjectValidator_validateObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ObjectValidator_validateObject) })?);
         if (kind_is(&*v_r_1, "error")) {
             return Ok(v_r_1.clone());
         } else {
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ObjectValidator_objectValidator_value_lambda_36 (packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ObjectValidator/ObjectValidator.ts:97#ObjectValidator_objectValidator_value_lambda_36
@@ -7669,7 +6793,7 @@ pub fn t_ObjectValidator_objectValidator_value_lambda_36(bound: &[V], a_0: &V, a
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls params.validate, whose code the model can't see"],"changes":["params"],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ObjectValidator_validateObject"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":159,"acts":true,"from":{"@answer":["*","params","schema","value"],"r_1":["*","params","schema","value"]},"leaves":[{"when":"not(is truthy(schema))","from":["schema"],"answer":"undefined()","needs":[]}]}
 pub fn p_ObjectValidator_objectValidator_value_lambda_36(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ObjectValidator_objectValidator_value_lambda_36(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -7688,24 +6812,8 @@ pub fn p_ObjectValidator_objectValidator_value_lambda_36(bound: &[V], args: &[V]
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of OneOfValidator_validateOneOf_lambda_37 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_OneOfValidator_validateOneOf_lambda_37(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_OneOfValidator_validateOneOf_lambda_37(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_err: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_output = V::Undef;
-    let v_output: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_output) };
-    return Ok((method_call(&v_output, &crate::lit!("addError"), &[v_err.clone()], false, false, "output.addError")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// OneOfValidator_validateOneOf_lambda_37 (packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/OneOfValidator/OneOfValidator.ts:34#OneOfValidator_validateOneOf_lambda_37
 /// @p abstractTypes= {"params":{"err":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"},"output":{"kind":"unknown"}},"result":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"},"answers":{"called_1":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}}}
@@ -7717,15 +6825,13 @@ pub fn p_OneOfValidator_validateOneOf_lambda_37(bound: &[V], args: &[V]) -> R {
     let mut ao_h_output = V::Undef;
     let v_output: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_output) };
     return Ok((method_call(&v_output, &crate::lit!("addError"), &[v_err.clone()], false, false, "output.addError")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of OneOfValidator_oneOfValidator_value_lambda_38 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_OneOfValidator_oneOfValidator_value_lambda_38(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_OneOfValidator_oneOfValidator_value_lambda_38(bound, a_0, a_1, a_2)); }
-    let mut v_schema = a_0.clone();
+    let v_schema: &V = a_0;
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
@@ -7741,15 +6847,13 @@ pub fn t_OneOfValidator_oneOfValidator_value_lambda_38(bound: &[V], a_0: &V, a_1
     if !(truthy(&*v_oneOfSchemas)) {
         return Ok(V::Undef);
     } else {
-        { let x = (match &t_params { Some(rb2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("OneOfValidator_validateOneOf", &[v_oneOfSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("recursive", V::Bool(true))])?], p_OneOfValidator_validateOneOf) } else { t_OneOfValidator_validateOneOf(&[], &*v_oneOfSchemas, &v_value, &{ let s0 = V::Bool(true); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: (*rb2).f_keywordLocation.clone(), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: Some(s0), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[6]), ..Default::default() }; std::rc::Rc::new(r) }) }), None => traced("OneOfValidator_validateOneOf", &[v_oneOfSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("recursive", V::Bool(true))])?], p_OneOfValidator_validateOneOf) })?; match R_OneOfValidatorvalidateOneOf_ErrorCount::from_v(&x) { Some(r) => { t_r_3 = Some(r); } None => { t_r_3 = None; *g_r_3 = x; } } }
+        { let x = (match &t_params { Some(rb2) => (if crate::rt::tracing() { traced("OneOfValidator_validateOneOf", &[v_oneOfSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("recursive", V::Bool(true))])?], p_OneOfValidator_validateOneOf) } else { t_OneOfValidator_validateOneOf(&[], &*v_oneOfSchemas, &v_value, &{ let s0 = V::Bool(true); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: (*rb2).f_keywordLocation.clone(), f_instanceLocation: (*rb2).f_instanceLocation.clone(), f_instanceKey: (*rb2).f_instanceKey.clone(), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: Some(s0), f_parentSchema: (*rb2).f_parentSchema.clone(), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[6]), view: Default::default() }; std::rc::Rc::new(r) }) }), None => traced("OneOfValidator_validateOneOf", &[v_oneOfSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("recursive", V::Bool(true))])?], p_OneOfValidator_validateOneOf) })?; match R_OneOfValidatorvalidateOneOf_ErrorCount::from_v(&x) { Some(r) => { t_r_3 = Some(r); } None => { t_r_3 = None; *g_r_3 = x; } } }
         if (kind_is(&(match &t_r_3 { Some(r) => r.to_v(), None => g_r_3.clone() }), "error")) {
             return Ok((match &t_r_3 { Some(r) => r.to_v(), None => g_r_3.clone() }));
         } else {
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// OneOfValidator_oneOfValidator_value_lambda_38 (packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/OneOfValidator/OneOfValidator.ts:51#OneOfValidator_oneOfValidator_value_lambda_38
@@ -7758,7 +6862,7 @@ pub fn t_OneOfValidator_oneOfValidator_value_lambda_38(bound: &[V], a_0: &V, a_1
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":["OneOfValidator_validateOneOf changes its params (merge maps([params, {recursive: true}]))","OneOfValidator_validateOneOf_lambda_37 changes its output (output) in OneOfValidator_validateOneOf"],"code":["calls params.validate, whose code the model can't see"],"changes":[],"reads":["schema","value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["OneOfValidator_validateOneOf"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":40,"acts":true,"from":{"opt_2":["schema"],"port_1":["schema"],"oneOfSchemas":["schema"],"@answer":["*","params","schema","value"],"r_3":["*","params","schema","value"]},"leaves":[]}
 pub fn p_OneOfValidator_oneOfValidator_value_lambda_38(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_OneOfValidator_oneOfValidator_value_lambda_38(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -7784,8 +6888,6 @@ pub fn p_OneOfValidator_oneOfValidator_value_lambda_38(bound: &[V], args: &[V]) 
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of RequiredValidator_requiredValidator_value_lambda_39 (&V) -> R (typed regions)
@@ -7840,8 +6942,6 @@ pub fn t_RequiredValidator_requiredValidator_value_lambda_39(bound: &[V], a_0: &
             return Ok(obj_lit(vec![("errors", v_errors.clone()), ("valid", v_valid.clone()), ("required", V::Bool(true))]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// RequiredValidator_requiredValidator_value_lambda_39 (packages/json-schema/src/Validators/RequiredValidator/RequiredValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/RequiredValidator/RequiredValidator.ts:30#RequiredValidator_requiredValidator_value_lambda_39
@@ -7850,7 +6950,7 @@ pub fn t_RequiredValidator_requiredValidator_value_lambda_39(bound: &[V], a_0: &
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["RequiredValidator_checkValueExists"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":62,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"parentSchema":["arg_0"],"part_3":["arg_0"],"schema":["arg_0"],"part_4":["arg_0"],"storeKeys":["arg_0"],"part_5":["arg_0"],"value":["arg_0"],"part_6":["arg_0"],"errors":["arg_0"],"part_7":["arg_0"],"valid":["arg_0"],"opt_9":["arg_0"],"port_8":["arg_0"],"requiredList":["arg_0"],"t_11":["arg_0"],"port_10":["arg_0"],"@answer":["arg_0"],"port_12":["arg_0"],"ownKey":["arg_0"],"t_14":["arg_0"],"port_13":["arg_0"],"port_15":["arg_0"],"type":["arg_0"],"r_16":["arg_0"],"t_18":["arg_0"],"port_17":["arg_0"],"port_19":["arg_0"],"port_20":["arg_0"]},"leaves":[]}
 pub fn p_RequiredValidator_requiredValidator_value_lambda_39(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_RequiredValidator_requiredValidator_value_lambda_39(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -7903,8 +7003,6 @@ pub fn p_RequiredValidator_requiredValidator_value_lambda_39(bound: &[V], args: 
             return Ok(obj_lit(vec![("errors", v_errors.clone()), ("valid", v_valid.clone()), ("required", V::Bool(true))]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40 (&V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R (typed regions)
@@ -7931,14 +7029,12 @@ pub fn t_RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40(bound: 
         if !(truthy(&(adapters::lib_method("immutable.includes", &[v_requiredList.clone(), v_ownKey.clone()], "requiredList.includes")?))) {
             return Ok(V::Undef);
         } else {
-            if truthy(&{ let t = { let t = is_undefined(&v_value); if truthy(&t) { t } else { V::Bool(strict_eq(&v_value, &crate::lit!(""))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_value, &V::Bool(false))) } }) {
+            if truthy(&{ let t = { let t = is_undefined(&v_value); if truthy(&t) { t } else { V::Bool(crate::rt::text_is(&v_value, "")) } }; if truthy(&t) { t } else { V::Bool(strict_eq(&v_value, &V::Bool(false))) } }) {
                 crate::rt::put_v(&mut *v_called_4, method_call(&(match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "output")? }), &crate::lit!("addError"), &[crate::lit!("required-not-set")], false, false, "params.output.addError")?);
             }
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40 (packages/json-schema/src/Validators/RequiredValidatorLegacy/RequiredValidatorLegacy.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/RequiredValidatorLegacy/RequiredValidatorLegacy.ts:10#RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40
@@ -7947,7 +7043,7 @@ pub fn t_RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40(bound: 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["params"],"reads":["value","params"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ValidatorOutput_ValidatorOutput_addError"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":13,"acts":true,"from":{"opt_2":["params"],"port_1":["params"],"requiredList":["params"],"@answer":["params"],"ownKey":["params"],"port_3":["params"],"called_4":["*","params","value"]},"leaves":[]}
 pub fn p_RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -7971,28 +7067,14 @@ pub fn p_RequiredValidatorLegacy_requiredValidatorLegacy_value_lambda_40(bound: 
         if !(truthy(&(adapters::lib_method("immutable.includes", &[v_requiredList.clone(), v_ownKey.clone()], "requiredList.includes")?))) {
             return Ok(V::Undef);
         } else {
-            if truthy(&{ let t = { let t = is_undefined(v_value); if truthy(&t) { t } else { V::Bool(strict_eq(v_value, &crate::lit!(""))) } }; if truthy(&t) { t } else { V::Bool(strict_eq(v_value, &V::Bool(false))) } }) {
+            if truthy(&{ let t = { let t = is_undefined(v_value); if truthy(&t) { t } else { V::Bool(crate::rt::text_is(v_value, "")) } }; if truthy(&t) { t } else { V::Bool(strict_eq(v_value, &V::Bool(false))) } }) {
                 crate::rt::put_v(&mut *v_called_4, method_call(&member_lit(v_params, "output")?, &crate::lit!("addError"), &[crate::lit!("required-not-set")], false, false, "params.output.addError")?);
             }
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of TypeValidator_validateType_lambda_41 (&V, &std::rc::Rc<str>) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_TypeValidator_validateType_lambda_41(bound: &[V], a_0: &V, a_1: &std::rc::Rc<str>) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_TypeValidator_validateType_lambda_41(bound, a_0, a_1)); }
-    let ao_typed_args = [a_0.clone(), V::Str(a_1.clone())];
-    let args: &[V] = &ao_typed_args;
-    let v_value = args.get(0).unwrap_or(&V::Undef);
-    let v_type = args.get(1).unwrap_or(&V::Undef);
-    return Ok(V::Bool(strict_eq(&type_of(v_value), v_type)));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// TypeValidator_validateType_lambda_41 (packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/TypeValidator/TypeValidator.ts:12#TypeValidator_validateType_lambda_41
 /// @p abstractTypes= {"params":{"value":{"kind":"unknown","source":"any"},"type":{"kind":"unknown","source":"any"}},"result":{"kind":"boolean"}}
@@ -8002,29 +7084,8 @@ pub fn p_TypeValidator_validateType_lambda_41(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let v_type = args.get(1).unwrap_or(&V::Undef);
     return Ok(V::Bool(strict_eq(&type_of(v_value), v_type)));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of TypeValidator_validateTypes_lambda_42 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_TypeValidator_validateTypes_lambda_42(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_TypeValidator_validateTypes_lambda_42(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_c: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_t: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_value = V::Undef;
-    let v_value: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_value) };
-    let mut v_t_2 = crate::rt::Lv::of(v_c.clone());
-    if !(truthy(&*v_t_2)) {
-        crate::rt::put_v(&mut *v_t_2, (traced("TypeValidator_validateType", &[v_value.clone(), v_t.clone()], p_TypeValidator_validateType)?));
-    }
-    return Ok(v_t_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// TypeValidator_validateTypes_lambda_42 (packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/TypeValidator/TypeValidator.ts:55#TypeValidator_validateTypes_lambda_42
 /// @p abstractTypes= {"params":{"c":{"kind":"boolean"},"t":{"kind":"text"},"value":{"kind":"unknown"}},"result":{"kind":"boolean"}}
@@ -8041,8 +7102,6 @@ pub fn p_TypeValidator_validateTypes_lambda_42(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_t_2, (traced("TypeValidator_validateType", &[v_value.clone(), v_t.clone()], p_TypeValidator_validateType)?));
     }
     return Ok(v_t_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validate (made once)
@@ -8059,24 +7118,8 @@ pub fn p_ValidatorState_mock_validate_value(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("ValidatorState_mock_validate_value"), member_lit(&*v_value_1, "validate")?).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ValidatorState_mock_validate_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of SortPlugin_SortPlugin_value_lambda_3_lambda_55 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_SortPlugin_SortPlugin_value_lambda_3_lambda_55(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_SortPlugin_SortPlugin_value_lambda_3_lambda_55(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_k: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_sortOrder = V::Undef;
-    let v_sortOrder: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_sortOrder) };
-    return Ok(not(&V::Bool(truthy(&(adapters::lib_method("immutable.includes", &[v_sortOrder.clone(), v_k.clone()], "sortOrder.includes")?)))));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// SortPlugin_SortPlugin_value_lambda_3_lambda_55 (packages/json-schema/src/SortPlugin/SortPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/SortPlugin/SortPlugin.ts:11#SortPlugin_SortPlugin_value_lambda_3_lambda_55
 /// @p abstractTypes= {"params":{"k":{"kind":"text"},"sortOrder":{"kind":"unknown"}},"result":{"kind":"boolean"},"answers":{"port_1":{"kind":"boolean"}}}
@@ -8088,24 +7131,8 @@ pub fn p_SortPlugin_SortPlugin_value_lambda_3_lambda_55(bound: &[V], args: &[V])
     let mut ao_h_sortOrder = V::Undef;
     let v_sortOrder: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_sortOrder) };
     return Ok(not(&V::Bool(truthy(&(adapters::lib_method("immutable.includes", &[v_sortOrder.clone(), v_k.clone()], "sortOrder.includes")?)))));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of SortPlugin_SortPlugin_value_lambda_3_lambda_56 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_SortPlugin_SortPlugin_value_lambda_3_lambda_56(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_SortPlugin_SortPlugin_value_lambda_3_lambda_56(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_key: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_keys = V::Undef;
-    let v_keys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_keys) };
-    return Ok((adapters::lib_method("immutable.includes", &[v_keys.clone(), v_key.clone()], "keys.includes")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// SortPlugin_SortPlugin_value_lambda_3_lambda_56 (packages/json-schema/src/SortPlugin/SortPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/SortPlugin/SortPlugin.ts:15#SortPlugin_SortPlugin_value_lambda_3_lambda_56
 /// @p abstractTypes= {"params":{"key":{"kind":"text"},"keys":{"kind":"unknown"}},"result":{"kind":"boolean"},"answers":{"port_1":{"kind":"boolean"}}}
@@ -8117,26 +7144,8 @@ pub fn p_SortPlugin_SortPlugin_value_lambda_3_lambda_56(bound: &[V], args: &[V])
     let mut ao_h_keys = V::Undef;
     let v_keys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_keys) };
     return Ok((adapters::lib_method("immutable.includes", &[v_keys.clone(), v_key.clone()], "keys.includes")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of SortPlugin_SortPlugin_value_lambda_3_lambda_57 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_SortPlugin_SortPlugin_value_lambda_3_lambda_57(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_SortPlugin_SortPlugin_value_lambda_3_lambda_57(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_properties: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_key: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
-    let mut v_port_1 = crate::rt::Lv::of(adapters::lib_method("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("properties"), v_key.clone()])], "schema.getIn")?);
-    return Ok((adapters::lib_method("immutable.set", &[v_properties.clone(), v_key.clone(), v_port_1.clone()], "properties.set")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// SortPlugin_SortPlugin_value_lambda_3_lambda_57 (packages/json-schema/src/SortPlugin/SortPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/SortPlugin/SortPlugin.ts:18#SortPlugin_SortPlugin_value_lambda_3_lambda_57
 /// @p abstractTypes= {"params":{"properties":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"key":{"kind":"text"},"schema":{"kind":"text"}},"result":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"answers":{"port_2":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"}}}
@@ -8150,24 +7159,8 @@ pub fn p_SortPlugin_SortPlugin_value_lambda_3_lambda_57(bound: &[V], args: &[V])
     let v_schema: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     let mut v_port_1 = crate::rt::Lv::of(adapters::lib_method("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("properties"), v_key.clone()])], "schema.getIn")?);
     return Ok((adapters::lib_method("immutable.set", &[v_properties.clone(), v_key.clone(), v_port_1.clone()], "properties.set")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of StandardValidators_standardValidators_value_lambda_11_lambda_58 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_StandardValidators_standardValidators_value_lambda_11_lambda_58(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_11_lambda_58(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_keyword: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
-    return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// StandardValidators_standardValidators_value_lambda_11_lambda_58 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:173#StandardValidators_standardValidators_value_lambda_11_lambda_58
 /// @p abstractTypes= {"params":{"keyword":{"kind":"text"},"schema":{"kind":"unknown"}},"result":{"kind":"unknown","source":"any"}}
@@ -8179,24 +7172,8 @@ pub fn p_StandardValidators_standardValidators_value_lambda_11_lambda_58(bound: 
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of StandardValidators_standardValidators_value_lambda_12_lambda_59 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_StandardValidators_standardValidators_value_lambda_12_lambda_59(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_12_lambda_59(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_keyword: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
-    return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// StandardValidators_standardValidators_value_lambda_12_lambda_59 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:183#StandardValidators_standardValidators_value_lambda_12_lambda_59
 /// @p abstractTypes= {"params":{"keyword":{"kind":"text"},"schema":{"kind":"unknown"}},"result":{"kind":"unknown","source":"any"}}
@@ -8208,24 +7185,8 @@ pub fn p_StandardValidators_standardValidators_value_lambda_12_lambda_59(bound: 
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of StandardValidators_standardValidators_value_lambda_13_lambda_60 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_StandardValidators_standardValidators_value_lambda_13_lambda_60(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_13_lambda_60(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_keyword: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
-    return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// StandardValidators_standardValidators_value_lambda_13_lambda_60 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:193#StandardValidators_standardValidators_value_lambda_13_lambda_60
 /// @p abstractTypes= {"params":{"keyword":{"kind":"text"},"schema":{"kind":"unknown"}},"result":{"kind":"unknown","source":"any"}}
@@ -8237,24 +7198,8 @@ pub fn p_StandardValidators_standardValidators_value_lambda_13_lambda_60(bound: 
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of StandardValidators_standardValidators_value_lambda_14_lambda_61 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_StandardValidators_standardValidators_value_lambda_14_lambda_61(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_14_lambda_61(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_keyword: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
-    return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// StandardValidators_standardValidators_value_lambda_14_lambda_61 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:203#StandardValidators_standardValidators_value_lambda_14_lambda_61
 /// @p abstractTypes= {"params":{"keyword":{"kind":"text"},"schema":{"kind":"unknown"}},"result":{"kind":"unknown","source":"any"}}
@@ -8266,8 +7211,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_14_lambda_61(bound: 
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_15_lambda_62 (&V) -> R (typed regions)
@@ -8297,8 +7240,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15_lambda_62(bound: 
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_15_lambda_62 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:235#StandardValidators_standardValidators_value_lambda_15_lambda_62
@@ -8308,7 +7249,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15_lambda_62(bound: 
 pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_62(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_StandardValidators_standardValidators_value_lambda_15_lambda_62(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -8335,8 +7276,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_62(bound: 
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_15_lambda_63 (&V) -> R (typed regions)
@@ -8366,8 +7305,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15_lambda_63(bound: 
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_15_lambda_63 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:246#StandardValidators_standardValidators_value_lambda_15_lambda_63
@@ -8377,7 +7314,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15_lambda_63(bound: 
 pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_63(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_StandardValidators_standardValidators_value_lambda_15_lambda_63(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -8404,8 +7341,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_63(bound: 
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_15_lambda_64 (&V) -> R (typed regions)
@@ -8430,8 +7365,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15_lambda_64(bound: 
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_15_lambda_64 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:257#StandardValidators_standardValidators_value_lambda_15_lambda_64
@@ -8441,7 +7374,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15_lambda_64(bound: 
 pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_64(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_StandardValidators_standardValidators_value_lambda_15_lambda_64(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -8463,16 +7396,13 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_64(bound: 
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of StandardValidators_standardValidators_value_lambda_16_lambda_65 (&std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation>) -> R (typed regions)
+/// typed entry of StandardValidators_standardValidators_value_lambda_16_lambda_65 (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
-pub fn t_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound: &[V], a_0: &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation>) -> R {
+pub fn t_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound: &[V], a_0: &V) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound, a_0)); }
-    let mut t_result: Option<std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation>> = Some(a_0.clone());
-    let mut g_result = crate::rt::Lv::undef();
+    let v_result: &V = a_0;
     let mut ao_h_value = V::Undef;
     let v_value: &V = bound_lent(bound, 0, &mut ao_h_value);
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = None;
@@ -8483,7 +7413,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound: 
     let mut v_key = crate::rt::Lv::undef();
     let mut v_called_8 = crate::rt::Lv::undef();
     let mut v_keys = crate::rt::Lv::of((adapters::lib_method("immutable.keys", &[v_value.clone()], "value.keys")?));
-    let mut v_opt_2 = crate::rt::Lv::of((match &t_result { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "context")? }));
+    let mut v_opt_2 = crate::rt::Lv::of(member_lit(&v_result, "context")?);
     let mut v_evaluatedProperties = crate::rt::Lv::of((if ((strict_eq(&*v_opt_2, &V::Null)) || matches!(*v_opt_2, V::Undef)) { V::Undef } else { member_lit(&*v_opt_2, "evaluatedProperties")? }));
     if !(truthy(&*v_evaluatedProperties)) {
         crate::rt::put_v(&mut *v_port_4, adapters::port("js.Array.from", &[v_keys.clone()], "Array.from")?);
@@ -8502,8 +7432,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound: 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_16_lambda_65 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:276#StandardValidators_standardValidators_value_lambda_16_lambda_65
@@ -8513,9 +7441,9 @@ pub fn t_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound: 
 pub fn p_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
-            let Some(a_0) = R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
-            return t_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound, &a_0);
+        if !crate::rt::tracing() && !bound.is_empty() {
+            
+            return t_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound, args.get(0).unwrap_or(&V::Undef));
         }
     }
     let v_result: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
@@ -8547,24 +7475,8 @@ pub fn p_StandardValidators_standardValidators_value_lambda_16_lambda_65(bound: 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of StandardValidators_standardValidators_value_lambda_19_lambda_66 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_StandardValidators_standardValidators_value_lambda_19_lambda_66(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_19_lambda_66(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_err: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_output = V::Undef;
-    let v_output: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_output) };
-    return Ok((method_call(&v_output, &crate::lit!("addError"), &[v_err.clone()], false, false, "output.addError")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// StandardValidators_standardValidators_value_lambda_19_lambda_66 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:432#StandardValidators_standardValidators_value_lambda_19_lambda_66
 /// @p abstractTypes= {"params":{"err":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"},"output":{"kind":"unknown"}},"result":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"},"answers":{"called_1":{"kind":"record","fields":{"errCount":{"kind":"number"},"errors":{"kind":"list","element":{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"annotations":{"kind":"list","element":{"kind":"unknown","source":"unknown"}},"addError":{"kind":"function","params":[{"name":"error","type":{"kind":"union","members":[{"kind":"text"},{"kind":"record","fields":{"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"unknown","source":"object"}],"optional":true},"error":{"kind":"text"},"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"ValidationError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}]},"optional":false,"rest":false}],"result":{"kind":"named","name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","recursive":true},"name":"addError","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}},"name":"ValidatorOutput","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts"}}}
@@ -8576,23 +7488,20 @@ pub fn p_StandardValidators_standardValidators_value_lambda_19_lambda_66(bound: 
     let mut ao_h_output = V::Undef;
     let v_output: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_output) };
     return Ok((method_call(&v_output, &crate::lit!("addError"), &[v_err.clone()], false, false, "output.addError")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_20_lambda_67 (&V) -> R (typed regions)
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_20_lambda_67(bound: &[V], a_0: &V) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_20_lambda_67(bound, a_0)); }
-    let v_key: &V = a_0;
+    let mut v_key = if bound.is_empty() { a_0.clone() } else { a_0.clone() };
     let mut ao_h_dependencies = V::Undef;
     let v_dependencies: &V = bound_lent(bound, 0, &mut ao_h_dependencies);
     let mut ao_h_dependentSchemas = V::Undef;
     let v_dependentSchemas: &V = bound_lent(bound, 1, &mut ao_h_dependentSchemas);
     let mut ao_h_dependentRequired = V::Undef;
     let v_dependentRequired: &V = bound_lent(bound, 2, &mut ao_h_dependentRequired);
-    let mut ao_h_value = V::Undef;
-    let v_value: &V = bound_lent(bound, 3, &mut ao_h_value);
+    let mut v_value = if bound.is_empty() { V::Undef } else { bound_arg(bound, 3) };
     let mut ao_h_applied = V::Undef;
     let v_applied: &V = bound_lent(bound, 4, &mut ao_h_applied);
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>> = None;
@@ -8633,7 +7542,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_20_lambda_67(bound: 
         if (truthy(&*v_key_dependentSchemas)) {
             crate::rt::put_v(&mut *v_called_10, method_call(&v_applied, &crate::lit!("push"), &[v_key_dependentSchemas.clone()], false, false, "applied.push")?);
             crate::rt::put_v(&mut *v_port_12, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "keywordLocation")? })], "params.keywordLocation")?);
-            { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_key_dependentSchemas; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")]); let s1 = arr(vec![]); let s2 = V::Undef; let s3 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: Some(s1), f_instanceKey: Some(s2), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s3), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 1, 2, 7]), ..Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_key_dependentSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_key_dependentSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_11 = Some(r); } None => { t_called_11 = None; *g_called_11 = x; } } }
+            { let x = (match &t_params { Some(rb2) => (match crate::rt::typed_entry(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), 3009818340) { Some((e, b)) => { let ao_a0: &V = &*v_key_dependentSchemas; if crate::rt::typed_skips(&(match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_params, "validate")? }), ao_a0) { Ok(V::Undef) } else { let t: fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R = unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey>) -> R>(e) }; t(b, ao_a0, &v_value, &{ let s0 = concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")]); let s1 = arr(vec![]); let s2 = V::Undef; let s3 = V::Undef; let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey { f_keywordLocation: Some(s0), f_instanceLocation: Some(s1), f_instanceKey: Some(s2), f_output: (*rb2).f_output.clone(), f_context: (*rb2).f_context.clone(), f_validate: (*rb2).f_validate.clone(), f_recursive: (*rb2).f_recursive.clone(), f_parentSchema: Some(s3), extra: (*rb2).extra.clone(), order: crate::rt::order_add(&(*rb2).order, &[0, 1, 2, 7]), view: Default::default() }; std::rc::Rc::new(r) }) } } None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_key_dependentSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef)])?], false, false, "params.validate") }), None => method_call(&(match &t_params { Some(r) => r.to_v(), None => g_params.clone() }), &crate::lit!("validate"), &[v_key_dependentSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef)])?], false, false, "params.validate") })?; match R_ValidatorValidator_ValidErrorsApplied::from_v(&x) { Some(r) => { t_called_11 = Some(r); } None => { t_called_11 = None; *g_called_11 = x; } } }
             t_result = t_called_11.clone(); *g_result = g_called_11.clone();
             crate::rt::put_v(&mut *v_t_14, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => member_lit(&*g_result, "applied")? }));
             crate::rt::put_v(&mut *v_called_13, crate::rt::push_items_or(&v_applied, &*v_t_14, "applied.push")?);
@@ -8644,8 +7553,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_20_lambda_67(bound: 
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_20_lambda_67 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:456#StandardValidators_standardValidators_value_lambda_20_lambda_67
@@ -8655,24 +7562,22 @@ pub fn t_StandardValidators_standardValidators_value_lambda_20_lambda_67(bound: 
 pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_StandardValidators_standardValidators_value_lambda_20_lambda_67(bound, args.get(0).unwrap_or(&V::Undef));
         }
     }
-    let v_key: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let mut v_key = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut ao_h_dependencies = V::Undef;
     let v_dependencies: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_dependencies) };
     let mut ao_h_dependentSchemas = V::Undef;
     let v_dependentSchemas: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_dependentSchemas) };
     let mut ao_h_dependentRequired = V::Undef;
     let v_dependentRequired: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_dependentRequired) };
-    let mut ao_h_value = V::Undef;
-    let v_value: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_value) };
+    let mut v_value = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 3) };
     let mut ao_h_applied = V::Undef;
     let v_applied: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_applied) };
-    let mut ao_h_params = V::Undef;
-    let v_params: &V = if bound.is_empty() { args.get(6).unwrap_or(&ao_undef) } else { bound_lent(bound, 5, &mut ao_h_params) };
+    let mut v_params = if bound.is_empty() { arg(args, 6) } else { bound_arg(bound, 5) };
     let mut v_t_2 = crate::rt::Lv::undef();
     let mut v_t_5 = crate::rt::Lv::undef();
     let mut v_t_8 = crate::rt::Lv::undef();
@@ -8715,8 +7620,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67(bound: 
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Validator_registerToJSON (&V, &V) -> R (typed regions)
@@ -8749,8 +7652,6 @@ pub fn t_Validator_registerToJSON(bound: &[V], a_0: &V, a_1: &V) -> R {
         crate::rt::put_v(&mut *v_called_7, call_text(&(t_Validator_serializeValidatorsArray(&[], &*v_validatorFns)?), &[member_lit(&v_register, "handlers")?], "serializeValidatorsArray(...)")?);
         return Ok(obj_lit(vec![("valueHandlers", (match &t_r_5 { Some(r) => r.to_v(), None => g_r_5.clone() })), ("handlers", v_called_7.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// registerToJSON (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:246#registerToJSON
@@ -8759,7 +7660,7 @@ pub fn t_Validator_registerToJSON(bound: &[V], a_0: &V, a_1: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls a function value"],"changes":[],"reads":["register","validators"],"assumed":[],"calls":["Validator_serializeValidatorsArray","Validator_mapToObject"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":36,"acts":false,"from":{"port_3":["validators"],"@answer":["*","register","validators"],"acc_2":["validators"],"i_1":["validators"],"v":["validators"],"validatorFns":["validators"],"r_4":["validators"],"r_5":["*","register","validators"],"r_6":["validators"],"called_7":["*","register","validators"]},"leaves":[]}
 pub fn p_Validator_registerToJSON(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_0) = Some(args.get(0).unwrap_or(&V::Undef).clone()) else { break 'typed; };
             let Some(a_1) = Some(args.get(1).unwrap_or(&V::Undef).clone()) else { break 'typed; };
             return t_Validator_registerToJSON(bound, &a_0, &a_1);
@@ -8790,8 +7691,6 @@ pub fn p_Validator_registerToJSON(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_called_7, call_text(&(p_Validator_serializeValidatorsArray(&[], &[v_validatorFns.clone()])?), &[member_lit(v_register, "handlers")?], "serializeValidatorsArray(...)")?);
         return Ok(obj_lit(vec![("valueHandlers", v_r_5.clone()), ("handlers", v_called_7.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// getLCM (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
@@ -8809,8 +7708,6 @@ pub fn p_ValidatorPlugin_getLCM(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok((match (&*v_left_2, &*v_r_1,) { (V::Num(scalar_0), V::Num(scalar_1),) => V::Num(((*scalar_0) / (*scalar_1))), _ => arith("div", &*v_left_2, &*v_r_1)? }));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// findMax (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
@@ -8832,8 +7729,6 @@ pub fn p_ValidatorPlugin_findMax(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok((*v_currentVal).clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// findMin (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
@@ -8855,34 +7750,8 @@ pub fn p_ValidatorPlugin_findMin(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok((*v_currentVal).clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_mergeSchemas_lambda_26_lambda_68 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_subSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_propKey: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_scope_2 = V::Undef;
-    let v_scope_2: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_scope_2) };
-    let mut v_port_2 = crate::rt::Lv::undef();
-    let mut v_port_3 = crate::rt::Lv::undef();
-    if (truthy(&(adapters::im_has(&(member_lit(&v_scope_2, "newProperties")?), &v_propKey, "newProperties.has")?))) {
-        crate::rt::put_v(&mut *v_port_2, adapters::lib_method("immutable.updateIn", &[member_lit(&v_scope_2, "newProperties")?, arr(vec![v_propKey.clone(), crate::lit!("allOf")]), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68_lambda_80, vec![v_subSchema.clone()], "")], "newProperties.updateIn")?);
-        let _ = put(&v_scope_2, &crate::lit!("newProperties"), v_port_2.clone()).map(|_| V::Null)?;
-    } else {
-        crate::rt::put_v(&mut *v_port_3, adapters::lib_method("immutable.set", &[member_lit(&v_scope_2, "newProperties")?, v_propKey.clone(), v_subSchema.clone()], "newProperties.set")?);
-        let _ = put(&v_scope_2, &crate::lit!("newProperties"), v_port_3.clone()).map(|_| V::Null)?;
-    }
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ValidatorPlugin_mergeSchemas_lambda_26_lambda_68 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:197#ValidatorPlugin_mergeSchemas_lambda_26_lambda_68
 /// @p abstractTypes= {"params":{"subSchema":{"kind":"unknown","source":"any"},"propKey":{"kind":"text"},"scope_2":{"kind":"unknown"}},"result":{"kind":"void"},"answers":{"port_1":{"kind":"boolean"},"port_2":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_3":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"}}}
@@ -8890,7 +7759,7 @@ pub fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68(bound: &[V], a_0: &V, 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["scope_2"],"reads":["subSchema","propKey","scope_2"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ValidatorPlugin_mergeSchemas_lambda_26_lambda_68_lambda_80"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":10,"acts":true,"from":{"port_1":["propKey","scope_2"],"port_2":["propKey","scope_2","subSchema"],"port_3":["propKey","scope_2","subSchema"],"@answer":[]},"leaves":[]}
 pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
-    let v_subSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let mut v_subSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let v_propKey: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
     let mut ao_h_scope_2 = V::Undef;
     let v_scope_2: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_scope_2) };
@@ -8904,34 +7773,8 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68(bound: &[V], args: &[V
         let _ = put(&v_scope_2, &crate::lit!("newProperties"), v_port_3.clone()).map(|_| V::Null)?;
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_mergeSchemas_lambda_26_lambda_69 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_subSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_pattern: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_scope_2 = V::Undef;
-    let v_scope_2: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_scope_2) };
-    let mut v_port_2 = crate::rt::Lv::undef();
-    let mut v_port_3 = crate::rt::Lv::undef();
-    if (truthy(&(adapters::im_has(&(member_lit(&v_scope_2, "newPatterns")?), &v_pattern, "newPatterns.has")?))) {
-        crate::rt::put_v(&mut *v_port_2, adapters::lib_method("immutable.updateIn", &[member_lit(&v_scope_2, "newPatterns")?, arr(vec![v_pattern.clone(), crate::lit!("allOf")]), proc_value(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69_lambda_81, vec![v_subSchema.clone()], "")], "newPatterns.updateIn")?);
-        let _ = put(&v_scope_2, &crate::lit!("newPatterns"), v_port_2.clone()).map(|_| V::Null)?;
-    } else {
-        crate::rt::put_v(&mut *v_port_3, adapters::lib_method("immutable.set", &[member_lit(&v_scope_2, "newPatterns")?, v_pattern.clone(), v_subSchema.clone()], "newPatterns.set")?);
-        let _ = put(&v_scope_2, &crate::lit!("newPatterns"), v_port_3.clone()).map(|_| V::Null)?;
-    }
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ValidatorPlugin_mergeSchemas_lambda_26_lambda_69 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:217#ValidatorPlugin_mergeSchemas_lambda_26_lambda_69
 /// @p abstractTypes= {"params":{"subSchema":{"kind":"unknown","source":"any"},"pattern":{"kind":"text"},"scope_2":{"kind":"unknown"}},"result":{"kind":"void"},"answers":{"port_1":{"kind":"boolean"},"port_2":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"},"port_3":{"kind":"map","key":{"kind":"text"},"value":{"kind":"unknown","source":"any"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"}}}
@@ -8939,7 +7782,7 @@ pub fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69(bound: &[V], a_0: &V, 
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":["scope_2"],"reads":["subSchema","pattern","scope_2"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ValidatorPlugin_mergeSchemas_lambda_26_lambda_69_lambda_81"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":10,"acts":true,"from":{"port_1":["pattern","scope_2"],"port_2":["pattern","scope_2","subSchema"],"port_3":["pattern","scope_2","subSchema"],"@answer":[]},"leaves":[]}
 pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
-    let v_subSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let mut v_subSchema = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let v_pattern: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
     let mut ao_h_scope_2 = V::Undef;
     let v_scope_2: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_scope_2) };
@@ -8953,43 +7796,15 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69(bound: &[V], args: &[V
         let _ = put(&v_scope_2, &crate::lit!("newPatterns"), v_port_3.clone()).map(|_| V::Null)?;
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_mergeSchemas_lambda_26_lambda_70 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70(bound, a_0, a_1)); }
-    crate::rt::reuse_call_with(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_site(), bound, || [crate::rt::Arg::V(a_0.clone()), crate::rt::Arg::V(a_1.clone())], usize::MAX, "", || false, |_, _| t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_run(bound, a_0, a_1))
-}
-fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_run(bound: &[V], a_0: &V, a_1: &V) -> R {
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_baseItem: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_idx: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_value = V::Undef;
-    let v_value: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_value) };
-    let mut v_t_4 = crate::rt::Lv::undef();
-    let mut v_appliedItem = crate::rt::Lv::of((adapters::im_get(&v_value, &v_idx, "value.get")?));
-    if (truthy(&*v_appliedItem)) {
-        crate::rt::put_v(&mut *v_t_4, (adapters::port("immutable.OrderedMap", &[obj_lit(vec![("allOf", (adapters::port("immutable.List", &[arr(vec![v_baseItem.clone(), v_appliedItem.clone()])], "List")?))])], "OrderedMap")?));
-    } else {
-        crate::rt::put_v(&mut *v_t_4, v_baseItem.clone());
-    }
-    return Ok(v_t_4.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ValidatorPlugin_mergeSchemas_lambda_26_lambda_70 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:238#ValidatorPlugin_mergeSchemas_lambda_26_lambda_70
 /// @p abstractTypes= {"params":{"baseItem":{"kind":"unknown","source":"unknown"},"idx":{"kind":"number"},"value":{"kind":"unknown"}},"result":{"kind":"unknown","source":"unknown"},"answers":{"port_2":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_3":{"kind":"map","key":{"kind":"text"},"value":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"}}}
 /// @p signature= "(baseItem: any, idx: any) => any"
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["baseItem","idx","value"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":7,"acts":false,"from":{"port_1":["idx","value"],"appliedItem":["idx","value"],"port_2":["baseItem","idx","value"],"port_3":["baseItem","idx","value"],"t_4":["baseItem","idx","value"],"@answer":["baseItem","idx","value"]},"leaves":[]}
-fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_site() -> usize { static SITE: u8 = 0; &SITE as *const u8 as usize }
 pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70(bound: &[V], args: &[V]) -> R {
-    crate::rt::reuse_call(p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_site(), bound, args, usize::MAX, "", p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_run)
+    crate::rt::reuse_call({ static SITE: u8 = 0; &SITE as *const u8 as usize }, bound, args, usize::MAX, "", p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_run)
 }
 fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_run(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
@@ -9005,28 +7820,8 @@ fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_70_run(bound: &[V], args: &[V
         crate::rt::put_v(&mut *v_t_4, v_baseItem.clone());
     }
     return Ok(v_t_4.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_mergeSchemas_lambda_26_lambda_71 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_71(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_71(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut v_allOf = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut ao_h_value = V::Undef;
-    let v_value: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_value) };
-    if matches!(v_allOf, V::Undef) {
-        crate::rt::put_v(&mut v_allOf, (adapters::port("immutable.List", &[], "List")?));
-    }
-    let mut v_port_2 = crate::rt::Lv::of(adapters::port("immutable.OrderedMap", &[obj_lit(vec![("const", v_value.clone())])], "OrderedMap")?);
-    return Ok((adapters::lib_method("immutable.push", &[v_allOf.clone(), v_port_2.clone()], "allOf.push")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ValidatorPlugin_mergeSchemas_lambda_26_lambda_71 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:280#ValidatorPlugin_mergeSchemas_lambda_26_lambda_71
 /// @p defaults= ["allOf"]
@@ -9043,22 +7838,8 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_71(bound: &[V], args: &[V
     }
     let mut v_port_2 = crate::rt::Lv::of(adapters::port("immutable.OrderedMap", &[obj_lit(vec![("const", v_value.clone())])], "OrderedMap")?);
     return Ok((adapters::lib_method("immutable.push", &[v_allOf.clone(), v_port_2.clone()], "allOf.push")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ArrayValidator_findDuplicates_lambda_72 (&std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation>) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ArrayValidator_findDuplicates_lambda_72(bound: &[V], a_0: &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation>) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ArrayValidator_findDuplicates_lambda_72(bound, a_0)); }
-    let mut t_i: Option<std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation>> = Some(a_0.clone());
-    let mut g_i = crate::rt::Lv::undef();
-    let mut ao_h_arr = V::Undef;
-    let v_arr: &V = bound_lent(bound, 0, &mut ao_h_arr);
-    return Ok(member(&v_arr, &(match &t_i { Some(r) => r.to_v(), None => g_i.clone() }))?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ArrayValidator_findDuplicates_lambda_72 (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:26#ArrayValidator_findDuplicates_lambda_72
 /// @p abstractTypes= {"params":{"i":{"kind":"unknown","source":"any"},"arr":{"kind":"unknown"}},"result":{"kind":"unknown","source":"unknown"}}
@@ -9066,34 +7847,12 @@ pub fn t_ArrayValidator_findDuplicates_lambda_72(bound: &[V], a_0: &std::rc::Rc<
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["i","arr"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":0,"acts":false,"from":{"@answer":["arr","i"]},"leaves":[]}
 pub fn p_ArrayValidator_findDuplicates_lambda_72(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
-    'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
-            let Some(a_0) = R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
-            return t_ArrayValidator_findDuplicates_lambda_72(bound, &a_0);
-        }
-    }
     let v_i: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
     let mut ao_h_arr = V::Undef;
     let v_arr: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_arr) };
     return Ok(member(&v_arr, &v_i)?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_keyword: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
-    return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73 (packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validators/ArrayValidator/ArrayValidator.ts:289#ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73
 /// @p abstractTypes= {"params":{"keyword":{"kind":"text"},"schema":{"kind":"unknown"}},"result":{"kind":"unknown","source":"any"}}
@@ -9105,8 +7864,6 @@ pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73(bound: 
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// validator (made once)
@@ -9123,8 +7880,6 @@ pub fn p_ValidatorState_mock_validator_value(bound: &[V], args: &[V]) -> R {
         let _ = put(&v_app, &crate::lit!("ValidatorState_mock_validator_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ValidatorState_mock_validator_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_79 (&V) -> R (typed regions)
@@ -9157,8 +7912,6 @@ pub fn t_StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_79 (packages/json-schema/src/StandardValidators/StandardValidators.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/StandardValidators/StandardValidators.ts:491#StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_79
@@ -9168,7 +7921,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_
 pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_79(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             
             return t_StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_79(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -9198,8 +7951,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Validator_mapToObject (&V, &V) -> R (typed regions)
@@ -9221,8 +7972,8 @@ pub fn t_Validator_mapToObject(bound: &[V], a_0: &V, a_1: &V) -> R {
     let mut v_called_13 = crate::rt::Lv::undef();
     let mut t_obj: Option<std::rc::Rc<R_ValidatormapToObject>> = None;
     let mut g_obj = crate::rt::Lv::undef();
-    t_obj = Some({ let mut r: R_ValidatormapToObject = R_ValidatormapToObject { ..Default::default() }; std::rc::Rc::new(r) });
-    let mut ao_it_port_2 = adapters::for_of_named(&[(method_call(&v_map, &crate::lit!("entries"), &[], false, false, "map.entries")?)], "map.entries")?;
+    t_obj = Some({ let mut r: R_ValidatormapToObject = R_ValidatormapToObject { extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() }; std::rc::Rc::new(r) });
+    let mut ao_it_port_2 = adapters::for_of(&[(method_call(&v_map, &crate::lit!("entries"), &[], false, false, "map.entries")?)], "map.entries")?;
     while let Some(ao_x) = ao_it_port_2.next_value()? {
         crate::rt::put_v(&mut *v_port_5, adapters::loop_port("iterator", &[(ao_x)], "")?);
         crate::rt::put_v(&mut *v_done_6, V::Bool(false));
@@ -9255,8 +8006,6 @@ pub fn t_Validator_mapToObject(bound: &[V], a_0: &V, a_1: &V) -> R {
         continue;
     }
     return Ok((match &t_obj { Some(r) => r.to_v(), None => g_obj.clone() }));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// mapToObject (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:229#mapToObject
@@ -9265,7 +8014,7 @@ pub fn t_Validator_mapToObject(bound: &[V], a_0: &V, a_1: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":["calls a function value"],"changes":[],"reads":["map","valueConverter"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":26,"acts":false,"from":{"obj":[],"called_1":["*","map"],"port_2":["*","map"],"port_3":["*","map"],"item_4":["*","map"],"port_5":["*","map"],"done_6":["*","map"],"part_7":["*","map"],"port_8":["*","map"],"key":["*","map"],"part_9":["*","map"],"port_10":["*","map"],"value":["*","map"],"port_11":["*","map"],"port_12":["*","map"],"called_13":["*","map","valueConverter"],"@answer":[]},"leaves":[]}
 pub fn p_Validator_mapToObject(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_1) = Some(args.get(1).unwrap_or(&V::Undef).clone()) else { break 'typed; };
             return t_Validator_mapToObject(bound, args.get(0).unwrap_or(&V::Undef), &a_1);
         }
@@ -9284,7 +8033,7 @@ pub fn p_Validator_mapToObject(bound: &[V], args: &[V]) -> R {
     let mut v_port_12 = crate::rt::Lv::undef();
     let mut v_called_13 = crate::rt::Lv::undef();
     let mut v_obj = crate::rt::Lv::of(obj(vec![]));
-    let mut ao_it_port_2 = adapters::for_of_named(&[(method_call(v_map, &crate::lit!("entries"), &[], false, false, "map.entries")?)], "map.entries")?;
+    let mut ao_it_port_2 = adapters::for_of(&[(method_call(v_map, &crate::lit!("entries"), &[], false, false, "map.entries")?)], "map.entries")?;
     while let Some(ao_x) = ao_it_port_2.next_value()? {
         crate::rt::put_v(&mut *v_port_5, adapters::loop_port("iterator", &[(ao_x)], "")?);
         crate::rt::put_v(&mut *v_done_6, V::Bool(false));
@@ -9317,8 +8066,6 @@ pub fn p_Validator_mapToObject(bound: &[V], args: &[V]) -> R {
         continue;
     }
     return Ok(v_obj.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Validator_serializeValidatorsArray (&V) -> R (typed regions)
@@ -9329,8 +8076,6 @@ pub fn t_Validator_serializeValidatorsArray(bound: &[V], a_0: &V) -> R {
     let args: &[V] = &ao_typed_args;
     let v_validatorFns = args.get(0).unwrap_or(&V::Undef);
     return Ok(proc_value(p_Validator_serializeValidatorsArray_lambda_83, vec![(*v_validatorFns).clone()], "serializeValidatorsArray2"));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// serializeValidatorsArray (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:240#serializeValidatorsArray
@@ -9340,8 +8085,6 @@ pub fn t_Validator_serializeValidatorsArray(bound: &[V], a_0: &V) -> R {
 pub fn p_Validator_serializeValidatorsArray(bound: &[V], args: &[V]) -> R {
     let v_validatorFns = args.get(0).unwrap_or(&V::Undef);
     return Ok(proc_value(p_Validator_serializeValidatorsArray_lambda_83, vec![(*v_validatorFns).clone()], "serializeValidatorsArray2"));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// getGCD (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
@@ -9365,27 +8108,8 @@ pub fn p_ValidatorPlugin_getGCD(bound: &[V], args: &[V]) -> R {
         }
     }
     return Ok(v_t_4.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_mergeSchemas_lambda_26_lambda_68_lambda_80 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68_lambda_80(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68_lambda_80(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut v_allOf = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut ao_h_subSchema = V::Undef;
-    let v_subSchema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_subSchema) };
-    if matches!(v_allOf, V::Undef) {
-        crate::rt::put_v(&mut v_allOf, (adapters::port("immutable.List", &[], "List")?));
-    }
-    return Ok((adapters::lib_method("immutable.push", &[v_allOf.clone(), v_subSchema.clone()], "allOf.push")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ValidatorPlugin_mergeSchemas_lambda_26_lambda_68_lambda_80 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:202#ValidatorPlugin_mergeSchemas_lambda_26_lambda_68_lambda_80
 /// @p defaults= ["allOf"]
@@ -9401,27 +8125,8 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_68_lambda_80(bound: &[V],
         crate::rt::put_v(&mut v_allOf, (adapters::port("immutable.List", &[], "List")?));
     }
     return Ok((adapters::lib_method("immutable.push", &[v_allOf.clone(), v_subSchema.clone()], "allOf.push")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ValidatorPlugin_mergeSchemas_lambda_26_lambda_69_lambda_81 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69_lambda_81(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69_lambda_81(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut v_allOf = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
-    let mut ao_h_subSchema = V::Undef;
-    let v_subSchema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_subSchema) };
-    if matches!(v_allOf, V::Undef) {
-        crate::rt::put_v(&mut v_allOf, (adapters::port("immutable.List", &[], "List")?));
-    }
-    return Ok((adapters::lib_method("immutable.push", &[v_allOf.clone(), v_subSchema.clone()], "allOf.push")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ValidatorPlugin_mergeSchemas_lambda_26_lambda_69_lambda_81 (packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/ValidatorPlugin/ValidatorPlugin.ts:222#ValidatorPlugin_mergeSchemas_lambda_26_lambda_69_lambda_81
 /// @p defaults= ["allOf"]
@@ -9437,38 +8142,8 @@ pub fn p_ValidatorPlugin_mergeSchemas_lambda_26_lambda_69_lambda_81(bound: &[V],
         crate::rt::put_v(&mut v_allOf, (adapters::port("immutable.List", &[], "List")?));
     }
     return Ok((adapters::lib_method("immutable.push", &[v_allOf.clone(), v_subSchema.clone()], "allOf.push")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of Validator_serializeValidatorsArray_lambda_83 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_Validator_serializeValidatorsArray_lambda_83(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_Validator_serializeValidatorsArray_lambda_83(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_validators: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_validatorFns = V::Undef;
-    let v_validatorFns: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_validatorFns) };
-    let mut v_acc_2 = crate::rt::Lv::undef();
-    let mut v_i_1 = crate::rt::Lv::undef();
-    let mut v_v = crate::rt::Lv::undef();
-    if (!(kind_is(&v_validators, "list")) && !(kind_is(&property(&v_validators, &crate::lit!("map"))?, "function"))) {
-        return Err((adapters::port("js.new.TypeError", &[crate::lit!("validators.map is not a function")], "validators.map")?));
-    } else {
-        crate::rt::put_v(&mut *v_acc_2, arr(vec![]));
-        crate::rt::put_v(&mut *v_i_1, n(1.0_f64));
-        while truthy(&compare("le", &*v_i_1, &count(&coalesce(&v_validators, &arr(vec![])))?)?) {
-            crate::rt::put_v(&mut *v_v, at(&v_validators, &*v_i_1)?);
-            append_in_place(&mut *v_acc_2, &[add(&add(&crate::lit!("[Validator Function "), &string_of(&(method_call(&v_validatorFns, &crate::lit!("indexOf"), &[v_v.clone()], false, false, "validatorFns.indexOf")?))?)?, &crate::lit!("]"))?])?;
-            *v_i_1 = add(&*v_i_1, &n(1.0_f64))?;
-        }
-        return Ok(v_acc_2.clone());
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// Validator_serializeValidatorsArray_lambda_83 (packages/json-schema/src/Validator/Validator.ts)
 /// @origin @ui-schema/json-schema@0.5.0-alpha.3/Validator/Validator.ts:241#Validator_serializeValidatorsArray_lambda_83
 /// @construct
@@ -9495,8 +8170,6 @@ pub fn p_Validator_serializeValidatorsArray_lambda_83(bound: &[V], args: &[V]) -
         }
         return Ok(v_acc_2.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// every process by its model id, with its parameter names
@@ -9659,6 +8332,14 @@ pub fn react_error_handler(id: &str) -> Option<ProcFn> {
     }
 }
 
+/// the keys of its one parameter a process's answer can depend on, where a key it reads never matters: (true, keys)
+/// these keys only, (false, keys) every key but these
+pub static PARAM_KEYS: &[(ProcFn, bool, &[&str])] = &[
+
+];
+/// the row of PARAM_KEYS for a process, by its code's address
+pub fn param_keys(f: usize) -> Option<(bool, &'static [&'static str])> { PARAM_KEYS.iter().find(|(p, _, _)| *p as usize == f).map(|(_, only, keys)| (*only, *keys)) }
+
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live
 pub const LIVE_OBJECTS: bool = false;
@@ -9693,7 +8374,7 @@ pub fn library_class(port: &str) -> Option<(&'static str, &str)> {
 }
 
 // <variant w2: closed copy of 65 functions, taken by p_Validator_Validator when given its own constant>
-fn known_entries__w2() -> &'static [(usize, u32, usize)] { static T: std::sync::OnceLock<Vec<(usize, u32, usize)>> = std::sync::OnceLock::new(); T.get_or_init(|| crate::rt::entry_table(vec![(p_StandardValidators_standardValidators_value_lambda_4 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_4__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_5 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_5__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_6 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_6__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_7 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_7__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_8 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_8__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_9 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_9__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_10 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_10__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_11 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_11__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_12 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_12__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_13 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_13__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_14 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_14__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_15 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_15__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_16 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_16__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_17 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_17__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_18 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_18__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_19 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_19__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_20 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_20__w2 as usize), (p_Validator_Validator_lambda_23 as usize, 1490883188, t_Validator_Validator_lambda_23__w2 as usize), (p_ArrayValidator_arrayItemsValidator_value_lambda_28 as usize, 3765464842, t_ArrayValidator_arrayItemsValidator_value_lambda_28__w2 as usize), (p_ArrayValidator_arrayContainsValidator_value_lambda_29 as usize, 3765464842, t_ArrayValidator_arrayContainsValidator_value_lambda_29__w2 as usize), (p_ArrayValidator_arrayUniqueValidator_value_lambda_30 as usize, 3765464842, t_ArrayValidator_arrayUniqueValidator_value_lambda_30__w2 as usize), (p_ObjectValidator_objectValidator_value_lambda_36 as usize, 3765464842, t_ObjectValidator_objectValidator_value_lambda_36__w2 as usize), (p_OneOfValidator_oneOfValidator_value_lambda_38 as usize, 3765464842, t_OneOfValidator_oneOfValidator_value_lambda_38__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_16_lambda_65 as usize, 2610088181, t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize), (p_ArrayValidator_findDuplicates_lambda_72 as usize, 2610088181, t_ArrayValidator_findDuplicates_lambda_72__w2 as usize)])) }
+fn known_entries__w2() -> &'static [(usize, u32, usize)] { static T: std::sync::OnceLock<Vec<(usize, u32, usize)>> = std::sync::OnceLock::new(); T.get_or_init(|| crate::rt::entry_table(vec![(p_StandardValidators_standardValidators_value_lambda_4 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_4__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_5 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_5__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_6 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_6__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_7 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_7__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_8 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_8__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_9 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_9__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_10 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_10__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_11 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_11__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_12 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_12__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_13 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_13__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_14 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_14__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_15 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_15__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_16 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_16__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_17 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_17__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_18 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_18__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_19 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_19__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_20 as usize, 3765464842, t_StandardValidators_standardValidators_value_lambda_20__w2 as usize), (p_Validator_Validator_lambda_23 as usize, 1490883188, t_Validator_Validator_lambda_23__w2 as usize), (p_ArrayValidator_arrayItemsValidator_value_lambda_28 as usize, 3765464842, t_ArrayValidator_arrayItemsValidator_value_lambda_28__w2 as usize), (p_ArrayValidator_arrayContainsValidator_value_lambda_29 as usize, 3765464842, t_ArrayValidator_arrayContainsValidator_value_lambda_29__w2 as usize), (p_ArrayValidator_arrayUniqueValidator_value_lambda_30 as usize, 3765464842, t_ArrayValidator_arrayUniqueValidator_value_lambda_30__w2 as usize), (p_ObjectValidator_objectValidator_value_lambda_36 as usize, 3765464842, t_ObjectValidator_objectValidator_value_lambda_36__w2 as usize), (p_OneOfValidator_oneOfValidator_value_lambda_38 as usize, 3765464842, t_OneOfValidator_oneOfValidator_value_lambda_38__w2 as usize), (p_StandardValidators_standardValidators_value_lambda_16_lambda_65 as usize, 2590418189, t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize), (p_ArrayValidator_findDuplicates_lambda_72 as usize, 2590418189, t_ArrayValidator_findDuplicates_lambda_72__w2 as usize)])) }
 // typed record R_ValidatorValidator_ValidateValueValidate__w2 {
 /// the library's own record ValidatorValidator_ValidateValueValidate (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
@@ -10631,41 +9312,35 @@ impl crate::rt::ReuseArg for R_OneOfValidatorvalidateOneOf_ErrorCount__w2 {
     fn member(&self, key: &str) -> V { self.get_dyn(key) }
 }
 // typed record R_OneOfValidatorvalidateOneOf_ErrorCount__w2 }
-// typed record R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
-/// the library's own record ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation (typed regions): declared keys as fields, the rest in extra
+// typed record R_ValidatorValidator_ContextOutput__w2 {
+/// the library's own record ValidatorValidator_ContextOutput (typed regions): declared keys as fields, the rest in extra
 #[derive(Clone)]
 // C layout: a crate that declares the same record gets the same layout, so a typed call across crates (one fn pointer
 // read as another of the same shape) reads the fields where the callee wrote them
 #[repr(C)]
-pub struct R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
-    pub f_error: Option<V>,
-    pub f_keywordLocation: Option<V>,
-    pub f_instanceLocation: Option<V>,
+pub struct R_ValidatorValidator_ContextOutput__w2 {
     pub f_context: Option<V>,
     pub f_output: Option<V>,
     pub extra: Vec<(std::rc::Rc<str>, V)>,
-    /// the keys in the order they were set: a declared key by its place (below 5), an extra key by 5 + its place
+    /// the keys in the order they were set: a declared key by its place (below 2), an extra key by 2 + its place
     pub order: std::rc::Rc<[u16]>,
     /// the plain object this record answers as, made the first time something general asks for it (a record is never
     /// changed after it is made and its identity is never seen, so one object serves every asker)
     pub view: std::cell::OnceCell<V>,
 }
-impl Default for R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
+impl Default for R_ValidatorValidator_ContextOutput__w2 {
     // (the empty key order is one shared list: a record made empty allocates nothing for it)
-    fn default() -> Self { R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 { f_error: None, f_keywordLocation: None, f_instanceLocation: None, f_context: None, f_output: None, extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() } }
+    fn default() -> Self { R_ValidatorValidator_ContextOutput__w2 { f_context: None, f_output: None, extra: Vec::new(), order: crate::rt::order_empty(), view: Default::default() } }
 }
-impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
-    pub const KEYS: [&'static str; 5] = ["error", "keywordLocation", "instanceLocation", "context", "output"];
+impl R_ValidatorValidator_ContextOutput__w2 {
+    pub const KEYS: [&'static str; 2] = ["context", "output"];
     /// a fresh view of this record holds its parts once more than the record does, and nothing else holds them through
     /// it: false when a field holds another record, whose own view (kept in that record) the caller may still reach
     pub const LENDS: bool = true;
     fn field_v(&self, i: usize) -> Option<V> {
         match i {
-            0 => self.f_error.as_ref().map(|x| (*x).clone()),
-            1 => self.f_keywordLocation.as_ref().map(|x| (*x).clone()),
-            2 => self.f_instanceLocation.as_ref().map(|x| (*x).clone()),
-            3 => self.f_context.as_ref().map(|x| (*x).clone()),
-            4 => self.f_output.as_ref().map(|x| (*x).clone()),
+            0 => self.f_context.as_ref().map(|x| (*x).clone()),
+            1 => self.f_output.as_ref().map(|x| (*x).clone()),
             _ => None,
         }
     }
@@ -10676,9 +9351,6 @@ impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
     }
     /// answer reuse (rt::RecordWays): the fields holding a general value, with their keys
     pub fn reuse_lists(&self, each: &mut dyn FnMut(&str, &V)) {
-        if let Some(x) = &self.f_error { each("error", x); }
-        if let Some(x) = &self.f_keywordLocation { each("keywordLocation", x); }
-        if let Some(x) = &self.f_instanceLocation { each("instanceLocation", x); }
         if let Some(x) = &self.f_context { each("context", x); }
         if let Some(x) = &self.f_output { each("output", x); }
         for (k, x) in &self.extra { each(k, x); }
@@ -10686,10 +9358,7 @@ impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
     /// answer reuse: a new record like this one, each general value through `each` (keyed at this level only when
     /// `top`), nested records copied the same way; None when a value isn't copied
     pub fn reuse_fresh(&self, top: bool, each: &mut dyn FnMut(Option<&str>, &V) -> Option<V>) -> Option<std::rc::Rc<Self>> {
-        Some(std::rc::Rc::new(R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
-            f_error: match &self.f_error { Some(x) => Some(each(if top { Some("error") } else { None }, x)?), None => None },
-            f_keywordLocation: match &self.f_keywordLocation { Some(x) => Some(each(if top { Some("keywordLocation") } else { None }, x)?), None => None },
-            f_instanceLocation: match &self.f_instanceLocation { Some(x) => Some(each(if top { Some("instanceLocation") } else { None }, x)?), None => None },
+        Some(std::rc::Rc::new(R_ValidatorValidator_ContextOutput__w2 {
             f_context: match &self.f_context { Some(x) => Some(each(if top { Some("context") } else { None }, x)?), None => None },
             f_output: match &self.f_output { Some(x) => Some(each(if top { Some("output") } else { None }, x)?), None => None },
             extra: self.extra.iter().map(|(k, x)| Some((k.clone(), each(if top { Some(k) } else { None }, x)?))).collect::<Option<Vec<_>>>()?,
@@ -10701,7 +9370,7 @@ impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
     pub fn set_extra(&mut self, k: &str, v: V) {
         if let Some(i) = self.extra.iter().position(|(x, _)| &**x == k) { self.extra[i].1 = v; return; }
         self.extra.push((crate::rt::key_text(k), v));
-        self.order = crate::rt::order_add(&self.order, &[(5 + self.extra.len() - 1) as u16]);
+        self.order = crate::rt::order_add(&self.order, &[(2 + self.extra.len() - 1) as u16]);
     }
     /// the record as a plain object, its keys in the order they were set (a new object each time: the model proved
     /// its identity is never seen)
@@ -10729,8 +9398,8 @@ impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
         let mut kv: Vec<(std::rc::Rc<str>, V)> = Vec::with_capacity(self.order.len());
         for &c in self.order.iter() {
             let c = c as usize;
-            if c < 5 { if let Some(v) = self.field_v(c) { kv.push((crate::rt::lit_key(Self::KEYS[c]), v)); } }
-            else if let Some((k, v)) = self.extra.get(c - 5) { kv.push((k.clone(), v.clone())); }
+            if c < 2 { if let Some(v) = self.field_v(c) { kv.push((crate::rt::lit_key(Self::KEYS[c]), v)); } }
+            else if let Some((k, v)) = self.extra.get(c - 2) { kv.push((k.clone(), v.clone())); }
         }
         crate::rt::obj_of(kv)
     }
@@ -10750,11 +9419,8 @@ impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
         if let Some((codes, ord)) = known {
             for (&c, x) in codes.iter().zip(&o.vals) {
                 match c {
-                    0 => { r.f_error = Some(x.clone()); }
-                    1 => { r.f_keywordLocation = Some(x.clone()); }
-                    2 => { r.f_instanceLocation = Some(x.clone()); }
-                    3 => { r.f_context = Some(x.clone()); }
-                    4 => { r.f_output = Some(x.clone()); }
+                    0 => { r.f_context = Some(x.clone()); }
+                    1 => { r.f_output = Some(x.clone()); }
                     _ => {}
                 }
             }
@@ -10766,12 +9432,9 @@ impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
         let mut order: Vec<u16> = Vec::with_capacity(o.keys.len());
         for (k, x) in o.keys.iter().zip(&o.vals) {
             match Self::KEYS.iter().position(|y| *y == &**k) {
-                Some(0) => { r.f_error = Some(x.clone()); order.push(0); }
-                Some(1) => { r.f_keywordLocation = Some(x.clone()); order.push(1); }
-                Some(2) => { r.f_instanceLocation = Some(x.clone()); order.push(2); }
-                Some(3) => { r.f_context = Some(x.clone()); order.push(3); }
-                Some(4) => { r.f_output = Some(x.clone()); order.push(4); }
-                _ => { r.extra.push((k.clone(), x.clone())); order.push((5 + r.extra.len() - 1) as u16); }
+                Some(0) => { r.f_context = Some(x.clone()); order.push(0); }
+                Some(1) => { r.f_output = Some(x.clone()); order.push(1); }
+                _ => { r.extra.push((k.clone(), x.clone())); order.push((2 + r.extra.len() - 1) as u16); }
             }
         }
         r.order = crate::rt::order_shared(order);
@@ -10782,16 +9445,13 @@ impl R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
 }
 /// answer reuse reads the record in place when it is lent to a call (no view made; a location field as its parent and
 /// keys): its fields in the order the view lists them
-impl crate::rt::ReuseArg for R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 {
+impl crate::rt::ReuseArg for R_ValidatorValidator_ContextOutput__w2 {
     fn fields(&self, each: &mut dyn FnMut(crate::rt::Key<'_>, crate::rt::Field<'_>) -> bool) -> bool {
         for &c in self.order.iter() {
             let ok = match c as usize {
-                0 => match &self.f_error { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[0]), x.into()), None => true },
-                1 => match &self.f_keywordLocation { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[1]), x.into()), None => true },
-                2 => match &self.f_instanceLocation { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[2]), x.into()), None => true },
-                3 => match &self.f_context { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[3]), x.into()), None => true },
-                4 => match &self.f_output { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[4]), x.into()), None => true },
-                c => match self.extra.get(c - 5) { Some((k, x)) => each(crate::rt::Key::Rc(k), crate::rt::Field::V(x)), None => true },
+                0 => match &self.f_context { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[0]), x.into()), None => true },
+                1 => match &self.f_output { Some(x) => each(crate::rt::Key::Lit(Self::KEYS[1]), x.into()), None => true },
+                c => match self.extra.get(c - 2) { Some((k, x)) => each(crate::rt::Key::Rc(k), crate::rt::Field::V(x)), None => true },
             };
             if !ok { return false; }
         }
@@ -10799,7 +9459,7 @@ impl crate::rt::ReuseArg for R_ArrayValidatorvalidateContains_ErrorKeywordLocati
     }
     fn member(&self, key: &str) -> V { self.get_dyn(key) }
 }
-// typed record R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 }
+// typed record R_ValidatorValidator_ContextOutput__w2 }
 pub fn p_getValueType_getValueType__w2(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let mut v_t_4 = crate::rt::Lv::undef();
@@ -10821,45 +9481,39 @@ pub fn p_getValueType_getValueType__w2(bound: &[V], args: &[V]) -> R {
                 return Ok((if (kind_is(v_value, "list")) { crate::lit!("array") } else { crate::lit!("object") }));
             } else {
                 crate::rt::put_v(&mut *v_type, type_of(v_value));
-                crate::rt::put_v(&mut *v_left_6, v_type.clone());
-                if truthy(&has_property(&(p_getValueType_jsonTypes_value__w2(&[], &[])?), &*v_left_6)?) {
-                    return Ok(member(&(p_getValueType_jsonTypes_value__w2(&[], &[])?), &*v_type)?);
+                crate::rt::put_v(&mut *v_left_6, std::mem::take(&mut *v_type));
+                if truthy(&(match type_word(v_value) { "string" => V::Bool(true), "number" => V::Bool(true), "boolean" => V::Bool(true), _ => V::Bool(false) })) {
+                    return Ok((match type_word(v_value) { "string" => crate::lit!("string"), "number" => crate::lit!("number"), "boolean" => crate::lit!("boolean"), _ => V::Undef }));
                 } else {
                     return Ok(V::Undef);
                 }
             }
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_Validator_makeParams__w2(bound: &[V], args: &[V]) -> R {
     return Ok(obj_lit(vec![("instanceLocation", arr(vec![])), ("keywordLocation", arr(vec![]))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_Validator_Validator__w2(bound: &[V], a_0: &V) -> Result<std::rc::Rc<R_ValidatorValidator_ValidateValueValidate__w2>, V> {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_Validator_Validator__w2(bound, a_0)); }
-    let v_validators: &V = a_0;
+    let mut v_validators = a_0.clone();
     let mut v_scope_1 = crate::rt::Lv::of(obj(vec![]));
-    let mut v_register = crate::rt::Lv::of(((if crate::rt::TRACE.with(|t| t.get()) { traced("Validator_createRegister", &[v_validators.clone()], p_Validator_createRegister) } else { t_Validator_createRegister(&[], &v_validators) })?));
+    let mut v_register = crate::rt::Lv::of(((if crate::rt::tracing() { traced("Validator_createRegister", &[v_validators.clone()], p_Validator_createRegister) } else { t_Validator_createRegister(&[], &v_validators) })?));
     let _ = put(&*v_scope_1, &crate::lit!("validate"), crate::rt::with_typed(proc_value(p_Validator_Validator_lambda_23__w2, vec![v_register.clone(), v_validators.clone(), v_scope_1.clone()], "validate"), 1490883188, t_Validator_Validator_lambda_23__w2 as usize)).map(|_| V::Null)?;
     let _ = put(&*v_scope_1, &crate::lit!("validateValue"), proc_value(p_Validator_Validator_lambda_24, vec![v_scope_1.clone()], "validateValue")).map(|_| V::Null)?;
     let mut v_obj_3 = crate::rt::Lv::of(member_lit(&*v_scope_1, "validateValue")?);
     let _ = put(&*v_obj_3, &crate::lit!("errors"), arr(vec![])).map(|_| V::Null)?;
     let mut v_obj_4 = crate::rt::Lv::of(member_lit(&*v_scope_1, "validateValue")?);
     let _ = put(&*v_obj_4, &crate::lit!("annotations"), arr(vec![])).map(|_| V::Null)?;
-    return Ok({ let s0 = member_lit(&*v_scope_1, "validateValue")?; let s1 = member_lit(&*v_scope_1, "validate")?; let mut r: R_ValidatorValidator_ValidateValueValidate__w2 = R_ValidatorValidator_ValidateValueValidate__w2 { f_validateValue: Some(s0), f_validate: Some(s1), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1]), ..Default::default() }; std::rc::Rc::new(r) });
-    #[allow(unreachable_code)]
-    Err(error("TypeError", "the typed answer of Validator_Validator is not its record"))
+    return Ok({ let s0 = member_lit(&*v_scope_1, "validateValue")?; let s1 = member_lit(&*v_scope_1, "validate")?; let mut r: R_ValidatorValidator_ValidateValueValidate__w2 = R_ValidatorValidator_ValidateValueValidate__w2 { f_validateValue: Some(s0), f_validate: Some(s1), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1]), view: Default::default() }; std::rc::Rc::new(r) });
 }
 
 pub fn p_Validator_Validator__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_0) = Some(args.get(0).unwrap_or(&V::Undef).clone()) else { break 'typed; };
             return t_Validator_Validator__w2(bound, &a_0).map(|x| x.to_v());
         }
@@ -10874,8 +9528,6 @@ pub fn p_Validator_Validator__w2(bound: &[V], args: &[V]) -> R {
     let mut v_obj_4 = crate::rt::Lv::of(member_lit(&*v_scope_1, "validateValue")?);
     let _ = put(&*v_obj_4, &crate::lit!("annotations"), arr(vec![])).map(|_| V::Null)?;
     return Ok(obj_lit(vec![("validateValue", member_lit(&*v_scope_1, "validateValue")?), ("validate", member_lit(&*v_scope_1, "validate")?)]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -10931,13 +9583,11 @@ pub fn t_ArrayValidator_validateUniqueItems__w2(bound: &[V], a_0: &V, a_1: &V, a
             return Ok(V::Bool(strict_eq(&length_of(&*v_duplicates), &n(0.0_f64))));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_validateUniqueItems__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_validateUniqueItems__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -10989,8 +9639,6 @@ pub fn p_ArrayValidator_validateUniqueItems__w2(bound: &[V], args: &[V]) -> R {
             return Ok(V::Bool(strict_eq(&length_of(&*v_duplicates), &n(0.0_f64))));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -11014,7 +9662,7 @@ pub fn t_ArrayValidator_validateItemsAgainstSchema__w2(bound: &[V], a_0: &V, a_1
         crate::rt::put_v(&mut *v_val, ao_x);
         crate::rt::put_v(&mut *v_port_4, adapters::spread_src(&[(match &t_params { Some(r) => r.f_instanceLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "instanceLocation")? }})], "params.instanceLocation")?);
         crate::rt::put_v(&mut *v_made_5, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-        { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_schemaToValidate.clone(); let ao_a1: V = v_val.clone(); let ao_s2_0: V = concat_then(&[v_port_4.clone()], [v_i.clone()]); let ao_s2_1: V = v_i.clone(); let ao_s2_2: V = v_made_5.clone(); let ao_s2_3: V = obj(vec![]); let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_instanceLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[1]); } ao_r.f_instanceLocation = Some(ao_s2_0); if ao_r.f_instanceKey.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[2]); } ao_r.f_instanceKey = Some(ao_s2_1); if ao_r.f_output.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[4]); } ao_r.f_output = Some(ao_s2_2); if ao_r.f_context.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[3]); } ao_r.f_context = Some(ao_s2_3); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_3 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_schemaToValidate.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("instanceLocation", concat_then(&[v_port_4.clone()], [v_i.clone()])), ("instanceKey", v_i.clone()), ("output", v_made_5.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_3 = Some(r); } None => { std::hint::cold_path(); { t_called_3 = None; *g_called_3 = x; } } } } } }
+        { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_schemaToValidate.clone(); let ao_a1: V = v_val.clone(); let ao_s2_0: V = concat_then(&[v_port_4.clone()], [v_i.clone()]); let ao_s2_1: V = v_i.clone(); let ao_s2_2: V = v_made_5.clone(); let ao_s2_3: V = obj(vec![]); let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_instanceLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[1]); } if ao_p.f_instanceKey.is_none() { ao_o = crate::rt::order_add(&ao_o, &[2]); } if ao_p.f_output.is_none() { ao_o = crate::rt::order_add(&ao_o, &[4]); } if ao_p.f_context.is_none() { ao_o = crate::rt::order_add(&ao_o, &[3]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: Some(ao_s2_0), f_instanceKey: Some(ao_s2_1), f_context: Some(ao_s2_3), f_output: Some(ao_s2_2), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_3 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_schemaToValidate.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("instanceLocation", concat_then(&[v_port_4.clone()], [v_i.clone()])), ("instanceKey", v_i.clone()), ("output", v_made_5.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_3 = Some(r); } None => { std::hint::cold_path(); { t_called_3 = None; *g_called_3 = x; } } } } } }
         t_result = t_called_3.clone(); *g_result = g_called_3.clone();
         if (truthy(&(match &t_result { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_result, "valid")? }}))) {
             *v_found = increment(&to_numeric(&*v_found)?)?;
@@ -11022,14 +9670,12 @@ pub fn t_ArrayValidator_validateItemsAgainstSchema__w2(bound: &[V], a_0: &V, a_1
         *v_i = increment(&to_numeric(&*v_i)?)?;
         continue;
     }
-    return Ok({ let s0 = v_found.clone(); let mut r: R_ArrayValidatorvalidateItemsAgainstSchema_Found__w2 = R_ArrayValidatorvalidateItemsAgainstSchema_Found__w2 { f_found: Some(s0), order: crate::rt::order_add(&crate::rt::order_empty(), &[0]), ..Default::default() }; std::rc::Rc::new(r) });
-    #[allow(unreachable_code)]
-    Err(error("TypeError", "the typed answer of ArrayValidator_validateItemsAgainstSchema is not its record"))
+    return Ok({ let s0 = v_found.clone(); let mut r: R_ArrayValidatorvalidateItemsAgainstSchema_Found__w2 = R_ArrayValidatorvalidateItemsAgainstSchema_Found__w2 { f_found: Some(s0), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0]), view: Default::default() }; std::rc::Rc::new(r) });
 }
 
 pub fn p_ArrayValidator_validateItemsAgainstSchema__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_validateItemsAgainstSchema__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2).map(|x| x.to_v());
         }
@@ -11057,8 +9703,6 @@ pub fn p_ArrayValidator_validateItemsAgainstSchema__w2(bound: &[V], args: &[V]) 
         continue;
     }
     return Ok(obj_lit(vec![("found", v_found.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -11116,7 +9760,7 @@ pub fn t_ArrayValidator_validateItems__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &s
                     crate::rt::put_v(&mut *v_t_22, concat_then(&[v_port_21.clone()], [v_keyword.clone()]));
                 }
                 crate::rt::put_v(&mut *v_port_23, adapters::spread_src(&[(match &t_params { Some(r) => r.f_instanceLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "instanceLocation")? }})], "params.instanceLocation")?);
-                { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_itemSchema.clone(); let ao_a1: V = v_val.clone(); let ao_s2_0: V = v_t_22.clone(); let ao_s2_1: V = concat_then(&[v_port_23.clone()], [v_i.clone()]); let ao_s2_2: V = v_i.clone(); let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_instanceLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[1]); } ao_r.f_instanceLocation = Some(ao_s2_1); if ao_r.f_instanceKey.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[2]); } ao_r.f_instanceKey = Some(ao_s2_2); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; crate::rt::put_v(&mut *v_called_17, ao_x.to_v()); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); crate::rt::put_v(&mut *v_called_17, method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate")?); } }
+                { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_itemSchema.clone(); let ao_a1: V = v_val.clone(); let ao_s2_0: V = v_t_22.clone(); let ao_s2_1: V = concat_then(&[v_port_23.clone()], [v_i.clone()]); let ao_s2_2: V = v_i.clone(); let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_instanceLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[1]); } if ao_p.f_instanceKey.is_none() { ao_o = crate::rt::order_add(&ao_o, &[2]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: Some(ao_s2_1), f_instanceKey: Some(ao_s2_2), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; crate::rt::put_v(&mut *v_called_17, ao_x.to_v()); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); crate::rt::put_v(&mut *v_called_17, method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate")?); } }
             }
             *v_i = increment(&to_numeric(&*v_i)?)?;
             continue;
@@ -11155,19 +9799,17 @@ pub fn t_ArrayValidator_validateItems__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &s
                 crate::rt::put_v(&mut *v_t_22, concat_then(&[v_port_21.clone()], [v_keyword.clone()]));
             }
             crate::rt::put_v(&mut *v_port_23, adapters::spread_src(&[(match &t_params { Some(r) => r.f_instanceLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "instanceLocation")? }})], "params.instanceLocation")?);
-            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_itemSchema.clone(); let ao_a1: V = v_val.clone(); let ao_s2_0: V = v_t_22.clone(); let ao_s2_1: V = concat_then(&[v_port_23.clone()], [v_i.clone()]); let ao_s2_2: V = v_i.clone(); let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_instanceLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[1]); } ao_r.f_instanceLocation = Some(ao_s2_1); if ao_r.f_instanceKey.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[2]); } ao_r.f_instanceKey = Some(ao_s2_2); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; crate::rt::put_v(&mut *v_called_17, ao_x.to_v()); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); crate::rt::put_v(&mut *v_called_17, method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate")?); } }
+            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_itemSchema.clone(); let ao_a1: V = v_val.clone(); let ao_s2_0: V = v_t_22.clone(); let ao_s2_1: V = concat_then(&[v_port_23.clone()], [v_i.clone()]); let ao_s2_2: V = v_i.clone(); let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_instanceLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[1]); } if ao_p.f_instanceKey.is_none() { ao_o = crate::rt::order_add(&ao_o, &[2]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: Some(ao_s2_1), f_instanceKey: Some(ao_s2_2), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; crate::rt::put_v(&mut *v_called_17, ao_x.to_v()); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); crate::rt::put_v(&mut *v_called_17, method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_itemSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", v_t_22.clone()), ("instanceLocation", concat_then(&[v_port_23.clone()], [v_i.clone()])), ("instanceKey", v_i.clone())])?], false, false, "params.validate")?); } }
         }
         *v_i = increment(&to_numeric(&*v_i)?)?;
         continue;
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_validateItems__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_validateItems__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -11267,8 +9909,6 @@ pub fn p_ArrayValidator_validateItems__w2(bound: &[V], args: &[V]) -> R {
         continue;
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -11336,13 +9976,11 @@ pub fn t_ArrayValidator_validateContains__w2(bound: &[V], a_0: &V, a_1: &V, a_2:
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_validateContains__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_validateContains__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -11407,8 +10045,6 @@ pub fn p_ArrayValidator_validateContains__w2(bound: &[V], args: &[V]) -> R {
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_MinMaxValidatorArray_validateMinMaxArray__w2(bound: &[V], args: &[V]) -> R {
@@ -11455,8 +10091,6 @@ pub fn p_MinMaxValidatorArray_validateMinMaxArray__w2(bound: &[V], args: &[V]) -
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_MinMaxValidatorNumber_validateMinMaxNumber__w2(bound: &[V], args: &[V]) -> R {
@@ -11479,10 +10113,10 @@ pub fn p_MinMaxValidatorNumber_validateMinMaxNumber__w2(bound: &[V], args: &[V])
     let mut v_called_11 = crate::rt::Lv::undef();
     let mut v_called_12 = crate::rt::Lv::undef();
     {
-        crate::rt::put_v(&mut *v_minimum, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("minimum")], false, false, "schema.get")?));
-        crate::rt::put_v(&mut *v_exclusiveMinimum, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("exclusiveMinimum")], false, false, "schema.get")?));
-        crate::rt::put_v(&mut *v_maximum, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("maximum")], false, false, "schema.get")?));
-        crate::rt::put_v(&mut *v_exclusiveMaximum, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("exclusiveMaximum")], false, false, "schema.get")?));
+        crate::rt::put_v(&mut *v_minimum, (adapters::written_key(false, v_schema, crate::slot!("minimum"), &crate::lit!("minimum"), "schema.get")?));
+        crate::rt::put_v(&mut *v_exclusiveMinimum, (adapters::written_key(false, v_schema, crate::slot!("exclusiveMinimum"), &crate::lit!("exclusiveMinimum"), "schema.get")?));
+        crate::rt::put_v(&mut *v_maximum, (adapters::written_key(false, v_schema, crate::slot!("maximum"), &crate::lit!("maximum"), "schema.get")?));
+        crate::rt::put_v(&mut *v_exclusiveMaximum, (adapters::written_key(false, v_schema, crate::slot!("exclusiveMaximum"), &crate::lit!("exclusiveMaximum"), "schema.get")?));
         if (type_is(v_value, "number")) {
             if (type_is(&*v_minimum, "number")) {
                 if (type_is(&*v_exclusiveMinimum, "boolean")) {
@@ -11519,8 +10153,6 @@ pub fn p_MinMaxValidatorNumber_validateMinMaxNumber__w2(bound: &[V], args: &[V])
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_MinMaxValidatorString_validateMinMaxString__w2(bound: &[V], args: &[V]) -> R {
@@ -11536,8 +10168,8 @@ pub fn p_MinMaxValidatorString_validateMinMaxString__w2(bound: &[V], args: &[V])
     let mut v_called_4 = crate::rt::Lv::undef();
     {
         if (type_is(v_value, "string")) {
-            crate::rt::put_v(&mut *v_minLength, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("minLength")], false, false, "schema.get")?));
-            crate::rt::put_v(&mut *v_maxLength, (method_call(v_schema, &crate::lit!("get"), &[crate::lit!("maxLength")], false, false, "schema.get")?));
+            crate::rt::put_v(&mut *v_minLength, (adapters::written_key(false, v_schema, crate::slot!("minLength"), &crate::lit!("minLength"), "schema.get")?));
+            crate::rt::put_v(&mut *v_maxLength, (adapters::written_key(false, v_schema, crate::slot!("maxLength"), &crate::lit!("maxLength"), "schema.get")?));
             if ((truthy(&*v_minLength)) && truthy(&(match (&*v_minLength,) { (V::Num(scalar_0),) => V::Bool(((*scalar_0) > 0.0_f64)), _ => compare("gt", &*v_minLength, &n(0.0_f64))? }))) {
                 if truthy(&compare("lt", &member_lit(v_value, "length")?, &*v_minLength)?) {
                     crate::rt::put_v(&mut *v_called_3, method_call(v_output, &crate::lit!("addError"), &[obj_lit(vec![("error", crate::lit!("min-length")), ("context", obj_lit(vec![("min", v_minLength.clone())]))])], false, false, "output.addError")?);
@@ -11551,8 +10183,6 @@ pub fn p_MinMaxValidatorString_validateMinMaxString__w2(bound: &[V], args: &[V])
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_MinMaxValidatorObject_validateMinMaxObject__w2(bound: &[V], args: &[V]) -> R {
@@ -11609,8 +10239,6 @@ pub fn p_MinMaxValidatorObject_validateMinMaxObject__w2(bound: &[V], args: &[V])
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_MultipleOfValidator_validateMultipleOf__w2(bound: &[V], args: &[V]) -> R {
@@ -11640,15 +10268,13 @@ pub fn p_MultipleOfValidator_validateMultipleOf__w2(bound: &[V], args: &[V]) -> 
     } else {
         return Ok(V::Bool(true));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_ObjectValidator_validateObject__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ObjectValidator_validateObject__w2(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
-    let v_value: &V = a_1;
+    let mut v_schema = a_0.clone();
+    let mut v_value = a_1.clone();
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_t_3 = crate::rt::Lv::undef();
@@ -11739,13 +10365,11 @@ pub fn t_ObjectValidator_validateObject__w2(bound: &[V], a_0: &V, a_1: &V, a_2: 
         crate::rt::put_v(&mut *v_opt_36, (adapters::walk_direct("immutable.forEach", &v_properties.clone(), p_ObjectValidator_validateObject_lambda_35__w2, &[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], &[], "properties?.forEach")?));
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ObjectValidator_validateObject__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ObjectValidator_validateObject__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -11841,8 +10465,6 @@ pub fn p_ObjectValidator_validateObject__w2(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_opt_36, (adapters::walk_direct("immutable.forEach", &v_properties.clone(), p_ObjectValidator_validateObject_lambda_35__w2, &[(*v_params).clone()], &[], "properties?.forEach")?));
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -11876,7 +10498,7 @@ pub fn t_OneOfValidator_validateOneOf__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &s
             crate::rt::put_v(&mut *v_schema, at(&*v_port_3, &*v_i_4)?);
             crate::rt::put_v(&mut *v_port_6, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
             crate::rt::put_v(&mut *v_made_7, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_schema.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")]); let ao_s2_1: V = v_made_7.clone(); let ao_s2_2: V = obj(vec![]); let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_output.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[4]); } ao_r.f_output = Some(ao_s2_1); if ao_r.f_context.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[3]); } ao_r.f_context = Some(ao_s2_2); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_5 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_schema.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")])), ("output", v_made_7.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_5 = Some(r); } None => { std::hint::cold_path(); { t_called_5 = None; *g_called_5 = x; } } } } } }
+            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_schema.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")]); let ao_s2_1: V = v_made_7.clone(); let ao_s2_2: V = obj(vec![]); let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_output.is_none() { ao_o = crate::rt::order_add(&ao_o, &[4]); } if ao_p.f_context.is_none() { ao_o = crate::rt::order_add(&ao_o, &[3]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: Some(ao_s2_2), f_output: Some(ao_s2_1), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_5 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_schema.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_6.clone()], [crate::lit!("oneOf")])), ("output", v_made_7.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_5 = Some(r); } None => { std::hint::cold_path(); { t_called_5 = None; *g_called_5 = x; } } } } } }
             t_result = t_called_5.clone(); *g_result = g_called_5.clone();
             if (truthy(&(match &t_result { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_result, "valid")? }}))) {
                 crate::rt::put_v(&mut *v_errorCount, n(0.0_f64));
@@ -11903,14 +10525,12 @@ pub fn t_OneOfValidator_validateOneOf__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &s
             }
         }
     }
-    return Ok({ let s0 = v_errorCount.clone(); let mut r: R_OneOfValidatorvalidateOneOf_ErrorCount__w2 = R_OneOfValidatorvalidateOneOf_ErrorCount__w2 { f_errorCount: Some(s0), order: crate::rt::order_add(&crate::rt::order_empty(), &[0]), ..Default::default() }; std::rc::Rc::new(r) });
-    #[allow(unreachable_code)]
-    Err(error("TypeError", "the typed answer of OneOfValidator_validateOneOf is not its record"))
+    return Ok({ let s0 = v_errorCount.clone(); let mut r: R_OneOfValidatorvalidateOneOf_ErrorCount__w2 = R_OneOfValidatorvalidateOneOf_ErrorCount__w2 { f_errorCount: Some(s0), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0]), view: Default::default() }; std::rc::Rc::new(r) });
 }
 
 pub fn p_OneOfValidator_validateOneOf__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_OneOfValidator_validateOneOf__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2).map(|x| x.to_v());
         }
@@ -11966,8 +10586,6 @@ pub fn p_OneOfValidator_validateOneOf__w2(bound: &[V], args: &[V]) -> R {
         }
     }
     return Ok(obj_lit(vec![("errorCount", v_errorCount.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_PatternValidator_validatePattern__w2(bound: &[V], args: &[V]) -> R {
@@ -11978,8 +10596,6 @@ pub fn p_PatternValidator_validatePattern__w2(bound: &[V], args: &[V]) -> R {
     } else {
         return Ok(V::Bool(true));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_TypeValidator_validateType__w2(bound: &[V], args: &[V]) -> R {
@@ -11995,25 +10611,25 @@ pub fn p_TypeValidator_validateType__w2(bound: &[V], args: &[V]) -> R {
     if (truthy(&is_undefined(v_value)) || truthy(&is_undefined(v_type))) {
         return Ok(V::Bool(true));
     } else {
-        if (strict_eq(v_type, &crate::lit!("string"))) {
+        if (crate::rt::text_is(v_type, "string")) {
             return Ok((p_TypeValidator_validateType_lambda_41__w2(&[], &[(*v_value).clone(), crate::lit!("string")])?));
-        } else if (strict_eq(v_type, &crate::lit!("number"))) {
+        } else if (crate::rt::text_is(v_type, "number")) {
             return Ok((p_TypeValidator_validateType_lambda_41__w2(&[], &[(*v_value).clone(), crate::lit!("number")])?));
-        } else if (strict_eq(v_type, &crate::lit!("integer"))) {
+        } else if (crate::rt::text_is(v_type, "integer")) {
             crate::rt::put_v(&mut *v_t_6, not(&V::Bool(truthy(&(adapters::port("js.isNaN", &[(adapters::port("js.Number", &[(*v_value).clone()], "Number")?)], "isNaN")?)))));
             if truthy(&*v_t_6) {
                 crate::rt::put_v(&mut *v_t_6, (adapters::port("js.Number.isInteger", &[(*v_value).clone()], "Number.isInteger")?));
             }
             return Ok(v_t_6.clone());
-        } else if (strict_eq(v_type, &crate::lit!("boolean"))) {
+        } else if (crate::rt::text_is(v_type, "boolean")) {
             return Ok((p_TypeValidator_validateType_lambda_41__w2(&[], &[(*v_value).clone(), crate::lit!("boolean")])?));
-        } else if (strict_eq(v_type, &crate::lit!("array"))) {
+        } else if (crate::rt::text_is(v_type, "array")) {
             crate::rt::put_v(&mut *v_t_9, V::Bool(kind_is(v_value, "list")));
             if truthy(&not(&*v_t_9)) {
                 crate::rt::put_v(&mut *v_t_9, (adapters::is_list_of(&(*v_value))?));
             }
             return Ok(v_t_9.clone());
-        } else if (strict_eq(v_type, &crate::lit!("object"))) {
+        } else if (crate::rt::text_is(v_type, "object")) {
             crate::rt::put_v(&mut *v_t_17, V::Bool(!strict_eq(&V::Null, v_value)));
             if truthy(&*v_t_17) {
                 crate::rt::put_v(&mut *v_t_11, V::Bool(kind_is(v_value, "list")));
@@ -12035,14 +10651,12 @@ pub fn p_TypeValidator_validateType__w2(bound: &[V], args: &[V]) -> R {
                 crate::rt::put_v(&mut *v_t_17, v_t_16.clone());
             }
             return Ok(v_t_17.clone());
-        } else if (strict_eq(v_type, &crate::lit!("null"))) {
+        } else if (crate::rt::text_is(v_type, "null")) {
             return Ok(V::Bool(strict_eq(&V::Null, v_value)));
         } else {
             return Ok(V::Bool(false));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_TypeValidator_validateTypes__w2(bound: &[V], args: &[V]) -> R {
@@ -12060,8 +10674,6 @@ fn p_TypeValidator_validateTypes_run__w2(bound: &[V], args: &[V]) -> R {
         }
         return Ok((adapters::walk_direct("immutable.reduce", &v_type.clone(), p_TypeValidator_validateTypes_lambda_42__w2, &[(*v_value).clone()], &[V::Bool(false)], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_valueValidatorConst_validateConst__w2(bound: &[V], args: &[V]) -> R {
@@ -12106,8 +10718,6 @@ pub fn p_valueValidatorConst_validateConst__w2(bound: &[V], args: &[V]) -> R {
         }
         return Ok((traced("isEqual_isEqual", &[v_tValue.clone(), v__const.clone()], p_isEqual_isEqual)?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_valueValidatorEnum_validateEnum__w2(bound: &[V], args: &[V]) -> R {
@@ -12163,8 +10773,6 @@ fn p_valueValidatorEnum_validateEnum_run__w2(bound: &[V], args: &[V]) -> R {
         }
         return Ok(V::Bool(true));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -12201,7 +10809,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_4__w2(bound: &[V], a
         if (truthy(&*v_refSchema)) {
             crate::rt::put_v(&mut *v_called_6, method_call(&*v_refSchema, &crate::lit!("value"), &[], false, false, "refSchema.value")?);
             crate::rt::put_v(&mut *v_port_7, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
-            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_called_6.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_7.clone()], [crate::lit!("$ref")]); let ao_s2_1: V = V::Undef; let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_1); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_5 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_called_6.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_7.clone()], [crate::lit!("$ref")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_5 = Some(r); } None => { std::hint::cold_path(); { t_called_5 = None; *g_called_5 = x; } } } } } }
+            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_called_6.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_7.clone()], [crate::lit!("$ref")]); let ao_s2_1: V = V::Undef; let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: Some(ao_s2_1), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_5 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_called_6.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_7.clone()], [crate::lit!("$ref")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_5 = Some(r); } None => { std::hint::cold_path(); { t_called_5 = None; *g_called_5 = x; } } } } } }
             t_result = t_called_5.clone(); *g_result = g_called_5.clone();
             crate::rt::put_v(&mut *v_called_8, method_call(&*v_applied, &crate::lit!("push"), &[(method_call(&*v_refSchema, &crate::lit!("value"), &[], false, false, "refSchema.value")?)], false, false, "applied.push")?);
             crate::rt::put_v(&mut *v_t_11, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_result, "applied")? }}));
@@ -12209,13 +10817,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_4__w2(bound: &[V], a
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_4__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_4__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12254,8 +10860,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_4__w2(bound: &[V], a
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -12316,13 +10920,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_5__w2(bound: &[V], a
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_5__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_5__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12379,15 +10981,13 @@ pub fn p_StandardValidators_standardValidators_value_lambda_5__w2(bound: &[V], a
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_6__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_6__w2(bound, a_0, a_1, a_2)); }
     let v_schema: &V = a_0;
-    let mut v_value = a_1.clone();
+    let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_port_3 = crate::rt::Lv::undef();
@@ -12405,7 +11005,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_6__w2(bound: &[V], a
     } else {
         crate::rt::put_v(&mut *v_port_3, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
         crate::rt::put_v(&mut *v_made_4, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-        { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_not_.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_3.clone()], [crate::lit!("not")]); let ao_s2_1: V = V::Undef; let ao_s2_2: V = v_made_4.clone(); let ao_s2_3: V = obj(vec![]); let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_1); if ao_r.f_output.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[4]); } ao_r.f_output = Some(ao_s2_2); if ao_r.f_context.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[3]); } ao_r.f_context = Some(ao_s2_3); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_2 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_not_.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("not")])), ("parentSchema", V::Undef), ("output", v_made_4.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_2 = Some(r); } None => { std::hint::cold_path(); { t_called_2 = None; *g_called_2 = x; } } } } } }
+        { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_not_.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_3.clone()], [crate::lit!("not")]); let ao_s2_1: V = V::Undef; let ao_s2_2: V = v_made_4.clone(); let ao_s2_3: V = obj(vec![]); let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } if ao_p.f_output.is_none() { ao_o = crate::rt::order_add(&ao_o, &[4]); } if ao_p.f_context.is_none() { ao_o = crate::rt::order_add(&ao_o, &[3]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: Some(ao_s2_3), f_output: Some(ao_s2_2), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: Some(ao_s2_1), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_2 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_not_.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("not")])), ("parentSchema", V::Undef), ("output", v_made_4.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_2 = Some(r); } None => { std::hint::cold_path(); { t_called_2 = None; *g_called_2 = x; } } } } } }
         t_tmpNot = t_called_2.clone(); *g_tmpNot = g_called_2.clone();
         if (truthy(&(match &t_tmpNot { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_tmpNot, "valid")? }}))) {
             crate::rt::put_v(&mut *v_r_7, traced("toPointer_toPointer", &[concat_then(&[(adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?)], [crate::lit!("not")])], p_toPointer_toPointer)?);
@@ -12422,13 +11022,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_6__w2(bound: &[V], a
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_6__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_6__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12464,8 +11062,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_6__w2(bound: &[V], a
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -12502,13 +11098,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_7__w2(bound: &[V], a
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_7__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_7__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12543,8 +11137,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_7__w2(bound: &[V], a
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -12577,13 +11169,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_8__w2(bound: &[V], a
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_8__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_8__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12614,8 +11204,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_8__w2(bound: &[V], a
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -12648,13 +11236,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_9__w2(bound: &[V], a
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_9__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_9__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12685,8 +11271,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_9__w2(bound: &[V], a
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -12719,13 +11303,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_10__w2(bound: &[V], 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_10__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_10__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12756,31 +11338,27 @@ pub fn p_StandardValidators_standardValidators_value_lambda_10__w2(bound: &[V], 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_11__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_11__w2(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), p_StandardValidators_standardValidators_value_lambda_11_lambda_58__w2, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minLength"), crate::lit!("maxLength")]), p_StandardValidators_standardValidators_value_lambda_11_lambda_58__w2, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorString_validateMinMaxString", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "output")? }})], p_MinMaxValidatorString_validateMinMaxString__w2)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_11__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_11__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12795,31 +11373,27 @@ pub fn p_StandardValidators_standardValidators_value_lambda_11__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorString_validateMinMaxString", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorString_validateMinMaxString__w2)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_12__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_12__w2(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), p_StandardValidators_standardValidators_value_lambda_12_lambda_59__w2, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minimum"), crate::lit!("exclusiveMinimum"), crate::lit!("maximum"), crate::lit!("exclusiveMaximum")]), p_StandardValidators_standardValidators_value_lambda_12_lambda_59__w2, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorNumber_validateMinMaxNumber", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "output")? }})], p_MinMaxValidatorNumber_validateMinMaxNumber__w2)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_12__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_12__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12834,31 +11408,27 @@ pub fn p_StandardValidators_standardValidators_value_lambda_12__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorNumber_validateMinMaxNumber", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorNumber_validateMinMaxNumber__w2)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_13__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_13__w2(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), p_StandardValidators_standardValidators_value_lambda_13_lambda_60__w2, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minItems"), crate::lit!("maxItems")]), p_StandardValidators_standardValidators_value_lambda_13_lambda_60__w2, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorArray_validateMinMaxArray", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "output")? }})], p_MinMaxValidatorArray_validateMinMaxArray__w2)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_13__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_13__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12873,31 +11443,27 @@ pub fn p_StandardValidators_standardValidators_value_lambda_13__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorArray_validateMinMaxArray", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorArray_validateMinMaxArray__w2)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_14__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_14__w2(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), p_StandardValidators_standardValidators_value_lambda_14_lambda_61__w2, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("minProperties"), crate::lit!("maxProperties")]), p_StandardValidators_standardValidators_value_lambda_14_lambda_61__w2, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorObject_validateMinMaxObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "output")? }})], p_MinMaxValidatorObject_validateMinMaxObject__w2)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_14__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_14__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -12912,14 +11478,12 @@ pub fn p_StandardValidators_standardValidators_value_lambda_14__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_r_2, traced("MinMaxValidatorObject_validateMinMaxObject", &[(*v_schema).clone(), (*v_value).clone(), member_lit(v_params, "output")?], p_MinMaxValidatorObject_validateMinMaxObject__w2)?);
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_15__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_15__w2(bound, a_0, a_1, a_2)); }
-    let mut v_schema = a_0.clone();
+    let v_schema: &V = a_0;
     let mut v_value = a_1.clone();
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
@@ -12956,13 +11520,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_15__w2(bound: &[V], 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_15__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_15__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13003,15 +11565,13 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15__w2(bound: &[V], 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_16__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_16__w2(bound, a_0, a_1, a_2)); }
     let v_schema: &V = a_0;
-    let v_value: &V = a_1;
+    let mut v_value = a_1.clone();
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_t_3 = crate::rt::Lv::of(V::Bool(strict_eq(&(adapters::im_get_slot(&v_schema, crate::slot!("unevaluatedProperties"), &crate::lit!("unevaluatedProperties"), "schema.get")?), &V::Bool(false))));
@@ -13019,17 +11579,15 @@ pub fn t_StandardValidators_standardValidators_value_lambda_16__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_t_3, (adapters::is_map_of(&v_value)?));
     }
     if ((truthy(&*v_t_3)) && (truthy(&member_lit(&v_value, "size")?))) {
-        return Ok(obj_lit(vec![("afterAll", (crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2, vec![v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], "afterAll"), 2610088181, t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize)))]));
+        return Ok(obj_lit(vec![("afterAll", (crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2, vec![v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], "afterAll"), 2590418189, t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize)))]));
     } else {
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_16__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_16__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13042,19 +11600,17 @@ pub fn p_StandardValidators_standardValidators_value_lambda_16__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_t_3, (adapters::is_map_of(&(*v_value))?));
     }
     if ((truthy(&*v_t_3)) && (truthy(&member_lit(v_value, "size")?))) {
-        return Ok(obj_lit(vec![("afterAll", (crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2, vec![(*v_value).clone(), (*v_params).clone()], "afterAll"), 2610088181, t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize)))]));
+        return Ok(obj_lit(vec![("afterAll", (crate::rt::with_typed(proc_value(p_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2, vec![(*v_value).clone(), (*v_params).clone()], "afterAll"), 2590418189, t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize)))]));
     } else {
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_17__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_17__w2(bound, a_0, a_1, a_2)); }
     let v_schema: &V = a_0;
-    let mut v_value = a_1.clone();
+    let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_keyThen = crate::rt::Lv::undef();
@@ -13085,12 +11641,12 @@ pub fn t_StandardValidators_standardValidators_value_lambda_17__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_keyElse, (adapters::im_get_slot(&v_schema, crate::slot!("else"), &crate::lit!("else"), "schema.get")?));
         crate::rt::put_v(&mut *v_port_5, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
         crate::rt::put_v(&mut *v_made_6, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-        { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_keyIf.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_5.clone()], [crate::lit!("if")]); let ao_s2_1: V = arr(vec![]); let ao_s2_2: V = V::Undef; let ao_s2_3: V = V::Undef; let ao_s2_4: V = V::Bool(true); let ao_s2_5: V = v_made_6.clone(); let ao_s2_6: V = obj(vec![]); let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_instanceLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[1]); } ao_r.f_instanceLocation = Some(ao_s2_1); if ao_r.f_instanceKey.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[2]); } ao_r.f_instanceKey = Some(ao_s2_2); if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_3); if ao_r.f_recursive.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[6]); } ao_r.f_recursive = Some(ao_s2_4); if ao_r.f_output.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[4]); } ao_r.f_output = Some(ao_s2_5); if ao_r.f_context.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[3]); } ao_r.f_context = Some(ao_s2_6); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_4 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_keyIf.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_5.clone()], [crate::lit!("if")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_6.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_4 = Some(r); } None => { std::hint::cold_path(); { t_called_4 = None; *g_called_4 = x; } } } } } }
+        { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_keyIf.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_5.clone()], [crate::lit!("if")]); let ao_s2_1: V = arr(vec![]); let ao_s2_2: V = V::Undef; let ao_s2_3: V = V::Undef; let ao_s2_4: V = V::Bool(true); let ao_s2_5: V = v_made_6.clone(); let ao_s2_6: V = obj(vec![]); let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_instanceLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[1]); } if ao_p.f_instanceKey.is_none() { ao_o = crate::rt::order_add(&ao_o, &[2]); } if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } if ao_p.f_recursive.is_none() { ao_o = crate::rt::order_add(&ao_o, &[6]); } if ao_p.f_output.is_none() { ao_o = crate::rt::order_add(&ao_o, &[4]); } if ao_p.f_context.is_none() { ao_o = crate::rt::order_add(&ao_o, &[3]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: Some(ao_s2_1), f_instanceKey: Some(ao_s2_2), f_context: Some(ao_s2_6), f_output: Some(ao_s2_5), f_validate: ao_p.f_validate.clone(), f_recursive: Some(ao_s2_4), f_parentSchema: Some(ao_s2_3), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_4 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_keyIf.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_5.clone()], [crate::lit!("if")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_6.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_4 = Some(r); } None => { std::hint::cold_path(); { t_called_4 = None; *g_called_4 = x; } } } } } }
         t_tmpIf = t_called_4.clone(); *g_tmpIf = g_called_4.clone();
         if (truthy(&(match &t_tmpIf { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_tmpIf, "valid")? }}))) {
             if (truthy(&*v_keyThen)) {
                 crate::rt::put_v(&mut *v_port_8, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
-                { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_keyThen.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_8.clone()], [crate::lit!("then")]); let ao_s2_1: V = V::Undef; let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_1); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_7 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_keyThen.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("then")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_7 = Some(r); } None => { std::hint::cold_path(); { t_called_7 = None; *g_called_7 = x; } } } } } }
+                { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_keyThen.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_8.clone()], [crate::lit!("then")]); let ao_s2_1: V = V::Undef; let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: Some(ao_s2_1), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_7 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_keyThen.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("then")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_7 = Some(r); } None => { std::hint::cold_path(); { t_called_7 = None; *g_called_7 = x; } } } } } }
                 t_result = t_called_7.clone(); *g_result = g_called_7.clone();
                 crate::rt::put_v(&mut *v_t_9, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_result, "applied")? }}));
                 crate::rt::put_v(&mut *v_port_10, adapters::loop_port("items", &[(if (truthy(&*v_t_9)) { v_t_9.clone() } else { arr(vec![]) })], "")?);
@@ -13098,7 +11654,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_17__w2(bound: &[V], 
             }
         } else if (truthy(&*v_keyElse)) {
             crate::rt::put_v(&mut *v_port_12, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
-            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_keyElse.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_12.clone()], [crate::lit!("else")]); let ao_s2_1: V = V::Undef; let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_1); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_11 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_keyElse.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("else")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_11 = Some(r); } None => { std::hint::cold_path(); { t_called_11 = None; *g_called_11 = x; } } } } } }
+            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_keyElse.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_12.clone()], [crate::lit!("else")]); let ao_s2_1: V = V::Undef; let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: Some(ao_s2_1), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_11 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_keyElse.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("else")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_11 = Some(r); } None => { std::hint::cold_path(); { t_called_11 = None; *g_called_11 = x; } } } } } }
             t_result = t_called_11.clone(); *g_result = g_called_11.clone();
             crate::rt::put_v(&mut *v_t_13, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_result, "applied")? }}));
             crate::rt::put_v(&mut *v_port_14, adapters::loop_port("items", &[(if (truthy(&*v_t_13)) { v_t_13.clone() } else { arr(vec![]) })], "")?);
@@ -13106,13 +11662,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_17__w2(bound: &[V], 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_17__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_17__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13158,8 +11712,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_17__w2(bound: &[V], 
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -13192,7 +11744,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_18__w2(bound: &[V], 
             while truthy(&compare("le", &*v_i_7, &count(&*v_port_6)?)?) {
                 crate::rt::put_v(&mut *v_schema_5, at(&*v_port_6, &*v_i_7)?);
                 crate::rt::put_v(&mut *v_port_9, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
-                { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_schema_5.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_9.clone()], [crate::lit!("allOf")]); let ao_s2_1: V = V::Undef; let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_1); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_8 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_schema_5.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_9.clone()], [crate::lit!("allOf")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_8 = Some(r); } None => { std::hint::cold_path(); { t_called_8 = None; *g_called_8 = x; } } } } } }
+                { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_schema_5.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_9.clone()], [crate::lit!("allOf")]); let ao_s2_1: V = V::Undef; let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: Some(ao_s2_1), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_8 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_schema_5.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_9.clone()], [crate::lit!("allOf")])), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_8 = Some(r); } None => { std::hint::cold_path(); { t_called_8 = None; *g_called_8 = x; } } } } } }
                 t_result = t_called_8.clone(); *g_result = g_called_8.clone();
                 crate::rt::put_v(&mut *v_t_10, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_result, "applied")? }}));
                 crate::rt::put_v(&mut *v_port_11, adapters::loop_port("items", &[(if (truthy(&*v_t_10)) { v_t_10.clone() } else { arr(vec![]) })], "")?);
@@ -13202,13 +11754,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_18__w2(bound: &[V], 
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_18__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_18__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13245,8 +11795,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_18__w2(bound: &[V], 
         }
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -13290,7 +11838,7 @@ pub fn t_StandardValidators_standardValidators_value_lambda_19__w2(bound: &[V], 
                 crate::rt::put_v(&mut *v_context, obj(vec![]));
                 crate::rt::put_v(&mut *v_port_8, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
                 crate::rt::put_v(&mut *v_made_9, class_new(class_ValidatorOutput_ValidatorOutput(), &[])?);
-                { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_schema_4.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")]); let ao_s2_1: V = V::Undef; let ao_s2_2: V = V::Bool(true); let ao_s2_3: V = v_made_9.clone(); let ao_s2_4: V = v_context.clone(); let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_1); if ao_r.f_recursive.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[6]); } ao_r.f_recursive = Some(ao_s2_2); if ao_r.f_output.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[4]); } ao_r.f_output = Some(ao_s2_3); if ao_r.f_context.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[3]); } ao_r.f_context = Some(ao_s2_4); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_7 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_schema_4.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")])), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_9.clone()), ("context", v_context.clone())])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_7 = Some(r); } None => { std::hint::cold_path(); { t_called_7 = None; *g_called_7 = x; } } } } } }
+                { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_schema_4.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")]); let ao_s2_1: V = V::Undef; let ao_s2_2: V = V::Bool(true); let ao_s2_3: V = v_made_9.clone(); let ao_s2_4: V = v_context.clone(); let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } if ao_p.f_recursive.is_none() { ao_o = crate::rt::order_add(&ao_o, &[6]); } if ao_p.f_output.is_none() { ao_o = crate::rt::order_add(&ao_o, &[4]); } if ao_p.f_context.is_none() { ao_o = crate::rt::order_add(&ao_o, &[3]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: Some(ao_s2_4), f_output: Some(ao_s2_3), f_validate: ao_p.f_validate.clone(), f_recursive: Some(ao_s2_2), f_parentSchema: Some(ao_s2_1), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_7 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_schema_4.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("anyOf")])), ("parentSchema", V::Undef), ("recursive", V::Bool(true)), ("output", v_made_9.clone()), ("context", v_context.clone())])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_7 = Some(r); } None => { std::hint::cold_path(); { t_called_7 = None; *g_called_7 = x; } } } } } }
                 t_result = t_called_7.clone(); *g_result = g_called_7.clone();
                 if (truthy(&(match &t_result { Some(r) => r.f_valid.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_result, "valid")? }}))) {
                     crate::rt::put_v(&mut *v_errorCount, n(0.0_f64));
@@ -13320,13 +11868,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_19__w2(bound: &[V], 
         }
         return Ok(obj_lit(vec![("applied", arr(vec![v_appliedSchema.clone()]))]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_19__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_19__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13394,15 +11940,13 @@ pub fn p_StandardValidators_standardValidators_value_lambda_19__w2(bound: &[V], 
         }
         return Ok(obj_lit(vec![("applied", arr(vec![v_appliedSchema.clone()]))]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_StandardValidators_standardValidators_value_lambda_20__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_20__w2(bound, a_0, a_1, a_2)); }
     let v_schema: &V = a_0;
-    let v_value: &V = a_1;
+    let mut v_value = a_1.clone();
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_applied = crate::rt::Lv::undef();
@@ -13419,13 +11963,11 @@ pub fn t_StandardValidators_standardValidators_value_lambda_20__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_port_6, adapters::walk_direct("immutable.forEach", &(adapters::lib_method("immutable.keySeq", &[v_value.clone()], "value.keySeq")?), p_StandardValidators_standardValidators_value_lambda_20_lambda_67__w2, &[v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), v_value.clone(), v_applied.clone(), (match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], &[], "value.keySeq(...).forEach")?);
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_20__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_20__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13447,8 +11989,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_20__w2(bound: &[V], 
         crate::rt::put_v(&mut *v_port_6, adapters::walk_direct("immutable.forEach", &(adapters::lib_method("immutable.keySeq", &[(*v_value).clone()], "value.keySeq")?), p_StandardValidators_standardValidators_value_lambda_20_lambda_67__w2, &[v_dependencies.clone(), v_dependentSchemas.clone(), v_dependentRequired.clone(), (*v_value).clone(), v_applied.clone(), (*v_params).clone()], &[], "value.keySeq(...).forEach")?);
         return Ok(obj_lit(vec![("applied", v_applied.clone())]));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_getValueType_jsonTypes_value__w2(bound: &[V], args: &[V]) -> R {
@@ -13462,6 +12002,7 @@ pub fn p_getValueType_jsonTypes_value__w2(bound: &[V], args: &[V]) -> R {
 #[allow(unused_variables, unused_mut)]
 pub fn t_Validator_Validator_lambda_23_run__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_Validator_Validator_lambda_23__w2(bound, a_0, a_1, a_2)); }
+    let _ao_bag = crate::rt::bag_enter(a_2, a_2.f_context.as_ref(), a_0, a_1, { fn seen(a_0: &V, a_1: &V) -> u64 { let ao_h = crate::rt::bag_held_of(a_0); (if ((crate::rt::kind_is(a_1, "list") || adapters::is_list_of(a_1).map_or(true, |x| truthy(&x)))) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("propertyNames"), "propertyNames")])) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("unevaluatedProperties"), "unevaluatedProperties")])) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("if"), "if"), (crate::slot!("then"), "then")])) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("if"), "if"), (crate::slot!("else"), "else")])) || (crate::rt::may_hold_any(&ao_h, a_0, &[(crate::slot!("allOf"), "allOf")]) && crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("allOf"), "allOf")])) || (crate::rt::may_hold_any(&ao_h, a_0, &[(crate::slot!("anyOf"), "anyOf")]) && crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("anyOf"), "anyOf")])) || (crate::rt::may_hold_any(&ao_h, a_0, &[(crate::slot!("dependencies"), "dependencies"), (crate::slot!("dependentSchemas"), "dependentSchemas"), (crate::slot!("dependentRequired"), "dependentRequired")]) && (crate::rt::kind_is(a_1, "map") || adapters::is_map_of(a_1).map_or(true, |x| truthy(&x)))) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("$ref"), "$ref")])) { 1u64 << 0 } else { 0u64 }) } seen });
     let mut vl_afterAll: Vec<V> = Vec::new();
     let v_schema: &V = a_0;
     let v_value: &V = a_1;
@@ -13487,10 +12028,10 @@ pub fn t_Validator_Validator_lambda_23_run__w2(bound: &[V], a_0: &V, a_1: &V, a_
     let mut v_afterAllValidator = crate::rt::Lv::undef();
     let mut v_ret_26 = crate::rt::Lv::undef();
     let mut v_called_27 = crate::rt::Lv::undef();
-    let mut t_r_1: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = None;
-    let mut g_r_1 = crate::rt::Lv::undef();
     let mut t_scopedParams: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = None;
     let mut g_scopedParams = crate::rt::Lv::undef();
+    let mut t_r_1: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = None;
+    let mut g_r_1 = crate::rt::Lv::undef();
     if (t_params.is_none() && matches!(*g_params, V::Undef)) {
         { let x = traced("Validator_makeParams", &[], p_Validator_makeParams__w2)?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(&x) { Some(r) => { t_r_1 = Some(r); } None => { std::hint::cold_path(); { t_r_1 = None; *g_r_1 = x; } } } }
         t_params = t_r_1.clone(); *g_params = g_r_1.clone();
@@ -13501,9 +12042,8 @@ pub fn t_Validator_Validator_lambda_23_run__w2(bound: &[V], a_0: &V, a_1: &V, a_
         crate::rt::put_v(&mut *v_t_4, (class_new(class_ValidatorOutput_ValidatorOutput(), &[])?));
     }
     let mut v_t_5 = crate::rt::Lv::of((match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "validate")? }}));
-    match t_params.clone() { Some(b) => { t_scopedParams = Some({ let s0 = (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) }); let s1 = v_t_4.clone(); let s2 = (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: b.f_keywordLocation.clone(), f_instanceLocation: b.f_instanceLocation.clone(), f_instanceKey: b.f_instanceKey.clone(), f_context: Some(s0), f_output: Some(s1), f_validate: Some(s2), f_recursive: b.f_recursive.clone(), f_parentSchema: b.f_parentSchema.clone(), extra: b.extra.clone(), order: crate::rt::order_add(&b.order, &[3, 4, 5]), ..Default::default() }; std::rc::Rc::new(r) }); } None => { let x = merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(&x) { Some(r) => { t_scopedParams = Some(r); } None => { std::hint::cold_path(); { t_scopedParams = None; *g_scopedParams = x; } } } } }
+    match t_params.clone() { Some(b) => { t_scopedParams = Some({ let s0 = (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) }); let s1 = v_t_4.clone(); let s2 = (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: b.f_keywordLocation.clone(), f_instanceLocation: b.f_instanceLocation.clone(), f_instanceKey: b.f_instanceKey.clone(), f_context: Some(s0), f_output: Some(s1), f_validate: Some(s2), f_recursive: b.f_recursive.clone(), f_parentSchema: b.f_parentSchema.clone(), extra: b.extra.clone(), order: crate::rt::order_add(&b.order, &[3, 4, 5]), view: Default::default() }; std::rc::Rc::new(r) }); } None => { let x = merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(&x) { Some(r) => { t_scopedParams = Some(r); } None => { std::hint::cold_path(); { t_scopedParams = None; *g_scopedParams = x; } } } } }
     let mut v_applied = crate::rt::Lv::undef();
-    vl_afterAll.clear();
     let ao_it_port_6_src = member_lit(&v_register, "handlers")?;
     if let Some(ao_plan) = crate::rt::list_plan(&ao_it_port_6_src, known_entries__w2(), 3765464842) {
     let ao_skip_1 = crate::rt::SkipFirst::of(&v_schema);
@@ -13564,7 +12104,7 @@ pub fn t_Validator_Validator_lambda_23_run__w2(bound: &[V], a_0: &V, a_1: &V, a_
             }
         }
     }
-    if (!(crate::rt::vec_is_list(&vl_afterAll)) && !(crate::rt::vec_has_for_each(&vl_afterAll))) {
+    if (false) {
         return Err((adapters::port("js.new.TypeError", &[crate::lit!("afterAll.forEach is not a function")], "afterAll.forEach")?));
     } else {
         crate::rt::put_v(&mut *v_acc_24, V::Undef);
@@ -13572,17 +12112,15 @@ pub fn t_Validator_Validator_lambda_23_run__w2(bound: &[V], a_0: &V, a_1: &V, a_
             crate::rt::put_v(&mut *v_afterAllValidator, ao_e.clone());
             crate::rt::put_v(&mut *v_ret_26, V::Null);
             if (true) {
-                crate::rt::put_v(&mut *v_called_27, (match crate::rt::typed_entry_in(known_entries__w2(), &*v_afterAllValidator, 2610088181) { Some((e, b)) => { let t = |ao_x0: &[V], ao_x1: &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2>| -> R { if e == t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize { t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(ao_x0, ao_x1) } else if e == t_ArrayValidator_findDuplicates_lambda_72__w2 as usize { t_ArrayValidator_findDuplicates_lambda_72__w2(ao_x0, ao_x1) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2>) -> R>(e) })(ao_x0, ao_x1) } }; t(b, &{ let s0 = (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "context")? }}); let s1 = (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}); let mut r: R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 = R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 { f_error: None, f_keywordLocation: None, f_instanceLocation: None, f_context: Some(s0), f_output: Some(s1), order: crate::rt::order_add(&crate::rt::order_empty(), &[3, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } None => (match crate::rt::typed_entry_in(known_entries__w2(), &*v_afterAllValidator, 2788613563) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_afterAllValidator, &[obj_lit(vec![("context", (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "context")? }})), ("output", (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}))])], "afterAllValidator") }) })?);
+                crate::rt::put_v(&mut *v_called_27, (match crate::rt::typed_entry_in(known_entries__w2(), &*v_afterAllValidator, 2590418189) { Some((e, b)) => { let t = |ao_x0: &[V], ao_x1: &std::rc::Rc<R_ValidatorValidator_ContextOutput__w2>| -> R { if e == t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize { t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(ao_x0, ao_x1) } else if e == t_ArrayValidator_findDuplicates_lambda_72__w2 as usize { t_ArrayValidator_findDuplicates_lambda_72__w2(ao_x0, ao_x1) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &std::rc::Rc<R_ValidatorValidator_ContextOutput__w2>) -> R>(e) })(ao_x0, ao_x1) } }; t(b, &{ let s0 = (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "context")? }}); let s1 = (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}); let mut r: R_ValidatorValidator_ContextOutput__w2 = R_ValidatorValidator_ContextOutput__w2 { f_context: Some(s0), f_output: Some(s1), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1]), view: Default::default() }; std::rc::Rc::new(r) }) } None => (match crate::rt::typed_entry_in(known_entries__w2(), &*v_afterAllValidator, 2788613563) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_afterAllValidator, &[obj_lit(vec![("context", (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "context")? }})), ("output", (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}))])], "afterAllValidator") }) })?);
             }
         }
         if (truthy(&member_lit(&(match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}), "errCount")?)) {
-            return Ok({ let s0 = V::Bool(false); let s1 = member_lit(&(match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}), "errors")?; let s2 = if matches!(*v_applied, V::Undef) { arr(vec![]) } else { v_applied.clone() }; let mut r: R_ValidatorValidator_ValidErrorsApplied__w2 = R_ValidatorValidator_ValidErrorsApplied__w2 { f_valid: Some(s0), f_errors: Some(s1), f_applied: Some(s2), f_value: None, order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1, 2]), ..Default::default() }; std::rc::Rc::new(r) });
+            return Ok({ let s0 = V::Bool(false); let s1 = member_lit(&(match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}), "errors")?; let s2 = if matches!(*v_applied, V::Undef) { arr(vec![]) } else { v_applied.clone() }; let mut r: R_ValidatorValidator_ValidErrorsApplied__w2 = R_ValidatorValidator_ValidErrorsApplied__w2 { f_valid: Some(s0), f_errors: Some(s1), f_applied: Some(s2), f_value: None, extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1, 2]), view: Default::default() }; std::rc::Rc::new(r) });
         } else {
-            return Ok({ let s0 = V::Bool(true); let s1 = v_value.clone(); let s2 = if matches!(*v_applied, V::Undef) { arr(vec![]) } else { v_applied.clone() }; let mut r: R_ValidatorValidator_ValidErrorsApplied__w2 = R_ValidatorValidator_ValidErrorsApplied__w2 { f_valid: Some(s0), f_errors: None, f_applied: Some(s2), f_value: Some(s1), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 3, 2]), ..Default::default() }; std::rc::Rc::new(r) });
+            return Ok({ let s0 = V::Bool(true); let s1 = v_value.clone(); let s2 = if matches!(*v_applied, V::Undef) { arr(vec![]) } else { v_applied.clone() }; let mut r: R_ValidatorValidator_ValidErrorsApplied__w2 = R_ValidatorValidator_ValidErrorsApplied__w2 { f_valid: Some(s0), f_errors: None, f_applied: Some(s2), f_value: Some(s1), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 3, 2]), view: Default::default() }; std::rc::Rc::new(r) });
         }
     }
-    #[allow(unreachable_code)]
-    Err(error("TypeError", "the typed answer of Validator_Validator_lambda_23 is not its record"))
 }
 pub fn t_Validator_Validator_lambda_23__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> {
     crate::rt::reuse_call_record(p_Validator_Validator_lambda_23_site__w2(), bound, || [crate::rt::Arg::V(a_0.clone()), crate::rt::Arg::V(a_1.clone()), if R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::LENDS && std::rc::Rc::strong_count(a_2) == 1 && a_2.view.get().is_none() { crate::rt::Arg::Rec(&**a_2) } else { crate::rt::Arg::V(a_2.to_v()) }], 2, "output", || R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::LENDS && std::rc::Rc::strong_count(a_2) == 1 && a_2.view.get().is_none(), || t_Validator_Validator_lambda_23_run__w2(bound, a_0, a_1, a_2), &R_ValidatorValidator_ValidErrorsApplied__w2::WAYS)
@@ -13595,10 +12133,11 @@ pub fn p_Validator_Validator_lambda_23__w2(bound: &[V], args: &[V]) -> R {
 }
 
 fn p_Validator_Validator_lambda_23_run__w2(bound: &[V], args: &[V]) -> R {
+    let _ao_bag = crate::rt::bag_enter_seen();
     let mut vl_afterAll: Vec<V> = Vec::new();
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
+        if !crate::rt::tracing() && !bound.is_empty() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_Validator_Validator_lambda_23_run__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2).map(|x| x.to_v());
         }
@@ -13637,7 +12176,6 @@ fn p_Validator_Validator_lambda_23_run__w2(bound: &[V], args: &[V]) -> R {
     let mut v_t_5 = crate::rt::Lv::of(member_lit(&v_params, "validate")?);
     let mut v_scopedParams = crate::rt::Lv::of(merge_then(&[v_params.clone()], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?);
     let mut v_applied = crate::rt::Lv::undef();
-    vl_afterAll.clear();
     let mut ao_it_port_6 = adapters::for_of(&[member_lit(&v_register, "handlers")?], "register.handlers")?;
     let ao_args_3 = [v_schema.clone(), v_value.clone(), v_scopedParams.clone()];
     let ao_args_3_rec = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(&ao_args_3[2]);
@@ -13670,7 +12208,7 @@ fn p_Validator_Validator_lambda_23_run__w2(bound: &[V], args: &[V]) -> R {
             }
         }
     }
-    if (!(crate::rt::vec_is_list(&vl_afterAll)) && !(crate::rt::vec_has_for_each(&vl_afterAll))) {
+    if (false) {
         return Err((adapters::port("js.new.TypeError", &[crate::lit!("afterAll.forEach is not a function")], "afterAll.forEach")?));
     } else {
         crate::rt::put_v(&mut *v_acc_24, V::Undef);
@@ -13687,8 +12225,6 @@ fn p_Validator_Validator_lambda_23_run__w2(bound: &[V], args: &[V]) -> R {
             return Ok(obj_lit(vec![("valid", V::Bool(true)), ("value", v_value.clone()), ("applied", if matches!(*v_applied, V::Undef) { arr(vec![]) } else { v_applied.clone() })]));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_findDuplicates__w2(bound: &[V], args: &[V]) -> R {
@@ -13704,7 +12240,7 @@ pub fn p_ArrayValidator_findDuplicates__w2(bound: &[V], args: &[V]) -> R {
     let mut v_acc_11 = crate::rt::Lv::undef();
     let mut v_i_10 = crate::rt::Lv::undef();
     let mut v_scope_1 = crate::rt::Lv::of(obj(vec![]));
-    let mut v_arrInterop = crate::rt::Lv::of((if (kind_is(v_arr, "list")) { obj_lit(vec![("size", length_of(v_arr)), ("get", crate::rt::with_typed(proc_value(p_ArrayValidator_findDuplicates_lambda_72__w2, vec![(*v_arr).clone()], "get"), 2610088181, t_ArrayValidator_findDuplicates_lambda_72__w2 as usize))]) } else { (*v_arr).clone() }));
+    let mut v_arrInterop = crate::rt::Lv::of((if (kind_is(v_arr, "list")) { obj_lit(vec![("size", length_of(v_arr)), ("get", crate::rt::with_typed(proc_value(p_ArrayValidator_findDuplicates_lambda_72__w2, vec![(*v_arr).clone()], "get"), 2590418189, t_ArrayValidator_findDuplicates_lambda_72__w2 as usize))]) } else { (*v_arr).clone() }));
     let mut v_seen = crate::rt::Lv::of(arr(vec![]));
     let mut v_i_2 = crate::rt::Lv::of(n(0.0_f64));
     while (true) {
@@ -13752,8 +12288,6 @@ pub fn p_ArrayValidator_findDuplicates__w2(bound: &[V], args: &[V]) -> R {
         }
         return Ok(v_acc_11.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_normalizeArraySchema__w2(bound: &[V], args: &[V]) -> R {
@@ -13790,8 +12324,6 @@ pub fn p_ArrayValidator_normalizeArraySchema__w2(bound: &[V], args: &[V]) -> R {
         }
     }
     return Ok(obj_lit(vec![("prefixItems", v_prefixItems.clone()), ("items", v_items.clone()), ("additionalItemsAllowed", v_additionalItemsAllowed.clone())]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -13807,20 +12339,18 @@ pub fn t_ArrayValidator_arrayItemsValidator_value_lambda_28__w2(bound: &[V], a_0
         return Ok(V::Undef);
     } else {
         if (truthy(&(match &t_params { Some(r) => r.f_recursive.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "recursive")? }}))) {
-            crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ArrayValidator_validateItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItems__w2) } else { t_ArrayValidator_validateItems__w2(&[], &v_schema, &v_value, ra2) }), None => { std::hint::cold_path(); traced("ArrayValidator_validateItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItems__w2) }})?);
+            crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ArrayValidator_validateItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItems__w2) } else { t_ArrayValidator_validateItems__w2(&[], &v_schema, &v_value, ra2) }), None => { std::hint::cold_path(); traced("ArrayValidator_validateItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateItems__w2) }})?);
             if (kind_is(&*v_r_2, "error")) {
                 return Ok(v_r_2.clone());
             }
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_arrayItemsValidator_value_lambda_28__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_arrayItemsValidator_value_lambda_28__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13841,35 +12371,31 @@ pub fn p_ArrayValidator_arrayItemsValidator_value_lambda_28__w2(bound: &[V], arg
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_ArrayValidator_arrayContainsValidator_value_lambda_29__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ArrayValidator_arrayContainsValidator_value_lambda_29__w2(bound, a_0, a_1, a_2)); }
-    let v_schema: &V = a_0;
+    let mut v_schema = a_0.clone();
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
     let mut v_r_2 = crate::rt::Lv::undef();
-    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73__w2, &[v_schema.clone()], &[], "")?)))))? {
+    if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, &v_schema, || Ok(!(truthy(&(adapters::walk_direct("immutable.some", &arr(vec![crate::lit!("contains"), crate::lit!("minContains"), crate::lit!("maxContains")]), p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73__w2, &[v_schema.clone()], &[], "")?)))))? {
         return Ok(V::Undef);
     } else {
-        crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains__w2) } else { t_ArrayValidator_validateContains__w2(&[], &v_schema, &v_value, ra2) }), None => { std::hint::cold_path(); traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains__w2) }})?);
+        crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains__w2) } else { t_ArrayValidator_validateContains__w2(&[], &v_schema, &v_value, ra2) }), None => { std::hint::cold_path(); traced("ArrayValidator_validateContains", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateContains__w2) }})?);
         if (kind_is(&*v_r_2, "error")) {
             return Ok(v_r_2.clone());
         } else {
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_arrayContainsValidator_value_lambda_29__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13888,8 +12414,6 @@ pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29__w2(bound: &[V], 
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -13903,20 +12427,18 @@ pub fn t_ArrayValidator_arrayUniqueValidator_value_lambda_30__w2(bound: &[V], a_
     if crate::rt::memo_test({ static SITE: u8 = 0; &SITE as *const u8 as usize }, v_schema, || Ok(!(truthy(&(adapters::im_has_slot(&v_schema, crate::slot!("uniqueItems"), &crate::lit!("uniqueItems"), "schema.has")?)))))? {
         return Ok(V::Undef);
     } else {
-        crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ArrayValidator_validateUniqueItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateUniqueItems__w2) } else { t_ArrayValidator_validateUniqueItems__w2(&[], &v_schema, &v_value, ra2) }), None => { std::hint::cold_path(); traced("ArrayValidator_validateUniqueItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateUniqueItems__w2) }})?);
+        crate::rt::put_v(&mut *v_r_2, (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ArrayValidator_validateUniqueItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateUniqueItems__w2) } else { t_ArrayValidator_validateUniqueItems__w2(&[], &v_schema, &v_value, ra2) }), None => { std::hint::cold_path(); traced("ArrayValidator_validateUniqueItems", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ArrayValidator_validateUniqueItems__w2) }})?);
         if (kind_is(&*v_r_2, "error")) {
             return Ok(v_r_2.clone());
         } else {
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_arrayUniqueValidator_value_lambda_30__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_arrayUniqueValidator_value_lambda_30__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -13935,22 +12457,19 @@ pub fn p_ArrayValidator_arrayUniqueValidator_value_lambda_30__w2(bound: &[V], ar
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_MultipleOfValidator_getScale__w2(bound: &[V], args: &[V]) -> R {
     let v_n = args.get(0).unwrap_or(&V::Undef);
     let mut v_s = crate::rt::Lv::of(member(&split(&to_text(v_n)?, &crate::lit!("\\."))?, &n(1.0_f64))?);
     return Ok((if (truthy(&*v_s)) { arith("pow", &n(10.0_f64), &member_lit(&*v_s, "length")?)? } else { n(1.0_f64) }));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ObjectValidator_validateObject_lambda_32__w2(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     let v_key: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut v_schemaProperties = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 0) };
+    let mut ao_h_schemaProperties = V::Undef;
+    let v_schemaProperties: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schemaProperties) };
     let mut ao_h_scope_1 = V::Undef;
     let v_scope_1: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_scope_1) };
     let mut v_opt_2 = crate::rt::Lv::undef();
@@ -13963,8 +12482,6 @@ pub fn p_ObjectValidator_validateObject_lambda_32__w2(bound: &[V], args: &[V]) -
         let _ = put(&v_scope_1, &crate::lit!("hasAdditional"), V::Bool(true)).map(|_| V::Null)?;
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ObjectValidator_validateObject_lambda_33__w2(bound: &[V], args: &[V]) -> R {
@@ -13979,8 +12496,6 @@ pub fn p_ObjectValidator_validateObject_lambda_33__w2(bound: &[V], args: &[V]) -
     let mut v_port_3 = crate::rt::Lv::of(adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
     let mut v_called_1 = crate::rt::Lv::of(method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_port_2.clone(), v_key.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_3.clone()], [crate::lit!("propertyNames")]))])?], false, false, "params.validate")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ObjectValidator_validateObject_lambda_34__w2(bound: &[V], args: &[V]) -> R {
@@ -14027,7 +12542,8 @@ pub fn p_ObjectValidator_validateObject_lambda_34__w2(bound: &[V], args: &[V]) -
         crate::rt::put_v(&mut *v_val, v_t_6.clone());
         crate::rt::put_v(&mut *v_port_8, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
         crate::rt::put_v(&mut *v_port_9, adapters::spread_src(&[(match &t_params { Some(r) => r.f_instanceLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "instanceLocation")? }})], "params.instanceLocation")?);
-        { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_subSchema.clone(); let ao_a1: V = v_val.clone(); let ao_s2_0: V = v_schema.clone(); let ao_s2_1: V = concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()]); let ao_s2_2: V = concat_then(&[v_port_9.clone()], [v_key.clone()]); let ao_s2_3: V = v_key.clone(); let ao_s2_4: V = obj(vec![]); let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_0); if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_1); if ao_r.f_instanceLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[1]); } ao_r.f_instanceLocation = Some(ao_s2_2); if ao_r.f_instanceKey.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[2]); } ao_r.f_instanceKey = Some(ao_s2_3); if ao_r.f_context.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[3]); } ao_r.f_context = Some(ao_s2_4); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = (if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23_void__w2(b, &ao_a0, &ao_a1, &ao_a2) } else { t(b, &ao_a0, &ao_a1, &ao_a2) })?; let _ = ao_x; true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); crate::rt::put_v(&mut *v_called_7, method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_subSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("parentSchema", v_schema.clone()), ("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()])), ("instanceLocation", concat_then(&[v_port_9.clone()], [v_key.clone()])), ("instanceKey", v_key.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?); } }
+        { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_subSchema.clone(); let ao_a1: V = v_val.clone(); let ao_s2_0: V = v_schema.clone(); let ao_s2_1: V = concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()]); let ao_s2_2: V = concat_then(&[v_port_9.clone()], [v_key.clone()]); let ao_s2_3: V = v_key.clone(); let ao_s2_4: V = obj(vec![]); let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_instanceLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[1]); } if ao_p.f_instanceKey.is_none() { ao_o = crate::rt::order_add(&ao_o, &[2]); } if ao_p.f_context.is_none() { ao_o = crate::rt::order_add(&ao_o, &[3]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_1), f_instanceLocation: Some(ao_s2_2), f_instanceKey: Some(ao_s2_3), f_context: Some(ao_s2_4), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: Some(ao_s2_0), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = (if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23_void__w2(b, &ao_a0, &ao_a1, &ao_a2) } else { t(b, &ao_a0, &ao_a1, &ao_a2) })?; let _ = ao_x; true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); crate::rt::put_v(&mut *v_called_7, method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_subSchema.clone(), v_val.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("parentSchema", v_schema.clone()), ("keywordLocation", concat_then(&[v_port_8.clone()], [crate::lit!("properties"), v_key.clone()])), ("instanceLocation", concat_then(&[v_port_9.clone()], [v_key.clone()])), ("instanceKey", v_key.clone()), ("context", obj(vec![]))])?], false, false, "params.validate")?); } }
+        if crate::rt::bag_seen(0) {
         crate::rt::put_v(&mut *v_obj_10, (match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "context")? }}));
         crate::rt::put_v(&mut *v_was_11, member_lit(&*v_obj_10, "evaluatedProperties")?);
         if !(truthy(&*v_was_11)) {
@@ -14038,10 +12554,9 @@ pub fn p_ObjectValidator_validateObject_lambda_34__w2(bound: &[V], args: &[V]) -
             crate::rt::put_v(&mut *v_port_14, adapters::lib_method("immutable.set", &[member_lit(&(match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "context")? }}), "evaluatedProperties")?, v_key.clone(), arr(vec![])], "params.context.evaluatedProperties.set")?);
         }
         crate::rt::put_v(&mut *v_port_16, adapters::lib_method("immutable.push", &[(adapters::im_get(&(member_lit(&(match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "context")? }}), "evaluatedProperties")?), &v_key, "params.context.evaluatedProperties.get")?), v_subSchema.clone()], "params.context.evaluatedProperties.get(...).push")?);
+        }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ObjectValidator_validateObject_lambda_35__w2(bound: &[V], args: &[V]) -> R {
@@ -14058,6 +12573,7 @@ pub fn p_ObjectValidator_validateObject_lambda_35__w2(bound: &[V], args: &[V]) -
     if !(type_is(&v_key, "string")) {
         return Ok(V::Undef);
     } else {
+        if crate::rt::bag_seen(0) {
         crate::rt::put_v(&mut *v_obj_1, (match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "context")? }}));
         crate::rt::put_v(&mut *v_was_2, member_lit(&*v_obj_1, "evaluatedProperties")?);
         if !(truthy(&*v_was_2)) {
@@ -14068,10 +12584,9 @@ pub fn p_ObjectValidator_validateObject_lambda_35__w2(bound: &[V], args: &[V]) -
             crate::rt::put_v(&mut *v_port_5, adapters::lib_method("immutable.set", &[member_lit(&(match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "context")? }}), "evaluatedProperties")?, v_key.clone(), arr(vec![])], "params.context.evaluatedProperties.set")?);
         }
         crate::rt::put_v(&mut *v_port_7, adapters::lib_method("immutable.push", &[(adapters::im_get(&(member_lit(&(match &t_params { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "context")? }}), "evaluatedProperties")?), &v_key, "params.context.evaluatedProperties.get")?), v_subSchema.clone()], "params.context.evaluatedProperties.get(...).push")?);
+        }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
@@ -14085,20 +12600,18 @@ pub fn t_ObjectValidator_objectValidator_value_lambda_36__w2(bound: &[V], a_0: &
     if !(truthy(&v_schema)) {
         return Ok(V::Undef);
     } else {
-        crate::rt::put_v(&mut *v_r_1, (match &t_params { Some(ra2) => (if crate::rt::TRACE.with(|t| t.get()) { traced("ObjectValidator_validateObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ObjectValidator_validateObject__w2) } else { t_ObjectValidator_validateObject__w2(&[], &v_schema, &v_value, ra2) }), None => { std::hint::cold_path(); traced("ObjectValidator_validateObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ObjectValidator_validateObject__w2) }})?);
+        crate::rt::put_v(&mut *v_r_1, (match &t_params { Some(ra2) => (if crate::rt::tracing() { traced("ObjectValidator_validateObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ObjectValidator_validateObject__w2) } else { t_ObjectValidator_validateObject__w2(&[], &v_schema, &v_value, ra2) }), None => { std::hint::cold_path(); traced("ObjectValidator_validateObject", &[v_schema.clone(), v_value.clone(), (match &t_params { Some(r) => r.to_v(), None => g_params.clone() })], p_ObjectValidator_validateObject__w2) }})?);
         if (kind_is(&*v_r_1, "error")) {
             return Ok(v_r_1.clone());
         } else {
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ObjectValidator_objectValidator_value_lambda_36__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ObjectValidator_objectValidator_value_lambda_36__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -14117,8 +12630,6 @@ pub fn p_ObjectValidator_objectValidator_value_lambda_36__w2(bound: &[V], args: 
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_OneOfValidator_validateOneOf_lambda_37__w2(bound: &[V], args: &[V]) -> R {
@@ -14127,14 +12638,12 @@ pub fn p_OneOfValidator_validateOneOf_lambda_37__w2(bound: &[V], args: &[V]) -> 
     let mut ao_h_output = V::Undef;
     let v_output: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_output) };
     return Ok((method_call(&v_output, &crate::lit!("addError"), &[v_err.clone()], false, false, "output.addError")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
 pub fn t_OneOfValidator_oneOfValidator_value_lambda_38__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_OneOfValidator_oneOfValidator_value_lambda_38__w2(bound, a_0, a_1, a_2)); }
-    let mut v_schema = a_0.clone();
+    let v_schema: &V = a_0;
     let v_value: &V = a_1;
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = Some(a_2.clone());
     let mut g_params = crate::rt::Lv::undef();
@@ -14157,13 +12666,11 @@ pub fn t_OneOfValidator_oneOfValidator_value_lambda_38__w2(bound: &[V], a_0: &V,
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_OneOfValidator_oneOfValidator_value_lambda_38__w2(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             let Some(a_2) = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(args.get(2).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_OneOfValidator_oneOfValidator_value_lambda_38__w2(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef), &a_2);
         }
@@ -14189,28 +12696,12 @@ pub fn p_OneOfValidator_oneOfValidator_value_lambda_38__w2(bound: &[V], args: &[
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-#[allow(unused_variables, unused_mut)]
-pub fn t_TypeValidator_validateType_lambda_41__w2(bound: &[V], a_0: &V, a_1: &std::rc::Rc<str>) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_TypeValidator_validateType_lambda_41__w2(bound, a_0, a_1)); }
-    let ao_typed_args = [a_0.clone(), V::Str(a_1.clone())];
-    let args: &[V] = &ao_typed_args;
-    let v_value = args.get(0).unwrap_or(&V::Undef);
-    let v_type = args.get(1).unwrap_or(&V::Undef);
-    return Ok(V::Bool(strict_eq(&type_of(v_value), v_type)));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_TypeValidator_validateType_lambda_41__w2(bound: &[V], args: &[V]) -> R {
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let v_type = args.get(1).unwrap_or(&V::Undef);
     return Ok(V::Bool(strict_eq(&type_of(v_value), v_type)));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_TypeValidator_validateTypes_lambda_42__w2(bound: &[V], args: &[V]) -> R {
@@ -14224,8 +12715,6 @@ pub fn p_TypeValidator_validateTypes_lambda_42__w2(bound: &[V], args: &[V]) -> R
         crate::rt::put_v(&mut *v_t_2, (traced("TypeValidator_validateType", &[v_value.clone(), v_t.clone()], p_TypeValidator_validateType__w2)?));
     }
     return Ok(v_t_2.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_11_lambda_58__w2(bound: &[V], args: &[V]) -> R {
@@ -14234,8 +12723,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_11_lambda_58__w2(bou
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_12_lambda_59__w2(bound: &[V], args: &[V]) -> R {
@@ -14244,8 +12731,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_12_lambda_59__w2(bou
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_13_lambda_60__w2(bound: &[V], args: &[V]) -> R {
@@ -14254,8 +12739,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_13_lambda_60__w2(bou
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_14_lambda_61__w2(bound: &[V], args: &[V]) -> R {
@@ -14264,8 +12747,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_14_lambda_61__w2(bou
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_62__w2(bound: &[V], args: &[V]) -> R {
@@ -14293,8 +12774,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_62__w2(bou
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_63__w2(bound: &[V], args: &[V]) -> R {
@@ -14322,8 +12801,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_63__w2(bou
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_64__w2(bound: &[V], args: &[V]) -> R {
@@ -14346,14 +12823,12 @@ pub fn p_StandardValidators_standardValidators_value_lambda_15_lambda_64__w2(bou
             return Ok(V::Undef);
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
-pub fn t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(bound: &[V], a_0: &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2>) -> R {
+pub fn t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(bound: &[V], a_0: &std::rc::Rc<R_ValidatorValidator_ContextOutput__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(bound, a_0)); }
-    let mut t_result: Option<std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2>> = Some(a_0.clone());
+    let mut t_result: Option<std::rc::Rc<R_ValidatorValidator_ContextOutput__w2>> = Some(a_0.clone());
     let mut g_result = crate::rt::Lv::undef();
     let mut ao_h_value = V::Undef;
     let v_value: &V = bound_lent(bound, 0, &mut ao_h_value);
@@ -14384,15 +12859,13 @@ pub fn t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(bou
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
-            let Some(a_0) = R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
+        if !crate::rt::tracing() && !bound.is_empty() {
+            let Some(a_0) = R_ValidatorValidator_ContextOutput__w2::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(bound, &a_0);
         }
     }
@@ -14425,8 +12898,6 @@ pub fn p_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(bou
         }
         return Ok(V::Undef);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_19_lambda_66__w2(bound: &[V], args: &[V]) -> R {
@@ -14435,21 +12906,18 @@ pub fn p_StandardValidators_standardValidators_value_lambda_19_lambda_66__w2(bou
     let mut ao_h_output = V::Undef;
     let v_output: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_output) };
     return Ok((method_call(&v_output, &crate::lit!("addError"), &[v_err.clone()], false, false, "output.addError")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67__w2(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
-    let v_key: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
+    let mut v_key = if bound.is_empty() { arg(args, 0) } else { arg(args, 0) };
     let mut ao_h_dependencies = V::Undef;
     let v_dependencies: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_dependencies) };
     let mut ao_h_dependentSchemas = V::Undef;
     let v_dependentSchemas: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_dependentSchemas) };
     let mut ao_h_dependentRequired = V::Undef;
     let v_dependentRequired: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_dependentRequired) };
-    let mut ao_h_value = V::Undef;
-    let v_value: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_value) };
+    let mut v_value = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 3) };
     let mut ao_h_applied = V::Undef;
     let v_applied: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_applied) };
     let mut t_params: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = None;
@@ -14490,7 +12958,7 @@ pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67__w2(bou
         if (truthy(&*v_key_dependentSchemas)) {
             crate::rt::put_v(&mut *v_called_10, method_call(&v_applied, &crate::lit!("push"), &[v_key_dependentSchemas.clone()], false, false, "applied.push")?);
             crate::rt::put_v(&mut *v_port_12, adapters::spread_src(&[(match &t_params { Some(r) => r.f_keywordLocation.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "keywordLocation")? }})], "params.keywordLocation")?);
-            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_key_dependentSchemas.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")]); let ao_s2_1: V = arr(vec![]); let ao_s2_2: V = V::Undef; let ao_s2_3: V = V::Undef; let ao_a2 = { let mut ao_r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: ao_p.f_keywordLocation.clone(), f_instanceLocation: ao_p.f_instanceLocation.clone(), f_instanceKey: ao_p.f_instanceKey.clone(), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: ao_p.f_parentSchema.clone(), extra: ao_p.extra.clone(), order: ao_p.order.clone(), ..Default::default() }; if ao_r.f_keywordLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[0]); } ao_r.f_keywordLocation = Some(ao_s2_0); if ao_r.f_instanceLocation.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[1]); } ao_r.f_instanceLocation = Some(ao_s2_1); if ao_r.f_instanceKey.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[2]); } ao_r.f_instanceKey = Some(ao_s2_2); if ao_r.f_parentSchema.is_none() { ao_r.order = crate::rt::order_add(&ao_r.order, &[7]); } ao_r.f_parentSchema = Some(ao_s2_3); std::rc::Rc::new(ao_r) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_11 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_key_dependentSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_11 = Some(r); } None => { std::hint::cold_path(); { t_called_11 = None; *g_called_11 = x; } } } } } }
+            { let ao_done = match &t_params { Some(ao_p) => match crate::rt::typed_entry_in(known_entries__w2(), ao_p.f_validate.as_ref().unwrap_or(&V::Undef), 1490883188) { Some((e, b)) => { let ao_a0: V = v_key_dependentSchemas.clone(); let ao_a1: V = v_value.clone(); let ao_s2_0: V = concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")]); let ao_s2_1: V = arr(vec![]); let ao_s2_2: V = V::Undef; let ao_s2_3: V = V::Undef; let ao_a2 = { let mut ao_o = ao_p.order.clone(); if ao_p.f_keywordLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[0]); } if ao_p.f_instanceLocation.is_none() { ao_o = crate::rt::order_add(&ao_o, &[1]); } if ao_p.f_instanceKey.is_none() { ao_o = crate::rt::order_add(&ao_o, &[2]); } if ao_p.f_parentSchema.is_none() { ao_o = crate::rt::order_add(&ao_o, &[7]); } std::rc::Rc::new(R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: Some(ao_s2_0), f_instanceLocation: Some(ao_s2_1), f_instanceKey: Some(ao_s2_2), f_context: ao_p.f_context.clone(), f_output: ao_p.f_output.clone(), f_validate: ao_p.f_validate.clone(), f_recursive: ao_p.f_recursive.clone(), f_parentSchema: Some(ao_s2_3), extra: ao_p.extra.clone(), order: ao_o, view: Default::default() }) }; let t = |ao_x0: &[V], ao_x1: &V, ao_x2: &V, ao_x3: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>| -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> { if e == t_Validator_Validator_lambda_23__w2 as usize { t_Validator_Validator_lambda_23__w2(ao_x0, ao_x1, ao_x2, ao_x3) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &V, &V, &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V>>(e) })(ao_x0, ao_x1, ao_x2, ao_x3) } }; let ao_x = t(b, &ao_a0, &ao_a1, &ao_a2)?; t_called_11 = Some(ao_x); true } None => false }, None => false }; if !ao_done { std::hint::cold_path(); { let x = method_call(&(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }}), &crate::lit!("validate"), &[v_key_dependentSchemas.clone(), v_value.clone(), merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("keywordLocation", concat_then(&[v_port_12.clone()], [crate::lit!("dependentRequired")])), ("instanceLocation", arr(vec![])), ("instanceKey", V::Undef), ("parentSchema", V::Undef)])?], false, false, "params.validate")?; match R_ValidatorValidator_ValidErrorsApplied__w2::from_v(&x) { Some(r) => { t_called_11 = Some(r); } None => { std::hint::cold_path(); { t_called_11 = None; *g_called_11 = x; } } } } } }
             t_result = t_called_11.clone(); *g_result = g_called_11.clone();
             crate::rt::put_v(&mut *v_t_14, (match &t_result { Some(r) => r.f_applied.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_result, "applied")? }}));
             crate::rt::put_v(&mut *v_called_13, crate::rt::push_items_or(&v_applied, &*v_t_14, "applied.push")?);
@@ -14501,27 +12969,23 @@ pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67__w2(bou
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 #[allow(unused_variables, unused_mut)]
-pub fn t_ArrayValidator_findDuplicates_lambda_72__w2(bound: &[V], a_0: &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2>) -> R {
+pub fn t_ArrayValidator_findDuplicates_lambda_72__w2(bound: &[V], a_0: &std::rc::Rc<R_ValidatorValidator_ContextOutput__w2>) -> R {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ArrayValidator_findDuplicates_lambda_72__w2(bound, a_0)); }
-    let mut t_i: Option<std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2>> = Some(a_0.clone());
+    let mut t_i: Option<std::rc::Rc<R_ValidatorValidator_ContextOutput__w2>> = Some(a_0.clone());
     let mut g_i = crate::rt::Lv::undef();
     let mut ao_h_arr = V::Undef;
     let v_arr: &V = bound_lent(bound, 0, &mut ao_h_arr);
     return Ok(member(&v_arr, &(match &t_i { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_i.clone() }}))?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_findDuplicates_lambda_72__w2(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) && !bound.is_empty() {
-            let Some(a_0) = R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
+        if !crate::rt::tracing() && !bound.is_empty() {
+            let Some(a_0) = R_ValidatorValidator_ContextOutput__w2::from_v(args.get(0).unwrap_or(&V::Undef)) else { break 'typed; };
             return t_ArrayValidator_findDuplicates_lambda_72__w2(bound, &a_0);
         }
     }
@@ -14529,8 +12993,6 @@ pub fn p_ArrayValidator_findDuplicates_lambda_72__w2(bound: &[V], args: &[V]) ->
     let mut ao_h_arr = V::Undef;
     let v_arr: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_arr) };
     return Ok(member(&v_arr, &v_i)?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73__w2(bound: &[V], args: &[V]) -> R {
@@ -14539,8 +13001,6 @@ pub fn p_ArrayValidator_arrayContainsValidator_value_lambda_29_lambda_73__w2(bou
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((adapters::im_has(&v_schema, &v_keyword, "schema.has")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_79__w2(bound: &[V], args: &[V]) -> R {
@@ -14571,12 +13031,11 @@ pub fn p_StandardValidators_standardValidators_value_lambda_20_lambda_67_lambda_
         }
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 #[allow(unused_variables, unused_mut)]
 pub fn t_Validator_Validator_lambda_23_void_run__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> {
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_Validator_Validator_lambda_23__w2(bound, a_0, a_1, a_2)); }
+    let _ao_bag = crate::rt::bag_enter(a_2, a_2.f_context.as_ref(), a_0, a_1, { fn seen(a_0: &V, a_1: &V) -> u64 { let ao_h = crate::rt::bag_held_of(a_0); (if ((crate::rt::kind_is(a_1, "list") || adapters::is_list_of(a_1).map_or(true, |x| truthy(&x)))) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("propertyNames"), "propertyNames")])) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("unevaluatedProperties"), "unevaluatedProperties")])) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("if"), "if"), (crate::slot!("then"), "then")])) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("if"), "if"), (crate::slot!("else"), "else")])) || (crate::rt::may_hold_any(&ao_h, a_0, &[(crate::slot!("allOf"), "allOf")]) && crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("allOf"), "allOf")])) || (crate::rt::may_hold_any(&ao_h, a_0, &[(crate::slot!("anyOf"), "anyOf")]) && crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("anyOf"), "anyOf")])) || (crate::rt::may_hold_any(&ao_h, a_0, &[(crate::slot!("dependencies"), "dependencies"), (crate::slot!("dependentSchemas"), "dependentSchemas"), (crate::slot!("dependentRequired"), "dependentRequired")]) && (crate::rt::kind_is(a_1, "map") || adapters::is_map_of(a_1).map_or(true, |x| truthy(&x)))) || (crate::rt::may_hold_all(&ao_h, a_0, &[(crate::slot!("$ref"), "$ref")])) { 1u64 << 0 } else { 0u64 }) } seen });
     let mut vl_afterAll: Vec<V> = Vec::new();
     let v_schema: &V = a_0;
     let v_value: &V = a_1;
@@ -14602,10 +13061,10 @@ pub fn t_Validator_Validator_lambda_23_void_run__w2(bound: &[V], a_0: &V, a_1: &
     let mut v_afterAllValidator = crate::rt::Lv::undef();
     let mut v_ret_26 = crate::rt::Lv::undef();
     let mut v_called_27 = crate::rt::Lv::undef();
-    let mut t_r_1: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = None;
-    let mut g_r_1 = crate::rt::Lv::undef();
     let mut t_scopedParams: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = None;
     let mut g_scopedParams = crate::rt::Lv::undef();
+    let mut t_r_1: Option<std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>> = None;
+    let mut g_r_1 = crate::rt::Lv::undef();
     if (t_params.is_none() && matches!(*g_params, V::Undef)) {
         { let x = traced("Validator_makeParams", &[], p_Validator_makeParams__w2)?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(&x) { Some(r) => { t_r_1 = Some(r); } None => { std::hint::cold_path(); { t_r_1 = None; *g_r_1 = x; } } } }
         t_params = t_r_1.clone(); *g_params = g_r_1.clone();
@@ -14616,9 +13075,8 @@ pub fn t_Validator_Validator_lambda_23_void_run__w2(bound: &[V], a_0: &V, a_1: &
         crate::rt::put_v(&mut *v_t_4, (class_new(class_ValidatorOutput_ValidatorOutput(), &[])?));
     }
     let mut v_t_5 = crate::rt::Lv::of((match &t_params { Some(r) => r.f_validate.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_params, "validate")? }}));
-    match t_params.clone() { Some(b) => { t_scopedParams = Some({ let s0 = (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) }); let s1 = v_t_4.clone(); let s2 = (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: b.f_keywordLocation.clone(), f_instanceLocation: b.f_instanceLocation.clone(), f_instanceKey: b.f_instanceKey.clone(), f_context: Some(s0), f_output: Some(s1), f_validate: Some(s2), f_recursive: b.f_recursive.clone(), f_parentSchema: b.f_parentSchema.clone(), extra: b.extra.clone(), order: crate::rt::order_add(&b.order, &[3, 4, 5]), ..Default::default() }; std::rc::Rc::new(r) }); } None => { let x = merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(&x) { Some(r) => { t_scopedParams = Some(r); } None => { std::hint::cold_path(); { t_scopedParams = None; *g_scopedParams = x; } } } } }
+    match t_params.clone() { Some(b) => { t_scopedParams = Some({ let s0 = (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) }); let s1 = v_t_4.clone(); let s2 = (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }); let mut r: R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 = R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2 { f_keywordLocation: b.f_keywordLocation.clone(), f_instanceLocation: b.f_instanceLocation.clone(), f_instanceKey: b.f_instanceKey.clone(), f_context: Some(s0), f_output: Some(s1), f_validate: Some(s2), f_recursive: b.f_recursive.clone(), f_parentSchema: b.f_parentSchema.clone(), extra: b.extra.clone(), order: crate::rt::order_add(&b.order, &[3, 4, 5]), view: Default::default() }; std::rc::Rc::new(r) }); } None => { let x = merge_then(&[(match &t_params { Some(r) => r.to_v(), None => { std::hint::cold_path(); g_params.clone() }})], vec![("context", (if (truthy(&*v_t_2)) { v_t_2.clone() } else { obj(vec![]) })), ("output", v_t_4.clone()), ("validate", (if (truthy(&*v_t_5)) { v_t_5.clone() } else { member_lit(&v_scope_1, "validate")? }))])?; match R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2::from_v(&x) { Some(r) => { t_scopedParams = Some(r); } None => { std::hint::cold_path(); { t_scopedParams = None; *g_scopedParams = x; } } } } }
     let mut v_applied = crate::rt::Lv::undef();
-    vl_afterAll.clear();
     let ao_it_port_6_src = member_lit(&v_register, "handlers")?;
     if let Some(ao_plan) = crate::rt::list_plan(&ao_it_port_6_src, known_entries__w2(), 3765464842) {
     let ao_skip_1 = crate::rt::SkipFirst::of(&v_schema);
@@ -14679,7 +13137,7 @@ pub fn t_Validator_Validator_lambda_23_void_run__w2(bound: &[V], a_0: &V, a_1: &
             }
         }
     }
-    if (!(crate::rt::vec_is_list(&vl_afterAll)) && !(crate::rt::vec_has_for_each(&vl_afterAll))) {
+    if (false) {
         return Err((adapters::port("js.new.TypeError", &[crate::lit!("afterAll.forEach is not a function")], "afterAll.forEach")?));
     } else {
         crate::rt::put_v(&mut *v_acc_24, V::Undef);
@@ -14687,7 +13145,7 @@ pub fn t_Validator_Validator_lambda_23_void_run__w2(bound: &[V], a_0: &V, a_1: &
             crate::rt::put_v(&mut *v_afterAllValidator, ao_e.clone());
             crate::rt::put_v(&mut *v_ret_26, V::Null);
             if (true) {
-                crate::rt::put_v(&mut *v_called_27, (match crate::rt::typed_entry_in(known_entries__w2(), &*v_afterAllValidator, 2610088181) { Some((e, b)) => { let t = |ao_x0: &[V], ao_x1: &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2>| -> R { if e == t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize { t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(ao_x0, ao_x1) } else if e == t_ArrayValidator_findDuplicates_lambda_72__w2 as usize { t_ArrayValidator_findDuplicates_lambda_72__w2(ao_x0, ao_x1) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &std::rc::Rc<R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2>) -> R>(e) })(ao_x0, ao_x1) } }; t(b, &{ let s0 = (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "context")? }}); let s1 = (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}); let mut r: R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 = R_ArrayValidatorvalidateContains_ErrorKeywordLocationInstanceLocation__w2 { f_error: None, f_keywordLocation: None, f_instanceLocation: None, f_context: Some(s0), f_output: Some(s1), order: crate::rt::order_add(&crate::rt::order_empty(), &[3, 4]), ..Default::default() }; std::rc::Rc::new(r) }) } None => (match crate::rt::typed_entry_in(known_entries__w2(), &*v_afterAllValidator, 2788613563) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_afterAllValidator, &[obj_lit(vec![("context", (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "context")? }})), ("output", (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}))])], "afterAllValidator") }) })?);
+                crate::rt::put_v(&mut *v_called_27, (match crate::rt::typed_entry_in(known_entries__w2(), &*v_afterAllValidator, 2590418189) { Some((e, b)) => { let t = |ao_x0: &[V], ao_x1: &std::rc::Rc<R_ValidatorValidator_ContextOutput__w2>| -> R { if e == t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2 as usize { t_StandardValidators_standardValidators_value_lambda_16_lambda_65__w2(ao_x0, ao_x1) } else if e == t_ArrayValidator_findDuplicates_lambda_72__w2 as usize { t_ArrayValidator_findDuplicates_lambda_72__w2(ao_x0, ao_x1) } else { std::hint::cold_path(); (unsafe { std::mem::transmute::<usize, fn(&[V], &std::rc::Rc<R_ValidatorValidator_ContextOutput__w2>) -> R>(e) })(ao_x0, ao_x1) } }; t(b, &{ let s0 = (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "context")? }}); let s1 = (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}); let mut r: R_ValidatorValidator_ContextOutput__w2 = R_ValidatorValidator_ContextOutput__w2 { f_context: Some(s0), f_output: Some(s1), extra: Vec::new(), order: crate::rt::order_add(&crate::rt::order_empty(), &[0, 1]), view: Default::default() }; std::rc::Rc::new(r) }) } None => (match crate::rt::typed_entry_in(known_entries__w2(), &*v_afterAllValidator, 2788613563) { Some((e, b)) => { let t: fn(&[V]) -> R = unsafe { std::mem::transmute::<usize, fn(&[V]) -> R>(e) }; t(b) } None => call_text(&*v_afterAllValidator, &[obj_lit(vec![("context", (match &t_scopedParams { Some(r) => r.f_context.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "context")? }})), ("output", (match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}))])], "afterAllValidator") }) })?);
             }
         }
         if (truthy(&member_lit(&(match &t_scopedParams { Some(r) => r.f_output.as_ref().map_or(V::Undef, |x| (*x).clone()), None => { std::hint::cold_path(); member_lit(&*g_scopedParams, "output")? }}), "errCount")?)) {
@@ -14696,8 +13154,6 @@ pub fn t_Validator_Validator_lambda_23_void_run__w2(bound: &[V], a_0: &V, a_1: &
             return Ok({ thread_local! { static E: std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2> = std::rc::Rc::new(Default::default()); } E.with(|e| e.clone()) });
         }
     }
-    #[allow(unreachable_code)]
-    Err(error("TypeError", "the typed answer of Validator_Validator_lambda_23 is not its record"))
 }
 fn p_Validator_Validator_lambda_23_void_site__w2() -> usize { static SITE: u8 = 0; &SITE as *const u8 as usize }
 pub fn t_Validator_Validator_lambda_23_void__w2(bound: &[V], a_0: &V, a_1: &V, a_2: &std::rc::Rc<R_ArrayValidatorvalidateItems_KeywordLocationInstanceLocationInstanceKey__w2>) -> Result<std::rc::Rc<R_ValidatorValidator_ValidErrorsApplied__w2>, V> {

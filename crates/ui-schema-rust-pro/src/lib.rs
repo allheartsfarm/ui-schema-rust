@@ -14,6 +14,8 @@ pub use ui_schema_rust_runtime::{by_name, lit};
 #[doc(hidden)]
 pub use ui_schema_rust_runtime::slot;
 #[doc(hidden)]
+pub use ui_schema_rust_runtime::method_at;
+#[doc(hidden)]
 pub mod model;
 
 /// The typed values and calls, the runtime's own; calls register this crate's model (and its dependencies') first.
@@ -45,5 +47,5 @@ pub fn register() {
     if DONE.with(|d| d.replace(true)) { return; }
     ui_schema_rust_engine::register();
     ui_schema_rust::register();
-    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/pro", process: model::process, class: model::class, library_class: model::library_class, react_error_handler: model::react_error_handler, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
+    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/pro", process: model::process, class: model::class, library_class: model::library_class, react_error_handler: model::react_error_handler, param_keys: model::param_keys, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
 }

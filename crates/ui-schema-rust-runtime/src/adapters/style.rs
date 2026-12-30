@@ -77,7 +77,7 @@ pub fn inherits(p: &str) -> bool {
         || ["visibility", "color", "font", "font-size", "font-weight", "font-style", "line-height", "letter-spacing", "text-align", "text-transform", "white-space"].iter().any(|x| x.eq_ignore_ascii_case(p))
 }
 /// the text-only properties a child inherits
-pub const INHERITED_OTHER: &[&str] = &["cursor", "pointer-events", "user-select", "-webkit-user-select", "writing-mode", "direction", "font-family", "word-break", "overflow-wrap", "text-overflow", "list-style-type"];
+pub const INHERITED_OTHER: &[&str] = &["cursor", "pointer-events", "user-select", "-webkit-user-select", "writing-mode", "direction", "font-family", "word-spacing", "word-break", "overflow-wrap", "text-overflow", "list-style-type"];
 #[derive(Clone, Debug, PartialEq)]
 pub enum LineHeight { Normal, Factor(f64), Px(f64) }
 

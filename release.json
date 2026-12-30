@@ -1035,6 +1035,7 @@
       }
     }
   ],
+  "grade": null,
   "set": "ui-schema-rust",
   "name": "ui-schema-rust",
   "pin": "7c943fef9b148cffa0dad7f3dd6ebbb35aa5f774",
@@ -1239,7 +1240,7 @@
   ],
   "cargoTest": {
     "lib": {
-      "passed": 52,
+      "passed": 56,
       "failed": 0,
       "ignored": 3
     },
@@ -1640,17 +1641,17 @@
     }
   },
   "realTypes": {
-    "ui-schema-rust-json-pointer": 5,
-    "ui-schema-rust": 54,
-    "ui-schema-rust-json-schema": 114,
+    "ui-schema-rust-json-pointer": 3,
+    "ui-schema-rust": 14,
+    "ui-schema-rust-json-schema": 86,
     "ui-schema-rust-dictionary": 31,
-    "ui-schema-rust-engine": 162,
-    "ui-schema-rust-ds-material": 173,
-    "ui-schema-rust-pro": 15,
-    "ui-schema-rust-kit-dnd": 24,
-    "ui-schema-rust-material-pickers": 308,
-    "ui-schema-rust-material-dnd": 44,
-    "ui-schema-rust-ds-bootstrap": 49
+    "ui-schema-rust-engine": 81,
+    "ui-schema-rust-ds-material": 90,
+    "ui-schema-rust-pro": 3,
+    "ui-schema-rust-kit-dnd": 10,
+    "ui-schema-rust-material-pickers": 184,
+    "ui-schema-rust-material-dnd": 22,
+    "ui-schema-rust-ds-bootstrap": 29
   },
   "limits": {
     "web": {
@@ -1686,7 +1687,7 @@
         "case": "JSON nested 100,000 deep",
         "ok": true,
         "answered": false,
-        "threw": "parse value: SyntaxError: JSON nested deeper than 7904 levels (the most this thread's stack holds)"
+        "threw": "parse value: SyntaxError: JSON nested deeper than 7908 levels (the most this thread's stack holds)"
       }
     ],
     "forms": {
@@ -1717,15 +1718,71 @@
     "failed": [],
     "allFeatures": true,
     "ports": {
-      "ids": 248,
+      "ids": 249,
       "unanswered": [],
       "ended": null
+    },
+    "browser": {
+      "built": true,
+      "steps": [
+        {
+          "step": "type",
+          "frames": 18,
+          "values": {
+            "name": "Ada Lovelace"
+          }
+        },
+        {
+          "step": "click",
+          "frames": 21,
+          "values": {
+            "name": "Ada Lovelace",
+            "newsletter": true
+          }
+        },
+        {
+          "step": "popup",
+          "frames": 31,
+          "values": {
+            "name": "Ada Lovelace",
+            "newsletter": true
+          }
+        },
+        {
+          "step": "pick",
+          "frames": 47,
+          "values": {
+            "name": "Ada Lovelace",
+            "newsletter": true,
+            "size": "small"
+          }
+        },
+        {
+          "step": "scroll",
+          "frames": 122,
+          "values": {
+            "name": "Ada Lovelace",
+            "newsletter": true,
+            "size": "small"
+          }
+        },
+        {
+          "step": "scroll back",
+          "frames": 195,
+          "values": {
+            "name": "Ada Lovelace",
+            "newsletter": true,
+            "size": "small"
+          }
+        }
+      ],
+      "ok": true
     }
   },
   "semver": {
-    "baseline": "0.4.1",
-    "version": "0.5.0",
+    "baseline": "0.5.0",
+    "version": "0.6.0",
     "bumped": true,
-    "breaking": 6
+    "breaking": 2
   }
 }

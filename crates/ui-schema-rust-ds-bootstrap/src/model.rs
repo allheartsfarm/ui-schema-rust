@@ -3,7 +3,7 @@
 #![allow(unused_mut, unused_variables, unused_assignments, unreachable_code, non_snake_case, dead_code, unused_parens, unused_braces)]
 //! @name= "@ui-schema/ao-screen-host"
 //! @language= "typescript"
-//! @package= {"name":"@ui-schema/ao-screen-host","version":"0.0.0","licence":"MIT","notice":"MIT: see LICENSE in the original","source":"packages/ao-screen-host/src","manifest":{"main":"./index.cjs","module":"./esm/index.js","dependencies":{"@ui-schema/ao-screen-host-cm":"*","@ui-schema/ao-screen-host-color":"*","@ui-schema/ao-test-helpers":"*","@ui-schema/demo-server":"*","@ui-schema/demo-web":"*","@ui-schema/dictionary":"*","@ui-schema/docs":"*","@ui-schema/ds-bootstrap":"*","@ui-schema/ds-material":"*","@ui-schema/json-pointer":"*","@ui-schema/json-schema":"*","@ui-schema/kit-codemirror":"*","@ui-schema/kit-dnd":"*","@ui-schema/material-code":"*","@ui-schema/material-color":"*","@ui-schema/material-colorful":"*","@ui-schema/material-dnd":"*","@ui-schema/material-pickers":"*","@ui-schema/pro":"*","@ui-schema/react":"*","@ui-schema/ui-schema":"*"},"peerDependencies":{"react":"*"},"license":"MIT"}}
+//! @package= {"name":"@ui-schema/ao-screen-host","version":"0.0.0","licence":"MIT","notice":"MIT: see LICENSE in the original","source":"packages/ao-screen-host/src","manifest":{"main":"./index.cjs","module":"./esm/index.js","dependencies":{"@ui-schema/ao-screen-host-cm":"*","@ui-schema/ao-screen-host-color":"*","@ui-schema/ao-test-helpers":"*","@ui-schema/demo-server":"*","@ui-schema/demo-web":"*","@ui-schema/dictionary":"*","@ui-schema/docs":"*","@ui-schema/ds-bootstrap":"*","@ui-schema/ds-material":"*","@ui-schema/json-pointer":"*","@ui-schema/json-schema":"*","@ui-schema/kit-codemirror":"*","@ui-schema/kit-dnd":"*","@ui-schema/material-code":"*","@ui-schema/material-color":"*","@ui-schema/material-colorful":"*","@ui-schema/material-dnd":"*","@ui-schema/material-pickers":"*","@ui-schema/pro":"*","@ui-schema/react":"*","@ui-schema/ui-schema":"*"},"peerDependencies":{"react":"*"},"license":"MIT"},"notices":{"LICENSE":"MIT License\n\nCopyright (c) 2025 Michael Becker <michael@bemit.codes> (https://bemit.codes)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"}}
 //! @reexports {"module":"packages/ds-material/src/GridItemPlugin/index.ts","from":"packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx","names":"*"}
 //! @reexports {"module":"packages/ds-material/src/GroupRenderer/index.ts","from":"packages/ds-material/src/GroupRenderer/GroupRenderer.tsx","names":"*"}
 //! @reexports {"module":"packages/ds-material/src/Binding/Components/index.ts","from":"packages/ds-material/src/Binding/Components/Components.ts","names":"*"}
@@ -964,15 +964,15 @@
 //! @loads {"module":"packages/ui-schema/src/SchemaResource/Canonical.ts","from":"packages/json-pointer/src/toPointer/index.ts"}
 //! @loads {"module":"packages/ui-schema/src/SchemaResource/walkBranch.ts","from":"packages/ui-schema/src/SchemaResource/Canonical.ts"}
 //! @loads {"module":"packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.ts","from":"packages/json-pointer/src/unescapePointer/index.ts"}
-//! @exports {"name":"Screen","module":"packages/ao-screen-host/src/index.tsx","process":"ao_screen_host_src_index_Screen","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:109#Screen","types":"export declare function Screen({ screen, onStore, onValidity }: {\n    onStore: any;\n    onValidity: any;\n    screen: any;\n}): import(\"react/jsx-runtime\").JSX.Element;"}
-//! @exports {"name":"__package_dictionary","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_dictionary_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:155#__package_dictionary","types":"export declare const __package_dictionary: any[];"}
-//! @exports {"name":"__package_engine","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_engine_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:211#__package_engine","types":"export declare const __package_engine: any[];"}
-//! @exports {"name":"__package_ds_material","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_ds_material_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:264#__package_ds_material","types":"export declare const __package_ds_material: any[];"}
-//! @exports {"name":"__package_pro","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_pro_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:266#__package_pro","types":"export declare const __package_pro: any[];"}
-//! @exports {"name":"__package_kit_dnd","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_kit_dnd_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:277#__package_kit_dnd","types":"export declare const __package_kit_dnd: any[];"}
-//! @exports {"name":"__package_material_pickers","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_material_pickers_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:281#__package_material_pickers","types":"export declare const __package_material_pickers: any[];"}
-//! @exports {"name":"__package_material_dnd","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_material_dnd_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:295#__package_material_dnd","types":"export declare const __package_material_dnd: any[];"}
-//! @exports {"name":"__package_ds_bootstrap","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_ds_bootstrap_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:312#__package_ds_bootstrap","types":"export declare const __package_ds_bootstrap: any[];"}
+//! @exports {"name":"Screen","module":"packages/ao-screen-host/src/index.tsx","process":"ao_screen_host_src_index_Screen","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:109#Screen","types":"export declare function Screen({ screen, onStore, onValidity, onStoreRaw, onValidityRaw }: {\n    onStore: any;\n    onStoreRaw: any;\n    onValidity: any;\n    onValidityRaw: any;\n    screen: any;\n}): import(\"react/jsx-runtime\").JSX.Element;"}
+//! @exports {"name":"__package_dictionary","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_dictionary_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:159#__package_dictionary","types":"export declare const __package_dictionary: any[];"}
+//! @exports {"name":"__package_engine","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_engine_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:215#__package_engine","types":"export declare const __package_engine: any[];"}
+//! @exports {"name":"__package_ds_material","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_ds_material_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:268#__package_ds_material","types":"export declare const __package_ds_material: any[];"}
+//! @exports {"name":"__package_pro","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_pro_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:270#__package_pro","types":"export declare const __package_pro: any[];"}
+//! @exports {"name":"__package_kit_dnd","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_kit_dnd_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:281#__package_kit_dnd","types":"export declare const __package_kit_dnd: any[];"}
+//! @exports {"name":"__package_material_pickers","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_material_pickers_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:285#__package_material_pickers","types":"export declare const __package_material_pickers: any[];"}
+//! @exports {"name":"__package_material_dnd","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_material_dnd_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:299#__package_material_dnd","types":"export declare const __package_material_dnd: any[];"}
+//! @exports {"name":"__package_ds_bootstrap","module":"packages/ao-screen-host/src/index.tsx","value":"ao_screen_host_src_index___package_ds_bootstrap_value","origin":"@ui-schema/ao-screen-host@0.0.0/index.tsx:316#__package_ds_bootstrap","types":"export declare const __package_ds_bootstrap: any[];"}
 //! @classes {"id":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary","name":"WidgetEngineErrorBoundary","module":"packages/react/src/WidgetEngine/WidgetEngineErrorBoundary.tsx","extends":"react.Component","init":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_init","params":[],"methods":{"componentDidCatch":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_componentDidCatch","render":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_render"},"statics":{"getDerivedStateFromError":"WidgetEngineErrorBoundary_WidgetEngineErrorBoundary_static_getDerivedStateFromError"}}
 //! @classes {"id":"resolveRef_SchemaRefPending","name":"SchemaRefPending","module":"packages/react/src/ReferencingHandler/resolveRef.ts","extends":"js.Error","init":"resolveRef_SchemaRefPending_init","params":[],"methods":{}}
 //! @classes {"id":"UIStorePro_UIStorePro","name":"UIStorePro","module":"packages/pro/src/UIStorePro/UIStorePro.ts","extends":"UIStorePro_UIStoreProRecord_value","init":"UIStorePro_UIStorePro_init","params":[],"methods":{}}
@@ -1010,10 +1010,10 @@
 //! @ports {"id":"js.iteratorClose","kind":"call","out":"unknown","sites":["packages/ao-screen-host/src/index.tsx:114","packages/react/src/UIApi/UIApi.tsx:143","packages/react/src/Utils/useDebounceValue/useDebounceValue.ts:26","packages/react/src/ValidityReporter/ValidityReporter.tsx:6","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:38","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:39","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:36","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:111","packages/pro/src/UIStorePro/UIStorePro.ts:106","packages/kit-dnd/src/useDraggable/useDraggable.ts:48","packages/kit-dnd/src/useDraggable/useDraggable.ts:51","packages/kit-dnd/src/useDraggable/useDraggable.ts:83","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:27","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:26","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:23","packages/ui-schema/src/SchemaResource/walkBranch.ts:103","packages/ui-schema/src/SchemaResource/walkBranch.ts:118","packages/ui-schema/src/SchemaResource/walkBranch.ts:147","packages/ui-schema/src/SchemaResource/walkBranch.ts:163","packages/ui-schema/src/SchemaResource/walkBranch.ts:180","packages/ui-schema/src/SchemaResource/walkBranch.ts:208","packages/ui-schema/src/SchemaResource/walkBranch.ts:226","packages/json-schema/src/Validator/Validator.ts:234"]}
 //! @ports {"id":"react.useMemo","kind":"call","out":"unknown","sites":["packages/ao-screen-host/src/index.tsx:119","packages/ao-screen-host/src/index.tsx:123","packages/react/src/UIMeta/UIMeta.tsx:65","packages/react/src/UIStore/UIStoreProvider.tsx:36","packages/react/src/SchemaResourceProvider/SchemaResourceProvider.tsx:30","packages/react/src/UIApi/UIApi.tsx:166","packages/react/src/UIStore/UIStoreProvider.tsx:23","packages/react/src/UIStoreActions/UIStoreActionsProvider.tsx:19","packages/react/src/WidgetEngine/NextPlugin.tsx:47","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:59","packages/react/src/CombiningHandler/useSchemaCombine.ts:47","packages/react/src/ReferencingHandler/useSchemaRef.ts:21","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:37","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:45","packages/ds-material/src/Grid/Grid.tsx:65","packages/ds-material/src/Widgets/TextField/TextField.tsx:164","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:156","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:58","packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx:23","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:26","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:34","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:26","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:34","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:27","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:35","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:46","packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx:36","packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:22","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:36","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:32","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:48","packages/ao-screen-host/src/index.tsx:65","packages/react/src/DependentHandler/DependentHandler.tsx:18","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:11","packages/material-dnd/src/injectBlock/injectBlock.tsx:25"]}
 //! @ports {"id":"react.useCallback","kind":"call","out":"function","sites":["packages/ao-screen-host/src/index.tsx:120","packages/react/src/UIApi/UIApi.tsx:145","packages/react/src/Utils/useDebounceValue/useDebounceValue.ts:43","packages/react/src/Utils/useDebounceValue/useDebounceValue.ts:49","packages/react/src/ReferencingHandler/useSchemaNetworkRef.ts:34","packages/react/src/ReferencingHandler/useSchemaNetworkRef.ts:48","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:44","packages/pro/src/UIStorePro/UIStorePro.ts:108","packages/pro/src/UIStorePro/UIStorePro.ts:169","packages/pro/src/UIStorePro/UIStorePro.ts:176","packages/pro/src/UIStorePro/UIStorePro.ts:183","packages/kit-dnd/src/useOnIntent/useOnIntent.ts:29","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:77"]}
-//! @ports {"id":"framework.element","kind":"call","out":"host","sites":["packages/ao-screen-host/src/index.tsx:129","packages/ao-screen-host/src/index.tsx:128","packages/ao-screen-host/src/index.tsx:127","packages/ao-screen-host/src/index.tsx:134","packages/ao-screen-host/src/index.tsx:133","packages/ao-screen-host/src/index.tsx:132","packages/ao-screen-host/src/index.tsx:138","packages/react/src/UIMeta/UIMeta.tsx:76","packages/react/src/UIStore/UIStoreProvider.tsx:40","packages/react/src/UIStore/UIStoreProvider.tsx:39","packages/react/src/UIStore/UIStoreProvider.tsx:37","packages/ds-bootstrap/src/GridContainer/GridContainer.tsx:15","packages/react/src/WidgetEngine/WidgetEngine.tsx:142","packages/react/src/WidgetEngine/WidgetEngine.tsx:169","packages/react/src/WidgetEngine/WidgetEngine.tsx:181","packages/ao-screen-host/src/index.tsx:106","packages/ds-material/src/GridContainer/GridContainer.tsx:17","packages/react/src/NoWidget/NoWidget.tsx:4","packages/react/src/SchemaResourceProvider/SchemaResourceProvider.tsx:42","packages/react/src/Translate/Translate.tsx:30","packages/react/src/Translate/Translate.tsx:38","packages/react/src/TranslateTitle/TranslateTitle.tsx:18","packages/react/src/UIApi/UIApi.tsx:171","packages/react/src/UIStore/UIStoreProvider.tsx:24","packages/react/src/UIStoreActions/UIStoreActionsProvider.tsx:21","packages/react/src/ValidityReporter/ValidityReporter.tsx:49","packages/react/src/WidgetEngine/NextPlugin.tsx:113","packages/react/src/WidgetEngine/WidgetEngineErrorBoundary.tsx:27","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:106","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:116","packages/react/src/CombiningHandler/CombiningHandler.tsx:12","packages/react/src/ConditionalHandler/ConditionalHandler.tsx:19","packages/react/src/DefaultHandler/DefaultHandler.tsx:55","packages/react/src/DependentHandler/DependentHandler.tsx:70","packages/react/src/DependentHandler/DependentHandler.tsx:76","packages/react/src/InjectSplitSchemaPlugin/InjectSplitSchemaPlugin.tsx:39","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:39","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:27","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:30","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:29","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:32","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:42","packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:86","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:34","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:31","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:30","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:95","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:77","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:73","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:103","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:72","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:152","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:71","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:61","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:35","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:33","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:54","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:55","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:49","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:63","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:64","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:58","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:76","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:77","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:67","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:89","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:90","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:81","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:47","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:73","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:77","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:87","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:112","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:76","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:75","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:71","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:160","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:159","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:51","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:54","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:49","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:28","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:120","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:119","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:66","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:48","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:65","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:64","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:63","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:69","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:72","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:90","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:53","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:58","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:42","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:65","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:40","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:55","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:54","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:66","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:64","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:79","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:78","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:88","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:87","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:52","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:51","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:95","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:33","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:36","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:31","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:18","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:16","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:35","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:36","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:21","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:45","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:40","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:62","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:63","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:49","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:19","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:37","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:50","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:45","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:52","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:60","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:61","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:65","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:64","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:59","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:43","packages/ds-material/src/Component/ListButton/ListButton.tsx:40","packages/ds-material/src/Component/ListButton/ListButton.tsx:39","packages/ds-material/src/Component/ListButton/ListButton.tsx:34","packages/ds-material/src/Component/ListButton/ListButton.tsx:51","packages/ds-material/src/Component/ListButton/ListButton.tsx:46","packages/ds-material/src/Component/ListButton/ListButton.tsx:32","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:28","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:27","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:41","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:35","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:31","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:39","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:37","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:29","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:17","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:22","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:16","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:9","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:10","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:11","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:12","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:8","packages/ds-material/src/Grid/Grid.tsx:38","packages/ds-material/src/Grid/Grid.tsx:72","packages/ds-material/src/Grid/Grid.tsx:75","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:132","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:115","packages/ds-material/src/Widgets/Card/Card.tsx:25","packages/ds-material/src/Widgets/Card/Card.tsx:20","packages/ds-material/src/Widgets/Card/Card.tsx:30","packages/ds-material/src/Widgets/Card/Card.tsx:28","packages/ds-material/src/Widgets/Card/Card.tsx:18","packages/ds-material/src/Widgets/Card/Card.tsx:13","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:31","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:30","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:39","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:33","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:23","packages/ds-material/src/Widgets/GenericList/GenericList.tsx:31","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:27","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:22","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:31","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:11","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:246","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:32","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:80","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:68","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:82","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:65","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:115","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:117","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:114","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:125","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:124","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:133","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:109","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:35","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:37","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:34","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:44","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:76","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:29","packages/ds-material/src/Widgets/Select/Select.tsx:38","packages/ds-material/src/Widgets/Select/Select.tsx:46","packages/ds-material/src/Widgets/Select/Select.tsx:39","packages/ds-material/src/Widgets/Select/Select.tsx:86","packages/ds-material/src/Widgets/Select/Select.tsx:32","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:44","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:50","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:45","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:97","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:38","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:29","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:28","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:32","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:72","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:27","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:38","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:37","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:59","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:60","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:46","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:36","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:101","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:100","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:106","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:105","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:116","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:114","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:149","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:133","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:156","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:131","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:90","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:175","packages/ds-material/src/Widgets/Table/Table.tsx:13","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:15","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:14","packages/ds-material/src/Widgets/TextField/TextField.tsx:74","packages/ds-material/src/Widgets/TextField/TextField.tsx:73","packages/ds-material/src/Widgets/TextField/TextField.tsx:82","packages/ds-material/src/Widgets/TextField/TextField.tsx:83","packages/ds-material/src/Widgets/TextField/TextField.tsx:81","packages/ds-material/src/Widgets/TextField/TextField.tsx:139","packages/ds-material/src/Widgets/TextField/TextField.tsx:80","packages/ds-material/src/Widgets/TextField/TextField.tsx:146","packages/ds-material/src/Widgets/TextField/TextField.tsx:174","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:98","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:97","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:147","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:100","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:155","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:96","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:163","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:179","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:66","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:65","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:74","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:75","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:73","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:126","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:72","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:138","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:166","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:31","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:40","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:49","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:33","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:45","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:46","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:43","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:49","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:32","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:31","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:36","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:63","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:46","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:67","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:35","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:97","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:109","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:115","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:107","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:123","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:96","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:36","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:54","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:57","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:55","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:61","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:35","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:34","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:74","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:84","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:41","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:65","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:68","packages/ds-material/src/GroupRenderer/GroupRenderer.tsx:17","packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx:30","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:46","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:45","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:46","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:45","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:47","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:46","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:61","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:56","packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx:42","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:18","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:13","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:12","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:11","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:46","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:41","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:49","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:61","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:57","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:79","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:80","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:75","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:73","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:40","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:41","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:36","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:44","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:56","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:52","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:74","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:75","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:70","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:68","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:34","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:45","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:40","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:48","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:72","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:73","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:60","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:58","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:38","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:91","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:85","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:109","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:94","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:124","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:112","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:74","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:62","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:88","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:81","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:111","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:106","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:114","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:91","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:129","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:117","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:67","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:56","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:21","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:20","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:46","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:50","packages/ds-bootstrap/src/Component/Required/Required.tsx:3","packages/ds-bootstrap/src/Grid/Grid.tsx:47","packages/ds-bootstrap/src/Grid/Grid.tsx:51","packages/ds-bootstrap/src/Grid/Grid.tsx:50","packages/ds-bootstrap/src/Grid/Grid.tsx:31","packages/ds-bootstrap/src/Grid/Grid.tsx:39","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:26","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:46","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:47","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:45","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:49","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:25","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:91","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:92","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:90","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:94","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:107","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:89","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:59","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:60","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:58","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:84","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:57","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:30","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:31","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:29","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:33","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:68","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:28","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:52","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:53","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:51","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:55","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:78","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:50","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:93","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:83","packages/ao-screen-host/src/index.tsx:66","packages/ao-screen-host/src/index.tsx:70","packages/ao-screen-host/src/index.tsx:71","packages/ao-screen-host/src/index.tsx:72","packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx:35","packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx:52","packages/react/src/UIStore/extractValidity.tsx:17","packages/react/src/UIStore/extractValue.tsx:15","packages/react/src/WidgetEngine/NextPlugin.tsx:77","packages/react/src/DependentHandler/DependentHandler.tsx:56","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:26","packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:26","packages/react/src/SchemaPluginsAdapter/SchemaPluginsAdapter.tsx:21","packages/ds-material/src/BaseComponents/Table/TableContext.tsx:17","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:39","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:46","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:38","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:37","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:91","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:69","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:84","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:83","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:99","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:76","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:74","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:68","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:40","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:46","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:51","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:55","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:64","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:63","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:50","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:70","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:69","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:76","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:83","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:67","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:45","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:117","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:103","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:102","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:107","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:188","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:189","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:174","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:106","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:194","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:101","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:49","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:66","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:46","packages/ds-material/src/Widgets/Select/Select.tsx:76","packages/ds-material/src/Widgets/Select/Select.tsx:70","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:86","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:87","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:80","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:36","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:34","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:51","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:49","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:64","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:70","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:62","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:48","packages/material-dnd/src/DndListRenderer/DndListRenderer.tsx:67","packages/material-dnd/src/injectBlock/injectBlock.tsx:35","packages/ds-bootstrap/src/Binding/Components/Components.tsx:8","packages/ds-bootstrap/src/Binding/Components/Components.tsx:9","packages/ds-bootstrap/src/Binding/Components/Components.tsx:10","packages/ds-bootstrap/src/Binding/Components/Components.tsx:7","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:31","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:41","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:35","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:75","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:63","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:55","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:34","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:35","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:33","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:37","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:73","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:32","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:23","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:24","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:22","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:60","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:59","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:26","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:74","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:21","packages/react/src/UIMeta/UIMeta.tsx:48","packages/ao-screen-host/src/index.tsx:94","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:50","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:49","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:38","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:34","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:24","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:15","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:14","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:21","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:20","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:47","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:65","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:41","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:16","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:34","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:13","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:62","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:35","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:32","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:44","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:43","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:28","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:84","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:64","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:38","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:33","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:15","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:24","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:14","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:33","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:31"]}
-//! @ports {"id":"@mui/x-date-pickers/LocalizationProvider.value.LocalizationProvider","kind":"value","out":"function","sites":["packages/ao-screen-host/src/index.tsx:138"]}
+//! @ports {"id":"framework.element","kind":"call","out":"host","sites":["packages/ao-screen-host/src/index.tsx:133","packages/ao-screen-host/src/index.tsx:132","packages/ao-screen-host/src/index.tsx:131","packages/ao-screen-host/src/index.tsx:138","packages/ao-screen-host/src/index.tsx:137","packages/ao-screen-host/src/index.tsx:136","packages/ao-screen-host/src/index.tsx:142","packages/react/src/UIMeta/UIMeta.tsx:76","packages/react/src/UIStore/UIStoreProvider.tsx:40","packages/react/src/UIStore/UIStoreProvider.tsx:39","packages/react/src/UIStore/UIStoreProvider.tsx:37","packages/ds-bootstrap/src/GridContainer/GridContainer.tsx:15","packages/react/src/WidgetEngine/WidgetEngine.tsx:142","packages/react/src/WidgetEngine/WidgetEngine.tsx:169","packages/react/src/WidgetEngine/WidgetEngine.tsx:181","packages/ao-screen-host/src/index.tsx:106","packages/ds-material/src/GridContainer/GridContainer.tsx:17","packages/react/src/NoWidget/NoWidget.tsx:4","packages/react/src/SchemaResourceProvider/SchemaResourceProvider.tsx:42","packages/react/src/Translate/Translate.tsx:30","packages/react/src/Translate/Translate.tsx:38","packages/react/src/TranslateTitle/TranslateTitle.tsx:18","packages/react/src/UIApi/UIApi.tsx:171","packages/react/src/UIStore/UIStoreProvider.tsx:24","packages/react/src/UIStoreActions/UIStoreActionsProvider.tsx:21","packages/react/src/ValidityReporter/ValidityReporter.tsx:49","packages/react/src/WidgetEngine/NextPlugin.tsx:113","packages/react/src/WidgetEngine/WidgetEngineErrorBoundary.tsx:27","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:106","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:116","packages/react/src/CombiningHandler/CombiningHandler.tsx:12","packages/react/src/ConditionalHandler/ConditionalHandler.tsx:19","packages/react/src/DefaultHandler/DefaultHandler.tsx:55","packages/react/src/DependentHandler/DependentHandler.tsx:70","packages/react/src/DependentHandler/DependentHandler.tsx:76","packages/react/src/InjectSplitSchemaPlugin/InjectSplitSchemaPlugin.tsx:39","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:39","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:27","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:30","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:29","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:32","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:42","packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:86","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:34","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:31","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:30","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:95","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:77","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:73","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:103","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:72","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:152","packages/ds-material/src/BaseComponents/Table/TableFooter.tsx:71","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:61","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:35","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:33","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:54","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:55","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:49","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:63","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:64","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:58","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:76","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:77","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:67","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:89","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:90","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:81","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:47","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:73","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:77","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:87","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:112","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:76","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:75","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:71","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:160","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:159","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:51","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:54","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:49","packages/ds-material/src/BaseComponents/Table/TableRowActionDelete.tsx:28","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:120","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:119","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:66","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:48","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:65","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:64","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:63","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:69","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:72","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:90","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:53","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:58","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:42","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:65","packages/ds-material/src/BaseComponents/GenericList/GenericListFooter.tsx:40","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:55","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:54","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:66","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:64","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:79","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:78","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:88","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:87","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:52","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:51","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:95","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:33","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:36","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:31","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:18","packages/ds-material/src/BaseComponents/GenericList/GenericListItemMore.tsx:16","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:35","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:36","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:21","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:45","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:40","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:62","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:63","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:49","packages/ds-material/src/BaseComponents/GenericList/GenericListItemPos.tsx:19","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:37","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:50","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:45","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:52","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:60","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:61","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:65","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:64","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:59","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:43","packages/ds-material/src/Component/ListButton/ListButton.tsx:40","packages/ds-material/src/Component/ListButton/ListButton.tsx:39","packages/ds-material/src/Component/ListButton/ListButton.tsx:34","packages/ds-material/src/Component/ListButton/ListButton.tsx:51","packages/ds-material/src/Component/ListButton/ListButton.tsx:46","packages/ds-material/src/Component/ListButton/ListButton.tsx:32","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:28","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:27","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:41","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:35","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:31","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:39","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:37","packages/ds-material/src/Component/TitleBoxRead/TitleBoxRead.tsx:29","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:17","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:22","packages/ds-material/src/Component/Tooltip/Tooltip.tsx:16","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:9","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:10","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:11","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:12","packages/ds-material/src/ErrorFallback/ErrorFallback.tsx:8","packages/ds-material/src/Grid/Grid.tsx:38","packages/ds-material/src/Grid/Grid.tsx:72","packages/ds-material/src/Grid/Grid.tsx:75","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:132","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:115","packages/ds-material/src/Widgets/Card/Card.tsx:25","packages/ds-material/src/Widgets/Card/Card.tsx:20","packages/ds-material/src/Widgets/Card/Card.tsx:30","packages/ds-material/src/Widgets/Card/Card.tsx:28","packages/ds-material/src/Widgets/Card/Card.tsx:18","packages/ds-material/src/Widgets/Card/Card.tsx:13","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:31","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:30","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:39","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:33","packages/ds-material/src/Widgets/FormGroup/FormGroup.tsx:23","packages/ds-material/src/Widgets/GenericList/GenericList.tsx:31","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:27","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:22","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:31","packages/ds-material/src/Widgets/LabelBox/LabelBox.tsx:11","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:246","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:32","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:80","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:68","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:82","packages/ds-material/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:65","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:115","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:117","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:114","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:125","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:124","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:133","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:109","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:35","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:37","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:34","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:44","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:76","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:29","packages/ds-material/src/Widgets/Select/Select.tsx:38","packages/ds-material/src/Widgets/Select/Select.tsx:46","packages/ds-material/src/Widgets/Select/Select.tsx:39","packages/ds-material/src/Widgets/Select/Select.tsx:86","packages/ds-material/src/Widgets/Select/Select.tsx:32","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:44","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:50","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:45","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:97","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:38","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:29","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:28","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:32","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:72","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:27","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:38","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:37","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:59","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:60","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:46","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:36","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:101","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:100","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:106","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:105","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:116","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:114","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:149","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:133","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:156","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:131","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:90","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:175","packages/ds-material/src/Widgets/Table/Table.tsx:13","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:15","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:14","packages/ds-material/src/Widgets/TextField/TextField.tsx:74","packages/ds-material/src/Widgets/TextField/TextField.tsx:73","packages/ds-material/src/Widgets/TextField/TextField.tsx:82","packages/ds-material/src/Widgets/TextField/TextField.tsx:83","packages/ds-material/src/Widgets/TextField/TextField.tsx:81","packages/ds-material/src/Widgets/TextField/TextField.tsx:139","packages/ds-material/src/Widgets/TextField/TextField.tsx:80","packages/ds-material/src/Widgets/TextField/TextField.tsx:146","packages/ds-material/src/Widgets/TextField/TextField.tsx:174","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:98","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:97","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:147","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:100","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:155","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:96","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:163","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:179","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:66","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:65","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:74","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:75","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:73","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:126","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:72","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:138","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:166","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:31","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:40","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:49","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:33","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:45","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:46","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:43","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:49","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:32","packages/ds-material/src/WidgetsRead/WidgetBooleanRead/WidgetBooleanRead.tsx:31","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:36","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:63","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:46","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:67","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:35","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:97","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:109","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:115","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:107","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:123","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:96","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:36","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:54","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:57","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:55","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:61","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:35","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:34","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:74","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:84","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:41","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:65","packages/ds-material/src/GridItemPlugin/GridItemPlugin.tsx:68","packages/ds-material/src/GroupRenderer/GroupRenderer.tsx:17","packages/kit-dnd/src/KitDndProvider/KitDndProvider.tsx:30","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:46","packages/material-pickers/src/WidgetDatePicker/WidgetDatePicker.tsx:45","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:46","packages/material-pickers/src/WidgetDateTimePicker/WidgetDateTimePicker.tsx:45","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:47","packages/material-pickers/src/WidgetTimePicker/WidgetTimePicker.tsx:46","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:61","packages/material-dnd/src/DndBlocksRenderer/DndBlocksRenderer.tsx:56","packages/material-dnd/src/DragDropBlockProvider/DragDropBlockProvider.tsx:42","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:18","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:13","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:12","packages/material-dnd/src/DragDropBlockSelector/DragDropBlockSelector.tsx:11","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:46","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:41","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:49","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:61","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:57","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:79","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:80","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:75","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:73","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:40","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:41","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:36","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:44","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:56","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:52","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:74","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:75","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:70","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:68","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:34","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:45","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:40","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:48","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:72","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:73","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:60","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:58","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:38","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:91","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:85","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:109","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:94","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:124","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:112","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:74","packages/material-dnd/src/WidgetsBase/AreaRenderer/AreaRenderer.tsx:62","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:88","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:81","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:111","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:106","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:114","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:91","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:129","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:117","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:67","packages/material-dnd/src/WidgetsBase/SortableListItem/SortableListItem.tsx:56","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:21","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:20","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:46","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:50","packages/ds-bootstrap/src/Component/Required/Required.tsx:3","packages/ds-bootstrap/src/Grid/Grid.tsx:47","packages/ds-bootstrap/src/Grid/Grid.tsx:51","packages/ds-bootstrap/src/Grid/Grid.tsx:50","packages/ds-bootstrap/src/Grid/Grid.tsx:31","packages/ds-bootstrap/src/Grid/Grid.tsx:39","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:26","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:46","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:47","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:45","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:49","packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx:25","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:91","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:92","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:90","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:94","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:107","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:89","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:59","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:60","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:58","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:84","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:57","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:30","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:31","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:29","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:33","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:68","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:28","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:52","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:53","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:51","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:55","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:78","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:50","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:93","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:83","packages/ao-screen-host/src/index.tsx:66","packages/ao-screen-host/src/index.tsx:70","packages/ao-screen-host/src/index.tsx:71","packages/ao-screen-host/src/index.tsx:72","packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx:35","packages/react/src/applyWidgetEngine/applyWidgetEngine.tsx:52","packages/react/src/UIStore/extractValidity.tsx:17","packages/react/src/UIStore/extractValue.tsx:15","packages/react/src/WidgetEngine/NextPlugin.tsx:77","packages/react/src/DependentHandler/DependentHandler.tsx:56","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:26","packages/react/src/VirtualWidgetRenderer/VirtualWidgetRenderer.tsx:26","packages/react/src/SchemaPluginsAdapter/SchemaPluginsAdapter.tsx:21","packages/ds-material/src/BaseComponents/Table/TableContext.tsx:17","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:39","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:46","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:38","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:37","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:91","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:69","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:84","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:83","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:99","packages/ds-material/src/BaseComponents/Table/TableRowRenderer.tsx:76","packages/ds-material/src/BaseComponents/GenericList/GenericListContent.tsx:74","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:68","packages/ds-material/src/Component/InfoRenderer/InfoRenderer.tsx:40","packages/ds-material/src/Component/LocaleHelperText/LocaleHelperText.tsx:46","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:51","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:55","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:64","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:63","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:50","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:70","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:69","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:76","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:83","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:67","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:45","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:117","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:103","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:102","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:107","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:188","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:189","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:174","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:106","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:194","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:101","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:49","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:66","packages/ds-material/src/Widgets/OptionsRadio/OptionsRadio.tsx:46","packages/ds-material/src/Widgets/Select/Select.tsx:76","packages/ds-material/src/Widgets/Select/Select.tsx:70","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:86","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:87","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:80","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:36","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:34","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:51","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:49","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:64","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:70","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:62","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:48","packages/material-dnd/src/DndListRenderer/DndListRenderer.tsx:67","packages/material-dnd/src/injectBlock/injectBlock.tsx:35","packages/ds-bootstrap/src/Binding/Components/Components.tsx:8","packages/ds-bootstrap/src/Binding/Components/Components.tsx:9","packages/ds-bootstrap/src/Binding/Components/Components.tsx:10","packages/ds-bootstrap/src/Binding/Components/Components.tsx:7","packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx:31","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:41","packages/ds-bootstrap/src/Component/Icons/Icons.tsx:35","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:75","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:63","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:55","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:34","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:35","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:33","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:37","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:73","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:32","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:23","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:24","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:22","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:60","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:59","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:26","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:74","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:21","packages/react/src/UIMeta/UIMeta.tsx:48","packages/ao-screen-host/src/index.tsx:94","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:50","packages/ds-material/src/BaseComponents/Table/TableHeader.tsx:49","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:38","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:34","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:24","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:15","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:14","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:21","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:20","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:47","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:65","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:41","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:16","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:34","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:13","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:62","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:35","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:32","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:44","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:43","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:28","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:84","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:64","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:38","packages/ds-material/src/WidgetsRead/WidgetOptionsRead/WidgetOptionsRead.tsx:33","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:15","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:24","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:14","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:33","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:31"]}
+//! @ports {"id":"@mui/x-date-pickers/LocalizationProvider.value.LocalizationProvider","kind":"value","out":"function","sites":["packages/ao-screen-host/src/index.tsx:142"]}
 //! @ports {"id":"react.value.Component","kind":"value","out":"function","sites":["packages/react/src/WidgetEngine/WidgetEngineErrorBoundary.tsx:6"]}
-//! @ports {"id":"js.globalNamed","kind":"call","out":"unknown","sites":["packages/ao-screen-host/src/index.tsx:211","packages/ao-screen-host/src/index.tsx:264","packages/ao-screen-host/src/index.tsx:312"]}
+//! @ports {"id":"js.globalNamed","kind":"call","out":"unknown","sites":["packages/ao-screen-host/src/index.tsx:215","packages/ao-screen-host/src/index.tsx:268","packages/ao-screen-host/src/index.tsx:316"]}
 //! @ports {"id":"js.items","kind":"iterate","out":"list","sites":["packages/ao-screen-host/src/index.tsx:123","packages/react/src/UIStore/UIStore.ts:125","packages/react/src/UIStore/UIStoreProvider.tsx:23","packages/react/src/ReferencingHandler/schemaRefUtils.ts:24","packages/react/src/ReferencingHandler/schemaRefUtils.ts:29","packages/react/src/ReferencingHandler/schemaRefUtils.ts:37","packages/react/src/ReferencingHandler/schemaRefUtils.ts:39","packages/react/src/ReferencingHandler/schemaRefUtils.ts:51","packages/react/src/ReferencingHandler/schemaRefUtils.ts:53","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:40","packages/ao-screen-host/src/index.tsx:86","packages/json-schema/src/Validator/Validator.ts:148","packages/json-schema/src/Validator/Validator.ts:161","packages/json-schema/src/StandardValidators/StandardValidators.ts:36","packages/json-schema/src/StandardValidators/StandardValidators.ts:41","packages/json-schema/src/StandardValidators/StandardValidators.ts:58","packages/json-schema/src/StandardValidators/StandardValidators.ts:70","packages/json-schema/src/StandardValidators/StandardValidators.ts:95","packages/json-schema/src/StandardValidators/StandardValidators.ts:104","packages/json-schema/src/StandardValidators/StandardValidators.ts:118","packages/json-schema/src/StandardValidators/StandardValidators.ts:134","packages/json-schema/src/StandardValidators/StandardValidators.ts:147","packages/json-schema/src/StandardValidators/StandardValidators.ts:161","packages/json-schema/src/StandardValidators/StandardValidators.ts:327","packages/json-schema/src/StandardValidators/StandardValidators.ts:344","packages/json-schema/src/StandardValidators/StandardValidators.ts:349","packages/json-schema/src/StandardValidators/StandardValidators.ts:359","packages/json-schema/src/StandardValidators/StandardValidators.ts:364","packages/json-schema/src/StandardValidators/StandardValidators.ts:376","packages/json-schema/src/StandardValidators/StandardValidators.ts:386","packages/json-schema/src/StandardValidators/StandardValidators.ts:391","packages/json-schema/src/StandardValidators/StandardValidators.ts:415","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:396","packages/json-schema/src/StandardValidators/StandardValidators.ts:239","packages/json-schema/src/StandardValidators/StandardValidators.ts:250","packages/json-schema/src/StandardValidators/StandardValidators.ts:260","packages/json-schema/src/StandardValidators/StandardValidators.ts:479","packages/json-schema/src/StandardValidators/StandardValidators.ts:486","packages/ui-schema/src/SchemaResource/Canonical.ts:168","packages/ui-schema/src/SchemaResource/Canonical.ts:203","packages/ui-schema/src/SchemaResource/SchemaResource.ts:163","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:50","packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts:29","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:185","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:189","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:206","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:207","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:208","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:242","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:253","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:67","packages/json-schema/src/Validators/OneOfValidator/OneOfValidator.ts:23","packages/json-schema/src/StandardValidators/StandardValidators.ts:495","packages/pro/src/UIStorePro/UIStorePro.ts:154","packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts:44","packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts:69","packages/json-schema/src/Validators/ObjectValidator/ObjectValidator.ts:70","packages/json-schema/src/Validators/ArrayValidator/ArrayValidator.ts:100","packages/ui-schema/src/SchemaResource/walkBranch.ts:22","packages/ui-schema/src/SchemaResource/walkBranch.ts:23"]}
 //! @ports {"id":"js.objectRest","kind":"call","out":"unknown","sites":["packages/react/src/UIMeta/UIMeta.tsx:53","packages/react/src/UIStore/UIStoreProvider.tsx:33","packages/react/src/WidgetEngine/WidgetEngine.tsx:94","packages/react/src/WidgetEngine/WidgetEngine.tsx:105","packages/ds-material/src/GridContainer/GridContainer.tsx:12","packages/react/src/UIStore/UIStoreProvider.tsx:20","packages/react/src/WidgetRenderer/WidgetRenderer.tsx:37","packages/react/src/CombiningHandler/CombiningHandler.tsx:9","packages/react/src/ObjectRenderer/ObjectRenderer.tsx:17","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:15","packages/react/src/ReferencingHandler/ReferencingHandler.tsx:17","packages/react/src/SchemaRootProvider/SchemaRootProvider.tsx:36","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:22","packages/ds-material/src/BaseComponents/Table/TablePaginationActions.tsx:24","packages/ds-material/src/BaseComponents/Table/TableRenderer.tsx:154","packages/ds-material/src/BaseComponents/GenericList/GenericListItem.tsx:39","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:107","packages/ds-material/src/Widgets/GenericList/GenericList.tsx:18","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:202","packages/ds-material/src/Widgets/SimpleList/SimpleList.tsx:172","packages/ds-material/src/Widgets/TableAdvanced/TableAdvanced.tsx:9","packages/ds-material/src/Widgets/TextField/TextField.tsx:145","packages/ds-material/src/Widgets/TextFieldCell/TextFieldCell.tsx:162","packages/ds-material/src/Widgets/TextFieldDebounced/TextFieldDebounced.tsx:135","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:29","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:38","packages/ds-material/src/Widgets/TextFieldIcon/TextFieldIcon.tsx:47","packages/ds-material/src/WidgetsRead/WidgetTextFieldRead/WidgetTextFieldRead.tsx:71","packages/material-dnd/src/Widgets/DragDropArea/DragDropArea.tsx:24","packages/material-dnd/src/Widgets/DropArea/DropArea.tsx:23","packages/material-dnd/src/Widgets/SortableList/SortableList.tsx:27","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:92","packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx:82","packages/ao-screen-host/src/index.tsx:64","packages/react/src/DependentHandler/DependentHandler.tsx:12","packages/react/src/SchemaPluginsAdapter/SchemaPluginsAdapter.tsx:9","packages/ds-material/src/Widgets/Accordions/Accordions.tsx:27","packages/react/src/UIMeta/UIMeta.tsx:48","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:22"]}
 //! @ports {"id":"immutable.List","kind":"call","out":"host","sites":["packages/react/src/WidgetEngine/WidgetEngine.tsx:112","packages/react/src/WidgetEngine/WidgetEngine.tsx:117","packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts:25","packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts:51","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:20","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:23","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:37","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:42","packages/react/src/TranslateTitle/TranslateTitle.tsx:21","packages/react/src/UIStore/UIStore.ts:109","packages/react/src/UIStore/UIStore.ts:164","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:36","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:25","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:33","packages/pro/src/UIStorePro/UIStorePro.ts:38","packages/pro/src/UIStorePro/UIStorePro.ts:52","packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts:8","packages/ui-schema/src/createMap/createMap.ts:69","packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts:15","packages/react/src/storeScopeUpdater/scopeUpdaterInternals.ts:40","packages/react/src/storeScopeUpdater/scopeUpdaterValidity.ts:13","packages/react/src/storeScopeUpdater/scopeUpdaterValues.ts:17","packages/react/src/ReferencingHandler/parseRefs.ts:181","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:102","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:106","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:34","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:28","packages/ds-material/src/Utils/useOptionsFromSchema/useOptionsFromSchema.ts:38","packages/ds-material/src/Widgets/Select/SelectMulti.tsx:74","packages/ds-material/src/Widgets/Table/Table.tsx:10","packages/ds-material/src/WidgetsRead/WidgetChipsRead/WidgetChipsRead.tsx:54","packages/kit-dnd/src/Utils/addNestKey/addNestKey.ts:7","packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts:26","packages/kit-dnd/src/Utils/moveDraggedValue/moveDraggedValue.ts:38","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:77","packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx:78","packages/ds-bootstrap/src/Widgets/Select/Select.tsx:53","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:30","packages/react/src/storeUpdater/storeUpdater.ts:83","packages/react/src/storeUpdater/storeUpdater.ts:96","packages/react/src/storeUpdater/storeUpdater.ts:102","packages/react/src/storeUpdater/storeUpdater.ts:134","packages/react/src/storeUpdater/storeUpdater.ts:156","packages/kit-dnd/src/useDraggable/useDraggable.ts:99","packages/kit-dnd/src/useDraggable/useDraggable.ts:102","packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:118","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:68","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:60","packages/json-schema/src/Validators/TypeValidator/TypeValidator.ts:52","packages/json-schema/src/Validators/ValueValidator/valueValidatorConst.ts:10","packages/json-schema/src/Validators/ValueValidator/valueValidatorEnum.ts:9","packages/json-schema/src/Validators/ValueValidator/valueValidatorEnum.ts:14","packages/react/src/DependentHandler/DependentHandler.tsx:44","packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.ts:12","packages/json-pointer/src/pointerToKeySeq/pointerToKeySeq.ts:19","packages/ui-schema/src/getFields/getFields.ts:109","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:167","packages/ds-material/src/Widgets/NumberSlider/NumberSlider.tsx:182","packages/ds-material/src/Widgets/SelectChips/SelectChips.tsx:60","packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:166","packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx:50","packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx:67","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:109","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:247","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:265","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:309","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:310","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:314","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:326","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:327","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:331","packages/react/src/storeUpdater/storeUpdater.ts:121","packages/react/src/storeUpdater/storeUpdater.ts:140","packages/react/src/storeUpdater/storeUpdater.ts:164","packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx:55","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:240","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:280","packages/ds-material/src/Widgets/OptionsCheck/OptionsCheck.tsx:75","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:202","packages/json-schema/src/ValidatorPlugin/ValidatorPlugin.ts:222","packages/ui-schema/src/getFields/getFields.ts:458"]}
@@ -1191,6 +1191,8 @@
 //! @ports {"id":"react-dnd.isDragging","kind":"method","out":"unknown","sites":["packages/kit-dnd/src/useDraggable/useDraggable.ts:87"]}
 //! @ports {"id":"react-dnd.canDrag","kind":"method","out":"unknown","sites":["packages/kit-dnd/src/useDraggable/useDraggable.ts:88"]}
 //! @ports {"id":"react-dnd.getItem","kind":"method","out":"unknown","sites":["packages/kit-dnd/src/useDraggable/useDraggable.ts:95"]}
+//! @ports {"id":"js.new.Date","kind":"new","out":"host","sites":["packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:256"]}
+//! @ports {"id":"js.getTime","kind":"method","out":"unknown","sites":["packages/material-dnd/src/useOnDirectedMove/useOnDirectedMove.ts:256"]}
 //! @ports {"id":"js.Symbol","kind":"call","out":"unknown","sites":["packages/json-schema/src/Validator/Validator.ts:69"]}
 //! @ports {"id":"js.set","kind":"method","out":"host","sites":["packages/json-schema/src/Validator/Validator.ts:69"]}
 //! @ports {"id":"js.values","kind":"method","out":"unknown","sites":["packages/json-schema/src/Validator/Validator.ts:72"]}
@@ -1220,7 +1222,6 @@
 //! @ports {"id":"js.global.Math","kind":"value","out":"unknown","sites":["TimeClock/ClockNumber.js:82","TimeClock/ClockNumber.js:84","TimeClock/ClockNumber.js:85","modern/TimeClock/ClockNumber.js:82","modern/TimeClock/ClockNumber.js:84","modern/TimeClock/ClockNumber.js:85","TimeClock/shared.js:17","modern/TimeClock/shared.js:17","node/TimeClock/ClockNumber.js:90","node/TimeClock/ClockNumber.js:92","node/TimeClock/ClockNumber.js:93","node/TimeClock/shared.js:19","node/TimeClock/shared.js:23","TimeClock/shared.js:13","modern/TimeClock/shared.js:13"],"library":"js"}
 //! @ports {"id":"js.global.navigator","kind":"value","out":"unknown","sites":["internals/hooks/useField/useField.utils.js:511","modern/internals/hooks/useField/useField.utils.js:511","node/internals/hooks/useDefaultReduceAnimations.js:12","node/internals/hooks/useField/useField.utils.js:536","internals/hooks/useDefaultReduceAnimations.js:5","modern/internals/hooks/useDefaultReduceAnimations.js:5"],"library":"js"}
 //! @ports {"id":"js.global.document","kind":"value","out":"unknown","sites":["internals/hooks/useField/useFieldV6TextField.js:319","internals/utils/utils.js:25","internals/utils/utils.js:44","modern/internals/hooks/useField/useFieldV6TextField.js:319","modern/internals/utils/utils.js:25","modern/internals/utils/utils.js:44","internals/components/PickersPopper.js:233","internals/components/PickersPopper.js:244","internals/hooks/useField/useFieldV6TextField.js:301","internals/hooks/useField/useFieldV7TextField.js:207","modern/internals/components/PickersPopper.js:233","modern/internals/components/PickersPopper.js:244","modern/internals/hooks/useField/useFieldV6TextField.js:301","modern/internals/hooks/useField/useFieldV7TextField.js:207","node/internals/hooks/useField/useFieldV6TextField.js:328","node/internals/utils/utils.js:35","node/internals/utils/utils.js:55","internals/components/PickersPopper.js:235","internals/components/PickersPopper.js:77","internals/components/PickersPopper.js:78","internals/hooks/useField/useFieldV6TextField.js:91","internals/hooks/useField/useFieldV6TextField.js:104","internals/hooks/useField/useFieldV6TextField.js:135","internals/hooks/useField/useFieldV6TextField.js:142","internals/hooks/useField/useFieldV7TextField.js:51","internals/hooks/useField/useFieldV7TextField.js:67","internals/hooks/useField/useFieldV7TextField.js:88","internals/hooks/useField/useFieldV7TextField.js:114","internals/hooks/useField/useFieldV7TextField.js:141","internals/hooks/useField/useFieldV7TextField.js:218","modern/internals/components/PickersPopper.js:235","modern/internals/components/PickersPopper.js:77","modern/internals/components/PickersPopper.js:78","modern/internals/hooks/useField/useFieldV6TextField.js:91","modern/internals/hooks/useField/useFieldV6TextField.js:104","modern/internals/hooks/useField/useFieldV6TextField.js:135","modern/internals/hooks/useField/useFieldV6TextField.js:142","modern/internals/hooks/useField/useFieldV7TextField.js:51","modern/internals/hooks/useField/useFieldV7TextField.js:67","modern/internals/hooks/useField/useFieldV7TextField.js:88","modern/internals/hooks/useField/useFieldV7TextField.js:114","modern/internals/hooks/useField/useFieldV7TextField.js:141","modern/internals/hooks/useField/useFieldV7TextField.js:218","node/internals/components/PickersPopper.js:241","node/internals/components/PickersPopper.js:252","node/internals/components/PickersPopper.js:85","node/internals/components/PickersPopper.js:86","node/internals/hooks/useField/useFieldV6TextField.js:310","node/internals/hooks/useField/useFieldV7TextField.js:215","internals/components/PickersPopper.js:80","internals/components/PickersPopper.js:81","internals/hooks/useField/useFieldV6TextField.js:112","modern/internals/components/PickersPopper.js:80","modern/internals/components/PickersPopper.js:81","modern/internals/hooks/useField/useFieldV6TextField.js:112","node/internals/components/PickersPopper.js:243","node/internals/components/PickersPopper.js:88","node/internals/components/PickersPopper.js:89","node/internals/hooks/useField/useFieldV6TextField.js:100","node/internals/hooks/useField/useFieldV6TextField.js:113","node/internals/hooks/useField/useFieldV6TextField.js:144","node/internals/hooks/useField/useFieldV6TextField.js:151","node/internals/hooks/useField/useFieldV7TextField.js:59","node/internals/hooks/useField/useFieldV7TextField.js:75","node/internals/hooks/useField/useFieldV7TextField.js:96","node/internals/hooks/useField/useFieldV7TextField.js:122","node/internals/hooks/useField/useFieldV7TextField.js:149","node/internals/hooks/useField/useFieldV7TextField.js:226","node/internals/hooks/useField/useFieldV6TextField.js:121"],"library":"js"}
-//! @ports {"id":"js.new.Date","kind":"new","out":"host","sites":["AdapterDateFnsBase/AdapterDateFnsBase.js:240","AdapterDateFnsBase/AdapterDateFnsBase.js:242","AdapterDayjs/AdapterDayjs.js:288","AdapterLuxon/AdapterLuxon.js:202","AdapterMoment/AdapterMoment.js:213","modern/AdapterDateFnsBase/AdapterDateFnsBase.js:240","modern/AdapterDateFnsBase/AdapterDateFnsBase.js:242","modern/AdapterDayjs/AdapterDayjs.js:288","modern/AdapterLuxon/AdapterLuxon.js:202","modern/AdapterMoment/AdapterMoment.js:213","node/AdapterDateFnsBase/AdapterDateFnsBase.js:247","node/AdapterDateFnsBase/AdapterDateFnsBase.js:249","node/AdapterDayjs/AdapterDayjs.js:296","node/AdapterLuxon/AdapterLuxon.js:210","node/AdapterMoment/AdapterMoment.js:221"],"library":"js"}
 //! @ports {"id":"js.Math.floor","kind":"call","out":"number","sites":["AdapterDateFns/AdapterDateFns.js:257","AdapterDateFnsJalali/AdapterDateFnsJalali.js:301","AdapterDateFnsJalaliV3/AdapterDateFnsJalaliV3.js:308","AdapterDateFnsV3/AdapterDateFnsV3.js:265","AdapterDayjs/AdapterDayjs.js:522","AdapterMoment/AdapterMoment.js:436","TimeClock/shared.js:21","modern/AdapterDateFns/AdapterDateFns.js:257","modern/AdapterDateFnsJalali/AdapterDateFnsJalali.js:301","modern/AdapterDateFnsJalaliV3/AdapterDateFnsJalaliV3.js:308","modern/AdapterDateFnsV3/AdapterDateFnsV3.js:265","modern/AdapterDayjs/AdapterDayjs.js:522","modern/AdapterMoment/AdapterMoment.js:436","modern/TimeClock/shared.js:21","node/TimeClock/shared.js:27","node/AdapterDateFns/AdapterDateFns.js:266","node/AdapterDateFnsJalali/AdapterDateFnsJalali.js:310","node/AdapterDateFnsJalaliV3/AdapterDateFnsJalaliV3.js:316","node/AdapterDateFnsV3/AdapterDateFnsV3.js:273","node/AdapterDayjs/AdapterDayjs.js:530","node/AdapterMoment/AdapterMoment.js:444"],"library":"js"}
 //! @ports {"id":"js.global.Intl","kind":"value","out":"unknown","sites":["AdapterLuxon/AdapterLuxon.js:232","AdapterLuxon/AdapterLuxon.js:235","modern/AdapterLuxon/AdapterLuxon.js:232","modern/AdapterLuxon/AdapterLuxon.js:235","node/AdapterLuxon/AdapterLuxon.js:240","node/AdapterLuxon/AdapterLuxon.js:243"],"library":"js"}
 //! @ports {"id":"js.Math.sqrt","kind":"call","out":"number","sites":["TimeClock/shared.js:23","modern/TimeClock/shared.js:23","node/TimeClock/shared.js:29"],"library":"js"}
@@ -1464,13 +1465,13 @@
 //! @inits {"module":"@mui/x-date-pickers/validation/validateDateTime.js","process":"validation_validateDateTime_top_level","joined":true}
 //! @inits {"module":"@mui/x-date-pickers/validation/validateTime.js","process":"validation_validateTime_top_level","joined":true}
 //! @inits {"module":"@mui/x-date-pickers/validation/validateDate.js","process":"validation_validateDate_top_level","joined":true}
-//! @translatedLibraries {"name":"@mui/x-date-pickers","version":"7.29.4","licence":"MIT","dir":"/tmp/uis-b7/node_modules/@mui/x-date-pickers"}
-//! @translatedLibraries {"name":"react-dnd","version":"14.0.5","licence":"MIT","dir":"/tmp/uis-b7/node_modules/react-dnd"}
-//! @translatedLibraries {"name":"react-dnd-multi-backend","version":"7.1.3","licence":"MIT","dir":"/tmp/uis-b7/node_modules/react-dnd-multi-backend"}
-//! @translatedLibraries {"name":"rdndmb-html5-to-touch","version":"7.1.3","licence":"MIT","dir":"/tmp/uis-b7/node_modules/rdndmb-html5-to-touch"}
-//! @translatedLibraries {"name":"clsx","version":"2.1.1","licence":"MIT","dir":"/tmp/uis-b7/node_modules/clsx"}
-//! @translatedLibraries {"name":"@babel/runtime","version":"7.28.2","licence":"MIT","dir":"/tmp/uis-b7/node_modules/@babel/runtime"}
-//! @translatedLibraries {"name":"luxon","version":"3.7.1","licence":"MIT","dir":"/tmp/uis-b7/node_modules/luxon"}
+//! @translatedLibraries {"name":"@mui/x-date-pickers","version":"7.29.4","licence":"MIT"}
+//! @translatedLibraries {"name":"react-dnd","version":"14.0.5","licence":"MIT"}
+//! @translatedLibraries {"name":"react-dnd-multi-backend","version":"7.1.3","licence":"MIT"}
+//! @translatedLibraries {"name":"rdndmb-html5-to-touch","version":"7.1.3","licence":"MIT"}
+//! @translatedLibraries {"name":"clsx","version":"2.1.1","licence":"MIT"}
+//! @translatedLibraries {"name":"@babel/runtime","version":"7.28.2","licence":"MIT"}
+//! @translatedLibraries {"name":"luxon","version":"3.7.1","licence":"MIT"}
 //! @libraryClasses ["@mui/x-date-pickers/AdapterLuxon/AdapterLuxon.AdapterLuxon","AdapterLuxon_AdapterLuxon_AdapterLuxon"]
 //! @libraryClasses ["@mui/x-date-pickers/AdapterLuxon.AdapterLuxon","AdapterLuxon_AdapterLuxon_AdapterLuxon"]
 //! @libraryClasses ["luxon.DateTime","datetime_DateTime"]
@@ -1616,7 +1617,7 @@
 //! @libraryPorts ["@babel/runtime/helpers/esm/objectWithoutPropertiesLoose._objectWithoutPropertiesLoose","esm_objectWithoutPropertiesLoose__objectWithoutPropertiesLoose"]
 //! @libraryPorts ["luxon.VERSION","luxon_VERSION_value","call-value"]
 //! @libraryPorts ["luxon.value.VERSION","luxon_VERSION_value"]
-//! @effects= {"version":1,"over":"1835:a490a0bdc7d53939","world":""}
+//! @effects= {"version":1,"over":"1835:dde48889eaab78e1","layer":"proven","world":""}
 use crate::rt::*;
 use crate::adapters;
 #[allow(unused_imports)]
@@ -1634,8 +1635,6 @@ pub fn t_ds_bootstrap_src_GridContainer_GridContainer_GridContainer(bound: &[V],
     let mut v_className = crate::rt::Lv::of((member_lit(v_arg_0, "className")?));
     let mut v_children = crate::rt::Lv::of((member_lit(v_arg_0, "children")?));
     return Ok((adapters::element(crate::lit!("div"), &[("className", (adapters::port("clsx.clsx", &[crate::lit!("row"), crate::lit!("d-flex"), crate::lit!("flex-wrap"), crate::lit!("row-gap-2"), v_className.clone()], "clsx")?))], &[v_children.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// GridContainer (packages/ds-bootstrap/src/GridContainer/GridContainer.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/GridContainer/GridContainer.tsx:9#GridContainer
@@ -1644,7 +1643,7 @@ pub fn t_ds_bootstrap_src_GridContainer_GridContainer_GridContainer(bound: &[V],
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (clsx.clsx)","calls outside code (framework.element)"],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":3,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"className":["arg_0"],"part_3":["arg_0"],"children":["arg_0"],"port_4":["*","arg_0"],"port_5":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_GridContainer_GridContainer_GridContainer(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -1654,8 +1653,6 @@ pub fn p_ds_bootstrap_src_GridContainer_GridContainer_GridContainer(bound: &[V],
     let mut v_className = crate::rt::Lv::of((member_lit(v_arg_0, "className")?));
     let mut v_children = crate::rt::Lv::of((member_lit(v_arg_0, "children")?));
     return Ok((adapters::element(crate::lit!("div"), &[("className", (adapters::port("clsx.clsx", &[crate::lit!("row"), crate::lit!("d-flex"), crate::lit!("flex-wrap"), crate::lit!("row-gap-2"), v_className.clone()], "clsx")?))], &[v_children.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// bindingComponents (made once)
@@ -1677,8 +1674,6 @@ fn p_ds_bootstrap_src_Binding_Components_Components_bindingComponents_value_made
         let _ = put(&v_app, &crate::lit!("ds_bootstrap_src_Binding_Components_Components_bindingComponents_value"), obj_lit(vec![("ErrorFallback", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent, vec![], "MyFallbackComponent"), 2209869151, t_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent as usize), p_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent as ProcFn)), ("WidgetRenderer", declared_value(proc_value(p_WidgetRenderer_WidgetRenderer, vec![], "WidgetRenderer"), p_WidgetRenderer_WidgetRenderer as ProcFn)), ("GroupRenderer", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Grid_Grid_GroupRenderer, vec![], "GroupRenderer"), 2209869151, t_ds_bootstrap_src_Grid_Grid_GroupRenderer as usize), p_ds_bootstrap_src_Grid_Grid_GroupRenderer as ProcFn))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Binding_Components_Components_bindingComponents_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// widgetsDefault (made once)
@@ -1700,8 +1695,6 @@ fn p_ds_bootstrap_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value
         let _ = put(&v_app, &crate::lit!("ds_bootstrap_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"), obj_lit(vec![("string", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as ProcFn)), ("boolean", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer, vec![], "BoolRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer as usize), p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer as ProcFn)), ("number", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("integer", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("integer+number", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer, vec![], "NumberRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer as ProcFn)), ("object", declared_value(proc_value(p_ObjectRenderer_ObjectRendererBase, vec![], "ObjectRendererBase"), p_ObjectRenderer_ObjectRendererBase as ProcFn))])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Binding_WidgetsDefault_WidgetsDefault_widgetsDefault_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// widgetsExtended (made once)
@@ -1720,8 +1713,6 @@ pub fn p_ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtende
         let _ = put(&v_app, &crate::lit!("ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"), obj_lit(vec![("Text", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer, vec![], "TextRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer as ProcFn)), ("SimpleList", v_value_1.clone()), ("OptionsCheck", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck, vec![], "OptionsCheck"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck as usize), p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck as ProcFn)), ("OptionsRadio", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio, vec![], "OptionsRadio"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio as usize), p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio as ProcFn)), ("Select", declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select, vec![], "Select"), 2209869151, t_ds_bootstrap_src_Widgets_Select_Select_Select as usize), p_ds_bootstrap_src_Widgets_Select_Select_Select as ProcFn)), ("SelectMulti", v_value_2.clone())])).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Binding_WidgetsExtended_WidgetsExtended_widgetsExtended_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText (&V) -> R (typed regions)
@@ -1748,8 +1739,6 @@ pub fn t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelp
     }
     let mut v_port_11 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("text", v_text.clone()), ("context", v_t_10.clone())], &[], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", v_className.clone())], &[v_port_11.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// LocaleHelperText (packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:19#LocaleHelperText
@@ -1758,7 +1747,7 @@ pub fn t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelp
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (react.useContext)","calls outside code (react.createContext)"],"shared":[],"code":["calls a function value"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["Translate_Translate"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":42,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"text":["arg_0"],"part_3":["arg_0"],"schema":["arg_0"],"part_4":["arg_0"],"context":["arg_0"],"part_5":["arg_0"],"className":["arg_0"],"port_6":["arg_0"],"port_7":["arg_0"],"port_8":["arg_0"],"port_9":["arg_0"],"t_10":["arg_0"],"port_11":["*","arg_0"],"port_12":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -1783,8 +1772,6 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelp
     }
     let mut v_port_11 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("text", v_text.clone()), ("context", v_t_10.clone())], &[], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", v_className.clone())], &[v_port_11.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText (&V) -> R (typed regions)
@@ -1803,8 +1790,6 @@ pub fn t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHe
         crate::rt::put_v(&mut *v_t_7, V::Null);
     }
     return Ok(v_t_7.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ValidityHelperText (packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:28#ValidityHelperText
@@ -1813,7 +1798,7 @@ pub fn t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHe
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)","calls outside code (react.useContext)","calls outside code (react.createContext)"],"shared":[],"code":["calls a function value"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_192"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":52,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"showValidity":["arg_0"],"part_3":["arg_0"],"errors":["arg_0"],"part_4":["arg_0"],"schema":["arg_0"],"port_5":["*","arg_0"],"port_6":["*","arg_0"],"t_7":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -1830,8 +1815,6 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHe
         crate::rt::put_v(&mut *v_t_7, V::Null);
     }
     return Ok(v_t_7.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Icons_IconPlus (&V) -> R (typed regions)
@@ -1843,8 +1826,6 @@ pub fn t_Icons_IconPlus(bound: &[V], a_0: &V) -> R {
     let mut v_onClick = crate::rt::Lv::of((member_lit(v_arg_0, "onClick")?));
     let mut v_btnSize = crate::rt::Lv::of((member_lit(v_arg_0, "btnSize")?));
     return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_Icons_BaseIcon, vec![], "BaseIcon"), 2209869151, t_Icons_BaseIcon as usize), p_Icons_BaseIcon as ProcFn), &[("label", crate::lit!("labels.add")), ("iconName", crate::lit!("icons.Plus")), ("onClick", v_onClick.clone()), ("btnSize", v_btnSize.clone())], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// IconPlus (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:45#IconPlus
@@ -1853,7 +1834,7 @@ pub fn t_Icons_IconPlus(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":["the page (js.global.window)"],"unknown":["calls outside code (framework.element)","calls outside code (react.useEffect)","calls outside code (react.useContext)","calls outside code (react.createContext)"],"shared":[],"code":["calls a function value","calls port_1.$, whose code the model can't see","calls called_2.tooltip, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":[],"calls":["Icons_BaseIcon"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":60,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"onClick":["arg_0"],"part_3":["arg_0"],"btnSize":["arg_0"],"port_4":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_Icons_IconPlus(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_Icons_IconPlus(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -1863,8 +1844,6 @@ pub fn p_Icons_IconPlus(bound: &[V], args: &[V]) -> R {
     let mut v_onClick = crate::rt::Lv::of((member_lit(v_arg_0, "onClick")?));
     let mut v_btnSize = crate::rt::Lv::of((member_lit(v_arg_0, "btnSize")?));
     return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_Icons_BaseIcon, vec![], "BaseIcon"), 2209869151, t_Icons_BaseIcon as usize), p_Icons_BaseIcon as ProcFn), &[("label", crate::lit!("labels.add")), ("iconName", crate::lit!("icons.Plus")), ("onClick", v_onClick.clone()), ("btnSize", v_btnSize.clone())], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Icons_IconMinus (&V) -> R (typed regions)
@@ -1876,8 +1855,6 @@ pub fn t_Icons_IconMinus(bound: &[V], a_0: &V) -> R {
     let mut v_onClick = crate::rt::Lv::of((member_lit(v_arg_0, "onClick")?));
     let mut v_btnSize = crate::rt::Lv::of((member_lit(v_arg_0, "btnSize")?));
     return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_Icons_BaseIcon, vec![], "BaseIcon"), 2209869151, t_Icons_BaseIcon as usize), p_Icons_BaseIcon as ProcFn), &[("label", crate::lit!("labels.remove")), ("iconName", crate::lit!("icons.Minus")), ("onClick", v_onClick.clone()), ("btnSize", v_btnSize.clone())], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// IconMinus (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:49#IconMinus
@@ -1886,7 +1863,7 @@ pub fn t_Icons_IconMinus(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":["the page (js.global.window)"],"unknown":["calls outside code (framework.element)","calls outside code (react.useEffect)","calls outside code (react.useContext)","calls outside code (react.createContext)"],"shared":[],"code":["calls a function value","calls port_1.$, whose code the model can't see","calls called_2.tooltip, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":[],"calls":["Icons_BaseIcon"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":60,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"onClick":["arg_0"],"part_3":["arg_0"],"btnSize":["arg_0"],"port_4":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_Icons_IconMinus(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_Icons_IconMinus(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -1896,8 +1873,6 @@ pub fn p_Icons_IconMinus(bound: &[V], args: &[V]) -> R {
     let mut v_onClick = crate::rt::Lv::of((member_lit(v_arg_0, "onClick")?));
     let mut v_btnSize = crate::rt::Lv::of((member_lit(v_arg_0, "btnSize")?));
     return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_Icons_BaseIcon, vec![], "BaseIcon"), 2209869151, t_Icons_BaseIcon as usize), p_Icons_BaseIcon as ProcFn), &[("label", crate::lit!("labels.remove")), ("iconName", crate::lit!("icons.Minus")), ("onClick", v_onClick.clone()), ("btnSize", v_btnSize.clone())], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Required_Required (&V) -> R (typed regions)
@@ -1914,8 +1889,6 @@ pub fn t_Required_Required(bound: &[V], a_0: &V) -> R {
         crate::rt::put_v(&mut *v_t_4, V::Null);
     }
     return Ok(v_t_4.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// Required (packages/ds-bootstrap/src/Component/Required/Required.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Required/Required.tsx:2#Required
@@ -1924,7 +1897,7 @@ pub fn t_Required_Required(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)"],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":5,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"required":["arg_0"],"port_3":["*","arg_0"],"t_4":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_Required_Required(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_Required_Required(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -1939,71 +1912,8 @@ pub fn p_Required_Required(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_t_4, V::Null);
     }
     return Ok(v_t_4.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Grid_Grid_getGridClasses (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Grid_Grid_getGridClasses(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Grid_Grid_getGridClasses(bound, a_0)); }
-    let mut vl_classNameArray: Vec<V> = Vec::new();
-    let v_schema: &V = a_0;
-    let mut v_t_2 = crate::rt::Lv::undef();
-    let mut v_called_5 = crate::rt::Lv::undef();
-    let mut v_called_7 = crate::rt::Lv::undef();
-    let mut v_called_10 = crate::rt::Lv::undef();
-    let mut v_called_14 = crate::rt::Lv::undef();
-    let mut v_called_18 = crate::rt::Lv::undef();
-    let mut v_called_22 = crate::rt::Lv::undef();
-    vl_classNameArray.clear();
-    if (truthy(v_schema)) {
-        crate::rt::put_v(&mut *v_t_2, (adapters::lib_method("immutable.getIn", &[(*v_schema).clone(), arr(vec![crate::lit!("view")])], "schema.getIn")?));
-    } else {
-        crate::rt::put_v(&mut *v_t_2, V::Undef);
-    }
-    let mut v_view = crate::rt::Lv::of(v_t_2.clone());
-    let mut v_t_4 = crate::rt::Lv::of(v_view.clone());
-    if (truthy(&*v_t_4)) {
-        crate::rt::put_v(&mut *v_t_4, (adapters::im_get_slot(&*v_view, crate::slot!("sizeXs"), &crate::lit!("sizeXs"), "view.get")?));
-    }
-    if (truthy(&*v_t_4)) {
-        vl_classNameArray.push(add(&crate::lit!("col-"), &(adapters::im_get_slot(&*v_view, crate::slot!("sizeXs"), &crate::lit!("sizeXs"), "view.get")?))?);
-    } else {
-        vl_classNameArray.push(crate::lit!("col-12"));
-    }
-    let mut v_t_9 = crate::rt::Lv::of(v_view.clone());
-    if (truthy(&*v_t_9)) {
-        crate::rt::put_v(&mut *v_t_9, (adapters::im_get_slot(&*v_view, crate::slot!("sizeSm"), &crate::lit!("sizeSm"), "view.get")?));
-    }
-    if (truthy(&*v_t_9)) {
-        vl_classNameArray.push(add(&crate::lit!("col-sm-"), &(adapters::im_get_slot(&*v_view, crate::slot!("sizeSm"), &crate::lit!("sizeSm"), "view.get")?))?);
-    }
-    let mut v_t_13 = crate::rt::Lv::of(v_view.clone());
-    if (truthy(&*v_t_13)) {
-        crate::rt::put_v(&mut *v_t_13, (adapters::im_get_slot(&*v_view, crate::slot!("sizeMd"), &crate::lit!("sizeMd"), "view.get")?));
-    }
-    if (truthy(&*v_t_13)) {
-        vl_classNameArray.push(add(&crate::lit!("col-md-"), &(adapters::im_get_slot(&*v_view, crate::slot!("sizeMd"), &crate::lit!("sizeMd"), "view.get")?))?);
-    }
-    let mut v_t_17 = crate::rt::Lv::of(v_view.clone());
-    if (truthy(&*v_t_17)) {
-        crate::rt::put_v(&mut *v_t_17, (adapters::im_get_slot(&*v_view, crate::slot!("sizeLg"), &crate::lit!("sizeLg"), "view.get")?));
-    }
-    if (truthy(&*v_t_17)) {
-        vl_classNameArray.push(add(&crate::lit!("col-lg-"), &(adapters::im_get_slot(&*v_view, crate::slot!("sizeLg"), &crate::lit!("sizeLg"), "view.get")?))?);
-    }
-    let mut v_t_21 = crate::rt::Lv::of(v_view.clone());
-    if (truthy(&*v_t_21)) {
-        crate::rt::put_v(&mut *v_t_21, (adapters::im_get_slot(&*v_view, crate::slot!("sizeXl"), &crate::lit!("sizeXl"), "view.get")?));
-    }
-    if (truthy(&*v_t_21)) {
-        vl_classNameArray.push(add(&crate::lit!("col-xl-"), &(adapters::im_get_slot(&*v_view, crate::slot!("sizeXl"), &crate::lit!("sizeXl"), "view.get")?))?);
-    }
-    return Ok(arr(std::mem::take(&mut vl_classNameArray)));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// getGridClasses (packages/ds-bootstrap/src/Grid/Grid.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Grid/Grid.tsx:7#getGridClasses
 /// @p abstractTypes= {"params":{"schema":{"kind":"named","source":"SomeSchema","name":"SomeSchema","module":"packages/ui-schema/src/CommonTypings/index.ts"}},"result":{"kind":"list","element":{"kind":"text"}},"locals":{"classNameArray":{"kind":"list","element":{"kind":"text"}},"view":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"text"},"value":{"kind":"number"},"immutable":true,"ordered":true,"name":"OrderedMap","module":"lib:immutable"}]}},"answers":{"port_3":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"called_5":{"kind":"number"},"port_6":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"called_7":{"kind":"number"},"port_8":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"called_10":{"kind":"number"},"port_11":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"port_12":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"called_14":{"kind":"number"},"port_15":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"port_16":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"called_18":{"kind":"number"},"port_19":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"port_20":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]},"called_22":{"kind":"number"},"port_23":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}]}}}
@@ -2019,7 +1929,6 @@ pub fn p_ds_bootstrap_src_Grid_Grid_getGridClasses(bound: &[V], args: &[V]) -> R
     let mut v_called_14 = crate::rt::Lv::undef();
     let mut v_called_18 = crate::rt::Lv::undef();
     let mut v_called_22 = crate::rt::Lv::undef();
-    vl_classNameArray.clear();
     if (truthy(v_schema)) {
         crate::rt::put_v(&mut *v_t_2, (adapters::lib_method("immutable.getIn", &[(*v_schema).clone(), arr(vec![crate::lit!("view")])], "schema.getIn")?));
     } else {
@@ -2064,8 +1973,6 @@ pub fn p_ds_bootstrap_src_Grid_Grid_getGridClasses(bound: &[V], args: &[V]) -> R
         vl_classNameArray.push(add(&crate::lit!("col-xl-"), &(adapters::im_get_slot(&*v_view, crate::slot!("sizeXl"), &crate::lit!("sizeXl"), "view.get")?))?);
     }
     return Ok(arr(std::mem::take(&mut vl_classNameArray)));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Grid_Grid_SchemaGridHandler (&V) -> R (typed regions)
@@ -2089,8 +1996,6 @@ pub fn t_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound: &[V], a_0: &V) -> R
         crate::rt::put_v(&mut *v_port_9, adapters::port("framework.element", &[member_lit(&*v_Next, "Component")?, merge_list(&[(*v_props).clone()])?], "")?);
         return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Grid_Grid_SchemaGridItem, vec![], "SchemaGridItem"), 2209869151, t_ds_bootstrap_src_Grid_Grid_SchemaGridItem as usize), p_ds_bootstrap_src_Grid_Grid_SchemaGridItem as ProcFn), &[("schema", v_schema.clone())], &[v_port_9.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// SchemaGridHandler (packages/ds-bootstrap/src/Grid/Grid.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Grid/Grid.tsx:43#SchemaGridHandler
@@ -2099,7 +2004,7 @@ pub fn t_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound: &[V], a_0: &V) -> R
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)"],"shared":[],"code":[],"changes":[],"reads":["props"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ds_bootstrap_src_Grid_Grid_SchemaGridItem"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":52,"acts":false,"from":{"check_1":["props"],"part_2":["props"],"schema":["props"],"part_3":["props"],"noGrid":["props"],"part_4":["props"],"Next":["props"],"part_5":["props"],"isVirtual":["props"],"t_7":["props"],"port_6":["props"],"port_8":["*","props"],"@answer":["*","props"],"port_9":["*","props"],"port_10":["*","props"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2121,8 +2026,6 @@ pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridHandler(bound: &[V], args: &[V]) -
         crate::rt::put_v(&mut *v_port_9, adapters::port("framework.element", &[member_lit(&*v_Next, "Component")?, merge_list(&[(*v_props).clone()])?], "")?);
         return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Grid_Grid_SchemaGridItem, vec![], "SchemaGridItem"), 2209869151, t_ds_bootstrap_src_Grid_Grid_SchemaGridItem as usize), p_ds_bootstrap_src_Grid_Grid_SchemaGridItem as ProcFn), &[("schema", v_schema.clone())], &[v_port_9.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Grid_Grid_SchemaGridItem (&V) -> R (typed regions)
@@ -2134,8 +2037,6 @@ pub fn t_ds_bootstrap_src_Grid_Grid_SchemaGridItem(bound: &[V], a_0: &V) -> R {
     let mut v_children = crate::rt::Lv::of((member_lit(v_arg_0, "children")?));
     let mut v_schema = crate::rt::Lv::of((member_lit(v_arg_0, "schema")?));
     return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&(p_ds_bootstrap_src_Grid_Grid_getGridClasses(&[], &[v_schema.clone()])?), &crate::lit!(" "))?)], &[v_children.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// SchemaGridItem (packages/ds-bootstrap/src/Grid/Grid.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Grid/Grid.tsx:30#SchemaGridItem
@@ -2144,7 +2045,7 @@ pub fn t_ds_bootstrap_src_Grid_Grid_SchemaGridItem(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)"],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ds_bootstrap_src_Grid_Grid_getGridClasses"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":44,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"children":["arg_0"],"part_3":["arg_0"],"schema":["arg_0"],"r_4":["arg_0"],"port_5":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridItem(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Grid_Grid_SchemaGridItem(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2154,8 +2055,6 @@ pub fn p_ds_bootstrap_src_Grid_Grid_SchemaGridItem(bound: &[V], args: &[V]) -> R
     let mut v_children = crate::rt::Lv::of((member_lit(v_arg_0, "children")?));
     let mut v_schema = crate::rt::Lv::of((member_lit(v_arg_0, "schema")?));
     return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&(p_ds_bootstrap_src_Grid_Grid_getGridClasses(&[], &[v_schema.clone()])?), &crate::lit!(" "))?)], &[v_children.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Grid_Grid_GroupRenderer (&V) -> R (typed regions)
@@ -2166,8 +2065,6 @@ pub fn t_ds_bootstrap_src_Grid_Grid_GroupRenderer(bound: &[V], a_0: &V) -> R {
     let mut v_check_1 = crate::rt::Lv::of(destructure(v_arg_0, &crate::lit!("children"), &V::Null)?);
     let mut v_children = crate::rt::Lv::of((member_lit(v_arg_0, "children")?));
     return Ok((adapters::element(crate::lit!("div"), &[("className", (adapters::port("clsx.clsx", &[crate::lit!("row"), crate::lit!("d-flex"), crate::lit!("row-gap-2"), crate::lit!("flex-wrap")], "clsx")?))], &[v_children.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// GroupRenderer (packages/ds-bootstrap/src/Grid/Grid.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Grid/Grid.tsx:38#GroupRenderer
@@ -2176,7 +2073,7 @@ pub fn t_ds_bootstrap_src_Grid_Grid_GroupRenderer(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (clsx.clsx)","calls outside code (framework.element)"],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":3,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"children":["arg_0"],"port_3":["*"],"port_4":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Grid_Grid_GroupRenderer(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Grid_Grid_GroupRenderer(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2185,8 +2082,6 @@ pub fn p_ds_bootstrap_src_Grid_Grid_GroupRenderer(bound: &[V], args: &[V]) -> R 
     let mut v_check_1 = crate::rt::Lv::of(destructure(v_arg_0, &crate::lit!("children"), &V::Null)?);
     let mut v_children = crate::rt::Lv::of((member_lit(v_arg_0, "children")?));
     return Ok((adapters::element(crate::lit!("div"), &[("className", (adapters::port("clsx.clsx", &[crate::lit!("row"), crate::lit!("d-flex"), crate::lit!("row-gap-2"), crate::lit!("flex-wrap")], "clsx")?))], &[v_children.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer (&V) -> R (typed regions)
@@ -2229,8 +2124,6 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bou
     let mut v_port_18 = crate::rt::Lv::of(adapters::element(crate::lit!("label"), &[("className", string_join(&*v_classLabel, &crate::lit!(" "))?), ("htmlFor", add(&crate::lit!("uis-"), &*v_id)?)], &[v_port_16.clone(), v_port_17.clone()], "")?);
     let mut v_port_19 = crate::rt::Lv::of(adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classForm, &crate::lit!(" "))?)], &[v_port_15.clone(), v_port_18.clone(), v_port_19.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// BoolRenderer (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:11#BoolRenderer
@@ -2239,7 +2132,7 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bou
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useId)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (react.useContext)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["TranslateTitle_TranslateTitle","Required_Required","ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":243,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"showValidity":["arg_0"],"part_3":["arg_0"],"required":["arg_0"],"part_4":["arg_0"],"errors":["arg_0"],"part_5":["arg_0"],"value":["arg_0"],"part_6":["arg_0"],"keysToName":["arg_0"],"part_7":["arg_0"],"storeKeys":["arg_0"],"part_8":["arg_0"],"onChange":["arg_0"],"part_9":["arg_0"],"schema":["arg_0"],"port_10":["*"],"id":["*"],"classForm":[],"classLabel":[],"classFormControl":[],"called_11":["*","arg_0"],"called_12":["*","arg_0"],"currentChecked":["arg_0"],"called_13":["*","arg_0"],"prop_14":["arg_0"],"port_15":["*","arg_0"],"port_16":["*","arg_0"],"port_17":["*","arg_0"],"port_18":["*","arg_0"],"port_19":["*","arg_0"],"port_20":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2280,8 +2173,6 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer(bou
     let mut v_port_18 = crate::rt::Lv::of(adapters::element(crate::lit!("label"), &[("className", string_join(&*v_classLabel, &crate::lit!(" "))?), ("htmlFor", add(&crate::lit!("uis-"), &*v_id)?)], &[v_port_16.clone(), v_port_17.clone()], "")?);
     let mut v_port_19 = crate::rt::Lv::of(adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classForm, &crate::lit!(" "))?)], &[v_port_15.clone(), v_port_18.clone(), v_port_19.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck (&V) -> R (typed regions)
@@ -2328,8 +2219,6 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound: 
         crate::rt::put_v(&mut *v_port_17, adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
         return Ok((adapters::port("framework.element", &[crate::lit!("div"), V::Null, v_port_15.clone(), v_port_16.clone(), v_port_17.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// OptionsCheck (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:75#OptionsCheck
@@ -2338,7 +2227,7 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound: 
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (react.useContext)","calls outside code (react.createContext)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["TranslateTitle_TranslateTitle","Required_Required","ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue","ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":429,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"schema":["arg_0"],"part_3":["arg_0"],"storeKeys":["arg_0"],"part_4":["arg_0"],"showValidity":["arg_0"],"part_5":["arg_0"],"keysToName":["arg_0"],"part_6":["arg_0"],"onChange":["arg_0"],"part_7":["arg_0"],"value":["arg_0"],"part_8":["arg_0"],"errors":["arg_0"],"part_9":["arg_0"],"required":["arg_0"],"port_10":["arg_0"],"oneOfVal":["arg_0"],"@answer":["*","arg_0"],"classForm":["arg_0"],"classLabel":["arg_0"],"classFormControl":["arg_0"],"port_11":["arg_0"],"port_12":["arg_0"],"port_13":["*","arg_0"],"port_14":["*","arg_0"],"port_15":["*","arg_0"],"port_16":["*","arg_0"],"port_17":["*","arg_0"],"port_18":["*","arg_0"]},"leaves":[{"when":"not(is truthy(oneOfVal))","from":["arg_0"],"answer":"null","needs":["oneOfVal","port_10"]}]}
 pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2383,8 +2272,6 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheck(bound: 
         crate::rt::put_v(&mut *v_port_17, adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
         return Ok((adapters::port("framework.element", &[crate::lit!("div"), V::Null, v_port_15.clone(), v_port_16.clone(), v_port_17.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio (&V) -> R (typed regions)
@@ -2435,8 +2322,6 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: 
         crate::rt::put_v(&mut *v_port_19, adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
         return Ok((adapters::port("framework.element", &[crate::lit!("div"), V::Null, v_port_15.clone(), v_t_18.clone(), v_port_19.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// OptionsRadio (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:43#OptionsRadio
@@ -2445,7 +2330,7 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: 
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (react.useContext)","calls outside code (react.createContext)","calls outside code (react.useId)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["TranslateTitle_TranslateTitle","Required_Required","ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_194","ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":410,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"schema":["arg_0"],"part_3":["arg_0"],"value":["arg_0"],"part_4":["arg_0"],"onChange":["arg_0"],"part_5":["arg_0"],"keysToName":["arg_0"],"part_6":["arg_0"],"storeKeys":["arg_0"],"part_7":["arg_0"],"showValidity":["arg_0"],"part_8":["arg_0"],"required":["arg_0"],"part_9":["arg_0"],"errors":["arg_0"],"port_10":["arg_0"],"enumVal":["arg_0"],"@answer":["*","arg_0"],"classForm":["arg_0"],"classLabel":["arg_0"],"classFormControl":["arg_0"],"port_11":["arg_0"],"port_12":["arg_0"],"port_13":["*","arg_0"],"port_14":["*","arg_0"],"port_15":["*","arg_0"],"port_16":["*","arg_0"],"port_17":["*","arg_0"],"t_18":["*","arg_0"],"port_19":["*","arg_0"],"port_20":["*","arg_0"]},"leaves":[{"when":"not(is truthy(enumVal))","from":["arg_0"],"answer":"null","needs":["enumVal","port_10"]}]}
 pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2494,8 +2379,6 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio(bound: 
         crate::rt::put_v(&mut *v_port_19, adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
         return Ok((adapters::port("framework.element", &[crate::lit!("div"), V::Null, v_port_15.clone(), v_t_18.clone(), v_port_19.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_Select_Select_Select (&V) -> R (typed regions)
@@ -2570,8 +2453,6 @@ pub fn t_ds_bootstrap_src_Widgets_Select_Select_Select(bound: &[V], a_0: &V) -> 
         crate::rt::put_v(&mut *v_port_28, adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
         return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classFormParent, &crate::lit!(" "))?)], &[v_port_21.clone(), v_port_27.clone(), v_port_28.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// Select (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:11#Select
@@ -2580,7 +2461,7 @@ pub fn t_ds_bootstrap_src_Widgets_Select_Select_Select(bound: &[V], a_0: &V) -> 
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useId)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (react.useContext)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["UIMeta_useUIMeta","TranslateTitle_TranslateTitle","Required_Required","ds_bootstrap_src_Widgets_Select_Select_Select_lambda_196","ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":390,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"schema":["arg_0"],"part_3":["arg_0"],"storeKeys":["arg_0"],"part_4":["arg_0"],"showValidity":["arg_0"],"part_5":["arg_0"],"keysToName":["arg_0"],"part_6":["arg_0"],"errors":["arg_0"],"part_7":["arg_0"],"value":["arg_0"],"part_8":["arg_0"],"onChange":["arg_0"],"part_9":["arg_0"],"required":["arg_0"],"port_10":["*"],"uid":["*"],"port_11":["arg_0"],"enum_val":["arg_0"],"r_12":["*"],"check_13":["*"],"part_14":["*"],"t":["*"],"@answer":["*","arg_0"],"classForm":["arg_0"],"classFormParent":["arg_0"],"port_15":["arg_0"],"port_16":["arg_0"],"t_18":["arg_0"],"port_17":["arg_0"],"currentValue":["arg_0"],"port_19":["*","arg_0"],"port_20":["*","arg_0"],"port_21":["*","arg_0"],"called_22":["*","arg_0"],"prop_23":["arg_0"],"port_24":["*","arg_0"],"port_25":["*","arg_0"],"t_26":["*","arg_0"],"port_27":["*","arg_0"],"port_28":["*","arg_0"],"port_29":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_Select_Select_Select(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2653,8 +2534,6 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select(bound: &[V], args: &[V]) 
         crate::rt::put_v(&mut *v_port_28, adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
         return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classFormParent, &crate::lit!(" "))?)], &[v_port_21.clone(), v_port_27.clone(), v_port_28.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// SelectMulti (made once)
@@ -2671,8 +2550,6 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value(bound: &[
         let _ = put(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// SimpleList (made once)
@@ -2689,8 +2566,6 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value(bound: 
         let _ = put(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value"), v_r_2.clone()).map(|_| V::Null)?;
         return Ok(property(&v_app, &crate::lit!("ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value"))?);
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber (&V, &V) -> R (typed regions)
@@ -2700,18 +2575,16 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(boun
     let v_value: &V = a_0;
     let v_type: &V = a_1;
     let mut v_port_2 = crate::rt::Lv::undef();
-    if (strict_eq(v_type, &crate::lit!("number"))) {
+    if (crate::rt::text_is(v_type, "number")) {
         if (truthy(&(adapters::port("js.isNaN", &[(match (v_value,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) * 1.0_f64)), _ => arith("mul", v_value, &n(1.0_f64))? })], "isNaN")?))) {
             crate::rt::put_v(&mut *v_port_2, adapters::port("js.console.error", &[crate::lit!("Invalid Type: input not a number in")], "console.error")?);
             return Ok(V::Undef);
         } else {
-            return Ok((if (strict_eq(v_value, &crate::lit!(""))) { crate::lit!("") } else { (match (v_value,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) * 1.0_f64)), _ => arith("mul", v_value, &n(1.0_f64))? }) }));
+            return Ok((if (crate::rt::text_is(v_value, "")) { crate::lit!("") } else { (match (v_value,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) * 1.0_f64)), _ => arith("mul", v_value, &n(1.0_f64))? }) }));
         }
     } else {
         return Ok((*v_value).clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// convertStringToNumber (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:19#convertStringToNumber
@@ -2720,7 +2593,7 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(boun
 /// @p effects= {"writes":[],"outside":["the log (its order shows) (js.console.error)"],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["value","type"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":4,"acts":false,"from":{"port_1":["type","value"],"port_2":["*","type","value"],"@answer":["type","value"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(bound, args.get(0).unwrap_or(&V::Undef), args.get(1).unwrap_or(&V::Undef));
         }
@@ -2728,18 +2601,16 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(boun
     let v_value = args.get(0).unwrap_or(&V::Undef);
     let v_type = args.get(1).unwrap_or(&V::Undef);
     let mut v_port_2 = crate::rt::Lv::undef();
-    if (strict_eq(v_type, &crate::lit!("number"))) {
+    if (crate::rt::text_is(v_type, "number")) {
         if (truthy(&(adapters::port("js.isNaN", &[(match (v_value,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) * 1.0_f64)), _ => arith("mul", v_value, &n(1.0_f64))? })], "isNaN")?))) {
             crate::rt::put_v(&mut *v_port_2, adapters::port("js.console.error", &[crate::lit!("Invalid Type: input not a number in")], "console.error")?);
             return Ok(V::Undef);
         } else {
-            return Ok((if (strict_eq(v_value, &crate::lit!(""))) { crate::lit!("") } else { (match (v_value,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) * 1.0_f64)), _ => arith("mul", v_value, &n(1.0_f64))? }) }));
+            return Ok((if (crate::rt::text_is(v_value, "")) { crate::lit!("") } else { (match (v_value,) { (V::Num(scalar_0),) => V::Num(((*scalar_0) * 1.0_f64)), _ => arith("mul", v_value, &n(1.0_f64))? }) }));
         }
     } else {
         return Ok((*v_value).clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer (&V) -> R (typed regions)
@@ -2766,7 +2637,7 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
     let mut v_errors = crate::rt::Lv::of((member_lit(v_arg_0, "errors")?));
     let mut v_type = crate::rt::Lv::of((member_lit(v_arg_0, "type")?));
     let mut v_rows = crate::rt::Lv::of((member_lit(v_arg_0, "rows")?));
-    let mut v_format = crate::rt::Lv::of((method_call(&*v_schema, &crate::lit!("get"), &[crate::lit!("format")], false, false, "schema.get")?));
+    let mut v_format = crate::rt::Lv::of((adapters::written_key(false, &*v_schema, crate::slot!("format"), &crate::lit!("format"), "schema.get")?));
     let mut v_uid = crate::rt::Lv::of((adapters::state_id(&[]) /* state.id */?));
     let mut v_Renderer = crate::rt::Lv::of(crate::lit!("input"));
     if (truthy(&*v_multiline)) {
@@ -2793,8 +2664,6 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
     let mut v_port_23 = crate::rt::Lv::of(adapters::port("framework.element", &[v_Renderer.clone(), merge_then(&[obj_lit(vec![("id", add(&crate::lit!("uis-"), &*v_uid)?), ("className", string_join(&*v_classFormControl, &crate::lit!(" "))?), ("type", (if (truthy(&*v_format)) { v_format.clone() } else { v_type.clone() })), ("required", v_required.clone()), ("rows", v_rows.clone()), ("name", v_called_21.clone())]), v_inputPropsFromSchema.clone()], vec![("value", (if ((type_is(&*v_value, "string")) || (type_is(&*v_value, "number"))) { v_value.clone() } else { crate::lit!("") })), ("onChange", v_prop_22.clone())])?], "")?);
     let mut v_port_24 = crate::rt::Lv::of(adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classFormGroup, &crate::lit!(" "))?)], &[v_port_20.clone(), v_port_23.clone(), v_port_24.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// StringRenderer (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:30#StringRenderer
@@ -2803,7 +2672,7 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useId)","calls outside code (react.useMemo)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["datetime_DateTime_get","duration_Duration_get","ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199","TranslateTitle_TranslateTitle","Required_Required","ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":336,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"schema":["arg_0"],"part_3":["arg_0"],"value":["arg_0"],"part_4":["arg_0"],"multiline":["arg_0"],"part_5":["arg_0"],"onChange":["arg_0"],"part_6":["arg_0"],"keysToName":["arg_0"],"part_7":["arg_0"],"storeKeys":["arg_0"],"part_8":["arg_0"],"showValidity":["arg_0"],"part_9":["arg_0"],"required":["arg_0"],"part_10":["arg_0"],"errors":["arg_0"],"part_11":["arg_0"],"type":["arg_0"],"part_12":["arg_0"],"rows":["arg_0"],"called_13":["*","arg_0"],"format":["*","arg_0"],"port_14":["*"],"uid":["*"],"Renderer":["arg_0"],"classFormGroup":[],"classFormControl":[],"called_15":["*","arg_0"],"called_16":["*","arg_0"],"port_17":["*","arg_0"],"inputPropsFromSchema":["*","arg_0"],"port_18":["*","arg_0"],"port_19":["*","arg_0"],"port_20":["*","arg_0"],"called_21":["*","arg_0"],"prop_22":["arg_0"],"port_23":["*","arg_0"],"port_24":["*","arg_0"],"port_25":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2828,7 +2697,7 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
     let mut v_errors = crate::rt::Lv::of((member_lit(v_arg_0, "errors")?));
     let mut v_type = crate::rt::Lv::of((member_lit(v_arg_0, "type")?));
     let mut v_rows = crate::rt::Lv::of((member_lit(v_arg_0, "rows")?));
-    let mut v_format = crate::rt::Lv::of((method_call(&*v_schema, &crate::lit!("get"), &[crate::lit!("format")], false, false, "schema.get")?));
+    let mut v_format = crate::rt::Lv::of((adapters::written_key(false, &*v_schema, crate::slot!("format"), &crate::lit!("format"), "schema.get")?));
     let mut v_uid = crate::rt::Lv::of((adapters::state_id(&[]) /* state.id */?));
     let mut v_Renderer = crate::rt::Lv::of(crate::lit!("input"));
     if (truthy(&*v_multiline)) {
@@ -2855,8 +2724,6 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer(bound: &[V]
     let mut v_port_23 = crate::rt::Lv::of(adapters::port("framework.element", &[v_Renderer.clone(), merge_then(&[obj_lit(vec![("id", add(&crate::lit!("uis-"), &*v_uid)?), ("className", string_join(&*v_classFormControl, &crate::lit!(" "))?), ("type", (if (truthy(&*v_format)) { v_format.clone() } else { v_type.clone() })), ("required", v_required.clone()), ("rows", v_rows.clone()), ("name", v_called_21.clone())]), v_inputPropsFromSchema.clone()], vec![("value", (if ((type_is(&*v_value, "string")) || (type_is(&*v_value, "number"))) { v_value.clone() } else { crate::lit!("") })), ("onChange", v_prop_22.clone())])?], "")?);
     let mut v_port_24 = crate::rt::Lv::of(adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classFormGroup, &crate::lit!(" "))?)], &[v_port_20.clone(), v_port_23.clone(), v_port_24.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer (&V) -> R (typed regions)
@@ -2868,8 +2735,6 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V]
     let mut v_schema = crate::rt::Lv::of((member_lit(v_arg_0, "schema")?));
     let mut v_props = crate::rt::Lv::of((adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("schema")])], "")?));
     return Ok((adapters::port("framework.element", &[declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_then(&[v_props.clone()], vec![("schema", v_schema.clone()), ("type", crate::lit!("number"))])?], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// NumberRenderer (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:92#NumberRenderer
@@ -2878,7 +2743,7 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V]
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (js.objectRest)","calls outside code (framework.element)","calls outside code (react.useId)","calls outside code (react.useMemo)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":340,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"schema":["arg_0"],"port_3":["*","arg_0"],"props":["*","arg_0"],"port_4":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2888,8 +2753,6 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_NumberRenderer(bound: &[V]
     let mut v_schema = crate::rt::Lv::of((member_lit(v_arg_0, "schema")?));
     let mut v_props = crate::rt::Lv::of((adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("schema")])], "")?));
     return Ok((adapters::port("framework.element", &[declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_then(&[v_props.clone()], vec![("schema", v_schema.clone()), ("type", crate::lit!("number"))])?], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer (&V) -> R (typed regions)
@@ -2902,8 +2765,6 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer(bound: &[V], 
     let mut v_props = crate::rt::Lv::of((adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("schema")])], "")?));
     let mut v_called_4 = crate::rt::Lv::of(method_call(&*v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("rows")])], false, false, "schema.getIn")?);
     return Ok((adapters::port("framework.element", &[declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_then(&[v_props.clone()], vec![("schema", v_schema.clone()), ("rows", v_called_4.clone()), ("multiline", V::Bool(true))])?], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// TextRenderer (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:82#TextRenderer
@@ -2912,7 +2773,7 @@ pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer(bound: &[V], 
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (js.objectRest)","calls outside code (framework.element)","calls outside code (react.useId)","calls outside code (react.useMemo)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls schema.getIn, whose code the model can't see","calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":341,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"schema":["arg_0"],"port_3":["*","arg_0"],"props":["*","arg_0"],"called_4":["*","arg_0"],"port_5":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2923,8 +2784,6 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_TextRenderer(bound: &[V], 
     let mut v_props = crate::rt::Lv::of((adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("schema")])], "")?));
     let mut v_called_4 = crate::rt::Lv::of(method_call(&*v_schema, &crate::lit!("getIn"), &[arr(vec![crate::lit!("view"), crate::lit!("rows")])], false, false, "schema.getIn")?);
     return Ok((adapters::port("framework.element", &[declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer, vec![], "StringRenderer"), 2209869151, t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as usize), p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer as ProcFn), merge_then(&[v_props.clone()], vec![("schema", v_schema.clone()), ("rows", v_called_4.clone()), ("multiline", V::Bool(true))])?], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent (&V) -> R (typed regions)
@@ -2939,8 +2798,6 @@ pub fn t_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent(boun
     let mut v_port_7 = crate::rt::Lv::of(adapters::port("framework.element", &[crate::lit!("p"), V::Null, (adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("Type:")], "")?), crate::lit!(" "), v_type.clone()], "")?);
     let mut v_port_9 = crate::rt::Lv::of(adapters::port("framework.element", &[crate::lit!("p"), V::Null, (adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("Widget:")], "")?), crate::lit!(" "), v_widget.clone()], "")?);
     return Ok((adapters::port("framework.element", &[crate::lit!("div"), V::Null, v_port_5.clone(), v_port_7.clone(), v_port_9.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// MyFallbackComponent (packages/ds-bootstrap/src/Binding/Components/Components.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Binding/Components/Components.tsx:6#MyFallbackComponent
@@ -2949,7 +2806,7 @@ pub fn t_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent(boun
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)"],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":8,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"type":["arg_0"],"part_3":["arg_0"],"widget":["arg_0"],"port_4":["*"],"port_5":["*"],"port_6":["*"],"port_7":["*","arg_0"],"port_8":["*"],"port_9":["*","arg_0"],"port_10":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -2962,28 +2819,8 @@ pub fn p_ds_bootstrap_src_Binding_Components_Components_MyFallbackComponent(boun
     let mut v_port_7 = crate::rt::Lv::of(adapters::port("framework.element", &[crate::lit!("p"), V::Null, (adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("Type:")], "")?), crate::lit!(" "), v_type.clone()], "")?);
     let mut v_port_9 = crate::rt::Lv::of(adapters::port("framework.element", &[crate::lit!("p"), V::Null, (adapters::port("framework.element", &[crate::lit!("strong"), V::Null, crate::lit!("Widget:")], "")?), crate::lit!(" "), v_widget.clone()], "")?);
     return Ok((adapters::port("framework.element", &[crate::lit!("div"), V::Null, v_port_5.clone(), v_port_7.clone(), v_port_9.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_192 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_192(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_192(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_err: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_i: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
-    let mut v_port_1 = crate::rt::Lv::of(adapters::im_get_slot(&v_err, crate::slot!("error"), &crate::lit!("error"), "err.get")?);
-    let mut v_port_2 = crate::rt::Lv::of(adapters::im_get_slot(&v_err, crate::slot!("error"), &crate::lit!("error"), "err.get")?);
-    let mut v_port_3 = crate::rt::Lv::of(adapters::im_get_slot(&v_err, crate::slot!("context"), &crate::lit!("context"), "err.get")?);
-    return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText, vec![], "LocaleHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText as ProcFn), &[("key", add(&add(&*v_port_1, &crate::lit!("."))?, &v_i)?), ("schema", v_schema.clone()), ("text", add(&crate::lit!("error."), &*v_port_2)?), ("context", v_port_3.clone()), ("className", crate::lit!("invalid-feedback"))], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_192 (packages/ds-bootstrap/src/Component/LocaleHelperText/LocaleHelperText.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/LocaleHelperText/LocaleHelperText.tsx:30#ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText_lambda_192
 /// @p abstractTypes= {"params":{"err":{"kind":"record","fields":{"keywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"instanceLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"absoluteKeywordLocation":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"error":{"kind":"text"},"context":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"unknown","source":"any"},"value":{"kind":"unknown","source":"any"},"immutable":true,"name":"Map","module":"lib:immutable"}],"optional":true}},"name":"ValidationErrorImmutable","module":"packages/ui-schema/src/ValidatorOutput/ValidatorOutput.ts","immutable":true},"i":{"kind":"number"},"schema":{"kind":"unknown"}},"result":{"kind":"element"},"answers":{"port_1":{"kind":"text"},"port_2":{"kind":"text"},"port_3":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"unknown","source":"any"},"value":{"kind":"unknown","source":"any"},"immutable":true,"name":"Map","module":"lib:immutable"}]}}}
@@ -2999,8 +2836,6 @@ pub fn p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHe
     let mut v_port_2 = crate::rt::Lv::of(adapters::im_get_slot(&v_err, crate::slot!("error"), &crate::lit!("error"), "err.get")?);
     let mut v_port_3 = crate::rt::Lv::of(adapters::im_get_slot(&v_err, crate::slot!("context"), &crate::lit!("context"), "err.get")?);
     return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText, vec![], "LocaleHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_LocaleHelperText as ProcFn), &[("key", add(&add(&*v_port_1, &crate::lit!("."))?, &v_i)?), ("schema", v_schema.clone()), ("text", add(&crate::lit!("error."), &*v_port_2)?), ("context", v_port_3.clone()), ("className", crate::lit!("invalid-feedback"))], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Icons_BaseIcon (&V) -> R (typed regions)
@@ -3018,11 +2853,11 @@ pub fn t_Icons_BaseIcon(bound: &[V], a_0: &V) -> R {
     let mut v_t = crate::rt::Lv::of((member_lit(&*v_r_6, "t")?));
     let mut v_port_9 = crate::rt::Lv::of(adapters::effect(&[crate::rt::with_typed(proc_value(p_Icons_BaseIcon_lambda_292, vec![], ""), 2876370679, t_Icons_BaseIcon_lambda_292 as usize), arr(vec![])]) /* effect.after-commit */?);
     let mut v_btnScale = crate::rt::Lv::undef();
-    if (strict_eq(&*v_btnSize, &crate::lit!("small"))) {
+    if (crate::rt::text_is(&*v_btnSize, "small")) {
         crate::rt::put_v(&mut *v_btnScale, n(0.5_f64));
-    } else if (strict_eq(&*v_btnSize, &crate::lit!("big"))) {
+    } else if (crate::rt::text_is(&*v_btnSize, "big")) {
         crate::rt::put_v(&mut *v_btnScale, n(2.0_f64));
-    } else if (strict_eq(&*v_btnSize, &crate::lit!("medium"))) {
+    } else if (crate::rt::text_is(&*v_btnSize, "medium")) {
         crate::rt::put_v(&mut *v_btnScale, n(1.0_f64));
     } else {
         crate::rt::put_v(&mut *v_btnScale, n(1.0_f64));
@@ -3030,8 +2865,6 @@ pub fn t_Icons_BaseIcon(bound: &[V], a_0: &V) -> R {
     let mut v_called_10 = crate::rt::Lv::of(call_text(&*v_t, &[v_label.clone()], "t")?);
     let mut v_port_11 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("text", v_iconName.clone())], &[], "")?);
     return Ok((adapters::element(crate::lit!("button"), &[("type", crate::lit!("button")), ("className", string_join(&arr(vec![crate::lit!("btn")]), &crate::lit!(" "))?), ("style", obj_lit(vec![("transform", add(&add(&add(&add(&crate::lit!("scale("), &*v_btnScale)?, &crate::lit!(", "))?, &*v_btnScale)?, &crate::lit!(")"))?)])), ("data-toggle", crate::lit!("tooltip")), ("data-placement", crate::lit!("right")), ("title", v_called_10.clone()), ("onClick", v_onClick.clone())], &[v_port_11.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// BaseIcon (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:13#BaseIcon
@@ -3040,7 +2873,7 @@ pub fn t_Icons_BaseIcon(bound: &[V], a_0: &V) -> R {
 /// @p effects= {"writes":[],"outside":["the page (js.global.window)"],"unknown":["calls outside code (react.useEffect)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (react.useContext)","calls outside code (react.createContext)"],"shared":[],"code":["calls a function value","calls port_1.$, whose code the model can't see","calls called_2.tooltip, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":[],"calls":["UIMeta_useUIMeta","Icons_BaseIcon_lambda_292","Translate_Translate"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":58,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"onClick":["arg_0"],"part_3":["arg_0"],"label":["arg_0"],"part_4":["arg_0"],"iconName":["arg_0"],"part_5":["arg_0"],"btnSize":["arg_0"],"r_6":["*"],"check_7":["*"],"part_8":["*"],"t":["*"],"port_9":["*"],"btnScale":["arg_0"],"called_10":["*","arg_0"],"port_11":["*","arg_0"],"port_12":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_Icons_BaseIcon(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_Icons_BaseIcon(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -3056,11 +2889,11 @@ pub fn p_Icons_BaseIcon(bound: &[V], args: &[V]) -> R {
     let mut v_t = crate::rt::Lv::of((member_lit(&*v_r_6, "t")?));
     let mut v_port_9 = crate::rt::Lv::of(adapters::effect(&[crate::rt::with_typed(proc_value(p_Icons_BaseIcon_lambda_292, vec![], ""), 2876370679, t_Icons_BaseIcon_lambda_292 as usize), arr(vec![])]) /* effect.after-commit */?);
     let mut v_btnScale = crate::rt::Lv::undef();
-    if (strict_eq(&*v_btnSize, &crate::lit!("small"))) {
+    if (crate::rt::text_is(&*v_btnSize, "small")) {
         crate::rt::put_v(&mut *v_btnScale, n(0.5_f64));
-    } else if (strict_eq(&*v_btnSize, &crate::lit!("big"))) {
+    } else if (crate::rt::text_is(&*v_btnSize, "big")) {
         crate::rt::put_v(&mut *v_btnScale, n(2.0_f64));
-    } else if (strict_eq(&*v_btnSize, &crate::lit!("medium"))) {
+    } else if (crate::rt::text_is(&*v_btnSize, "medium")) {
         crate::rt::put_v(&mut *v_btnScale, n(1.0_f64));
     } else {
         crate::rt::put_v(&mut *v_btnScale, n(1.0_f64));
@@ -3068,30 +2901,8 @@ pub fn p_Icons_BaseIcon(bound: &[V], args: &[V]) -> R {
     let mut v_called_10 = crate::rt::Lv::of(call_text(&*v_t, &[v_label.clone()], "t")?);
     let mut v_port_11 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("text", v_iconName.clone())], &[], "")?);
     return Ok((adapters::element(crate::lit!("button"), &[("type", crate::lit!("button")), ("className", string_join(&arr(vec![crate::lit!("btn")]), &crate::lit!(" "))?), ("style", obj_lit(vec![("transform", add(&add(&add(&add(&crate::lit!("scale("), &*v_btnScale)?, &crate::lit!(", "))?, &*v_btnScale)?, &crate::lit!(")"))?)])), ("data-toggle", crate::lit!("tooltip")), ("data-placement", crate::lit!("right")), ("title", v_called_10.clone()), ("onClick", v_onClick.clone())], &[v_port_11.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_required) };
-    let mut v_field_2 = crate::rt::Lv::of(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293, vec![], "updater"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293 as usize));
-    return Ok((call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193 (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:34#ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193
 /// @p abstractTypes= {"params":{"onChange":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"void"},"answers":{"called_1":{"kind":"void"}}}
@@ -3109,8 +2920,6 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lam
     let v_required: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_required) };
     let mut v_field_2 = crate::rt::Lv::of(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293, vec![], "updater"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293 as usize));
     return Ok((call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue (&V) -> R (typed regions)
@@ -3136,8 +2945,6 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bo
         crate::rt::put_v(&mut *v_t_14, V::Null);
     }
     return Ok(v_t_14.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// OptionsCheckValue (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:35#OptionsCheckValue
@@ -3146,7 +2953,7 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bo
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (framework.element)","calls outside code (react.useContext)","calls outside code (react.useId)","calls outside code (react.createContext)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":189,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"oneOfValues":["arg_0"],"part_3":["arg_0"],"storeKeys":["arg_0"],"part_4":["arg_0"],"value":["arg_0"],"part_5":["arg_0"],"onChange":["arg_0"],"part_6":["arg_0"],"keysToName":["arg_0"],"part_7":["arg_0"],"classLabel":["arg_0"],"part_8":["arg_0"],"classFormControl":["arg_0"],"part_9":["arg_0"],"classForm":["arg_0"],"part_10":["arg_0"],"schema":["arg_0"],"part_11":["arg_0"],"required":["arg_0"],"port_12":["*","arg_0"],"port_13":["*","arg_0"],"t_14":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -3170,48 +2977,8 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue(bo
         crate::rt::put_v(&mut *v_t_14, V::Null);
     }
     return Ok(v_t_14.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_194 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_194(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_194(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_enum_name: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_classForm = V::Undef;
-    let v_classForm: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_classForm) };
-    let mut ao_h_classLabel = V::Undef;
-    let v_classLabel: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_classLabel) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_required) };
-    let mut ao_h_classFormControl = V::Undef;
-    let v_classFormControl: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_classFormControl) };
-    let mut ao_h_value = V::Undef;
-    let v_value: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_value) };
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(6).unwrap_or(&ao_undef) } else { bound_lent(bound, 5, &mut ao_h_onChange) };
-    let mut ao_h_keysToName = V::Undef;
-    let v_keysToName: &V = if bound.is_empty() { args.get(7).unwrap_or(&ao_undef) } else { bound_lent(bound, 6, &mut ao_h_keysToName) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(8).unwrap_or(&ao_undef) } else { bound_lent(bound, 7, &mut ao_h_storeKeys) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(9).unwrap_or(&ao_undef) } else { bound_lent(bound, 8, &mut ao_h_schema) };
-    let mut v_port_1 = crate::rt::Lv::of(adapters::im_get_slot(&v_schema, crate::slot!("t"), &crate::lit!("t"), "schema.get")?);
-    let mut v_port_2 = crate::rt::Lv::of(adapters::lib_method("immutable.insert", &[v_storeKeys.clone(), n(0.0_f64), crate::lit!("widget")], "storeKeys.insert")?);
-    let mut v_port_3 = crate::rt::Lv::of(adapters::port("immutable.List", &[arr(vec![crate::lit!("enum"), v_enum_name.clone()])], "List")?);
-    let mut v_port_5 = crate::rt::Lv::of(adapters::lib_method("immutable.join", &[(adapters::lib_method("immutable.concat", &[v_port_2.clone(), v_port_3.clone()], "storeKeys.insert(...).concat")?), crate::lit!(".")], "storeKeys.insert(...).concat(...).join")?);
-    let mut v_port_7 = crate::rt::Lv::of(adapters::port("immutable.Map", &[obj_lit(vec![("relative", (adapters::port("immutable.List", &[arr(vec![crate::lit!("enum"), v_enum_name.clone()])], "List")?))])], "Map")?);
-    let mut v_port_8 = crate::rt::Lv::of(adapters::im_get_slot(&v_schema, crate::slot!("ttEnum"), &crate::lit!("ttEnum"), "schema.get")?);
-    let mut v_r_9 = crate::rt::Lv::of(p_beautify_beautifyKey(&[], &[v_enum_name.clone(), v_port_8.clone()])?);
-    let mut v_port_10 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("schema", v_port_1.clone()), ("text", v_port_5.clone()), ("context", v_port_7.clone()), ("fallback", v_r_9.clone())], &[], "")?);
-    return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput, vec![], "RadioInput"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput as usize), p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput as ProcFn), &[("key", v_enum_name.clone()), ("classForm", v_classForm.clone()), ("enumName", v_enum_name.clone()), ("classLabel", v_classLabel.clone()), ("required", v_required.clone()), ("classFormControl", v_classFormControl.clone()), ("value", v_value.clone()), ("onChange", v_onChange.clone()), ("keysToName", v_keysToName.clone()), ("storeKeys", v_storeKeys.clone()), ("schema", v_schema.clone()), ("label", v_port_10.clone())], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_194 (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:62#ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_194
 /// @p abstractTypes= {"params":{"enum_name":{"kind":"unknown","source":"any"},"classForm":{"kind":"unknown"},"classLabel":{"kind":"unknown"},"required":{"kind":"unknown"},"classFormControl":{"kind":"unknown"},"value":{"kind":"unknown"},"onChange":{"kind":"unknown"},"keysToName":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"schema":{"kind":"unknown"}},"result":{"kind":"element"},"answers":{"port_2":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"},"port_3":{"kind":"list","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"List","module":"lib:immutable"},"port_4":{"kind":"list","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"List","module":"lib:immutable"},"port_5":{"kind":"text"},"port_6":{"kind":"list","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"List","module":"lib:immutable"},"port_7":{"kind":"record","fields":{"relative":{"kind":"list","element":{"kind":"unknown","source":"any"},"immutable":true,"name":"List","module":"lib:immutable"}},"immutable":true}}}
@@ -3247,32 +3014,8 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_OptionsRadio_lambda_
     let mut v_r_9 = crate::rt::Lv::of(p_beautify_beautifyKey(&[], &[v_enum_name.clone(), v_port_8.clone()])?);
     let mut v_port_10 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("schema", v_port_1.clone()), ("text", v_port_5.clone()), ("context", v_port_7.clone()), ("fallback", v_r_9.clone())], &[], "")?);
     return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput, vec![], "RadioInput"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput as usize), p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput as ProcFn), &[("key", v_enum_name.clone()), ("classForm", v_classForm.clone()), ("enumName", v_enum_name.clone()), ("classLabel", v_classLabel.clone()), ("required", v_required.clone()), ("classFormControl", v_classFormControl.clone()), ("value", v_value.clone()), ("onChange", v_onChange.clone()), ("keysToName", v_keysToName.clone()), ("storeKeys", v_storeKeys.clone()), ("schema", v_schema.clone()), ("label", v_port_10.clone())], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_e: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_required) };
-    let mut v_target = crate::rt::Lv::of(member_lit(&v_e, "target")?);
-    let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195_lambda_295, vec![v_target.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:38#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195
 /// @p abstractTypes= {"params":{"e":{"kind":"named","name":"ChangeEvent","module":"lib:react","args":[{"kind":"dom","node":"element"}]},"onChange":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"void"},"locals":{"target":{"kind":"intersection","members":[{"kind":"named","name":"EventTarget","module":"lib:js"},{"kind":"dom","node":"element"}]}},"answers":{"called_1":{"kind":"void"}}}
@@ -3292,38 +3035,8 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195(bound: &[V], a
     let mut v_target = crate::rt::Lv::of(member_lit(&v_e, "target")?);
     let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", proc_value(p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195_lambda_295, vec![v_target.clone()], "updater")), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_Select_Select_Select_lambda_196 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_196(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_196(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_enum_name: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_t = V::Undef;
-    let v_t: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_t) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_schema) };
-    let mut v_t_7 = crate::rt::Lv::undef();
-    let mut v_port_5 = crate::rt::Lv::undef();
-    let mut v_s = crate::rt::Lv::of(add(&v_enum_name, &crate::lit!(""))?);
-    let mut v_port_3 = crate::rt::Lv::of(adapters::port("immutable.Map", &[obj_lit(vec![("relative", (adapters::port("immutable.List", &[arr(vec![crate::lit!("enum"), v_s.clone()])], "List")?))])], "Map")?);
-    let mut v_port_4 = crate::rt::Lv::of(adapters::im_get_slot(&v_schema, crate::slot!("t"), &crate::lit!("t"), "schema.get")?);
-    let mut v_Translated = crate::rt::Lv::of((call_text(&v_t, &[v_s.clone(), v_port_3.clone(), v_port_4.clone()], "t")?));
-    if ((type_is(&*v_Translated, "string")) || (type_is(&*v_Translated, "number"))) {
-        crate::rt::put_v(&mut *v_t_7, v_Translated.clone());
-    } else {
-        crate::rt::put_v(&mut *v_port_5, adapters::im_get_slot(&v_schema, crate::slot!("ttEnum"), &crate::lit!("ttEnum"), "schema.get")?);
-        crate::rt::put_v(&mut *v_t_7, (p_beautify_beautifyKey(&[], &[v_s.clone(), v_port_5.clone()])?));
-    }
-    return Ok((adapters::element(crate::lit!("option"), &[("key", v_enum_name.clone()), ("value", v_enum_name.clone())], &[v_t_7.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_196 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:51#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_196
 /// @p abstractTypes= {"params":{"enum_name":{"kind":"unknown","source":"any"},"t":{"kind":"unknown"},"schema":{"kind":"unknown"}},"result":{"kind":"element"},"locals":{"s":{"kind":"text"},"Translated":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"},{"kind":"named","name":"Function","module":"lib:js"}]}},"answers":{"called_1":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"},{"kind":"named","name":"Function","module":"lib:js"}]},"port_2":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"},"port_3":{"kind":"record","fields":{"relative":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"}},"immutable":true}}}
@@ -3349,8 +3062,6 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_196(bound: &[V], a
         crate::rt::put_v(&mut *v_t_7, (p_beautify_beautifyKey(&[], &[v_s.clone(), v_port_5.clone()])?));
     }
     return Ok((adapters::element(crate::lit!("option"), &[("key", v_enum_name.clone()), ("value", v_enum_name.clone())], &[v_t_7.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197 (&V) -> R (typed regions)
@@ -3434,8 +3145,6 @@ pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
             return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classFormParent, &crate::lit!(" "))?)], &[v_port_26.clone(), v_port_34.clone(), v_port_35.clone()], "")?));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:13#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197
@@ -3444,7 +3153,7 @@ pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useId)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (react.useContext)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","beautify_beauty changes its beautified (undefined()) in beautify_textTransform"],"code":["calls a function value","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":["UIMeta_useUIMeta","TranslateTitle_TranslateTitle","Required_Required","ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_297","ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":402,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"schema":["arg_0"],"part_3":["arg_0"],"storeKeys":["arg_0"],"part_4":["arg_0"],"keysToName":["arg_0"],"part_5":["arg_0"],"showValidity":["arg_0"],"part_6":["arg_0"],"errors":["arg_0"],"part_7":["arg_0"],"value":["arg_0"],"part_8":["arg_0"],"onChange":["arg_0"],"part_9":["arg_0"],"required":["arg_0"],"port_10":["*"],"uid":["*"],"r_11":["*"],"check_12":["*"],"part_13":["*"],"t":["*"],"@answer":["*","arg_0"],"port_14":["arg_0"],"oneOfValues":["arg_0"],"classForm":["arg_0"],"classFormParent":["arg_0"],"port_15":["arg_0"],"port_16":["arg_0"],"port_17":["arg_0"],"t_23":["arg_0"],"port_18":["arg_0"],"port_19":["arg_0"],"port_20":["arg_0"],"t_22":["arg_0"],"port_21":["arg_0"],"currentValue":["arg_0"],"port_24":["*","arg_0"],"port_25":["*","arg_0"],"port_26":["*","arg_0"],"port_27":["arg_0"],"called_28":["*","arg_0"],"prop_29":["arg_0"],"port_30":["arg_0"],"port_31":["*","arg_0"],"port_32":["*","arg_0"],"t_33":["*","arg_0"],"port_34":["*","arg_0"],"port_35":["*","arg_0"],"port_36":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -3526,8 +3235,6 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
             return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classFormParent, &crate::lit!(" "))?)], &[v_port_26.clone(), v_port_34.clone(), v_port_35.clone()], "")?));
         }
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198 (&V) -> R (typed regions)
@@ -3546,7 +3253,7 @@ pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_required = crate::rt::Lv::of((member_lit(v_arg_0, "required")?));
     let mut v_port_9 = crate::rt::Lv::of(adapters::lib_method("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?);
     let mut v_btnSize = crate::rt::Lv::of((if (truthy(&*v_port_9)) { v_port_9.clone() } else { crate::lit!("small") }));
-    let mut v_port_10 = crate::rt::Lv::of(concept_value(adapters::group(&[])) /* node.group */?);
+    let mut v_port_10 = crate::rt::Lv::of(adapters::group(&[]) /* node.group */?);
     let mut v_port_11 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), &[("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())], &[], "")?);
     let mut v_port_12 = crate::rt::Lv::of(adapters::element(declared_value(crate::rt::with_typed(proc_value(p_Required_Required, vec![], "Required"), 2209869151, t_Required_Required as usize), p_Required_Required as ProcFn), &[("required", v_required.clone())], &[], "")?);
     let mut v_port_13 = crate::rt::Lv::of(adapters::element(crate::lit!("p"), &[("className", crate::lit!("form-label"))], &[v_port_11.clone(), v_port_12.clone()], "")?);
@@ -3560,8 +3267,6 @@ pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_port_21 = crate::rt::Lv::of(adapters::element(crate::lit!("div"), &[("className", crate::lit!("d-flex flex-column row-gap-3"))], &[v_t_17.clone(), v_port_20.clone()], "")?);
     let mut v_port_22 = crate::rt::Lv::of(adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
     return Ok((adapters::port("framework.element", &[v_port_10.clone(), V::Null, v_port_13.clone(), v_port_21.clone(), v_port_22.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:13#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198
@@ -3570,7 +3275,7 @@ pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
 /// @p effects= {"writes":[],"outside":["the page (js.global.window)"],"unknown":["calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)"],"shared":["changes port_8, which it didn't make (js.exec) in beautify_textTransform","beautify_beauty changes its beautified (undefined()) in beautify_beautifyKey","useImmutable_useImmutable changes its value (storeKeys) in WidgetEngine_WidgetEngine","beautify_beauty changes its beautified (undefined()) in beautify_textTransform","memo_memo changes its Component ({\"@type\": \"function\", process: \"NextPlugin_NextPlugin\", bound: {}, name: \"NextPlugin\"}) in NextPlugin_NextPluginMemo_value"],"code":["calls a function value","calls store.extractValues, whose code the model can't see","calls port_1.$, whose code the model can't see","calls called_2.tooltip, whose code the model can't see","calls {\"@type\": \"class\", class: \"duration_Duration\"}.normalizeUnit, whose code the model can't see"],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)","react.value.Fragment makes a new value (by its name)"],"calls":["TranslateTitle_TranslateTitle","Required_Required","ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298","Icons_IconPlus","ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText"],"recursive":false,"madeOnce":false,"changesThis":false,"steps":497,"acts":true,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"storeKeys":["arg_0"],"part_3":["arg_0"],"schema":["arg_0"],"part_4":["arg_0"],"value":["arg_0"],"part_5":["arg_0"],"onChange":["arg_0"],"part_6":["arg_0"],"showValidity":["arg_0"],"part_7":["arg_0"],"errors":["arg_0"],"part_8":["arg_0"],"required":["arg_0"],"port_9":["arg_0"],"btnSize":["arg_0"],"port_10":[],"port_11":["*","arg_0"],"port_12":["*","arg_0"],"port_13":["*","arg_0"],"port_14":["arg_0"],"port_15":["*","arg_0"],"port_16":["*","arg_0"],"t_17":["*","arg_0"],"prop_18":["arg_0"],"port_19":["*","arg_0"],"port_20":["*","arg_0"],"port_21":["*","arg_0"],"port_22":["*","arg_0"],"port_23":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -3587,7 +3292,7 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_required = crate::rt::Lv::of((member_lit(v_arg_0, "required")?));
     let mut v_port_9 = crate::rt::Lv::of(adapters::lib_method("immutable.getIn", &[v_schema.clone(), arr(vec![crate::lit!("view"), crate::lit!("btnSize")])], "schema.getIn")?);
     let mut v_btnSize = crate::rt::Lv::of((if (truthy(&*v_port_9)) { v_port_9.clone() } else { crate::lit!("small") }));
-    let mut v_port_10 = crate::rt::Lv::of(concept_value(adapters::group(&[])) /* node.group */?);
+    let mut v_port_10 = crate::rt::Lv::of(adapters::group(&[]) /* node.group */?);
     let mut v_port_11 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_TranslateTitle_TranslateTitle, vec![], "TranslateTitle"), p_TranslateTitle_TranslateTitle as ProcFn), &[("schema", v_schema.clone()), ("storeKeys", v_storeKeys.clone())], &[], "")?);
     let mut v_port_12 = crate::rt::Lv::of(adapters::element(declared_value(crate::rt::with_typed(proc_value(p_Required_Required, vec![], "Required"), 2209869151, t_Required_Required as usize), p_Required_Required as ProcFn), &[("required", v_required.clone())], &[], "")?);
     let mut v_port_13 = crate::rt::Lv::of(adapters::element(crate::lit!("p"), &[("className", crate::lit!("form-label"))], &[v_port_11.clone(), v_port_12.clone()], "")?);
@@ -3601,23 +3306,8 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_port_21 = crate::rt::Lv::of(adapters::element(crate::lit!("div"), &[("className", crate::lit!("d-flex flex-column row-gap-3"))], &[v_t_17.clone(), v_port_20.clone()], "")?);
     let mut v_port_22 = crate::rt::Lv::of(adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText, vec![], "ValidityHelperText"), 2209869151, t_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as usize), p_ds_bootstrap_src_Component_LocaleHelperText_LocaleHelperText_ValidityHelperText as ProcFn), &[("errors", v_errors.clone()), ("showValidity", v_showValidity.clone()), ("schema", v_schema.clone())], &[], "")?);
     return Ok((adapters::port("framework.element", &[v_port_10.clone(), V::Null, v_port_13.clone(), v_port_21.clone(), v_port_22.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
-    return Ok((p_schemaRulesToNative_schemaRulesToNative(&[], &[v_schema.clone()])?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199 (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:48#ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199
 /// @p abstractTypes= {"params":{"schema":{"kind":"unknown"}},"result":{"kind":"record","fields":{"minLength":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}],"optional":true},"maxLength":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"}],"optional":true},"min":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"max":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"}],"optional":true},"step":{"kind":"union","members":[{"kind":"undefined"},{"kind":"number"},{"kind":"literal","value":"any"}],"optional":true},"pattern":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true},"type":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"}],"optional":true}},"name":"InputProps","module":"packages/ui-schema/src/schemaRulesToNative/schemaRulesToNative.ts"}}
@@ -3628,34 +3318,8 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_199(
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_schema) };
     return Ok((p_schemaRulesToNative_schemaRulesToNative(&[], &[v_schema.clone()])?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_200 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_200(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_200(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_e: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_required) };
-    let mut v_val = crate::rt::Lv::of(member_lit(&member_lit(&v_e, "target")?, "value")?);
-    let mut v_called_2 = crate::rt::Lv::of(method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?);
-    let mut v_r_3 = crate::rt::Lv::of(p_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(&[], &[v_val.clone(), v_called_2.clone()])?);
-    let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("data", obj_lit(vec![("value", v_r_3.clone())])), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_200 (packages/ds-bootstrap/src/Widgets/TextField/TextField.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/TextField/TextField.tsx:64#ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_200
 /// @p abstractTypes= {"params":{"e":{"kind":"unknown","source":"any"},"onChange":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"void"},"answers":{"called_1":{"kind":"void"}}}
@@ -3673,12 +3337,10 @@ pub fn p_ds_bootstrap_src_Widgets_TextField_TextField_StringRenderer_lambda_200(
     let mut ao_h_required = V::Undef;
     let v_required: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_required) };
     let mut v_val = crate::rt::Lv::of(member_lit(&member_lit(&v_e, "target")?, "value")?);
-    let mut v_called_2 = crate::rt::Lv::of(method_call(&v_schema, &crate::lit!("get"), &[crate::lit!("type")], false, false, "schema.get")?);
+    let mut v_called_2 = crate::rt::Lv::of(adapters::written_key(false, &v_schema, crate::slot!("type"), &crate::lit!("type"), "schema.get")?);
     let mut v_r_3 = crate::rt::Lv::of(p_ds_bootstrap_src_Widgets_TextField_TextField_convertStringToNumber(&[], &[v_val.clone(), v_called_2.clone()])?);
     let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("data", obj_lit(vec![("value", v_r_3.clone())])), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of Icons_BaseIcon_lambda_292 () -> R (typed regions)
@@ -3693,8 +3355,6 @@ pub fn t_Icons_BaseIcon_lambda_292(bound: &[V]) -> R {
         crate::rt::put_v(&mut *v_called_3, method_call(&*v_called_2, &crate::lit!("tooltip"), &[], false, true, "window.$(...).tooltip")?);
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// Icons_BaseIcon_lambda_292 (packages/ds-bootstrap/src/Component/Icons/Icons.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Component/Icons/Icons.tsx:16#Icons_BaseIcon_lambda_292
@@ -3703,7 +3363,7 @@ pub fn t_Icons_BaseIcon_lambda_292(bound: &[V]) -> R {
 /// @p effects= {"writes":[],"outside":["the page (js.global.window)"],"unknown":[],"shared":[],"code":["calls port_1.$, whose code the model can't see","calls called_2.tooltip, whose code the model can't see"],"changes":[],"reads":[],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":5,"acts":false,"from":{"port_1":["*"],"called_2":["*"],"called_3":["*"],"@answer":[]},"leaves":[]}
 pub fn p_Icons_BaseIcon_lambda_292(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_Icons_BaseIcon_lambda_292(bound);
         }
@@ -3716,8 +3376,6 @@ pub fn p_Icons_BaseIcon_lambda_292(bound: &[V], args: &[V]) -> R {
         crate::rt::put_v(&mut *v_called_3, method_call(&*v_called_2, &crate::lit!("tooltip"), &[], false, true, "window.$(...).tooltip")?);
     }
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293 (&V) -> R (typed regions)
@@ -3728,8 +3386,6 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lam
     let mut v_check_1 = crate::rt::Lv::of(destructure(v_arg_0, &crate::lit!("value"), &V::Null)?);
     let mut v_storeValue = crate::rt::Lv::of((member_lit(v_arg_0, "value")?));
     return Ok(obj_lit(vec![("value", not(&V::Bool(truthy(&*v_storeValue))))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293 (packages/ds-bootstrap/src/Widgets/OptionsBoolean/OptionsBoolean.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsBoolean/OptionsBoolean.tsx:39#ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293
@@ -3738,7 +3394,7 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lam
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":1,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"storeValue":["arg_0"],"@answer":["arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lambda_193_lambda_293(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -3747,58 +3403,8 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsBoolean_OptionsBoolean_BoolRenderer_lam
     let mut v_check_1 = crate::rt::Lv::of(destructure(v_arg_0, &crate::lit!("value"), &V::Null)?);
     let mut v_storeValue = crate::rt::Lv::of((member_lit(v_arg_0, "value")?));
     return Ok(obj_lit(vec![("value", not(&V::Bool(truthy(&*v_storeValue))))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_oneOfSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_value = V::Undef;
-    let v_value: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_value) };
-    let mut ao_h_classForm = V::Undef;
-    let v_classForm: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_classForm) };
-    let mut ao_h_classLabel = V::Undef;
-    let v_classLabel: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_classLabel) };
-    let mut ao_h_classFormControl = V::Undef;
-    let v_classFormControl: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_classFormControl) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_storeKeys) };
-    let mut ao_h_keysToName = V::Undef;
-    let v_keysToName: &V = if bound.is_empty() { args.get(6).unwrap_or(&ao_undef) } else { bound_lent(bound, 5, &mut ao_h_keysToName) };
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(7).unwrap_or(&ao_undef) } else { bound_lent(bound, 6, &mut ao_h_onChange) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(8).unwrap_or(&ao_undef) } else { bound_lent(bound, 7, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(9).unwrap_or(&ao_undef) } else { bound_lent(bound, 8, &mut ao_h_required) };
-    let mut v_port_11 = crate::rt::Lv::undef();
-    let mut v_port_12 = crate::rt::Lv::undef();
-    let mut v_oneOfVal = crate::rt::Lv::of((adapters::im_get_slot(&v_oneOfSchema, crate::slot!("const"), &crate::lit!("const"), "oneOfSchema.get")?));
-    let mut v_isActive = crate::rt::Lv::of((p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_checkActive(&[], &[v_value.clone(), v_oneOfVal.clone()])?));
-    let mut v_prop_3 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359, vec![v_onChange.clone(), v_storeKeys.clone(), v_oneOfVal.clone(), v_schema.clone(), v_required.clone()], ""));
-    let mut v_port_4 = crate::rt::Lv::of(adapters::im_get_slot(&v_oneOfSchema, crate::slot!("t"), &crate::lit!("t"), "oneOfSchema.get")?);
-    let mut v_t_7 = crate::rt::Lv::of((adapters::im_get_slot(&v_oneOfSchema, crate::slot!("title"), &crate::lit!("title"), "oneOfSchema.get")?));
-    if !(truthy(&*v_t_7)) {
-        crate::rt::put_v(&mut *v_t_7, (adapters::im_get_slot(&v_oneOfSchema, crate::slot!("const"), &crate::lit!("const"), "oneOfSchema.get")?));
-    }
-    let mut v_port_9 = crate::rt::Lv::of(adapters::port("immutable.Map", &[obj_lit(vec![("relative", (adapters::port("immutable.List", &[arr(vec![crate::lit!("title")])], "List")?))])], "Map")?);
-    let mut v_t_14 = crate::rt::Lv::of((adapters::im_get_slot(&v_oneOfSchema, crate::slot!("title"), &crate::lit!("title"), "oneOfSchema.get")?));
-    if !(truthy(&*v_t_14)) {
-        crate::rt::put_v(&mut *v_port_11, adapters::im_get_slot(&v_oneOfSchema, crate::slot!("const"), &crate::lit!("const"), "oneOfSchema.get")?);
-        crate::rt::put_v(&mut *v_port_12, adapters::im_get_slot(&v_oneOfSchema, crate::slot!("tt"), &crate::lit!("tt"), "oneOfSchema.get")?);
-        crate::rt::put_v(&mut *v_t_14, (p_beautify_beautifyKey(&[], &[v_port_11.clone(), v_port_12.clone()])?));
-    }
-    let mut v_port_15 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("schema", v_port_4.clone()), ("text", v_t_7.clone()), ("context", v_port_9.clone()), ("fallback", v_t_14.clone())], &[], "")?);
-    return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput, vec![], "CheckInput"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput as usize), p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput as ProcFn), &[("key", v_oneOfVal.clone()), ("checked", v_isActive.clone()), ("classForm", v_classForm.clone()), ("classLabel", v_classLabel.clone()), ("classFormControl", v_classFormControl.clone()), ("currentValue", v_isActive.clone()), ("storeKeys", v_storeKeys.clone()), ("keysToName", v_keysToName.clone()), ("onChange", v_prop_3.clone()), ("label", v_port_15.clone())], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:37#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294
 /// @p abstractTypes= {"params":{"oneOfSchema":{"kind":"unknown","source":"any"},"value":{"kind":"unknown"},"classForm":{"kind":"unknown"},"classLabel":{"kind":"unknown"},"classFormControl":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"keysToName":{"kind":"unknown"},"onChange":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"element"},"answers":{"port_8":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"},"port_9":{"kind":"record","fields":{"relative":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"}},"immutable":true}}}
@@ -3815,16 +3421,12 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
     let v_classLabel: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_classLabel) };
     let mut ao_h_classFormControl = V::Undef;
     let v_classFormControl: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_classFormControl) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_storeKeys) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 5) } else { bound_arg(bound, 4) };
     let mut ao_h_keysToName = V::Undef;
     let v_keysToName: &V = if bound.is_empty() { args.get(6).unwrap_or(&ao_undef) } else { bound_lent(bound, 5, &mut ao_h_keysToName) };
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(7).unwrap_or(&ao_undef) } else { bound_lent(bound, 6, &mut ao_h_onChange) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(8).unwrap_or(&ao_undef) } else { bound_lent(bound, 7, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(9).unwrap_or(&ao_undef) } else { bound_lent(bound, 8, &mut ao_h_required) };
+    let mut v_onChange = if bound.is_empty() { arg(args, 7) } else { bound_arg(bound, 6) };
+    let mut v_schema = if bound.is_empty() { arg(args, 8) } else { bound_arg(bound, 7) };
+    let mut v_required = if bound.is_empty() { arg(args, 9) } else { bound_arg(bound, 8) };
     let mut v_port_11 = crate::rt::Lv::undef();
     let mut v_port_12 = crate::rt::Lv::undef();
     let mut v_oneOfVal = crate::rt::Lv::of((adapters::im_get_slot(&v_oneOfSchema, crate::slot!("const"), &crate::lit!("const"), "oneOfSchema.get")?));
@@ -3844,8 +3446,6 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
     }
     let mut v_port_15 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_Translate_Translate, vec![], "Translate"), p_Translate_Translate as ProcFn), &[("schema", v_port_4.clone()), ("text", v_t_7.clone()), ("context", v_port_9.clone()), ("fallback", v_t_14.clone())], &[], "")?);
     return Ok((adapters::element(declared_value(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput, vec![], "CheckInput"), 2209869151, t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput as usize), p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput as ProcFn), &[("key", v_oneOfVal.clone()), ("checked", v_isActive.clone()), ("classForm", v_classForm.clone()), ("classLabel", v_classLabel.clone()), ("classFormControl", v_classFormControl.clone()), ("currentValue", v_isActive.clone()), ("storeKeys", v_storeKeys.clone()), ("keysToName", v_keysToName.clone()), ("onChange", v_prop_3.clone()), ("label", v_port_15.clone())], &[], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput (&V) -> R (typed regions)
@@ -3876,8 +3476,6 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound: &[
     let mut v_port_16 = crate::rt::Lv::of(adapters::element(crate::lit!("input"), &[("required", v_required.clone()), ("id", add(&crate::lit!("uis-"), &*v_uid)?), ("type", crate::lit!("radio")), ("className", string_join(&*v_classFormControl, &crate::lit!(" "))?), ("checked", V::Bool(strict_eq(&*v_enumName, &*v_value))), ("name", v_called_14.clone()), ("onChange", v_prop_15.clone())], &[], "")?);
     let mut v_port_17 = crate::rt::Lv::of(adapters::element(crate::lit!("label"), &[("className", string_join(&*v_classLabel, &crate::lit!(" "))?), ("htmlFor", add(&crate::lit!("uis-"), &*v_uid)?)], &[v_label.clone()], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classForm, &crate::lit!(" "))?)], &[v_port_16.clone(), v_port_17.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// RadioInput (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:10#RadioInput
@@ -3886,7 +3484,7 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound: &[
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useId)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)"],"shared":[],"code":["calls a function value"],"changes":[],"reads":["arg_0"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":10,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"classForm":["arg_0"],"part_3":["arg_0"],"enumName":["arg_0"],"part_4":["arg_0"],"classLabel":["arg_0"],"part_5":["arg_0"],"required":["arg_0"],"part_6":["arg_0"],"classFormControl":["arg_0"],"part_7":["arg_0"],"value":["arg_0"],"part_8":["arg_0"],"onChange":["arg_0"],"part_9":["arg_0"],"keysToName":["arg_0"],"part_10":["arg_0"],"storeKeys":["arg_0"],"part_11":["arg_0"],"label":["arg_0"],"part_12":["arg_0"],"schema":["arg_0"],"port_13":["*"],"uid":["*"],"called_14":["*","arg_0"],"prop_15":["arg_0"],"port_16":["*","arg_0"],"port_17":["*","arg_0"],"port_18":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -3915,23 +3513,8 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput(bound: &[
     let mut v_port_16 = crate::rt::Lv::of(adapters::element(crate::lit!("input"), &[("required", v_required.clone()), ("id", add(&crate::lit!("uis-"), &*v_uid)?), ("type", crate::lit!("radio")), ("className", string_join(&*v_classFormControl, &crate::lit!(" "))?), ("checked", V::Bool(strict_eq(&*v_enumName, &*v_value))), ("name", v_called_14.clone()), ("onChange", v_prop_15.clone())], &[], "")?);
     let mut v_port_17 = crate::rt::Lv::of(adapters::element(crate::lit!("label"), &[("className", string_join(&*v_classLabel, &crate::lit!(" "))?), ("htmlFor", add(&crate::lit!("uis-"), &*v_uid)?)], &[v_label.clone()], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", string_join(&*v_classForm, &crate::lit!(" "))?)], &[v_port_16.clone(), v_port_17.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195_lambda_295 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195_lambda_295(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195_lambda_295(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_target = V::Undef;
-    let v_target: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_target) };
-    return Ok(obj_lit(vec![("value", member_lit(&v_target, "value")?)]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195_lambda_295 (packages/ds-bootstrap/src/Widgets/Select/Select.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/Select.tsx:44#ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195_lambda_295
 /// @p abstractTypes= {"params":{"target":{"kind":"unknown"}},"result":{"kind":"record","fields":{"value":{"kind":"text"}}}}
@@ -3942,33 +3525,8 @@ pub fn p_ds_bootstrap_src_Widgets_Select_Select_Select_lambda_195_lambda_295(bou
     let mut ao_h_target = V::Undef;
     let v_target: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_target) };
     return Ok(obj_lit(vec![("value", member_lit(&v_target, "value")?)]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_e: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_required) };
-    let mut v_target = crate::rt::Lv::of(member_lit(&v_e, "target")?);
-    let mut v_field_2 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361, vec![v_target.clone()], "updater"));
-    let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:43#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296
 /// @p abstractTypes= {"params":{"e":{"kind":"named","name":"ChangeEvent","module":"lib:react","args":[{"kind":"dom","node":"element"}]},"onChange":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"void"},"locals":{"target":{"kind":"intersection","members":[{"kind":"named","name":"EventTarget","module":"lib:js"},{"kind":"dom","node":"element"}]}},"answers":{"called_1":{"kind":"void"}}}
@@ -3989,44 +3547,8 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
     let mut v_field_2 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361, vec![v_target.clone()], "updater"));
     let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_297 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_297(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_297(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_oneOfSchema: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_t = V::Undef;
-    let v_t: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_t) };
-    let mut v_oneOfVal = crate::rt::Lv::undef();
-    let mut v_port_5 = crate::rt::Lv::undef();
-    let mut v_port_6 = crate::rt::Lv::undef();
-    let mut v_Translated = crate::rt::Lv::undef();
-    let mut v_t_9 = crate::rt::Lv::undef();
-    let mut v_port_7 = crate::rt::Lv::undef();
-    if !(truthy(&(adapters::port("immutable.isImmutable", &[v_oneOfSchema.clone()], "isImmutable")?))) {
-        return Ok(V::Null);
-    } else {
-        crate::rt::put_v(&mut *v_oneOfVal, add(&(adapters::im_get_slot(&v_oneOfSchema, crate::slot!("const"), &crate::lit!("const"), "oneOfSchema.get")?), &crate::lit!(""))?);
-        crate::rt::put_v(&mut *v_port_5, adapters::port("immutable.Map", &[obj_lit(vec![("relative", (adapters::port("immutable.List", &[arr(vec![crate::lit!("title")])], "List")?))])], "Map")?);
-        crate::rt::put_v(&mut *v_port_6, adapters::im_get_slot(&v_oneOfSchema, crate::slot!("t"), &crate::lit!("t"), "oneOfSchema.get")?);
-        crate::rt::put_v(&mut *v_Translated, (call_text(&v_t, &[v_oneOfVal.clone(), v_port_5.clone(), v_port_6.clone()], "t")?));
-        if ((type_is(&*v_Translated, "string")) || (type_is(&*v_Translated, "number"))) {
-            crate::rt::put_v(&mut *v_t_9, v_Translated.clone());
-        } else {
-            crate::rt::put_v(&mut *v_port_7, adapters::im_get_slot(&v_oneOfSchema, crate::slot!("tt"), &crate::lit!("tt"), "oneOfSchema.get")?);
-            crate::rt::put_v(&mut *v_t_9, (p_beautify_beautifyKey(&[], &[v_oneOfVal.clone(), v_port_7.clone()])?));
-        }
-        return Ok((adapters::element(crate::lit!("option"), &[("key", v_oneOfVal.clone()), ("value", v_oneOfVal.clone())], &[v_t_9.clone()], "")?));
-    }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_297 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:57#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_297
 /// @p abstractTypes= {"params":{"oneOfSchema":{"kind":"unknown","source":"unknown"},"t":{"kind":"unknown"}},"result":{"kind":"union","members":[{"kind":"null"},{"kind":"element"}]},"locals":{"oneOfVal":{"kind":"text"},"Translated":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"},{"kind":"named","name":"Function","module":"lib:js"}]}},"answers":{"port_1":{"kind":"boolean"},"called_3":{"kind":"union","members":[{"kind":"undefined"},{"kind":"text"},{"kind":"number"},{"kind":"named","name":"Function","module":"lib:js"}]},"port_4":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"},"port_5":{"kind":"record","fields":{"relative":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"}},"immutable":true}}}
@@ -4058,41 +3580,8 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
         }
         return Ok((adapters::element(crate::lit!("option"), &[("key", v_oneOfVal.clone()), ("value", v_oneOfVal.clone())], &[v_t_9.clone()], "")?));
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298 (&V, &V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298(bound: &[V], a_0: &V, a_1: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298(bound, a_0, a_1)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), a_1.clone(), V::Undef, V::Undef, V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v__val: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_i: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
-    let mut ao_h_showValidity = V::Undef;
-    let v_showValidity: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_showValidity) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_schema) };
-    let mut ao_h_btnSize = V::Undef;
-    let v_btnSize: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_btnSize) };
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(6).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_onChange) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(7).unwrap_or(&ao_undef) } else { bound_lent(bound, 5, &mut ao_h_required) };
-    let mut v_port_1 = crate::rt::Lv::of(adapters::lib_method("immutable.push", &[v_storeKeys.clone(), v_i.clone()], "storeKeys.push")?);
-    let mut v_port_2 = crate::rt::Lv::of(adapters::im_get_slot(&v_schema, crate::slot!("items"), &crate::lit!("items"), "schema.get")?);
-    let mut v_port_3 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), &[("showValidity", v_showValidity.clone()), ("storeKeys", v_port_1.clone()), ("parentSchema", v_schema.clone()), ("schema", v_port_2.clone()), ("noGrid", V::Bool(true))], &[], "")?);
-    let mut v_port_4 = crate::rt::Lv::of(adapters::element(crate::lit!("div"), &[("className", crate::lit!("flex-grow-1"))], &[v_port_3.clone()], "")?);
-    let mut v_prop_5 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362, vec![v_onChange.clone(), v_storeKeys.clone(), v_i.clone(), v_schema.clone(), v_required.clone()], ""));
-    let mut v_port_7 = crate::rt::Lv::of(adapters::port("framework.element", &[crate::lit!("div"), V::Null, (adapters::element(declared_value(crate::rt::with_typed(proc_value(p_Icons_IconMinus, vec![], "IconMinus"), 2209869151, t_Icons_IconMinus as usize), p_Icons_IconMinus as ProcFn), &[("btnSize", v_btnSize.clone()), ("onClick", v_prop_5.clone())], &[], "")?)], "")?);
-    return Ok((adapters::element(crate::lit!("div"), &[("key", v_i.clone()), ("className", crate::lit!("d-flex align-items-center"))], &[v_port_4.clone(), v_port_7.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:27#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298
 /// @p abstractTypes= {"params":{"_val":{"kind":"unknown","source":"unknown"},"i":{"kind":"number"},"showValidity":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"schema":{"kind":"unknown"},"btnSize":{"kind":"unknown"},"onChange":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"element"},"answers":{"port_1":{"kind":"list","element":{"kind":"union","members":[{"kind":"text"},{"kind":"number"}]},"immutable":true,"name":"List","module":"lib:immutable"}}}
@@ -4101,19 +3590,15 @@ pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
 pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298(bound: &[V], args: &[V]) -> R {
     let ao_undef = V::Undef;
     let v__val: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let v_i: &V = (if bound.is_empty() { args.get(1) } else { args.get(1) }).unwrap_or(&ao_undef);
+    let mut v_i = if bound.is_empty() { arg(args, 1) } else { arg(args, 1) };
     let mut ao_h_showValidity = V::Undef;
     let v_showValidity: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_showValidity) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_schema) };
+    let mut v_storeKeys = if bound.is_empty() { arg(args, 3) } else { bound_arg(bound, 1) };
+    let mut v_schema = if bound.is_empty() { arg(args, 4) } else { bound_arg(bound, 2) };
     let mut ao_h_btnSize = V::Undef;
     let v_btnSize: &V = if bound.is_empty() { args.get(5).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_btnSize) };
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(6).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_onChange) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(7).unwrap_or(&ao_undef) } else { bound_lent(bound, 5, &mut ao_h_required) };
+    let mut v_onChange = if bound.is_empty() { arg(args, 6) } else { bound_arg(bound, 4) };
+    let mut v_required = if bound.is_empty() { arg(args, 7) } else { bound_arg(bound, 5) };
     let mut v_port_1 = crate::rt::Lv::of(adapters::lib_method("immutable.push", &[v_storeKeys.clone(), v_i.clone()], "storeKeys.push")?);
     let mut v_port_2 = crate::rt::Lv::of(adapters::im_get_slot(&v_schema, crate::slot!("items"), &crate::lit!("items"), "schema.get")?);
     let mut v_port_3 = crate::rt::Lv::of(adapters::element(declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), &[("showValidity", v_showValidity.clone()), ("storeKeys", v_port_1.clone()), ("parentSchema", v_schema.clone()), ("schema", v_port_2.clone()), ("noGrid", V::Bool(true))], &[], "")?);
@@ -4121,31 +3606,8 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_prop_5 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362, vec![v_onChange.clone(), v_storeKeys.clone(), v_i.clone(), v_schema.clone(), v_required.clone()], ""));
     let mut v_port_7 = crate::rt::Lv::of(adapters::port("framework.element", &[crate::lit!("div"), V::Null, (adapters::element(declared_value(crate::rt::with_typed(proc_value(p_Icons_IconMinus, vec![], "IconMinus"), 2209869151, t_Icons_IconMinus as usize), p_Icons_IconMinus as ProcFn), &[("btnSize", v_btnSize.clone()), ("onClick", v_prop_5.clone())], &[], "")?)], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("key", v_i.clone()), ("className", crate::lit!("d-flex align-items-center"))], &[v_port_4.clone(), v_port_7.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_required) };
-    let mut v_field_2 = crate::rt::Lv::of(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363, vec![], "updater"), 2209869151, t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363 as usize));
-    let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:62#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299
 /// @p abstractTypes= {"params":{"onChange":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"void"},"answers":{"called_1":{"kind":"void"}}}
@@ -4164,8 +3626,6 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_field_2 = crate::rt::Lv::of(crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363, vec![], "updater"), 2209869151, t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363 as usize));
     let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// checkActive (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
@@ -4187,8 +3647,6 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_checkActive(bound: &
         crate::rt::put_v(&mut *v_t_4, V::Bool(false));
     }
     return Ok(v_t_4.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput (&V) -> R (typed regions)
@@ -4216,8 +3674,6 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput(bound: &[
     let mut v_port_13 = crate::rt::Lv::of(adapters::element(crate::lit!("input"), &[("id", add(&crate::lit!("uis-"), &*v_uid)?), ("type", crate::lit!("checkbox")), ("className", v_classFormControl.clone()), ("value", v_value.clone()), ("checked", v_checked.clone()), ("onChange", v_onChange.clone()), ("name", v_called_12.clone())], &[], "")?);
     let mut v_port_14 = crate::rt::Lv::of(adapters::element(crate::lit!("label"), &[("className", v_classLabel.clone()), ("htmlFor", add(&crate::lit!("uis-"), &*v_uid)?)], &[v_label.clone()], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", v_classForm.clone())], &[v_port_13.clone(), v_port_14.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// CheckInput (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:11#CheckInput
@@ -4226,7 +3682,7 @@ pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput(bound: &[
 /// @p effects= {"writes":[],"outside":[],"unknown":["calls outside code (react.useId)","calls outside code (framework.element)","calls outside code (framework.element)","calls outside code (framework.element)"],"shared":[],"code":["calls a function value"],"changes":[],"reads":["arg_0"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":9,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"checked":["arg_0"],"part_3":["arg_0"],"onChange":["arg_0"],"part_4":["arg_0"],"label":["arg_0"],"part_5":["arg_0"],"value":["arg_0"],"part_6":["arg_0"],"storeKeys":["arg_0"],"part_7":["arg_0"],"keysToName":["arg_0"],"part_8":["arg_0"],"classForm":["arg_0"],"part_9":["arg_0"],"classLabel":["arg_0"],"part_10":["arg_0"],"classFormControl":["arg_0"],"port_11":["*"],"uid":["*"],"called_12":["*","arg_0"],"port_13":["*","arg_0"],"port_14":["*","arg_0"],"port_15":["*","arg_0"],"@answer":["*","arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -4252,33 +3708,8 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_CheckInput(bound: &[
     let mut v_port_13 = crate::rt::Lv::of(adapters::element(crate::lit!("input"), &[("id", add(&crate::lit!("uis-"), &*v_uid)?), ("type", crate::lit!("checkbox")), ("className", v_classFormControl.clone()), ("value", v_value.clone()), ("checked", v_checked.clone()), ("onChange", v_onChange.clone()), ("name", v_called_12.clone())], &[], "")?);
     let mut v_port_14 = crate::rt::Lv::of(adapters::element(crate::lit!("label"), &[("className", v_classLabel.clone()), ("htmlFor", add(&crate::lit!("uis-"), &*v_uid)?)], &[v_label.clone()], "")?);
     return Ok((adapters::element(crate::lit!("div"), &[("className", v_classForm.clone())], &[v_port_13.clone(), v_port_14.clone()], "")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef, V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_oneOfVal = V::Undef;
-    let v_oneOfVal: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_oneOfVal) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_required) };
-    let mut v_field_2 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359_lambda_384, vec![v_oneOfVal.clone()], "updater"));
-    let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:50#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359
 /// @p abstractTypes= {"params":{"onChange":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"oneOfVal":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"void"}}
@@ -4290,8 +3721,7 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
     let v_onChange: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
     let mut ao_h_storeKeys = V::Undef;
     let v_storeKeys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_oneOfVal = V::Undef;
-    let v_oneOfVal: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_oneOfVal) };
+    let mut v_oneOfVal = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_schema) };
     let mut ao_h_required = V::Undef;
@@ -4299,31 +3729,8 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
     let mut v_field_2 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359_lambda_384, vec![v_oneOfVal.clone()], "updater"));
     let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_360 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_360(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_360(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef, V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_enumName = V::Undef;
-    let v_enumName: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_enumName) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_required) };
-    return Ok((call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("data", obj_lit(vec![("value", v_enumName.clone())])), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_360 (packages/ds-bootstrap/src/Widgets/OptionsRadio/OptionsRadio.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsRadio/OptionsRadio.tsx:23#ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_360
 /// @p abstractTypes= {"params":{"onChange":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"enumName":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"unknown","source":"any"}}
@@ -4342,23 +3749,8 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsRadio_OptionsRadio_RadioInput_lambda_36
     let mut ao_h_required = V::Undef;
     let v_required: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_required) };
     return Ok((call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("set")), ("data", obj_lit(vec![("value", v_enumName.clone())])), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_target = V::Undef;
-    let v_target: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_target) };
-    return Ok(obj_lit(vec![("value", (p_sortScalarList_sortScalarList(&[], &[(adapters::port("immutable.List", &[(adapters::lib_method("immutable.map", &[(adapters::lib_method("immutable.filter", &[(adapters::loop_port("items", &[member_lit(&v_target, "options")?], "target.options")?), crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385, vec![], ""), 2209869151, t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385 as usize)], "")?), crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386, vec![], ""), 2209869151, t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386 as usize)], "")?)], "List")?)])?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:49#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361
 /// @p abstractTypes= {"params":{"target":{"kind":"unknown"}},"result":{"kind":"record","fields":{"value":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"}}},"answers":{"port_2":{"kind":"list","element":{"kind":"dom","node":"element"}},"port_3":{"kind":"list","element":{"kind":"text"}},"port_4":{"kind":"list","element":{"kind":"text"},"immutable":true,"name":"List","module":"lib:immutable"}}}
@@ -4369,33 +3761,8 @@ pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
     let mut ao_h_target = V::Undef;
     let v_target: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_target) };
     return Ok(obj_lit(vec![("value", (p_sortScalarList_sortScalarList(&[], &[(adapters::port("immutable.List", &[(adapters::lib_method("immutable.map", &[(adapters::lib_method("immutable.filter", &[(adapters::loop_port("items", &[member_lit(&v_target, "options")?], "target.options")?), crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385, vec![], ""), 2209869151, t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385 as usize)], "")?), crate::rt::with_typed(proc_value(p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386, vec![], ""), 2209869151, t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386 as usize)], "")?)], "List")?)])?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362 () -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362(bound: &[V]) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362(bound)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [V::Undef, V::Undef, V::Undef, V::Undef, V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let mut ao_h_onChange = V::Undef;
-    let v_onChange: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
-    let mut ao_h_storeKeys = V::Undef;
-    let v_storeKeys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_i = V::Undef;
-    let v_i: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_i) };
-    let mut ao_h_schema = V::Undef;
-    let v_schema: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_schema) };
-    let mut ao_h_required = V::Undef;
-    let v_required: &V = if bound.is_empty() { args.get(4).unwrap_or(&ao_undef) } else { bound_lent(bound, 4, &mut ao_h_required) };
-    let mut v_field_2 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362_lambda_387, vec![v_i.clone()], "updater"));
-    let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:46#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362
 /// @p abstractTypes= {"params":{"onChange":{"kind":"unknown"},"storeKeys":{"kind":"unknown"},"i":{"kind":"unknown"},"schema":{"kind":"unknown"},"required":{"kind":"unknown"}},"result":{"kind":"void"},"answers":{"called_1":{"kind":"void"}}}
@@ -4407,8 +3774,7 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let v_onChange: &V = if bound.is_empty() { args.get(0).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_onChange) };
     let mut ao_h_storeKeys = V::Undef;
     let v_storeKeys: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 1, &mut ao_h_storeKeys) };
-    let mut ao_h_i = V::Undef;
-    let v_i: &V = if bound.is_empty() { args.get(2).unwrap_or(&ao_undef) } else { bound_lent(bound, 2, &mut ao_h_i) };
+    let mut v_i = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut ao_h_schema = V::Undef;
     let v_schema: &V = if bound.is_empty() { args.get(3).unwrap_or(&ao_undef) } else { bound_lent(bound, 3, &mut ao_h_schema) };
     let mut ao_h_required = V::Undef;
@@ -4416,8 +3782,6 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_field_2 = crate::rt::Lv::of(proc_value(p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362_lambda_387, vec![v_i.clone()], "updater"));
     let mut v_called_1 = crate::rt::Lv::of(call_text(&v_onChange, &[obj_lit(vec![("storeKeys", v_storeKeys.clone()), ("scopes", arr(vec![crate::lit!("value")])), ("type", crate::lit!("update")), ("updater", v_field_2.clone()), ("schema", v_schema.clone()), ("required", v_required.clone())])], "onChange")?);
     return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363 (&V) -> R (typed regions)
@@ -4432,8 +3796,6 @@ pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     }
     let mut v_storeValue = crate::rt::Lv::of(v_part_2.clone());
     return Ok(obj_lit(vec![("value", (adapters::lib_method("immutable.push", &[v_storeValue.clone(), crate::lit!("")], "storeValue.push")?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:67#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363
@@ -4442,7 +3804,7 @@ pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["arg_0"],"assumed":["immutable's values never change in place (library-map pair: persistent)"],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":6,"acts":false,"from":{"check_1":["arg_0"],"part_2":["arg_0"],"port_3":["arg_0"],"storeValue":["arg_0"],"port_4":["arg_0"],"@answer":["arg_0"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_299_lambda_363(bound, args.get(0).unwrap_or(&V::Undef));
         }
@@ -4455,38 +3817,8 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     }
     let mut v_storeValue = crate::rt::Lv::of(v_part_2.clone());
     return Ok(obj_lit(vec![("value", (adapters::lib_method("immutable.push", &[v_storeValue.clone(), crate::lit!("")], "storeValue.push")?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359_lambda_384 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359_lambda_384(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359_lambda_384(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_arg_0: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_oneOfVal = V::Undef;
-    let v_oneOfVal: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_oneOfVal) };
-    let mut v_port_5 = crate::rt::Lv::undef();
-    let mut v_t_8 = crate::rt::Lv::undef();
-    let mut v_check_1 = crate::rt::Lv::of(destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?);
-    let mut v_part_2 = crate::rt::Lv::of(member_lit(&v_arg_0, "value")?);
-    if matches!(*v_part_2, V::Undef) {
-        crate::rt::put_v(&mut *v_part_2, (adapters::port("immutable.List", &[], "List")?));
-    }
-    let mut v_val = crate::rt::Lv::of(v_part_2.clone());
-    if (truthy(&(p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_checkActive(&[], &[v_val.clone(), v_oneOfVal.clone()])?))) {
-        crate::rt::put_v(&mut *v_port_5, adapters::lib_method("immutable.indexOf", &[v_val.clone(), v_oneOfVal.clone()], "val.indexOf")?);
-        crate::rt::put_v(&mut *v_t_8, (adapters::lib_method("immutable.delete", &[v_val.clone(), v_port_5.clone()], "val.delete")?));
-    } else {
-        crate::rt::put_v(&mut *v_t_8, (adapters::lib_method("immutable.push", &[v_val.clone(), v_oneOfVal.clone()], "val.push")?));
-    }
-    return Ok(obj_lit(vec![("value", (p_sortScalarList_sortScalarList(&[], &[v_t_8.clone()])?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359_lambda_384 (packages/ds-bootstrap/src/Widgets/OptionsCheck/OptionsCheck.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/OptionsCheck/OptionsCheck.tsx:55#ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_lambda_294_lambda_359_lambda_384
 /// @p abstractTypes= {"params":{"arg_0":{"kind":"record","fields":{"value":{"kind":"union","members":[{"kind":"undefined"},{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"}],"optional":true}}},"oneOfVal":{"kind":"unknown"}},"result":{"kind":"record","fields":{"value":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"}}},"locals":{"val":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"}},"answers":{"port_3":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_5":{"kind":"number"},"port_6":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"},"port_7":{"kind":"list","element":{"kind":"unknown","source":"unknown"},"immutable":true,"name":"List","module":"lib:immutable"}}}
@@ -4512,8 +3844,6 @@ pub fn p_ds_bootstrap_src_Widgets_OptionsCheck_OptionsCheck_OptionsCheckValue_la
         crate::rt::put_v(&mut *v_t_8, (adapters::lib_method("immutable.push", &[v_val.clone(), v_oneOfVal.clone()], "val.push")?));
     }
     return Ok(obj_lit(vec![("value", (p_sortScalarList_sortScalarList(&[], &[v_t_8.clone()])?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385 (&V) -> R (typed regions)
@@ -4522,8 +3852,6 @@ pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385(bound, a_0)); }
     let v_o: &V = a_0;
     return Ok(member_lit(v_o, "selected")?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:50#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385
@@ -4532,15 +3860,13 @@ pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["o"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":0,"acts":false,"from":{"@answer":["o"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_385(bound, args.get(0).unwrap_or(&V::Undef));
         }
     }
     let v_o = args.get(0).unwrap_or(&V::Undef);
     return Ok(member_lit(v_o, "selected")?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// typed entry of ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386 (&V) -> R (typed regions)
@@ -4549,8 +3875,6 @@ pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
     if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386(bound, a_0)); }
     let v_o: &V = a_0;
     return Ok(member_lit(v_o, "value")?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 /// ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386 (packages/ds-bootstrap/src/Widgets/Select/SelectMulti.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/Select/SelectMulti.tsx:50#ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386
@@ -4559,33 +3883,15 @@ pub fn t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_19
 /// @p effects= {"writes":[],"outside":[],"unknown":[],"shared":[],"code":[],"changes":[],"reads":["o"],"assumed":[],"calls":[],"recursive":false,"madeOnce":false,"changesThis":false,"steps":0,"acts":false,"from":{"@answer":["o"]},"leaves":[]}
 pub fn p_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386(bound: &[V], args: &[V]) -> R {
     'typed: {
-        if !crate::rt::TRACE.with(|t| t.get()) {
+        if !crate::rt::tracing() {
             
             return t_ds_bootstrap_src_Widgets_Select_SelectMulti_SelectMulti_value_lambda_197_lambda_296_lambda_361_lambda_386(bound, args.get(0).unwrap_or(&V::Undef));
         }
     }
     let v_o = args.get(0).unwrap_or(&V::Undef);
     return Ok(member_lit(v_o, "value")?);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
-/// typed entry of ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362_lambda_387 (&V) -> R (typed regions)
-#[allow(unused_variables, unused_mut)]
-pub fn t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362_lambda_387(bound: &[V], a_0: &V) -> R {
-    if !crate::rt::typed_stack_check() { return crate::rt::typed_on_more_stack(|| t_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362_lambda_387(bound, a_0)); }
-    let ao_undef = V::Undef;
-    let ao_typed_args = [a_0.clone(), V::Undef];
-    let args: &[V] = &ao_typed_args;
-    let v_arg_0: &V = (if bound.is_empty() { args.get(0) } else { args.get(0) }).unwrap_or(&ao_undef);
-    let mut ao_h_i = V::Undef;
-    let v_i: &V = if bound.is_empty() { args.get(1).unwrap_or(&ao_undef) } else { bound_lent(bound, 0, &mut ao_h_i) };
-    let mut v_check_1 = crate::rt::Lv::of(destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?);
-    let mut v_storeValue = crate::rt::Lv::of((member_lit(&v_arg_0, "value")?));
-    return Ok(obj_lit(vec![("value", (adapters::lib_method("immutable.splice", &[v_storeValue.clone(), v_i.clone(), n(1.0_f64)], "storeValue.splice")?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
 /// ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362_lambda_387 (packages/ds-bootstrap/src/Widgets/SimpleList/SimpleList.tsx)
 /// @origin @ui-schema/ds-bootstrap@0.0.0/Widgets/SimpleList/SimpleList.tsx:51#ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_198_lambda_298_lambda_362_lambda_387
 /// @p abstractTypes= {"params":{"arg_0":{"kind":"record","fields":{"value":{"kind":"unknown","source":"any","optional":true},"internal":{"kind":"unknown","source":"any","optional":true},"valid":{"kind":"union","members":[{"kind":"undefined"},{"kind":"map","key":{"kind":"unknown","source":"any"},"value":{"kind":"unknown","source":"any"},"immutable":true,"name":"Map","module":"lib:immutable"},{"kind":"record","fields":{"valid":{"kind":"union","members":[{"kind":"undefined"},{"kind":"boolean"}],"optional":true},"errors":{"kind":"unknown","source":"any","optional":true}}},{"kind":"boolean"}],"optional":true},"meta":{"kind":"unknown","source":"any","optional":true}},"name":"UIStoreUpdaterData","module":"packages/react/src/UIStoreActions/UIStoreActions.ts"},"i":{"kind":"unknown"}},"result":{"kind":"record","fields":{"value":{"kind":"unknown","source":"any"}}}}
@@ -4599,8 +3905,6 @@ pub fn p_ds_bootstrap_src_Widgets_SimpleList_SimpleList_SimpleList_value_lambda_
     let mut v_check_1 = crate::rt::Lv::of(destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?);
     let mut v_storeValue = crate::rt::Lv::of((member_lit(&v_arg_0, "value")?));
     return Ok(obj_lit(vec![("value", (adapters::lib_method("immutable.splice", &[v_storeValue.clone(), v_i.clone(), n(1.0_f64)], "storeValue.splice")?))]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// clsx (dist/clsx.mjs)
@@ -4663,8 +3967,6 @@ pub fn p_dist_clsx_clsx(bound: &[V], args: &[V]) -> R {
         break;
     }
     return Ok(v_n.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// clsx (dist/lite.mjs)
@@ -4695,8 +3997,6 @@ pub fn p_dist_lite_clsx(bound: &[V], args: &[V]) -> R {
         break;
     }
     return Ok(v_e.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// r (dist/clsx.mjs)
@@ -4785,8 +4085,6 @@ pub fn p_dist_clsx_r(bound: &[V], args: &[V]) -> R {
         }
     }
     return Ok(v_n.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
 }
 
 /// every process by its model id, with its parameter names
@@ -4873,6 +4171,14 @@ pub fn react_error_handler(id: &str) -> Option<ProcFn> {
         _ => None,
     }
 }
+
+/// the keys of its one parameter a process's answer can depend on, where a key it reads never matters: (true, keys)
+/// these keys only, (false, keys) every key but these
+pub static PARAM_KEYS: &[(ProcFn, bool, &[&str])] = &[
+
+];
+/// the row of PARAM_KEYS for a process, by its code's address
+pub fn param_keys(f: usize) -> Option<(bool, &'static [&'static str])> { PARAM_KEYS.iter().find(|(p, _, _)| *p as usize == f).map(|(_, only, keys)| (*only, *keys)) }
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live

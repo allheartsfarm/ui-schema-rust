@@ -285,16 +285,26 @@ pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
     crate::adapters::events::frame_start();
     // what the pointer and keys did to drag and drop this frame (adapters/dnd_egui.rs); the next frame draws it
     let result = draw_nodes(ui, &nodes).and_then(|_| crate::adapters::dnd_egui::frame_end(ui));
-    // a reference-cycle collection that came due waits for a frame with no input (crate::rt::collect_cycles_when_quiet),
-    // so typing, clicks and drags never pay for it; a quiet frame is asked for shortly after
-    if crate::rt::cycle_collection_due() {
-        if ui.ctx().input(|i| i.events.is_empty() && !i.pointer.any_down()) { crate::rt::collect_cycles_when_quiet(); }
-        else { ui.ctx().request_repaint_after(std::time::Duration::from_millis(250)); }
-    }
     match result {
         Ok(changed) => {
             let moved = TREE.with(|t| t.borrow().as_ref().map_or(true, |m| m.version != crate::adapters::dnd::version()));
-            if changed || moved || crate::adapters::react::dirty() { ui.ctx().request_repaint(); }
+            let again = changed || moved || crate::adapters::react::dirty();
+            if again { ui.ctx().request_repaint(); }
+            // the host's idle moment for the runtime's full cycle collection (rt::collect_when_idle; young collections run
+            // as values are written, and a full one that waits too long runs at the runtime's own limit): a frame with no
+            // input that changed nothing, QUIET_FOR after the last frame that had input or changed something. A frame
+            // with no input can still be part of a keystroke (the render its change asked for, an effect's render after
+            // it) or come between two keystrokes, so typing, clicks and drags never pay for it; a frame is asked for when
+            // the idle moment comes
+            const QUIET_FOR: f64 = 0.25;
+            thread_local! { static BUSY_AT: std::cell::Cell<f64> = const { std::cell::Cell::new(f64::NEG_INFINITY) }; }
+            let (now, input) = ui.ctx().input(|i| (i.time, !i.events.is_empty() || i.pointer.any_down()));
+            if again || input { BUSY_AT.with(|b| b.set(now)); }
+            if crate::rt::gc_full_due() {
+                let left = BUSY_AT.with(|b| b.get()) + QUIET_FOR - now;
+                if !again && !input && left <= 0.0 { crate::rt::collect_when_idle(); }
+                else { ui.ctx().request_repaint_after(std::time::Duration::from_secs_f64(left.clamp(0.0, QUIET_FOR))); }
+            }
             Ok(())
         }
         Err(e) => { reset_tree(); Err(e) }
@@ -577,6 +587,8 @@ struct RowCache {
     style: Option<std::sync::Arc<egui::Style>>,
     metrics: [f32; 4],
     rows: Vec<Option<RowMeasure>>,
+    // the row the focused widget was last seen drawn in, and that widget (SkipRows: seen for certain, never guessed)
+    focus_row: Option<(usize, egui::Id)>,
 }
 
 #[cfg(test)]
@@ -595,6 +607,8 @@ fn measured_rows(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, 
     cache.rows.resize(nodes.len(), None);
     let clip = ui.clip_rect().expand(32.0);
     let focus = ui.memory(|m| m.focused());
+    // Tab forward: rows are drawn from where the focused widget gives the focus up until one takes it (SkipRows)
+    let wait_next = focus_keys(ui, true) == Some(true);
     let mut first = None;
     for (i, nd) in nodes.iter().enumerate() {
         let key = row_key(nd);
@@ -602,7 +616,8 @@ fn measured_rows(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, 
         if let Some(row) = &cache.rows[i] {
             let rect = egui::Rect::from_min_size(pos, row.size);
             let needed = row.control.is_some() && (first.is_none() || row.control == focus);
-            if key == Some(row.key) && !needed && (rect.bottom() < clip.top() || rect.top() > clip.bottom()) {
+            let waiting = wait_next && ui.memory(|m| m.focused()).is_none();
+            if key == Some(row.key) && !needed && !waiting && (rect.bottom() < clip.top() || rect.top() > clip.bottom()) {
                 // push_id consumes one auto ID. Advance by the identical extent and ID
                 // so scrolling never reassigns the following field's edit buffer.
                 ui.advance_cursor_after_rect(rect);
@@ -629,12 +644,36 @@ fn measured_rows(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Response>, 
 // first control already. With a screen reader on (AccessKit lists every row) a skipped row puts back the accessibility
 // nodes it had when last drawn (AkRow), and is drawn when it has none or the screen reader asks one of them for something.
 // Off in a sizing pass, while keys move focus or something is dragged: then every row is drawn.
-struct SkipRows { id: egui::Id, cache: RowCache, clip: egui::Rect, focus: Option<egui::Rect>, ak: bool, put_back: Vec<egui::accesskit::NodeId> }
+// Tab (forward, with a widget focused) is the one key move that still skips rows: egui gives the focus to the first widget
+// that asks for it after the focused one, in drawing order, in the same frame. From the moment the focused widget gives
+// it up until another takes it, no row is skipped (`wait_next`), so the widget that takes it is the one a frame drawing
+// every row gives it to. Shift+Tab and the arrows look back or around, so every row is drawn for them (and for Tab with a
+// screen reader on).
+struct SkipRows { id: egui::Id, cache: RowCache, clip: egui::Rect, focus: Option<egui::Rect>, ak: bool, put_back: Vec<egui::accesskit::NodeId>, wait_next: bool,
+    // the focus, and the focused widget's rect as egui gives it, just before the row now drawn (see drew)
+    pre: (Option<egui::Id>, Option<egui::Rect>),
+    // the focus when the rows began
+    start: Option<egui::Id> }
+/// keys this frame that move the focus: None, Some(true) for Tab forward with a widget focused, Some(false) for any other
+// `sideways`: Left and Right count too (draw_nodes' rows refused them; a grid's rows never did, and keep that)
+fn focus_keys(ui: &egui::Ui, sideways: bool) -> Option<bool> {
+    // read as egui's focus move reads them: a Tab key event with no modifiers moves forward, with Shift alone back
+    let (forward, other) = ui.input(|i| {
+        let tabs = |f: &dyn Fn(&egui::Modifiers) -> bool| i.events.iter().any(|e| matches!(e, egui::Event::Key { key: egui::Key::Tab, pressed: true, modifiers, .. } if f(modifiers)));
+        (tabs(&|m| !m.any()), tabs(&|m| m.any()) || i.key_pressed(egui::Key::ArrowUp) || i.key_pressed(egui::Key::ArrowDown) || (sideways && (i.key_pressed(egui::Key::ArrowLeft) || i.key_pressed(egui::Key::ArrowRight))))
+    });
+    if !forward && !other { return None; }
+    Some(forward && !other && ui.memory(|m| m.focused()).is_some())
+}
 impl SkipRows {
     fn start(ui: &egui::Ui, name: &str, n: usize) -> Option<SkipRows> {
+        let keys = focus_keys(ui, false);
+        let ak = ui.ctx().has_accesskit_node(egui::accesskit_root_id());
+        // with a screen reader on, a Tab frame draws every row as before: the tree it sends then holds every row's nodes,
+        // which a frame skipping rows leaves out, and the reader's tree stays the one a frame drawing every row sends
         if ui.is_sizing_pass() || super::dnd::is_dragging()
             || ui.ctx().dragged_id().is_some()
-            || ui.input(|i| i.key_pressed(egui::Key::Tab) || i.key_pressed(egui::Key::ArrowUp) || i.key_pressed(egui::Key::ArrowDown)) { return None; }
+            || keys == Some(false) || (keys == Some(true) && ak) { return None; }
         #[cfg(test)]
         if NO_SKIP.with(|x| x.get()) { return None; }
         let id = ui.unique_id().with((name, ui.next_auto_id()));
@@ -646,15 +685,23 @@ impl SkipRows {
         }
         cache.rows.resize(n, None);
         let focus = ui.memory(|m| m.focused()).and_then(|f| ui.ctx().read_response(f)).map(|r| r.rect);
-        let ak = ui.ctx().has_accesskit_node(egui::accesskit_root_id());
-        Some(SkipRows { id, cache, clip: ui.clip_rect().expand(32.0), focus, ak, put_back: vec![] })
+        Some(SkipRows { id, cache, clip: ui.clip_rect().expand(32.0), focus, ak, put_back: vec![], wait_next: keys == Some(true), pre: (None, None), start: ui.memory(|m| m.focused()) })
     }
     // `row_id`: the salt the row's own Ui is made with when drawn (its accessibility subtree hangs on that Ui)
     fn skip(&mut self, ui: &mut egui::Ui, i: usize, key: egui::Id, have_first: bool, row_id: impl egui::AsIdSalt) -> bool {
+        let now = ui.memory(|m| m.focused());
+        self.pre = (now, now.and_then(|f| ui.ctx().read_response(f)).map(|r| r.rect));
         let Some(row) = &self.cache.rows[i] else { return false };
+        // the focused widget has given the focus up and no widget has taken it yet: this row may be the one to take it
+        if self.wait_next && now.is_none() { return false; }
+        // the row the focused widget was seen in (its rect from the last frame is stale once the rows move)
+        let seen = self.cache.focus_row.filter(|(_, id)| Some(*id) == now).map(|(k, _)| k);
+        // a Tab frame before the focus is given up: a row may be skipped only when the focused widget's row is known
+        if self.wait_next && now == self.start && seen.is_none() { return false; }
         let rect = egui::Rect::from_min_size(ui.next_widget_position(), row.size);
         let off = rect.bottom() < self.clip.top() || rect.top() > self.clip.bottom();
-        let holds_focus = self.focus.is_some_and(|f| f.intersects(rect));
+        // (on a Tab frame also the row the focused widget was seen in; other frames keep the rect rule they always had)
+        let holds_focus = self.focus.is_some_and(|f| f.intersects(rect)) || (self.wait_next && seen == Some(i));
         if row.key != key || !off || holds_focus || (row.control.is_some() && !have_first) { return false; }
         // a screen reader is on: the row's nodes are put back as they were, or the row is drawn
         if self.ak {
@@ -685,12 +732,23 @@ impl SkipRows {
     // of the Ui the row was drawn in (made again by the same salt when the row is skipped)
     // `made`: the Ui's id and next auto id just before the row was drawn in it
     fn drew(&mut self, ui: &egui::Ui, i: usize, key: egui::Id, pos: egui::Pos2, made: (egui::Id, egui::Id), row_ui: egui::Id, rect: egui::Rect, control: bool) {
+        // where the focused widget is, seen for certain: on a Tab frame the focus left or arrived while this row was
+        // drawn, or the focused widget's rect changed while it was drawn (it registered in this row, this frame)
+        let now = ui.memory(|m| m.focused());
+        let now_rect = now.and_then(|f| ui.ctx().read_response(f)).map(|r| r.rect);
+        if now != self.pre.0 {
+            if let Some(f) = now { self.cache.focus_row = Some((i, f)); }
+            else if let Some(f) = self.pre.0 { self.cache.focus_row = Some((i, f)); }
+        } else if let (Some(f), Some(r)) = (now, now_rect) {
+            if Some(r) != self.pre.1 && r.intersects(rect) { self.cache.focus_row = Some((i, f)); }
+        }
         // kept only from a row drawn off screen: egui gives text on screen nodes of its own (text runs) that it leaves out
         // for text out of sight, so a row's nodes are put back only as they were when it was last drawn out of sight
         // (nor from a row holding the focus: its nodes then carry the caret, which they lose when the focus leaves)
         let off = rect.bottom() < self.clip.top() || rect.top() > self.clip.bottom();
         let focused = ui.memory(|m| m.focused()).and_then(|f| ui.ctx().read_response(f)).is_some_and(|r| r.rect.intersects(rect));
-        let ak = if self.ak && off && !focused { AkRow::capture(ui.ctx(), row_ui, pos, made).map(std::sync::Arc::new) } else { None };
+        // (nor from a row drawn on a Tab frame: the row the focus left still carries its caret's nodes in that frame)
+        let ak = if self.ak && off && !focused && !self.wait_next { AkRow::capture(ui.ctx(), row_ui, pos, made).map(std::sync::Arc::new) } else { None };
         self.cache.rows[i] = (rect.is_finite() && rect.min == pos).then(|| RowMeasure { key, size: rect.size(), control: control.then_some(key), ak });
     }
     fn finish(self, ui: &mut egui::Ui) { ak_root_fix(ui.ctx(), &self.put_back); ui.data_mut(|d| d.insert_temp(self.id, self.cache)); }
@@ -767,9 +825,7 @@ pub(crate) fn draw_nodes(ui: &mut egui::Ui, nodes: &[Node]) -> Result<Option<Res
     if nodes.len() >= 16 && ui.layout().main_dir() == egui::Direction::TopDown
         && ui.layout().cross_align() == egui::Align::Min && !ui.layout().main_wrap()
         && !ui.is_sizing_pass() && !ui.ctx().has_accesskit_node(egui::accesskit_root_id())
-        && !ui.input(|i| i.key_pressed(egui::Key::Tab) || i.key_pressed(egui::Key::ArrowUp)
-            || i.key_pressed(egui::Key::ArrowDown) || i.key_pressed(egui::Key::ArrowLeft)
-            || i.key_pressed(egui::Key::ArrowRight))
+        && focus_keys(ui, true) != Some(false)
         && !super::dnd::is_dragging() && ui.ctx().dragged_id().is_none() {
         return measured_rows(ui, nodes);
     }
@@ -2753,6 +2809,68 @@ fn reader_pace_holds_wheel_scrolls_and_sends_the_whole_tree_after() {
 
 #[cfg(test)]
 #[test]
+fn tab_frames_skip_only_rows_wholly_off_screen() {
+    // with the screen reader off a Tab frame skips rows (the Tab rule): at scroll offsets where rows lie partly inside
+    // the clip, each frame must paint what a frame drawing every row paints (every triangle egui tessellates, in the
+    // order it is drawn; how they are batched into primitives may differ), and the focus must land on the same widget,
+    // through Tab, Shift+Tab, typing and arrows
+    use super::react::{element, unmount};
+    let row = |label: &str, value: &str| element(&[s("ao-grid-item"), obj(vec![("size", n(12.0))]), element(&[s("ao-field"), V::Null,
+        element(&[s("ao-label"), V::Null, s(label)]).ok().unwrap(),
+        element(&[s("input"), obj(vec![("value", s(value)), ("aria-label", s(label))])]).ok().unwrap()]).ok().unwrap()]).ok().unwrap();
+    let rows: Vec<V> = (0..120).map(|i| row(&format!("Field {i}"), &format!("v{i}"))).collect();
+    let root = element(&[s("ao-grid"), obj(vec![("spacing", n(2.0))]), arr(rows)]).ok().unwrap();
+    let key = |k: egui::Key, m: egui::Modifiers| vec![egui::Event::Key { key: k, physical_key: None, pressed: true, repeat: false, modifiers: m }, egui::Event::Key { key: k, physical_key: None, pressed: false, repeat: false, modifiers: m }];
+    let none = egui::Modifiers::NONE;
+    let mut steps: Vec<(f32, Vec<egui::Event>)> = vec![(0.0, vec![]), (0.0, vec![])];
+    // offsets that leave a row cut by the clip's top or bottom edge (rows are some tens of points tall)
+    for off in [37.0, 113.0, 251.0, 389.0] {
+        for _ in 0..6 { steps.push((off, key(egui::Key::Tab, none))); steps.push((off, vec![])); }
+        steps.push((off, key(egui::Key::Tab, egui::Modifiers::SHIFT))); steps.push((off, vec![]));
+        steps.push((off, vec![egui::Event::Text("q".into())])); steps.push((off, vec![]));
+        steps.push((off, key(egui::Key::ArrowDown, none))); steps.push((off, vec![]));
+    }
+    type Frame = (String, Option<egui::Id>);
+    let run = |skip: bool| -> (Vec<Frame>, usize) {
+        NO_SKIP.with(|x| x.set(!skip));
+        let ctx = egui::Context::default();
+        let mut out = vec![]; let mut skipped = 0;
+        for (i, (offset, events)) in steps.iter().enumerate() {
+            let input = egui::RawInput { events: events.clone(), screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(480.0, 300.0))), ..Default::default() };
+            let mut o = ctx.run_ui(input, |ui| {
+                // the first field takes the focus once rows are measured
+                if i == 1 { ui.memory_mut(|m| m.move_focus(egui::FocusDirection::Next)); }
+                SKIPPED.with(|s| s.set(0));
+                egui::ScrollArea::vertical().vertical_scroll_offset(*offset).show(ui, |ui| { assert!(draw(ui, &root).is_ok()); });
+                skipped += SKIPPED.with(|s| s.get());
+            });
+            // each triangle as drawn: its primitive's clip and texture, then its three vertices
+            let mut seen = String::new();
+            for p in ctx.tessellate(o.shapes.clone(), o.pixels_per_point) {
+                if let egui::epaint::Primitive::Mesh(m) = &p.primitive {
+                    for tri in m.indices.chunks(3) { seen += &format!("{:?}{:?}{:?};", p.clip_rect, m.texture_id, tri.iter().map(|&i| m.vertices[i as usize]).collect::<Vec<_>>()); }
+                }
+            }
+            out.push((seen, ctx.memory(|m| m.focused())));
+            o.textures_delta.clear();
+        }
+        assert!(unmount().is_ok());
+        NO_SKIP.with(|x| x.set(false));
+        (out, skipped)
+    };
+    let (drawn, none_skipped) = run(false);
+    let (skipping, skipped) = run(true);
+    assert_eq!(none_skipped, 0);
+    assert!(skipped > 0, "no row skipped");
+    assert!(drawn.iter().any(|f| f.1.is_some()), "no field took the focus");
+    for (k, (a, b)) in drawn.iter().zip(&skipping).enumerate() {
+        assert_eq!(a.1, b.1, "frame {k}: the focus differs");
+        assert!(a.0 == b.0, "frame {k}: the triangles drawn differ");
+    }
+}
+
+#[cfg(test)]
+#[test]
 fn skipped_rows_keep_the_accesskit_tree_as_drawn() {
     // the same frames drawn twice, once drawing every row and once skipping rows off screen (putting their nodes back):
     // what a screen reader reads must be the same after each (every node but plain containers, with its names, role,
@@ -2865,7 +2983,7 @@ fn untouched_fields_under_an_error_boundary_do_not_render_again() {
     fn boundary_render(_: &[V], args: &[V]) -> R { property(&property(&args[0], &s("props"))?, &s("children")) }
     let boundary = crate::rt::class_value(&Rc::new(crate::rt::Class {
         id: "TestBoundary", name: "TestBoundary", extends: Some("react.Component"), parent: None, super_args: None, init: None,
-        methods: &[("render", boundary_render)], callable: false, no_super: false, statics: &[],
+        methods: &[("render", boundary_render)], callable: false, no_super: false, statics: &[], static_init: None,
     }));
     let calls = Rc::new(RefCell::new(Vec::<String>::new()));
     let dispatch = Rc::new(RefCell::new(V::Null));

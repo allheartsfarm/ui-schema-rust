@@ -73,6 +73,8 @@ static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
 Desktop and mobile apps may set `panic = "abort"` if they accept that any bug closes the app. Servers should keep `panic = "unwind"` and wrap each request in `std::panic::catch_unwind` (in 20,000 fuzzed schema and value pairs nothing panicked, and after a panic caught in a callback the same thread answers as before). Neither setting stops a stack overflow: a circular `$ref` or data nested about 1,000 deep aborts the process (JavaScript throws a RangeError there), so a server that takes schemas from others should reject `$ref` cycles and deep nesting first, or validate in a child process. Measured natively:
 - First check of a new schema: 38 ms with the default release profile, 31 to 36 ms with these settings and mimalloc
 - Validation 14% faster, drawing 10% faster, a keystroke 6% faster, the demo binary 34 MB to 23 MB (fat LTO, one codegen unit, panic abort)
+- 1,000 schema checks: 855 to 955 ms with the default release profile, 682 to 727 ms with these settings (the original JavaScript 754 to 946)
+- `panic = "abort"` alone shrinks a desktop form app from 22.1 to 18.6 MB stripped (16%; the unwinding tables are 2.8 MB). Nothing in a desktop app catches a panic, so it loses nothing; web builds already abort
 
 Don't use `opt-level = "s"` or `"z"` natively: 13 to 20% slower. These settings were not measured for WebAssembly.
 This repository's own examples build with the same profile and allocator.
@@ -140,7 +142,7 @@ node convert/cli.mjs package release ui-schema-rust
 
 1. Each package's TypeScript is read into BPMN step models (one process per function; decisions, loops, calls and
    library calls as steps), and its unit tests into cases.
-2. A writer turns the step models into Rust (`src/model.rs`, 23541 lines). It keeps JavaScript's semantics
+2. A writer turns the step models into Rust (`src/model.rs`, 20202 lines). It keeps JavaScript's semantics
    (strict equality, UTF-16 string lengths, `undefined`), because the proof is that it answers exactly as the original.
    That makes `model.rs` read like translated JavaScript, not like hand-written Rust; the typed modules are the API.
 3. The typed API modules, the tests, this README, `API.md`, `PARITY.md`, the licence files and `Cargo.toml` are
