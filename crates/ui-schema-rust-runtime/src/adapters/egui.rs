@@ -263,9 +263,10 @@ fn host_tree(root: &V) -> Result<HostTree, V> {
 
 /// Paint every egui frame. Use react::invalidate after external in-place changes.
 pub fn draw(ui: &mut egui::Ui, root: &V) -> Result<(), V> {
+    // fonts just installed count from the next pass: rerun this one at once, drawing nothing (see material::setup)
+    if material::setup(ui.ctx()) { ui.ctx().request_discard("look fonts installed"); if ui.ctx().will_discard() { return Ok(()); } }
     // this root's own state (hooks, host tree, handlers): several roots can be drawn in one frame
     super::react::enter_root(super::react::root_key(root));
-    material::setup(ui.ctx());
     // a browser page gets real text fields, words and roles over the canvas (web_page.rs; once per page)
     super::web_page::install(ui.ctx());
     // state cells render into this context's Memory (state_egui.rs)
@@ -2202,6 +2203,30 @@ mod redraw_tests {
     use super::*;
     use crate::adapters::react::{element, port, render, unmount};
     use std::{cell::Cell, rc::Rc};
+
+    // a context's first draw installs the look's fonts, which egui uses from the next pass: the pass is rerun at once
+    // with nothing drawn, so the first frame lays its text out once, in the look's fonts, and the component renders
+    // once (before, frame 1 was laid out in egui's default fonts and frame 2 laid everything out again)
+    #[cfg(feature = "material3")]
+    #[test]
+    fn the_first_frame_installs_the_look_then_draws_once() {
+        let calls = Rc::new(Cell::new(0));
+        let count = calls.clone();
+        let component = native(move |_| { count.set(count.get() + 1); element(&[s("span"), V::Null, s("hello")]) });
+        let root = element(&[component, V::Null]).ok().unwrap();
+        let ctx = egui::Context::default();
+        let run = || ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(480.0, 320.0))), ..Default::default() },
+            |ui| { assert!(draw(ui, &root).is_ok()); });
+        // (a test has no painter: the font atlas uploads are let go of, as egui asks)
+        let mut first = run(); first.textures_delta.clear();
+        assert_eq!(first.platform_output.num_completed_passes, 2, "the pass that installed the fonts is rerun");
+        assert_eq!(calls.get(), 1, "the discarded pass renders nothing");
+        assert!(ctx.fonts(|f| f.definitions().families.contains_key(&egui::FontFamily::Name("plain-400".into()))), "the look's fonts are in");
+        let mut next = run(); next.textures_delta.clear();
+        assert_eq!(next.platform_output.num_completed_passes, 1, "the next frame has nothing to redo");
+        assert_eq!(calls.get(), 1);
+        unmount().ok().unwrap();
+    }
 
     #[test]
     fn stable_frames_skip_components_but_draw_the_controls() {

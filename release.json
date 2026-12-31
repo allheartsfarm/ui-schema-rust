@@ -1240,7 +1240,7 @@
   ],
   "cargoTest": {
     "lib": {
-      "passed": 56,
+      "passed": 57,
       "failed": 0,
       "ignored": 3
     },
@@ -1687,7 +1687,7 @@
         "case": "JSON nested 100,000 deep",
         "ok": true,
         "answered": false,
-        "threw": "parse value: SyntaxError: JSON nested deeper than 7908 levels (the most this thread's stack holds)"
+        "threw": "parse value: SyntaxError: JSON nested deeper than 7904 levels (the most this thread's stack holds)"
       }
     ],
     "forms": {
@@ -1727,14 +1727,14 @@
       "steps": [
         {
           "step": "type",
-          "frames": 18,
+          "frames": 31,
           "values": {
             "name": "Ada Lovelace"
           }
         },
         {
           "step": "click",
-          "frames": 21,
+          "frames": 34,
           "values": {
             "name": "Ada Lovelace",
             "newsletter": true
@@ -1742,7 +1742,7 @@
         },
         {
           "step": "popup",
-          "frames": 31,
+          "frames": 44,
           "values": {
             "name": "Ada Lovelace",
             "newsletter": true
@@ -1750,7 +1750,7 @@
         },
         {
           "step": "pick",
-          "frames": 47,
+          "frames": 56,
           "values": {
             "name": "Ada Lovelace",
             "newsletter": true,
@@ -1759,7 +1759,7 @@
         },
         {
           "step": "scroll",
-          "frames": 122,
+          "frames": 127,
           "values": {
             "name": "Ada Lovelace",
             "newsletter": true,
@@ -1768,7 +1768,7 @@
         },
         {
           "step": "scroll back",
-          "frames": 195,
+          "frames": 194,
           "values": {
             "name": "Ada Lovelace",
             "newsletter": true,
@@ -1780,9 +1780,9 @@
     }
   },
   "semver": {
-    "baseline": "0.5.0",
-    "version": "0.6.0",
-    "bumped": true,
-    "breaking": 2
+    "baseline": "0.6.0",
+    "version": "0.6.1",
+    "bumped": false,
+    "breaking": 0
   }
 }

@@ -1973,7 +1973,8 @@ pub fn method_call(v: &V, name: &V, args: &[V], link: bool, opt_call: bool, text
         V::Undef | V::Null => Err(type_error(&format!("Cannot read properties of {} (reading '{}')", if matches!(v, V::Undef) { "undefined" } else { "null" }, key))),
         // an item or a named property holding a function (fs[0](), xs.custom()): called with the list as this
         V::Arr(_) if !is_array_method(&key) => match read(v, name)? { f @ V::Func(_) => call_with_this(&f, v, args, text, &key), V::Undef | V::Null if opt_call => Ok(V::Undef), _ => crate::adapters::list_method(v, &key, args).unwrap_or_else(|| Err(not_fn(text, &key))) },
-        V::Arr(_) => array_method(v, &key, args, text),
+        // a built-in method takes the whole list (and any list or object handed to it): read whole where reads are kept
+        V::Arr(_) => { if crate::adapters::reads::active() { crate::adapters::reads::on_whole(v); for a in args { crate::adapters::reads::on_whole(a); } } array_method(v, &key, args, text) }
         V::Str(t) => { units_offer(t); string_method(t, &key, args, text) }
         V::Num(x) if key == "toString" => num_to_radix(*x, &arg(args, 0)),
         V::Num(x) if key == "toFixed" => to_fixed(*x, &arg(args, 0)),

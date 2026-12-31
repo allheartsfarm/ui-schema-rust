@@ -38,31 +38,36 @@ pub fn provide_fonts(files: Vec<(String, Vec<u8>)>) {
 // egui-material3's fonts in a context: the bundled ones, or (fonts-as-files) the files the app handed over, again
 // whenever more arrive
 #[cfg(not(feature = "fonts-as-files"))]
-fn install_fonts(ctx: &eg::Context, _first: bool) { if _first { m3::fonts::install(ctx); } }
+fn install_fonts(ctx: &eg::Context, _first: bool) -> bool { if _first { m3::fonts::install(ctx); } _first }
 #[cfg(feature = "fonts-as-files")]
-fn install_fonts(ctx: &eg::Context, first: bool) {
+fn install_fonts(ctx: &eg::Context, first: bool) -> bool {
     let fonts_key = Id::unique("ao-material3-fonts");
     let now = FONTS.with(|f| f.borrow().0);
-    if !first && ctx.data(|d| d.get_temp::<u64>(fonts_key)) == Some(now) { return; }
+    if !first && ctx.data(|d| d.get_temp::<u64>(fonts_key)) == Some(now) { return false; }
     ctx.data_mut(|d| d.insert_temp(fonts_key, now));
     FONTS.with(|f| m3::fonts::install_files(ctx, &f.borrow().1));
     if !first { ctx.request_repaint(); }
+    true
 }
 
 /// once per context: egui-material3's fonts (Roboto and the Material Symbols the icons use) and type scale, a light
-/// theme, and the one theme both sides paint with (look_theme)
-pub fn setup(ctx: &eg::Context) {
+/// theme, and the one theme both sides paint with (look_theme). True when this call installed fonts: egui uses them
+/// from the next pass on, so text laid out in this pass would be laid out again the next frame. draw() instead has
+/// egui rerun the pass at once (egui's multi-pass layout, 2 passes by default) and draws nothing in the discarded
+/// one, so a form's first frame lays out its text once, in the look's fonts (with one pass allowed it draws as before).
+pub fn setup(ctx: &eg::Context) -> bool {
     let key = Id::unique("ao-material3-setup");
-    if ctx.data(|d| d.get_temp::<bool>(key)).is_some() { install_fonts(ctx, false); return; }
+    if ctx.data(|d| d.get_temp::<bool>(key)).is_some() { return install_fonts(ctx, false); }
     ctx.data_mut(|d| d.insert_temp(key, true));
     install_fonts(ctx, true);
     // an app that set its own theme (set_app_theme) keeps it: its light or dark choice and its Material roles
-    if ctx.data(|d| d.get_temp::<bool>(Id::new(APP_THEME))).is_some() { ctx.all_styles_mut(|s| s.spacing.item_spacing.y = 0.0); return; }
+    if ctx.data(|d| d.get_temp::<bool>(Id::new(APP_THEME))).is_some() { ctx.all_styles_mut(|s| s.spacing.item_spacing.y = 0.0); return true; }
     ctx.set_theme(eg::Theme::Light);
     // blocks follow each other with no space between, as CSS lays them: a gap is the parts' own margins and padding
     // (the grid's cells, a field's supporting text), never egui's item spacing added after every widget
     ctx.all_styles_mut(|s| s.spacing.item_spacing.y = 0.0);
     m3::MaterialTheme::set(ctx, look_theme());
+    true
 }
 // the theme both sides paint with: Material 3's baseline (Material Web's default tokens) with every role the
 // JavaScript design writes into Material Web's CSS variables set to the same value (LOOK_ROLES, from mui-table.mjs
@@ -162,8 +167,9 @@ fn unname(ui: &Ui, id: Id, label: Option<&Response>) {
 // a strip of `h` points under the cursor, the width left: where a label above a widget is painted
 fn strip(ui: &Ui, h: f32) -> Rect { Rect::from_min_size(ui.cursor().min, eg::vec2(ui.available_width().max(1.0), h)) }
 // where a field's small text is painted (its floated label, its supporting text): `t` in 12-point type from `at`
+// (measured in the family and colour egui-material3 measures it in, so egui lays the text out once for both)
 fn small_text(ui: &Ui, at: eg::Pos2, t: &str) -> Rect {
-    let size = ui.painter().layout_no_wrap(t.to_owned(), eg::FontId::proportional(12.0), eg::Color32::WHITE).size();
+    let size = ui.painter().layout_no_wrap(t.to_owned(), weight_font(ui.ctx(), 12.0, 400), eg::Color32::WHITE).size();
     Rect::from_min_size(at, eg::vec2(size.x.max(1.0), 16.0))
 }
 // a field's label, floated where egui-material3 puts it: on an outlined field's top edge, inside a filled one's top

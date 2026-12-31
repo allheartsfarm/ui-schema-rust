@@ -100,7 +100,7 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | serde | 1.0.230 | MIT OR Apache-2.0 |
 | serde_core | 1.0.230 | MIT OR Apache-2.0 |
 | serde_derive | 1.0.230 | MIT OR Apache-2.0 |
-| serde_json | 1.0.157 | MIT OR Apache-2.0 |
+| serde_json | 1.0.158 | MIT OR Apache-2.0 |
 | simd-adler32 | 0.3.10 | MIT |
 | simplecss | 0.2.2 | Apache-2.0 OR MIT |
 | siphasher | 1.0.6 | MIT OR Apache-2.0 |
@@ -112,7 +112,7 @@ Read from `cargo metadata` (normal dependencies, default features) when this fol
 | strict-num | 0.1.1 | MIT |
 | svgtypes | 0.16.2 | Apache-2.0 OR MIT |
 | syn | 2.0.119 | MIT OR Apache-2.0 |
-| syn | 3.0.12 | MIT OR Apache-2.0 |
+| syn | 3.0.14 | MIT OR Apache-2.0 |
 | thiserror | 2.0.27 | MIT OR Apache-2.0 |
 | thiserror-impl | 2.0.27 | MIT OR Apache-2.0 |
 | tiff | 0.11.3 | MIT |

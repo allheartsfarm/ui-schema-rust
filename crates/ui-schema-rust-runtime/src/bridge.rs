@@ -506,6 +506,9 @@ fn call_json_inner(target: &str, args: &str) -> R {
     // render:egui(type, props): the AccessKit rows of one egui frame drawing the element (ui-egui builds)
     #[cfg(feature = "ui-egui")]
     if target == "render:egui" { let el = crate::adapters::react::element(&args)?; return crate::adapters::egui::accessibility(&el); }
+    // render:counts(): [function components rendered, places whose slots a commit dropped] since the last call (ui-native builds)
+    #[cfg(feature = "ui-native")]
+    if target == "render:counts" { let [a, b] = crate::adapters::react::render_counts(); return Ok(arr(vec![V::Num(a as f64), V::Num(b as f64)])); }
     // render:egui-drive(type, props, steps): rows after the first frame and after each click/type step
     #[cfg(feature = "ui-egui")]
     if target == "render:egui-drive" { let el = crate::adapters::react::element(&args[..2.min(args.len())])?; let steps = match args.get(2) { Some(V::Arr(a)) => a.borrow().iter().cloned().collect::<Vec<_>>(), _ => vec![] }; return crate::adapters::egui::drive(&el, &steps); }

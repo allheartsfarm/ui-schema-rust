@@ -1,7 +1,7 @@
 
 [package]
 name = "ui-schema-rust-code-editor"
-version = "0.6.0"
+version = "0.6.1"
 edition = "2021"
 description = "Unofficial: the CodeMirror 6 surface UI Schema's code editor widgets call, answered in Rust and drawn with egui (part of ui-schema-rust)"
 license = "MIT"

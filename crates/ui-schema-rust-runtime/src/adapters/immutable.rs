@@ -637,6 +637,9 @@ pub fn method(v: &V, name: &str, args: &[V], text: &str) -> R {
         _ if is_record(v) && as_coll(v).map_or(false, |c| c.es().iter().any(|(k, x)| matches!(k, V::Str(t) if &**t == name) && matches!(x, V::Func(_)))) => {}
         _ => crate::adapters::reads::on_whole(v),
     }
+    // a tracked value handed to the method (`kept.equals(list)`, `a.concat(b)`, `m.merge(x)`): the answer can depend
+    // on all of it, so it counts as read whole (a value with no tracked origin records nothing)
+    for a in args { crate::adapters::reads::on_whole(a); }
     Ok(r)
 }
 fn method_inner(v: &V, name: &str, args: &[V], text: &str) -> R {

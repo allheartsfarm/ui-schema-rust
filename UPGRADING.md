@@ -79,11 +79,7 @@ Code that builds runtime values itself (the `rt` module is internal and hidden f
 `V::Obj(Rc::new(RefCell::new(o)))` to `V::Obj(Rc::new(rt::Marked::new(o)))`, and the same for `V::Arr`. Values from
 `Value::from_json` and the typed API need no change.
 
-## What the semver check found (0.5.0 to 0.6.0)
+## What the semver check found (0.6.0 to 0.6.1)
 
-cargo-semver-checks lists 2 breaking changes in the public API:
+cargo-semver-checks found no breaking change in the public API.
 
-### ui-schema-rust-runtime
-
-- struct exhaustively constructible through public API adds field: `field Model.param_keys`, `field Class.static_init`
-- pub fn removed or renamed: `function ui_schema_rust_runtime::adapters::for_of_named`, `function ui_schema_rust_runtime::rt::vec_is_list`, `function ui_schema_rust_runtime::rt::collect_cycles_when_quiet`, `function ui_schema_rust_runtime::rt::concept_value`, `function ui_schema_rust_runtime::rt::vec_has_for_each`, `function ui_schema_rust_runtime::rt::cycle_collection_due`

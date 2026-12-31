@@ -78,7 +78,7 @@ pub mod design {
     #[cfg(feature = "material3")]
     pub use super::material::{draw, setup, role_color, theme_roles, weight_font, paint_mui_icon};
     #[cfg(not(feature = "material3"))]
-    pub fn setup(_: &::egui::Context) {}
+    pub fn setup(_: &::egui::Context) -> bool { false }
     /// plain egui has no colour roles: a palette name keeps the token set's own colour
     #[cfg(not(feature = "material3"))]
     pub fn role_color(_: &str) -> Option<::egui::Color32> { None }

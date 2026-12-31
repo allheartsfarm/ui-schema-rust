@@ -1,13 +1,13 @@
 # ui-schema-rust-form
 
-**Early version (0.6.0).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
+**Early version (0.6.1).** UI Schema forms drawn with egui and Material 3, translated to Rust by a pipeline from [UI Schema](https://github.com/ui-schema/ui-schema) at commit `7c943fef9`.
 This is **not** an official UI Schema release and is not endorsed by its author.
 
 ## Use
 
 ```toml
 [dependencies]
-ui-schema-rust-form = "0.6.0"
+ui-schema-rust-form = "0.6.1"
 egui = "0.37"
 eframe = "0.37"
 ```
@@ -59,7 +59,7 @@ This is `examples/quickstart.rs` (`cargo run --example quickstart`); `--example 
 
 ### More validators
 
-As in the original, the standard validators run and format checks are off. To add validators, UI Schema's optional ones or your own, pass them to `Form::with_validators`. A JavaScript app does the same with `Validator([...standardValidators, emailValidator])`. To check `format: "email"` (add `ui-schema-rust-json-schema = "0.6.0"` to your dependencies):
+As in the original, the standard validators run and format checks are off. To add validators, UI Schema's optional ones or your own, pass them to `Form::with_validators`. A JavaScript app does the same with `Validator([...standardValidators, emailValidator])`. To check `format: "email"` (add `ui-schema-rust-json-schema = "0.6.1"` to your dependencies):
 
 ```rust,ignore
 let email = ui_schema_rust_json_schema::email_validator()?;

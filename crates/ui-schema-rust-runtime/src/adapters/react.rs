@@ -628,6 +628,11 @@ fn render_memo(wrapper: &V, props: &V, rf: &V, path: &Place, out: &mut Vec<Node>
     render_reusable(wrapper, ty, compare, props, rf, path, out, track)
 }
 thread_local! { static DIRECT: Cell<bool> = const { Cell::new(false) }; }
+// (function components rendered, places whose slots a commit's sweep dropped) since the last render_counts()
+thread_local! { static COUNTS: Cell<(usize, usize)> = const { Cell::new((0, 0)) }; }
+/// how much work rendering did since the last call: [function components rendered, places whose slots a commit dropped];
+/// both go back to 0. Tests hold a keystroke's work to the components that read what changed (convert/test/rust-ui-typing.test.mjs).
+pub fn render_counts() -> [usize; 2] { let (a, b) = COUNTS.with(|c| c.replace((0, 0))); [a, b] }
 /// a function component is pure (React's rule): with the same props, the same reads and no state change inside, it
 /// renders the same, so it is reused like a memo with no compare. AO_PURE=0 turns this off.
 /// the element itself is a keyed item of a list (path .../k<key>:<Type>): where one change fans out to many siblings
@@ -869,6 +874,7 @@ fn render_reusable(wrapper: &V, ty: V, compare: V, props: &V, rf: &V, path: &Pla
 /// a parent that rendered) it renders into its other copy, which stands after (LANES)
 fn component(ty: &V, props: &V, rf: &V, here: &Place, out: &mut Vec<Node>, track: &mut Track, f: impl Fn() -> R) -> Result<(), V> {
     track.seen(here);
+    COUNTS.with(|c| c.set((c.get().0 + 1, c.get().1)));
     let parent = REAL.with(|r| r.borrow().last().copied().unwrap_or(false));
     let real = LANES.with(|l| {
         let mut l = l.borrow_mut();
@@ -1171,6 +1177,7 @@ fn render_passes(root: &V, effects: bool, track: &mut Track, mut patch: Option<(
                 (stale, gone)
             });
             for k in stale { if let Some((_,rf))=HANDLES.with(|h| h.borrow_mut().remove(&k)) { detach(&rf)?; } }
+            COUNTS.with(|c| c.set((c.get().0, c.get().1 + gone.len())));
             for p in gone { LANES.with(|l| l.borrow_mut().remove(&p)); if let Some(xs) = SLOTS.with(|m| m.borrow_mut().remove(&p)) { for x in xs { drop_slot(&x); if let f @ V::Func(_) = field(&x, "cleanup") { call(&f, &[])?; } } } }
             // places nothing keeps any more go (now and then: as often as the tree's size in new places)
             crate::adapters::place::prune_if_due();
