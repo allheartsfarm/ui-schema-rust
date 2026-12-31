@@ -20,3 +20,5 @@ ui-schema-rust = { path = "../ui-schema-rust", version = "0.6.0" }
 
 [dev-dependencies]
 ui-schema-rust-runtime = { path = "../ui-schema-rust-runtime", version = "0.6.0", features = ["by-name"] }
+jsonschema = { version = "0.68", default-features = false }
+serde_json = "1"

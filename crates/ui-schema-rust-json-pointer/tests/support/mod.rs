@@ -23,7 +23,38 @@ pub fn undef() -> V { V::Undef }
 pub fn port(id: &str, args: &[V]) -> V { t::port(id, args).unwrap_or_else(|e| panic!("{id}: {}", t::show(&e))) }
 
 /// Calls one translated export by its model id, as the original test calls the export.
-pub fn call(process: &str, args: &[V]) -> Result<V, V> { t::call_process(process, args) }
+pub fn call(process: &str, args: &[V]) -> Result<V, V> {
+    if std::env::var("CRATE").is_ok() { if let Some(r) = crate_call(process, args) { return r; } }
+    t::call_process(process, args)
+}
+fn txt(v: &V) -> String { match v { V::Str(x) => x.to_string(), V::Num(x) => format!("{}", x), _ => String::new() } }
+fn to_sj(v: &V) -> serde_json::Value {
+    use ui_schema_rust_json_pointer::__translated::*;
+    match v {
+        V::Null | V::Undef => serde_json::Value::Null, V::Bool(b) => (*b).into(), V::Num(x) => serde_json::json!(x), V::Str(x) => x.to_string().into(),
+        V::Arr(xs) => serde_json::Value::Array(xs.borrow().iter().map(to_sj).collect()),
+        V::Obj(o) => { let o = o.borrow(); serde_json::Value::Object(o.keys.iter().zip(o.vals.iter()).map(|(k, x)| (k.to_string(), to_sj(x))).collect()) }
+        V::Host(_) => match t::method(v, "toJS", &[]) { Ok(j) => to_sj(&j), Err(_) => serde_json::Value::Null },
+        _ => serde_json::Value::Null,
+    }
+}
+fn from_sj(j: &serde_json::Value) -> V {
+    match j { serde_json::Value::Null => V::Null, serde_json::Value::Bool(b) => V::Bool(*b), serde_json::Value::Number(x) => n(x.as_f64().unwrap()), serde_json::Value::String(x) => s(x),
+        serde_json::Value::Array(xs) => arr(xs.iter().map(from_sj).collect()), serde_json::Value::Object(m) => { let kv: Vec<(String, V)> = m.iter().map(|(k, x)| (k.clone(), from_sj(x))).collect(); obj(kv.iter().map(|(k, x)| (k.as_str(), x.clone())).collect()) } }
+}
+/// the jsonptr crate in place of our port, for the functions it has (None: no counterpart, ours answers)
+fn crate_call(process: &str, args: &[V]) -> Option<Result<V, V>> {
+    use jsonptr::{Pointer, PointerBuf, Token};
+    let a0 = args.first().cloned().unwrap_or(V::Undef);
+    Some(match process {
+        "escapePointer_escapePointer" => Ok(s(Token::new(txt(&a0)).encoded())),
+        "unescapePointer_unescapePointer" => match Token::from_encoded(&txt(&a0)) { Ok(t) => Ok(s(t.decoded().as_ref())), Err(e) => Err(s(&e.to_string())) },
+        "pointerToKeySeq_pointerToKeySeq" => match Pointer::parse(&txt(&a0)) { Ok(p) => port_call("immutable.List", &[arr(p.tokens().map(|t| s(t.decoded().as_ref())).collect())]), Err(e) => Err(s(&e.to_string())) },
+        "toPointer_toPointer" => { let ks: Vec<String> = match &a0 { V::Arr(xs) => xs.borrow().iter().map(txt).collect(), V::Host(_) => match t::method(&a0, "toArray", &[]) { Ok(V::Arr(xs)) => xs.borrow().iter().map(txt).collect(), _ => vec![] }, _ => vec![] }; Ok(s(PointerBuf::from_tokens(ks.iter().map(|k| Token::new(k.as_str()))).as_str())) }
+        "resolvePointer_resolvePointer" => { use jsonptr::resolve::Resolve; let data = to_sj(&args.get(1).cloned().unwrap_or(V::Undef)); match Pointer::parse(&txt(&a0)) { Ok(p) => match data.resolve(p) { Ok(x) => Ok(from_sj(x)), Err(_) => Ok(V::Undef) }, Err(e) => Err(s(&e.to_string())) } }
+        _ => return None,
+    })
+}
 
 /// The answer's method called as the test calls it before matching (`expect(x.equals(y)).toBe(true)`).
 pub fn through(got: Result<V, V>, method: &str, args: &[V]) -> Result<V, V> {

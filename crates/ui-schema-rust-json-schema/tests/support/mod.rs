@@ -23,7 +23,28 @@ pub fn undef() -> V { V::Undef }
 pub fn port(id: &str, args: &[V]) -> V { t::port(id, args).unwrap_or_else(|e| panic!("{id}: {}", t::show(&e))) }
 
 /// Calls one translated export by its model id, as the original test calls the export.
-pub fn call(process: &str, args: &[V]) -> Result<V, V> { t::call_process(process, args) }
+pub fn call(process: &str, args: &[V]) -> Result<V, V> {
+    let r = t::call_process(process, args);
+    if process == "Validator_Validator" { if let Ok(v) = &r { if let V::Obj(o) = v { CRATE_VALIDATORS.with(|c| c.borrow_mut().push(std::rc::Rc::as_ptr(o) as usize)); } } }
+    r
+}
+thread_local! { static CRATE_VALIDATORS: std::cell::RefCell<Vec<usize>> = const { std::cell::RefCell::new(Vec::new()) }; }
+pub fn to_sj(v: &V) -> serde_json::Value {
+    match v {
+        V::Null | V::Undef => serde_json::Value::Null, V::Bool(b) => (*b).into(), V::Num(x) => if x.fract() == 0.0 && x.abs() < 9e15 { serde_json::json!(*x as i64) } else { serde_json::json!(x) }, V::Str(x) => x.to_string().into(),
+        V::Arr(xs) => serde_json::Value::Array(xs.borrow().iter().map(to_sj).collect()),
+        V::Obj(o) => { let o = o.borrow(); serde_json::Value::Object(o.keys.iter().zip(o.vals.iter()).map(|(k, x)| (k.to_string(), to_sj(x))).collect()) }
+        V::Host(_) => match t::method(v, "toJS", &[]) { Ok(j) => to_sj(&j), Err(_) => serde_json::Value::Null },
+        _ => serde_json::Value::Null,
+    }
+}
+/// validator.validate(schema, value) answered by the jsonschema crate: {valid, errors: [{error, keywordLocation, instanceLocation}]}
+pub fn crate_validate(schema: &V, value: &V) -> R {
+    let sch = to_sj(schema); let val = to_sj(value);
+    let vd = match jsonschema::validator_for(&sch) { Ok(v) => v, Err(e) => return Err(s(&e.to_string())) };
+    let errs: Vec<V> = vd.iter_errors(&val).map(|e| obj(vec![("error", s(e.kind().keyword())), ("keywordLocation", s(e.schema_path().as_str())), ("instanceLocation", s(e.instance_path().as_str()))])).collect();
+    Ok(obj(vec![("valid", V::Bool(errs.is_empty())), ("errors", arr(errs))]))
+}
 
 /// The answer's method called as the test calls it before matching (`expect(x.equals(y)).toBe(true)`).
 pub fn through(got: Result<V, V>, method: &str, args: &[V]) -> Result<V, V> {
@@ -80,7 +101,9 @@ pub fn get_key(o: &V, k: &V, opt: bool) -> R { if opt { rt::property(o, k) } els
 /// `o[k] = x`
 pub fn set_key(o: &V, k: &V, x: V) -> R { rt::put(o, k, x.clone())?; Ok(x) }
 /// `o.name(...args)` (`o?.name(...)` when `opt`)
-pub fn method_of(o: &V, name: &str, args: &[V], opt: bool) -> R { if opt && matches!(o, V::Undef | V::Null) { return Ok(V::Undef); } t::method(o, name, args) }
+pub fn method_of(o: &V, name: &str, args: &[V], opt: bool) -> R {
+    if name == "validate" && std::env::var("CRATE").is_ok() { if let V::Obj(ob) = o { if CRATE_VALIDATORS.with(|c| c.borrow().contains(&(std::rc::Rc::as_ptr(ob) as usize))) { return crate_validate(&args.first().cloned().unwrap_or(V::Undef), &args.get(1).cloned().unwrap_or(V::Undef)); } } }
+    if opt && matches!(o, V::Undef | V::Null) { return Ok(V::Undef); } t::method(o, name, args) }
 /// `f(...args)` of a value the test holds
 pub fn invoke(f: &V, args: &[V]) -> R { rt::call(f, args) }
 /// `f(...xs)`: a list's items as the arguments
